@@ -88,7 +88,9 @@ def same_as_check(ref, got):
 def main(parts):
     pkg_src = HERE / "mechvane-edge-distance"
     bad = 0
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp_short:
+        # SolidCraft refuses Windows 8.3 short names (RUNNER~1 on the CI runner): use the long path
+        tmp = str(Path(tmp_short).resolve())
         folder = Path(tmp) / "mechvane-edge-distance"
         shutil.copytree(pkg_src, folder, ignore=shutil.ignore_patterns("*.zip", "tests"))
         for part in parts:
