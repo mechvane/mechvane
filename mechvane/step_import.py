@@ -16,7 +16,7 @@ import tempfile
 
 from .documents import ASSEMBLY, PART, check_windows_writable
 from . import links
-from .solidcraft import Session
+from .solidcraft import Session, SolidCraftError
 
 SUFFIXES = {".step", ".stp", ".iges", ".igs", ".fcstd", ".3dm"}
 
@@ -25,6 +25,18 @@ def _sanitize_name(name: str) -> str:
     """Sanitize body name for file names: replace invalid characters with underscores."""
     cleaned = re.sub(r"[^a-zA-Z0-9._-]+", "_", name.strip()).strip("_")
     return cleaned
+
+
+def _extract(session, component, path) -> dict:
+    """component.extract for a component that file.insert_step just made. From SolidCraft 0.52 on, insert_step links
+    the component to its source file and extract refuses a linked one: forget that link first (the bodies stay)."""
+    try:
+        return session.cmd("component.extract", {"component": component, "path": path})
+    except SolidCraftError as e:
+        if "linked to a design file already" not in str(e):
+            raise
+        session.cmd("component.break_link", {"component": component})
+        return session.cmd("component.extract", {"component": component, "path": path})
 
 
 def import_step(ws, source, name: str | None = None, path: str | None = None, overwrite: bool = False,
@@ -56,7 +68,7 @@ def import_step(ws, source, name: str | None = None, path: str | None = None, ov
         try:
             made = scratch.cmd("file.insert_step", {"path": str(src), "name": name, "up": up})
             check_windows_writable(target)  # extract writes the file before any save could check (#190)
-            out = scratch.cmd("component.extract", {"component": made["component"], "path": str(target)})
+            out = _extract(scratch, made["component"], str(target))
         finally:
             scratch.close()
 
@@ -82,7 +94,7 @@ def import_step(ws, source, name: str | None = None, path: str | None = None, ov
         scratch = Session(allow_paths=[ws.root, src.parent, target.parent, tmp_path])
         try:
             made = scratch.cmd("file.insert_step", {"path": str(src), "name": name, "up": up})
-            out = scratch.cmd("component.extract", {"component": made["component"], "path": str(temp_all)})
+            out = _extract(scratch, made["component"], str(temp_all))
         finally:
             scratch.close()
 
@@ -132,7 +144,7 @@ def import_step(ws, source, name: str | None = None, path: str | None = None, ov
                 try:
                     m_b = scratch_b.cmd("file.insert_step", {"path": str(b_step), "name": p_name, "up": "z"})
                     check_windows_writable(p_target)
-                    scratch_b.cmd("component.extract", {"component": m_b["component"], "path": str(p_target)})
+                    _extract(scratch_b, m_b["component"], str(p_target))
                 finally:
                     scratch_b.close()
 

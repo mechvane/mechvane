@@ -1,0 +1,161 @@
+{
+  "id": "waelzlager_fettschmierung_fuellmenge_nachschmierung_drehzahl",
+  "aussage": "Bei fettgeschmierten Wälzlagern bestimmen Füllmenge, Nachschmierintervall tf und der Drehzahlkennwert n · dm (mit dm = 0,5 · (d + D) [mm] und n [min⁻¹]) die Betriebssicherheit: Zu viel Fett erhöht durch Walkarbeit die Temperatur bis zum Fettaustritt und thermischen Abbau, zu wenig Fett führt zu Mangelschmierung. SKF füllt bei Montage den Lagerfreiraum V = (π/4)·B·(D²−d²)·10⁻³ − M/(7,8·10⁻³) [cm³] (Standardfettmasse ≈ 0,9 · V [g]) komplett und den freien Gehäuseraum zu 40 % bei seitlicher Nachschmierung (Nachschmiermenge Gp = 0,005 · D · B [g]) bzw. 20 % bei mittiger Zufuhr über Schmierbohrung/-nut (Gp = 0,002 · D · B [g]; bei sehr niedrigen Drehzahlen und hohem Schmutz-/Korrosionsschutz 70–100 %). NTN nennt dagegen als allgemeine Faustregel 30–40 % Füllung des Lagerfreiraums bzw. 30–60 % des Gehäuses. Das SKF-Basis-Nachschmierintervall tf (L1-Fettlebensdauer = 1 % Ausfallwahrscheinlichkeit, Bezug 70 °C) sinkt je 15 °C Temperaturanstieg über 70 °C auf die Hälfte (Standardfette Praxisgrenze 100 °C), halbiert sich bei vertikaler Welle sowie bei d > 300 mm (zunächst) und darf in der Praxis 30 000 h nicht als zuverlässig überschreiten; bei drehendem Außenring ist n · D statt n · dm anzusetzen. Als Drehzahlgrenze n · dm (Table 1) nennt SKF z. B. für Rillenkugellager (bf = 1) 500 000 / 400 000 / 300 000 mm/min (für C/P >= 15 / ≈ 8 / ≈ 4); oberhalb von 70 % dieses Grenzwerts ist der Temperatureinfluss des Schmierstoffs gesondert zu prüfen.",
+  "werte": [
+    {
+      "name": "Erstfüllung freies Gehäusevolumen bei seitlicher Nachschmierung (SKF)",
+      "wert": 40,
+      "einheit": "%"
+    },
+    {
+      "name": "Erstfüllung freies Gehäusevolumen bei Nachschmierung über Ringmitte (SKF)",
+      "wert": 20,
+      "einheit": "%"
+    },
+    {
+      "name": "Erstfüllung Gehäuse bei sehr niedrigen Drehzahlen / hohem Schutzbedarf (SKF)",
+      "bereich": [70, 100],
+      "einheit": "%"
+    },
+    {
+      "name": "Erstfüllung freies Lagervolumen (NTN Faustregel, abweichend von SKF 100 %)",
+      "bereich": [30, 40],
+      "einheit": "%"
+    },
+    {
+      "name": "Erstfüllung Gehäusefreiraum (NTN Faustregel)",
+      "bereich": [30, 60],
+      "einheit": "%"
+    },
+    {
+      "name": "Nachschmiermenge Gp Faktor seitliche Zufuhr (Gp = 0,005 · D · B, SKF)",
+      "wert": 0.005,
+      "einheit": "g/mm^2"
+    },
+    {
+      "name": "Nachschmiermenge Gp Faktor Zufuhr Ringmitte (Gp = 0,002 · D · B, SKF)",
+      "wert": 0.002,
+      "einheit": "g/mm^2"
+    },
+    {
+      "name": "Umrechnungsfaktor freies Lagervolumen V [cm³] in Standardfettmasse [g] (SKF)",
+      "wert": 0.9,
+      "einheit": "g/cm^3"
+    },
+    {
+      "name": "Ausfallwahrscheinlichkeit Basis-Nachschmierintervall tf (L1-Fettlebensdauer, SKF)",
+      "wert": 1,
+      "einheit": "%"
+    },
+    {
+      "name": "Bezugstemperatur Basis-Nachschmierintervall tf (SKF Diagramm 2)",
+      "wert": 70,
+      "einheit": "°C"
+    },
+    {
+      "name": "Temperaturschritt je Halbierung von tf oberhalb 70 °C (SKF Table 2)",
+      "wert": 15,
+      "einheit": "K"
+    },
+    {
+      "name": "Praktische obere Temperaturgrenze Standardfette am wärmsten Ring (SKF)",
+      "wert": 100,
+      "einheit": "°C"
+    },
+    {
+      "name": "Praktische Obergrenze zuverlässiger Nachschmierintervalle (SKF)",
+      "wert": "30 000",
+      "einheit": "h"
+    },
+    {
+      "name": "Lagerfaktor bf für Rillenkugellager / Schrägkugellager / Pendelkugellager (SKF Table 1)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Drehzahlgrenze n·dm Rillenkugellager (bf = 1, C/P >= 15 / ≈ 8 / ≈ 4, SKF Table 1)",
+      "wert": "500 000 / 400 000 / 300 000",
+      "einheit": "mm/min"
+    },
+    {
+      "name": "Drehzahlgrenze n·dm Zylinderrollenlager Loslager (bf = 1,5, C/P >= 15 / ≈ 8 / ≈ 4, SKF)",
+      "wert": "450 000 / 300 000 / 150 000",
+      "einheit": "mm/min"
+    },
+    {
+      "name": "Drehzahlgrenze n·dm Kegelrollenlager (bf = 2, C/P >= 15 / ≈ 8 / ≈ 4, SKF)",
+      "wert": "350 000 / 300 000 / 200 000",
+      "einheit": "mm/min"
+    },
+    {
+      "name": "Warnschwelle n·dm für Prüfung Schmierstoffeinfluss auf Temperatur (Anteil Grenzwert, SKF)",
+      "wert": 70,
+      "einheit": "%"
+    },
+    {
+      "name": "Kontinuierliche Schmierung empfohlen bei starker Verschmutzung (Kugellager / Rollenlager, SKF)",
+      "wert": "< 150 000 / < 75 000",
+      "einheit": "mm/min"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "Lithiumseifenfett"
+    ],
+    "verfahren": [
+      "Wälzlagermontage",
+      "Instandhaltung",
+      "Schmierungsauslegung"
+    ],
+    "feature": [
+      "Fettschmierung",
+      "Wälzlager",
+      "Schmierbohrung",
+      "Lagergehäuse"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.4 Lubrication, S. 111–115 (tf, Diagram 2, Table 1 Bearing factors and recommended ndm limits, Initial fill, Gp, Table 2 Relubrication interval adjustments)",
+      "zitat": "– replenishment quantity: Gp = 0,005 D B",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.4 Lubrication, S. 112–113",
+      "zitat": "– initial fill: 40% of the free volume in the",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.4 Lubrication, S. 112 (Drehzahlgrenze 70 %-Schwelle)",
+      "zitat": "When the speed factor ndm exceeds 70% of the recommended limits (table 1), check the influence of the selected lubricant on the operating temperature and speed.",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/schmierung/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Fettschmierung (Füllmenge Lagerfreiraum und Gehäuse, Nachschmierfrist)",
+      "zitat": "Als Faustregel für die meisten Anwendungen gilt, dass Lager zu 30 % bis 40 % des Lagerfreiraums bzw. das Gehäuse zu 30 % bis 60 % befüllt sein sollten.",
+      "abgerufen": "2026-11-28"
+    }
+  ],
+  "begruendung": "Schmierfett altert thermisch, mechanisch (Scherung durch Überrollung und Walkarbeit) und durch Ölabscheidung. Eine Überfüllung des Lagers bzw. Gehäuses verhindert das Ausweichen verdrängten Fettes, steigert die Walkverluste und führt beim Einlauf oder Dauerbetrieb zu Überhitzung, Fetterweichung und Auslaufen. Mit steigendem Drehzahlkennwert n·dm·bf und steigender Last (kleineres C/P) verkürzt sich die Fettgebrauchsdauer; ab den Grenzwerten der Table 1 werden Nachschmierintervalle technisch unpraktikabel oder eine Ölschmierung (Kühlung, Schmutzabtransport) erforderlich.",
+  "ausnahmen": "Abweichung zwischen Quellen bei der Erstbefüllung des Lagers: SKF empfiehlt für Stehlager-/Kundengehäuse (beiderseitiger Freiraum jeweils ≈ Lagerfreiraum V), das Lager selbst komplett zu füllen und den Gehäusefreiraum je nach Nachschmierort auf 40 % (seitlich) bzw. 20 % (mittig) zu begrenzen, während NTN als allgemeine Faustregel 30–40 % des Lagerfreiraums und 30–60 % des Gehäuses angibt (bei hohen Drehzahlen reduziert). Für vollrollige Lager ohne Käfig ist der tf-Wert aus SKF Diagramm 2 durch 10 zu teilen; für fluorierte Fette gilt zur Massenumrechnung ein Faktor von ca. 2 statt 0,9 g/cm³. Bei starker Verschmutzung, hohen Vibrationen oder vertikaler Welle sind die Intervalle deutlich zu reduzieren; bei nachzuschmierenden Gehäusen muss Altfett über Dichtungen oder eine Auslassbohrung (ohne verstopfende Rohrleitung) austreten können.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    }
+  ]
+}

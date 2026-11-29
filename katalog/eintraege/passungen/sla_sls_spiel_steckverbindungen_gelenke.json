@@ -1,0 +1,137 @@
+{
+  "id": "sla_sls_spiel_steckverbindungen_gelenke",
+  "aussage": "Als Ergänzung zu beweglichen FDM-Spalten (0,30–0,40 mm) gelten nach den Hubs-Konstruktionsrichtlinien für SLA und SLS verfahrensspezifische Spaltmaße: Bei SLA (Photopolymer) werden 0,5 mm für bewegliche Teile (Print-in-Place), 0,2 mm für Montage- und Steckverbindungen (Assembly / Interlocking Joints) sowie 0,1 mm für leichte Press-/Steckpassungen (Push/Snug Fit) empfohlen; für Schnappverbindungen (Snap-Fits) nennt Hubs sowohl für SLA als auch für SLS 0,3 mm Nennspiel. Bei SLS (PA12-Pulverbett) unterscheiden sich die zwei Hubs-Quellen leicht: Der detaillierte SLS-Leitfaden empfiehlt 0,3 mm Lagerspiel für laufende Achsen (und 2 mm Ringspalt zur Welle für Entpulverung sowie Entpulverungsbohrungen >= 3,5 mm) und bei integrierten Kugelgelenken 0,2 mm zwischen Kugel und Tasche bzw. 0,3 mm an allen übrigen Spalten, sowie 0,2 mm für Interlocking-Steckverbindungen; die SLS-Übersichtstabelle nennt dagegen pauschal 0,5 mm für bewegliche Teile und 0,4 mm als Montagespiel.",
+  "werte": [
+    {
+      "name": "Spiel bewegliche Teile SLA (Hubs KB)",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Spiel Montage- und Steckverbindungen (Assembly / Interlocking) SLA (Hubs KB)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Spiel Steck-/Presssitz (Push / Snug Fit) SLA (Hubs KB)",
+      "wert": 0.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Nennspiel Schnappverbindungen (Snap-Fits) SLA, SLS und MJF (Hubs KB)",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Lagerspiel laufende Achsen SLS (Hubs SLS KB)",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Spalt Kugel zu Tasche bei integriertem Kugelgelenk SLS (Hubs SLS KB)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Spalt für Entpulverung zwischen laufender Welle und Durchgangsbohrung SLS (Hubs SLS KB)",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestdurchmesser Entpulverungsöffnung SLS (Hubs SLS KB)",
+      "wert": 3.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Spiel bewegliche Teile SLS (Hubs SLS-Übersichtstabelle, Abweichung zu 0,3 mm im KB-Artikel)",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Montagespiel SLS (Hubs SLS-Übersichtstabelle)",
+      "wert": 0.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranz Steckverbindungen (Interlocking Joints) SLS (Hubs KB)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Filmscharnier-Dicke SLS (Hubs SLS KB, Länge >= 5 mm)",
+      "bereich": [0.3, 0.8],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestbreite Schnapphaken-Arm (Cantilever Snap-Fit)",
+      "wert": 5,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "PA12",
+      "Polyamid",
+      "Photopolymer",
+      "Tough Resin"
+    ],
+    "verfahren": [
+      "SLA-Druck",
+      "SLS-Druck",
+      "3D-Druck"
+    ],
+    "feature": [
+      "Gelenk",
+      "Scharnier",
+      "Steckverbindung",
+      "Schnappverbindung",
+      "Spaltmaß",
+      "Print-in-Place"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.hubs.com/knowledge-base/how-design-parts-sla-3d-printing/",
+      "stelle": "Abschnitt Connections",
+      "zitat": "Use 0.5mm clearance between moving parts. Use 0.2mm clearance for assembly connections. Use 0.1mm clearance to give a push or snug fit.",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://www.hubs.com/knowledge-base/how-design-parts-sls-3d-printing/",
+      "stelle": "Abschnitt Common design applications (Axles, Integrated hinges, Living hinges)",
+      "zitat": "For running axles, a bearing surface clearance of 0.3mm is recommended. It is important to remember that powder must be removed after the printing process to ensure a smooth running shaft. Wherever possible, include escape holes (of a minimum 3.5mm in diameter). Between the running shaft axle and clearance shaft hole, 2mm is recommended to allow for powder removal.",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://www.hubs.com/3d-printing/sls/",
+      "stelle": "Tabelle Design guidelines for SLS",
+      "zitat": "Moving parts 0.5 mm (0.020 in) Assembly clearance 0.4 mm (0.016 in)",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://www.hubs.com/knowledge-base/how-design-interlocking-joints-fastening-3d-printed-parts/",
+      "stelle": "Abschnitt Interlocking joints accuracy",
+      "zitat": "When interlocking joints are manufactured in injection molding, a tolerance of 0.1mm is applied. For 3D printing, tolerances vary between technologies as summarized in the table below. Process Interlocking parts tolerances FDM 0.5 mm SLA 0.2 mm SLS 0.2 mm Material Jetting 0.1 mm",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://www.hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing/",
+      "stelle": "Abschnitt What are the right tolerances for snap-fit joints? und Best practices",
+      "zitat": "We recommend these nominal clearances: FDM (fused deposition modeling): 0.5mm SLA (stereolithography), SLS (selective laser sintering) and MJF: 0.3mm",
+      "abgerufen": "2026-11-28"
+    }
+  ],
+  "begruendung": "Bei SLA-Harzen begrenzen optische Durchhärtung (Light Bleed) und Kapillareffekte von nicht ausgehärtetem Harz den Mindestspalt: Zu enge Spalte (< 0,5 mm bei beweglichen Teilen) härten während des Drucks oder beim Nachbelichten zusammen, während getrennte Steckteile nach gründlichem Auswaschen (IPA) enger toleriert werden können (0,1–0,2 mm). Im SLS-Pulverbett sintert Wärmeleitung benachbarte Pulverpartikel an; zugleich muss ungesintertes PA12-Pulver aus Hohlräumen und Lagerspalten ausgeblasen werden können, weshalb laufende Achsen Entpulverungsöffnungen (>= 3,5 mm) und bei abgedeckten Abschnitten größere Ringspalte (2 mm) brauchen. Für Schnapp- und Steckverbindungen eignet sich SLS-PA12 durch seine hohe Bruchdehnung und Ermüdungsfestigkeit deutlich besser als Standard-SLA-Harze, die spröde zum Bruch neigen.",
+  "ausnahmen": "Abweichung innerhalb der Hubs-Dokumentation für SLS: Die Übersichtsseite hubs.com/3d-printing/sls/ gibt pauschal 0,5 mm für bewegliche Teile und 0,4 mm als Montagespiel an, während der Fachartikel how-design-parts-sls-3d-printing/ für laufende Achsen und Restspalte in integrierten Kugelgelenken 0,3 mm (Kugel-Tasche 0,2 mm) sowie how-design-interlocking-joints-fastening-3d-printed-parts/ für Steckverbindungen 0,2 mm und how-design-snap-fit-joints-3d-printing/ für Schnappverbindungen 0,3 mm nennt. Für Schnappverbindungen in SLA sind zähe/funktionale Harze (Tough/Durable Resin) statt Standardharz erforderlich; bei SLA-Bauteilen mit Hohlräumen müssen Ablaufbohrungen (>= 3,5 mm nach KB bzw. 4,0 mm nach SLA-Übersichtsseite) gegen eingeschlossenes Harz vorgesehen werden. SLS-Filmscharniere (0,3–0,8 mm Dicke, >= 5 mm Länge) werden nach dem Druck durch kurzes Erhitzen in kochendem Wasser und mehrfaches Biegen getempert.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "fdm_mindestspalt_beweglich"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = "0.43.0"
+VERSION = "0.52.0"
 BASE_URL = f"https://github.com/tangency-labs/solidcraft/releases/download/v{VERSION}/"
 
 if sys.platform == "win32" and os.environ.get("LOCALAPPDATA"):
@@ -27,15 +27,15 @@ else:
 # Release assets per (system, machine), SHA256 from the GitHub release.
 ASSETS = {
     ("linux", "x86_64"): (f"solidcraft-{VERSION}-linux-x86_64.tar.gz",
-                          "21eff6ddadc8b5b897e3eae3624a46de38ef33eb66dca364d486a4c61c33c815"),
+                          "6e475f71778709a954609146ed6ad64045c77ca89124a1e5f28ff0181d11f495"),
     ("linux", "aarch64"): (f"solidcraft-{VERSION}-linux-aarch64.tar.gz",
-                           "4d85e85164ce71c16239093245936f8ee529c172c98788986dabc5569d3192b4"),
+                           "8d17d00162e5397acaabe21de6917b5cc6e8cbcb105d33b2402aaaff178d27f3"),
     ("windows", "x86_64"): (f"solidcraft-{VERSION}-windows-x64-portable.zip",
-                            "ab86d3a146c9d4cf3962c980edc3e3bf52ddb9e55f2d6d1cddeeed0a0b914a6d"),
+                            "f994c8b452f05cfb56569765ef3074c953f01b21260301d7944c1ca995ba04da"),
     ("windows", "aarch64"): (f"solidcraft-{VERSION}-windows-arm64-portable.zip",
-                             "7325f2cb1a799336ec0ef7aa66e46476f3c7977dc06a7429912d39bdca31cd36"),
+                             "196db443af358bfbba4e0d0cf309f4b4cd6521e9f452409e99aa1eb57b5cabbe"),
     ("darwin", "universal"): (f"solidcraft-cli-{VERSION}-macos-universal.zip",
-                              "0633d662f3b410da90616d6c7e412f6d799693164541abea82c8d53802ad1d0a"),
+                              "0072c87c87d6358d246c731ad114860d1529199c925e31268f3b0da6709a25ad"),
 }
 
 MACHINES = {"amd64": "x86_64", "x64": "x86_64", "x86_64": "x86_64", "arm64": "aarch64", "aarch64": "aarch64"}

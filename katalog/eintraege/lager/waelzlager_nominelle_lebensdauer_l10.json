@@ -1,0 +1,187 @@
+{
+  "id": "waelzlager_nominelle_lebensdauer_l10",
+  "aussage": "Die nominelle Lebensdauer L10 nach ISO 281 gibt die Ermüdungslebensdauer in Millionen Umdrehungen an, die mindestens 90 % einer großen Gruppe baugleicher Wälzlager unter gleichen Betriebsbedingungen erreichen: L10 = (C / P)^p mit dem Lebensdauerexponenten p = 3 für Kugellager (Punktkontakt) und p = 10/3 für Rollenlager (Linienkontakt). Bei konstanter Drehzahl n [min⁻¹] folgt die nominelle Lebensdauer in Betriebsstunden zu L10h = (10⁶ / (60 · n)) · L10 = (16 666,6 / n) · (C / P)^p, wobei die dynamisch äquivalente Belastung P = X · Fr + Y · Fa (oder P = Fr für Fa/Fr <= e) aus Radialkraft Fr, Axialkraft Fa und Katalogfaktoren X, Y berechnet wird. Für reale Einflüsse (Zuverlässigkeit abweichend von 90 %, Schmierung κ = ν/ν1, Verschmutzung ηc bzw. ec und Ermüdungsgrenze Pu bzw. Cu) dient die erweiterte modifizierte Lebensdauer Lnm = a1 · aSKF · L10 (SKF) bzw. Lnm = a1 · aISO · L10 (NTN). Beispielrechnungen aus Herstellerunterlagen: (1) NTN Rillenkugellager 6206C3 (Cr = 21,6 kN, Pr = 2 kN, n = 2000 min⁻¹) ergibt L10 = (21,6/2)³ = 1 259,71 × 10⁶ Umdr. bzw. L10h = 10 497,6 h (modifiziert mit aISO ≈ 8: L10mh = 83 981 h); (2) SKF Pendelrollenlager 22328 (C = 1 357 kN, P = 186 kN, C/P = 7,3, n = 756 min⁻¹, p = 10/3, aSKF = 1,3) ergibt L10mh = 21 500 h; (3) SKF Rillenkugellager 6207-2RSH (C = 27 kN, P = 0,55 kN, C/P = 49, n = 2 450 min⁻¹) ergibt L10h = 804 800 h.",
+  "werte": [
+    {
+      "name": "Überlebenswahrscheinlichkeit nominelle Lebensdauer L10",
+      "wert": 90,
+      "einheit": "%"
+    },
+    {
+      "name": "Lebensdauerexponent p für Kugellager",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerexponent p für Rollenlager",
+      "wert": "10/3",
+      "einheit": ""
+    },
+    {
+      "name": "Zuverlässigkeitsbeiwert a1 für 90 % (L10)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Zuverlässigkeitsbeiwert a1 für 95 % (L5, SKF / ISO 281:2007)",
+      "wert": 0.64,
+      "einheit": ""
+    },
+    {
+      "name": "Zuverlässigkeitsbeiwert a1 für 95 % (L5, NTN)",
+      "wert": 0.62,
+      "einheit": ""
+    },
+    {
+      "name": "Zuverlässigkeitsbeiwert a1 für 99 % (L1, SKF / ISO 281:2007)",
+      "wert": 0.25,
+      "einheit": ""
+    },
+    {
+      "name": "Zuverlässigkeitsbeiwert a1 für 99 % (L1, NTN)",
+      "wert": 0.21,
+      "einheit": ""
+    },
+    {
+      "name": "Obergrenze Lebensdauerbeiwert aISO (NTN)",
+      "wert": 50,
+      "einheit": ""
+    },
+    {
+      "name": "Kappungsgrenze Viskositätsverhältnis κ für aISO (NTN)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Untergrenze Gültigkeit Viskositätsverhältnis κ für aISO (NTN)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Beispiel NTN 6206C3: dynamische Tragzahl Cr",
+      "wert": 21.6,
+      "einheit": "kN"
+    },
+    {
+      "name": "Beispiel NTN 6206C3: äquivalente Belastung Pr",
+      "wert": 2,
+      "einheit": "kN"
+    },
+    {
+      "name": "Beispiel NTN 6206C3: Drehzahl n",
+      "wert": 2000,
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Beispiel NTN 6206C3: nominelle Lebensdauer L10",
+      "wert": "1 259,71 × 10^6",
+      "einheit": "Umdrehungen"
+    },
+    {
+      "name": "Beispiel NTN 6206C3: nominelle Lebensdauer L10h",
+      "wert": "10 497,6",
+      "einheit": "h"
+    },
+    {
+      "name": "Beispiel SKF 22328 CCJA: äquivalente Belastung P (C = 1 357 kN, C/P = 7,3)",
+      "wert": 186,
+      "einheit": "kN"
+    },
+    {
+      "name": "Beispiel SKF 22328 CCJA: Lastverhältnis C/P",
+      "wert": 7.3,
+      "einheit": ""
+    },
+    {
+      "name": "Beispiel SKF 22328 CCJA: Drehzahl n",
+      "wert": 756,
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Beispiel SKF 22328 CCJA: Lebensdauerbeiwert aSKF",
+      "wert": 1.3,
+      "einheit": ""
+    },
+    {
+      "name": "Beispiel SKF 22328 CCJA: modifizierte Lebensdauer L10mh",
+      "wert": "21 500",
+      "einheit": "h"
+    },
+    {
+      "name": "Beispiel SKF 6207-2RSH: dynamische Tragzahl C",
+      "wert": 27,
+      "einheit": "kN"
+    },
+    {
+      "name": "Beispiel SKF 6207-2RSH: äquivalente Belastung P",
+      "wert": 0.55,
+      "einheit": "kN"
+    },
+    {
+      "name": "Beispiel SKF 6207-2RSH: Lastverhältnis C/P",
+      "wert": 49,
+      "einheit": ""
+    },
+    {
+      "name": "Beispiel SKF 6207-2RSH: nominelle Lebensdauer L10h (n = 2 450 min^-1)",
+      "wert": "804 800",
+      "einheit": "h"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "100Cr6"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Rillenkugellager",
+      "Rollenlager",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [
+      "6206C3",
+      "6207-2RSH",
+      "22328"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.3 Bearing size, S. 88–92 (Basic rating life, SKF rating life, Table 3 a1) sowie Chapter C.1/C.2 S. 217–218, 223 und Produktseite 274 (6207-2RSH)",
+      "zitat": "The basic rating life, L10, is the fatigue life that",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter C.2 Rope sheave, S. 223 (6207-2RSH Beispielrechnung)",
+      "zitat": "The basic rating life L10h = 804 800 h.",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Die nominelle Lebensdauer L10, Formel 1–3, Beispielrechnung 6206C3 und Tabelle Zuverlässigkeitsbeiwert a1",
+      "zitat": "Demnach besitzt der Lebensdauerexponent bei Kugellagern einen Wert von p = 3, während dieser bei Rollenlagern p = 10/3 beträgt.",
+      "abgerufen": "2026-11-28"
+    }
+  ],
+  "begruendung": "Wälzlager unterliegen bei zyklischer Überrollung einer Hertzschen Druck- und Schubwechselbeanspruchung unter der Laufbahnoberfläche, die statistisch zu Werkstoffermüdung (Pitting) führt. Da reale Werkstoff- und Fertigungsstreuungen eine deterministische Vorhersage ausschließen, definiert ISO 281 mit L10 das 90-%-Überlebensquantil in Millionen Umdrehungen. Wegen der Punkt- gegenüber Linienpressung skaliert die Ermüdungslebensdauer mit dem Exponenten p = 3 bei Kugellagern (Halbierung der Last verachtfacht L10) und p = 10/3 bei Rollenlagern. Die erweiterte Gleichung Lnm = a1 · aSKF · L10 berücksichtigt zusätzlich geforderte höhere Zuverlässigkeiten sowie Schmierfilmdicke (κ = ν/ν1), Sauberkeit und die Dauerfestigkeitsgrenze des Stahls.",
+  "ausnahmen": "Abweichung zwischen Quellen beim Zuverlässigkeitsbeiwert a1: SKF (Table 3, S. 90, aktualisierte ISO 281:2007) nennt für 95 / 96 / 97 / 98 / 99 % Zuverlässigkeit die Werte a1 = 0,64 / 0,55 / 0,47 / 0,37 / 0,25, während NTN Wälzlagerwissen (ältere ISO-281-Tabellierung) für dieselben Zuverlässigkeiten a1 = 0,62 / 0,53 / 0,44 / 0,33 / 0,21 angibt. Die nominelle Lebensdauer L10 erfasst ausschließlich Ermüdung unter idealisierten Standardbedingungen; Mangelschmierung, Verschmutzung, falsche Lagerluft oder Unterschreitung der Mindestbelastung (Gleiten statt Abrollen) sowie Versagen von Fett oder Dichtungen können zu deutlich früheren Ausfällen führen. Bei schwankenden Lastkollektiven ist nach Miner über Zeit-/Umdrehungsanteile Ui zu mitteln (L10m = 1 / Σ(Ui/L10mi)).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din625_rillenkugellager_hauptabmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    }
+  ]
+}

@@ -134,6 +134,12 @@
           "milestone": "v0.1"
         },
         {
+          "status": "next",
+          "title": "Moves to SolidCraft 0.52",
+          "text": "Mechvane follows SolidCraft to 0.52, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface and point classification that SolidCraft added since 0.43.",
+          "milestone": "v0.2"
+        },
+        {
           "status": "done",
           "title": "Keeps pace with SolidCraft",
           "text": "A weekly check lists new SolidCraft releases, new commands and fixed upstream issues, and shows which of them Mechvane already offers.",

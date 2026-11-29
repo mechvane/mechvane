@@ -1217,6 +1217,50 @@ def design_rule_checks(ws):
        f"holes={err_holes} thread_depth={err_td} warnings={len(captured)} bodies={len(after_err['bodies'])}")
     ws.close("rule_probe_err")
 
+    # 13. Populated redo stack survives design_rules.check with probing cuts (#227)
+    ref_dir = Path(__file__).resolve().parents[1] / "reference"
+    without_rev = lambda s: {k: v for k, v in s.items() if k != "revision"}
+    for part in ("gehaeuse", "rohrhalter"):
+        cmds = json.loads((ref_dir / f"{part}.build.json").read_text(encoding="utf-8"))["commands"]
+        doc_redo = ws.new(PART, f"rule_redo_{part}")
+        try:
+            doc_redo.session.batch(cmds)
+            full_state = doc_redo.session.tool("inspect_design", {})
+            doc_redo.session.cmd("edit.undo", {})
+            before_redo = doc_redo.session.tool("inspect_design", {})
+
+            probe_cuts = 0
+            orig_redo_cmd = doc_redo.session.cmd
+
+            def _count_probes(command, *args, _orig=orig_redo_cmd, **kwargs):
+                nonlocal probe_cuts
+                if command == "solid.sphere":
+                    probe_cuts += 1
+                return _orig(command, *args, **kwargs)
+
+            doc_redo.session.cmd = _count_probes
+            try:
+                design_rules.check(doc_redo.session, profile="fdm_0.4")
+            finally:
+                doc_redo.session.cmd = orig_redo_cmd
+
+            after_redo_chk = doc_redo.session.tool("inspect_design", {})
+            doc_redo.session.cmd("edit.redo", {})
+            restored = doc_redo.session.tool("inspect_design", {})
+            ok(f"design rules: populated redo stack survives check with probe cuts ({part})",
+               probe_cuts > 0
+               and before_redo["redo"] >= 1
+               and after_redo_chk["undo"] == before_redo["undo"]
+               and after_redo_chk["redo"] == before_redo["redo"]
+               and after_redo_chk["timeline"] == before_redo["timeline"]
+               and after_redo_chk["marker"] == before_redo["marker"]
+               and without_rev(restored) == without_rev(full_state),
+               f"probes={probe_cuts} before=({before_redo['undo']},{before_redo['redo']},{before_redo['marker']}) "
+               f"after=({after_redo_chk['undo']},{after_redo_chk['redo']},{after_redo_chk['marker']}) "
+               f"restored_match={without_rev(restored) == without_rev(full_state)}")
+        finally:
+            ws.close(f"rule_redo_{part}")
+
 
 def finding_source_checks(ws):
     """#120: findings of rules with a knowledge catalog entry carry its source, others carry none."""
@@ -2670,6 +2714,20 @@ def concentric_hole_checks(ws):
         tri_err = str(e)
     ok("design intent: face without parallel or circular edges explains both choices",
        tri_err == "the middle of this face needs two opposite straight edges or a circular edge", str(tri_err))
+    ws.close(doc.name)
+
+    # Third case: D-shaped top face (half cylinder), its only circular edge is an open arc (sketch curve a1 in every version)
+    doc = ws.new(PART, "intent_dface")
+    s = doc.session
+    s.cmd("solid.cylinder", {"base": [0, 0, 0], "diameter": 20, "height": 10, "operation": "new", "body_name": "D"})
+    s.cmd("solid.box", {"corner": [-20, -20, -1], "length": 40, "width": 20, "height": 12, "operation": "cut", "name": "Half"})
+    cmds = centred_hole_commands(doc, {"centre": True, "position": [3, 4, 10], "direction": [0, 0, -1],
+                                       "diameter": 4, "depth": 5})
+    modeling.run_commands(doc, cmds)
+    cyls = [f["cylinder"] for f in s.tool("body_topology", {"body": "D"})["faces"] if f.get("cylinder")]
+    c_new = [c for c in cyls if abs(c["radius"] - 2.0) < 1e-4]
+    ok("design intent: hole on a D-shaped face is concentric to its arc edge",
+       bool(c_new) and abs(c_new[0]["origin"][0]) < 1e-5 and abs(c_new[0]["origin"][1]) < 1e-5, str(c_new[:1]))
     ws.close(doc.name)
 
 
@@ -4751,10 +4809,14 @@ def argon_review_findings_5_8_checks(ws):
                                             "name": "Block", "body_name": "Block8"}},
         {"command": "solid.hole", "params": {"position": [20, 20, 50], "direction": [0, 0, -1],
                                              "diameter": 5.0, "depth": 10, "name": "HoleTop"}},
-        {"command": "solid.thread", "params": {"face": [22.5, 20, 45], "designation": "M6x1", "name": "ThreadTop"}},
+        # explicit length: SolidCraft 0.52 runs a default ("full") thread of a blind hole on through the solid to a coaxial
+        # hole (upstream ticket T-3278, regression from #23507); drop the lengths once that is fixed
+        {"command": "solid.thread", "params": {"face": [22.5, 20, 45], "designation": "M6x1", "length": 10,
+                                               "name": "ThreadTop"}},
         {"command": "solid.hole", "params": {"position": [20, 20, 0], "direction": [0, 0, 1],
                                              "diameter": 5.0, "depth": 16, "name": "HoleBottom"}},
-        {"command": "solid.thread", "params": {"face": [22.5, 20, 8], "designation": "M6x1", "name": "ThreadBottom"}},
+        {"command": "solid.thread", "params": {"face": [22.5, 20, 8], "designation": "M6x1", "length": 16,
+                                               "name": "ThreadBottom"}},
     ])
     res8 = design_rules.check(blk8.session)
     th_findings = res8["rules"]["thread_depth"]["findings"]
@@ -5345,6 +5407,8 @@ def cli_check_checks(tmp):
     root.mkdir(parents=True)
     ref_build = Path(__file__).resolve().parents[1] / "reference" / "fehlerplatte.build.json"
     commands = json.loads(ref_build.read_text(encoding="utf-8"))["commands"]
+    flansch_build = Path(__file__).resolve().parents[1] / "reference" / "flansch.build.json"
+    flansch_commands = json.loads(flansch_build.read_text(encoding="utf-8"))["commands"]
 
     w = Workspace(root)
     orig_ws = server.ws
@@ -5355,6 +5419,11 @@ def cli_check_checks(tmp):
         plate.save()
         expected_default = server.check_design("fehlerplatte")
         expected_cnc_steel = server.check_design("fehlerplatte", profile="cnc_alu", material="steel")
+
+        flansch = w.new(PART, "flansch")
+        flansch.session.batch(flansch_commands)
+        flansch.save()
+        expected_flansch = server.check_design("flansch")
 
         ok_part = w.new(PART, "ok_plate")
         ok_part.session.cmd("solid.box", {"length": 40, "width": 30, "height": 10, "corner": [0, 0, 0], "name": "Box"})
@@ -5371,6 +5440,7 @@ def cli_check_checks(tmp):
         w.close_all()
 
     plate_path = root / "fehlerplatte.solidcraft"
+    flansch_path = root / "flansch.solidcraft"
     ok_path = root / "ok_plate.solidcraft"
     warn_path = root / "warn_plate.solidcraft"
     asm_path = root / "asm_check.solidcraft"
@@ -5505,6 +5575,76 @@ def cli_check_checks(tmp):
        and parsed_win.get("checks") == expected_default.get("checks")
        and not mutating,
        f"rc={rc_win} err={err_win!r} mutating={mutating} cmds={seen_cmds}")
+
+    # 8. --short on fehlerplatte: one line per rule (status, value, threshold), verdict last, no source/quote, exit 1
+    rc_short, out_short, err_short = run_cli(["check", str(plate_path), "--short"])
+    short_lines = [ln for ln in out_short.splitlines() if ln.strip()]
+    rule_lines = short_lines[:-1]
+    wall_line = next((ln for ln in rule_lines if "min_wall_thickness" in ln), "")
+    edge_line = next((ln for ln in rule_lines if "hole_edge_distance" in ln), "")
+    ok("cli check: --short on fehlerplatte gives one line per rule then verdict, exit 1",
+       rc_short == 1 and not err_short
+       and len(short_lines) == 3
+       and short_lines[-1] == expected_default["summary"]
+       and sum("min_wall_thickness" in ln for ln in rule_lines) == 1
+       and sum("hole_edge_distance" in ln for ln in rule_lines) == 1
+       and "FAIL" in wall_line and "0.8" in wall_line and "1.2" in wall_line
+       and "FAIL" in edge_line and "6.0" in edge_line and "12.0" in edge_line
+       and "source:" not in out_short and "quote:" not in out_short,
+       f"rc={rc_short} err={err_short!r} out={out_short!r}")
+
+    # 9. --short on flansch (4 holes collapsed to 1 line/rule), ok/warn parts, --json unchanged
+    rc_fl, out_fl, err_fl = run_cli(["check", str(flansch_path), "--short"])
+    fl_lines = [ln for ln in out_fl.splitlines() if ln.strip()]
+    fl_wall = next((ln for ln in fl_lines if "min_wall_thickness" in ln), "")
+    fl_edge = next((ln for ln in fl_lines if "hole_edge_distance" in ln), "")
+    rc_ok_s, out_ok_s, err_ok_s = run_cli(["check", str(ok_path), "--short"])
+    rc_warn_s, out_warn_s, err_warn_s = run_cli(["check", str(warn_path), "--short"])
+    rc_js_s, out_js_s, err_js_s = run_cli(["check", str(plate_path), "--json", "--short"])
+    ok("cli check: --short on flansch collapses multi-hole findings, keeps ok/warn exit 0 and --json unchanged",
+       rc_fl == 0 and not err_fl
+       and len(fl_lines) == 3
+       and fl_lines[-1] == expected_flansch["summary"]
+       and out_fl.count("min_wall_thickness") == 1
+       and out_fl.count("hole_edge_distance") == 1
+       and "OK" in fl_wall and "1.2" in fl_wall
+       and "OK" in fl_edge and "9.9" in fl_edge
+       and "source:" not in out_fl and "quote:" not in out_fl
+       and rc_ok_s == 0 and not err_ok_s and "OK" in out_ok_s
+       and rc_warn_s == 0 and not err_warn_s and "WARN" in out_warn_s
+       and rc_js_s == 1 and not err_js_s and out_js_s == out_json,
+       f"fl=({rc_fl}, {err_fl!r}, {out_fl!r}) ok=({rc_ok_s}, {out_ok_s!r}) warn=({rc_warn_s}, {out_warn_s!r})")
+
+    # 10. --short edge cases: upper-bound multi-finding picks worst value; no-value finding keeps one line
+    synth_res = {
+        "verdict": "warn",
+        "summary": "Design check (cnc_alu): WARN - warnings in: horizontal_hole, undercut",
+        "rules": {
+            "horizontal_hole": {
+                "status": "warn",
+                "findings": [
+                    {"status": "warn", "value": 6.6, "threshold": 6.0, "message": "small"},
+                    {"status": "warn", "value": 11.0, "threshold": 6.0, "message": "large"},
+                ],
+            },
+            "undercut": {
+                "status": "warn",
+                "findings": [
+                    {"status": "warn", "message": "Possible undercut on face F1"},
+                ],
+            },
+        },
+        "checks": [],
+    }
+    synth_short = cli._format_check_text(synth_res, short=True)
+    synth_lines = [ln for ln in synth_short.splitlines() if ln.strip()]
+    ok("cli check: --short handles upper-bound findings and findings without value/threshold",
+       len(synth_lines) == 3
+       and "horizontal_hole" in synth_lines[0] and "WARN" in synth_lines[0]
+       and "11.0" in synth_lines[0] and "6.0" in synth_lines[0]
+       and "undercut" in synth_lines[1] and "WARN" in synth_lines[1] and "Possible undercut" in synth_lines[1]
+       and synth_lines[-1] == synth_res["summary"],
+       f"synth_short={synth_short!r}")
 
 
 def documents_reload_checks(tmp):
@@ -5755,6 +5895,13 @@ def gltf_export_check(tmp):
         data = json.loads((folder / "box.gltf").read_text())
         acc = data["accessors"][data["meshes"][0]["primitives"][0]["attributes"]["POSITION"]]
         mat = data["materials"][0]["pbrMetallicRoughness"]
+        nrm = data["accessors"][data["meshes"][0]["primitives"][0]["attributes"]["NORMAL"]]
+        # every vertex normal of a box is one of the six axis directions (a normal averaged over faces would not be)
+        import base64, struct
+        blob = base64.b64decode(data["buffers"][0]["uri"].split(",", 1)[1])
+        view = data["bufferViews"][nrm["bufferView"]]
+        vals = struct.unpack_from("<%df" % (nrm["count"] * 3), blob, view["byteOffset"])
+        axis_parallel = all(max(abs(vals[i]), abs(vals[i + 1]), abs(vals[i + 2])) > 0.9999 for i in range(0, len(vals), 3))
         d.session.cmd("appearance.assign", {"faces": [[10, 5, 5]], "body": "Body1", "color": "#c9d4e0"})
         r2 = gltf_export.export_gltf(d, folder / "box2.gltf")
         ok("gltf: a face with its own appearance becomes its own primitive and material",
@@ -5763,7 +5910,9 @@ def gltf_export_check(tmp):
         ok("gltf: body in metres with Y up, brass as metal with its colour, normals per face",
            r["bodies"] == 1 and [round(x, 4) for x in acc["max"]] == [0.02, 0.005, 0.0] and acc["min"][2] == -0.01
            and mat["metallicFactor"] == 1.0 and mat["baseColorFactor"][0] > mat["baseColorFactor"][2]
-           and acc["count"] == 24, f"{r} {acc} {mat}")
+           # one vertex set per face (never shared across faces, so normals are per face): at least 4 per box face; the
+           # mesher decides how many more (SolidCraft 0.43: exactly 24, 0.52 splits flat faces finer)
+           and acc["count"] >= 24 and nrm["count"] == acc["count"] and axis_parallel, f"{r} {acc} {mat}")
     finally:
         w.close_all()
 
@@ -6600,10 +6749,11 @@ def sc_locate_checks(ws):
            and (chamfer_through_hole or (loc.get("obstacle", {}).get("foreign") is False and "also_near" not in loc)),
            f"{loc.get('text')}")
 
-        e = fails(doc, "solid.fillet", {"name": "R3", "edges": [[11, 8, 10]], "radius": 100 if chamfer_through_hole else 6})
+        # 1000 mm fails on every SolidCraft; 100 mm "works" on 0.52 and leaves a 0.8 mm³ sliver of the plate
+        e = fails(doc, "solid.fillet", {"name": "R3", "edges": [[11, 8, 10]], "radius": 1000 if chamfer_through_hole else 6})
         loc = modeling.error_place(e) or {}
         ok("sc_locate: a fillet larger than the hole rim it sits on names the radius of that edge"
-           " (SolidCraft 0.40 takes 6 mm, so it gets 100 mm there)",
+           " (SolidCraft 0.40 takes 6 mm, so it gets 1000 mm there)",
            "the edge between Plate (+z) and Hole1 (bore)" in loc.get("text", "") and "arc of radius 3 mm" in loc.get("text", "")
            and loc.get("features") == ["Plate", "Hole1"], f"{str(e)[:200]} {loc.get('text')}")
 

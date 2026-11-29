@@ -4,7 +4,7 @@ Mechvane ist die Maschinenbau-Schicht auf [SolidCraft](https://github.com/tangen
 
 ## 1. Voraussetzungen
 - **Python ≥ 3.11** (Windows: `python`, Linux: `python3`) und **MCP-fähiger Agent** (z. B. Claude Code)
-- **SolidCraft-App** in der Version **0.43.0** ([Release v0.43.0](https://github.com/tangency-labs/solidcraft/releases/tag/v0.43.0), Windows x64: `solidcraft-0.43.0-windows-x64-portable.zip` oder Installer `.msi`, Linux x86_64: [`solidcraft-0.43.0-linux-x86_64.tar.gz`](https://github.com/tangency-labs/solidcraft/releases/download/v0.43.0/solidcraft-0.43.0-linux-x86_64.tar.gz) (entpackt in den Ordner `solidcraft-0.43.0-linux-x86_64/`, die App ist `bin/solidcraft` darin) oder `.AppImage`). Nicht die neueste Version nehmen: Mechvane v0.1 ist auf 0.43.0 abgenommen, und SolidCraft ab 0.49 stürzt auf Windows mit Intel-Grafik beim Start ab (SolidCraft-Issue #22110, der Fix steckt noch in keinem stabilen Release).
+- **SolidCraft-App** in der Version **0.52.0** ([Release v0.52.0](https://github.com/tangency-labs/solidcraft/releases/tag/v0.52.0), Windows x64: `solidcraft-0.52.0-windows-x64-portable.zip` oder Installer `.msi`, Linux x86_64: [`solidcraft-0.52.0-linux-x86_64.tar.gz`](https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-0.52.0-linux-x86_64.tar.gz) (entpackt in den Ordner `solidcraft-0.52.0-linux-x86_64/`, die App ist `bin/solidcraft` darin) oder `.AppImage`). Auf Windows mit reiner Intel-Grafik stürzt `solidcraft-cli` (auch 0.52.0) beim Speichern im Intel-Vulkan-Treiber ab (SolidCraft #5589, T-3274); die App selbst startet seit 0.52 laut den Release-Notes auf Direct3D 12. Setze für eigene Aufrufe der Kommandozeile als Behelf die Benutzervariable `WGPU_BACKEND` auf `dx12`. Mechvane startet die SolidCraft-Kommandozeile auf Windows mit reiner Intel-Grafik selbst mit DirectX 12. Mechvane 0.1.x ist auf SolidCraft 0.43.0 abgenommen: Wer bei 0.1.x bleibt, bleibt auch bei 0.43.0 (App und Kommandozeile nicht mischen), wer die App 0.52.0 nutzt, aktualisiert Mechvane und führt `mechvane setup` erneut aus.
 
 ## 2. Installation in einer venv (`pip install mechvane`)
 Unter PowerShell steht `&` vor `$HOME`-Pfaden:
@@ -22,7 +22,7 @@ python3 -m venv ~/mechvane-venv
 ```
 
 ## 3. `mechvane setup`
-Lädt `solidcraft-cli` (**0.43.0**, rund 175 MB Download, entpackt rund 450 MB unter Linux) mit SHA256-Prüfung herunter. Das ist die Kommandozeile, mit der Mechvane ohne Fenster arbeitet. Die App aus Schritt 1 brauchst du für das Fenster. Beide gehören zu 0.43.0. Danach testet `mechvane setup` mit `solidcraft-cli --version`, ob die CLI startet (Cache: Windows `%LOCALAPPDATA%\mechvane` bzw. `~/.cache/mechvane`, Linux `~/.cache/mechvane` bzw. `$XDG_CACHE_HOME/mechvane`; Suchreihenfolge: `$SOLIDCRAFT_CLI` → Cache → `PATH`):
+Lädt `solidcraft-cli` (**0.52.0**, rund 240 MB Download, entpackt rund 640 MB unter Linux) mit SHA256-Prüfung herunter. Das ist die Kommandozeile, mit der Mechvane ohne Fenster arbeitet. Die App aus Schritt 1 brauchst du für das Fenster. Beide gehören zu 0.52.0. Danach testet `mechvane setup` mit `solidcraft-cli --version`, ob die CLI startet (Cache: Windows `%LOCALAPPDATA%\mechvane` bzw. `~/.cache/mechvane`, Linux `~/.cache/mechvane` bzw. `$XDG_CACHE_HOME/mechvane`; Suchreihenfolge: `$SOLIDCRAFT_CLI` → Cache → `PATH`):
 
 ```powershell
 # Windows (PowerShell) – Fallback: & $HOME\mechvane-venv\Scripts\python -m mechvane setup
@@ -74,7 +74,7 @@ Am Ende steht `Ready. Next: connect your agent (mechvane mcp) and the SolidCraft
 ## 6. Erster Test: einen Flansch bauen lassen
 1. SolidCraft mit leerem Design öffnen (**Let AI agents connect** aktiv) und Claude Code im Ordner mit `.mcp.json` starten:
    > Verbinde dich per `connect_window` mit dem offenen SolidCraft-Fenster und baue einen Flansch (Platte 60 × 60 × 8 mm auf XY, obere Kanten 1 mm gefast, 4 Bohrungen Ø 6,6 mm auf Lochkreis 45 mm, ohne weitere Bohrung; Sollvolumen etwa 27 590 mm³). Prüfe ihn mit `check_design`.
-2. Gegenprüfung im Terminal am offenen Fenster (Exit-Code `0`, alle Regeln `ok`; optional `--profile fdm_0.4` oder `cnc_alu`):
+2. Gegenprüfung im Terminal am offenen Fenster (Exit-Code `0`, alle Regeln `ok`; optional `--short` für eine Zeile je Regel sowie `--profile fdm_0.4` oder `cnc_alu`):
 
 ```powershell
 # Windows (PowerShell)

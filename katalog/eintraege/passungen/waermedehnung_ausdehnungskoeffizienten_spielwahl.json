@@ -1,0 +1,165 @@
+{
+  "id": "waermedehnung_ausdehnungskoeffizienten_spielwahl",
+  "aussage": "Maß- und Passungsangaben auf Zeichnungen gelten bei der Bezugstemperatur 20 °C (ISO 1). Bei abweichender Betriebstemperatur ΔT ändert sich die Länge nach ΔL = α · L₀ · ΔT und das Passungsspiel zwischen ungleichen Werkstoffen nach Δj = (α_Bohrung − α_Welle) · D · ΔT. Aluminium (α ≈ 23·10⁻⁶/K, legierungsabhängig 22,8–24,0·10⁻⁶/K bei 20–100 °C) dehnt sich rund doppelt so stark aus wie unlegierter/niedriglegierter Stahl (Rechenwert Eurocode 3: 12·10⁻⁶/K; ThyssenKrupp 20–100 °C: 11,1–11,5·10⁻⁶/K) und rund 1,4-fach stärker als austenitischer Edelstahl (16–16,5·10⁻⁶/K); Kunststoffe dehnen sich 5- bis 15-fach stärker als Stahl (technische Kunststoffe ca. 50–120·10⁻⁶/K, PEEK 40–45·10⁻⁶/K, PE/PP/PTFE 100–200·10⁻⁶/K). Bei einer Ø 50 H7/g6-Passung (Spiel 0,009–0,050 mm bei 20 °C) und ΔT = +80 K (100 °C) ändert sich das Spiel um 0,044 mm: Eine Stahlwelle im Al-Gehäuse verliert Presssitz bzw. weitet das Spiel auf 0,053–0,094 mm, während eine Al-Welle im Stahlgehäuse bis −0,035 mm klemmt.",
+  "werte": [
+    {
+      "name": "Bezugstemperatur Zeichnungsmaße (ISO 1)",
+      "wert": 20,
+      "einheit": "°C"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α unlegierter/niedriglegierter Stahl (Rechenwert Eurocode 3, Baouch)",
+      "wert": 12,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Baustahl S235JR / C45E / 42CrMo4 (20–100 °C, schweizer-fn)",
+      "wert": 11.1,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Einsatzstahl 16MnCr5 (20–100 °C, schweizer-fn)",
+      "wert": 11.5,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α austenitischer Edelstahl 1.4301 / 1.4404 (20–100 °C)",
+      "bereich": [16, 17],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α ferritischer Edelstahl 1.4016 (20–100 °C)",
+      "bereich": [10, 11],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Grauguss EN-GJL (20–100 °C)",
+      "bereich": [10, 12],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Aluminium und Knetlegierungen (Rechenwert Eurocode 9, Baouch)",
+      "wert": 23,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α EN AW-6060 / 6082 / 7075 (20–100 °C, schweizer-fn)",
+      "wert": 23.4,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Kupfer Cu-ETP (20–100 °C, schweizer-fn)",
+      "wert": 16.8,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Messing CuZn (20–100 °C)",
+      "bereich": [18, 21],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Bronze CuSn (20–100 °C)",
+      "bereich": [17, 19],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Titan / Ti-6Al-4V (20–100 °C)",
+      "bereich": [8.5, 9.5],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Invar Fe-Ni 36 %",
+      "wert": 1.5,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α technische Kunststoffe (PA, POM, PC, PMMA, ABS; Baouch)",
+      "bereich": [50, 120],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Standard-Polyolefine/Fluorpolymere PE, PP, PTFE (Baouch)",
+      "bereich": [100, 200],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Spieländerung Δj Ø 50 mm Aluminium/Stahl bei ΔT = 80 K (20 -> 100 °C)",
+      "wert": 0.044,
+      "einheit": "mm"
+    },
+    {
+      "name": "Resultierendes Spiel Ø 50 H7/g6 Aluminiumgehäuse + Stahlwelle bei 100 °C",
+      "bereich": [0.053, 0.094],
+      "einheit": "mm"
+    },
+    {
+      "name": "Resultierendes Spiel Ø 50 H7/g6 Stahlgehäuse + Aluminiumwelle bei 100 °C (negativ = Übermaß)",
+      "bereich": [-0.035, 0.006],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Gusseisen",
+      "Aluminium",
+      "Kupfer",
+      "Messing",
+      "Bronze",
+      "Titan",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Zerspanung",
+      "Montage",
+      "Passungsauslegung"
+    ],
+    "feature": [
+      "Wärmedehnung",
+      "Spielpassung",
+      "Presspassung",
+      "Mischbauweise",
+      "Lagersitz"
+    ],
+    "groesse": [
+      "50 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.baouch.fr/en/blog/dilatation-thermique-coefficient-materiaux/",
+      "stelle": "Kurzfassung, Abschnitt 2 (Coefficient chart) und Abschnitt 5 (Clearances between two materials)",
+      "zitat": "In short: a heated part grows by ΔL = α · L₀ · ΔT. The coefficient α is about 12 × 10⁻⁶ /K for steel, 16 for austenitic stainless and 23 for aluminium: 1 m of steel heated by 100 °C grows by 1.2 mm, 1 m of aluminium by 2.3 mm. If the part is restrained, it does not grow but is stressed instead: σ = E · α · ΔT.",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/stoff/waermedehnung/waermedehnung.php",
+      "stelle": "Abschnitt Längenausdehnung durch Temperatur und Stoffwerttabellen Stahl, Kupfer, Kunststoff, Aluminium",
+      "zitat": "Die Längenänderung eines Festkörpers ist proportional zur Temperaturänderung sowie zum thermischen Längenausdehnungskoeffizient.",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://tretter.ch/waermeausdehnung-ausgleichen-toleranzhuelsen-im-einsatz/",
+      "stelle": "Abschnitt Wenn Stahl auf Aluminium trifft: Toleranzhülsen gleichen Wärmeausdehnung aus",
+      "zitat": "In vielen Maschinen bestehen Wellen und Lager aus Stahl. Gehäuse hingegen werden aus Gewichts-, Kosten- oder Fertigungsgründen häufig aus Aluminium, Magnesium oder Kunststoff gefertigt.",
+      "abgerufen": "2026-11-28"
+    }
+  ],
+  "begruendung": "Unterschiedliche Werkstoffe dehnen sich bei gleicher Temperaturänderung ΔT proportional zu (α_Bohrung − α_Welle) · D · ΔT ungleich stark aus. Steigt die Temperatur bei einer Aluminiumbohrung mit Stahlwelle oder -lager, wächst die Bohrung stärker als der Innenteil: Spielpassungen vergrößern sich, und Presssitze verlieren Übermaß (Gefahr des Lagerwandern/Mitdrehens im Al-Gehäuse). Sinkt die Temperatur stark unter 20 °C oder steckt umgekehrt eine Aluminium- oder Kunststoffwelle in einer Stahlbohrung bei Erwärmung, schrumpft das Spiel und kann in Übermaß und Klemmen umschlagen. Ist ein Bauteil zusätzlich beidseitig eingespannt (behinderte Dehnung), entsteht unabhängig von der Bauteillänge eine Thermospannung σ = E · α · ΔT (bei Stahl mit E = 210 GPa und α = 12·10⁻⁶/K bereits 2,52 MPa/K bzw. 126 MPa bei +50 K), was Festlager/Loslager-Konzepte, Langlöcher oder elastische Zwischenelemente (z. B. Toleranzhülsen) erfordert.",
+  "ausnahmen": "Abweichungen und Werkstoffeinflüsse: (1) Baouch nennt für Baustahl den Eurocode-3-Rechenwert 12·10⁻⁶/K und für Aluminium 23·10⁻⁶/K (20–100 °C), während schweizer-fn.de (Werksdaten ThyssenKrupp/VIRIO/Kleineberg für 20–100 °C) für unlegierten Baustahl S235JR und C45E/42CrMo4 11,1·10⁻⁶/K und für Al-Knetlegierungen je nach Sorte 22,8–24,0·10⁻⁶/K (Al-Si-Gusslegierungen liegen niedriger) ausweist; zudem steigt α mit höherer Temperatur (z. B. S235JR bei 20–200 °C: 12,1·10⁻⁶/K). (2) Bei Kunststoffen liegt PEEK mit 40–45·10⁻⁶/K unter dem allgemeinen Bereich von 50–120·10⁻⁶/K, faserverstärkte Typen wie PC+20%GF sinken auf 27·10⁻⁶/K (schweizer-fn.de), und ungefülltes POM-C erreicht bei 23–100 °C bis 140·10⁻⁶/K. (3) Bei Kunststoffen wie PA überlagert sich zusätzlich Feuchtigkeitsquellung mit der Wärmedehnung.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso286_passungen_h7_h8_grenzabmasse"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    }
+  ]
+}

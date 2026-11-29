@@ -1,0 +1,102 @@
+{
+  "id": "toleranzketten_worst_case_statistisch",
+  "aussage": "Eine Maß- bzw. Toleranzkette verknüpft die zwei Funktionsflächen eines Schließmaßes (z. B. Spalt J) auf dem kürzesten Weg mit genau einem Maß je beteiligtem Bauteil und vorzeichenrichtiger Addition (J = Σ positive Maße − Σ negative Maße). Bei der arithmetischen Toleranzrechnung (Worst-Case / Minimum-Maximum-Methode) addieren sich alle Einzeltoleranzen linear (TJ = Σ Ti), was 100 % Montagefähigkeit garantiert, aber bei vielen Kettengliedern zu engen, unwirtschaftlichen Einzeltoleranzen führt. Die statistische Toleranzrechnung nutzt die quadratische Addition nach dem Root-Sum-Square-Verfahren (RSS / RMS: TJ = √(Σ Ti²)), die bei unabhängigen, mittigen und normalverteilten Einzelmaßen (Toleranz ±3σ) 99,73 % aller Baugruppen abdeckt (casim nennt für k < 4 Glieder die Prämisse Cp ≥ 1,0 und Cpk ≥ 1,0, ab k ≥ 4 oder allgemeiner statistischer Rechnung mit n > 50, k > 5 und Quantil u = 3 eine Annahmewahrscheinlichkeit von 99,73002 %; bei instabilen, nicht normalverteilten Prozessen oder nichtlinearen Ketten sind Faltung bzw. Monte-Carlo-Simulation nötig).",
+  "werte": [
+    {
+      "name": "Garantierte Montagequote Worst-Case (arithmetisch)",
+      "wert": 100,
+      "einheit": "%"
+    },
+    {
+      "name": "Annahmewahrscheinlichkeit RSS / statistisch bei ±3σ (u = 3, Cp = 1,00)",
+      "wert": 99.73,
+      "einheit": "%"
+    },
+    {
+      "name": "Quantilfaktor u für 99,73 % Vertrauensbereich",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Mindestanzahl Maßkettenglieder k für quadratischen Ansatz ohne k < 4 Sonderprämisse (casim)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Losgröße n für allgemeine statistische Toleranzrechnung (casim)",
+      "wert": 50,
+      "einheit": "Stück"
+    },
+    {
+      "name": "Verhältnis RSS zu Worst-Case bei n = 2 gleichen Toleranzen",
+      "wert": 71,
+      "einheit": "%"
+    },
+    {
+      "name": "Verhältnis RSS zu Worst-Case bei n = 4 gleichen Toleranzen",
+      "wert": 50,
+      "einheit": "%"
+    },
+    {
+      "name": "Verhältnis RSS zu Worst-Case bei n = 10 gleichen Toleranzen",
+      "wert": 32,
+      "einheit": "%"
+    },
+    {
+      "name": "Beispiel-Schließmaß J Worst-Case (a=50±0,1, b=20±0,05, c=29,5±0,05)",
+      "bereich": [0.3, 0.7],
+      "einheit": "mm"
+    },
+    {
+      "name": "Beispiel-Schließmaß J RSS (a=50±0,1, b=20±0,05, c=29,5±0,05)",
+      "bereich": [0.378, 0.622],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Zerspanung",
+      "Spritzguss",
+      "Blechbearbeitung",
+      "Montage"
+    ],
+    "feature": [
+      "Toleranzkette",
+      "Maßkette",
+      "Schließmaß",
+      "Spaltmaß"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.baouch.fr/en/blog/chaine-de-cotes-tolerance-stack-up/",
+      "stelle": "Kurzfassung sowie Abschnitte 2 bis 5 (Building the tolerance loop, The formulas, Worked example, Worst case or RSS?)",
+      "zitat": "In short: a tolerance stack-up links the two surfaces of a gap J through the dimensions of the parts in between. J = Σ positive dimensions − Σ negative dimensions. In worst case, the tolerance of J is the sum of the tolerances: every assembly is guaranteed. In RSS (root sum square), it is the square root of the sum of squares: more realistic in series production, if dimensions are independent and centred.",
+      "abgerufen": "2026-11-28"
+    },
+    {
+      "url": "https://www.casim.de/lexikon/toleranzmanagement/",
+      "stelle": "Abschnitte 1.2.1 bis 1.2.5 (Minimum-Maximum-Methode, Quadratischer Ansatz RMS, Allgemeine statistische Toleranzberechnung)",
+      "zitat": "Die zu errechnende statistische Schließmaßtoleranz wird kleiner sein als die eingangs errechnete arithmetische Schließmaßtoleranz, unter der Voraussetzung, dass ein gewisser Überschreitungsanteil für das Schließmaß akzeptiert wird.",
+      "abgerufen": "2026-11-28"
+    }
+  ],
+  "begruendung": "Bei einer linearen Maßkette bildet man eine geschlossene Schleife über die Kontaktflächen der Bauteile (ein Maß je Bauteil, um Überbestimmungen und unnötig lange Ketten zu vermeiden) und rechnet unsymmetrische Abmaße zunächst auf Mittenmaß und symmetrische Halbtoleranz um. Während die arithmetische Methode alle Einzelmaße gleichzeitig am ungünstigsten Grenzwert annimmt, berücksichtigt das Gaußsche Fehlerfortpflanzungsgesetz (RSS), dass unabhängige zentrierte Streuungen mit geringer Wahrscheinlichkeit gleichzeitig am selben Toleranzrand liegen, wodurch sich die Toleranzsumme mit √n statt n skaliert (bei 10 gleichen Gliedern nur noch 32 % der Worst-Case-Breite). Die Varianzanteile Ti² zeigen zudem direkt, welches Einzelmaß den größten Beitrag zum Schließmaß liefert (im Baouch-Beispiel trägt Maß a mit ±0,1 mm allein 67 % der Varianz gegenüber je ±0,05 mm bei b und c).",
+  "ausnahmen": "Die Worst-Case-Methode ist zwingend bei Einzelfertigung, Kleinserien, Sicherheitsfunktionen oder unbekannten/unbeherrschten Lieferantenprozessen. Der einfache RSS-Ansatz setzt nach casim normalverteilte, zentrierte und unabhängige Einzelmaße sowie stabile Prozesse voraus (bei k < 4 Gliedern ausdrücklich Cp >= 1,0 und Cpk >= 1,0; die frühere deutsche Norm DIN 7186 wurde zurückgezogen). Driften Mittelwerte in der Fertigung (z. B. Werkzeugverschleiß oder Mischverteilungen über mehrere Kavitäten) oder ist die Maßkette nichtlinear (Winkel, 3D-Ketten), unterschätzt RSS das Risiko; dann sind Faltungsverfahren oder Monte-Carlo-Simulation erforderlich. Nicht ausdrücklich bemaßte Kanten unterliegen Allgemeintoleranzen (z. B. ISO 2768-m).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "allgemeintoleranz_iso_2768_m"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso286_passungen_h7_h8_grenzabmasse"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import math
 
 from . import geometry as g, links, sc_errors, sc_locate, sketch_rule, state_delta
 from .documents import PART
+from .solidcraft import MEASURE_WORLD_FROM
 
 
 def compact(v):
@@ -224,6 +225,25 @@ def _occurrence_midpoints(session, occs: dict | list) -> dict[int, list[float]]:
             for b in session.cmd("document.inspect", {"measure": True}).get("bodies", [])
             if b.get("bbox") and "min" in b["bbox"] and "max" in b["bbox"]
         }
+        ev = getattr(session, "engine_version", None)
+        if ev is not None and ev >= MEASURE_WORLD_FROM:
+            # from SolidCraft 0.50 on the measured bodies of an assembly come in world coordinates (#231): take each
+            # back into its component's frame through the world transform of the component's first occurrence
+            # (the one whose body carries the plain name; the bodies of further components get " (2)" and so on)
+            world = {oid: o["transform"] for oid, o in links._occurrences(session).items()}
+            for c in comps.values():
+                first = (c.get("occurrences") or [None])[0]
+                m = world.get(first["id"]) if first else None
+                if m is None:
+                    continue
+                inv = g.invert_rigid(m)
+                for b_name in c.get("bodies", []):
+                    if b_name in bodies:
+                        lo, hi = bodies[b_name]["min"], bodies[b_name]["max"]
+                        pts = [g.apply_point(inv, [x, y, z]) for x in (lo[0], hi[0])
+                               for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+                        bodies[b_name] = {"min": [min(q[i] for q in pts) for i in range(3)],
+                                          "max": [max(q[i] for q in pts) for i in range(3)]}
     except Exception:
         return {}
     if not comps or not bodies:
@@ -376,6 +396,15 @@ def edit_constraint(ws, doc, constraint: str, params: dict) -> dict:
     return {"constraint": r, "name": new_name, "anchors": links.record(ws, doc, new_name, old_create)["sides"]}
 
 
+def _projected_circle_id(doc, edge: dict) -> str:
+    """Id of the curve a projected circular edge gets in a new sketch. SolidCraft up to 0.43 split a full circle into
+    two arcs (`a1`, `a2`); from 0.47 on (measured 0.47, 0.50, 0.52) a full circle is one circle `c1`. An open arc stays
+    `a1` in every version. 0.44 to 0.46 were not measured. In connect mode the version is the CLI's, not the app's."""
+    version = getattr(doc.session, "engine_version", None)
+    closed = g.norm(g.sub(edge["end"], edge["start"])) < 1e-5
+    return "c1" if closed and version is not None and version >= (0, 47, 0) else "a1"
+
+
 def _circle_from_edge(e: dict):
     """If edge e is a circle or circular arc, return (radius, center, edge). Otherwise None."""
     a, m, b = e.get("start"), e.get("mid"), e.get("end")
@@ -507,7 +536,7 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
             {"command": "sketch.create", "params": {"plane": {"origin": origin, "x_dir": xd, "y_dir": yd}, "name": sketch}},
             {"command": "sketch.project", "params": {"refs": [{"edge": circ_edge["mid"], "body": body}]}},
             {"command": "sketch.point", "params": {"point": mid, "id": "c", "connect": False}},
-            {"command": "sketch.constraint.concentric", "params": {"a": "a1", "b": "c"}},
+            {"command": "sketch.constraint.concentric", "params": {"a": _projected_circle_id(doc, circ_edge), "b": "c"}},
             {"command": "sketch.finish", "params": {}},
             {"command": "solid.hole", "params": hole},
         ]

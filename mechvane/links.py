@@ -927,12 +927,13 @@ def repair(ws, doc, joint):
 def _update_component_links(s):
     """Run component.update_links; returns (result, blocked).
 
-    Since SolidCraft 0.40 the call refuses the whole assembly when one linked design cannot be read (for example it
+    From SolidCraft 0.40 to 0.47 the call refuses the whole assembly when one linked design cannot be read (for example it
     has a feature that fails). Then every linked component is updated on its own: the readable ones are updated, the
-    others keep their old bodies and come back in `blocked` ({component, name, error, feature, occurrences}).
+    others keep their old bodies and come back in `blocked` ({component, name, error, feature, occurrences}). From 0.50 the
+    call answers with `failed` instead; the same list is built from it.
     """
     try:
-        return s.cmd("component.update_links"), []
+        r = s.cmd("component.update_links")
     except SolidCraftError as first:
         if "component.update_links" not in str(first):
             raise
@@ -953,6 +954,23 @@ def _update_component_links(s):
         if not blocked:
             raise first  # the per-component calls all worked: the refusal came from something else
         return {"updated": updated, "blocked": [{k: b[k] for k in ("component", "name", "error")} for b in blocked]}, blocked
+    # From SolidCraft 0.50 (measured on 0.50 and 0.52) the call is no longer refused: it updates what it can and lists the
+    # rest under `failed` (a design that fails, cannot be read, or a missing importer): all of them stay on their old bodies
+    failed = r.get("failed") if isinstance(r, dict) else None
+    if not failed:
+        return r, []
+    comps = {c["id"]: c for c in s.cmd("component.list")["components"]}
+    blocked = []
+    for f in failed:
+        text = f.get("error") or ""
+        if "is not linked" in text or "not a linked" in text:
+            continue
+        c = comps.get(f.get("component")) or {}
+        feature = re.search(r"feature that fails \(([^:)]+)", text)
+        blocked.append({"component": f.get("component"), "name": f.get("name") or c.get("name"), "error": text,
+                        "feature": feature.group(1) if feature else None,
+                        "occurrences": [o["name"] for o in c.get("occurrences", []) if o.get("name")]})
+    return r, blocked
 
 
 def update_links_message(checked_joints: list[str], moved_joints: list[str], repaired: list[dict],

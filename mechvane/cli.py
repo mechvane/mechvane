@@ -38,8 +38,67 @@ def cmd_mcp(args) -> int:
     return 0
 
 
-def _format_check_text(result: dict) -> str:
+_SEVERITY_ORDER = {"fail": 0, "warn": 1, "ok": 2}
+
+
+def _finding_severity(finding: dict) -> int:
+    return _SEVERITY_ORDER.get(str(finding.get("status", "ok")).lower(), 2)
+
+
+def _pick_short_finding(findings: list[dict]) -> dict | None:
+    """Select the most severe or tightest finding to represent a rule in --short output."""
+    if not findings:
+        return None
+    best_sev = min(_finding_severity(f) for f in findings)
+    candidates = [f for f in findings if _finding_severity(f) == best_sev]
+    numeric = [f for f in candidates if f.get("value") is not None and f.get("threshold") is not None]
+    if numeric:
+        pick = max if best_sev < 2 else min
+        return pick(numeric, key=lambda f: abs(f["value"] - f["threshold"]))
+    with_val = [f for f in candidates if f.get("value") is not None]
+    return with_val[0] if with_val else candidates[0]
+
+
+def _format_check_short(result: dict) -> str:
+    """Format a design_rules.check() result as one line per rule followed by the verdict."""
+    rules = result.get("rules")
+    if isinstance(rules, dict):
+        items = [(name, str(data.get("status", "ok")).lower(), data.get("findings", [])) for name, data in rules.items()]
+    else:
+        grouped: dict[str, list[dict]] = {}
+        for f in result.get("checks", []):
+            grouped.setdefault(f.get("rule", ""), []).append(f)
+        items = []
+        for name, fs in grouped.items():
+            best = min(fs, key=_finding_severity)
+            items.append((name, str(best.get("status", "ok")).lower(), fs))
+
+    lines = []
+    for name, status, findings in items:
+        if not findings and status == "ok":
+            continue
+        finding = _pick_short_finding(findings)
+        tag = status.upper()
+        if finding is None:
+            lines.append(f"[{tag}] {name}")
+            continue
+        val = finding.get("value")
+        thr = finding.get("threshold")
+        if val is not None and thr is not None:
+            lines.append(f"[{tag}] {name}: value={val} threshold={thr}")
+        elif val is not None:
+            lines.append(f"[{tag}] {name}: value={val}")
+        else:
+            msg = " ".join(str(finding.get("message", "")).split())
+            lines.append(f"[{tag}] {name}: {msg}" if msg else f"[{tag}] {name}")
+    lines.append(result["summary"])
+    return "\n".join(lines)
+
+
+def _format_check_text(result: dict, short: bool = False) -> str:
     """Format a design_rules.check() result for readable terminal output."""
+    if short:
+        return _format_check_short(result)
     lines = [result["summary"]]
     if result.get("material"):
         mat_src = result.get("material_source")
@@ -123,7 +182,7 @@ def cmd_check(args) -> int:
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     else:
-        print(_format_check_text(result))
+        print(_format_check_text(result, short=args.short))
 
     has_fail = (
         result.get("verdict") == "fail"
@@ -145,6 +204,7 @@ def main(argv=None) -> int:
     p.add_argument("--profile", choices=["fdm_0.4", "cnc_alu"], help="manufacturing profile (default: saved in file, else fdm_0.4)")
     p.add_argument("--material", metavar="NAME", help="material for thread depth rules (e.g. steel, alu, brass)")
     p.add_argument("--json", action="store_true", help="output check_design JSON unchanged")
+    p.add_argument("--short", action="store_true", help="one line per rule (status, value, threshold) followed by verdict")
     p.set_defaults(func=cmd_check)
     args = parser.parse_args(argv)
     return args.func(args)
