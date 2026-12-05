@@ -411,12 +411,15 @@ class SourceFetcher:
         if self.use_cache and meta_file.exists():
             try:
                 meta = json.loads(meta_file.read_text(encoding="utf-8"))
-                if txt_file.exists():
-                    meta["text"] = txt_file.read_text(encoding="utf-8", errors="replace")
-                else:
-                    meta["text"] = ""
-                self.memory_cache[url] = meta
-                return meta
+                # Only serve cached HTTP 200 responses without errors so transient failures
+                # (e.g. 429, status 0, timeouts) from earlier runs are retried.
+                if meta.get("status_code") == 200 and not meta.get("error"):
+                    if txt_file.exists():
+                        meta["text"] = txt_file.read_text(encoding="utf-8", errors="replace")
+                    else:
+                        meta["text"] = ""
+                    self.memory_cache[url] = meta
+                    return meta
             except Exception:
                 pass  # Fall through to re-fetch on cache corruption
 
@@ -488,7 +491,8 @@ class SourceFetcher:
                     except Exception:
                         decoded_html = data.decode("utf-8", errors="replace")
                     extracted_text = html_to_text(decoded_html)
-                    txt_file.write_text(extracted_text, encoding="utf-8", errors="replace")
+                    if status_code == 200:
+                        txt_file.write_text(extracted_text, encoding="utf-8", errors="replace")
 
         except urllib.error.HTTPError as he:
             status_code = he.code
@@ -512,14 +516,15 @@ class SourceFetcher:
             "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat()
         }
 
-        # Cache metadata
-        meta_to_save = {k: v for k, v in result.items() if k != "text"}
-        try:
-            meta_file.write_text(json.dumps(meta_to_save, indent=2), encoding="utf-8")
-        except OSError:
-            pass
+        # Cache only successful HTTP 200 responses without errors; never persist 429/0/timeouts.
+        if status_code == 200 and not error_msg:
+            meta_to_save = {k: v for k, v in result.items() if k != "text"}
+            try:
+                meta_file.write_text(json.dumps(meta_to_save, indent=2), encoding="utf-8")
+            except OSError:
+                pass
+            self.memory_cache[url] = result
 
-        self.memory_cache[url] = result
         return result
 
 

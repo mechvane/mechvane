@@ -1,0 +1,152 @@
+{
+  "id": "cusn12_c",
+  "aussage": "Die Guss-Zinnbronze CuSn12-C (CC483K / ehemals G-CuSn12 / 2.1052 nach DIN EN 1982, 10,5–13,0 % Sn) bildet beim Erstarren ein heterogenes Gefüge aus weicher α-Grundmasse mit harten (α+δ)-Eutektoid-Einlagerungen (Cu31Sn8), das gutes Einbettungsvermögen für Schmutzpartikel, Geräuschdämpfung, Stoßunempfindlichkeit sowie hohe Verschleiß- und Kavitationsfestigkeit bietet. Im Strangguss (GC) und Schleuderguss (GZ) erreicht CuSn12-C nach DIN EN 1982 höhere Mindestfestigkeiten und Härten (GC: Rm >= 300 N/mm², Rp0,2 >= 150 N/mm², A >= 6 %, >= 90 HB) als im Sandguss (GS: Rm >= 260 N/mm², Rp0,2 >= 140 N/mm², >= 80 HB) bei einem E-Modul von 95–97 GPa und lässt bei hydrodynamischer Schmierung Gleitgeschwindigkeiten bis v = 20 m/s zu (z. B. für Schneckenräder, hochbelastete Spindelmuttern und Gleitlager; gehärtete Wellen erforderlich und Kantenbelastungen vermeiden).",
+  "werte": [
+    {
+      "name": "Dichte bei 20 °C (DKI 8,72 / Wieland G12 8,9)",
+      "bereich": [
+        8.72,
+        8.9
+      ],
+      "einheit": "g/cm³"
+    },
+    {
+      "name": "Elastizitaetsmodul bei 20 °C (Wieland G12 95 / DKI 97)",
+      "bereich": [
+        95,
+        97
+      ],
+      "einheit": "GPa"
+    },
+    {
+      "name": "Zugfestigkeit Rm min. nach DIN EN 1982 (Sandguss GS bis Strangguss GC)",
+      "bereich": [
+        260,
+        300
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. nach DIN EN 1982 (GS 140 / GM, GZ, GC 150)",
+      "bereich": [
+        140,
+        150
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Druckfestigkeit (0,2 % Quetschung, DKI)",
+      "bereich": [
+        150,
+        160
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Scherfestigkeit bei 20 °C je nach Giessverfahren (DKI)",
+      "bereich": [
+        195,
+        240
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Bruchdehnung A min. nach DIN EN 1982 (GM/GZ 5, GC 6, GS 7)",
+      "bereich": [
+        5,
+        7
+      ],
+      "einheit": "%"
+    },
+    {
+      "name": "Brinellhaerte min. nach DIN EN 1982 (GS/GM 80 bis GZ/GC 90)",
+      "bereich": [
+        80,
+        90
+      ],
+      "einheit": "HB"
+    },
+    {
+      "name": "Waermeleitfaehigkeit bei 20 °C (DKI / Wieland G12)",
+      "wert": 55,
+      "einheit": "W/(m*K)"
+    },
+    {
+      "name": "Waermeausdehnungskoeffizient (20–300 °C, DKI / Wieland G12)",
+      "wert": 18.5,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Zulaessige Gleitgeschwindigkeit (Strang-/Schleuderguss bei hydrodynamischer Schmierung, DKI)",
+      "wert": 20,
+      "einheit": "m/s"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "CuSn12-C",
+      "CC483K",
+      "2.1052",
+      "G-CuSn12",
+      "Gussbronze"
+    ],
+    "verfahren": [
+      "Strangguss",
+      "Schleuderguss",
+      "Kokillenguss",
+      "Sandguss",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Gleitlager",
+      "Schneckenrad",
+      "Spindelmutter",
+      "Gleitplatte",
+      "Lagerbuchse"
+    ],
+    "groesse": [
+      "d <= 300 mm (GC)"
+    ],
+    "festigkeitsklasse": [
+      "GC",
+      "GZ",
+      "GM",
+      "GS"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://kupfer.de/wp-content/uploads/2019/11/CuSn12-C.pdf",
+      "stelle": "Deutsches Kupferinstitut – Werkstoff-Datenblatt CuSn12-C, Abschnitte 3, 4 und 7 (Gleiteigenschaften)",
+      "zitat": "gute Gleiteigenschaften mit gutem Einbettungsvermögen [...] die Gleitgeschwindigkeiten bis v = 20 m/s zulässig [4].",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.wieland.com/content/download/9781/file/G12_EX_EN.pdf",
+      "stelle": "Wieland-Werke AG – Data sheet Wieland-G12 (CuSn12-C-GC), S. 1",
+      "zitat": "For slide bearings hard shafts are recommended and edge load is to be avoided, especially if the permissible maximum loads and sliding speeds are to be utilized.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.schreier-metall.de/fileadmin/schreier-metall/media/Datenblaetter/SchreierMetall_CC483K_GC_37D.pdf",
+      "stelle": "Schreier Metall GmbH – Datenblatt CC483K (CuSn12-C), S. 1",
+      "zitat": "Gemäß DIN EN 1982, 8.2.2 gelten die oben genannten Mindestwerte für Strangguss (GC) nur für Abmessungen bis 300 mm. Für größere Abmessungen sind diese Werte lediglich Richtwerte.",
+      "abgerufen": "2026-12-03"
+    }
+  ],
+  "begruendung": "Das zweiphasige Gussgefüge aus duktilen α-Mischkristallen und hartem (α+δ)-Eutektoid trägt hohe Flächenpressungen und Stöße bei gleichzeitiger Einbettungsfähigkeit und guter Wärmeleitung (55 W/(m·K)). Im Vergleich zu Sandguss liefert feinkörniger Strang- und Schleuderguss gleichmäßigere Gefüge und höhere Festigkeiten (Rm >= 300 bzw. 280 N/mm²), was hohe Gleitgeschwindigkeiten bis 20 m/s bei hydrodynamischer Schmierung ermöglicht.",
+  "ausnahmen": "Abweichungen zwischen den Quellen: (1) Dichte und E-Modul: DKI nennt 8,72 g/cm³ und 97 kN/mm² (sinkt auf 85 kN/mm² bei 400 °C), Wieland G12 nennt 8,9 g/cm³ und 95 GPa. (2) Zerspanbarkeitsindex (CuZn39Pb3 = 100 %): DKI nennt 30–50 %, Wieland G12 nennt 50 %. (3) Nach DIN EN 1982 (8.2.2) gelten die Mindestwerte für Strangguss CuSn12-C-GC nur bis 300 mm Abmessung, darüber sind sie Richtwerte. (4) Kalt- und Warmumformung sind nicht möglich (Wieland G12); wegen des breiten Erstarrungsintervalls neigt CuSn12-C zur Warmrissbildung bei behinderter Schwindung (DKI). (5) Wegen der hohen Härte (80–90 HB) sind gehärtete Gegenlaufwellen nötig und Kantenpressungen zu vermeiden; bei Ausnutzung der zulässigen Pb-Beimengung bis 0,7 % (Wieland G12 typisch 0,5 %) bestehen REACH-Informationspflichten (SVHC Blei).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "cusn8"
+    }
+  ]
+}

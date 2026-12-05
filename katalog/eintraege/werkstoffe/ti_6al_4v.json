@@ -1,0 +1,191 @@
+{
+  "id": "ti_6al_4v",
+  "aussage": "Die Alpha-Beta-Titanlegierung Ti-6Al-4V (Grade 5, Werkstoffnummer 3.7164 für Luft- und Raumfahrt nach AMS 4928/4911 bzw. 3.7165 für Industrie nach ASTM B348/B265 und als Grade 23 ELI mit O <= 0,13 % nach ISO 5832-3 / ASTM F136 für Medizintechnik) kombiniert bei geringer Dichte (4,43–4,45 kg/dm³) hohe Festigkeit (Grade 5: R_p0,2 min. 820–862 MPa bzw. typisch 910 MPa, R_m min. 890–931 MPa bzw. typisch 1000 MPa; Grade 23 ELI: R_p0,2 min. 760 MPa, R_m min. 825 MPa) mit einem niedrigen Elastizitätsmodul (105–114 GPa). Aufgrund der sehr niedrigen Wärmeleitfähigkeit (7,1 W/(m·K)) staut sich die Prozesswärme bei der Zerspanung unmittelbar an der Schneidkante, was zusammen mit hoher Warmfestigkeit, Neigung zu Schneideckenausbruch und chemischer Reaktivität (Entzündungsgefahr bei feinen Spänen/Staub ab ca. 300 °C bei unterbrochener Kühlung bzw. ab 1200 °C beim thermischen Trennen) geringe Schnittgeschwindigkeiten (Drehen 80–100 m/min bzw. konservativ 20–40 m/min bei ELI-Präzisionsteilen, Fräsen 40–60 m/min) und reichliche Kühlung erfordert.",
+  "werte": [
+    {
+      "name": "Dichte bei 20 °C (HSM 4,43 / thyssenkrupp 4,45)",
+      "bereich": [4.43, 4.45],
+      "einheit": "kg/dm³"
+    },
+    {
+      "name": "Elastizitätsmodul bei 20 °C (HSM Leitfaden ~105 / thyssenkrupp 114)",
+      "bereich": [105, 114],
+      "einheit": "GPa"
+    },
+    {
+      "name": "Wärmeleitfähigkeit bei 20 °C",
+      "wert": 7.1,
+      "einheit": "W/(m*K)"
+    },
+    {
+      "name": "Wärmeausdehnungskoeffizient bei 20 °C",
+      "wert": 8.9,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Spezifische Wärmekapazität bei 20 °C",
+      "wert": 560,
+      "einheit": "J/(kg*K)"
+    },
+    {
+      "name": "Elektrischer Widerstand bei 20 °C",
+      "wert": 1.71,
+      "einheit": "Ohm*mm²/m"
+    },
+    {
+      "name": "Mindestzugfestigkeit R_m Grade 5 (ASTM B348)",
+      "wert": 895,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindestzugfestigkeit R_m Grade 5 (AMS 4928, thyssenkrupp)",
+      "wert": 931,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindestzugfestigkeit R_m Grade 5 (HSM Tabelle)",
+      "wert": 890,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Typische Zugfestigkeit R_m Grade 5 (thyssenkrupp)",
+      "wert": 1000,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindestzugfestigkeit R_m Grade 23 ELI (ISO 5832-3, HSM)",
+      "wert": 825,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindeststreckgrenze R_p0,2 Grade 5 (ASTM B348)",
+      "wert": 828,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindeststreckgrenze R_p0,2 Grade 5 (AMS 4928, thyssenkrupp)",
+      "wert": 862,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindeststreckgrenze R_p0,2 Grade 5 (HSM Tabelle)",
+      "wert": 820,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Typische Streckgrenze R_p0,2 Grade 5 (thyssenkrupp)",
+      "wert": 910,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindeststreckgrenze R_p0,2 Grade 23 ELI (ISO 5832-3, HSM)",
+      "wert": 760,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Bruchdehnung A5D (min. bis typisch, thyssenkrupp)",
+      "bereich": [10, 18],
+      "einheit": "%"
+    },
+    {
+      "name": "Vickershärte typisch (thyssenkrupp)",
+      "bereich": [330, 390],
+      "einheit": "HV"
+    },
+    {
+      "name": "Schnittgeschwindigkeit v_c Drehen (thyssenkrupp)",
+      "bereich": [80, 100],
+      "einheit": "m/min"
+    },
+    {
+      "name": "Schnittgeschwindigkeit v_c Fräsen (thyssenkrupp)",
+      "bereich": [40, 60],
+      "einheit": "m/min"
+    },
+    {
+      "name": "Schnittgeschwindigkeit v_c konservativ für Präzisionszerspanung ELI (Klein Metals)",
+      "bereich": [20, 40],
+      "einheit": "m/min"
+    },
+    {
+      "name": "Vorschub f Zerspanung ELI (Klein Metals)",
+      "bereich": [0.08, 0.15],
+      "einheit": "mm/U"
+    },
+    {
+      "name": "Max. Korrosionsbeständigkeits-Temperatur in korrosiven Medien (thyssenkrupp)",
+      "wert": 300,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Ti-6Al-4V",
+      "Ti6Al4V",
+      "3.7165",
+      "3.7164",
+      "Titan Grade 5",
+      "Titan Grade 23 ELI"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Fraesen",
+      "Bohren",
+      "Warmumformen"
+    ],
+    "feature": [
+      "Leichtbauteil",
+      "Implantat",
+      "Turbinenkomponente",
+      "Druckbehaelter"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "Grade 5",
+      "Grade 23 ELI"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAMXAustria/assets.files/download/sonderwerkstoffe_datenblatt_titan_grade5.pdf",
+      "stelle": "thyssenkrupp Materials Austria – Werkstoffdatenblatt Titan Grade 5 (3.7165), S. 1",
+      "zitat": "Meistverwendete Titanlegierung. Verbindet eine hohe Festigkeit mit guter Zähigkeit bei einer geringen Dichte. Gute Warmumformbarkeit und Schweißbarkeit.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.hsm-stahl.de/werkstoff/37164/",
+      "stelle": "HSM Stahl – Werkstoffdatenblatt 3.7164 Titan Grade 5 (Beschreibung & Physikalische Eigenschaften)",
+      "zitat": "Der Werkstoff Ti6Al4V ist eine der meistverwendeten Titanlegierung. Die Güte 3.7164 ist gemäß AMS-Norm spezifiziert und auf den Einsatz in der Luft- und Raumfahrt ausgelegt.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.hsm-stahl.de/news/titan-leitfaden/",
+      "stelle": "HSM Stahl – Titan Leitfaden: Eigenschaften, Legierungen, Normen (Abschnitte 1 und 2)",
+      "zitat": "Gleichzeitig stellen reaktives Verhalten bei hohen Temperaturen, geringe Wärmeleitfähigkeit sowie enge Prozessfenster in Wärmebehandlung und Umformung besondere Anforderungen an Fertigung und Qualitätssicherung.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.mikrontool.com/de/Expertise/Titan",
+      "stelle": "Mikron Tool – Expertise Titan (Abschnitt Die Herausforderung)",
+      "zitat": "Bei allen Werkstoffen aus Titan (rein oder legiert) ist die schlechte Wärmeleitung eine der zentralen Herausforderungen. Die bei der Zerspanung entstehende Wärme bleibt am Werkzeug, die Schneiden erhitzen sich, das Risiko für einen Schneideckenausbruch ist hoch.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.kleinmetals.ch/produkt/titan-grade-5-eli/",
+      "stelle": "Klein Metals – Titan Grade 5 ELI (3.7165), Abschnitt Zerspanung",
+      "zitat": "Die optimalen Schnittbedingungen sind von Werkzeugmaschine, Schnittwerkzeugen, Spanabmessungen, Kühlschmiermittel, Toleranzen sowie die Oberflächenrauheit direkt abhängig.",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "Durch die Stabilisierung sowohl der hexagonalen Alpha-Phase (Al) als auch der kubisch-raumzentrierten Beta-Phase (V) erreicht Ti-6Al-4V bei nur rund 57 % der Stahldichte Festigkeitswerte auf dem Niveau mittel- bis hochfester Vergütungsstähle. Gleichzeitig führt die extrem geringe Wärmeleitfähigkeit (7,1 W/(m·K) gegenüber ca. 44 W/(m·K) bei Stahl) in Verbindung mit dem niedrigen E-Modul (starke Rückfederung/Rattern) zu hohen lokalen Schneidentemperaturen und beschleunigtem Werkzeugverschleiß, sodass scharfe, zähe Hartmetallschneiden und kontinuierliche Kühlschmierstoffzufuhr direkt an die Schneide nötig sind.",
+  "ausnahmen": "Abweichungen zwischen den Quellen: (1) Dichte: HSM nennt 4,43 g/cm³ (3.7164), thyssenkrupp 4,45 g/cm³ (3.7165). (2) Elastizitätsmodul: thyssenkrupp nennt 114 kN/mm² (GPa), der HSM-Leitfaden pauschal ca. 105 GPa. (3) Mindestfestigkeiten nach Norm: thyssenkrupp nennt für AMS 4928 Rm >= 931 N/mm² und Rp0,2 >= 862 N/mm² sowie für ASTM B348 Rm >= 895 N/mm² und Rp0,2 >= 828 N/mm², HSM nennt in der Übersichtstabelle für 3.7164 (AMS 4928) Rm >= 890 MPa und Rp0,2 >= 820 MPa sowie für 3.7165 ELI (Grade 23, ISO 5832-3) Rm >= 825 MPa und Rp0,2 >= 760 MPa. (4) Schnittgeschwindigkeit: thyssenkrupp gibt 80–100 m/min beim Drehen und 40–60 m/min beim Fräsen an, während Klein Metals für Präzisionsbearbeitung von Grade 5 ELI konservativ 20–40 m/min nennt. Bei Titanbränden niemals mit Wasser löschen, sondern Metallbrandlöscher Klasse D einsetzen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "42crmo4_verguetet"
+    }
+  ]
+}

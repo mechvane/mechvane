@@ -60,7 +60,7 @@
           "milestone": "v0.1"
         },
         {
-          "status": "planned",
+          "status": "progress",
           "title": "Engineering plugins inside SolidCraft",
           "text": "Design checks, bolted connections and standard parts as SolidCraft plugins: a ribbon entry and a form for you, the same entry as a tool for your agent."
         },
@@ -135,8 +135,8 @@
         },
         {
           "status": "next",
-          "title": "Moves to SolidCraft 0.52",
-          "text": "Mechvane follows SolidCraft to 0.52, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface and point classification that SolidCraft added since 0.43.",
+          "title": "Moves to SolidCraft 0.55",
+          "text": "Mechvane follows SolidCraft to 0.55, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.",
           "milestone": "v0.2"
         },
         {

@@ -3,6 +3,7 @@ plugins and tools: all or nothing, sketch rule, state delta, explained errors.""
 
 import json
 import math
+import re
 
 from . import geometry as g, links, sc_errors, sc_locate, sketch_rule, state_delta
 from .documents import PART
@@ -48,10 +49,14 @@ def run_commands(doc, commands: list[dict], verbose: bool = False) -> dict:
     try:
         result = doc.session.batch(commands)
     except Exception as e:
-        location = _locate_failure(doc, commands, e, cp) if doc.kind == PART else None
-        if cp is not None:
-            _restore(doc.session, cp)
-        sc_errors.reraise(e, location)
+        kept = _kept_feature_error_reply(e) if doc.kind == PART and not getattr(doc, "window", False) else None
+        if kept is not None:
+            result = kept
+        else:
+            location = _locate_failure(doc, commands, e, cp) if doc.kind == PART else None
+            if cp is not None:
+                _restore(doc.session, cp)
+            sc_errors.reraise(e, location)
 
     out = {"results": result.get("results", result) if isinstance(result, dict) else result}
     if not verbose:
@@ -106,6 +111,29 @@ def run_commands(doc, commands: list[dict], verbose: bool = False) -> dict:
 
 
 _REPLAYABLE = ("solid.", "sketch.", "parameters.", "construct.", "timeline.")
+_KEPT_FEATURE_ERROR_RE = re.compile(r"features?\s+fails?\s+after this batch\b", re.IGNORECASE)
+
+
+def _kept_feature_error_reply(e) -> dict | None:
+    """SolidCraft 0.53+ refuses `batch` with an error when an edit breaks a later feature while
+    keeping the design as built ("features fail after this batch … The design is kept as built …").
+    Return the embedded batch reply (or empty results when only the text is given) so `run_commands`
+    reports `feature_errors` as 0.52 did; return None for any rolled-back or other batch error."""
+    text = str(e).lstrip()
+    nl_brace = text.find("\n{")
+    head = text if nl_brace == -1 else text[:nl_brace]
+    if not (_KEPT_FEATURE_ERROR_RE.match(head) and "the design is kept as built" in head.lower()):
+        return None
+    if nl_brace != -1:
+        try:
+            reply = json.JSONDecoder().raw_decode(text[nl_brace + 1:])[0]
+        except ValueError:
+            reply = None
+        if isinstance(reply, dict):
+            if reply.get("rolled_back") or reply.get("failed"):
+                return None
+            return reply if "results" in reply else {"results": []}
+    return {"results": []}
 
 
 def _failing(insp: dict) -> dict:
@@ -215,38 +243,179 @@ def _transform_delta(m_before, m_after, ref_point=None) -> tuple[float, float]:
     return dist, math.degrees(math.acos(cos_a))
 
 
+def _circle_normal(edge: dict, center: list[float], radius: float, faces: list[dict]) -> list[float] | None:
+    """Plane normal/axis of a full circular edge from its adjacent cylindrical or planar face."""
+    va = g.sub(edge["start"], center)
+    tol = max(1e-2, 1e-3 * radius)
+    for f in faces:
+        cyl = f.get("cylinder")
+        if not isinstance(cyl, dict):
+            continue
+        origin, axis, cr = cyl.get("origin"), cyl.get("axis"), cyl.get("radius")
+        if origin and axis and cr is not None and g.norm(axis) > 1e-9:
+            ax = g.unit(axis)
+            if (abs(cr - radius) <= tol
+                    and g.dist_to_line(center, origin, ax) <= tol
+                    and abs(g.dot(va, ax)) <= tol):
+                return ax
+    parts = set((edge.get("name") or "").split("|"))
+    fallback = None
+    for f in faces:
+        n = f.get("plane_normal")
+        p = f.get("point") or f.get("centroid")
+        if not (n and p and g.norm(n) > 1e-9):
+            continue
+        un = g.unit(n)
+        if (abs(g.dot(g.sub(edge["start"], p), un)) <= tol
+                and abs(g.dot(g.sub(edge["mid"], p), un)) <= tol
+                and abs(g.dot(g.sub(center, p), un)) <= tol):
+            if f.get("name") in parts:
+                return un
+            if fallback is None:
+                fallback = un
+    return fallback
+
+
+def _circle_extrema(center: list[float], normal: list[float], radius: float, axes) -> list[list[float]]:
+    """Extreme points of a full 3D circle along each direction in `axes`."""
+    nn = g.norm(normal)
+    if nn < 1e-9 or radius <= 1e-6:
+        return []
+    n = g.scale(normal, 1.0 / nn)
+    pts = []
+    for axis in axes:
+        v = g.sub(axis, g.scale(n, g.dot(axis, n)))
+        vn = g.norm(v)
+        if vn > 1e-6:
+            d = g.scale(v, radius / vn)
+            pts.append(g.add(center, d))
+            pts.append(g.sub(center, d))
+    return pts
+
+
+def bodies_measured_in_world(session, items) -> bool:
+    """Whether `document.inspect {"measure": true}` reports assembly bodies already in world coordinates
+    (SolidCraft 0.50+, #231) rather than part coordinates (up to 0.49.1).
+
+    In connect mode `session.engine_version` is the CLI's version, not the app's (#246), so compare each
+    transformed body's reported bbox against its world edge/face points (`model.edges` / `model.faces`
+    always report world coordinates), including full-circle extrema when edges alone do not distinguish
+    (e.g. a cylinder shifted perpendicularly by less than its radius). Falls back to
+    `engine_version >= MEASURE_WORLD_FROM` only when no transformed body distinguishes the two frames."""
+    def _outside(pts, lo, hi):
+        return max(max(lo[i] - p[i], p[i] - hi[i], 0.0) for p in pts for i in range(3))
+
+    def _aabb_diff(pts, lo, hi):
+        plo = [min(p[i] for p in pts) for i in range(3)]
+        phi = [max(p[i] for p in pts) for i in range(3)]
+        return max(max(abs(lo[i] - plo[i]), abs(hi[i] - phi[i])) for i in range(3))
+
+    def _decide(pts_world, inv_m, lo, hi) -> bool | None:
+        if not pts_world:
+            return None
+        pts_local = [g.apply_point(inv_m, p) for p in pts_world]
+        out_world = _outside(pts_world, lo, hi)
+        out_local = _outside(pts_local, lo, hi)
+        if out_world <= 1e-3 and out_local > 1e-2:
+            return True
+        if out_local <= 1e-3 and out_world > 1e-2:
+            return False
+        if out_world <= 1e-3 and out_local <= 1e-3:
+            fit_world = _aabb_diff(pts_world, lo, hi)
+            fit_local = _aabb_diff(pts_local, lo, hi)
+            if fit_world <= 1e-2 and fit_local > 0.1:
+                return True
+            if fit_local <= 1e-2 and fit_world > 0.1:
+                return False
+        return None
+
+    for name, bbox, m in items:
+        if not bbox or "min" not in bbox or "max" not in bbox or not m:
+            continue
+        if g.same_mat(m, g.IDENTITY, tol=1e-6):
+            continue
+        inv_m = g.invert_rigid(m)
+        lo, hi = bbox["min"], bbox["max"]
+        edges = []
+        try:
+            edges = session.cmd("model.edges", {"body": name}).get("edges", [])
+        except Exception:
+            edges = []
+        pts_world = [e[k] for e in edges for k in ("start", "end", "mid") if e.get(k)]
+        verdict = _decide(pts_world, inv_m, lo, hi)
+        if verdict is not None:
+            return verdict
+
+        # Edges alone did not distinguish (e.g. a cylinder whose closed circle seam points lie on one
+        # line and sit inside both bboxes): add face points/centroids and full-circle extreme points.
+        try:
+            faces = session.cmd("model.faces", {"body": name}).get("faces", [])
+        except Exception:
+            faces = []
+        for f in faces:
+            for k in ("point", "centroid"):
+                if f.get(k):
+                    pts_world.append(f[k])
+        if edges and faces:
+            axes = ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0],
+                    m[0][:3], m[1][:3], m[2][:3])
+            for e in edges:
+                a, b = e.get("start"), e.get("end")
+                if not (a and b and g.norm(g.sub(b, a)) < 1e-5):
+                    continue
+                circ = _circle_from_edge(e)
+                if not circ:
+                    continue
+                radius, center, _ = circ
+                normal = _circle_normal(e, center, radius, faces)
+                if normal is not None:
+                    pts_world.extend(_circle_extrema(center, normal, radius, axes))
+        verdict = _decide(pts_world, inv_m, lo, hi)
+        if verdict is not None:
+            return verdict
+
+    ev = getattr(session, "engine_version", None)
+    return ev is not None and ev >= MEASURE_WORLD_FROM
+
+
 def _occurrence_midpoints(session, occs: dict | list) -> dict[int, list[float]]:
     """Local bounding-box midpoint (in each occurrence's coordinate frame) for the given occurrences.
     Returns {occ_id: [x, y, z]} for occurrences that have measured body geometry."""
+    if not occs:
+        return {}
     try:
-        comps = {c["id"]: c for c in session.cmd("component.list").get("components", [])}
+        comp_list = session.cmd("component.list").get("components", [])
+        comps = {c["id"]: c for c in comp_list}
         bodies = {
             b["name"]: b["bbox"]
             for b in session.cmd("document.inspect", {"measure": True}).get("bodies", [])
             if b.get("bbox") and "min" in b["bbox"] and "max" in b["bbox"]
         }
-        ev = getattr(session, "engine_version", None)
-        if ev is not None and ev >= MEASURE_WORLD_FROM:
-            # from SolidCraft 0.50 on the measured bodies of an assembly come in world coordinates (#231): take each
-            # back into its component's frame through the world transform of the component's first occurrence
-            # (the one whose body carries the plain name; the bodies of further components get " (2)" and so on)
-            world = {oid: o["transform"] for oid, o in links._occurrences(session).items()}
+        if not comps or not bodies:
+            return {}
+        if any(c.get("occurrences") for c in comp_list):
+            world = {oid: o["transform"] for oid, o in links._occurrences(session, comps=comp_list).items()}
+            first_transforms = []
             for c in comps.values():
                 first = (c.get("occurrences") or [None])[0]
                 m = world.get(first["id"]) if first else None
                 if m is None:
                     continue
-                inv = g.invert_rigid(m)
                 for b_name in c.get("bodies", []):
                     if b_name in bodies:
-                        lo, hi = bodies[b_name]["min"], bodies[b_name]["max"]
-                        pts = [g.apply_point(inv, [x, y, z]) for x in (lo[0], hi[0])
-                               for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
-                        bodies[b_name] = {"min": [min(q[i] for q in pts) for i in range(3)],
-                                          "max": [max(q[i] for q in pts) for i in range(3)]}
+                        first_transforms.append((b_name, bodies[b_name], m))
+            if first_transforms and bodies_measured_in_world(session, first_transforms):
+                # from SolidCraft 0.50 on the measured bodies of an assembly come in world coordinates (#231): take each
+                # back into its component's frame through the world transform of the component's first occurrence
+                # (the one whose body carries the plain name; the bodies of further components get " (2)" and so on)
+                for b_name, bb, m in first_transforms:
+                    inv = g.invert_rigid(m)
+                    lo, hi = bb["min"], bb["max"]
+                    pts = [g.apply_point(inv, [x, y, z]) for x in (lo[0], hi[0])
+                           for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+                    bodies[b_name] = {"min": [min(q[i] for q in pts) for i in range(3)],
+                                      "max": [max(q[i] for q in pts) for i in range(3)]}
     except Exception:
-        return {}
-    if not comps or not bodies:
         return {}
 
     cache: dict[int, dict | None] = {}
@@ -396,13 +565,52 @@ def edit_constraint(ws, doc, constraint: str, params: dict) -> dict:
     return {"constraint": r, "name": new_name, "anchors": links.record(ws, doc, new_name, old_create)["sides"]}
 
 
-def _projected_circle_id(doc, edge: dict) -> str:
-    """Id of the curve a projected circular edge gets in a new sketch. SolidCraft up to 0.43 split a full circle into
-    two arcs (`a1`, `a2`); from 0.47 on (measured 0.47, 0.50, 0.52) a full circle is one circle `c1`. An open arc stays
-    `a1` in every version. 0.44 to 0.46 were not measured. In connect mode the version is the CLI's, not the app's."""
-    version = getattr(doc.session, "engine_version", None)
-    closed = g.norm(g.sub(edge["end"], edge["start"])) < 1e-5
-    return "c1" if closed and version is not None and version >= (0, 47, 0) else "a1"
+def _projected_circle_id(doc, plane: dict, sketch: str, body: str, edge: dict) -> str:
+    """Id of the curve a projected circular edge gets in a new sketch, read from SolidCraft's own
+    `sketch.project` reply (`created.curves`) inside a checkpoint that is restored afterwards.
+    Works in connect mode too, where `session.engine_version` is the CLI's rather than the app's (#246)."""
+    cp = None
+    try:
+        res_cp = doc.session.cmd("edit.checkpoint")
+        cp = res_cp.get("checkpoint") if isinstance(res_cp, dict) else None
+    except Exception:
+        cp = None
+    created_sketch = False
+    probe_err = None
+    try:
+        doc.session.cmd("sketch.create", {"plane": plane, "name": sketch})
+        created_sketch = True
+        res = doc.session.cmd("sketch.project", {"refs": [{"edge": edge["mid"], "body": body}]})
+    except Exception as e:
+        probe_err = e
+        raise
+    finally:
+        restored = False
+        restore_err = None
+        if cp is not None:
+            try:
+                doc.session.cmd("edit.restore_checkpoint", {"checkpoint": cp})
+                restored = True
+            except Exception as e:
+                restore_err = e
+        if not restored and created_sketch:
+            try:
+                doc.session.cmd("sketch.cancel")
+            except Exception as cancel_err:
+                detail = f"restore_checkpoint failed ({restore_err}); " if restore_err is not None else ""
+                msg = (f"{detail}failed to cancel temporary sketch {sketch!r} after probing projected curve id "
+                       f"(session may still have an open sketch): {cancel_err}")
+                if probe_err is not None:
+                    raise RuntimeError(f"{probe_err}; {msg}") from probe_err
+                raise RuntimeError(msg) from cancel_err
+    curves = (res.get("created") or {}).get("curves") if isinstance(res, dict) else None
+    if not curves and isinstance(res, dict):
+        link_list = res.get("links") or []
+        if link_list and isinstance(link_list[0], dict):
+            curves = link_list[0].get("curves")
+    if curves:
+        return curves[0]
+    raise RuntimeError(f"sketch.project returned no curve id for projected circular edge: {res!r}")
 
 
 def _circle_from_edge(e: dict):
@@ -532,11 +740,13 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
         origin = g.add(pos, g.scale(n, -g.dot(g.sub(pos, face["point"]), n)))
         uv = lambda q: [round(g.dot(g.sub(q, origin), xd), 6), round(g.dot(g.sub(q, origin), yd), 6)]
         mid = uv(circ_center)
+        plane = {"origin": origin, "x_dir": xd, "y_dir": yd}
+        curve_id = _projected_circle_id(doc, plane, sketch, body, circ_edge)
         return [
-            {"command": "sketch.create", "params": {"plane": {"origin": origin, "x_dir": xd, "y_dir": yd}, "name": sketch}},
+            {"command": "sketch.create", "params": {"plane": plane, "name": sketch}},
             {"command": "sketch.project", "params": {"refs": [{"edge": circ_edge["mid"], "body": body}]}},
             {"command": "sketch.point", "params": {"point": mid, "id": "c", "connect": False}},
-            {"command": "sketch.constraint.concentric", "params": {"a": _projected_circle_id(doc, circ_edge), "b": "c"}},
+            {"command": "sketch.constraint.concentric", "params": {"a": curve_id, "b": "c"}},
             {"command": "sketch.finish", "params": {}},
             {"command": "solid.hole", "params": hole},
         ]

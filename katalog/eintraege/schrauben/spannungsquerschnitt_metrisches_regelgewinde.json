@@ -1,0 +1,149 @@
+{
+  "id": "spannungsquerschnitt_metrisches_regelgewinde",
+  "aussage": "Für die Berechnung der Zugspannung (σz = F / As), Zugfestigkeit (Rm = F / As) und Prüfkraft (Fp = As · Sp) eines metrischen ISO-Regelgewindes ist der Nenn-Spannungsquerschnitt As anzusetzen. Er entspricht einer fiktiven Kreisfläche mit dem mittleren Spannungsdurchmesser ds = (d2 + d3) / 2 zwischen dem Flankendurchmesser d2 (Nennmaß, d2 = d - 0,6495 · P) und dem Kerndurchmesser des Fertigungsprofils d3 (Nennmaß, d3 = d1 - H / 6 = d - 1,22687 · P) gemäß As = (π / 4) · ((d2 + d3) / 2)² = (d2 + d3)² · π / 16 (bei Flankenwinkel 60°). Für metrische ISO-Regelgewinde nach DIN EN ISO 898-1 (übereinstimmend bei Würth und Schrauben-Lexikon) beträgt As in mm²: M3 = 5,03; M4 = 8,78; M5 = 14,2; M6 = 20,1; M8 = 36,6; M10 = 58,0; M12 = 84,3; M14 = 115; M16 = 157; M18 = 192; M20 = 245; M22 = 303; M24 = 353.",
+  "werte": [
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M3 (P = 0,5 mm)",
+      "wert": 5.03,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M4 (P = 0,7 mm)",
+      "wert": 8.78,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M5 (P = 0,8 mm)",
+      "wert": 14.2,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M6 (P = 1,0 mm)",
+      "wert": 20.1,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M8 (P = 1,25 mm)",
+      "wert": 36.6,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M10 (P = 1,5 mm)",
+      "wert": 58.0,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M12 (P = 1,75 mm)",
+      "wert": 84.3,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M14 (P = 2,0 mm)",
+      "wert": 115,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M16 (P = 2,0 mm)",
+      "wert": 157,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M18 (P = 2,5 mm)",
+      "wert": 192,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M20 (P = 2,5 mm)",
+      "wert": 245,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M22 (P = 2,5 mm)",
+      "wert": 303,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Spannungsquerschnitt As Regelgewinde M24 (P = 3,0 mm)",
+      "wert": 353,
+      "einheit": "mm²"
+    },
+    {
+      "name": "Steigungsfaktor Flankendurchmesser d2 = d - k · P",
+      "wert": 0.6495,
+      "einheit": ""
+    },
+    {
+      "name": "Steigungsfaktor Kerndurchmesser Außengewinde d3 = d - k · P",
+      "wert": 1.22687,
+      "einheit": ""
+    },
+    {
+      "name": "Flankenwinkel metrisches ISO-Gewinde",
+      "wert": 60,
+      "einheit": "°"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Nichteisenmetall"
+    ],
+    "verfahren": [
+      "Schraubmontage",
+      "Auslegung"
+    ],
+    "feature": [
+      "Regelgewinde",
+      "Außengewinde",
+      "Schraube"
+    ],
+    "groesse": [
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M8",
+      "M10",
+      "M12",
+      "M14",
+      "M16",
+      "M18",
+      "M20",
+      "M22",
+      "M24"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.wuerth-industrie.com/web/media/downloads/brochures/de_wis/dino-technik.pdf",
+      "stelle": "Seiten 1747 (Kap. 1.2.2), 1752 (Tabelle As, nom / Prüfkraft Fp) und 1754 (Kap. 1.4 Formel Nenn-Spannungsquerschnitt)",
+      "zitat": "Der Nenn-Spannungsquerschnitt wird wie folgt berechnet:",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://www.schrauben-lexikon.de/download/pdf/TechnischeDaten.pdf",
+      "stelle": "Tabelle 23: Mindestbruchkräfte für metrisches ISO-Regelgewinde (Spalte Nenn-Spannungsquerschnitt As)",
+      "zitat": "Tabelle 23: Mindestbruchkräfte für metrisches ISO-Regelgewinde",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube/schraubenverbindung.php",
+      "stelle": "Abschnitte Gewindeabmessungen Metrisches ISO Gewinde und Spannungen / Zugspannung",
+      "zitat": "Die Zugspannung in einer Schraubenverbindung bezieht sich auf den Spannungsquerschnitt des Gewindes.",
+      "abgerufen": "2026-12-04"
+    }
+  ],
+  "begruendung": "Durch die schraubenförmige Gewindenut stützt das umliegende Gewindeprofil den Kernquerschnitt im Zugversuch ab, sodass die Bruch- und Tragfähigkeit höher liegt als beim glatten Stab mit reinem Kerndurchmesser d3. Daher wird normgemäß mit dem mittleren Spannungsdurchmesser ds = (d2 + d3) / 2 gerechnet.",
+  "ausnahmen": "Bei Dehnschrauben ist nicht der Spannungsquerschnitt des Gewindes, sondern der geringere Querschnitt des abgedrehten Dehnschafts für die Zugspannung maßgebend. Bei feuerverzinkten Schrauben nach DIN EN ISO 10684 kann ein starkes Gewindeuntermaß den tragenden Spannungsquerschnitt verringern. Bei metrischen Feingewinden gleicher Nenngröße steigt As durch die kleinere Steigung gegenüber Regelgewinden an.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "festigkeitsklassen_schrauben_streckgrenze_zugfestigkeit"
+    }
+  ]
+}

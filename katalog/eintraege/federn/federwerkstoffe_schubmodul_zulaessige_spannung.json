@@ -1,0 +1,197 @@
+{
+  "id": "federwerkstoffe_schubmodul_zulaessige_spannung",
+  "aussage": "Bei der Federauslegung bestimmen Schubmodul G, Elastizitätsmodul E und die drahtdurchmesserabhängige Mindestzugfestigkeit R_m Steifigkeit und zulässige Beanspruchung: Für Raumtemperatur (20 °C) nennt Gutekunst für patentiert gezogenen Federstahldraht nach DIN EN 10270-1 (SH/DH, 1.1200) G = 81 500 N/mm² (E = 206 000 N/mm², R_m = 1200 bis 2940 N/mm², max. Einsatztemperatur 80 °C bzw. bei geringer Last 80–150 °C), für rostfreien austenitischen Federstahl 1.4310 (X10CrNi18-8, EN 10270-3 / EN ISO 6931-1) G = 70 000 N/mm² (E = 185 000 N/mm², R_m = 1100 bis 2500 N/mm², max. 160 °C bzw. 250 °C bei niedriger Belastung) und für die unmagnetische, elektrisch leitfähige Federbronze CuSn6 (2.1020 / CW452K, EN 12166) G = 42 000 N/mm² (E = 115 000 N/mm², R_m bis 900 N/mm² bzw. F95 bei d = 1 mm: 920 N/mm², max. 60–100 °C je nach Quelle und Belastung). Da garantierte Proportionalitätsgrenzen R_p oft fehlen (Streckgrenzenverhältnis bei Federstahl üblicherweise > 85 %), werden zulässige Spannungen auf R_m bezogen: Druckfedern τ_zul = 0,5 · R_m (Block τ_czul = 0,56 · R_m), Zugfedern τ_zul = 0,45 · R_m und Schenkelfedern σ_zul = 0,7 · R_m. Mit steigender Temperatur T sinken G und E näherungsweise um G_t = G_20 · (3620 - T) / 3600.",
+  "werte": [
+    {
+      "name": "Schubmodul G bei 20 °C – Federstahldraht EN 10270-1 (SH/DH)",
+      "wert": 81500,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E bei 20 °C – Federstahldraht EN 10270-1 (SH/DH)",
+      "wert": 206000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m Bereich – Federstahldraht EN 10270-1 (SH/DH)",
+      "bereich": [1200, 2940],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m bei d = 1,00 mm – Federstahldraht EN 10270-1 DH/SH",
+      "wert": 2220,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur EN 10270-1 (Standardangabe / hohe Belastung)",
+      "bereich": [60, 80],
+      "einheit": "°C"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Rostfreier Federstahl 1.4310",
+      "wert": 70000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E bei 20 °C – Rostfreier Federstahl 1.4310",
+      "wert": 185000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m Bereich – Rostfreier Federstahl 1.4310 (Datenblatt)",
+      "bereich": [1100, 2500],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m bei d = 1,00 mm – Rostfreier Federstahl 1.4310",
+      "wert": 1855,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur 1.4310 (hohe bis niedrige Belastung)",
+      "bereich": [160, 250],
+      "einheit": "°C"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Federbronze CuSn6 (EN 12166)",
+      "wert": 42000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E bei 20 °C – Federbronze CuSn6 (EN 12166)",
+      "wert": 115000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m bei d = 1,00 mm – CuSn6 F95 nach EN 12166",
+      "wert": 920,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur CuSn6 (Quellenbereich 60 °C bis 100 °C)",
+      "bereich": [60, 100],
+      "einheit": "°C"
+    },
+    {
+      "name": "Mindest-Streckgrenzenverhältnis R_p / R_m von Federstählen",
+      "wert": 85,
+      "einheit": "%"
+    },
+    {
+      "name": "Faktor zulässige Schubspannung Druckfeder τ_zul / R_m",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor zulässige Block-Schubspannung Druckfeder τ_czul / R_m",
+      "wert": 0.56,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor zulässige Schubspannung Zugfeder τ_zul / R_m",
+      "wert": 0.45,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor zulässige Biegespannung Schenkelfeder σ_zul / R_m",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Bezugstemperatur-Faktor Zähler in G_t = G_20 · (3620 - T) / 3600",
+      "wert": 3620,
+      "einheit": ""
+    },
+    {
+      "name": "Normierungs-Nenner in G_t = G_20 · (3620 - T) / 3600",
+      "wert": 3600,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "EN 10270-1-SH",
+      "EN 10270-1-DH",
+      "1.4310",
+      "CuSn6"
+    ],
+    "verfahren": [
+      "Kaltumformen",
+      "Federauslegung"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Zugfeder",
+      "Schenkelfeder",
+      "Schubmodul",
+      "Zulässige Spannung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://blog.federnshop.com/federstahldraht/",
+      "stelle": "Gutekunst Federn Blog – Federstahldrähte und ihre Eigenschaften (EN 10270-1 SH/DH, 1.4310, CuSn6)",
+      "zitat": "Hierbei ist der maßgebliche Unterschied das Streckgrenzenverhältnis, d.h. das Verhältnis von Elastizitätsgrenze zu Zugfestigkeit des Werkstoffs, welches bei Federstählen normalerweise bei >85 % liegt.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/federstahl/",
+      "stelle": "Gutekunst Federn Blog – Federstahl Eigenschaften (Tabelle E-Modul, G-Modul, max. Einsatztemperatur)",
+      "zitat": "Das Federnsortiment im Gutekunst Federnkatalog ist aus Federstahldraht (EN 10270-1DH/SH) und rostfreien Federstahldraht (EN 10270-3-1.4310).",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/zugfestigkeit-federwerkstoffe/",
+      "stelle": "Gutekunst Federn Blog – Zugfestigkeit Federwerkstoffe (zulässige Spannungen nach Federtyp)",
+      "zitat": "Obwohl die Proportionalitätsgrenze „Rp“ die technische Elastizitätsgrenze des Federstahls beschreibt, wird bei der Berechnung der zulässigen Spannung auf den Zugfestigkeitswert „Rm“ zurückgegriffen.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/federwerkstoffe/",
+      "stelle": "Gutekunst Federn Blog – Maximale Arbeitstemperatur Federwerkstoffe (Grenztemperaturen bei minimaler Relaxation)",
+      "zitat": "Die Höhe der Arbeitstemperatur kann die Funktion einer Metallfeder erheblich beeinflussen, da die Neigung zu Relaxation mit steigender Temperatur zunimmt.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Tab. 1.1 (S. 6) & Kap. 1.3.5.1 Temperaturformel G_t (S. 9)",
+      "zitat": "Außerdem nehmen die für die Federfunktion wichtigen Werkstoffeigenschaften Elastizitätsmodul und Schubmodul mit steigender Temperatur ab.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/wp-content/uploads/Gutekunst_Zugfestigkeit_EN10270-1DH.pdf",
+      "stelle": "Gutekunst Datenblatt Zugfestigkeit EN 10270-1-DH/-SH (Zeile d = 1,00 mm -> Rm = 2220 N/mm²)",
+      "zitat": "Zugfestigkeit von Federstahldraht nach DIN EN 10270-1-DH/-SH in Abhängigkeit vom Durchmesser (Angaben ohne Gewähr)",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/wp-content/uploads/Gutekunst_Zugfestigkeit_EN10270-3-1.4310.pdf",
+      "stelle": "Gutekunst Datenblatt Zugfestigkeit EN 10270-3-1.4310 (Zeile d = 1,00 mm -> Rm = 1855 N/mm²)",
+      "zitat": "Zugfestigkeit von Federstahldraht nach DIN EN 10270-3-1.4310 in Abhängigkeit vom Durchmesser (ohne Gewähr)",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/wp-content/uploads/Gutekunst_Zugfestigkeit_EN12166_CuSn6F95.pdf",
+      "stelle": "Gutekunst Datenblatt Zugfestigkeit EN 12166 CuSn6 F95 (Zeile d = 1,00 mm -> Rm = 920,0 N/mm²)",
+      "zitat": "Zugfestigkeit von Federstahldraht nach DIN EN 12166 CuSn6 F95 in Abhängigkeit vom Durchmesser (ohne Gewähr)",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "Der Schubmodul G geht linear in die Federrate von Torsions-Schraubenfedern (Druck- und Zugfedern) ein, der E-Modul analog in Biegefedern (Schenkelfedern). CuSn6 erreicht mit G = 42 000 N/mm² nur rund die Hälfte des Schubmoduls von Federstahl (81 500 N/mm²) und etwa ein Drittel bis die Hälfte der Zugfestigkeit, punktet aber durch vollständige Unmagnetisierbarkeit und hohe elektrische Leitfähigkeit; 1.4310 liegt mit G = 70 000 N/mm² dazwischen, ist korrosionsbeständig, wird durch Kaltverformung jedoch leicht magnetisierbar. Weil bei kaltgezogenen Federdrähten die Zugfestigkeit stark vom Ziehgrad abhängt, sinkt R_m mit steigendem Drahtdurchmesser d deutlich ab.",
+  "ausnahmen": "Abweichungen zwischen den Gutekunst-Quellen: (1) Für CuSn6 nennt die Übersichtstabelle (blog.federnshop.com/federstahl/) eine maximale Einsatztemperatur von 60 °C, das Datenblatt (federstahldraht/) -200 bis 80 °C, und die Relaxationstabelle (federwerkstoffe/ bzw. Das Federn 1x1 Tab. 1.4) 80 °C bei hoher bzw. 100 °C bei niedriger Belastung. (2) Für 1.4310 nennt der Einleitungstext (federstahl/, federstahldraht/) R_m = 1250 bis 2200 N/mm², der Werkstoffblock in federstahldraht/ dagegen 1100 bis 2500 N/mm²; die Einsatztemperatur liegt laut Datenblock bei -200 bis 160 °C, bei niedriger Belastung laut Tab. 1.4 bis 250 °C (und minimal -200 °C laut Tab. 1.5). (3) Im Zugfestigkeits-PDF für 1.4310 steht bei d = 0,70 mm der Ausreißer 1648 N/mm² (offenbar Tippfehler statt ca. 1948 N/mm²). (4) Die statischen Faktoren τ_zul = 0,5·R_m bzw. 0,45·R_m ersetzen bei dynamischer Belastung nicht den Dauerfestigkeitsnachweis nach Goodman-Diagramm.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_dauerfestigkeit_schubspannung_goodman"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand"
+    }
+  ]
+}

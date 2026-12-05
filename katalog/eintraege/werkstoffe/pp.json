@@ -1,0 +1,175 @@
+{
+  "id": "pp",
+  "aussage": "Polypropylen (PP) ist ein sehr leichter, chemikalienbeständiger und ermüdungsfester teilkristalliner Thermoplast (Dichte 900 kg/m³ bzw. 0,903 g/cm³), der im FDM-3D-Druck jedoch geringe Festigkeit und Steifigkeit (Ultrafuse PP: Zugfestigkeit 11,9 MPa XY / 8,9 MPa ZX, Zug-E-Modul 470 MPa XY / 554 MPa ZX; PP-H-Halbzeug: 33 MPa Streckspannung, 1450 MPa E-Modul) bei sehr hoher Bruchdehnung in XY (>200 %, ZX nur 3,2 %) aufweist. Unter Dauerlast zeigt PP ein ausgeprägtes Kriechverhalten: Der Zug-Kriechmodul nach ISO 899-1 fällt bei PP-H nach 1000 h (0,5 % Dehnung) auf 500 MPa ab (rund ein Drittel des Kurzzeit-E-Moduls von 1450 MPa); zudem erschweren hohe thermische Schwindung (Warping) und geringe Oberflächenenergie die Druckbetthaftung.",
+  "werte": [
+    {
+      "name": "Dichte (PP-H, Kern / ISO 1183)",
+      "wert": 0.903,
+      "einheit": "g/cm³"
+    },
+    {
+      "name": "Dichte (FDM-Druckteil Ultrafuse PP, ISO 1183-1)",
+      "wert": 900,
+      "einheit": "kg/m³"
+    },
+    {
+      "name": "Elastizitaetsmodul (XY-Druckrichtung, Ultrafuse PP)",
+      "wert": 470,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Elastizitaetsmodul (Z-Druckrichtung, Ultrafuse PP)",
+      "wert": 554,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Elastizitaetsmodul (PP-H Halbzeug, Kern / ISO 527)",
+      "wert": 1450,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zug-Kriechmodul (0,5% 1000h, PP-H, ISO 899-1)",
+      "wert": 500,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugfestigkeit Rm (XY-Druckrichtung, Ultrafuse PP)",
+      "wert": 11.9,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugfestigkeit Rm (Z-Druckrichtung, Ultrafuse PP)",
+      "wert": 8.9,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Streckspannung (PP-H, Kern / ISO 527)",
+      "wert": 33,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Bruchdehnung min. (XY-Druckrichtung, Ultrafuse PP)",
+      "wert": 200,
+      "einheit": "%"
+    },
+    {
+      "name": "Bruchdehnung (Z-Druckrichtung, Ultrafuse PP)",
+      "wert": 3.2,
+      "einheit": "%"
+    },
+    {
+      "name": "Bruchdehnung (PP-H, Kern / ISO 527)",
+      "wert": 700,
+      "einheit": "%"
+    },
+    {
+      "name": "Schmelztemperatur (Ultrafuse PP 141 / PP-H Kern 163)",
+      "bereich": [
+        141,
+        163
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Waermeformbestaendigkeit HDT (0.45 MPa, PP-H)",
+      "wert": 85,
+      "einheit": "°C"
+    },
+    {
+      "name": "Waermeformbestaendigkeit HDT (1.8 MPa, PP-H)",
+      "wert": 55,
+      "einheit": "°C"
+    },
+    {
+      "name": "Vicat-Erweichungstemperatur B (50 N, PP-H)",
+      "wert": 90,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauergebrauchstemperatur (einfach3ddruck 80 / Kern PP-H 100)",
+      "bereich": [
+        80,
+        100
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Min. Anwendungstemperatur",
+      "wert": 0,
+      "einheit": "°C"
+    },
+    {
+      "name": "Waermeleitfaehigkeit (PP-H, ISO 22007)",
+      "wert": 0.22,
+      "einheit": "W/(m*K)"
+    },
+    {
+      "name": "Waermeausdehnungskoeffizient (PP-H, ISO 11359)",
+      "bereich": [
+        100,
+        200
+      ],
+      "einheit": "10^-6/K"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "PP",
+      "Polypropylen",
+      "PP-H",
+      "Ultrafuse PP"
+    ],
+    "verfahren": [
+      "FDM-Druck",
+      "FFF-Druck",
+      "Spritzguss",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Filmscharnier",
+      "Behaelter",
+      "Dichtung",
+      "Halterung",
+      "Schutzteil"
+    ],
+    "groesse": [
+      "alle"
+    ],
+    "festigkeitsklasse": [
+      "XY-Druckrichtung",
+      "ZX-Druckrichtung"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.3dprod.com/wp-content/uploads/2023/11/FDM-PP_TDS-Ultrafuse-PP.pdf",
+      "stelle": "BASF 3D Printing Solutions – Technical Data Sheet Ultrafuse PP (Version 3.2), S. 1–3",
+      "zitat": "Ultrafuse PP is high-performance thermoplastic with low density, high elasticity and high resistance to fatigue.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.kern.de/de/technisches-datenblatt/polypropylen-pp-h?n=1502_1",
+      "stelle": "Kern GmbH – Technisches Datenblatt Polypropylen Homopolymer (PP-H, Nr. 1502)",
+      "zitat": "Zug-Kriechmodul (0,5% 1000h) ISO 899-1 500 MPa",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://einfach3ddruck.de/pp-filament-im-3d-druck/",
+      "stelle": "einfach3ddruck – PP Filament im 3D-Druck: Eigenschaften und Druckparameter",
+      "zitat": "Polypropylen zeigt eine ausgeprägte thermische Schwindung, was zu Verzug (Warping) von Bauteilen führen kann. Die geringe Oberflächenenergie erschwert die Haftung auf unbehandelten Druckbettoberflächen.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.kern.de/de/kunststofflexikon/kriechen",
+      "stelle": "Kern GmbH – Kunststoff-Lexikon: Kriechen",
+      "zitat": "Kriechen ist die langsame plastische Verformung eines Werkstoffes unter gleich bleibender Last. Das Kriechverhalten ist meist auch temperaturabhängig. Das Zugkriechmodul ist eine Kennzahl für das Kriechen.",
+      "abgerufen": "2026-12-03"
+    }
+  ],
+  "begruendung": "Als unpolares Polyolefin mit niedriger Glasübergangstemperatur besitzt PP bei Raumtemperatur hohe Kettenbeweglichkeit: Dadurch widersteht es Wechselbiegung (z. B. Filmscharniere) und Chemikalien (Säuren, Laugen, Alkohole, Wasseraufnahme < 0,1 %), kriecht unter konstanter mechanischer Last aber stark (Zug-Kriechmodul nach 1000 h nur ca. 34 % des Kurzzeit-Zug-E-Moduls bei PP-H) und weist eine hohe Wärmeausdehnung (100–200·10^-6/K) auf.",
+  "ausnahmen": "Abweichungen zwischen den Quellen: (1) FDM-gedrucktes Ultrafuse PP (Copolymer/Filamentformulierung) liegt mit 11,9 MPa (XY) bzw. 8,9 MPa (ZX) Zugfestigkeit, 470 bzw. 554 MPa Zug-E-Modul und 141 °C Schmelzpunkt deutlich unter homopolymerem PP-H-Halbzeug (Kern: 33 MPa Streckspannung, 1450 MPa E-Modul, 163 °C Schmelzpunkt; einfach3ddruck nennt pauschal 30 N/mm² und 80 °C Dauereinsatz). (2) Querkontraktionszahl wurde in den herangezogenen Datenblättern nicht beziffert. (3) PP-H versprödet nahe 0 °C (Kerbschlagzähigkeit fällt von 5 kJ/m² bei 23 °C auf 1,5 kJ/m² bei -30 °C) und erfordert im FDM-Druck ein PP-Klebeband oder PP-Haftmittel sowie geringe Bauteilkühlung gegen Delamination.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": []
+}

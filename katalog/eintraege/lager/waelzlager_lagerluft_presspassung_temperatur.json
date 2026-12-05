@@ -1,0 +1,134 @@
+{
+  "id": "waelzlager_lagerluft_presspassung_temperatur",
+  "aussage": "Die Lagerluft eines unmontierten Wälzlagers (ISO-Klassen C2 < CN/Normal < C3 < C4 < C5; z. B. für Rillenkugellager mit Bohrung 30 < d <= 40 mm: C2 = 1–11 µm, CN = 6–20 µm, C3 = 15–33 µm, C4 = 28–46 µm, C5 = 40–64 µm) nimmt beim Einbau und im Betrieb zum effektiven Betriebsspiel δeff = δo − (δf + δt) ab. Feste Übermaßpassungen weiten den Innenring auf und drücken den Außenring zusammen (SKF: Δrfit = Δ1·f1 + Δ2·f2 mit Reduktionsfaktor f1, f2 ca. 0,7–1,0 aus Diagramm 2; NTN-Näherung: δf = (0,70–0,90)·Δdeff bzw. 70–90 % des effektiven Übermaßes). Im Betrieb ist der Innenring meist 5 bis 10 °C wärmer als der Außenring, was die Lagerluft weiter verringert (SKF: Δrtemp = 0,012·ΔT·dm mit dm = (d+D)/2; NTN: δt = α·ΔT·Do mit α = 12,5×10⁻⁶/°C und Do = 0,20·(d+4,0·D) für Kugellager bzw. 0,25·(d+3,0·D) für Rollenlager). Daher wird bei engen Presspassungen, großen Temperaturdifferenzen (z. B. beim Anlauf oder an Elektromotoren) oder hoher Drehzahl eine erhöhte Lagerluft wie C3 oder C4 gewählt, um ein knapp positives Betriebsspiel sicherzustellen und ein Verspannen oder Fressen zu vermeiden; C2 dient umgekehrt spielarmen Führungen ohne große Passungs- oder Wärmedehnungsverluste.",
+  "werte": [
+    {
+      "name": "Radiale Lagerluft C2 (Rillenkugellager 30 < d <= 40 mm, z. B. 6008)",
+      "bereich": [1, 11],
+      "einheit": "µm"
+    },
+    {
+      "name": "Radiale Lagerluft CN / Normal (Rillenkugellager 30 < d <= 40 mm)",
+      "bereich": [6, 20],
+      "einheit": "µm"
+    },
+    {
+      "name": "Radiale Lagerluft C3 (Rillenkugellager 30 < d <= 40 mm)",
+      "bereich": [15, 33],
+      "einheit": "µm"
+    },
+    {
+      "name": "Radiale Lagerluft C4 (Rillenkugellager 30 < d <= 40 mm, z. B. 6008)",
+      "bereich": [28, 46],
+      "einheit": "µm"
+    },
+    {
+      "name": "Radiale Lagerluft C5 (Rillenkugellager 30 < d <= 40 mm)",
+      "bereich": [40, 64],
+      "einheit": "µm"
+    },
+    {
+      "name": "Reduktionsanteil effektives Übermaß auf Lagerluft (NTN Näherung δf)",
+      "bereich": [70, 90],
+      "einheit": "%"
+    },
+    {
+      "name": "Typische Temperaturdifferenz zwischen Innen- und Außenring im Betrieb (NTN)",
+      "bereich": [5, 10],
+      "einheit": "°C"
+    },
+    {
+      "name": "Temperaturbeiwert Lagerluftverlust Δrtemp = 0,012 · ΔT · dm (SKF Stahl/Gusseisen)",
+      "wert": 0.012,
+      "einheit": "µm/(K·mm)"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient Wälzlagerstahl α (NTN)",
+      "wert": 12.5,
+      "einheit": "10^-6 / °C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "Stahl",
+      "Gusseisen"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Lagerluft",
+      "Presspassung",
+      "Lagersitz"
+    ],
+    "groesse": [
+      "30 < d <= 40 mm",
+      "6008"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter A.1 Bearing basics, S. 26 (Bearing internal clearance) & Chapter B.7 Bearing execution, S. 184 (Clearance reduction caused by interference fits)",
+      "zitat": "The expansion of the inner ring or the [...] compression of the outer ring reduces the [...] internal clearance.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.7 Bearing execution, S. 184 (Clearance reduction caused by temperature difference)",
+      "zitat": "For a steel shaft and steel or [...] cast iron housing, the change can be esti- [...] Δrtemp = 0,012 ΔT dm",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.7 Bearing execution, Fig. 3 S. 185 (Selecting initial internal clearance) & Chapter 1 Table 6 S. 252",
+      "zitat": "The minimum clearance of the bearing clearance class must be equal to or greater than the estimated minimum initial internal clearance",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lagerspiel-vorspannung/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Die Berechnung des Betriebsspiels (Formel 12–16)",
+      "zitat": "Für die Berechnung des Betriebsspiels müssen Faktoren wie Passungen sowie Temperaturdifferenzen, die zwischen Innen- und Außenring auftreten, berücksichtigt werden.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lagerspiel-vorspannung/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Die Temperaturdifferenz δt (Formel 14)",
+      "zitat": "Wenn das Lager betrieben wird, ist der Außenring tatsächlich 5 bis 10 °C kühler als zum Beispiel der Innenring. Unter bestimmten Bedingungen wie überdurchschnittlich hoher Wärmeableitung des Gehäuses kann diese Differenz sogar noch größer ausfallen.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lagerspiel-vorspannung/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Das Übermaß δf (Formel 13)",
+      "zitat": "Der Einfachheit halber werden Faktoren wie unter anderem die Lager-, Wellen- und Gehäuseform sowie die verwendeten Materialien durch einen Zahlenwert von 70 %–90 % berücksichtigt.",
+      "abgerufen": "2026-11-29"
+    }
+  ],
+  "begruendung": "Wird ein Lagerring mit Übermaß auf eine Vollwelle gepresst oder in ein Gehäuse gedrückt, weitet sich der Innenring elastisch auf bzw. wird der Außenring eingeschnürt, sodass ein Großteil des Übermaßes (typisch 70–90 %) direkt als radiale Lagerluft verloren geht. Zusätzlich erwärmt sich im Betrieb der Innenring durch Reibung und schlechtere Wärmeabfuhr über die Welle meist stärker als das gekühlte Gehäuse, insbesondere während der Anlaufphase mit transientem Wärmestau (ΔTmax). Sinkt dadurch das Betriebsspiel unter Null in starke unkontrollierte Vorspannung, tragen alle Wälzkörper gleichzeitig unter erhöhter Reibung, was zu Überhitzung und raschem Ermüdungs- bzw. Fressausfall führt.",
+  "ausnahmen": "Abweichung bei den Berechnungsansätzen zwischen SKF und NTN: SKF berechnet die Passungsreduktion über durchmesserabhängige Faktoren f1 und f2 aus Diagramm 2 (ca. 0,7–1,0 als Funktion von d/D) und die Temperaturreduktion direkt über den mittleren Lagerdurchmesser dm = (d+D)/2 mit Δrtemp = 0,012·ΔT·dm, während NTN Wälzlagerwissen pauschal 70–90 % des effektiven Übermaßes ansetzt und die Temperaturdehnung über den angenäherten Außenring-Laufbahndurchmesser Do = 0,20·(d+4,0·D) bzw. 0,25·(d+3,0·D) berechnet. Für Leichtmetallgehäuse (höhere Wärmedehnung als Stahl/Gusseisen) oder Hohlwellen gelten diese Standardformeln nicht unverändert. Angestellte Lagerbauarten (einreihige Schrägkugellager, Kegelrollenlager) erhalten ihr Betriebsspiel bzw. ihre Vorspannung erst bei der Montage und verwenden keine C2/CN/C3-Klassen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_wellenpassung_umfangslast"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_gehaeusepassung_loslager"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    }
+  ]
+}

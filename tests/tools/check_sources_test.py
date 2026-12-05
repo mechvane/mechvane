@@ -17,6 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from tools.check_sources import (
+    SourceFetcher,
     clean_latex,
     extract_markdown_links,
     find_urls_in_text,
@@ -211,6 +212,163 @@ def test_number_range():
     assert "15" in num_vals, f"15 missing: {num_vals}"
 
 
+def test_cache_skips_429():
+    """HTTP 429 must not be written to disk cache or memory cache (#177)."""
+    import hashlib, http.server, tempfile, threading
+    calls = 0
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                self.send_response(429)
+                self.send_header("Content-Type", "text/plain")
+                self.end_headers()
+                self.wfile.write(b"Too Many Requests")
+            else:
+                body = b"<html><body><p>Recovered page content</p></body></html>"
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{srv.server_address[1]}/rate-limited"
+        with tempfile.TemporaryDirectory() as cache_dir:
+            cache = Path(cache_dir)
+            f1 = SourceFetcher(cache_dir=cache, timeout=2)
+            r1 = f1.fetch(url)
+            assert r1["status_code"] == 429, r1
+            assert list(cache.glob("*.json")) == [], f"429 was cached on disk: {list(cache.iterdir())}"
+            assert url not in f1.memory_cache, "429 was kept in memory_cache"
+
+            # Second fetcher must hit the server again and cache the 200 response
+            f2 = SourceFetcher(cache_dir=cache, timeout=2)
+            r2 = f2.fetch(url)
+            assert r2["status_code"] == 200 and "Recovered page content" in r2["text"], r2
+            assert calls == 2, f"Expected 2 server calls, got {calls}"
+            key = hashlib.sha256(url.encode("utf-8")).hexdigest()
+            assert (cache / f"{key}.json").exists(), "200 metadata was not cached"
+
+            # Third fetcher must serve the cached 200 without hitting the server
+            f3 = SourceFetcher(cache_dir=cache, timeout=2)
+            r3 = f3.fetch(url)
+            assert r3["status_code"] == 200 and "Recovered page content" in r3["text"], r3
+            assert calls == 2, f"Expected cached 200 without new server call, got {calls}"
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_cache_skips_timeout():
+    """Timeouts (status 0) must not be cached (#177)."""
+    import http.server, tempfile, threading
+    calls = 0
+    unblock = threading.Event()
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                unblock.wait(timeout=2.0)
+                return
+            body = b"<html><body><p>Fast response</p></body></html>"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{srv.server_address[1]}/slow"
+        with tempfile.TemporaryDirectory() as cache_dir:
+            cache = Path(cache_dir)
+            f1 = SourceFetcher(cache_dir=cache, timeout=0.2)
+            r1 = f1.fetch(url)
+            assert r1["status_code"] == 0, r1
+            assert "timed out" in r1["error"].lower(), r1
+            assert list(cache.glob("*.json")) == [], f"Timeout was cached on disk: {list(cache.iterdir())}"
+            assert url not in f1.memory_cache, "Timeout was kept in memory_cache"
+
+            f2 = SourceFetcher(cache_dir=cache, timeout=2)
+            r2 = f2.fetch(url)
+            assert r2["status_code"] == 200 and "Fast response" in r2["text"], r2
+            assert calls == 2, f"Expected 2 server calls, got {calls}"
+    finally:
+        unblock.set()
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_cache_skips_status_zero():
+    """Connection errors (status 0) must not be cached (#177)."""
+    import socket, tempfile
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+
+    url = f"http://127.0.0.1:{port}/unreachable"
+    with tempfile.TemporaryDirectory() as cache_dir:
+        cache = Path(cache_dir)
+        f1 = SourceFetcher(cache_dir=cache, timeout=2)
+        r1 = f1.fetch(url)
+        assert r1["status_code"] == 0 and r1["error"], r1
+        assert list(cache.glob("*.json")) == [], f"Status 0 was cached on disk: {list(cache.iterdir())}"
+        assert url not in f1.memory_cache, "Status 0 was kept in memory_cache"
+
+
+def test_cache_ignores_stale_error_entries():
+    """Existing non-200 cache files on disk (429, 0) must be ignored and re-fetched (#177)."""
+    import hashlib, http.server, json, tempfile, threading
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = b"<html><body><p>Live 200 page</p></body></html>"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with tempfile.TemporaryDirectory() as cache_dir:
+            cache = Path(cache_dir)
+            for idx, stale_status in enumerate((429, 0)):
+                url = f"http://127.0.0.1:{srv.server_address[1]}/page-{idx}"
+                key = hashlib.sha256(url.encode("utf-8")).hexdigest()
+                (cache / f"{key}.json").write_text(json.dumps({
+                    "url": url,
+                    "status_code": stale_status,
+                    "error": "stale error",
+                }), encoding="utf-8")
+                res = SourceFetcher(cache_dir=cache, timeout=2).fetch(url)
+                assert res["status_code"] == 200 and "Live 200 page" in res["text"], (stale_status, res)
+                saved = json.loads((cache / f"{key}.json").read_text(encoding="utf-8"))
+                assert saved["status_code"] == 200, saved
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
 def main():
     print("Running check_sources unit tests...")
     test_markdown_link_extraction()
@@ -233,6 +391,14 @@ def main():
     print("  ✓ Number range")
     test_json_catalog_entry()
     print("  ✓ JSON catalog entry")
+    test_cache_skips_429()
+    print("  ✓ Cache skips HTTP 429")
+    test_cache_skips_timeout()
+    print("  ✓ Cache skips timeout")
+    test_cache_skips_status_zero()
+    print("  ✓ Cache skips status 0")
+    test_cache_ignores_stale_error_entries()
+    print("  ✓ Cache ignores stale non-200 entries")
     print("All unit tests passed successfully!")
     sys.exit(0)
 

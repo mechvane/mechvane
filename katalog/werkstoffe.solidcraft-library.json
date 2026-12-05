@@ -82,6 +82,32 @@
       }
     },
     {
+      "id": "mechvane.werkstoffe/appearance-10b8cbd624a678bb",
+      "revision": "10b8cbd624a678bb29a01934216739cf28957695fb119209d0202d3bcfe63916",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "appearance",
+        "value": {
+          "name": "16MnCr5 +case hardened",
+          "color": [
+            124,
+            130,
+            136
+          ],
+          "opacity": 1.0,
+          "pbr": {
+            "metallic": 1.0,
+            "roughness": 0.4,
+            "dielectric_ior": 1.5
+          }
+        }
+      }
+    },
+    {
       "id": "mechvane.werkstoffe/appearance-12c9504d753d752c",
       "revision": "12c9504d753d752c4b688270a197f80b87a6d73b864ec8d15b4eefcc09c49566",
       "provenance": {
@@ -128,6 +154,32 @@
           "pbr": {
             "metallic": 1.0,
             "roughness": 0.3,
+            "dielectric_ior": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "mechvane.werkstoffe/appearance-14fcd0ebb491a22e",
+      "revision": "14fcd0ebb491a22ea18f808e8b36a41419128e42c4c5357566e3ea7328d52593",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "appearance",
+        "value": {
+          "name": "PP",
+          "color": [
+            216,
+            216,
+            212
+          ],
+          "opacity": 1.0,
+          "pbr": {
+            "metallic": 0.0,
+            "roughness": 0.5,
             "dielectric_ior": 1.5
           }
         }
@@ -342,6 +394,32 @@
       }
     },
     {
+      "id": "mechvane.werkstoffe/appearance-857857ffa8e901fc",
+      "revision": "857857ffa8e901fc090e411451173d914964016fe512184b84f06a8b66271e8c",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "appearance",
+        "value": {
+          "name": "PETG-CF",
+          "color": [
+            216,
+            216,
+            212
+          ],
+          "opacity": 1.0,
+          "pbr": {
+            "metallic": 0.0,
+            "roughness": 0.5,
+            "dielectric_ior": 1.5
+          }
+        }
+      }
+    },
+    {
       "id": "mechvane.werkstoffe/appearance-868268bc3f99da06",
       "revision": "868268bc3f99da06471ca3d5ded2db36e001c148abe90ca0e241e5f4539a434a",
       "provenance": {
@@ -550,6 +628,32 @@
       }
     },
     {
+      "id": "mechvane.werkstoffe/appearance-c9593d2b556ad381",
+      "revision": "c9593d2b556ad381c5f92d5322f8aeefe5e0aba91fcfbb6fac7866970632fadf",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "appearance",
+        "value": {
+          "name": "CuSn8",
+          "color": [
+            144,
+            149,
+            154
+          ],
+          "opacity": 1.0,
+          "pbr": {
+            "metallic": 1.0,
+            "roughness": 0.4,
+            "dielectric_ior": 1.5
+          }
+        }
+      }
+    },
+    {
       "id": "mechvane.werkstoffe/appearance-d5b58bd92238f25f",
       "revision": "d5b58bd92238f25f3870771607b77048d683e308c2677feb6dbe09e82493a263",
       "provenance": {
@@ -706,6 +810,58 @@
       }
     },
     {
+      "id": "mechvane.werkstoffe/appearance-ef60d581a7d5c3cf",
+      "revision": "ef60d581a7d5c3cf46d2780ed7be5694459523f6baaf0d780b161b6b803d7fd7",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "appearance",
+        "value": {
+          "name": "CuSn12-C",
+          "color": [
+            144,
+            149,
+            154
+          ],
+          "opacity": 1.0,
+          "pbr": {
+            "metallic": 1.0,
+            "roughness": 0.4,
+            "dielectric_ior": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "mechvane.werkstoffe/appearance-f49cbb90fc0c8623",
+      "revision": "f49cbb90fc0c8623a89645e0a9144bdd9b6afb4c8359faeb1444e28cd9f9762c",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "appearance",
+        "value": {
+          "name": "ABS",
+          "color": [
+            216,
+            216,
+            212
+          ],
+          "opacity": 1.0,
+          "pbr": {
+            "metallic": 0.0,
+            "roughness": 0.5,
+            "dielectric_ior": 1.5
+          }
+        }
+      }
+    },
+    {
       "id": "mechvane.werkstoffe/appearance-fe175af0bffe7f96",
       "revision": "fe175af0bffe7f96342e00000f498198398e5327d8aaae307e5854b9ea337ed6",
       "provenance": {
@@ -726,6 +882,32 @@
           "pbr": {
             "metallic": 1.0,
             "roughness": 0.4,
+            "dielectric_ior": 1.5
+          }
+        }
+      }
+    },
+    {
+      "id": "mechvane.werkstoffe/appearance-fffc6bba82323f0d",
+      "revision": "fffc6bba82323f0dbf0ef114f84d25190e6fa296425002686964ada357db10ae",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "appearance",
+        "value": {
+          "name": "Ti-6Al-4V",
+          "color": [
+            169,
+            173,
+            177
+          ],
+          "opacity": 1.0,
+          "pbr": {
+            "metallic": 1.0,
+            "roughness": 0.35,
             "dielectric_ior": 1.5
           }
         }
@@ -1054,6 +1236,106 @@
                   "moisture_dry_basis_kg_kg": null,
                   "strain_rate_per_s": null,
                   "state": "1.4301, X5CrNi18-10"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mechvane.werkstoffe/material-0d67eea515594272",
+      "revision": "0d67eea515594272eb00ef8a02c92b76ebab9aabbe5d3155596929a7b06dc9d4",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "material",
+        "value": {
+          "name": "PETG-CF",
+          "density_g_cm3": 1.27,
+          "appearance": {
+            "name": "PETG-CF",
+            "color": [
+              216,
+              216,
+              212
+            ],
+            "opacity": 1.0,
+            "pbr": {
+              "metallic": 0.0,
+              "roughness": 0.5,
+              "dielectric_ior": 1.5
+            }
+          },
+          "physical_card": {
+            "schema_version": 1,
+            "designation": "PETG-CF",
+            "family": "polymer",
+            "sources": [
+              {
+                "id": "s1",
+                "title": "Bambu Lab – Technical Data Sheet PETG-CF (V3.0), Physical & Mechanical Properties",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Bambu_PETG-CF_Technical_Data_Sheet_V2.pdf"
+              },
+              {
+                "id": "s2",
+                "title": "Extrudr – Technisches Datenblatt XPETG CF, Abschnitt 1 Beschreibung & Abschnitt 3 Eigenschaften",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://filamentworld.de/fact-sheets/Extrudr_XPETG-CF_Datenblatt_DE.pdf"
+              },
+              {
+                "id": "s3",
+                "title": "Spectrum Filaments – Technical Data Sheet The Filament PETG CF",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://spectrumfilaments.com/wp-content/uploads/2024/11/eng_tds_the_filament_petg_cf.pdf"
+              },
+              {
+                "id": "s4",
+                "title": "Prusa Research – Prusament PETG Carbon Fiber (Characteristics)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://prusament.com/materials/prusament-petg-carbon-fiber/"
+              },
+              {
+                "id": "s5",
+                "title": "Kern GmbH – Kunststoff-Lexikon: Kriechen",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.kern.de/de/kunststofflexikon/kriechen"
+              }
+            ],
+            "properties": [
+              {
+                "data": {
+                  "kind": "density",
+                  "kg_m3": 1270.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "PETG-CF, XPETG CF"
+                }
+              },
+              {
+                "data": {
+                  "kind": "tensile_strength",
+                  "pa": 29000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "PETG-CF, XPETG CF, minimum of XY and Z"
                 }
               }
             ]
@@ -1867,6 +2149,148 @@
       }
     },
     {
+      "id": "mechvane.werkstoffe/material-51208281b19f1458",
+      "revision": "51208281b19f1458becd8edf298593858fafaec163454de9c34c87a0967c4e4f",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "material",
+        "value": {
+          "name": "ABS",
+          "density_g_cm3": 1.08,
+          "appearance": {
+            "name": "ABS",
+            "color": [
+              216,
+              216,
+              212
+            ],
+            "opacity": 1.0,
+            "pbr": {
+              "metallic": 0.0,
+              "roughness": 0.5,
+              "dielectric_ior": 1.5
+            }
+          },
+          "physical_card": {
+            "schema_version": 1,
+            "designation": "ABS",
+            "family": "polymer",
+            "sources": [
+              {
+                "id": "s1",
+                "title": "Polymaker Wiki – Technical Data Sheet PolyLite ABS (Physical, Thermal and Mechanical Properties)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/abs-asa/polylite-tm-abs"
+              },
+              {
+                "id": "s2",
+                "title": "Extrudr – Technical Data Sheet DuraPro ABS, Section 1 & Section 3 Properties",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://3d.nice-cdn.com/upload/file/durapro-abs-TDS-en.pdf"
+              },
+              {
+                "id": "s3",
+                "title": "Kern GmbH – Technisches Datenblatt Acrylnitril/Butadien/Styrol (ABS, Nr. 2110)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.kern.de/de/technisches-datenblatt/acrylnitril-butadien-styrol-abs?n=2110_1"
+              },
+              {
+                "id": "s4",
+                "title": "Kern GmbH – Kunststoff-Lexikon: Kriechen",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.kern.de/de/kunststofflexikon/kriechen"
+              }
+            ],
+            "properties": [
+              {
+                "data": {
+                  "kind": "density",
+                  "kg_m3": 1080.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "ABS, Acrylnitril-Butadien-Styrol"
+                }
+              },
+              {
+                "data": {
+                  "kind": "tensile_strength",
+                  "pa": 29700000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "ABS, Acrylnitril-Butadien-Styrol, minimum of XY and Z"
+                }
+              },
+              {
+                "data": {
+                  "kind": "yield_strength",
+                  "pa": 45000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "ABS, Acrylnitril-Butadien-Styrol, minimum of XY and Z"
+                }
+              },
+              {
+                "data": {
+                  "kind": "thermal_conductivity",
+                  "w_m_k": [
+                    0.17,
+                    0.17,
+                    0.17
+                  ],
+                  "axes": "material123"
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "ABS, Acrylnitril-Butadien-Styrol"
+                }
+              },
+              {
+                "data": {
+                  "kind": "thermal_expansion",
+                  "per_k": [
+                    0.000095,
+                    0.000095,
+                    0.000095
+                  ],
+                  "axes": "material123"
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "ABS, Acrylnitril-Butadien-Styrol"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "mechvane.werkstoffe/material-5d1e5703d4fed2e2",
       "revision": "5d1e5703d4fed2e2193740518cc7e71a253598ba1a1436ec0286b44644baf641",
       "provenance": {
@@ -2189,6 +2613,106 @@
                   "moisture_dry_basis_kg_kg": null,
                   "strain_rate_per_s": null,
                   "state": "EN AC-42100, AlSi7Mg0,3"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mechvane.werkstoffe/material-6a6b609b65c27555",
+      "revision": "6a6b609b65c27555bea1f0ae19f7d76121326408d481d81e29bf9a703aa82552",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "material",
+        "value": {
+          "name": "Ti-6Al-4V",
+          "density_g_cm3": 4.44,
+          "appearance": {
+            "name": "Ti-6Al-4V",
+            "color": [
+              169,
+              173,
+              177
+            ],
+            "opacity": 1.0,
+            "pbr": {
+              "metallic": 1.0,
+              "roughness": 0.35,
+              "dielectric_ior": 1.5
+            }
+          },
+          "physical_card": {
+            "schema_version": 1,
+            "designation": "Ti-6Al-4V",
+            "family": "metal",
+            "sources": [
+              {
+                "id": "s1",
+                "title": "thyssenkrupp Materials Austria – Werkstoffdatenblatt Titan Grade 5 (3.7165), S. 1",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAMXAustria/assets.files/download/sonderwerkstoffe_datenblatt_titan_grade5.pdf"
+              },
+              {
+                "id": "s2",
+                "title": "HSM Stahl – Werkstoffdatenblatt 3.7164 Titan Grade 5 (Beschreibung & Physikalische Eigenschaften)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.hsm-stahl.de/werkstoff/37164/"
+              },
+              {
+                "id": "s3",
+                "title": "HSM Stahl – Titan Leitfaden: Eigenschaften, Legierungen, Normen (Abschnitte 1 und 2)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.hsm-stahl.de/news/titan-leitfaden/"
+              },
+              {
+                "id": "s4",
+                "title": "Mikron Tool – Expertise Titan (Abschnitt Die Herausforderung)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.mikrontool.com/de/Expertise/Titan"
+              },
+              {
+                "id": "s5",
+                "title": "Klein Metals – Titan Grade 5 ELI (3.7165), Abschnitt Zerspanung",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.kleinmetals.ch/produkt/titan-grade-5-eli/"
+              }
+            ],
+            "properties": [
+              {
+                "data": {
+                  "kind": "density",
+                  "kg_m3": 4440.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "Ti-6Al-4V, Ti6Al4V"
+                }
+              },
+              {
+                "data": {
+                  "kind": "yield_strength",
+                  "pa": 910000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "Ti-6Al-4V, Ti6Al4V, minimum"
                 }
               }
             ]
@@ -3384,6 +3908,158 @@
       }
     },
     {
+      "id": "mechvane.werkstoffe/material-9b0ae4a392f4b90a",
+      "revision": "9b0ae4a392f4b90a92a49fb0ab44fd1c095913d63f794fbbd93e6e41340a89c0",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "material",
+        "value": {
+          "name": "CuSn8",
+          "density_g_cm3": 8.845,
+          "appearance": {
+            "name": "CuSn8",
+            "color": [
+              144,
+              149,
+              154
+            ],
+            "opacity": 1.0,
+            "pbr": {
+              "metallic": 1.0,
+              "roughness": 0.4,
+              "dielectric_ior": 1.5
+            }
+          },
+          "physical_card": {
+            "schema_version": 1,
+            "designation": "CuSn8",
+            "family": "metal",
+            "sources": [
+              {
+                "id": "s1",
+                "title": "Deutsches Kupferinstitut – Werkstoff-Datenblatt CuSn8, Abschnitte 1, 3 und 4",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://kupfer.de/wp-content/uploads/2019/11/CuSn8-1.pdf"
+              },
+              {
+                "id": "s2",
+                "title": "Wieland-Werke AG – Datenblatt Wieland-B18 (CuSn8 / C52100 / CW453K), S. 1",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.wieland.com/de/content/download/9886/file/B18_RP_DE.pdf"
+              },
+              {
+                "id": "s3",
+                "title": "SGT Sinterform-Gleitlager-Technik AG – CuSn8 Gerollte Gleitlager BW/FB090",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.sgtbronze.ch/index.php/5-gerollte-gleitlager-standardg-leitlager-genormt/5-1-fb09-gleitlager-cusn8"
+              }
+            ],
+            "properties": [
+              {
+                "data": {
+                  "kind": "density",
+                  "kg_m3": 8845.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn8, CW453K"
+                }
+              },
+              {
+                "data": {
+                  "kind": "elasticity",
+                  "model": {
+                    "symmetry": "isotropic",
+                    "young_modulus_pa": 112000000000.0,
+                    "poisson_ratio": 0.34
+                  }
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn8, CW453K"
+                }
+              },
+              {
+                "data": {
+                  "kind": "tensile_strength",
+                  "pa": 370000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn8, CW453K, minimum"
+                }
+              },
+              {
+                "data": {
+                  "kind": "yield_strength",
+                  "pa": 160000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn8, CW453K, minimum"
+                }
+              },
+              {
+                "data": {
+                  "kind": "thermal_conductivity",
+                  "w_m_k": [
+                    63.5,
+                    63.5,
+                    63.5
+                  ],
+                  "axes": "material123"
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn8, CW453K"
+                }
+              },
+              {
+                "data": {
+                  "kind": "thermal_expansion",
+                  "per_k": [
+                    0.0000182,
+                    0.0000182,
+                    0.0000182
+                  ],
+                  "axes": "material123"
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn8, CW453K"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "mechvane.werkstoffe/material-a777fd3af92e3f21",
       "revision": "a777fd3af92e3f218fd2e68992f916053408a3fe986458d8223899d657a20760",
       "provenance": {
@@ -3541,6 +4217,309 @@
                   "moisture_dry_basis_kg_kg": null,
                   "strain_rate_per_s": null,
                   "state": "EN AW-2007, AlCuMgPb"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mechvane.werkstoffe/material-b36489623f28a3bb",
+      "revision": "b36489623f28a3bb146acf3e03d3f2169b3ff74632abf62779e61215211e38de",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "material",
+        "value": {
+          "name": "CuSn12-C",
+          "density_g_cm3": 8.81,
+          "appearance": {
+            "name": "CuSn12-C",
+            "color": [
+              144,
+              149,
+              154
+            ],
+            "opacity": 1.0,
+            "pbr": {
+              "metallic": 1.0,
+              "roughness": 0.4,
+              "dielectric_ior": 1.5
+            }
+          },
+          "physical_card": {
+            "schema_version": 1,
+            "designation": "CuSn12-C",
+            "family": "metal",
+            "sources": [
+              {
+                "id": "s1",
+                "title": "Deutsches Kupferinstitut – Werkstoff-Datenblatt CuSn12-C, Abschnitte 3, 4 und 7 (Gleiteigenschaften)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://kupfer.de/wp-content/uploads/2019/11/CuSn12-C.pdf"
+              },
+              {
+                "id": "s2",
+                "title": "Wieland-Werke AG – Data sheet Wieland-G12 (CuSn12-C-GC), S. 1",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.wieland.com/content/download/9781/file/G12_EX_EN.pdf"
+              },
+              {
+                "id": "s3",
+                "title": "Schreier Metall GmbH – Datenblatt CC483K (CuSn12-C), S. 1",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.schreier-metall.de/fileadmin/schreier-metall/media/Datenblaetter/SchreierMetall_CC483K_GC_37D.pdf"
+              }
+            ],
+            "properties": [
+              {
+                "data": {
+                  "kind": "density",
+                  "kg_m3": 8810.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn12-C, CC483K"
+                }
+              },
+              {
+                "data": {
+                  "kind": "tensile_strength",
+                  "pa": 260000000.0
+                },
+                "source_id": "s3",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn12-C, CC483K, minimum"
+                }
+              },
+              {
+                "data": {
+                  "kind": "yield_strength",
+                  "pa": 140000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn12-C, CC483K, minimum"
+                }
+              },
+              {
+                "data": {
+                  "kind": "compressive_strength",
+                  "pa": 150000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn12-C, CC483K, minimum"
+                }
+              },
+              {
+                "data": {
+                  "kind": "shear_strength",
+                  "pa": 195000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn12-C, CC483K, minimum"
+                }
+              },
+              {
+                "data": {
+                  "kind": "thermal_conductivity",
+                  "w_m_k": [
+                    55.0,
+                    55.0,
+                    55.0
+                  ],
+                  "axes": "material123"
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn12-C, CC483K"
+                }
+              },
+              {
+                "data": {
+                  "kind": "thermal_expansion",
+                  "per_k": [
+                    0.0000185,
+                    0.0000185,
+                    0.0000185
+                  ],
+                  "axes": "material123"
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "CuSn12-C, CC483K"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mechvane.werkstoffe/material-c5d776f8e35d8739",
+      "revision": "c5d776f8e35d8739f082d808beb67b2cf0d74f58add8c713612982a321af9dcb",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "material",
+        "value": {
+          "name": "PP",
+          "density_g_cm3": 0.903,
+          "appearance": {
+            "name": "PP",
+            "color": [
+              216,
+              216,
+              212
+            ],
+            "opacity": 1.0,
+            "pbr": {
+              "metallic": 0.0,
+              "roughness": 0.5,
+              "dielectric_ior": 1.5
+            }
+          },
+          "physical_card": {
+            "schema_version": 1,
+            "designation": "PP",
+            "family": "polymer",
+            "sources": [
+              {
+                "id": "s1",
+                "title": "BASF 3D Printing Solutions – Technical Data Sheet Ultrafuse PP (Version 3.2), S. 1–3",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.3dprod.com/wp-content/uploads/2023/11/FDM-PP_TDS-Ultrafuse-PP.pdf"
+              },
+              {
+                "id": "s2",
+                "title": "Kern GmbH – Technisches Datenblatt Polypropylen Homopolymer (PP-H, Nr. 1502)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.kern.de/de/technisches-datenblatt/polypropylen-pp-h?n=1502_1"
+              },
+              {
+                "id": "s3",
+                "title": "einfach3ddruck – PP Filament im 3D-Druck: Eigenschaften und Druckparameter",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://einfach3ddruck.de/pp-filament-im-3d-druck/"
+              },
+              {
+                "id": "s4",
+                "title": "Kern GmbH – Kunststoff-Lexikon: Kriechen",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.kern.de/de/kunststofflexikon/kriechen"
+              }
+            ],
+            "properties": [
+              {
+                "data": {
+                  "kind": "density",
+                  "kg_m3": 903.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "PP, Polypropylen"
+                }
+              },
+              {
+                "data": {
+                  "kind": "tensile_strength",
+                  "pa": 8900000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "PP, Polypropylen, minimum of XY and Z"
+                }
+              },
+              {
+                "data": {
+                  "kind": "yield_strength",
+                  "pa": 33000000.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "PP, Polypropylen, minimum of XY and Z"
+                }
+              },
+              {
+                "data": {
+                  "kind": "thermal_conductivity",
+                  "w_m_k": [
+                    0.22,
+                    0.22,
+                    0.22
+                  ],
+                  "axes": "material123"
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "PP, Polypropylen"
+                }
+              },
+              {
+                "data": {
+                  "kind": "thermal_expansion",
+                  "per_k": [
+                    0.00015,
+                    0.00015,
+                    0.00015
+                  ],
+                  "axes": "material123"
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "PP, Polypropylen"
                 }
               }
             ]
@@ -4748,6 +5727,100 @@
                   "moisture_dry_basis_kg_kg": null,
                   "strain_rate_per_s": null,
                   "state": "C45, 1.0503"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "mechvane.werkstoffe/material-ed460f2798eefd10",
+      "revision": "ed460f2798eefd1052512312a11aee2ce059b98d8a80a578625fbf69c774180b",
+      "provenance": {
+        "license": "MIT OR Apache-2.0",
+        "author": "Mechvane contributors",
+        "source_url": "https://github.com/mechvane/mechvane/tree/main/katalog/eintraege/werkstoffe"
+      },
+      "definition": {
+        "kind": "material",
+        "value": {
+          "name": "16MnCr5 +case hardened",
+          "density_g_cm3": 7.76,
+          "appearance": {
+            "name": "16MnCr5 +case hardened",
+            "color": [
+              124,
+              130,
+              136
+            ],
+            "opacity": 1.0,
+            "pbr": {
+              "metallic": 1.0,
+              "roughness": 0.4,
+              "dielectric_ior": 1.5
+            }
+          },
+          "physical_card": {
+            "schema_version": 1,
+            "designation": "16MnCr5 +case hardened",
+            "family": "metal",
+            "sources": [
+              {
+                "id": "s1",
+                "title": "thyssenkrupp Materials Austria – Werkstoffdatenblatt TK 7131 / TK 7139 (1.7131 / 1.7139), S. 1–2",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAMXAustria/assets.files/download/baustahl_datenblatt_tk_7131_7139.pdf"
+              },
+              {
+                "id": "s2",
+                "title": "Saarstahl AG – Werkstoff-Datenblatt 16MnCr5 / 16MnCrS5, S. 1",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.saarstahl.com/app/uploads/2024/03/20160318114954-16MnCr5-16MnCrS5-.pdf"
+              },
+              {
+                "id": "s3",
+                "title": "DUAP AG – Einsatzhärten 1.7131 / 1.7139 (16MnCr5 / 16MnCrS5)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.duap.ch/haerterei-schweiz/einsatzstahl/einsatzhaerten-1.7131-1.7139-16mncr5-16mncrs5"
+              },
+              {
+                "id": "s4",
+                "title": "Härterei Gerster AG – Leitfaden Härten, Stähle und Verfahren, S. 1 (Definition CHD)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://www.swissmem.ch/fileadmin/user_upload/ZMIS_Microsite/PDF/Haerterei_Gerster_AG/Leitfaden_Haerten.pdf"
+              },
+              {
+                "id": "s5",
+                "title": "Arnold Schröder Industrieöfen – Härten (FAQ Einsatzhärten und Aufkohlen)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://schroeder-industrieoefen.de/ofenfinder-alt/haerten/"
+              },
+              {
+                "id": "s6",
+                "title": "Arnold Horsch – Reproduzierbarkeit der Härtetiefenbestimmung CHD (Ringversuch an 16MnCr5 +FP, S. 1 & S. 6)",
+                "kind": "public_reference",
+                "license": null,
+                "reference": "https://arnold-horsch.de/abhandlungen/arnold_horsch_HK2020-1.pdf"
+              }
+            ],
+            "properties": [
+              {
+                "data": {
+                  "kind": "density",
+                  "kg_m3": 7760.0
+                },
+                "source_id": "s1",
+                "conditions": {
+                  "temperature_k": 293.15,
+                  "moisture_dry_basis_kg_kg": null,
+                  "strain_rate_per_s": null,
+                  "state": "16MnCr5, 16MnCrS5"
                 }
               }
             ]

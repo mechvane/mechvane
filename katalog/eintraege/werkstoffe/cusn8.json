@@ -1,0 +1,194 @@
+{
+  "id": "cusn8",
+  "aussage": "Die Zinnbronze CuSn8 (Knetlegierung CW453K / ehemals 2.1030, mit 7,5–8,5 % Sn und 0,01–0,4 % P) verbindet hohe Festigkeit und gute Kaltumformbarkeit sowie Federeigenschaften mit hoher Verschleiß- und Korrosionsbeständigkeit und eignet sich besonders für dünnwandige, gerollte Gleitlagerbuchsen mit Schmiertaschen (CuSn8P0.3 / BW/FB090) und Gleitführungen: Sie erreicht kaltverfestigt als Band 370 bis >= 740 MPa Zugfestigkeit (90–240 HV) und als gerolltes Gleitlager 450 N/mm² Zugfestigkeit, 250 N/mm² Streckgrenze, 105 HB Härte, einen Reibungskoeffizienten von 0,08–0,25, einen maximalen Trockenlauf-pv-Wert von 2,8 N/mm²·m/s (v max 2 m/s, radiale Last bis 40 N/mm² bzw. 120 N/mm² bei Schwingung) sowie einen Elastizitätsmodul von 109–115 GPa.",
+  "werte": [
+    {
+      "name": "Dichte bei 20 °C (DKI 8,79 / Wieland 8,80 / SGT 8,9)",
+      "bereich": [
+        8.79,
+        8.9
+      ],
+      "einheit": "g/cm³"
+    },
+    {
+      "name": "Elastizitaetsmodul bei 20 °C (DKI 109 / Wieland 110 / SGT 115)",
+      "bereich": [
+        109,
+        115
+      ],
+      "einheit": "GPa"
+    },
+    {
+      "name": "Querkontraktionszahl (Wieland B18)",
+      "wert": 0.34,
+      "einheit": ""
+    },
+    {
+      "name": "Zugfestigkeit Rm (Baender und Bleche R370 bis R740, DKI / Wieland B18)",
+      "bereich": [
+        370,
+        750
+      ],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugfestigkeit Rm (Stangen EN 12163, DKI)",
+      "bereich": [
+        390,
+        620
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit Rm (gerollte Gleitlager CuSn8P0.3, SGT FB09)",
+      "wert": 450,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 (Baender Weich bis H10 nach ASTM B888, Wieland B18)",
+      "bereich": [
+        160,
+        725
+      ],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 (gerollte Gleitlager CuSn8P0.3, SGT FB09)",
+      "wert": 250,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Bruchdehnung A50 (Baender R370 bis R660, Wieland B18)",
+      "bereich": [
+        3,
+        50
+      ],
+      "einheit": "%"
+    },
+    {
+      "name": "Vickershaerte (Baender H090 bis H230, DKI / Wieland B18)",
+      "bereich": [
+        90,
+        240
+      ],
+      "einheit": "HV"
+    },
+    {
+      "name": "Brinellhaerte (gerollte Gleitlager CuSn8P0.3, SGT FB09)",
+      "wert": 105,
+      "einheit": "HB"
+    },
+    {
+      "name": "Waermeleitfaehigkeit bei 20 °C (SGT 60 / Wieland 62 / DKI 67)",
+      "bereich": [
+        60,
+        67
+      ],
+      "einheit": "W/(m*K)"
+    },
+    {
+      "name": "Waermeausdehnungskoeffizient (20–300 °C, DKI / Wieland / SGT)",
+      "wert": 18.2,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Max. Dauergebrauchstemperatur (gerollte Gleitlager CuSn8P0.3, SGT FB09)",
+      "wert": 200,
+      "einheit": "°C"
+    },
+    {
+      "name": "Reibungskoeffizient (gerollte Gleitlager CuSn8P0.3, SGT FB09)",
+      "bereich": [
+        0.08,
+        0.25
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Max. pv-Wert Trockenlauf (gerollte Gleitlager CuSn8P0.3, SGT FB09)",
+      "wert": 2.8,
+      "einheit": "N/mm²*m/s"
+    },
+    {
+      "name": "Zulaessige Gleitgeschwindigkeit (gerollte Gleitlager CuSn8P0.3, SGT FB09)",
+      "wert": 2,
+      "einheit": "m/s"
+    },
+    {
+      "name": "Zulaessige radiale Belastung (bis 2 m/s bzw. Schwingung, SGT FB09)",
+      "bereich": [
+        40,
+        120
+      ],
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "CuSn8",
+      "CW453K",
+      "2.1030",
+      "CuSn8P0.3",
+      "Zinnbronze"
+    ],
+    "verfahren": [
+      "Gleitlagerung",
+      "Kaltumformen",
+      "Stanzen",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Gleitlager",
+      "Lagerbuchse",
+      "Gleitfuehrung",
+      "Federkontakt",
+      "Anlaufscheibe"
+    ],
+    "groesse": [
+      "t >= 0,1 mm (Band)"
+    ],
+    "festigkeitsklasse": [
+      "R370",
+      "R450",
+      "R540",
+      "R600",
+      "R660",
+      "R740"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://kupfer.de/wp-content/uploads/2019/11/CuSn8-1.pdf",
+      "stelle": "Deutsches Kupferinstitut – Werkstoff-Datenblatt CuSn8, Abschnitte 1, 3 und 4",
+      "zitat": "und gute Gleiteigenschaften auf. Sie ist verschleißfest, hat [...] gebiet sind Gleitelemente wie Gleitlager (dünnwandige [...] Lagerbuchsen) und Gleitführungen.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.wieland.com/de/content/download/9886/file/B18_RP_DE.pdf",
+      "stelle": "Wieland-Werke AG – Datenblatt Wieland-B18 (CuSn8 / C52100 / CW453K), S. 1",
+      "zitat": "Die thermische Relaxation ist vernachlässigbar bis etwa 100 °C, und akzeptabel bis etwa 120 °C.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/5-gerollte-gleitlager-standardg-leitlager-genormt/5-1-fb09-gleitlager-cusn8",
+      "stelle": "SGT Sinterform-Gleitlager-Technik AG – CuSn8 Gerollte Gleitlager BW/FB090",
+      "zitat": "FB09 ist ein gerolltes Gleitlager, welches in speziellen Anwendungsfällen und besonders bei hohen Kräften und langsamer Radialgeschwindigkeit angewendet werden kann.",
+      "abgerufen": "2026-12-03"
+    }
+  ],
+  "begruendung": "Als einphasig-kaltverfestigende Zinnbronze mit 8 % Sn bietet CuSn8 neben guten Gleitpartner-Eigenschaften gegenüber Stahl eine hohe Wärmeleitfähigkeit (60–67 W/(m·K)) zur Abfuhr von Reibungswärme. Durch Kaltumformen lassen sich dünnwandige gerollte Buchsen mit rautenförmigen Schmiertaschen (DIN 1494 / ISO 3547, Einbauempfehlung Gehäuse H7 / Welle h8) sowie hochfeste Federkontakte herstellen.",
+  "ausnahmen": "Abweichungen zwischen den Quellen: (1) Dichte und E-Modul: DKI nennt 8,79 g/cm³ und 109 kN/mm² (kaltumgeformt) bzw. 115 kN/mm² (geglüht), Wieland B18 nennt 8,80 g/cm³ und 110 GPa, SGT für gerollte CuSn8P0.3-Gleitlager 8,9 g/cm³ und 115 kN/mm². (2) Wärmeleitfähigkeit bei 20 °C: SGT nennt 60, Wieland 62, DKI 67 W/(m·K). (3) Wärmeausdehnungskoeffizient: DKI und Wieland (0–300 °C) nennen 18,2·10^-6/K (DKI 20–100 °C: 18,0·10^-6/K), SGT nennt in derselben Tabelle 18,2 (20–300 °C) bzw. 20·10^-6/K. (4) Als Federelement ist die thermische Relaxation nach Wieland nur bis ca. 100 °C vernachlässigbar und bis ca. 120 °C akzeptabel; gerollte CuSn8-Gleitlager (FB09) benötigen mindestens eine Initialschmierung und eignen sich bis max. 2 m/s. Zerspanbarkeitsindex nach DKI nur 20 (CuZn39Pb3 = 100); Strangpressprofile und Schmiedestücke sind nach DIN EN nicht genormt.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "cuzn39pb3"
+    }
+  ]
+}

@@ -42,4 +42,4 @@ packages = ["mechvane", "mechvane.katalog_data"]
 
 [tool.setuptools.package-data]
 mechvane = ["data/*.json"]
-"mechvane.katalog_data" = ["eintraege/**/*.json"]
+"mechvane.katalog_data" = ["eintraege/**/*.json", "themen/*.json"]

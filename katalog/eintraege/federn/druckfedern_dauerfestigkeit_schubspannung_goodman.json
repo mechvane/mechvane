@@ -1,0 +1,130 @@
+{
+  "id": "druckfedern_dauerfestigkeit_schubspannung_goodman",
+  "aussage": "Bei kaltgeformten zylindrischen Druckfedern erfolgt der Festigkeitsnachweis über die Torsions-Schubspannung im Draht: statisch über die unkorrigierte Nennspannung τ = (8 · D · F) / (π · d^3) = (G · d · s) / (π · n · D^2) mit zulässiger Schubspannung τ_zul = 0,5 · R_m bzw. Blockspannung τ_czul = 0,56 · R_m. Bei dynamischer Beanspruchung (> 10 000 Lastwechsel oder Hubspannung > 0,1 · τ_khzul) tritt die maximale Spannung am Federinnendurchmesser auf und wird mit dem Spannungskorrekturfaktor nach Bergsträsser k = (D/d + 0,5) / (D/d - 0,75) zur korrigierten Schubspannung τ_k = k · τ berechnet. Für den Dauerfestigkeitsnachweis (kaltgeformte Federn: Grenzlastspielzahl N >= 10^7, warmgeformte Federn: N >= 2 · 10^6; Wöhler-Streuband mit 90 % Überlebenswahrscheinlichkeit) prüft das Goodman-Diagramm nach DIN EN 13906-1 die schwellende Belastung zwischen Unterspannung τ_k1 und Oberspannung τ_k2: Sowohl τ_k2 <= τ_kO als auch die Hubspannung τ_kH = τ_k2 - τ_k1 <= τ_kHzul müssen innerhalb des zulässigen Bereichs bleiben; zusätzlich ist τ_czul wegen Eigenschwingungen zu prüfen. Kugelstrahlen steigert die Dauerhubfestigkeit durch Druckeigenspannungen in der Randschicht, während Korrosion oder Reibung an Dorn bzw. Hülse die Dauerfestigkeit aufheben.",
+  "werte": [
+    {
+      "name": "Grenze Hubspannung für quasistatische Beanspruchung (Anteil an Dauerhubfestigkeit)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Lastwechselgrenze zwischen quasistatischer und dynamischer Beanspruchung",
+      "wert": "10^4",
+      "einheit": "Lastwechsel"
+    },
+    {
+      "name": "Grenzlastspielzahl Dauerfestigkeit kaltgeformter Druckfedern (DIN EN 13906-1)",
+      "wert": "10^7",
+      "einheit": "Lastwechsel"
+    },
+    {
+      "name": "Grenzlastspielzahl Dauerfestigkeit warmgeformter Druckfedern (DIN EN 13906-1)",
+      "wert": "2·10^6",
+      "einheit": "Lastwechsel"
+    },
+    {
+      "name": "Nenner- bzw. Zählerfaktor in Schubspannungsformel τ = 8·D·F / (π·d^3)",
+      "wert": 8,
+      "einheit": ""
+    },
+    {
+      "name": "Zählerkonstante Spannungskorrekturfaktor k nach Bergsträsser ((D/d + 0,5)/(D/d - 0,75))",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Nennerkonstante Spannungskorrekturfaktor k nach Bergsträsser ((D/d + 0,5)/(D/d - 0,75))",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige statische Schubspannung Druckfeder bezogen auf Mindestzugfestigkeit R_m (τ_zul)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Schubspannung bei Blocklänge Druckfeder bezogen auf R_m (τ_czul)",
+      "wert": 0.56,
+      "einheit": ""
+    },
+    {
+      "name": "Überlebenswahrscheinlichkeit der Wöhler-Linien als Grundlage für Goodman-Diagramme",
+      "wert": 90,
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "Ventilfederdraht"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Kaltumformen",
+      "Kugelstrahlen"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Schraubenfeder",
+      "Dauerfestigkeit",
+      "Schubspannung",
+      "Goodman-Diagramm"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://blog.federnshop.com/beanspruchung-druckfedern/",
+      "stelle": "Gutekunst Federn Blog – Beanspruchungsarten Druckfedern (Statisch/Dynamisch, Bergsträsser k, Goodman, Kugelstrahlen)",
+      "zitat": "Als dynamische Beanspruchung bei Federn gilt, zeitlich veränderliche Beanspruchungen mit mehr als 10 000 Lastwechseln oder Hubspannungen über 0,1 x Dauerhubfestigkeit (τkh) bei konstanter und veränderlicher Hubspannung.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/goodman-diagramm/",
+      "stelle": "Gutekunst Federn Blog – Goodman-Diagramm (Ableitung aus Wöhler/Smith, 90 % Überlebenswahrscheinlichkeit, Schwellbelastung)",
+      "zitat": "Im Goodman-Diagramm wird hingegen nur die schwellende Belastung erfasst. Denn Schraubenfedern, wie Druckfedern oder Zugfedern, werden jeweils nur in eine Richtung beansprucht – entweder auf Zug oder auf Druck.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/schubspannung-berechnen/",
+      "stelle": "Gutekunst Federn Blog – Schubspannung bei Druck- und Zugfedern berechnen (τ_zul, τ_czul, Dynamik)",
+      "zitat": "In der Regel müssen sich Druckfedern bis zur Blocklänge zusammendrücken lassen, deshalb ist die zulässige Spannung bei Blocklänge tczul zu berücksichtigen.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.4.2.2 Festigkeitsnachweis (S. 14)",
+      "zitat": "Während die Schubspannung τ für die Auslegung statisch oder quasistatisch beanspruchter Federn heranzuziehen ist, gilt die korrigierte Schubspannung τ k für dynamisch beanspruchte Federn.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch22.html",
+      "stelle": "eAssistant HTML-Handbuch, Kap. 22.3.6 Auswahl der Beanspruchungsart (Lastspielzahlen Dauer-/Zeitfestigkeit)",
+      "zitat": "Als dynamische Beanspruchungen bei Federn gelten zeitlich veränderliche Beanspruchungen mit Lastspielzahlen über 104 und Hubspannungen über 0,1 Dauerhubfestigkeit",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/dauerfestigkeit/",
+      "stelle": "Gutekunst Federn Blog – Dauerfestigkeit (Wöhlerkurve, Zeitfestigkeit, allgemeine Stahlgrenze)",
+      "zitat": "Die Dauerfestigkeit wird mit Hilfe des Wöhlerversuchs berechnet, aus dessen Ergebnissen sich die sogenannte Wöhlerkurve in einem Dauerfestigkeitsschaubild skizzieren lässt.",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "Durch die Krümmung der Schraubenwindung ist der Weg der Schubverformung an der Windungsinnenseite kürzer als außen, und der Querkraftschub addiert sich zur Torsionsspannung; deshalb entsteht die höchste Schubspannung am Innendurchmesser der Feder. Während bei statischer Belastung örtliche Spannungsspitzen durch begrenztes Fließen abgebaut werden können (un-korrigierte Nennspannung τ), bestimmt unter schwellender Wechselbeanspruchung genau diese lokale Maximalspannung τ_k den Anrissbeginn. Im Goodman-Diagramm sinkt die ertragbare Hubspannung τ_kH = τ_k2 - τ_k1 mit steigender Mittel- bzw. Unterspannung τ_k1 bis zur zulässigen Oberspannung τ_kO.",
+  "ausnahmen": "Abweichung bei der Grenzlastspielzahl: Im allgemeinen Werkstoffbeitrag (blog.federnshop.com/dauerfestigkeit/) nennt Gutekunst für ferritisch-perlitische Stähle einen Beginn der Dauerfestigkeit bei etwa 10^6 bis 5·10^6 Lastwechseln; für kaltgeformte Druckfedern nach DIN EN 13906-1 geben Gutekunst (beanspruchung-druckfedern/, goodman-diagramm/, schubspannung-berechnen/) und das eAssistant-Handbuch übereinstimmend N >= 10^7 (warmgeformt N >= 2·10^6) an. Bei Reibung an Führungsdorn oder -hülse, bei Korrosion sowie bei stark erhöhten Temperaturen (Relaxation) ist die im Goodman-Diagramm ausgewiesene Dauerfestigkeit nicht gewährleistet. Im Zeitfestigkeitsbereich (N < 10^7 bzw. N < 2·10^6) darf die Hubspannung zwischen Dauerhubfestigkeit und Zeithubfestigkeit liegen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federn_normauslegung_gutekunst"
+    }
+  ]
+}

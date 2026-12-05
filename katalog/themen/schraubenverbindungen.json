@@ -1,0 +1,273 @@
+{
+  "id": "schraubenverbindungen",
+  "titel": "Schraubenverbindungen",
+  "bereich": "schrauben",
+  "angelegt": "2026-12-04",
+  "herkunft": "gliederung",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Welche Mindeststreckgrenze und Mindestzugfestigkeit haben die Festigkeitsklassen von Stahlschrauben nach ISO 898-1?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "festigkeitsklassen_schrauben_streckgrenze_zugfestigkeit"
+      ]
+    },
+    {
+      "id": "f2",
+      "frage": "Welcher Spannungsquerschnitt ist für die Zugspannungsberechnung eines metrischen Regelgewindes anzusetzen und wie wird er ermittelt?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "spannungsquerschnitt_metrisches_regelgewinde"
+      ]
+    },
+    {
+      "id": "f3",
+      "frage": "Welche Steigungen haben metrische Feingewinde gegenüber Regelgewinden gleichen Nenndurchmessers, und welche Folgen hat das für die erforderliche Einschraubtiefe?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "feingewinde_steigung_einschraubtiefe"
+      ]
+    },
+    {
+      "id": "f4",
+      "frage": "Welche Toleranzgrade und Toleranzfeldlagen gelten für metrische ISO-Gewinde nach ISO 965-1, und wie werden sie bezeichnet?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gewindetoleranzen_metrisch_6h_6g"
+      ]
+    },
+    {
+      "id": "f5",
+      "frage": "Welcher Kernlochdurchmesser ist für das Gewindeschneiden eines metrischen Regelgewindes zu bohren?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din336_kernlochbohrer_regelgewinde"
+      ]
+    },
+    {
+      "id": "f6",
+      "frage": "Welche Maße (Freistichdurchmesser, Radius, Breite) hat der Gewindeauslauf eines metrischen Regelgewindes nach DIN 76-1?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din76_1_gewindeauslauf_freistich"
+      ]
+    },
+    {
+      "id": "f7",
+      "frage": "Welche Durchgangsbohrungsdurchmesser gelten für Schrauben nach ISO 273 in den Reihen fein, mittel und grob?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso273_durchgangsbohrungen"
+      ]
+    },
+    {
+      "id": "f8",
+      "frage": "Welche Schlüsselweite und welche maximale Höhe hat eine Sechskantmutter Typ 1 nach ISO 4032?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso4032_sechskantmutter_masse"
+      ]
+    },
+    {
+      "id": "f9",
+      "frage": "Welche Kopfdurchmesser, Kopfhöhen und Innensechskantmaße hat eine Zylinderschraube mit Innensechskant nach ISO 4762?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso4762_zylinderschrauben_masse"
+      ]
+    },
+    {
+      "id": "f10",
+      "frage": "Welche Kopfdurchmesser und Kopfhöhen haben Senkschrauben mit Innensechskant nach ISO 10642?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso10642_senkschrauben_masse"
+      ]
+    },
+    {
+      "id": "f11",
+      "frage": "Welche Schlüsselweiten und Werkzeugfreiraum-Senkdurchmesser gelten für Sechskantschrauben nach ISO 4017 und ISO 4014?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso4017_din974_2_sechskantschrauben_senkungen"
+      ]
+    },
+    {
+      "id": "f12",
+      "frage": "Welche Lochdurchmesser und Außendurchmesser hat eine flache Scheibe Form A nach ISO 7089?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso7089_scheiben_masse"
+      ]
+    },
+    {
+      "id": "f13",
+      "frage": "Welche Richtwerte gelten für den Anziehfaktor kA beim Anziehen mit Drehmomentschlüssel, abhängig von Gewindeausführung und Oberflächenzustand?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "anziehfaktor_drehmomentschluessel_vdi2230"
+      ]
+    },
+    {
+      "id": "f14",
+      "frage": "Welche Reibungszahlen sind für Gewinde und Kopf- beziehungsweise Mutterauflage bei unterschiedlichen Oberflächen und Schmierzuständen anzusetzen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "reibwerte_gewinde_kopfauflage_anziehdrehmoment"
+      ]
+    },
+    {
+      "id": "f15",
+      "frage": "Welche Setzbeträge sind je Trennfuge und Gewindeverbindung für die Berechnung des Vorspannkraftverlusts anzusetzen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "setzverluste_vorspannkraft_trennfuge"
+      ]
+    },
+    {
+      "id": "f16",
+      "frage": "Welche Grenzflächenpressung darf für verschiedene verspannte Werkstoffe unter Schraubenkopf oder Mutter angesetzt werden?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "flaechenpressung_schraubenkopf_grenzwerte_werkstoff"
+      ]
+    },
+    {
+      "id": "f17",
+      "frage": "Wie berechnet man das Anziehdrehmoment aus der gewünschten Montagevorspannkraft unter Berücksichtigung von Gewinde- und Kopfreibung?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "anziehdrehmoment_berechnung_gewinde_kopfreibung"
+      ]
+    },
+    {
+      "id": "f18",
+      "frage": "Wie wird das Kraftverhältnis zwischen Schraube und verspannten Teilen im Verspannungsschaubild ermittelt, und wie wirkt es auf den Betriebskraftanteil der Schraube?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "kraftverhaeltnis_verspannungsschaubild_betriebskraftanteil"
+      ]
+    },
+    {
+      "id": "f19",
+      "frage": "Nach welchen Regeln wird die Vorspannkraft einer Schraubenverbindung in Abhängigkeit von Belastungsart und Dichtungsanforderung vorgewählt?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "vorspannkraft_vorwahl_belastungsart_dichtung"
+      ]
+    },
+    {
+      "id": "f20",
+      "frage": "Wie ändert sich die Vorspannkraft durch unterschiedliche Wärmedehnung von Schraube und verspanntem Bauteil, und wie wird dieser Verlust berechnet?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "vorspannkraftverlust_waermedehnung_berechnung"
+      ]
+    },
+    {
+      "id": "f21",
+      "frage": "Um welchen Faktor mindern sich Festigkeit und Vorspannung von Stahlschrauben bei erhöhter Betriebstemperatur, und ab welcher Temperatur ist Kriechen zu beachten?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f22",
+      "frage": "Welche Anforderungen an Zähigkeit und Kerbschlagarbeit stellt man an Schrauben und Werkstoffe bei tiefen Temperaturen, und welche Werkstoffe sind dafür geeignet?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f23",
+      "frage": "Welche Beiwerte alpha_b und k1 gelten für die Lochleibungstragfähigkeit von Schraubenverbindungen im Stahl- und Aluminiumbau nach EC3 und EC9?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f24",
+      "frage": "Wie berechnet man die Schlupfkraft einer gleitfesten, planmäßig vorgespannten Schraubenverbindung im Stahlbau?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f25",
+      "frage": "Welche Steigung und welcher Flankendurchmesser gelten für metrische Trapezgewinde nach DIN 103?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f26",
+      "frage": "Welche zulässigen Flächenpressungen gelten für Mutter und Gewindeflanken von Bewegungsschrauben, abhängig von Werkstoffpaarung und Betriebsart?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f27",
+      "frage": "Wie berechnet man Wirkungsgrad und Selbsthemmung einer Bewegungsschraube aus Steigungswinkel und Reibungswinkel?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f28",
+      "frage": "Welche Schraubensicherungen sind bei hochfesten Schrauben unter dynamischer Querbelastung wirksam, und welche nicht?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "wirksame_losdrehsicherungen",
+        "unwirksame_sicherungselemente"
+      ]
+    },
+    {
+      "id": "f29",
+      "frage": "Welche Mindesteinschraubtiefe ist für Schrauben der Festigkeitsklasse 8.8 in Aluminiumlegierungen als Vielfaches des Nenndurchmessers anzusetzen, und wovon hängt sie ab?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "einschraubtiefe_aluminium_bossard"
+      ]
+    },
+    {
+      "id": "f30",
+      "frage": "Wie werden die elastischen Nachgiebigkeiten von Schraube (Reihenschaltung der Schaft- und Gewindeabschnitte) und verspannten Teilen (Verformungskegel bzw. -hülse) für die Berechnung von Kraftverhältnis und Vorspannkraftverlust ermittelt?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f31",
+      "frage": "Wie wird die maximal zulässige Montagevorspannkraft unter Berücksichtigung von kombinierter Zug- und Torsionsbeanspruchung beim Anziehen (Streckgrenzenausnutzung) berechnet?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

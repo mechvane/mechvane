@@ -1,0 +1,137 @@
+{
+  "id": "gewinde_kunststoff_leichtmetall_auswahl",
+  "aussage": "In Kunststoffen und Leichtmetallen mit geringer Scherfestigkeit versagen direkt geschnittene metrische Innengewinde bei höherer Last oder wiederholter Montage, weshalb zwischen Gewindeeinsatz, Direktverschraubung und Durchgangsschraube gewählt werden muss. (1) Gewindeeinsätze (Wärme-/Ultraschalleinbettung oder Einpressen in Kunststoff nach SPIROL; Drahtgewindeeinsätze wie HELICOIL Plus in Leichtmetallen wie Aluminium/Magnesium und faserverstärkten Kunststoffen nach Böllhoff): erzeugen ein hochbelastbares, verschleißfreies und unbegrenzt wiederverwendbares metallisches Innengewinde, erhöhen die Tragfähigkeit durch größeren Außendurchmesser bzw. Lastverteilung und sichern die Verbindung bei Kunststoffkriechen. Richtwerte: optimale Naben-/Wandstärke beim Einsatz in Kunststoff 2 bis 3 × Einsatzdurchmesser, Bohrungstiefe mindestens Einsatzlänge + 2 Steigungen (SPIROL); HELICOIL-Mindestlänge bei Schraube 8.8 je Aufnahmematerial-Zugfestigkeit Rm: bis 100 N/mm² = 3,5 d, > 100–200 N/mm² = 2,5 d, > 200 N/mm² = 1,5 d (Böllhoff). (2) Direktverschraubung mit gewindefurchenden Schrauben: spart Vorbohr- und Einsatzkosten sowie Zusatzteile, lenkt Faserverläufe bzw. kaltverfestigt spanfrei und ist je nach System bis zu 10-mal wiederverschraubbar (Böllhoff). In Thermoplasten kommen 30°-Flankenwinkel (z. B. AMTEC-Schraube, Einschraubtiefe tE ca. 1,8–2,6 × d, mit Entlastungsbohrung und Lochtiefenzugabe) zum Einsatz; in Metallen/Leichtmetallen eignen sich DIN-7500-Schrauben (Stahl bis Zugfestigkeit 450 N/mm², Aluminium, Kupferlegierungen, Zinkdruckguss) oder Spezialschrauben mit 33°-Flankenwinkel (EJOT ALtracs Plus für Leichtmetalle bis 140 HB, Einschraubtiefe 1 bis 2,5 × d). Sie erfordert jedoch einen ausreichend duktilen Werkstoff und präzise Drehmomentsteuerung zwischen Eindreh- und Überdrehmoment (besonders kritisch im Sackloch). (3) Durchgangsverschraubung: zwei vorgelochte Bauteile (Klemmteil mit größerem Durchgangsloch) werden gegeneinander verschraubt – der Verlauf des Einschraubmoments zeigt zwischen Furchphase und Kopfauflage ein deutliches Plateau (leichtere Abschaltung als im Sackloch, Böllhoff) bzw. mit Mutter auf der Gegenseite volle Ausnutzung der Schraubenfestigkeit; ist bei Durchgangsbohrungen das geklemmte Bauteil aus Kunststoff, sollte ein metallischer Compression Limiter (Druckbegrenzungshülse) vorgesehen werden, um die Vorspannkraft dauerhaft gegen Kunststoffkriechen zu halten (SPIROL).",
+  "werte": [
+    {
+      "name": "Optimale Wandstärke / Nabendurchmesser für Gewindeeinsätze in Kunststoff (SPIROL)",
+      "bereich": [2, 3],
+      "einheit": "x Einsatzdurchmesser"
+    },
+    {
+      "name": "HELICOIL Plus Nennlänge bei Rm <= 100 N/mm², Klasse 8.8 (Böllhoff)",
+      "wert": 3.5,
+      "einheit": "x Nenndurchmesser d"
+    },
+    {
+      "name": "HELICOIL Plus Nennlänge bei Rm > 100–200 N/mm², Klasse 8.8 (Böllhoff)",
+      "wert": 2.5,
+      "einheit": "x Nenndurchmesser d"
+    },
+    {
+      "name": "HELICOIL Plus Nennlänge bei Rm > 200 N/mm², Klasse 8.8 (Böllhoff)",
+      "wert": 1.5,
+      "einheit": "x Nenndurchmesser d"
+    },
+    {
+      "name": "Wiederholverschraubbarkeit Direktverschraubung AMTEC / B7500 (Böllhoff)",
+      "wert": 10,
+      "einheit": "Zyklen max"
+    },
+    {
+      "name": "Flankenwinkel Kunststoff-Direktverschraubung AMTEC (Böllhoff)",
+      "wert": 30,
+      "einheit": "°"
+    },
+    {
+      "name": "Flankenwinkel Leichtmetall-Direktverschraubung ALtracs Plus (Böllhoff)",
+      "wert": 33,
+      "einheit": "°"
+    },
+    {
+      "name": "Einschraubtiefe Leichtmetall-Direktverschraubung ALtracs Plus (Böllhoff)",
+      "bereich": [1, 2.5],
+      "einheit": "x Nenndurchmesser d"
+    },
+    {
+      "name": "Maximale Werkstoffhärte Leichtmetall-Direktverschraubung ALtracs Plus (Böllhoff)",
+      "wert": 140,
+      "einheit": "HB"
+    },
+    {
+      "name": "Maximale Stahl-Zugfestigkeit Direktverschraubung B7500 (Böllhoff)",
+      "wert": 450,
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Thermoplaste",
+      "Duroplaste",
+      "Kunststoffe",
+      "Aluminium",
+      "Magnesium",
+      "Leichtmetall",
+      "Zinkdruckguss"
+    ],
+    "verfahren": [
+      "Direktverschraubung",
+      "Gewindefurchen",
+      "Wärmeeinbettung",
+      "Ultraschalleinbettung",
+      "Schraubmontage"
+    ],
+    "feature": [
+      "Gewindeeinsatz",
+      "Schraubdom",
+      "Durchgangsbohrung",
+      "Sackloch",
+      "Compression Limiter"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "8.8",
+      "10.9"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://de.spirol.com/assets/files/ins-gewindeeinsatze-fur-kunststoff-konstruktionsrichtlinien-de.pdf",
+      "stelle": "SPIROL – Gewindeeinsätze für Kunststoff: Konstruktionsrichtlinien, S. 2 und Abschnitt Konstruktionsrichtlinien / Compression Limiter",
+      "zitat": "Der grundlegende Vorteil einen Gewindeeinsatz zu verwenden ist, dass die Zuverlässigkeit der Schraubverbindung über die Lebensdauer der Anwendung hinweg erhalten bleibt. Ein zusätzlicher Vorteil ist das unbegrenzt wiederverwendbare Gewinde. [...] Um sicherzustellen, dass die Compression Limiter richtig verwendet werden, sollten sie auf dem Gewindeeinsatz aufliegen, so dass der Gewindeeinsatz und nicht der Kunststoff die Belastung trägt.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://media.boellhoff.com/files/pdf13/direktverschraubung-fuer-metalle-bleche-und-kunststoffe-at-de-8705.pdf",
+      "stelle": "Böllhoff – Direktverschraubung für Metalle, Bleche und Kunststoffe, S. 4, 17, 27, 36",
+      "zitat": "Die Durchgangsverschraubung zeichnet sich dadurch aus, dass zwei vorgelochte Bauteile miteinander verschraubt werden. Dabei ist das Klemmteil (obere Lage) mit einem größeren Loch versehen. [...] Aufgrund der bis zu zehnmaligen Wiederholverschraubbarkeit ist sie außerdem exzellent für Einsätze im Wartungsfall geeignet. [...] Der Schrauben-Flankenwinkel von 33° formt ein Mutterngewinde mit wesentlich höheren Festigkeiten gegenüber 60° Gewinden.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://media.boellhoff.com/files/pdf13/0100-helicoil-plus-at-de.pdf",
+      "stelle": "Böllhoff – HELICOIL Plus: Die Gewindetechnologie für hochbelastbare Verbindungen, S. 5 und Konstruktionsrichtlinien S. 13",
+      "zitat": "Der Verschleiß des Mutterngewindes ist selbst bei häufiger Benutzung ausgeschlossen. HELICOIL® ermöglicht bei der Entwicklung von Serienbauteilen Miniaturisierung und Leichtbau.",
+      "abgerufen": "2026-12-02"
+    }
+  ],
+  "begruendung": "Kunststoffe neigen unter mechanischer Dauerlast zum Kriechen (Spannungsabbau) und haben wie Aluminium- oder Magnesiumlegierungen eine deutlich geringere Scherfestigkeit als Stahlschrauben. Ohne metallischen Einsatz, angepasste Flankenwinkel (30°/33°) oder einen Compression Limiter bei Durchgangsverschraubungen bricht oder relaxiert das Gegengewinde bzw. die Klemmzone, und häufiges Öffnen verschleißt das weiche Muttergewinde.",
+  "ausnahmen": "Spröde Duroplaste, unverstärkte spröde Gusswerkstoffe (z. B. Grauguss) oder sehr dünne bzw. rissgefährdete Kunststoffdome eignen sich nicht für gewindefurchende Direktverschraubung (dort Gewindeeinsätze oder Durchgangsschrauben mit Compression Limiter vorsehen). Bei Durchgangsschrauben mit Mutter auf der Gegenseite wird beidseitiger Bauraum für Werkzeug und Mutterzugang benötigt.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "einschraubtiefe_werkstoffgruppen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "einschraubtiefe_aluminium_helicoil_boellhoff"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "direktverschraubung_thermoplaste_delta_pt"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gewindeeinsaetze_thermoplaste_amtec_boellhoff"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gewindefurchende_schrauben_blech_kunststoff_kernloch"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso273_durchgangsbohrungen"
+    }
+  ]
+}

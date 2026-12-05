@@ -1,6 +1,6 @@
 """Turn the material entries of the knowledge catalog into a SolidCraft material library.
 
-    python3 tools/katalog_to_solidcraft.py [out.solidcraft-library.json]
+    python3 tools/katalog_to_solidcraft.py [--katalog DIR] [out.solidcraft-library.json]
     (default katalog/werkstoffe.solidcraft-library.json)
 
 Each entry in katalog/eintraege/werkstoffe/ becomes a SolidCraft material with its density, a default
@@ -12,6 +12,7 @@ Values the catalog gives as a range go into the card conservatively: strengths t
 density, stiffness and thermal values the middle. For 3D-printed plastics the weaker of the XY and Z
 values is taken. Each property's source is the catalog source whose quotation contains the number.
 """
+import argparse
 import json
 import re
 import shutil
@@ -55,7 +56,27 @@ LOOKS = {
     "pc": ("PC", "polymer", "#dfe7ec", 0.0, 0.15),
     "asa": ("ASA (3D print)", "polymer", "#d8d9d6", 0.0, 0.5),
     "tpu_95a": ("TPU 95A (3D print)", "polymer", "#3a3b3d", 0.0, 0.7),
+    "16mncr5_einsatzgehaertet": ("16MnCr5 +case hardened", "metal", "#7c8288", 1.0, 0.4),
+    "ti_6al_4v": ("Ti-6Al-4V", "metal", "#a9adb1", 1.0, 0.35),
 }
+
+DEFAULT_LOOKS = {
+    "metal": ("#90959a", 1.0, 0.4),
+    "polymer": ("#d8d8d4", 0.0, 0.5),
+}
+
+_POLYMER_HINT = re.compile(
+    r"(kunststoff|polymer|thermoplast|elastomer|polyamid|polyacetal|polycarbonat|polylactid|"
+    r"polypropylen|filament|\bfdm\b|\bfff\b|\bsls\b|\bsla\b|spritzguss|\bpla\b|\bpetg\b|"
+    r"\babs\b|\basa\b|\btpu\b|\bpom\b|\bpeek\b|\bptfe\b|\bpa6\b|\bpa12\b|\bpa-cf\b|\bpetg-cf\b|\bpp\b|\bpc\b)",
+    re.I,
+)
+_METAL_HINT = re.compile(
+    r"(stahl|gusseisen|sandguss|kokillenguss|druckguss|strangguss|schleuderguss|\bguss\b|"
+    r"aluminium|\balu\b|titan|kupfer|bronze|messing|magnesium|zink|nickel|\bmg(?:al|zn)\w*|"
+    r"legierung|metall|schweissen|haerten|vergueten|en-gj|en aw-|en ac-|en-mb)",
+    re.I,
+)
 
 TO_SI = {"mpa": 1e6, "n/mm²": 1e6, "kn/mm²": 1e9, "gpa": 1e9, "kg/dm³": 1000.0, "g/cm³": 1000.0,
          "kg/m³": 1.0, "w/(m*k)": 1.0, "10^-6/k": 1e-6, "": 1.0}
@@ -92,7 +113,40 @@ def source_for(raw, quellen) -> str:
     return "s1"
 
 
-def card(entry: dict, family: str) -> tuple[dict, float]:
+def infer_family(entry: dict) -> str:
+    """Infer 'metal' or 'polymer' for catalog entries without an explicit LOOKS entry."""
+    gb = entry.get("geltungsbereich") or {}
+    text = " ".join([
+        entry.get("id", ""),
+        *(gb.get("werkstoff") or []),
+        *(gb.get("verfahren") or []),
+    ])
+    is_poly = bool(_POLYMER_HINT.search(text))
+    is_metal = bool(_METAL_HINT.search(text))
+    if is_poly and not is_metal:
+        return "polymer"
+    if is_metal and not is_poly:
+        return "metal"
+    dens = pick(entry.get("werte") or [], r"^Dichte", "mid")
+    if dens and dens[0] < 2500.0:
+        return "polymer"
+    return "metal"
+
+
+def look_for(entry: dict) -> tuple[str, str, str, float, float]:
+    """Return (designation, family, color, metallic, roughness), using a per-family fallback outside LOOKS."""
+    if entry["id"] in LOOKS:
+        return LOOKS[entry["id"]]
+    fam = infer_family(entry)
+    color, metallic, rough = DEFAULT_LOOKS[fam]
+    names = (entry.get("geltungsbereich") or {}).get("werkstoff") or []
+    name = names[0] if names else entry["id"]
+    return (name, fam, color, metallic, rough)
+
+
+def card(entry: dict, family: str | None = None) -> tuple[dict, float]:
+    name, default_fam, *_ = look_for(entry)
+    family = family or default_fam
     werte, quellen = entry["werte"], entry["quellen"]
     state = ", ".join(entry["geltungsbereich"].get("werkstoff", [])[:2])
     props = []
@@ -124,19 +178,23 @@ def card(entry: dict, family: str) -> tuple[dict, float]:
         add("thermal_expansion", {"per_k": [a[0]] * 3, "axes": "material123"}, a)
     sources = [{"id": f"s{i + 1}", "title": (q.get("stelle") or q["url"])[:200], "kind": "public_reference",
                 "reference": q["url"]} for i, q in enumerate(quellen)]
-    return ({"schema_version": 1, "designation": LOOKS[entry["id"]][0], "family": family,
+    return ({"schema_version": 1, "designation": name, "family": family,
              "sources": sources, "properties": props}, dens[0] / 1000.0 if dens else None)
 
 
 def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "katalog" / "werkstoffe.solidcraft-library.json"
-    entries = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(KATALOG.glob("*.json"))]
+    ap = argparse.ArgumentParser(description="Turn catalog material entries into a SolidCraft material library.")
+    ap.add_argument("out", nargs="?", default=str(REPO / "katalog" / "werkstoffe.solidcraft-library.json"))
+    ap.add_argument("--katalog", type=Path, default=KATALOG, help="Directory containing material *.json entries")
+    args = ap.parse_args()
+    out = Path(args.out)
+    entries = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(args.katalog.glob("*.json"))]
     tmp = Path(tempfile.mkdtemp(prefix="mv-library-"))
     ws = Workspace(tmp)
     try:
         s = ws.new(PART, "library").session
         for entry in entries:
-            name, family, color, metallic, rough = LOOKS[entry["id"]]
+            name, family, color, metallic, rough = look_for(entry)
             c, density = card(entry, family)
             s.cmd("material.properties.validate", {"card": c})
             # SolidCraft wants all three; the IOR only shapes the dielectric (plastic) look

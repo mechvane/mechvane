@@ -1,0 +1,134 @@
+{
+  "id": "drehfedern_schenkelfedern_federrate_vorspannung",
+  "aussage": "Zylindrische Drehfedern (Schenkelfedern) nach DIN EN 13906-3 speichern Rotationsenergie durch Biegebeanspruchung des Federdrahts und weisen bei zylindrischem Federkörper eine lineare Momentfederrate R_M = M / α = (M_2 - M_1) / (α_2 - α_1) = (d^4 · E) / (3667 · D · n) in Nmm/° auf (Federarbeit W = 0,5 · M · α; Federkraft am Hebelarm R_H: F = M / R_H; Biegespannung σ = 32 · M / (π · d^3)). Anders als Zugfedern besitzen Schenkelfedern herstellungsbedingt keine innere Windungsvorspannung; eine Betriebsvorspannung (Vorspannwinkel α_1, Vorspannmoment M_1) wird erst durch die Einbaulage erzeugt, wobei die Windungen entweder ausreichenden Abstand halten oder sich ohne Vorspannung berühren, um Reibung (Hystereseverlust) zu vermeiden. Die Belastung darf grundsätzlich nur im Wickelsinn erfolgen (aufbiegende Belastung entgegen dem Wickelsinn verkürzt die Lebensdauer erheblich), da sich dabei der Innendurchmesser auf D_in = D · n / (n + α / 360) - d verengt und die Körperlänge L_k = (n + 1,5) · d auf L_kn = (n + 1,5 + α / 360) · d anwächst. Für den Führungsdorn empfiehlt Febrotec 10 % Spiel zur gespannten Feder. Statisch gilt σ_zul = 0,7 · R_m mit dem Spannungskorrekturfaktor q = (D/d + 0,07) / (D/d - 0,75) für dynamische Beanspruchung (Dauerfestigkeitsnachweis nach EN 13906-3 bis 10^7 Lastwechsel); für hohe dynamische Lebensdauer empfehlen Gutekunst und S & P Federnwerk eine Auslastung von 70–80 % der zulässigen Spannung, Febrotec eine Reduktion des statischen Katalogdrehmoments um ca. 40 %.",
+  "werte": [
+    {
+      "name": "Nennerfaktor in der Momentfederrate-Formel R_M = (d^4 · E) / (3667 · D · n)",
+      "wert": 3667,
+      "einheit": ""
+    },
+    {
+      "name": "Zählerfaktor in der Biegespannungsformel σ = 32 · M / (π · d^3)",
+      "wert": 32,
+      "einheit": ""
+    },
+    {
+      "name": "Zählerkonstante des Spannungskorrekturfaktors q = (D/d + 0,07) / (D/d - 0,75)",
+      "wert": 0.07,
+      "einheit": ""
+    },
+    {
+      "name": "Nennerkonstante des Spannungskorrekturfaktors q = (D/d + 0,07) / (D/d - 0,75)",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor zulässige statische Biegespannung σ_zul / R_m",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene Auslastung der zulässigen Biegespannung für hohe Lebensdauer (Gutekunst / S & P Federnwerk)",
+      "bereich": [70, 80],
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlene Drehmomentreduktion bei dynamischen Lasten gegenüber Statikwert (Febrotec)",
+      "wert": 40,
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlenes radiales Dornspiel bei maximal gespanntem Innendurchmesser (Febrotec M/S)",
+      "wert": 10,
+      "einheit": "%"
+    },
+    {
+      "name": "Körperlängen-Zuschlag auf Drahtdurchmesser L_k = (n + 1,5) · d",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Vollwinkel-Bezug der Windungszahländerung α / 360",
+      "wert": 360,
+      "einheit": "°"
+    },
+    {
+      "name": "Bogenmaß-Umrechnungsfaktor für den Schenkel-Federweg s_n = α_n · R_H / 57,3",
+      "wert": 57.3,
+      "einheit": "°/rad"
+    },
+    {
+      "name": "Grenzlastspielzahl für Dauerfestigkeitsnachweis nach EN 13906-3",
+      "wert": "10^7",
+      "einheit": "Lastwechsel"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "EN 10270-1",
+      "1.4310"
+    ],
+    "verfahren": [
+      "Kaltumformen",
+      "Federauslegung",
+      "Federmontage"
+    ],
+    "feature": [
+      "Drehfeder",
+      "Schenkelfeder",
+      "Federmomentrate",
+      "Vorspannung",
+      "Führungsdorn"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.2.2 Federrate (S. 4–5) & Kap. 1.4.4 Drehfedern (Schenkelfedern) (S. 19–20, Tab. 1.8)",
+      "zitat": "Die Aufnahme der Drehfeder sollte auf einem Führungsdorn und die Belastung nur im Wickelsinn erfolgen. Der Innendurchmesser verkleinert sich hierbei (siehe Tabelle 1.8).",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/schenkelfedern-torsionsfedern/",
+      "stelle": "Gutekunst Federn Blog – Was sind Schenkelfedern und Drehfedern? (Abschnitt Eigenschaften Schenkelfedern und Drehfedern)",
+      "zitat": "Zudem unterstützen eine durch kugelstrahlen verfestigte Oberfläche und eine reduzierte Belastung von bis zu 70 bis 80 Prozent der zulässigen Biegespannung die Lebensdauer.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.geeler.ch/schenkelfedern-torsionsfedern/",
+      "stelle": "Geeler AG – Technische Federn: Schenkelfedern / Torsionsfedern",
+      "zitat": "Zum Vermeiden von Reibung zwischen den Windungen besteht meist ein ausreichender Windungsabstand oder die Windungen berühren sich ohne Vorspannung.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.febrotec.de/de-DE/faq/torsionsfedern",
+      "stelle": "Febrotec GmbH – FAQ Torsionsfedern (Einbauhinweise und Achsdurchmesser)",
+      "zitat": "Eine sehr gute Lebenssdauer bei dynamischen Lasten wird erreicht, wenn das Drehmoment um ca. 40% reduziert wird",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.federnwerk.com/blog/schenkelfeder-auslegung/",
+      "stelle": "S & P Federnwerk – Schenkelfeder-Auslegung: Berechnung, Geometrie und Einbau",
+      "zitat": "Schenkelfedern sollten vorzugsweise im Windungssinn (zudrehend) belastet werden. Eine Beanspruchung entgegen der Windungsrichtung (aufbiegend) führt zu einer enorm geringeren Belastbarkeit und unkontrollierten Geometrieänderungen.",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "Bei Drehfedern wirkt ein an den Schenkeln eingeleitetes Drehmoment M über die gesamte Windungslänge als Biegemoment, sodass der Elastizitätsmodul E (nicht der Schubmodul G) die Federsteifigkeit bestimmt. Durch Belastung im Wickelsinn erzeugen die beim Kaltwinden entstandenen Biege-Eigenspannungen an der Drahtinnenseite einen günstigen Spannungsabbau bzw. eine höhere ausnutzbare Elastizitätsgrenze, weshalb Katalog-Schenkelfedern teils nicht angelassen werden müssen und sich die Schenkel noch nachträglich abbiegen lassen. Da sich der Windungsdurchmesser beim Zudrehen verkleinert und die Windungszahl um α/360 zunimmt, muss der Führungsdorn ausreichend radiales Spiel (z. B. 10 %) sowie der Einbauraum axiales Spiel aufweisen, um Klemmen und Reibungshysterese zu verhindern.",
+  "ausnahmen": "Abweichungen bei den Auslegungsreserven für dynamische Belastung: Gutekunst und S & P Federnwerk empfehlen eine Auslastung von 70–80 % der zulässigen Biegespannung (20–30 % Reduktion) zusätzlich zum Dauerfestigkeitsnachweis mit Spannungskorrekturfaktor q, während Febrotec für Standard-Katalogfedern pauschal ca. 40 % Drehmomentreduktion gegenüber den statischen Katalogwerten angibt. Bei langen Schenkeln und großem Hebelarm R_H verfälscht die zusätzliche Schenkeldurchbiegung (β) den rechnerischen Gesamtwinkel und muss in der Winkelbilanz berücksichtigt werden. Bei scharfkantigen Schenkelabbiegungen oder Belastung entgegen der Windungsrichtung gilt der reguläre Dauerfestigkeitsnachweis nach EN 13906-3 nicht.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federn_normauslegung_gutekunst"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    }
+  ]
+}

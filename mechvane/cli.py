@@ -63,7 +63,10 @@ def _format_check_short(result: dict) -> str:
     """Format a design_rules.check() result as one line per rule followed by the verdict."""
     rules = result.get("rules")
     if isinstance(rules, dict):
-        items = [(name, str(data.get("status", "ok")).lower(), data.get("findings", [])) for name, data in rules.items()]
+        items = [
+            (name, str(data.get("status", "ok")).lower(), data.get("findings", []), int(data.get("ok_count", 0) or 0))
+            for name, data in rules.items()
+        ]
     else:
         grouped: dict[str, list[dict]] = {}
         for f in result.get("checks", []):
@@ -71,11 +74,13 @@ def _format_check_short(result: dict) -> str:
         items = []
         for name, fs in grouped.items():
             best = min(fs, key=_finding_severity)
-            items.append((name, str(best.get("status", "ok")).lower(), fs))
+            items.append((name, str(best.get("status", "ok")).lower(), fs, 0))
 
     lines = []
-    for name, status, findings in items:
+    for name, status, findings, ok_count in items:
         if not findings and status == "ok":
+            if ok_count > 0:
+                lines.append(f"[OK] {name} ({ok_count} passed)")
             continue
         finding = _pick_short_finding(findings)
         tag = status.upper()
@@ -85,14 +90,62 @@ def _format_check_short(result: dict) -> str:
         val = finding.get("value")
         thr = finding.get("threshold")
         if val is not None and thr is not None:
-            lines.append(f"[{tag}] {name}: value={val} threshold={thr}")
+            line = f"[{tag}] {name}: value={val} threshold={thr}"
         elif val is not None:
-            lines.append(f"[{tag}] {name}: value={val}")
+            line = f"[{tag}] {name}: value={val}"
         else:
             msg = " ".join(str(finding.get("message", "")).split())
-            lines.append(f"[{tag}] {name}: {msg}" if msg else f"[{tag}] {name}")
+            line = f"[{tag}] {name}: {msg}" if msg else f"[{tag}] {name}"
+        if len(findings) > 1:
+            line += f" ({len(findings)} findings)"
+        loc = finding.get("location")
+        face = loc.get("face") if isinstance(loc, dict) else None
+        if face:
+            line += f" at {face}"
+        lines.append(line)
+    if result.get("material"):
+        lines.append(f"material: {result['material']}")
     lines.append(result["summary"])
     return "\n".join(lines)
+
+
+def _format_source_lines(src: dict) -> list[str]:
+    """Format a rule or finding source dictionary into indented text lines."""
+    lines = []
+    title = src.get("titel") or src.get("entry") or ""
+    ref_parts = [p for p in (src.get("entry"), src.get("stelle"), src.get("url")) if p]
+    if title and ref_parts:
+        lines.append(f"  source: {title} ({', '.join(ref_parts)})")
+    elif ref_parts:
+        lines.append(f"  source: {', '.join(ref_parts)}")
+    elif title:
+        lines.append(f"  source: {title}")
+    zitat = src.get("zitat")
+    if zitat:
+        lines.append(f'  quote: "{zitat}"')
+    return lines
+
+
+def _format_finding_lines(rule: str, finding: dict, include_source: bool = True) -> list[str]:
+    """Format a single check_design finding for terminal output."""
+    status = str(finding.get("status", "ok")).upper()
+    msg = finding.get("message", "")
+    lines = [f"[{status}] {rule}: {msg}"]
+    details = []
+    if finding.get("value") is not None:
+        details.append(f"value: {finding['value']}")
+    if finding.get("threshold") is not None:
+        details.append(f"threshold: {finding['threshold']}")
+    loc = finding.get("location") or {}
+    for key in ("face", "edge", "body"):
+        if loc.get(key):
+            details.append(f"{key}: {loc[key]}")
+            break
+    if details:
+        lines.append("  " + " | ".join(details))
+    if include_source and isinstance(finding.get("source"), dict):
+        lines.extend(_format_source_lines(finding["source"]))
+    return lines
 
 
 def _format_check_text(result: dict, short: bool = False) -> str:
@@ -104,36 +157,21 @@ def _format_check_text(result: dict, short: bool = False) -> str:
         mat_src = result.get("material_source")
         mat_line = f"Material: {result['material']}" + (f" ({mat_src})" if mat_src else "")
         lines.append(mat_line)
-    for finding in result.get("checks", []):
-        status = str(finding.get("status", "ok")).upper()
-        rule = finding.get("rule", "")
-        msg = finding.get("message", "")
-        lines.append(f"[{status}] {rule}: {msg}")
-        details = []
-        if finding.get("value") is not None:
-            details.append(f"value: {finding['value']}")
-        if finding.get("threshold") is not None:
-            details.append(f"threshold: {finding['threshold']}")
-        loc = finding.get("location") or {}
-        for key in ("face", "edge", "body"):
-            if loc.get(key):
-                details.append(f"{key}: {loc[key]}")
-                break
-        if details:
-            lines.append("  " + " | ".join(details))
-        src = finding.get("source")
-        if isinstance(src, dict):
-            title = src.get("titel") or src.get("entry") or ""
-            ref_parts = [p for p in (src.get("entry"), src.get("stelle"), src.get("url")) if p]
-            if title and ref_parts:
-                lines.append(f"  source: {title} ({', '.join(ref_parts)})")
-            elif ref_parts:
-                lines.append(f"  source: {', '.join(ref_parts)}")
-            elif title:
-                lines.append(f"  source: {title}")
-            zitat = src.get("zitat")
-            if zitat:
-                lines.append(f'  quote: "{zitat}"')
+    rules = result.get("rules")
+    if isinstance(rules, dict):
+        for rule, data in rules.items():
+            findings = data.get("findings", [])
+            ok_count = int(data.get("ok_count", 0) or 0)
+            rule_src = data.get("source")
+            for finding in findings:
+                lines.extend(_format_finding_lines(rule, finding, include_source=not isinstance(rule_src, dict)))
+            if ok_count > 0 and not any(f.get("status") == "ok" for f in findings):
+                lines.append(f"[OK] {rule}: {ok_count} passed")
+            if isinstance(rule_src, dict) and (findings or ok_count > 0):
+                lines.extend(_format_source_lines(rule_src))
+    else:
+        for finding in result.get("checks", []):
+            lines.extend(_format_finding_lines(finding.get("rule", ""), finding, include_source=True))
     return "\n".join(lines)
 
 
@@ -166,7 +204,8 @@ def cmd_check(args) -> int:
             ws = Workspace(tmp_dir.name)
             doc = ws.connect_window()
         doc = ws.get(doc.name, PART)
-        result = design_rules.check(doc, profile=args.profile, build_direction=vec, material=args.material)
+        verbose = bool(args.verbose or (args.short and not args.json))
+        result = design_rules.check(doc, profile=args.profile, build_direction=vec, material=args.material, verbose=verbose)
     except (SolidCraftError, ValueError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
@@ -186,6 +225,7 @@ def cmd_check(args) -> int:
 
     has_fail = (
         result.get("verdict") == "fail"
+        or any(r.get("status") == "fail" for r in (result.get("rules") or {}).values())
         or any(c.get("status") == "fail" for c in result.get("checks", []))
     )
     return 1 if has_fail else 0
@@ -205,6 +245,7 @@ def main(argv=None) -> int:
     p.add_argument("--material", metavar="NAME", help="material for thread depth rules (e.g. steel, alu, brass)")
     p.add_argument("--json", action="store_true", help="output check_design JSON unchanged")
     p.add_argument("--short", action="store_true", help="one line per rule (status, value, threshold) followed by verdict")
+    p.add_argument("--verbose", action="store_true", help="include detailed 'ok' findings")
     p.set_defaults(func=cmd_check)
     args = parser.parse_args(argv)
     return args.func(args)

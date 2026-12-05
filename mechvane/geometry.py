@@ -186,6 +186,198 @@ def cylinder_group_is_open(grp: list[dict], tol: float = 0.3) -> bool:
     return dist_to_line(cen, c["origin"], unit(c["axis"])) > tol * r
 
 
+_CLASSIFY_POINTS_BATCH = 256
+
+
+def _needs_probe_fallback(err: Exception) -> bool:
+    """Whether an inspect.classify_points error should fall back to probe cuts:
+    SolidCraft < 0.47 does not know the command, and mesh bodies are refused with
+    'point classification requires an exact body; mesh bodies are not supported'."""
+    msg = str(err).lower()
+    return (
+        "unknown command" in msg
+        or "mesh bodies are not supported" in msg
+        or "point classification requires an exact body" in msg
+    )
+
+
+def _extract_classify_results(res, expected: int) -> list | None:
+    """Validate the results list of inspect.classify_points; warn if missing or truncated."""
+    results = res.get("results") if isinstance(res, dict) else None
+    if not isinstance(results, list):
+        warnings.warn(
+            "classify_hole_groups: classify_points returned no results list; falling back to geometric heuristics",
+            UserWarning, stacklevel=4,
+        )
+        return None
+    if len(results) < expected:
+        warnings.warn(
+            f"classify_hole_groups: classify_points returned {len(results)} result(s) for {expected} point(s); "
+            "falling back to geometric heuristics for remaining group(s)",
+            UserWarning, stacklevel=4,
+        )
+    return results
+
+
+def _normal_decides_hole(sv, rad_u, grp_names: set[str] | None = None) -> bool | None:
+    """Decide hole (True) vs external boss (False) from a classify_points surface result, or None."""
+    if not isinstance(sv, dict) or sv.get("class") != "on" or not sv.get("normal"):
+        return None
+    if grp_names and sv.get("face") and sv["face"] not in grp_names:
+        return None
+    d = dot(sv["normal"], rad_u)
+    if d < -1e-4:
+        return True
+    if d > 1e-4:
+        return False
+    return None
+
+
+def _classify_groups_points(session, body_name: str, candidates: list[tuple],
+                            is_hole: list[bool], handled: set[int]) -> bool:
+    """Classify ambiguous cylinder groups via batched read-only inspect.classify_points calls.
+    Queries each group's surface point (outward normal towards axis = hole), retrying with the
+    face name or an outside offset point only when a surface point is inconclusive.
+    Returns True if the caller should fall back to probe cuts (unknown command or mesh body)."""
+    retry_offset = []
+    for start in range(0, len(candidates), _CLASSIFY_POINTS_BATCH):
+        batch = candidates[start:start + _CLASSIFY_POINTS_BATCH]
+        try:
+            res = session.cmd("inspect.classify_points", {
+                "body": body_name,
+                "points": [pt_surf for _, _, _, pt_surf, _ in batch],
+            })
+        except Exception as e:
+            if _needs_probe_fallback(e):
+                return True
+            # Surface points land "on" the boundary, where SolidCraft resolves the face's
+            # persistent name and fails with "the boundary face has no persistent name" if
+            # that face has none. Offset points lie inside/outside the material instead, so
+            # they do not resolve a boundary face name.
+            if "boundary face has no persistent name" in str(e).lower():
+                retry_offset.extend(batch)
+                continue
+            warnings.warn(f"classify_hole_groups: classify_points failed ({e}); falling back to geometric heuristics",
+                          UserWarning, stacklevel=3)
+            return False
+
+        results = _extract_classify_results(res, len(batch))
+        if results is None:
+            continue
+
+        for item, sv in zip(batch, results):
+            idx, grp, r, pt_surf, rad_u = item
+            grp_names = {f["name"] for f in grp if f.get("name")}
+            decided = _normal_decides_hole(sv, rad_u, grp_names)
+            if decided is not None:
+                is_hole[idx] = decided
+                handled.add(idx)
+                continue
+            # On a shared edge/vertex, ask explicitly for this cylinder face's normal
+            fname = grp[0].get("name")
+            if isinstance(sv, dict) and sv.get("class") == "on" and fname:
+                try:
+                    r_face = session.cmd("inspect.classify_points", {
+                        "body": body_name,
+                        "points": [pt_surf],
+                        "face": fname,
+                    })
+                except Exception as e:
+                    if _needs_probe_fallback(e):
+                        return True
+                else:
+                    f_list = r_face.get("results") if isinstance(r_face, dict) else None
+                    f_sv = f_list[0] if isinstance(f_list, list) and f_list else None
+                    decided = _normal_decides_hole(f_sv, rad_u, grp_names)
+                    if decided is not None:
+                        is_hole[idx] = decided
+                        handled.add(idx)
+                        continue
+            retry_offset.append(item)
+
+    for start in range(0, len(retry_offset), _CLASSIFY_POINTS_BATCH):
+        batch = retry_offset[start:start + _CLASSIFY_POINTS_BATCH]
+        pts_out = [add(pt_surf, scale(rad_u, min(0.1, 0.05 * r))) for _, _, r, pt_surf, rad_u in batch]
+        try:
+            res = session.cmd("inspect.classify_points", {"body": body_name, "points": pts_out})
+        except Exception as e:
+            if _needs_probe_fallback(e):
+                return True
+            warnings.warn(f"classify_hole_groups: classify_points failed ({e}); falling back to geometric heuristics",
+                          UserWarning, stacklevel=3)
+            return False
+        results = _extract_classify_results(res, len(batch))
+        if results is None:
+            continue
+        for (idx, _, _, _, _), rv in zip(batch, results):
+            if isinstance(rv, dict):
+                cls = rv.get("class")
+                if cls == "inside":
+                    is_hole[idx] = True
+                    handled.add(idx)
+                elif cls == "outside":
+                    is_hole[idx] = False
+                    handled.add(idx)
+    return False
+
+
+def _classify_groups_probe_cuts(session, body_name: str, candidates: list[tuple],
+                                is_hole: list[bool], handled: set[int]) -> None:
+    """Fallback for SolidCraft < 0.47 and mesh bodies: cut tiny probe spheres just outside each
+    cylinder radius under a checkpoint, count faces, and restore."""
+    cp = None
+    try:
+        probe_cmds = []
+        probe_indices = []
+        for idx, _, r, pt_surf, rad_u in candidates:
+            if idx in handled:
+                continue
+            # Probe point just outside the cylinder radius (material side check).
+            # If there is material outside the cylinder (cut changes body), it is an internal hole.
+            # If there is no material outside (air, cut changes nothing), it is an external boss/pin.
+            delta = min(0.1, 0.05 * r)
+            probe_pt = add(pt_surf, scale(rad_u, delta))
+            probe_r = min(0.04, 0.4 * delta)
+            bname = f"_probe_cut_{idx}"
+            probe_cmds.append({
+                "command": "solid.sphere",
+                "params": {"center": probe_pt, "radius": probe_r, "operation": "cut",
+                           "name": bname}
+            })
+            probe_indices.append(idx)
+
+        if probe_cmds:
+            cp = session.cmd("edit.checkpoint", {})
+            try:
+                # One probe at a time: a cut that misses the body fails, which means air
+                # outside the cylinder (boss), and must not hide the other probes' results.
+                # A cut into material leaves a spherical dent, so the body gets a face; a cut into air
+                # leaves the faces as they were. `changed_bodies` is no guide: SolidCraft 0.40 (solidcore)
+                # names the body there even when the cut hits only air.
+                def face_count():
+                    return len(session.cmd("model.faces", {"body": body_name}).get("faces") or [])
+                n_faces = face_count()
+                for idx, cmd in zip(probe_indices, probe_cmds):
+                    try:
+                        session.cmd(cmd["command"], cmd["params"])
+                    except Exception as e:
+                        if "no body to cut" not in str(e):
+                            raise
+                        is_hole[idx] = False
+                        handled.add(idx)
+                    else:
+                        n_after = face_count()
+                        is_hole[idx] = n_after > n_faces
+                        n_faces = n_after
+                        handled.add(idx)
+            finally:
+                if cp and isinstance(cp, dict) and "checkpoint" in cp:
+                    session.cmd("edit.restore_checkpoint", {"checkpoint": cp["checkpoint"]})
+    except Exception as e:
+        warnings.warn(f"classify_hole_groups: probe failed ({e}); falling back to geometric heuristics",
+                      UserWarning, stacklevel=3)
+
+
 def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
                          timeline_map: dict, threads: list[dict] = None,
                          bbox: dict = None, probe: bool = True, keep_open: bool = False) -> list[bool]:
@@ -254,73 +446,30 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
         ambiguous.append((idx, feat_info, op))
 
     handled = set()
-    # Probe cuts need an editable body, so only part sessions can probe (an assembly
-    # session reports "no body to cut" for every probe).
+    # Read-only inspect.classify_points (SolidCraft 0.47+) with fallback to probe cuts
+    # for older SolidCraft versions ("unknown command") and mesh bodies.
     if probe and ambiguous and session and body_name:
-        cp = None
-        try:
-            probe_cmds = []
-            probe_indices = []
-            for idx, feat_info, op in ambiguous:
-                grp = groups[idx]
-                c = grp[0]["cylinder"]
-                r = c["radius"]
-                axis = unit(c["axis"])
-                p0 = c["origin"]
-                pt_surf = grp[0].get("point")
-                if not pt_surf:
-                    continue
-                t = dot(sub(pt_surf, p0), axis)
-                p_axis = add(p0, scale(axis, t))
-                rad_vec = sub(pt_surf, p_axis)
-                d_rad = norm(rad_vec)
-                if d_rad < 1e-4:
-                    continue
-                rad_u = scale(rad_vec, 1.0 / d_rad)
-                # Probe point just outside the cylinder radius (material side check).
-                # If there is material outside the cylinder (cut changes body), it is an internal hole.
-                # If there is no material outside (air, cut changes nothing), it is an external boss/pin.
-                delta = min(0.1, 0.05 * r)
-                probe_pt = add(pt_surf, scale(rad_u, delta))
-                probe_r = min(0.04, 0.4 * delta)
-                bname = f"_probe_cut_{idx}"
-                probe_cmds.append({
-                    "command": "solid.sphere",
-                    "params": {"center": probe_pt, "radius": probe_r, "operation": "cut",
-                               "name": bname}
-                })
-                probe_indices.append(idx)
+        candidates = []
+        for idx, feat_info, op in ambiguous:
+            grp = groups[idx]
+            c = grp[0]["cylinder"]
+            r = c["radius"]
+            axis = unit(c["axis"])
+            p0 = c["origin"]
+            pt_surf = grp[0].get("point")
+            if not pt_surf:
+                continue
+            t = dot(sub(pt_surf, p0), axis)
+            p_axis = add(p0, scale(axis, t))
+            rad_vec = sub(pt_surf, p_axis)
+            d_rad = norm(rad_vec)
+            if d_rad < 1e-4:
+                continue
+            rad_u = scale(rad_vec, 1.0 / d_rad)
+            candidates.append((idx, grp, r, pt_surf, rad_u))
 
-            if probe_cmds:
-                cp = session.cmd("edit.checkpoint", {})
-                try:
-                    # One probe at a time: a cut that misses the body fails, which means air
-                    # outside the cylinder (boss), and must not hide the other probes' results.
-                    # A cut into material leaves a spherical dent, so the body gets a face; a cut into air
-                    # leaves the faces as they were. `changed_bodies` is no guide: SolidCraft 0.40 (solidcore)
-                    # names the body there even when the cut hits only air.
-                    def face_count():
-                        return len(session.cmd("model.faces", {"body": body_name}).get("faces") or [])
-                    n_faces = face_count()
-                    for idx, cmd in zip(probe_indices, probe_cmds):
-                        try:
-                            session.cmd(cmd["command"], cmd["params"])
-                        except Exception as e:
-                            if "no body to cut" not in str(e):
-                                raise
-                            is_hole[idx] = False
-                            handled.add(idx)
-                        else:
-                            n_after = face_count()
-                            is_hole[idx] = n_after > n_faces
-                            n_faces = n_after
-                            handled.add(idx)
-                finally:
-                    if cp and isinstance(cp, dict) and "checkpoint" in cp:
-                        session.cmd("edit.restore_checkpoint", {"checkpoint": cp["checkpoint"]})
-        except Exception as e:
-            warnings.warn(f"classify_hole_groups: probe failed ({e}); falling back to geometric heuristics",
-                          UserWarning, stacklevel=2)
+        if candidates and _classify_groups_points(session, body_name, candidates, is_hole, handled):
+            _classify_groups_probe_cuts(session, body_name, candidates, is_hole, handled)
 
     # Fallback for any group not handled by probe
     for idx, feat_info, op in ambiguous:

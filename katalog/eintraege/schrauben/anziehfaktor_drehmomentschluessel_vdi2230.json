@@ -1,0 +1,92 @@
+{
+  "id": "anziehfaktor_drehmomentschluessel_vdi2230",
+  "aussage": "Der Anziehfaktor αA (teilweise auch als kA bezeichnet) ist das Verhältnis von maximaler zu minimaler Montagevorspannkraft (αA = FM,max / FM,min) und berücksichtigt beim Anziehen mit Drehmomentschlüssel die Streuung der Reibungszahlen in Gewinde und Auflage, Werkzeugtoleranzen sowie Bedienunterschiede. Nach VDI 2230 (Würth, Schweizer-FN, Hanke, Bossard) gelten für drehmomentgesteuertes Anziehen mit Drehmomentschlüssel folgende Richtwerte: (1) bei versuchsmäßiger Bestimmung des Sollanziehmoments am Originalteil (z. B. rund 20 Einstellversuche, Momentstreuung ±5 %) αA = 1,4 bis 1,6 (Vorspannkraftstreuung ±17 % bis ±23 %); (2) bei geschätzter Reibungszahl in Reibungszahlklasse B (leicht geölt / Anlieferungszustand) αA = 1,6 bis 2,0 (Streuung ±23 % bis ±33 %; Hanke nennt pauschal 1,6 bis 2,0, Bossard im Beispiel 2,0 bei signalgebendem Schlüssel bzw. 1,8 bei kurzer, steifer Schraubverbindung); (3) bei geschätzter Reibungszahl in Reibungszahlklasse A (niedrige Reibwerte, Festschmierstoffe) αA = 1,7 bis 2,5 (Streuung ±26 % bis ±43 %). Niedrigere Werte innerhalb des Bereichs gelten für messende Drehmomentschlüssel bei gleichmäßigem Anziehen, relativ steife Verbindungen (kleine Drehwinkel) sowie geschmierte bzw. phosphatierte Gegenlagen ohne Fressneigung; höhere Werte gelten für signalgebende oder ausknickende Drehmomentschlüssel, Feingewinde (große Drehwinkel/Nachgiebigkeit) und raue Oberflächen mit großer Härte der Gegenlage.",
+  "werte": [
+    {
+      "name": "Anziehfaktor αA Drehmomentschlüssel mit Versuch am Originalteil",
+      "bereich": [1.4, 1.6],
+      "einheit": ""
+    },
+    {
+      "name": "Vorspannkraftstreuung Drehmomentschlüssel mit Versuch am Originalteil",
+      "bereich": [17, 23],
+      "einheit": "% (±)"
+    },
+    {
+      "name": "Anziehfaktor αA Drehmomentschlüssel Reibungszahlklasse B (geschätzt)",
+      "bereich": [1.6, 2.0],
+      "einheit": ""
+    },
+    {
+      "name": "Vorspannkraftstreuung Drehmomentschlüssel Reibungszahlklasse B",
+      "bereich": [23, 33],
+      "einheit": "% (±)"
+    },
+    {
+      "name": "Anziehfaktor αA Drehmomentschlüssel Reibungszahlklasse A (geschätzt)",
+      "bereich": [1.7, 2.5],
+      "einheit": ""
+    },
+    {
+      "name": "Vorspannkraftstreuung Drehmomentschlüssel Reibungszahlklasse A",
+      "bereich": [26, 43],
+      "einheit": "% (±)"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl"
+    ],
+    "verfahren": [
+      "Schraubmontage"
+    ],
+    "feature": [
+      "Schraubverbindung",
+      "Gewinde",
+      "Kopfauflage"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "8.8",
+      "10.9",
+      "12.9"
+    ]
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.wuerth-industrie.com/web/media/downloads/brochures/de_wis/dino-technik.pdf",
+      "stelle": "Kapitel 6.2, Seiten 1788–1789 (Richtwerte für den Anziehfaktor αA)",
+      "zitat": "Alle Anziehverfahren sind mehr oder weniger genau. Verursacht wird dies durch:",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube/schraubenverbindung.php",
+      "stelle": "Abschnitt Vorspannkraft / Anziehfaktoren (Auszug aus VDI 2230)",
+      "zitat": "Die Anziehfaktoren berücksichtigen die unterschiedlichen Ungenauigkeiten der verschiedenen Anziehverfahren.",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://www.ing-hanke.de/know-how/drehmoment-tabelle-fuer-das-richtige-anziehen-von-hochfesten-schrauben/",
+      "stelle": "Abschnitt Abhängigkeit des Anzugsdrehmomentes von der Reibung",
+      "zitat": "Typische αA-Werte für das drehmomentgesteuerte Anziehen liegen zwischen 1,6 und 2,0.",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://assets.eu.ctfassets.net/0vp0u5uh75zd/3S40LEUM235Qk3rJk2phR1/dbffd8df726c87755678f2c2c11a443c/060_074_Vorspannkr_fte_Anziehdrehmomente_Fastening_DE_01_2025.pdf",
+      "stelle": "Seite 60, Schritt 4: Minimale Montage-Vorspannkraft FM min (Beispiel Anziehfaktor αA)",
+      "zitat": "Wird mit einem handelsüblichen modernen Drehmomentschlüssel gleichmässig angezogen und die Reibungszahl geschätzt, muss mit einem Anziehfaktor α A = 1,6 bis 2,0 gerechnet werden",
+      "abgerufen": "2026-12-04"
+    }
+  ],
+  "begruendung": "Beim drehmomentgesteuerten Anziehen entfällt der überwiegende Teil des Drehmoments auf Gewinde- und Kopfreibung. Schwanken die Reibungszahlen infolge rauer Oberflächen, unterschiedlicher Schmierung oder Fressneigung der Gegenlage, streut die erzielte Vorspannkraft stark. In Reibungszahlklasse A bewirken die kleinen Absolutreibwerte eine besonders große relative Streuung (αA bis 2,5). Über FM,min = FM,max / αA begrenzt αA die nutzbare Mindestklemmkraft gegenüber der auf 90 % Streckgrenzausnutzung ausgelegten Schraube.",
+  "ausnahmen": "Andere Anziehverfahren weisen abweichende Faktoren auf (z. B. drehwinkel- oder streckgrenzgesteuertes Anziehen 1,2 bis 1,4; Schlagschrauber/Impulsschrauber 2,5 bis 4,0). Bei stark fressenden Werkstoffpaarungen ohne geeignete Schmierung (z. B. ungeschmierter austenitischer Edelstahl A2/A4) sind deutlich größere Streuungen bzw. Anziehversuche zu beachten.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "reibwerte_gewinde_kopfauflage_anziehdrehmoment"
+    }
+  ]
+}

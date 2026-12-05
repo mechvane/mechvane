@@ -1,0 +1,154 @@
+{
+  "id": "kraftfluss_kerbwirkung_kerbfaktoren",
+  "aussage": "Jede geometrische Unstetigkeit (Absatz, Bohrung, Nut, Einstich) lenkt den Kraftfluss im Bauteil um, verdichtet die Kraftflusslinien und verursacht lokale Spannungsspitzen (Kerbwirkung). Die rein geometrische Formzahl αk = σmax / σn (bzw. αkt = τmax / τn) beschreibt das Verhältnis von maximaler linear-elastischer Kerbspannung zur Nennspannung im kleinsten Querschnitt und hängt nur von Kerbform und Belastungsart ab, nicht vom Werkstoff. Typische Anhaltswerte für αk liegen laut JUS Spanntechnik bei: Wellenabsatz mit großem Radius (r/d ≈ 0,1, Biegung/Zug) 1,3–1,6; Wellenabsatz scharfkantig (r/d < 0,02, Biegung/Zug) 2,2–3,0; Freistich nach DIN 509 (Biegung/Zug) 1,3–1,8; Passfedernut nach DIN 6885 (Torsion) 1,6–2,2 (Rechenbeispiel 1,9); Querbohrung in Welle (Biegung/Torsion) 1,8–2,4 (Grenzwert in DIN-743-Formel für r/d → 0: Konstante A = 3 für Zug/Druck/Biegung und A = 2,023 für Torsion laut HS Anhalt); Sicherungsring-Einstich nach DIN 471 (Biegung/Zug) 2,0–3,0; Gewindegrund Regelgewinde (Zug) 2,5–4,0 (allgemeiner Typbereich bei Einbock: Kt = 1–5). Für den Dauerfestigkeitsnachweis wird αk über die werkstoff- und spannungsgefälleabhängige Stützzahl n zur Kerbwirkungszahl βk abgemindert (bei spröden Werkstoffen gilt n = 1, also keine plastische Stützwirkung; bei zwei Passfedernuten steigt βσ um Faktor 1,15). Durch große Übergangsradien, Freistiche nach DIN 509 oder gezielte Entlastungskerben lässt sich der Kraftfluss sanfter umlenken und die Kerbspannung deutlich senken.",
+  "werte": [
+    {
+      "name": "Formzahl αk Wellenabsatz großer Radius (r/d ≈ 0,1, Biegung/Zug)",
+      "bereich": [1.3, 1.6],
+      "einheit": ""
+    },
+    {
+      "name": "Formzahl αk Wellenabsatz scharfkantig (r/d < 0,02, Biegung/Zug)",
+      "bereich": [2.2, 3.0],
+      "einheit": ""
+    },
+    {
+      "name": "Formzahl αk Freistich nach DIN 509 (Biegung/Zug)",
+      "bereich": [1.3, 1.8],
+      "einheit": ""
+    },
+    {
+      "name": "Formzahl αkt Passfedernut nach DIN 6885 (Torsion)",
+      "bereich": [1.6, 2.2],
+      "einheit": ""
+    },
+    {
+      "name": "Formzahl αk Querbohrung in Welle (Biegung/Torsion)",
+      "bereich": [1.8, 2.4],
+      "einheit": ""
+    },
+    {
+      "name": "DIN-743-Konstante A Querbohrung Zug/Druck und Biegung (r/d -> 0)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "DIN-743-Konstante A Querbohrung Torsion (r/d -> 0)",
+      "wert": 2.023,
+      "einheit": ""
+    },
+    {
+      "name": "Formzahl αk Sicherungsring-Einstich DIN 471 (Biegung/Zug)",
+      "bereich": [2.0, 3.0],
+      "einheit": ""
+    },
+    {
+      "name": "Formzahl αk Gewindegrund Regelgewinde (Zug)",
+      "bereich": [2.5, 4.0],
+      "einheit": ""
+    },
+    {
+      "name": "Typischer Bereich der Formzahl Kt im Maschinenbau (Einbock)",
+      "bereich": [1, 5],
+      "einheit": ""
+    },
+    {
+      "name": "Stützzahl n bei spröden Werkstoffen (HS Anhalt / DIN 743)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor auf βσ bei zwei Passfedernuten (HS Anhalt / DIN 743)",
+      "wert": 1.15,
+      "einheit": ""
+    },
+    {
+      "name": "Mindestverhältnis r/t für DIN-743-Formzahlformel (Ringnut/Absatz, d/D <= 0,98)",
+      "wert": 0.03,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Verguetungsstahl",
+      "Baustahl",
+      "Gusseisen",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Fraesen",
+      "Bohren",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Wellenabsatz",
+      "Querbohrung",
+      "Passfedernut",
+      "Ringnut",
+      "Sicherungsringnut",
+      "Freistich",
+      "Entlastungskerbe"
+    ],
+    "groesse": [
+      "r/t >= 0,03 und d/D <= 0,98 (DIN-743-Formel)"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/formzahl/",
+      "stelle": "JUS Spanntechnik – Formzahl berechnen: Definition, Tabelle typischer Werte und Beispiele",
+      "zitat": "Sie gibt an, um welchen Faktor die tatsächliche Spitzenspannung an einer Kerbe größer ist als die rechnerische Nennspannung, die sich ohne Berücksichtigung der Kerbe ergeben würde.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Übung Maschinenelemente: Achsen und Wellen nach DIN 743, Kap. 2, S. 18–34",
+      "zitat": "Im Gegensatz zur Formzahl ist die Kerbwirkungszahl insbesondere von den Werkstoffeigenschaften abhängig.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://www.maschinenbau-wissen.de/skript3/mechanik/festigkeitslehre/117-kerbe-berechnen",
+      "stelle": "Maschinenbau-Wissen.de – Berechnung von Kerben – Kerbspannung berechnen",
+      "zitat": "Als Kerbwirkung bezeichnet man den Effekt einer ungleichen Spannungsverteilung, welche aufgrund einer Kerbe entsteht. Diese ungleiche Spannungsverteilung zeichnet sich durch Spannungsspitzen an der Kerbe aus.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Kraftfluss",
+      "stelle": "Wikipedia – Kraftfluss (Mechanik)",
+      "zitat": "Der Kraftfluss in einem Bauteil ist der Weg einer Kraft von der Stelle ihrer Einleitung bis zu den Auflagern, an denen die Kraft durch eine Reaktionskraft und/oder ein Reaktionsmoment aufgenommen wird.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://www.einbock-akademie.de/entlastungskerbe-mythos-oder-wirklichkeit/",
+      "stelle": "Einbock Akademie – Entlastungskerbe: Mythos oder Wirklichkeit?",
+      "zitat": "Allerdings ist es möglich, durch das geschickte einbringen zusätzlicher Kerben den Kraftfluss im Bauteil „sanfter“ zu gestalten (mittleres Bild in unterer Abbildung).",
+      "abgerufen": "2026-12-01"
+    }
+  ],
+  "begruendung": "An abrupten Querschnittsübergängen, Bohrungen und Nuten müssen sich die Kraftflusslinien stark umlenken und schnüren sich im Kerbgrund zusammen, was zu lokalen Spannungsspitzen bis zum Mehrfachen der Nennspannung führt. Während bei einmaliger statischer Belastung zäher Werkstoffe örtliches Fließen die Spannungsspitze abbaut, leitet sie bei schwingender (dynamischer) Beanspruchung Ermüdungsrisse ein. Ein großer Verrundungsradius (z. B. r/d ≈ 0,1 statt < 0,02 halbiert αk am Absatz nahezu), Freistiche, das Verschieben von Nuten in gering belastete Zonen und das Vermeiden überlagerter Kerben (z. B. Nut unmittelbar am Absatz) steigern die Dauerfestigkeit massiv.",
+  "ausnahmen": "Abweichungen und Anwendungsgrenzen: (1) Unterschiedliche Nennspannungsbezüge je Quelle: Bei abgesetzten Wellen wird die Nennspannung immer auf den kleineren Kerbgrunddurchmesser d bezogen; bei Querbohrungen muss die Schwächung des Querschnitts durch die Bohrung im Widerstandsmoment berücksichtigt werden. (2) Die DIN-743-Formzahlformel für Ringnuten und Absätze gilt laut HS Anhalt nur für r/t >= 0,03 und d/D <= 0,98 (α_σ,τ <= 6); Tabellenwerte von JUS Spanntechnik sind Überschlagswerte und ersetzen bei konkreten r/d- und D/d-Verhältnissen kein Normdiagramm bzw. keine FEM-Rechnung. (3) Formzahl αk und Kerbwirkungszahl βk dürfen nicht verwechselt werden: Für spröde Werkstoffe (n = 1) wirkt die volle Formzahl, während zähe Stähle eine Stützwirkung besitzen (Ausnahme Zug/Druck ohne Spannungsgefälle-Stützwirkung bei Biegung/Torsion laut HS Anhalt). (4) Überlagerte Kerben nahe beieinander lassen sich nicht einfach addieren, sondern müssen kombiniert bzw. mittels FEM bewertet werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellenabsatz_mindest_uebergangsradius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_toleranzfelder_din6885"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "freistich_din509_form_f_waelzlagersitz"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    }
+  ]
+}

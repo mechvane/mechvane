@@ -1,0 +1,139 @@
+{
+  "id": "tellerfedern_kennlinie_stapelung",
+  "aussage": "Tellerfedern nach DIN EN 16983 / DIN EN 16984 (ehemals DIN 2093 / DIN 2092) werden in drei Fertigungsgruppen (Gruppe 1: t < 1,25 mm, Gruppe 2: 1,25 <= t <= 6 mm, Gruppe 3: 6 < t <= 14 mm mit Auflageflächen und reduzierter Dicke t') eingeteilt. Die Form der nichtlinearen Kraft-Weg-Kennlinie hängt vom Verhältnis der lichten Kegelhöhe zur Tellerdicke h_0/t ab: Reihe A (h_0/t ≈ 0,4) verläuft nahezu linear, Reihe B (h_0/t ≈ 0,75) mäßig degressiv und Reihe C (h_0/t ≈ 1,3) stark degressiv; bis h_0/t = 1,5 ist ein sicheres Zusammendrücken in Planlage möglich (bei 1,5 mit langem flachem Kraftplateau für Verschleißausgleich), oberhalb 1,5 wird die Kennlinie abfallend (Durchschlagneigung) und über h_0/t > 2 droht das Umschlagen. Wegen progressiver Abweichung nahe der Planlage ist die nutzbare Berechnungs- und Prüflänge auf s <= 0,75 · h_0 (l_P = l_0 - 0,75 · h_0) begrenzt; statisch liegt die zulässige Spannung in Planlage bei σ_I zul = 2600 N/mm² bzw. σ_OM zul = R_e = 1400–1600 N/mm², dynamisch gilt die Dauerfestigkeit nach DIN EN 16983 bis 2 · 10^6 Lastwechsel. Durch Stapelung lassen sich Kennlinien skalieren: Bei Gleichschichtung (Federpaket, gleichsinnig) vervielfacht sich die Kraft (F_ges ≈ i · F) bei unverändertem Federweg, erfordert Schmierung, verursacht ca. 2–3 % Reibungsanteil je Gleitfläche (Hysterese/Eigendämpfung) und sollte laut SPIROL auf höchstens 4 parallele Teller je Paket begrenzt werden; bei Wechselschichtung (Federsäule, wechselsinnig) vervielfacht sich der Federweg (s_ges = n · s) bei gleicher Kraft. Federsäulen müssen durch einen gehärteten Bolzen (bevorzugt) oder eine Hülse geführt werden.",
+  "werte": [
+    {
+      "name": "Obergrenze Tellerdicke t Fertigungsgruppe 1 (DIN EN 16983)",
+      "wert": 1.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tellerdicke t Fertigungsgruppe 2 (DIN EN 16983)",
+      "bereich": [1.25, 6],
+      "einheit": "mm"
+    },
+    {
+      "name": "Obergrenze Tellerdicke t Fertigungsgruppe 3 mit Auflageflächen (DIN EN 16983)",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "Höhen-Dicken-Verhältnis h_0/t Reihe A (nahezu lineare Kennlinie)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Höhen-Dicken-Verhältnis h_0/t Reihe B (mäßig degressive Kennlinie)",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Höhen-Dicken-Verhältnis h_0/t Reihe C (stark degressive Kennlinie)",
+      "wert": 1.3,
+      "einheit": ""
+    },
+    {
+      "name": "Grenzwert h_0/t für sicheres Flachdrücken ohne Umschlagen (flacher Kennlinienbereich)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Schwellenwert h_0/t oberhalb dessen die Tellerfeder umschlagen kann",
+      "wert": 2,
+      "einheit": ""
+    },
+    {
+      "name": "Maximaler nutzbarer bezogener Federweg s / h_0 (Vorhersage- und Prüfgrenze)",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige statische Druckspannung σ_I zul in Planlage (DIN EN 16984)",
+      "wert": 2600,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige statische Spannung σ_OM zul = R_e für Standard-Federstähle (Planlage)",
+      "bereich": [1400, 1600],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grenzlastspielzahl Dauerfestigkeit Tellerfedern (DIN EN 16983)",
+      "wert": "2·10^6",
+      "einheit": "Lastwechsel"
+    },
+    {
+      "name": "Reibungsanteil je Gleitfläche bei Gleichschichtung (Parallelschaltung)",
+      "bereich": [2, 3],
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlene Maximalzahl gleichsinnig geschichteter Teller je Parallelpaket (SPIROL)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Mindesthärte der Führungselemente (SPIROL 58 HRC / SCHNORR 60 HRC)",
+      "bereich": [58, 60],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Einhärtetiefe der Führungselemente (SPIROL min. 0,6 mm / SCHNORR ca. 0,8 mm)",
+      "bereich": [0.6, 0.8],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "C67S",
+      "C75S",
+      "51CrV4",
+      "Federbandstahl",
+      "1.4310"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Federmontage"
+    ],
+    "feature": [
+      "Tellerfeder",
+      "Federpaket",
+      "Federsäule",
+      "Federkennlinie",
+      "Stapelung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.schnorr-group.com/de/kompetenzen-technologien/tellerfedern",
+      "stelle": "SCHNORR GmbH – Kompetenzen & Technologien Tellerfedern (Normen, Gruppen 1–3, Reihen A–C, Kombination, Führung)",
+      "zitat": "Bei einer wechselsinnigen Anordnung der Tellerfedern addieren sich bei gleichbleibender Kraft die Federwege (b). Bei gleichsinniger Anordnung addieren sich die Federkräfte bei gleichbleibendem Federweg (c).",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.spirol.com/assets/files/dsc-disc-spring-design-guide-us.pdf",
+      "stelle": "SPIROL Disc Springs Design Guide, S. 1–2 (Series A/B/C, h0/t curve shapes, s = 0.75 h0) & S. 6–7 (Stacking, Friction, Max 4 Parallel, Guidance)",
+      "zitat": "Consideration needs to be given to the friction between the parallel Disc surfaces. A reasonable allowance is 2 - 3% of the force for each sliding surface – a greater force for loading and a lesser force for unloading. Discs in parallel should be well lubricated and it is suggested that the number of Discs in a parallel set be limited to a maximum of 4 to reduce the deviation from calculated to measured characteristics.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.4.5 Tellerfedern (S. 21–23: Spannungen, Federpaket, Federsäule)",
+      "zitat": "Federpaket: gleichsinnig geschichtete Einzeltellerfedern. Bei Vernachlässigung der Reibung entspricht die Gesamtkraft der Summe der Einzelkräfte. Der Gesamtfederweg entspricht dem Federweg des Einzeltellers.",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "Bei einer Tellerfeder überlagert sich beim Einfedern eine Schalenbiegung mit der radialen Dehnung/Stauchung von Außen- und Innenrand; je größer das Kegelverhältnis h_0/t ist, desto stärker fällt der effektive Hebelarm beim Durchfedern zur Planlage hin ab, sodass die Kennlinie zunehmend degressiv bis waagerecht wird. Gleichschichtung vervielfacht den tragenden Querschnitt bei konstantem Hub, erzwingt aber Relativbewegung zwischen den aneinanderliegenden Kegelmänteln, was Reibungshysterese (2–3 % pro Gleitfläche) und bei vielen parallelen Tellern Ungleichbelastung sowie sinkende Dauerfestigkeit bewirkt. Wechselschichtung teilt den Gesamthub gleichmäßig auf Einzelteller oder Pakete auf, benötigt aber wegen Kippmomenten und Durchmesserausdehnung unter Last eine harte, glatte Führung mit Spiel.",
+  "ausnahmen": "Abweichungen zwischen SCHNORR und SPIROL bei den Führungselementen: SCHNORR empfiehlt Einsatzhärtung mit ca. 0,8 mm Einhärtetiefe und mindestens 60 HRC, SPIROL mindestens 58 HRC und mindestens 0,6 mm Einhärtetiefe (bei rein statischer Last genügen laut SCHNORR teils auch ungehärtete Führungsteile). Für die Ermüdungslebensdauer weist SPIROL darauf hin, dass Katalogangaben (99 % Überlebenswahrscheinlichkeit) für Einzelfedern und Reihenstapel bis maximal 10 Federn gelten, während Parallelschaltung die Dauerfestigkeit durch Reibung und Passungsungleichheit deutlich verringert. Bei progressiven Kennlinien aus Paketen unterschiedlicher Steifigkeit muss der Weg der weicheren Federn durch Anschläge oder Hülsen begrenzt werden, um Überlastung zu vermeiden. Sehr lange Federsäulen verlieren durch kumulierte Führungsreibung erheblich an Kraft und neigen zu ungleichmäßiger Wegaufteilung.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federn_normauslegung_gutekunst"
+    }
+  ]
+}

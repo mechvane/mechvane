@@ -1,0 +1,123 @@
+{
+  "id": "flachdichtung_dichtflaechen_anzugsreihenfolge_flansch",
+  "aussage": "Flachdichtungen dichten statisch zwischen zwei planparallelen Flanschflächen ab, indem die Schraubenvorspannkraft eine ausreichende Flächenpressung erzeugt, die über dem Fluiddruck liegt, die Rauheitstäler schließt (Einbau-Flächenpressung Qmin(L) bzw. Restpressung nach Entlastung Qsmin(L) nach DIN EN 13555) und unterhalb der zulässigen Grenzpressung bleibt. Für die Oberflächenrauheit der Dichtflächen nach EN 1092-1 gelten (Trelleborg FlatSeal Guide 6): glatte Dichtflächen (Form A), Dichtleisten (Form B1) sowie Vor-/Rücksprung (Form E, F) Ra = 3,2–12,5 µm (Rz = 12,5–50 µm); feinere Dichtleisten (Form B2) sowie Nut und Feder (Form C, D) für hohe Druckstufen und Metalldichtungen Ra = 0,8–3,2 µm (Rz = 3,2–12,5 µm), wobei gefräste Flächen eher niedrigere und konzentrisch gedrehte Flächen eher größere Rauheiten bevorzugen. Bei der Flanschmontage muss die Flachdichtung trocken (ohne Gleitmittel auf der Dichtung), sauber und zentriert eingelegt und die geschmierten Schrauben müssen mit kalibriertem Drehmomentschlüssel gleichmäßig über Kreuz in mindestens 4 Stufen angezogen werden (KLINGER / VCI): zuerst handfest, dann über Kreuz auf 30 %, 60 % und 100 % des Zieldrehmoments, gefolgt von einem abschließenden umlaufenden Kontrollrundgang mit 100 % (beim VCI-Verfahren ggf. wiederholt, bis kein Setzen mehr feststellbar ist).",
+  "werte": [
+    {
+      "name": "Mittenrauwert Ra Dichtflächen Form A, B1, E, F (EN 1092-1 / Trelleborg)",
+      "bereich": [3.2, 12.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Gemittelte Rautiefe Rz Dichtflächen Form A, B1, E, F (EN 1092-1 / Trelleborg)",
+      "bereich": [12.5, 50],
+      "einheit": "µm"
+    },
+    {
+      "name": "Mittenrauwert Ra Dichtflächen Form B2, C, D (EN 1092-1 / Trelleborg)",
+      "bereich": [0.8, 3.2],
+      "einheit": "µm"
+    },
+    {
+      "name": "Gemittelte Rautiefe Rz Dichtflächen Form B2, C, D (EN 1092-1 / Trelleborg)",
+      "bereich": [3.2, 12.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Mindestanzahl Anzugsschritte Flanschverbindung (KLINGER)",
+      "wert": 4,
+      "einheit": "Schritte"
+    },
+    {
+      "name": "Drehmomentstufe 1 über Kreuz (KLINGER / VCI)",
+      "wert": 30,
+      "einheit": "%"
+    },
+    {
+      "name": "Drehmomentstufe 2 über Kreuz (KLINGER / VCI)",
+      "wert": 60,
+      "einheit": "%"
+    },
+    {
+      "name": "Drehmomentstufe 3 über Kreuz und abschließender Rundgang (KLINGER / VCI)",
+      "wert": 100,
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Faserdichtung",
+      "PTFE",
+      "Graphit",
+      "Elastomer",
+      "Metalldichtung",
+      "Stahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Flanschmontage",
+      "Schraubmontage",
+      "Drehen",
+      "Fräsen"
+    ],
+    "feature": [
+      "Flansch",
+      "Flachdichtung",
+      "Dichtfläche",
+      "Dichtleiste",
+      "Schraubverbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.trelleborg.com/seals/-/media/tss-media-repository/tss_website/pdf-and-other-literature/brochures/flatsealguides/flatseal-guide-06-dichtflchenrauheit_de.pdf?rev=-1",
+      "stelle": "Trelleborg Sealing Solutions – FlatSeal Guide 6: Empfohlene Rauheit für Dichtflächen (Auszug EN 1092-1), S. 1",
+      "zitat": "Grundsätzlich sollte man sich an die in der Europäischen Flanschnorm EN 1092-1 gegebenen Empfehlungen für die Oberflächenbeschaffenheit von Dichtflächen halten. [...] Tendenziell sind niedrige Rauheiten bei gefrästen Flächen zu bevorzugen.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.klinger.de/de/technischer-service/downloads?file=files/KLINGER-DE/downloads/produkte/technischer-support/KLINGER%20Einbauanleitung_D_2025_Web.pdf&cid=5909",
+      "stelle": "KLINGER Einbauanleitung Dichtungsmaterial (2025), Abschnitt 4/5: Anziehen der Schrauben",
+      "zitat": "anziehen mit 60% des erforderlichen Drehmoments » anziehen mit dem gesamten erforderlichen Drehmoment",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.vci.de/ergaenzende-downloads/montageanleitung-flanschverbindungen.pdf",
+      "stelle": "VCI Montageanleitung Flanschverbindungen Stahl-Email in Rohrleitungen (03/2024), Abschnitt 7.2 Montagedurchführung, S. 8–9",
+      "zitat": "Flanschverbindung erst von Hand leicht anziehen, anschließend mit Drehmomentschlüssel mehrmals über Kreuz mit zunehmendem Drehmoment [...] (30/60/100%) anziehen, gefolgt von einem umlaufenden Nachziehen, bis kein Setzen mehr feststellbar ist.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.klinger-kempchen.de/wp-content/uploads/2020/07/Qmin-Erklaerung_deu.pdf",
+      "stelle": "KLINGER Kempchen – Erklärung der Messwerte Qmin(L) und Qsmin(L) gemessen nach DIN EN 13555, S. 1",
+      "zitat": "Qsmin(L) sind die Messwerte die die Leckageklassen bei der Entlastung (Flächenpressungsrücknahme) schneiden. Ausschlaggebend ist hier die zuvor aufgebrachte Flächenpressung (QA).",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Flachdichtung",
+      "stelle": "Wikipedia – Flachdichtung, Abschnitt „Grundlagen“",
+      "zitat": "Die Verbindung wird nach dem Einlegen der Dichtung verpresst. Der Pressdruck muss über dem Druck des Fluids in der Anlage liegen. Die Kraft zur Erzeugung der geforderten Flächenpressung wird meist mit Schraubverbindungen erzielt.",
+      "abgerufen": "2026-12-02"
+    }
+  ],
+  "begruendung": "Reihum angezogene Flanschschrauben verkanten die Flanschblätter, überpressen und schädigen die Dichtung lokal auf der zuerst angezogenen Seite und hinterlassen auf der Gegenseite unzureichende Flächenpressung. Das mehrstufige Anziehen über Kreuz richtet die Flansche planparallel aus und kompensiert durch den abschließenden 100-%-Rundgang den Vorspannkraftverlust bereits gesetzter Schrauben (elastische Wechselwirkung und Dichtungssetzen). Eine definierte Dichtflächenrauheit verhindert einerseits durchgehende Leckageriefen (zu rau) und andererseits das Ausblasen der Dichtung mangels Reibschluss (zu glatt).",
+  "ausnahmen": "Flachdichtungen dürfen aus Sicherheitsgründen nicht wiederverwendet werden; faserverstärkte Weichstoffdichtungen dürfen nach längerer Betriebszeit und bei höheren Betriebstemperaturen nicht mehr nachgezogen werden (KLINGER). Bei Flanschen mit großer Schraubenzahl, hohen Druckstufen oder besonderen Werkstoffen (z. B. PTFE, Stahl-Email) können feinere Drehmomentabstufungen, Drehwinkel- oder hydraulische Vorspannverfahren sowie gesonderte Dichtungs- und Flanschkennwerte nach DIN EN 1591-1 / VDI 2290 erforderlich sein.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oring_oberflaechenrauheit_statisch"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "setzverluste_vorspannkraft_trennfuge"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "reibwerte_gewinde_kopfauflage_anziehdrehmoment"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "16mncr5_einsatzgehaertet",
+  "aussage": "Der MnCr-legierte Einsatzstahl 16MnCr5 (Werkstoffnummer 1.7131 bzw. schwefellegierte Zerspanungsvariante 16MnCrS5 / 1.7139 nach DIN EN 10084) erreicht durch Aufkohlen bei 880–980 °C (teils 880–950 °C angegeben), anschließendes Randhärten (780–820 °C) bzw. Kernhärten (860–900 °C) in Öl/Polymer und Anlassen (150–200 °C) eine harte, verschleißfeste Randschicht von typisch 58–62 HRC bei gleichzeitig zähem Kern mit einer angestrebten Kernzugfestigkeit von 800–1100 N/mm². Die Einsatzhärtungstiefe CHD (früher Eht) wird nach DIN EN ISO 2639 als senkrechter Abstand von der Oberfläche bis zur Grenzhärte 550 HV 1 definiert und liegt beim Einsatzhärten typisch im Bereich 0,3–3,0 mm (häufige Praxiswerte für 16MnCr5-Wellen und -Bolzen z. B. 0,4–0,9 mm). Mit zunehmendem Bauteilquerschnitt sinkt die Kernfestigkeit deutlich (Anhaltswerte nach früherer DIN 17210 im blindgehärteten Zustand: 880–1180 MPa bei d = 11 mm, 780–1080 MPa bei d = 30 mm, 640–940 MPa bei d = 63 mm; im vergüteten Zustand bei 200 °C laut Saarstahl min. 1000 N/mm² für d <= 16 mm, min. 900 N/mm² für 16 < d <= 40 mm und min. 700 N/mm² für 40 < d <= 100 mm).",
+  "werte": [
+    {
+      "name": "Dichte bei 20 °C",
+      "wert": 7.76,
+      "einheit": "kg/dm³"
+    },
+    {
+      "name": "Elastizitätsmodul",
+      "wert": 210,
+      "einheit": "GPa"
+    },
+    {
+      "name": "Wärmeleitfähigkeit bei 20 °C",
+      "wert": 44.0,
+      "einheit": "W/(m*K)"
+    },
+    {
+      "name": "Maximale Lieferhärte weichgeglüht (+A)",
+      "wert": 207,
+      "einheit": "HB"
+    },
+    {
+      "name": "Erreichbare Oberflächenhärte (Randhärte) nach dem Einsatzhärten (DUAP)",
+      "bereich": [58, 62],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Grenzhärte zur Definition der Einsatzhärtungstiefe CHD (DIN EN ISO 2639 / Gerster)",
+      "wert": 550,
+      "einheit": "HV 1"
+    },
+    {
+      "name": "Typische Einsatzhärtungstiefe CHD beim Einsatzhärten allgemein (Schröder)",
+      "bereich": [0.3, 3.0],
+      "einheit": "mm"
+    },
+    {
+      "name": "Typische Einsatzhärtungstiefe CHD an 16MnCr5-Prüfbolzen Ø30 mm (Ringversuch Arnold Horsch)",
+      "bereich": [0.4, 0.9],
+      "einheit": "mm"
+    },
+    {
+      "name": "Typische Kernzugfestigkeit im Anwendungsbereich (Saarstahl)",
+      "bereich": [800, 1100],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Kernzugfestigkeit blindgehärtet d = 11 mm (Anhaltswert DIN 17210, thyssenkrupp)",
+      "bereich": [880, 1180],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Kernstreckgrenze blindgehärtet d = 11 mm (Anhaltswert DIN 17210, thyssenkrupp)",
+      "wert": 635,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Kernzugfestigkeit blindgehärtet d = 30 mm (Anhaltswert DIN 17210, thyssenkrupp)",
+      "bereich": [780, 1080],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Kernstreckgrenze blindgehärtet d = 30 mm (Anhaltswert DIN 17210, thyssenkrupp)",
+      "wert": 590,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Kernzugfestigkeit blindgehärtet d = 63 mm (Anhaltswert DIN 17210, thyssenkrupp)",
+      "bereich": [640, 940],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Kernstreckgrenze blindgehärtet d = 63 mm (Anhaltswert DIN 17210, thyssenkrupp)",
+      "wert": 440,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindestzugfestigkeit nach Vergüten bei 200 °C, d <= 16 mm (Saarstahl)",
+      "wert": 1000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit nach Vergüten bei 200 °C, 16 < d <= 40 mm (Saarstahl)",
+      "wert": 900,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit nach Vergüten bei 200 °C, 40 < d <= 100 mm (Saarstahl)",
+      "wert": 700,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Aufkohltemperatur (thyssenkrupp / Saarstahl)",
+      "bereich": [880, 980],
+      "einheit": "°C"
+    },
+    {
+      "name": "Kernhärtetemperatur",
+      "bereich": [860, 900],
+      "einheit": "°C"
+    },
+    {
+      "name": "Randhärtetemperatur",
+      "bereich": [780, 820],
+      "einheit": "°C"
+    },
+    {
+      "name": "Anlasstemperatur nach dem Härten",
+      "bereich": [150, 200],
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "16MnCr5",
+      "16MnCrS5",
+      "1.7131",
+      "1.7139",
+      "Einsatzstahl"
+    ],
+    "verfahren": [
+      "Einsatzhaerten",
+      "Aufkohlen",
+      "Drehen",
+      "Fraesen",
+      "Schleifen"
+    ],
+    "feature": [
+      "Zahnrad",
+      "Welle",
+      "Kolbenbolzen",
+      "Nockenwelle",
+      "Randschicht"
+    ],
+    "groesse": [
+      "d <= 100 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAMXAustria/assets.files/download/baustahl_datenblatt_tk_7131_7139.pdf",
+      "stelle": "thyssenkrupp Materials Austria – Werkstoffdatenblatt TK 7131 / TK 7139 (1.7131 / 1.7139), S. 1–2",
+      "zitat": "TK 7131 ist ein häufig eingesetzter Stahl für Getriebeteile und sonstige Teile des Maschinenbaus, die im Anschluss an die Bearbeitung einsatzgehärtet werden.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.saarstahl.com/app/uploads/2024/03/20160318114954-16MnCr5-16MnCrS5-.pdf",
+      "stelle": "Saarstahl AG – Werkstoff-Datenblatt 16MnCr5 / 16MnCrS5, S. 1",
+      "zitat": "MnCr-legierter Einsatzstahl für Teile, die eine Kernfestigkeit von 800 - 1100 N/mm² haben sollen und die vorwiegend auf Verschleiß beansprucht sind, wie z.B. Kolbenbolzen, Nockenwellen, Hebel und andere Fahrzeug- und Maschinenteile.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.duap.ch/haerterei-schweiz/einsatzstahl/einsatzhaerten-1.7131-1.7139-16mncr5-16mncrs5",
+      "stelle": "DUAP AG – Einsatzhärten 1.7131 / 1.7139 (16MnCr5 / 16MnCrS5)",
+      "zitat": "Durch ihre Legierung mit Mangan und Chrom erreichen sie eine Oberflächenhärte von 58–62 HRC bei gleichzeitig zähem und belastbarem Kern.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.swissmem.ch/fileadmin/user_upload/ZMIS_Microsite/PDF/Haerterei_Gerster_AG/Leitfaden_Haerten.pdf",
+      "stelle": "Härterei Gerster AG – Leitfaden Härten, Stähle und Verfahren, S. 1 (Definition CHD)",
+      "zitat": "CHD Einsatzhärtungs-Härtetiefe. (case-hardening hardness depth) alt: Eht Senkrechter Abstand von der Oberfläche bis zu der Stelle, die eine [...] Grenzhärte = 550 HV 1 aufweist",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://schroeder-industrieoefen.de/ofenfinder-alt/haerten/",
+      "stelle": "Arnold Schröder Industrieöfen – Härten (FAQ Einsatzhärten und Aufkohlen)",
+      "zitat": "Beim Einsatzhärten wird kohlenstoffarmer Stahl zunächst aufgekohlt und dann gehärtet, sodass eine harte Randschicht bei zähem Kern entsteht. Die Einsatzhärtungstiefe (CHD) liegt typisch zwischen 0,3 und 3,0 mm.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://arnold-horsch.de/abhandlungen/arnold_horsch_HK2020-1.pdf",
+      "stelle": "Arnold Horsch – Reproduzierbarkeit der Härtetiefenbestimmung CHD (Ringversuch an 16MnCr5 +FP, S. 1 & S. 6)",
+      "zitat": "Die Ergebnisse der Einsatzhärtung sind für die verwendeten Komponenten von grundlegender Bedeutung. Kaum eine andere Prüfung eines Wärmebehandlungsergebnisses weist so viele Inkonsistenzen und Diskussionen über die Prüfergebnisse auf wie bei der Bestimmung der Härtetiefe.",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "Der niedrige Grundkohlenstoffgehalt (0,14–0,19 %) verhindert beim Abschrecken ein Durchhärten des Kerns auf spröden Martensit und erhält dessen Zähigkeit gegen Stoß- und Biegewechselbeanspruchung, während Mangan und Chrom die Härtbarkeit so weit anheben, dass in Öl oder Polymer zuverlässige Kernfestigkeiten (800–1100 N/mm² bei mittleren Querschnitten) entstehen. Durch das thermochemische Aufkohlen der Randzone steigt dort der C-Gehalt auf ca. 0,7–0,8 %, sodass nach dem Härten und Anlassen eine verschleißfeste Martensit-Randschicht (58–62 HRC) mit Druckeigenspannungen an der Oberfläche entsteht.",
+  "ausnahmen": "Abweichungen und Hinweise aus den Quellen: (1) DIN EN 10084 gibt keine verbindlichen querschnittsabhängigen Kernfestigkeitswerte mehr vor; die genannten Werte bei d = 11/30/63 mm stammen bei thyssenkrupp als Anhaltswerte aus der früheren DIN 17210, während Saarstahl Mindestzugfestigkeiten nach dem Vergüten bei 200 °C für d <= 16 / 40 / 100 mm angibt. (2) Für die Aufkohltemperatur nennen thyssenkrupp und Saarstahl 880–980 °C, Schröder Industrieöfen allgemein 880–950 °C. (3) Die Einsatzhärtungstiefe CHD ist kein fester Werkstoffkennwert, sondern ein konstruktiv vorzugebender Wärmebehandlungsparameter; dünnwandige Partien (z. B. Zahnspitzen oder schmale Stege) dürfen nicht durchgekohlt werden, da sonst der zähe Kern verloren geht. (4) Durch die schwefellegierte Variante 16MnCrS5 (1.7139) wird die Zerspanbarkeit vor dem Härten deutlich verbessert.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "42crmo4_verguetet"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "c45_verguetet"
+    }
+  ]
+}

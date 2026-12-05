@@ -1084,14 +1084,18 @@ def save_rules(doc, profile: str | None = None, material: str | None = None) -> 
 
 
 def check(session_or_doc, profile: str | dict | None = None,
-          build_direction: str | list[float] | None = None, material: str | None = None) -> dict:
+          build_direction: str | list[float] | None = None, material: str | None = None,
+          verbose: bool = False) -> dict:
     """Check a part against design rules using the open SolidCraft session.
 
     profile: without it the profile saved in the part file (save_rules) applies, else fdm_0.4.
     material: the part's material (steel, cast_iron, alu, alu_wrought, brass, ...): the thread depth
     then follows the engagement table in hole_tables instead of the profile's flat factor. Without it
     the material saved in the part file applies, then the material assigned to the bodies in
-    SolidCraft, if the table knows it."""
+    SolidCraft, if the table knows it.
+    verbose: by default, passing ('ok') checks are only counted in each rule's `ok_count` and full
+    findings and `source` are included only for rules with warnings or failures; pass `verbose=True`
+    to include `ok` findings and their rule sources as well."""
     session = getattr(session_or_doc, "session", session_or_doc)
     saved = saved_rules(session_or_doc)
     if profile is None:
@@ -1126,16 +1130,16 @@ def check(session_or_doc, profile: str | dict | None = None,
                 pass
 
     all_rules = {
-        "min_wall_thickness": {"status": "ok", "findings": []},
-        "hole_edge_distance": {"status": "ok", "findings": []},
-        "thread_depth": {"status": "ok", "findings": []},
-        "printability": {"status": "ok", "findings": []},
-        "countersink_clearance": {"status": "ok", "findings": []},
-        "horizontal_hole": {"status": "ok", "findings": []},
-        "heat_set_insert": {"status": "ok", "findings": []},
-        "pocket_corner_radius": {"status": "ok", "findings": []},
-        "hole_depth_ratio": {"status": "ok", "findings": []},
-        "undercut": {"status": "ok", "findings": []},
+        "min_wall_thickness": {"status": "ok", "ok_count": 0, "findings": []},
+        "hole_edge_distance": {"status": "ok", "ok_count": 0, "findings": []},
+        "thread_depth": {"status": "ok", "ok_count": 0, "findings": []},
+        "printability": {"status": "ok", "ok_count": 0, "findings": []},
+        "countersink_clearance": {"status": "ok", "ok_count": 0, "findings": []},
+        "horizontal_hole": {"status": "ok", "ok_count": 0, "findings": []},
+        "heat_set_insert": {"status": "ok", "ok_count": 0, "findings": []},
+        "pocket_corner_radius": {"status": "ok", "ok_count": 0, "findings": []},
+        "hole_depth_ratio": {"status": "ok", "ok_count": 0, "findings": []},
+        "undercut": {"status": "ok", "ok_count": 0, "findings": []},
     }
 
     for body in bodies:
@@ -1148,19 +1152,31 @@ def check(session_or_doc, profile: str | dict | None = None,
                 all_rules[r_name]["status"] = "warn"
 
     sources = rule_sources()
-    flat_checks = []
     for r_name, r_data in all_rules.items():
-        src = sources.get(r_name)
-        for f in r_data["findings"]:
-            # `source` is the catalog source object; the rules' plain URL strings give way to it. Without the catalog
-            # (a pip install has no katalog/ folder) the rule's own URL stays, as an object with only the link
+        raw_findings = r_data["findings"]
+        r_data["ok_count"] = sum(1 for f in raw_findings if f.get("status") == "ok")
+        kept = list(raw_findings) if verbose else [f for f in raw_findings if f.get("status") != "ok"]
+
+        # `source` is attached once per rule when findings are returned: the catalog source object wins;
+        # without the catalog (a pip install has no katalog/ folder) the rule's own URL stays as {"url": ...}.
+        rule_src = None
+        if kept:
+            src = sources.get(r_name)
             if src:
-                f["source"] = dict(src)
-            elif isinstance(f.get("source"), str) and f["source"].startswith(("http://", "https://")):
-                f["source"] = {"url": f["source"]}
+                rule_src = dict(src)
             else:
-                f.pop("source", None)
-            flat_checks.append(dict(f, rule=r_name))
+                for f in kept:
+                    f_src = f.get("source")
+                    if isinstance(f_src, str) and f_src.startswith(("http://", "https://")):
+                        rule_src = {"url": f_src}
+                        break
+
+        for f in kept:
+            f.pop("source", None)
+
+        r_data["findings"] = kept
+        if rule_src is not None:
+            r_data["source"] = rule_src
 
     has_fail = any(r["status"] == "fail" for r in all_rules.values())
     has_warn = any(r["status"] == "warn" for r in all_rules.values())
@@ -1187,6 +1203,5 @@ def check(session_or_doc, profile: str | dict | None = None,
         "material": material,
         "material_source": material_source,
         "rules": all_rules,
-        "checks": flat_checks,
         "summary": summary,
     }

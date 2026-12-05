@@ -11,8 +11,7 @@ import struct
 
 from mcp.server.fastmcp import FastMCP, Image
 
-from . import solidcraft as sc
-from . import bom, bolted, design_rules, step_import, modeling, geometry as g, iso286, katalog, links, query, sc_errors, sketch_rule, standard_parts, state_delta, tree
+from . import bom, bolted, design_rules, step_import, modeling, geometry as g, iso286, katalog, links, query, sc_errors, sketch_rule, standard_parts, state_delta, themen, tree
 from .documents import ASSEMBLY, PART, Workspace, check_windows_writable, reload_windows
 
 mcp = FastMCP(
@@ -110,6 +109,53 @@ def iso_fit(nominal: float, fit: str) -> dict:
     out["katalog"] = [{"id": e["id"], "aussage": e["aussage"]} for e in katalog.load(include_private=False)
                       if any(re.search(rf"\b{re.escape(t)}\b", e["aussage"]) for t in terms)]
     return out
+
+
+@mcp.tool()
+def knowledge_gap(question: str, wanted_values: list[str] | None = None, material: str | None = None,
+                  process: str | None = None, context: str = "", topic: str | None = None) -> dict:
+    """Report that the knowledge catalog has no answer to an engineering question (ADR 0005). Call it when a catalog
+    search found nothing that settles the question, before answering from general knowledge.
+    `wanted_values`: quantities you need, e.g. ["zulässige Dehnung %", "Federrate N/mm"]. `context`: what you were doing;
+    it stays in the private local gap file and is never published. `topic`: id of an existing dossier this belongs to,
+    or a new snake_case id you propose. Returns matching catalog entries and dossiers (check them first: reuse a dossier
+    id instead of inventing a new one) and whether this week's cap still allows a new dossier."""
+    dossiers = themen.load(strict=False)  # a broken dossier file must not stop the report
+    known = {d["id"] for d in dossiers}
+    cap = themen.deckel()
+    status = None
+    if topic and topic not in known and cap["frei"] == 0:
+        status = "wartet"
+    gb = {k: [v] for k, v in (("werkstoff", material), ("verfahren", process)) if v}
+    rec = themen.melden(question, [{"name": w} for w in (wanted_values or [])], gb, context, topic, status)
+    out = {"gap": rec["id"], "status": rec["status"],
+           "catalog": themen.katalog_treffer(question, katalog.load(include_private=True, validate_entries=False)),
+           "dossiers": themen.kandidaten(question, dossiers), "cap": cap}
+    if status == "wartet":
+        out["note"] = f"weekly cap of {cap['deckel']} new dossiers reached: the gap waits; work on an existing dossier or tell the user"
+    elif topic and topic in known:
+        out["note"] = f"linked to dossier {topic}; see knowledge_topic for its open questions"
+    return out
+
+
+@mcp.tool()
+def knowledge_topic(topic: str | None = None) -> dict:
+    """Read a topic dossier of the knowledge catalog with its derived maturity (angelegt, ueberblick, kennwerte,
+    zweitquelle, verdrahtet) and its open guiding questions; without `topic`, list all dossiers with their maturity."""
+    dossiers = themen.load(strict=False)
+    eintraege = katalog.load(validate_entries=False)
+    if topic is None:
+        return {"dossiers": [{"id": d["id"], "titel": d["titel"], "reifegrad": themen.reifegrad(d, eintraege)["name"],
+                              "offen": sum(q["status"] == "offen" for q in d["leitfragen"])} for d in dossiers]}
+    d = next((x for x in dossiers if x["id"] == topic), None)
+    if d is None:
+        return {"error": f"no dossier {topic!r}", "dossiers": [x["id"] for x in dossiers]}
+    by_id = {e["id"]: e for e in eintraege}
+    return {"id": d["id"], "titel": d["titel"], "bereich": d["bereich"], "reifegrad": themen.reifegrad(d, eintraege),
+            "leitfragen": [{**{k: q[k] for k in ("id", "frage", "art", "status")},
+                            "eintraege": [{"id": x, "aussage": by_id[x]["aussage"][:200]} for x in q["eintraege"] if x in by_id]}
+                           for q in d["leitfragen"]],
+            "verdrahtet_in": d["verdrahtet_in"], "siehe_auch": d["siehe_auch"]}
 
 
 @mcp.tool()
@@ -223,12 +269,26 @@ _FILE_VALUE = re.compile(r"[/\\]|^~|\.(sc|solidcraft|step|stp|stl|3mf|obj|dxf|sv
                          re.IGNORECASE)  # a feature name such as "Profil.v2" is not a file (#190)
 
 
+def _has_string(value):
+    """True if value is a non-empty string or a list/tuple/dict containing one (e.g. `files: ["/tmp/a.sc"]`,
+    `file: {"name": "a.sc"}`); numbers and number vectors (`[0, 0, 1]`, `{"x": 0, "y": 0, "z": 1}`) are not."""
+    if isinstance(value, str):
+        return bool(value)
+    if isinstance(value, (list, tuple)):
+        return any(_has_string(item) for item in value)
+    if isinstance(value, dict):
+        return any(_has_string(item) for item in value.values())
+    return False
+
+
 def _file_param(params):
-    """A parameter that names a file or folder: a key such as `file`/`dir`, or a `path`/`out` string that looks
-    like one (`solid.sweep` and the like take a geometric `path`, which is not a file)."""
+    """A parameter that names a file or folder: a key such as `file`/`dir` holding a non-empty string or a
+    list/tuple/object containing one, or a `path`/`out` string that looks like one (`solid.sweep` and the
+    like take a geometric `path`, which is not a file). Number vectors such as `axis: {"dir": [0, 0, 1]}`
+    are not file paths (#252)."""
     if isinstance(params, dict):
         for k, v in params.items():
-            if k.lower() in _FILE_KEYS and v not in (None, "", [], {}):
+            if k.lower() in _FILE_KEYS and (v is True or _has_string(v)):  # `files: true` makes sketch.update_references read linked files
                 return k
             if k.lower() in ("path", "paths", "out", "output") and isinstance(v, str) and _FILE_VALUE.search(v):
                 return k
@@ -506,10 +566,14 @@ def measure(document: str) -> dict:
     out = [{k: b[k] for k in keep if k in b} for b in bodies]
     if doc.kind == ASSEMBLY:
         # SolidCraft up to 0.49.1 reports assembly bodies in part coordinates: move them into world coordinates. From 0.50.0 they
-        # come in world coordinates already (#231): then only the occurrence is added.
-        ev = getattr(doc.session, "engine_version", None)
-        already_world = ev is not None and ev >= sc.MEASURE_WORLD_FROM
+        # come in world coordinates already (#231). Detect from geometry at runtime so connect mode works when CLI and app differ (#246).
         placed = {t["world_name"]: t for t in query._collect_bodies(doc, None)}
+        probe = [
+            (b["name"], b["bbox"], placed[b["name"]]["transform"])
+            for b in out
+            if b.get("bbox") and b["name"] in placed and placed[b["name"]].get("transform")
+        ]
+        already_world = modeling.bodies_measured_in_world(doc.session, probe)
         for b in out:
             t = placed.get(b["name"])
             if not t or not t["transform"]:
@@ -791,7 +855,7 @@ def export_gltf(document: str, path: str) -> dict:
 
 @mcp.tool()
 def check_design(document: str, profile: str | None = None, build_direction: str = "+Z",
-                 material: str | None = None, remember: bool = False) -> dict:
+                 material: str | None = None, remember: bool = False, verbose: bool = False) -> dict:
     """Check a part against design rules (wall thickness, hole edge distance, thread depth, printability).
     `profile` defaults to the one saved in the part file, else fdm_0.4.
     `build_direction` selects the print direction ('+Z', '-Z', '+X', '-X', '+Y', '-Y'; default '+Z').
@@ -799,12 +863,14 @@ def check_design(document: str, profile: str | None = None, build_direction: str
     from the same table as bolted_connection; without it the material saved in the part file applies,
     then the material assigned to the bodies (SolidCraft material.assign), else the profile's 1.5 × d.
     `remember=True` saves the given profile and material in the part file (the review page shows and
-    uses them too)."""
+    uses them too).
+    `verbose=True` includes full findings and rule sources for passing ('ok') checks as well; by default
+    passing checks are counted per rule (`ok_count`) and only warnings/failures include findings and sources."""
     vec = design_rules.parse_build_direction(build_direction, allow_vector=False)
     doc = ws.get(document, PART)
     if remember:
         design_rules.save_rules(doc, profile=profile, material=material)
-    return design_rules.check(doc, profile=profile, build_direction=vec, material=material)
+    return design_rules.check(doc, profile=profile, build_direction=vec, material=material, verbose=verbose)
 
 
 @mcp.tool()

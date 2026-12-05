@@ -1,0 +1,197 @@
+{
+  "id": "montagegerechte_konstruktion_werkzeugfreiraum_schrauben",
+  "aussage": "Montagegerechte Schraubverbindungen benötigen ausreichend axialen und radialen Werkzeugfreiraum sowie eindeutige Zugänglichkeit, damit Montage- und Prüfwerkzeuge kollisionsfrei angesetzt und betätigt werden können (Protolabs: Bohrungen in tiefen Taschen oder dicht an hohen Wänden erfordern lange, wenig steife Werkzeuge; Zugangswege möglichst frei halten). Maßgeblich für die Raumauslegung sind nicht der Gewinde- oder Schraubenkopfdurchmesser allein, sondern der Außendurchmesser des Steckschlüssels bzw. Ringschlüssels, der Schwenkbereich von Maul- und Ringschlüsseln sowie der Mindestabstand benachbarter Schrauben (Min P nach RoyMech z. B. 14 mm bei M3, 24 mm bei M6, 30 mm bei M8, 37 mm bei M10, 42 mm bei M12, 50 mm bei M16, 60 mm bei M20). Standard-Maulschlüssel besitzen ein um 15° (auch 75°) abgewinkeltes Maul für beengte Bauräume; Steckschlüsseleinsätze (Antriebsvierkante nach DIN 3120 / ISO 1174-1: 6,3 mm = 1/4\", 10 mm = 3/8\", 12,5 mm = 1/2\", 20 mm = 3/4\", 25 mm = 1\") benötigen nach konservativen RoyMech-Richtwerten bei M6–M12 Freiraumdurchmesser H von 26 bis 29 mm (M16: 42 mm, M20: 47 mm), während 12-Kant-Werkzeuge alle 30° angreifen können. Für Sechskantschrauben und -muttern sind die Schlüsselweiten nach ISO 272 / EN ISO 4014/4017/4032 vorzusehen (z. B. M3: 5,5 mm, M4: 7 mm, M5: 8 mm, M6: 10 mm, M8: 13 mm, M10: 16 mm, M12: 18 mm, M16: 24 mm, M20: 30 mm, M24: 36 mm); ältere DIN-931/933/934-Teile nutzen teils größere Schlüsselweiten (M10: 17 mm, M12: 19 mm, M14: 22 mm bzw. M22: 32 mm).",
+  "werte": [
+    {
+      "name": "Maulschlüssel-Abwinklung Standard (Wikipedia)",
+      "wert": 15,
+      "einheit": "°"
+    },
+    {
+      "name": "Eingriffswinkel 12-Kant-Ringschlüssel bzw. -Stecknuss (Wikipedia)",
+      "wert": 30,
+      "einheit": "°"
+    },
+    {
+      "name": "Antriebsvierkant Steckschlüssel 1/4 Zoll (DIN 3120 / ISO 1174-1)",
+      "wert": 6.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Antriebsvierkant Steckschlüssel 3/8 Zoll (DIN 3120 / ISO 1174-1)",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Antriebsvierkant Steckschlüssel 1/2 Zoll (DIN 3120 / ISO 1174-1)",
+      "wert": 12.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Antriebsvierkant Steckschlüssel 3/4 Zoll (DIN 3120 / ISO 1174-1)",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "Antriebsvierkant Steckschlüssel 1 Zoll (DIN 3120 / ISO 1174-1)",
+      "wert": 25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Schlüsselweite ISO 272 / EN ISO 4017 (M3 bis M24)",
+      "bereich": [
+        5.5,
+        36
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Schraubenabstand Min P konservativ für M3 (RoyMech)",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Schraubenabstand Min P konservativ für M6 (RoyMech)",
+      "wert": 24,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Schraubenabstand Min P konservativ für M8 (RoyMech)",
+      "wert": 30,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Schraubenabstand Min P konservativ für M10 (RoyMech)",
+      "wert": 37,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Schraubenabstand Min P konservativ für M12 (RoyMech)",
+      "wert": 42,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Schraubenabstand Min P konservativ für M16 (RoyMech)",
+      "wert": 50,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Schraubenabstand Min P konservativ für M20 (RoyMech)",
+      "wert": 60,
+      "einheit": "mm"
+    },
+    {
+      "name": "Steckschlüssel-Freiraumdurchmesser H konservativ für M3 (6,3-mm-Antrieb, RoyMech)",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "Steckschlüssel-Freiraumdurchmesser H konservativ für M4–M5 (10-mm-Antrieb, RoyMech)",
+      "wert": 22,
+      "einheit": "mm"
+    },
+    {
+      "name": "Steckschlüssel-Freiraumdurchmesser H konservativ für M6–M8 (12,5-mm-Antrieb, RoyMech)",
+      "wert": 26,
+      "einheit": "mm"
+    },
+    {
+      "name": "Steckschlüssel-Freiraumdurchmesser H konservativ für M10 (12,5-mm-Antrieb, RoyMech)",
+      "wert": 27,
+      "einheit": "mm"
+    },
+    {
+      "name": "Steckschlüssel-Freiraumdurchmesser H konservativ für M12 (12,5-mm-Antrieb, RoyMech)",
+      "wert": 29,
+      "einheit": "mm"
+    },
+    {
+      "name": "Steckschlüssel-Freiraumdurchmesser H konservativ für M16 (20-mm-Antrieb, RoyMech)",
+      "wert": 42,
+      "einheit": "mm"
+    },
+    {
+      "name": "Steckschlüssel-Freiraumdurchmesser H konservativ für M20 (20-mm-Antrieb, RoyMech)",
+      "wert": 47,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Aluminium",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Schraubmontage",
+      "Konstruktion",
+      "CNC-Fräsen",
+      "Blechbearbeitung"
+    ],
+    "feature": [
+      "Sechskantschraube",
+      "Sechskantmutter",
+      "Flachsenkung",
+      "Werkzeugfreiraum",
+      "Tasche"
+    ],
+    "groesse": [
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M8",
+      "M10",
+      "M12",
+      "M16",
+      "M20"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://roymech.org/Useful_Tables/Screws/Head_Clearances.html",
+      "stelle": "RoyMech – Head Clearances: Wrench / spanner clearances around screw Heads (Precision Hexagon Bolts And Screws)",
+      "zitat": "The information below is generally based on conservative appraisals of the clearance required for open ended spanners, ring spanners, and sockets. It is probable that smaller dimensions can be used if the wrench / spanner / socket geometry is selected at the early design stage.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Schl%C3%BCsselweite",
+      "stelle": "Wikipedia – Schlüsselweite, Abschnitte Maßangaben und Schlüsselweite am Werkstück",
+      "zitat": "Nach den früher gültigen DIN 931 (mit Schaft) und DIN 933 (Gewinde bis Kopf) betrug dagegen die Schlüsselweite für M10 17 mm, für M12 19 mm, für M14 22 mm und für M22 32 mm.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Steckschl%C3%BCssel",
+      "stelle": "Wikipedia – Schraubenschlüssel, Abschnitte Gabel- oder Maulschlüssel, Ringschlüssel und Steckschlüssel",
+      "zitat": "Das Schlüsselmaul ist gewöhnlich um 15° abgewinkelt zur Werkzeugachse angeordnet, um das Ansetzen des Schlüssels bei beengtem Arbeitsraum zu erleichtern. Auch ein Winkel von 75° ist gebräuchlich.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.protolabs.com/resources/blog/cnc-hole-design-through-blind-tapped-and-more/",
+      "stelle": "Protolabs – CNC Hole Design: Abschnitt Tool Access",
+      "zitat": "Holes inside deep pockets or close to tall walls may require longer, less rigid tools, which can hurt accuracy and increase machining time. Give the tool a clear path to the feature whenever possible.",
+      "abgerufen": "2026-12-03"
+    }
+  ],
+  "begruendung": "Fehlender Werkzeugfreiraum um Schraubenköpfe und Muttern verhindert das Aufsetzen von Stecknüssen, Ringschlüsseln oder Drehmomentschlüsseln bzw. zwingt zu aufwendigen Sonderwerkzeugen, häufigem Umsetzen oder schrägem Ansetzen mit erhöhter Abrutsch- und Beschädigungsgefahr. Ringschlüssel und Stecknüsse erfordern einen offenen axialen Zugang und einen ausreichenden radialen Außendurchmesser samt Platz für Knarrenkopf oder Verlängerung; Maulschlüssel greifen zwar seitlich, benötigen dafür aber freien Schwenkwinkel in der Schraubenebene. Zudem muss bei Durchgangsschrauben mit loser Mutter auf beiden Seiten Werkzeugraum zum Anziehen und Gegenhalten vorgesehen werden.",
+  "ausnahmen": "Abweichungen zwischen den Quellen und Normen: (1) RoyMech basiert auf BS 3692 und nennt daher für M10 SW 17 mm und für M12 SW 19 mm (alte DIN-Reihe), während ISO 272 / EN ISO 4017 für M10 SW 16 mm und für M12 SW 18 mm festlegt. (2) Die konservativen Steckschlüssel-Freiraumdurchmesser H von RoyMech (z. B. M4/M5: 22 mm bei 10-mm-Antrieb; M6/M8: 26 mm; M10: 27 mm; M12: 29 mm bei 12,5-mm-Antrieb) liegen bei kleinen Größen deutlich über den Senkdurchmessern nach DIN 974-2 Reihe 1 (M4: 13 mm, M5: 15 mm, M6: 18 mm, M8: 24 mm, vgl. `iso4017_din974_2_sechskantschrauben_senkungen`), da RoyMech pauschal größere Antriebsvierkante ansetzt; umgekehrt nennt DIN 974-2 für M10 (28 mm) und M12 (33 mm) geringfügig größere Senkdurchmesser. Bei sehr engem radialem Bauraum auf Zylinderschrauben mit Innensechskant (ISO 4762) oder Innensechsrund ausweichen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso4017_din974_2_sechskantschrauben_senkungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso4762_zylinderschrauben_masse"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "senkung_freiraum_nachbarwand"
+    }
+  ]
+}

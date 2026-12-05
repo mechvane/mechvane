@@ -1,0 +1,186 @@
+{
+  "id": "gleitlager_bronze_kunststoff_spiel_einbau_pv",
+  "aussage": "Gleitlager aus Sinterbronze, gerollter Bronze (CuSn8), Metall-Polymer-Verbundwerkstoffen (Stahl/Bronze/PTFE bzw. POM) und Vollkunststoff unterscheiden sich deutlich bei Einbautoleranzen, Betriebsspiel und zulässigen pv-Werten: Sinterbronze-Buchsen (Standardtoleranzen z. B. E7/r7, auch F7/r7 oder G7/s7) werden wie Vollkunststoff- (iglidur) und Verbundbuchsen in H7-Gehäusebohrungen eingepresst; bei Sinterbronze und gerollter Bronze sowie POM-Verbundlagern (KX) wird eine h-Toleranz der Welle (typisch h8) empfohlen, bei PTFE-Verbundlagern (KU bleifrei) f7 unter 55 mm bzw. h8 über 55 mm Innendurchmesser, während Vollkunststoff-Einpressbuchsen mindestens eine h9-Welle benötigen und nach dem Einpressen in H7 größere ISO-3547-1-Innendurchmessertoleranzen (E10, E11, F10 oder D11) zum Ausgleich von Wärmeausdehnung und Feuchtigkeitsaufnahme (Standardauslegung bis 70 % Luftfeuchtigkeit) bilden. Beim Einbau dürfen weder Sinterbronze- noch PTFE-Verbundlager spanend nachbearbeitet (Porenverschluss bzw. Schichtbeschädigung) und Vollkunststoffbuchsen nicht mit einem Kalibrierdorn eingepresst werden (Rissgefahr an der Bindenaht; Montage mit flachem Einpressstempel). Zulässige pv-Grenzwerte im Dauerlauf liegen bei Sinterbronze bei max. 1,6 N/mm²·m/s (max. p = 10 N/mm², v bis 5 m/s, Mindestgeschwindigkeit 0,02–0,05 m/s, Ölfilmabriss ab ca. 5 m/s), bei gerollter CuSn8-Bronze (FB09, Initialschmierung nötig) bei max. 2,8 N/mm²·m/s (v max 2 m/s, p radial bis 40 N/mm² bzw. 120 N/mm² bei Schwingung) und bei Verbundlagern im Trockenlauf bei 2,8–4,3 N/mm²·m/s (KX POM/Acetal) bzw. 3,6 N/mm²·m/s (KU PTFE; mit Ölschmierung bis 22–50 N/mm²·m/s); bei Vollkunststofflagern bestimmt die Wärmeabfuhr über Welle/Gehäuse (Wärmeleitzahl z. B. Aluminium 204, Stahl 46, Kunststoff 0,24 W/(m·K)) und die Einschaltdauer (Erhöhung im Aussetzbetrieb bei Einschaltzeit unter 10 min) den zulässigen pv-Wert.",
+  "werte": [
+    {
+      "name": "Gehäusetoleranz Einbau Gleitlager (Sinterbronze, Bronze, Verbund, Kunststoff)",
+      "wert": "H7",
+      "einheit": ""
+    },
+    {
+      "name": "Standardtoleranzen Sinterbronze-Gleitlager (SGT)",
+      "wert": "E7/r7 (alternativ F7/r7, G7/s7)",
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene Wellentoleranz Sinterbronze / gerollte CuSn8-Bronze / POM-Verbund KX",
+      "wert": "h8",
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene Wellentoleranz PTFE-Verbundlager KU (< 55 mm / > 55 mm)",
+      "wert": "f7 (< 55 mm) / h8 (> 55 mm)",
+      "einheit": ""
+    },
+    {
+      "name": "Innendurchmesser-Toleranzklassen Vollkunststoff nach Einpressen (ISO 3547-1)",
+      "wert": "E10, E11, F10, D11 (bei Welle min. h9)",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Luftfeuchtigkeit Standardauslegung iglidur Kunststoffgleitlager",
+      "wert": 70,
+      "einheit": "%"
+    },
+    {
+      "name": "Maximaler pv-Wert Sinterbronze bei kontinuierlichem Lauf (SGT)",
+      "wert": 1.6,
+      "einheit": "N/mm²·m/s"
+    },
+    {
+      "name": "Maximaler spezifischer Flächendruck Sinterbronze bei kontinuierlichem Lauf",
+      "wert": 10,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Gleitgeschwindigkeitsbereich Sinterbronze (Mindestgeschwindigkeit bis Ölfilmabriss)",
+      "bereich": [0.02, 5],
+      "einheit": "m/s"
+    },
+    {
+      "name": "Geschwindigkeit bei maximalem pv-Wert Sinterbronze",
+      "wert": 1,
+      "einheit": "m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Trockenlauf gerollte CuSn8-Bronze (FB09)",
+      "wert": 2.8,
+      "einheit": "N/mm²·m/s"
+    },
+    {
+      "name": "Maximale Gleitgeschwindigkeit gerollte CuSn8-Bronze (FB09)",
+      "wert": 2,
+      "einheit": "m/s"
+    },
+    {
+      "name": "Zulässige radiale Belastung gerollte CuSn8-Bronze (bis 2 m/s / Schwingung)",
+      "bereich": [40, 120],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximaler pv-Wert PTFE-Verbundgleitlager KU bleifrei (Trockenreibung / Ölschmierung)",
+      "bereich": [3.6, 50],
+      "einheit": "N/mm²·m/s"
+    },
+    {
+      "name": "Zulässige Belastung PTFE-Verbundgleitlager KU (dynamisch / statisch)",
+      "bereich": [140, 250],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Gleitgeschwindigkeit PTFE-Verbundgleitlager KU (Trocken / Ölschmierung)",
+      "bereich": [2.5, 5.0],
+      "einheit": "m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Trockenlauf POM-Verbundgleitlager KX (bleifrei / Acetal / bleihaltig)",
+      "bereich": [2.8, 4.3],
+      "einheit": "N/mm²·m/s"
+    },
+    {
+      "name": "Grenz-Einschaltzeit für erhöhten zulässigen pv-Wert im Aussetzbetrieb (iglidur)",
+      "wert": 10,
+      "einheit": "min"
+    },
+    {
+      "name": "Wärmeleitzahl Gegenlaufpartner / Gehäuse (Kunststoff / Stahl / Aluminium)",
+      "bereich": [0.24, 204],
+      "einheit": "W/(m·K)"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Sinterbronze",
+      "CuSn8",
+      "PTFE-Verbund",
+      "POM-Verbund",
+      "Polymer",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Einpressen",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Gleitlager",
+      "Einpressbuchse",
+      "Lagersitz",
+      "Lagerspiel",
+      "pv-Wert"
+    ],
+    "groesse": [
+      "< 55 mm",
+      "> 55 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.sgtbronze.ch/index.php/3-technische-dokumentat-ion/3-6-toleranzen-berechnungen",
+      "stelle": "SGT Technische Dokumentation – Toleranzen – Berechnungen",
+      "zitat": "Der maximale pv-Wert von 1.6 soll nicht überschritten werden. Dabei ist zu beachten, dass höhere Drehzahlen die Belastbarkeit mindern.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/3-technische-dokumentat-ion/3-3-betriebskenndaten",
+      "stelle": "SGT Technische Dokumentation – Betriebskenndaten (Bild 2: Belastungsfeld Sintergleitlager)",
+      "zitat": "Ab einer gewissen Mindestgeschwindigkeit v, die bei 0.02 bis 0.05 m/s liegt, ist die Belastbarkeit p am grössten und nimmt bei zunehmender Geschwindigkeit ab. Bei hohen Geschwindigkeiten ab etwa 5 m/s beginnt der Ölfilm abzureissen, sodass ein Verschleiss am Lager eintritt. Maximale p·v-Werte werden bei etwa 1 m/s erreicht.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/5-gerollte-gleitlager-standardg-leitlager-genormt/5-1-fb09-gleitlager-cusn8",
+      "stelle": "SGT Gerollte Gleitlager – CuSn8 Gerollte Gleitlager BW/FB090",
+      "zitat": "FB09 ist ein gerolltes Gleitlager, welches in speziellen Anwendungsfällen und besonders bei hohen Kräften und langsamer Radialgeschwindigkeit angewendet werden kann. Die Gleitlager sind wartungsarm und benötigen somit lediglich Initialschmierung.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/5-gerollte-gleitlager-standardg-leitlager-genormt/5-2-ku-gleitlager-standard-bleifrei",
+      "stelle": "SGT Gerollte Gleitlager – KU Gleitlager bleifrei (Einbau, Eigenschaften, Toleranzen)",
+      "zitat": "KU Standard Gleitlager sollten nicht bearbeitet werden (kein Bohren oder Schleifen), weder auf dem inneren noch auf dem äusseren Durchmesser. Sie sind bereits zur Montage vorbereitet. Die Gleitlager sind so gestaltet, dass die Anschlusslücke beseitigt werden kann, wenn das Gleitlager in das Gehäuse hineingepresst wird.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/5-gerollte-gleitlager-standardg-leitlager-genormt/5-5-kx-standard-gleitlager-pom",
+      "stelle": "SGT Gerollte Gleitlager – KX Gleitlager DIN ISO 3547 (POM mit Blei / Acetal / POM bleifrei)",
+      "zitat": "Das KX Gleitlager POM bleifrei ist aus umwelttechnischen Gründen entwickelt worden und eignet sich deshalb auch für Anwendungen in der Lebensmittelindustrie. Diese Gleitlager sind besonders geeignet bei oszillierenden und rotierenden Bewegungen, bei weniger rauem Betrieb und im Freien, sowie bei mässigen Kantenbelastungen.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.igus.de/gleitlager/wiki/toleranzen",
+      "stelle": "igus Gleitlager-Wiki – Gleitlager – Einbau und Toleranzen",
+      "zitat": "Die Einbaumaße und Toleranzen der iglidur Gleitlager sind abhängig vom Werkstoff und der Wandstärke. Beim Werkstoff sind die Feuchtigkeitsaufnahme und die Wärmeausdehnung entscheidend. Gleitlager mit geringer Feuchtigkeitsaufnahme können mit kleinem Lagerspiel eingebaut werden. Für die Wanddicke gilt: Je dicker die Lager, desto größer muss das Lagerspiel sein.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.igus.de/gleitlager/wiki/p-x-v-wert-und-schmierung",
+      "stelle": "igus Gleitlager-Wiki – pv-Wert – Reibungswärme",
+      "zitat": "Der zulässige pv-Wert kann im Aussetzbetrieb erhöht werden, wenn die Lagertemperatur aufgrund der kurzen Einschaltzeiten das Maximum gar nicht erreicht. Versuche haben gezeigt, dass dies bei Einschaltzeiten von unter 10 Minuten der Fall ist.",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "Ölgetränkte Sinterbronze baut ab etwa 0,02–0,05 m/s einen hydrodynamischen bzw. Mischreibungs-Schmierfilm auf und nutzt seine Poren als Ölspeicher; ein spanendes Nachreiben nach dem Einpressen würde die Poren zuschmieren und die Selbstschmierung zerstören, während oberhalb von rund 5 m/s der Ölfilm abreißt. Verbundgleitlager mit dünner PTFE- oder POM-Schicht auf Sinterbronze/Stahlrücken leiten Reibungswärme über den Metallrücken gut ab (daher hohe zulässige pv-Werte bis 3,6 bzw. 4,3 N/mm²·m/s im Trockenlauf) und quellen nicht, benötigen aber bei gerollter Ausführung eine gezielte Positionierung der Stoßfuge außerhalb der Lastzone und vertragen bei PTFE/MoS2 keine molybdänhaltigen Öle. Vollkunststoff-Gleitlager besitzen hingegen eine geringe Wärmeleitfähigkeit (0,24 W/(m·K)) sowie höhere Wärmeausdehnung und teils Feuchtigkeitsaufnahme, weshalb sie ein größeres Betriebsspiel (E10/E11/F10/D11) erfordern und ihre thermische Belastbarkeit stark von der Wärmeableitung über Welle und Gehäuse abhängt.",
+  "ausnahmen": "Abweichende Toleranzen und Nachbearbeitungshinweise: SGT nennt für Sinterbronze Standardtoleranzen E7/r7 (Gehäuse H7, Welle h-Toleranz; auf Anfrage F7/r7 oder G7/s7) und für KX POM-Verbundlager optional eine Ausführung mit Bearbeitungszugabe zum Ausdrehen nach dem Einpressen, während Standard-KU-PTFE-Buchsen, Sinterbronze und iglidur-Vollkunststoffbuchsen nicht kalibriert oder ausgedreht werden sollen. iglidur-Buchsen erreichen je nach Compound unterschiedliche Grenzgeschwindigkeiten (z. B. rotierend 0,8–1,5 m/s) und erfordern bei mehr als 70 % Luftfeuchtigkeit oder Unterwasserbetrieb feuchtigkeitsarme Werkstoffe. Ein Kalibrier- oder Zentrierdorn beim Einpressen von Kunststoffbuchsen kann Risse an der Bindenaht verursachen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iglidur_einpressmasse_toleranzen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iglidur_pv_wert_schmierung"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "biegung_gegen_zug_steifigkeit_profile_rippen",
+  "aussage": "Bei einachsigem Zug oder Druck hängt die Dehnsteifigkeit Sz,d = E · A linear nur vom Elastizitätsmodul E und der Querschnittsfläche A ab, unabhängig von der Querschnittsform. Bei Biegung hängt die Biegesteifigkeit Sb = E · Iy dagegen vom axialen Flächenträgheitsmoment Iy = ∫ z² dA ab, in das der Abstand z zur neutralen Faser quadratisch eingeht. Durch Querschnitte mit großem Randabstand (Hohlprofile, I-Träger, Kastenprofile) und durch den Satz von Huygens-Steiner (Iy = Īy + Δz² · A) lässt sich die Biegesteifigkeit gegenüber Vollprofilen bei gleichem oder geringerem Materialeinsatz stark steigern. Gängige axiale Flächenträgheitsmomente um die Schwerachse: Rechteck Iy = b · h³ / 12 (Widerstandsmoment Wy = b · h² / 6), Kastenprofil Iy = (B · H³ − b · h³) / 12, Vollkreis Iy = π · d⁴ / 64, Kreisring/Rohr Iy = π · (R⁴ − r⁴) / 4 = π · (D⁴ − d⁴) / 64, gleichschenkliges Dreieck Iy = a · h³ / 36. Bei breiten Querschnitten erhöht behinderte Querkontraktion die Biegesteifigkeit um bis zu 33 % (Faktor 4/3 bei Poissonzahl μ = 0,5). Im Leichtbau werden biege- und knickbeanspruchte Vollprofile durch Hohlprofile ersetzt sowie flache Wände entlang der Hauptbelastungsrichtung mit Sicken oder Rippen versteift. Für Spritzgussrippen empfiehlt Envalior: Rippenbreite 50–60 % der Wandstärke, Rippenhöhe maximal das 3-Fache der Wandstärke, Rippenabstand mindestens das 2-Fache der Wandstärke, Fußradius 25–50 % der Wandstärke (mindestens 0,4 mm) und Entformungsschräge 1–1,5°.",
+  "werte": [
+    {
+      "name": "Nenner axiales Flächenträgheitsmoment Rechteck (Iy = b · h³ / 12)",
+      "wert": 12,
+      "einheit": ""
+    },
+    {
+      "name": "Nenner axiales Flächenträgheitsmoment Vollkreis (Iy = π · d⁴ / 64)",
+      "wert": 64,
+      "einheit": ""
+    },
+    {
+      "name": "Nenner axiales Flächenträgheitsmoment Kreisring/Rohr (Iy = π · (R⁴ − r⁴) / 4)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Nenner axiales Flächenträgheitsmoment Dreieck (Iy = a · h³ / 36)",
+      "wert": 36,
+      "einheit": ""
+    },
+    {
+      "name": "Maximale Zunahme der Biegesteifigkeit breiter Querschnitte (behinderte Querkontraktion, μ = 0,5)",
+      "wert": 33,
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlene Rippenbreite bezogen auf die Wandstärke (Spritzguss)",
+      "bereich": [50, 60],
+      "einheit": "%"
+    },
+    {
+      "name": "Maximale Rippenhöhe als Vielfaches der Wandstärke (Spritzguss)",
+      "wert": 3,
+      "einheit": "× Wandstärke"
+    },
+    {
+      "name": "Mindestabstand paralleler Rippen als Vielfaches der Wandstärke (Spritzguss)",
+      "wert": 2,
+      "einheit": "× Wandstärke"
+    },
+    {
+      "name": "Fußradius am Rippenansatz bezogen auf die Wandstärke (Spritzguss)",
+      "bereich": [25, 50],
+      "einheit": "%"
+    },
+    {
+      "name": "Mindest-Fußradius am Rippenansatz (Spritzguss)",
+      "wert": 0.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Entformungsschrägewinkel an Rippenflanken (Spritzguss)",
+      "bereich": [1, 1.5],
+      "einheit": "°"
+    },
+    {
+      "name": "Verlust der Torsionssteifigkeit bei leicht versetzten Rippen am Kastenprofil",
+      "wert": 35,
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Aluminium",
+      "Gusseisen",
+      "Thermoplaste"
+    ],
+    "verfahren": [
+      "Schweißen",
+      "Gießen",
+      "Spritzguss",
+      "Zerspanen",
+      "3D-Druck"
+    ],
+    "feature": [
+      "Träger",
+      "Profil",
+      "Hohlprofil",
+      "Rippe",
+      "Sicke",
+      "Platte"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://de.wikipedia.org/wiki/Steifigkeit",
+      "stelle": "Wikipedia – Steifigkeit, Abschnitt 2.1 „Dehnsteifigkeit“ und 2.3 „Biegesteifigkeit“",
+      "zitat": "Die Dehnsteifigkeit Sz,d, auch Zug/Druck-Steifigkeit genannt, beschreibt den Widerstand eines einachsig auf Zug oder Druck beanspruchten Bauteils im Querschnitt A gegen eine Längsverformung.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Fl%C3%A4chentr%C3%A4gheitsmoment",
+      "stelle": "Wikipedia – Flächenträgheitsmoment, Abschnitte „Axiales Flächenträgheitsmoment“, „Widerstandsmoment“ und „Beispiele“",
+      "zitat": "Die Verbiegung und die im Querschnitt entstehenden inneren Spannungen sind umso kleiner, je größer das axiale Flächenträgheitsmoment ist.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.umwelt-campus.de/fileadmin/Umwelt-Campus/User/TPreussler/Download/Festigkeitslehre/Foliensaetze/03_Flaechenmomente.pdf",
+      "stelle": "Umwelt-Campus Birkenfeld (Prof. Dr.-Ing. T. Preussler) – Festigkeitslehre, Kap. 3.5.1, S. 18–19",
+      "zitat": "Schwerpunkt-Trägheitsmomente sind daher minimal gegenüber Flächenträgheitsmomenten bezüglich parallel verschobener Achsen.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.ressource-deutschland.de/werkzeuge/loesungsentwicklung/methodensammlung/detail/konstruktive-gestaltungsprinzipien-des-leichtbaus",
+      "stelle": "VDI Zentrum Ressourceneffizienz – Konstruktive Gestaltungsprinzipien des Leichtbaus",
+      "zitat": "Bei minimaler Fläche sollten große Trägheitsmomente bzw. Widerstände angestrebt werden, insbesondere bei torsions-, biege- und knickgefährdeten Strukturen. Anstelle von Vollprofilen sollten Hohlprofile eingesetzt werden.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.envalior.com/de-de/services/design-guide/corrugations-ribs-and-gussets",
+      "stelle": "Envalior Design Guide – Sicken, Rippen und Verstärkungsrippen",
+      "zitat": "Die zusätzliche Steifigkeit resultiert aus der Erhöhung des mittleren Materialabstands zur Neutralachse des Bauteils, also der Erhöhung des Flächenträgheitsmoments zweiter Ordnung.",
+      "abgerufen": "2026-12-02"
+    }
+  ],
+  "begruendung": "Bei reiner Zugbeanspruchung verteilt sich die Normalspannung σ = F / A gleichmäßig über den gesamten Querschnitt; die Querschnittsform spielt für die Dehnsteifigkeit E · A keine Rolle. Bei Biegung hingegen wächst die Normalspannung σ(z) = (Mb / Iy) · z linear mit dem Abstand z zur neutralen Faser, sodass innere Querschnittsbereiche nahe der neutralen Achse kaum zur Lastabtragung beitragen. Weil z im Flächenträgheitsmoment Iy = ∫ z² dA quadratisch eingeht (und beim rechteckigen Profil in der Höhe h sogar mit h³), vergrößert eine Verdopplung der Profilhöhe bei gleicher Fläche A die Biegesteifigkeit um ein Vielfaches, während ein Hochkant-Stellen oder das Verlagern von Masse in äußere Gurte bzw. Rippen maximales I bei minimalem Gewicht liefert.",
+  "ausnahmen": "Abweichungen und Grenzen: (1) Sehr dünnwandige, hohe Profile oder Rippen sowie geschlossene Querschnitte mit großem Durchmesser-Wandstärke-Verhältnis können unter Druck- und Schubspannungen lokal ausbeulen oder seitlich kippen, lange schlanke Druckstäbe können knicken (Stabilitätsversagen vor Erreichen der Werkstofffestigkeit). (2) Offene Profile (z. B. U-, I-, T-Profile) sind zwar biegesteif, weisen gegenüber geschlossenen Hohlprofilen jedoch eine erheblich geringere Torsionssteifigkeit auf. (3) Bei querkraftbehafteter Biegung kurzer Träger (geringes Länge-Höhe-Verhältnis) darf der Schubanteil über die Schubsteifigkeit Ss = (1/κ) · G · A nicht vernachlässigt werden. (4) Die konkreten Rippenmaße (Breite 50–60 %, Höhe max. 3 × Wandstärke, Schräge 1–1,5°) gelten spezifisch für das Spritzgießen von Thermoplasten zur Vermeidung von Einfallstellen und Entformungsproblemen; bei Schweiß- oder Gusskonstruktionen sind eigene Fertigungsregeln maßgeblich.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "rippendicke_wandstaerke_verhaeltnis"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kraftfluss_kerbwirkung_kerbfaktoren"
+    }
+  ]
+}

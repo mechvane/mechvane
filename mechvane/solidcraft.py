@@ -1,5 +1,6 @@
 """A synchronous stdio client for one `solidcraft-cli mcp` session."""
 
+import ctypes
 import json
 import os
 import queue
@@ -75,16 +76,55 @@ def _split_address(address: str):
     return host, int(port) if port.isdigit() else None
 
 
-def _pid_alive(folder, port) -> bool:
-    """False only when the window's `<port>.pid` names a process that is gone: then whatever listens on the
-    port is not that SolidCraft window (#190). Unknown (no file, other platform) counts as alive."""
+_win_kernel32 = None
+_WIN_PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+_WIN_STILL_ACTIVE = 259
+_WIN_ERROR_INVALID_PARAMETER = 87
+
+
+def _read_int(path) -> int | None:
     try:
-        with open(os.path.join(folder, f"{port}.pid")) as f:
-            pid = int(f.read().strip())
+        with open(path) as f:
+            return int(f.read().strip())
     except (OSError, ValueError):
+        return None
+
+
+def _kernel32():
+    global _win_kernel32
+    if _win_kernel32 is None:
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        k32.OpenProcess.restype = wintypes.HANDLE
+        k32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+        k32.GetExitCodeProcess.restype = wintypes.BOOL
+        k32.CloseHandle.argtypes = [wintypes.HANDLE]
+        k32.CloseHandle.restype = wintypes.BOOL
+        _win_kernel32 = k32
+    return _win_kernel32
+
+
+def _win_process_alive(pid: int, k32=None, last_error=None) -> bool:
+    k32 = _kernel32() if k32 is None else k32
+    handle = k32.OpenProcess(_WIN_PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+    if not handle:
+        err = ctypes.get_last_error() if last_error is None else last_error()
+        return err != _WIN_ERROR_INVALID_PARAMETER
+    try:
+        code = ctypes.c_ulong()
+        if k32.GetExitCodeProcess(handle, ctypes.byref(code)):
+            return code.value == _WIN_STILL_ACTIVE
         return True
+    finally:
+        k32.CloseHandle(handle)
+
+
+def _process_alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
     if sys.platform == "win32":
-        return True
+        return _win_process_alive(pid)
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -92,6 +132,13 @@ def _pid_alive(folder, port) -> bool:
     except OSError:
         return True  # exists, owned by someone else
     return True
+
+
+def _pid_alive(folder, port) -> bool:
+    """False only when the window's `<port>.pid` names a process that is gone: then whatever listens on the
+    port is not that SolidCraft window (#190, #251). Unknown (no file) counts as alive."""
+    pid = _read_int(os.path.join(folder, f"{port}.pid"))
+    return True if pid is None else _process_alive(pid)
 
 
 def _listening(port: int, host="127.0.0.1", timeout=1.0) -> bool:
@@ -104,9 +151,10 @@ def _listening(port: int, host="127.0.0.1", timeout=1.0) -> bool:
 
 def find_app(control=None, probe=_listening) -> str:
     """The `127.0.0.1:PORT` of the one running SolidCraft window, from the files its control channel
-    leaves in the control folder. Raises SolidCraftError with a plain message for no window, only
-    stale files (an app that was force-quit leaves its token behind) and several windows (then the
-    caller names the port itself)."""
+    leaves in the control folder. Ports sharing a PID belong to one app instance (preferring
+    `current.port`). Raises SolidCraftError with a plain message for no window, only stale files (an
+    app that was force-quit leaves its token behind) and several windows (then the caller names the
+    port itself)."""
     folder = control or control_dir()
     try:
         ports = sorted(int(n[:-6]) for n in os.listdir(folder) if n.endswith(".token") and n[:-6].isdigit())
@@ -119,7 +167,8 @@ def find_app(control=None, probe=_listening) -> str:
             "An app started with SOLIDCRAFT_CONTROL_TOKEN or another SOLIDCRAFT_CONTROL_DIR leaves no file here: "
             "name its address ('127.0.0.1:PORT') and token instead")
     answering = [p for p in ports if probe(p)]
-    live = [p for p in answering if _pid_alive(folder, p)]
+    pids = {p: _read_int(os.path.join(folder, f"{p}.pid")) for p in answering}
+    live = [p for p in answering if pids[p] is None or _process_alive(pids[p])]
     if answering and not live:
         # the pid files say gone, yet the ports answer: the app may run in another pid namespace (Flatpak, Snap,
         # a sandbox), so trust the ports (#190 review)
@@ -128,10 +177,16 @@ def find_app(control=None, probe=_listening) -> str:
         raise SolidCraftError(
             f"SolidCraft left token files for port(s) {', '.join(map(str, ports))} in {folder}, but nothing listens "
             "there (stale files from an app that was force-quit): start the app again or delete the files")
-    if len(live) > 1:
+    current_port = _read_int(os.path.join(folder, "current.port"))
+    groups = {}
+    for p in live:
+        pid = pids[p]
+        groups.setdefault(("pid", pid) if pid is not None else ("port", p), []).append(p)
+    windows = sorted(current_port if current_port in group else group[0] for group in groups.values())
+    if len(windows) > 1:
         raise SolidCraftError(
-            f"several SolidCraft windows are open (ports {', '.join(map(str, live))}): name one with address '127.0.0.1:PORT'")
-    return f"127.0.0.1:{live[0]}"
+            f"several SolidCraft windows are open (ports {', '.join(map(str, windows))}): name one with address '127.0.0.1:PORT'")
+    return f"127.0.0.1:{windows[0]}"
 
 
 def parse_version(text) -> tuple | None:

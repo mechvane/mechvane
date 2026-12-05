@@ -1,0 +1,135 @@
+{
+  "id": "kontaktkorrosion_spannungsreihe_werkstoffpaarungen",
+  "aussage": "Kontaktkorrosion (Bimetall- bzw. galvanische Korrosion) tritt auf, wenn zwei elektrisch leitend verbundene Metalle mit unterschiedlichem elektrochemischem Potential gemeinsam von einem Elektrolyten (z. B. Regenwasser, Kondensat, Meerwasser) benetzt werden. Der unedlere Werkstoff mit negativerem Potential wirkt als Anode und löst sich beschleunigt auf, während der edlere Werkstoff als Kathode geschützt bleibt. Typische Normalpotentiale nach der elektrolytischen Spannungsreihe (gegen Wasserstoff bei 25 °C, Schweizer-FN): Gold +1,69 V, Kupfer +0,35 V, Cr-Ni-Stähle −0,32 V, Eisen −0,41 V, verzinkter Stahl −0,60 V, Zink −0,76 V, Aluminium −1,66 V, Magnesium −2,38 V. Neben der Potentialdifferenz ΔU und der Leitfähigkeit des Elektrolyten (z. B. reines Wasser 5×10⁻⁸ (Ω·cm)⁻¹ gegenüber Meerwasser 3,5×10⁻² bis 5×10⁻² (Ω·cm)⁻¹) bestimmt vor allem das Flächenverhältnis Kathode zu Anode (FK / FA) die Abtragungsrate: Eine kleine unedle Anode (z. B. verzinkte Schraube oder Schelle) in Kontakt mit einer großen edlen Kathode (z. B. Edelstahl- oder Kupferbauteil) führt zu extremem lokalem Abtrag, während ein kleines edles Befestigungsmittel (10- bis 40-fach kleinere Fläche) auf einer großen unedlen Fläche (z. B. Edelstahlschraube in Aluminium oder feuerverzinktem Stahl) in mäßiger Umgebung meist unkritisch bleibt. Gemessene Abtragsraten gegen Edelstahl 1.4016 in belüftetem Trinkwasser bei Flächenverhältnis 1:1 (ISER MB 829): unlegierter Stahl 0,47 mm/Jahr, Zink 0,26 mm/Jahr, Al 99,9 0,17 mm/Jahr, Kupfer (F-Cu) 0,07 mm/Jahr, Titan < 0,01 mm/Jahr. Abhilfe schaffen kompatible Werkstoffpaarungen, elektrische Trennung (Isolierhülsen, Polyamid- oder Kunststoff-Unterlegscheiben), trockene Bauweise ohne Wassersäcke sowie das Beschichten der Kathode (niemals allein der Anode).",
+  "werte": [
+    {
+      "name": "Normalpotential Kupfer (Cu) gegen Wasserstoff (25 °C)",
+      "wert": 0.35,
+      "einheit": "V"
+    },
+    {
+      "name": "Normalpotential Cr-Ni-Stähle gegen Wasserstoff (25 °C)",
+      "wert": -0.32,
+      "einheit": "V"
+    },
+    {
+      "name": "Normalpotential Eisen (Fe) gegen Wasserstoff (25 °C)",
+      "wert": -0.41,
+      "einheit": "V"
+    },
+    {
+      "name": "Normalpotential verzinkter Stahl gegen Wasserstoff (25 °C)",
+      "wert": "-0,60",
+      "einheit": "V"
+    },
+    {
+      "name": "Normalpotential Zink (Zn) gegen Wasserstoff (25 °C)",
+      "wert": -0.76,
+      "einheit": "V"
+    },
+    {
+      "name": "Normalpotential Aluminium (Al) gegen Wasserstoff (25 °C)",
+      "wert": -1.66,
+      "einheit": "V"
+    },
+    {
+      "name": "Normalpotential Magnesium (Mg) gegen Wasserstoff (25 °C)",
+      "wert": -2.38,
+      "einheit": "V"
+    },
+    {
+      "name": "Flächenverhältnis typischer Befestigungsmittel zum aufnehmenden Bauteil (kleinere Befestigerfläche)",
+      "bereich": [10, 40],
+      "einheit": "fach kleiner"
+    },
+    {
+      "name": "Metallabtrag unlegierter Stahl in Kontakt mit 1.4016 (Trinkwasser, Flächenverhältnis 1:1)",
+      "wert": 0.47,
+      "einheit": "mm/Jahr"
+    },
+    {
+      "name": "Metallabtrag Zink (Zn 99,9) in Kontakt mit 1.4016 (Trinkwasser, Flächenverhältnis 1:1)",
+      "wert": 0.26,
+      "einheit": "mm/Jahr"
+    },
+    {
+      "name": "Metallabtrag Aluminium (Al 99,9) in Kontakt mit 1.4016 (Trinkwasser, Flächenverhältnis 1:1)",
+      "wert": 0.17,
+      "einheit": "mm/Jahr"
+    },
+    {
+      "name": "Metallabtrag Kupfer (F-Cu) in Kontakt mit 1.4016 (Trinkwasser, Flächenverhältnis 1:1)",
+      "wert": 0.07,
+      "einheit": "mm/Jahr"
+    },
+    {
+      "name": "Metallabtrag Titan in Kontakt mit 1.4016 (Trinkwasser, Flächenverhältnis 1:1)",
+      "wert": 0.01,
+      "einheit": "mm/Jahr max"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Aluminium",
+      "Edelstahl",
+      "Stahl",
+      "Stahl verzinkt",
+      "Kupfer",
+      "Messing",
+      "Titan",
+      "Magnesium"
+    ],
+    "verfahren": [
+      "Montage",
+      "Verschraubung",
+      "Rohrleitungsbau",
+      "Stahlbau"
+    ],
+    "feature": [
+      "Schraubverbindung",
+      "Flansch",
+      "Rohrleitung",
+      "Nietverbindung",
+      "Fügezone"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.edelstahl-rostfrei.de/fileadmin/user_upload/ISER/downloads/MB_829.pdf",
+      "stelle": "Informationsstelle Edelstahl Rostfrei (ISER) – Merkblatt 829: Edelstahl Rostfrei in Kontakt mit anderen Werkstoffen, Abschnitte 2, 3.4, 4, 6",
+      "zitat": "Daher korrodiert un- bzw. niedriglegierter Stahl im Kontakt mit Kupfer stärker als im Kontakt mit Titan, obwohl Titan ein positiveres Potential als Kupfer hat.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/stoff/spannungsreihe/spannungsreihe.php",
+      "stelle": "Schweizer-FN – Elektrolytische Spannungsreihe (Normalpotentiale gegen Wasserstoff bei 25 °C und 101300 Pa)",
+      "zitat": "Bei Rohrleitungen mit Metallen unterschiedlicher Spannungsreihen sind in Wasser-Fließrichtung das unedlere Metall (mit negativerem Normalpotential) vor dem edleren Metall (mit positiverem Normalpotential) zu installieren.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Bimetallkorrosion",
+      "stelle": "Wikipedia – Bimetallkorrosion, Abschnitte „Reaktion“ und „Geeignete Werkstoff-Kombinationen“",
+      "zitat": "Für Bimetallkorrosion müssen drei Voraussetzungen erfüllt sein: ein elektrischer Kontakt, eine elektrolytische Verbindung und eine Potentialdifferenz der beiden Metalle. Großflächige Anoden sind gegenüber kleinflächigen Kathoden weniger korrosionsgefährdet als umgekehrt.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://ks-ratgeber.galvaswiss.ch/de/82-83/",
+      "stelle": "Galvaswiss KS-Ratgeber – Feuerverzinkungsgerechtes Konstruieren: Kontaktkorrosion, S. 84–85",
+      "zitat": "In trockenen Innenräumen spielt die Kontaktkorrosion kaum eine Rolle. Bei Aussenbewitterung ist diese Art der Korrosion von der Dauer der Feuchtigkeitseinwirkung abhängig.",
+      "abgerufen": "2026-12-02"
+    }
+  ],
+  "begruendung": "Durch den elektronischen Kurzschluss zwischen zwei unterschiedlichen Metallen und den Ionenstrom über das Benetzungsmedium bildet sich ein geschlossenes galvanisches Element. Dabei bestimmt das reale freie Korrosionspotential (einschließlich Passivschichten wie Aluminiumoxid bei Al oder Chromoxid bei nichtrostendem Stahl), welches Metall als Anode oxidiert wird. Da der gesamte kathodische Reduktionsstrom der edleren Oberfläche FK sich auf die anodische Oberfläche FA konzentriert, skaliert die lokale Abtragungsrate iEL direkt mit FK / FA – ein ungünstiges Flächenverhältnis ist daher in der Praxis oft kritischer als die bloße Differenz der Standardpotentiale.",
+  "ausnahmen": "Abweichungen und Grenzen: (1) Standardnormalpotentiale aus der thermodynamischen Spannungsreihe weichen in der Praxis durch Passivschichten (z. B. Edelstahl aktiv vs. passiv, Aluminiumoxid Al₂O₃, eloxiertes Aluminium als elektrischer Isolator) stark von den freien Korrosionspotentialen in realen Medien (z. B. Meerwasser) ab; maßgeblich ist immer die praktische Spannungsreihe im jeweiligen Medium. (2) In trockenen Innenräumen ohne Elektrolytfilm tritt praktisch keine Kontaktkorrosion auf. (3) Bei korrosionskritischen Medien (Meerwasser, Küstennähe, Streusalz) sind auch Kombinationen mit großflächiger Anode (z. B. Edelstahlschraube in Aluminium oder verzinktem Stahl) durch konstruktive Trennung (Polyamidscheiben/-hülsen, Dichtstoffe) zu schützen. (4) Das alleinige Beschichten der unedleren Anode ist ungeeignet und gefährlich: An unvermeidbaren Poren oder Kratzern der Beschichtung entsteht eine winzige Anodenfläche gegenüber einer großen Kathode mit raschem Lochfraß – beschichtet werden muss die Kathode oder beide Partner.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenbehandlung_eloxal_verzinken_bruenieren_passivieren"
+    }
+  ]
+}

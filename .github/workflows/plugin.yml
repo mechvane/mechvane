@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  SOLIDCRAFT_VERSION: "0.52.0"
+  SOLIDCRAFT_VERSION: "0.55.0"
 
 jobs:
   edge-distance:
@@ -25,11 +25,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            asset: solidcraft-0.52.0-linux-x86_64.tar.gz
-            sha256: 6e475f71778709a954609146ed6ad64045c77ca89124a1e5f28ff0181d11f495
+            asset: solidcraft-0.55.0-linux-x86_64.tar.gz
+            sha256: dc6202ac9ff1452f89689a60b495284dff9c7448bacb004a487cfbd4576494ab
           - os: windows-latest
-            asset: solidcraft-0.52.0-windows-x64-portable.zip
-            sha256: f994c8b452f05cfb56569765ef3074c953f01b21260301d7944c1ca995ba04da
+            asset: solidcraft-0.55.0-windows-x64-portable.zip
+            sha256: af4decd73ac4819dc45ed6c3f8d35eda236384bb93da76a9876c8eb1139887dd
     defaults:
       run:
         shell: bash

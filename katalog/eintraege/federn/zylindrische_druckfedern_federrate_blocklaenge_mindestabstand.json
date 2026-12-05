@@ -1,0 +1,121 @@
+{
+  "id": "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand",
+  "aussage": "Bei kaltgeformten zylindrischen Schraubendruckfedern aus Runddraht nach DIN EN 13906-1 gilt eine lineare Federkennlinie mit der Federrate R = (G · d^4) / (8 · D^3 · n) = F / s (eine Verdopplung des Drahtdurchmessers d erhöht R um den Faktor 16). Die Federenden werden ab 0,5 mm Drahtdurchmesser in der Regel angelegt und im Winkel von 270° bis 330° geschliffen (Gesamtwindungen n_t = n + 2). Die Blocklänge L_c beträgt bei geschliffenen Enden L_c = n_t · d_max und bei ungeschliffenen Enden L_c = (n_t + 1,5) · d_max und darf geometrisch nicht unterschritten werden. Im Betrieb sollte zudem die kleinste nutzbare Länge L_n = L_c + S_a (L_0 = L_n + s_n) nicht unterschritten werden, weil sonst weder ein linearer Kraftverlauf noch die dynamische Belastbarkeit gewährleistet sind; für die Summe der Mindestabstände zwischen den wirksamen Windungen S_a nennt Gutekunst in seiner Berechnungsübersicht nach DIN EN 13906-1 die Formel S_a = (0,0015 · D^2 / d + 0,1 · d) · n, im Fachbeitrag zur Windungssteigung dagegen mit zusätzlichem Sicherheitsfaktor 1,5: S_a = (0,0015 · D^2 / d + 0,1 · d) · n · 1,5 sowie eine maximale Steigung S_max = 0,7 · D_i.",
+  "werte": [
+    {
+      "name": "Nennerfaktor in der Federrate-Formel R = G·d^4 / (8·D^3·n)",
+      "wert": 8,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor auf die Federrate bei Verdopplung des Drahtdurchmessers d",
+      "wert": 16,
+      "einheit": ""
+    },
+    {
+      "name": "Anzahl der angelegten Endwindungen (n_t = n + 2)",
+      "wert": 2,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Drahtstärke für standardmäßig angelegte und geschliffene Federenden",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Optimaler Schleifwinkel der Federenden (ab d = 0,5 mm)",
+      "bereich": [270, 330],
+      "einheit": "°"
+    },
+    {
+      "name": "Zuschlagsfaktor auf Drahtdurchmesser für Blocklänge ungeschliffener Federn L_c = (n_t + 1,5)·d_max",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Koeffizient Durchmesserterm im Mindestabstand S_a (0,0015 · D^2 / d)",
+      "wert": 0.0015,
+      "einheit": ""
+    },
+    {
+      "name": "Koeffizient Drahtterm im Mindestabstand S_a (0,1 · d)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Zusatzfaktor auf S_a im Gutekunst-Steigungsbeitrag (Abweichung zur Normformel)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Maximale Windungssteigung bezogen auf Innendurchmesser (S_max = 0,7 · D_i)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Abzugsfaktor für Steigung ungeschliffener Federn S = (L_0 - 2,5·d) / n",
+      "wert": 2.5,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht"
+    ],
+    "verfahren": [
+      "Kaltumformen",
+      "Federmontage"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Schraubenfeder",
+      "Federrate",
+      "Blocklänge",
+      "Windungsabstand"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://blog.federnshop.com/auslegung-metallfedern-berechnung/",
+      "stelle": "Gutekunst Federn Blog – Auslegung Metallfedern Teil 2 Berechnung (Funktionsnachweis und Geometriebeziehungen Druckfedern)",
+      "zitat": "Die Blocklänge kann nicht unterschritten werden, weil die Windungen fest aneinander liegen, die kleinste nutzbare Länge sollte nicht unterschritten werden, weil dann ein linearer Kraftverlauf sowie dynamische Belastbarkeit nicht mehr gewährleistet sind.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/steigung-federn/",
+      "stelle": "Gutekunst Federn Blog – Steigung berechnen Druckfeder (Mindestabstand Sa und maximale Steigung Smax)",
+      "zitat": "Um die verschiedenen Federeigenschaften bei unterschiedlichen Steigungen nutzen zu können, gilt es bei der Windungssteigung sowohl den Mindestabstand als auch die maximale Steigung zu beachten.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/was-beeinflusst-die-federkonstante-bei-druckfedern/",
+      "stelle": "Gutekunst Federn Blog – Was beeinflusst die Federkonstante bei Druckfedern? (Abschnitt Drahtstärke)",
+      "zitat": "Eine Verdopplung der Drahtstärke führt zu einer 16-fachen Erhöhung der Federkonstante. Somit wird die Wahl der Drahtstärke maßgeblich davon bestimmt, welche Federsteifigkeit und Belastbarkeit die Druckfeder im Einsatz haben soll.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://blog.federnshop.com/druckfedern/",
+      "stelle": "Gutekunst Federn Blog – Informationen Druckfedern (Abschnitt Federenden und Federendlagerungen)",
+      "zitat": "Ab einer Drahtstärke von 0,5 mm werden die Federenden in der Regel angelegt und geschliffen, um eine planparallele Lagerung der Feder sowie eine optimale Krafteinleitung zu gewährleisten. Optimal ist dabei ein Schleifwinkel zwischen 270° und 330°.",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "In einer zylindrischen Druckfeder wird die axiale Federkraft vorwiegend durch Torsion des Drahtquerschnitts aufgenommen, wodurch der Drahtdurchmesser in vierter Potenz (d^4) und der mittlere Windungsdurchmesser in dritter Potenz (D^3) in die Federrate eingehen. Nähert sich die Feder beim Zusammendrücken der Blocklänge L_c, berühren sich einzelne Windungen aufgrund von Steigungs- und Durchmessertoleranzen sowie Vergrößerung des Windungsdurchmessers ungleichmäßig vorzeitig, wodurch die Zahl der aktiv federnden Windungen n abnimmt, die Federkennlinie progressiv abknickt und Reibung bzw. Stoßbelastung der Windungen die Dauerfestigkeit herabsetzt; der Mindestabstand S_a hält diese Reserve bis L_n frei.",
+  "ausnahmen": "Abweichung zwischen den beiden Gutekunst-Beiträgen: Der Berechnungsartikel nach DIN EN 13906-1 gibt S_a = (0,0015 · D^2 / d + 0,1 · d) · n an, während der Fachbeitrag zur Steigung die Formel mit dem zusätzlichen Faktor 1,5 aufführt: S_a = (0,0015 · D^2 / d + 0,1 · d) · n · 1,5. In seltenen Ausnahmefällen kann die maximale Steigung S_max = 0,7 · D_i überschritten werden, sofern alle Federparameter auf Machbarkeit geprüft sind. Nichtlineare Kennlinien gelten bei konischen, doppelkonischen oder Bienenkorbfedern sowie bei Druckfedern mit variabler Steigung oder am Ende auf Block gewickelten Windungen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federn_normauslegung_gutekunst"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_knickung_lagerungsbeiwerte"
+    }
+  ]
+}

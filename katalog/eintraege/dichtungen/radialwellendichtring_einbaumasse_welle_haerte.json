@@ -1,0 +1,179 @@
+{
+  "id": "radialwellendichtring_einbaumasse_welle_haerte",
+  "aussage": "Für die betriebssichere Funktion von Radialwellendichtringen (RWDR nach DIN 3760 / DIN 3761) müssen Welle und Aufnahmebohrung definierte Toleranzen, Rauheiten, Fasen und Mindesthärten einhalten. Die Welle erhält auf der Lauffläche die Durchmessertoleranz ISO h11 (Rundheit IT 8) und wird drallfrei (vorzugsweise durch Einstichschleifen) auf Ra = 0,2–0,8 µm, Rz = 1–4 µm und Rmax <= 6,3 µm bearbeitet (ttv Tech-Info 10/2023 empfiehlt enger Ra = 0,3–0,5 µm, Rz = 2–3 µm; VR Dichtungen nennt Ra = 0,1–0,8 µm, Rz = 1–5 µm); zu glatte Oberflächen (Rz < 1 µm bzw. Ra < 0,2 µm) verhindern den Schmierfilm und führen zu Verbrennung der Dichtlippe. Die Wellenhärte beträgt standardmäßig mindestens 45 HRC (bei v < 4 m/s), 55 HRC (v = 4–10 m/s oder starker Schmutz) bzw. 60 HRC (v > 10 m/s) bei mindestens 0,3 mm Einhärtetiefe (Pflicht bei FPM/FKM); für reibungsarme Membran-Dichtungen gibt VR Dichtungen abweichend 25–30 HRC (einfach), mind. 40 HRC (normal) und mind. 55 HRC (Schmutz) an. Die Aufnahmebohrung im Gehäuse erhält ISO H8, eine Einführfase (ttv: 10°–20°, VR: mind. 15°), gratfreie Übergänge, einen maximalen Eckenradius r1 = 0,5–0,7 mm (VR: r2 <= 0,7 mm), eine Bohrungstiefe t1 >= b + 0,5 bis b + 1,5 mm (VR: t1 >= B × 0,85, t2 >= B + 0,3 mm) sowie eine angepasste Rauheit (Gummisitz nach DIN: Ra = 1,6–6,3 µm / Rz = 10–25 µm, ttv-Empfehlung Rz = 8–15 µm; Metallsitz: Ra = 0,8–3,2 µm / Rz = 6,3–16 µm).",
+  "werte": [
+    {
+      "name": "Welle Durchmessertoleranz Lauffläche",
+      "wert": "ISO h11 (Rundheit IT 8)",
+      "einheit": ""
+    },
+    {
+      "name": "Welle Mittenrauwert Ra Standard (DIN 3760/3761, ttv Einbauempfehlung)",
+      "bereich": [0.2, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Welle Mittenrauwert Ra (ttv Technische Informationen 10/2023)",
+      "bereich": [0.3, 0.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Welle Mittenrauwert Ra (VR Dichtungen Konstruktionsrichtlinien)",
+      "bereich": [0.1, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Welle mittlere Rautiefe Rz Standard (ttv Einbauempfehlung)",
+      "bereich": [1, 4],
+      "einheit": "µm"
+    },
+    {
+      "name": "Welle mittlere Rautiefe Rz (VR Dichtungen)",
+      "bereich": [1, 5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Welle größte Rautiefe Rmax (alle Quellen)",
+      "wert": 6.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Welle Mindesthärte Standard (v < 4 m/s, ttv)",
+      "wert": 45,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Welle Mindesthärte erhöhte Anforderung (v = 4–10 m/s oder Schmutz, ttv / VR)",
+      "wert": 55,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Welle Mindesthärte hohe Umfangsgeschwindigkeit (v > 10 m/s, ttv)",
+      "wert": 60,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Welle Mindesthärte Membran-RWDR normal / einfach (VR Dichtungen, abweichend)",
+      "bereich": [25, 40],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Welle Mindesteinhärtetiefe (ttv)",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Welle Rundungs-/Einführfase Form A/B bzw. AS/BS (ttv)",
+      "bereich": [0.6, 1],
+      "einheit": "mm"
+    },
+    {
+      "name": "Gehäusebohrung Toleranzfeld",
+      "wert": "ISO H8",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusebohrung Einführfase (ttv: 10°–20°; VR: mind. 15°)",
+      "bereich": [10, 20],
+      "einheit": "°"
+    },
+    {
+      "name": "Gehäusebohrung Rauheit Ra bei gummiertem Außenmantel (ttv)",
+      "bereich": [1.6, 6.3],
+      "einheit": "µm"
+    },
+    {
+      "name": "Gehäusebohrung Rauheit Ra bei metallischem Außenmantel (ttv)",
+      "bereich": [0.8, 3.2],
+      "einheit": "µm"
+    },
+    {
+      "name": "Gehäusebohrung maximaler Eckenradius r1 bzw. r2 (ttv 0,5–0,7 mm / VR <= 0,7 mm)",
+      "bereich": [0.5, 0.7],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Einsatzstahl",
+      "Vergütungsstahl",
+      "Edelstahl",
+      "NBR",
+      "FKM"
+    ],
+    "verfahren": [
+      "Einstichschleifen",
+      "Drehen",
+      "Oberflächenhärten",
+      "Montage"
+    ],
+    "feature": [
+      "Radialwellendichtring",
+      "Welle",
+      "Gehäusebohrung",
+      "Dichtfläche",
+      "Einführfase"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.ttv-gmbh.de/pdf/Downloads/weitere-technische-Infos/ttv-Einbauempfehlung-RWDR-VK.pdf",
+      "stelle": "ttv GmbH, Montagerichtlinien für Radialwellendichtringe und Verschlußkappen, Folien Beschaffenheit der Welle & Aufnahmebohrung",
+      "zitat": "Für den Wellendurchmesser darf im Bereich der Lauffläche das ISO-Toleranzfeld h11 nicht überschritten werden.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://www.ttv-gmbh.de/pdf/Downloads/weitere-technische-Infos/ttv-Einbauempfehlung-RWDR-VK.pdf",
+      "stelle": "ttv GmbH, Montagerichtlinien für Radialwellendichtringe und Verschlußkappen, Folie Oberflächenhärte & Einhärtetiefe",
+      "zitat": "Die Härte sollte in diesem Bereich mindestens 45 HRC.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://www.ttv-gmbh.de/pdf/Downloads/weitere-technische-Infos/ttv-Einbauempfehlung-RWDR-VK.pdf",
+      "stelle": "ttv GmbH, Montagerichtlinien für Radialwellendichtringe und Verschlußkappen, Folie Einhärtetiefe",
+      "zitat": "Die Oberflächenhärtung sollte mindestens über eine Einhärtetiefe von 0,3mm erfolgen.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://www.ttv-gmbh.de/pdf/Downloads/Technische_Infos/ttv-Technische-Infos-Wellendichtringe.pdf",
+      "stelle": "ttv GmbH, Wellendichtringe – technische Informationen (10/2023), Kap. 6.2 Welle & Bohrung, S. 19–25",
+      "zitat": "Um eine problemlose Montage des Wellendichtrings zu ermöglichen, sollte [...] die Gehäusebohrung eine Fase von 10 bis 20 Grad haben.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://www.ttv-gmbh.de/pdf/Downloads/Technische_Infos/ttv-Technische-Infos-Wellendichtringe.pdf",
+      "stelle": "ttv GmbH, Wellendichtringe – technische Informationen (10/2023), Kap. Oberflächenhärte, S. 19",
+      "zitat": "Wird der Werkstoff FPM eingesetzt, muß die Welle zwingend gehärtet [...] werden, da sich sonst der Wellendichtring einläuft.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://www.vr-dichtungen.com/de/technologie/konstruktionsrichtlinien/",
+      "stelle": "VR Dichtungen, Konstruktionsrichtlinien (Welle, Oberflächenhärte und Gehäusebohrung)",
+      "zitat": "Diese Werte liegen unter dem, was für Standard-Wellendichtringe üblicherweise gefordert wird. Grund ist der geringe Anpressdruck der vorgespannten Membran: Sie trägt weniger Last in die Wellenoberfläche ein.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://www.vr-dichtungen.com/de/technologie/konstruktionsrichtlinien/",
+      "stelle": "VR Dichtungen, Konstruktionsrichtlinien (Gehäusebohrung und Einbauraum)",
+      "zitat": "Die Einführfase führt den Dichtring beim Einpressen in die Bohrung. Fehlt sie, kann die Membran an der Bohrungskante abscheren.",
+      "abgerufen": "2026-11-29"
+    }
+  ],
+  "begruendung": "Unter der radial vorgespannten Dichtlippe muss sich ein stabiler hydrodynamischer Schmierfilm ausbilden: Ist die Welle zu glatt (Ra < 0,2 µm bzw. Rz < 1 µm), reißt der Schmierfilm ab und die Lippe verbrennt thermisch; ist sie zu rau (Rmax > 6,3 µm), verschleißt das Elastomer vorzeitig. Drall aus axialem Vorschub beim Schleifen oder Drehen wirkt wie ein Mikrogewinde und pumpt Medium durch den Dichtspalt. Eine ausreichend gehärtete Lauffläche verhindert das Einlaufen einer Rille durch die Dichtkante und mitgeführte Partikel, während die H8-Gehäusebohrung mit definierter Restrauheit den statisch dichten, verdreh- und wandersicheren Sitz des Außenmantels gewährleistet.",
+  "ausnahmen": "Abweichungen zwischen den Quellen und Bauformen: (1) Wellenrauheit: DIN 3760/3761 bzw. ttv-Einbauempfehlung nennt Ra = 0,2–0,8 µm und Rz = 1–4 µm, ttv Tech-Info 10/2023 empfiehlt enger Ra = 0,3–0,5 µm und Rz = 2–3 µm (bei zusätzlicher Axialbewegung jedoch Ra <= 0,2 µm, Rz <= 0,8 µm), und VR Dichtungen erlaubt Ra = 0,1–0,8 µm / Rz = 1–5 µm (bevorzugt 3–5 µm). (2) Wellenhärte: Standard-RWDR mit Zugfeder fordern mindestens 45 HRC (bis 60 HRC bei > 10 m/s), wogegen reibungsarme Membran-Dichtungen ohne starken Federanpressdruck nach VR Dichtungen schon mit 25–30 HRC (einfach) bzw. mind. 40 HRC (normal) auskommen. (3) Bohrungstiefe und -rauheit: ttv nennt für Gummisitz Rz = 10–20 µm (DIN 10–25 µm; Empfehlung 8–15 µm) und t1 >= b+0,5 bis b+1,5 mm, VR Dichtungen für Einlippendichtungen Rz = 4,0–8,0 µm und t1 >= B×0,85 / t2 >= B+0,3 mm.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso286_passungen_h7_h8_grenzabmasse"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oring_oberflaechenrauheit_statisch"
+    }
+  ]
+}

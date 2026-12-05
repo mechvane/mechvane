@@ -10,7 +10,7 @@
       "threshold": 6.0,
       "point": [
         -34.7443,
-        5.1992,
+        54.8008,
         10.4434
       ],
       "source": "randabstand_bohrung_kante",
@@ -22,12 +22,12 @@
       "value": 10.0,
       "threshold": 6.0,
       "point": [
-        -25.2663,
-        48.9492,
-        10.4519
+        -25.5481,
+        42.6992,
+        10.7337
       ],
       "source": "randabstand_bohrung_kante",
-      "face": "F4:face:0@F5.1"
+      "face": "F4:face:18@F5.1"
     },
     {
       "rule": "hole_edge_distance",
@@ -35,12 +35,12 @@
       "value": 10.0,
       "threshold": 6.0,
       "point": [
-        25.2557,
-        36.4492,
-        10.4434
+        25.5566,
+        48.5508,
+        10.7443
       ],
       "source": "randabstand_bohrung_kante",
-      "face": "F4:face:0"
+      "face": "F4:face:18"
     },
     {
       "rule": "hole_edge_distance",
@@ -62,7 +62,7 @@
       "threshold": 1.0,
       "point": [
         -34.7443,
-        5.1992,
+        54.8008,
         10.4434
       ],
       "source": "mindestwandstaerke_fdm_cnc",
@@ -74,12 +74,12 @@
       "value": 8.0,
       "threshold": 1.0,
       "point": [
-        -25.2663,
-        48.9492,
-        10.4519
+        -25.5481,
+        42.6992,
+        10.7337
       ],
       "source": "mindestwandstaerke_fdm_cnc",
-      "face": "F4:face:0@F5.1"
+      "face": "F4:face:18@F5.1"
     },
     {
       "rule": "min_wall_thickness",
@@ -87,12 +87,12 @@
       "value": 8.0,
       "threshold": 1.0,
       "point": [
-        25.2557,
-        36.4492,
-        10.4434
+        25.5566,
+        48.5508,
+        10.7443
       ],
       "source": "mindestwandstaerke_fdm_cnc",
-      "face": "F4:face:0"
+      "face": "F4:face:18"
     },
     {
       "rule": "min_wall_thickness",

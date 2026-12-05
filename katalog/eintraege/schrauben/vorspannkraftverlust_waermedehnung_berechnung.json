@@ -1,0 +1,58 @@
+{
+  "id": "vorspannkraftverlust_waermedehnung_berechnung",
+  "aussage": "Weicht die Betriebstemperatur von der Montagetemperatur ab (ΔT = T − T_RT) und besitzen Schraube (Ausdehnungskoeffizient αS) und verspannte Bauteile (αP) unterschiedliche thermische Ausdehnungskoeffizienten, ändert sich die Vorspannkraft entlang der Klemmlänge lK entsprechend der Differenz der freien Wärmedehnungen f_ΔT = α · lK · ΔT. Bei temperaturunabhängigen Nachgiebigkeiten δS und δP (E(T) ≈ const) und gleicher Temperaturänderung ΔT berechnet sich der Vorspannkraftverlust nach VDI 2230 zu ΔFM,th = FM − FMT = [lK · ΔT · (αS − αP)] / (δS + δP), bzw. aus Schraubensicht nach ECSS-E-HB-32-23A als thermisch induzierte Zusatzkraft F_ΔT,b = [Lj · (αc − αb) · ΔT] / (δb + δc); bestehen die geklemmten Teile aus mehreren Werkstoffen, wird die Bauteildehnung als Summe ∑(αc,i · Lc,i) über die Einzellängen angesetzt. Bei Erwärmung (ΔT > 0) bleibt für αS = αP die Vorspannkraft unverändert (FMT = FM), für αS > αP entsteht ein Vorspannkraftverlust (ΔFM,th > 0, FMT < FM), und für αS < αP (z. B. Stahlschraube in Aluminiumbauteil bei Erwärmung) steigt die Vorspannkraft (ΔFM,th < 0, FMT > FM; bei Abkühlung ΔT < 0 kehrt sich dies in einen Vorspannkraftverlust um). Verändert sich der Elastizitätsmodul E(T) merklich mit der Temperatur, ist zusätzlich die Änderung der Nachgiebigkeiten δS(T) und δP(T) zu berücksichtigen; nach VDI 2230 darf eine günstige Vorspannkrafterhöhung (ΔFM,th < 0) in FM,min nicht entlastend angesetzt werden, wenn die Temperaturänderung erst nach Anliegen der Betriebskraft FA auftritt.",
+  "werte": [],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Aluminium",
+      "Werkstoffpaarung"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Schraubmontage"
+    ],
+    "feature": [
+      "Schraubverbindung",
+      "Klemmlänge"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "8.8",
+      "10.9",
+      "12.9"
+    ]
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/04_Schraubenverbindungen_VDI_2230.pdf",
+      "stelle": "Kapitel 3.4 und 4.1, Folien 59–62",
+      "zitat": "Bei der temperaturbedingten Vorspannkraftänderung sind folgende Fälle zu unterscheiden:",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://ecss.nl/wp-content/uploads/2023/02/ECSS-E-HB-32-23A-Rev.1(6February2023).pdf",
+      "stelle": "Abschnitt 6.3.5 (Forces Induced by Thermal Fluctuation), Seiten 54–55",
+      "zitat": "During thermal fluctuations the preload changes due to differing thermal expansion coefficients of the fastener and flange material. Also, the modulus of elasticity of the materials can be temperature sensitive.",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube/schraubenverbindung.php",
+      "stelle": "Abschnitte Vorspannkraft in der Schraubenverbindung bei erhöhter Temperatur und Vorspannkraft bei erhöhter Temperatur",
+      "zitat": "Bei unterschiedlichen Ausdehnungskoeffizienten ändert sich die Vorspannkraft wie folgt:",
+      "abgerufen": "2026-12-04"
+    }
+  ],
+  "begruendung": "Schraube und verspannte Platten sind im Verbund geometrisch an dieselbe Klemmlänge lK gekoppelt. Dehnt sich ein Teil thermisch stärker als das andere (lK · ΔT · (αS − αP) ≠ 0), muss das elastische Federpaket aus Schraube (Nachgiebigkeit δS) und Platten (δP) die Differenz durch elastische Verformung aufnehmen, wodurch sich die Vorspannkraft gemäß dem Kehrwert der Gesamtnachgiebigkeit 1 / (δS + δP) verschiebt.",
+  "ausnahmen": "Die Grundformel setzt gleiche Temperaturänderung ΔT in Schraube und Bauteilen sowie temperaturkonstante E-Moduln voraus; bei größeren Temperaturunterschieden zwischen Schraube und Flansch (ΔTS ≠ ΔTP) oder stark sinkendem E-Modul bei hoher Temperatur sind die getrennten Dehnungen und E(T) nach ECSS-E-HB-32-23A Gl. [6.3.29] bzw. VDI 2230 anzusetzen. Zudem können bei hohen Temperaturen werkstoffabhängig Streckgrenzenabfall und Kriechen auftreten.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kraftverhaeltnis_verspannungsschaubild_betriebskraftanteil"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "welle_nabe_passfeder_keilwelle_klemmverbindung",
+  "aussage": "Bei der Auswahl und Auslegung von Welle-Nabe-Verbindungen ergänzen sich Passfeder-, Keilwellen- und Klemmverbindungen je nach Drehmoment, Stoßbelastung und Montageanforderung: Passfedern (DIN 6885 / DIN 6892) sind mittelbare formschlüssige Verbindungen für überwiegend (quasi-)statische Drehmomente im Temperaturbereich -40 bis 150 °C; ihr tragendes Längenverhältnis sollte l_tr/d <= 1,3 nicht wesentlich überschreiten (und höchstens i <= 2 Passfedern mit Traganteil phi = 0,75 äquivalent bzw. 0,9 maximal), Scheibenfräsernuten (N2) mindern die Biegebeanspruchung gegenüber Schaftfräsernuten (N1), und bei Übermaßpassungen übernimmt der Reibschlussanteil q = 0,8 einen Teil des Drehmoments (nicht bei spröden Werkstoffen wie Grauguss). Keilwellenverbindungen (DIN ISO 14, DIN 5464, DIN 5471/5472 nach Niemann) übertragen über mehrere parallele Flanken wesentlich größere Kräfte sowie Stoß- und Wechselmomente bei genauer Zentrierung (Innenzentrierung für höchste Genauigkeit im Werkzeugmaschinenbau, Flankenzentrierung mit Spiel am Durchmesser für Stoß- und Wechselbelastung; Standard-Mindestsicherheit 1,2). Klemmverbindungen (geteilte Scheibennabe oder geschlitzte Hebelnabe mit enger Spielpassung wie H7/g6, Auslegung nach Roloff/Matek bzw. DIN 7190) übertragen kleine bis mäßige, wenig schwankende Drehmomente kraftschlüssig über Reibung mit einer erforderlichen Haftsicherheit S_H >= 1,5 und werden bei größeren Drehmomenten zusätzlich formschlüssig gesichert.",
+  "werte": [
+    {
+      "name": "Maximales empfohlenes Längen-Durchmesser-Verhältnis Passfeder (l_tr / d)",
+      "wert": 1.3,
+      "einheit": ""
+    },
+    {
+      "name": "Maximale Passfederanzahl je Verbindung nach DIN 6892 Methode C",
+      "wert": 2,
+      "einheit": ""
+    },
+    {
+      "name": "Traganteilfaktor phi bei zwei Passfedern (äquivalente / maximale Flächenpressung)",
+      "bereich": [0.75, 0.9],
+      "einheit": ""
+    },
+    {
+      "name": "Reibschlussfaktor-Anteil q bei Passfeder mit Übermaßpassung",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Stützfaktor f_S Passfeder (Stahl) / Welle (Stahl duktil) / Nabe (Stahl / GJL)",
+      "bereich": [1.1, 2.0],
+      "einheit": ""
+    },
+    {
+      "name": "Härteeinflussfaktor f_H für einsatzgehärtete Bauteile (DIN 6892)",
+      "wert": 1.15,
+      "einheit": ""
+    },
+    {
+      "name": "Anwendungstemperaturbereich Passfederverbindungen nach DIN 6892",
+      "bereich": [-40, 150],
+      "einheit": "°C"
+    },
+    {
+      "name": "Standard-Mindestsicherheit Auslegung Passfeder / Keilwelle (eAssistant)",
+      "wert": 1.2,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor für einzelne Lastspitzen gegenüber dauernd ertragbarer Flächenpressung",
+      "bereich": [1.3, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene Passung für geschlitzte Hebelnabe (Klemmverbindung)",
+      "wert": "H7/g6",
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene Mindesthaftsicherheit Klemmverbindung (S_H)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwerte Querpressverband/Klemmverbindung Stahl-Stahl (DIN 7190)",
+      "bereich": [0.12, 0.2],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwerte trocken Stahl-CuZn (DIN 7190)",
+      "bereich": [0.17, 0.25],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwerte trocken Stahl-MgAl (DIN 7190)",
+      "wert": "0,10 bis 0,25",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Gusseisen",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Fräsen",
+      "Räumen",
+      "Montage"
+    ],
+    "feature": [
+      "Passfeder",
+      "Passfedernut",
+      "Keilwelle",
+      "Klemmverbindung",
+      "Welle",
+      "Nabe"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "Kapitel 16 – Passfeder nach DIN 6892 (Abschnitte 16.1–16.15)",
+      "zitat": "Wegen der nicht exakt erfassbaren Lastaufteilung werden in der Praxis nicht mehr als zwei Passfedern eingesetzt.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch18.html",
+      "stelle": "Kapitel 18 – Kerbzahn- und Keilwellenverbindungen nach Niemann (Abschnitt 18.2.2)",
+      "zitat": "Bei den Keilwellen wird das Drehmoment über mehrere gerade, symmetrisch am Umfang verteilte, parallele Seitenflächen übertragen. Mit Keilwellen lassen sich wesentlich größere Kräfte übertragen, insbesondere Stoß- und Wechselkräfte. Die Keilwellen sind austauschbar und zentrieren die Naben auf den Wellen sehr genau.",
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch20.html",
+      "stelle": "Kapitel 20 – Klemmverbindungen nach Roloff/Matek / DIN 7190 (Abschnitte 20.1–20.4)",
+      "zitat": "Klemmverbindungen sind kraftschlüssige, meist lösbare Verbindungen zwischen zwei Bauteilen. Der Reibschluss wird mittels bei der Montage vorgespannter Schrauben oder Federn erzeugt. Klemmverbindungen sind für kleine und wenig schwankende Drehmomente geeignet und werden vorwiegend in der Feinwerktechnik eingesetzt.",
+      "abgerufen": "2026-11-30"
+    }
+  ],
+  "begruendung": "Passfederverbindungen leiten das Drehmoment lokal über ein einzelnes Element ein, was zu stark ungleichmäßiger Pressungsverteilung über die Länge (daher l_tr/d <= 1,3), Kerbwirkung in der Welle und bei wechselnden oder umlaufenden Biege-/Torsionslasten zu Schwingungsverschleiß führt. Keilwellen verteilen die Umfangskraft auf viele symmetrische Flanken und vermeiden die Einzelkerbe einer tiefen Passfedernut, sodass sie Stöße und Lastwechsel sicher aufnehmen. Klemmverbindungen nutzen radialen Reibschluss ohne Kerben in der Welle und erlauben stufenlose axiale/winklige Justage, sind aber in ihrer Tragfähigkeit durch die erreichbare Schraubenvorspannkraft, die Biegebeanspruchung geschlitzter Naben (enge Passung H7/g6 erforderlich) und Streuungen des Haftbeiwerts begrenzt.",
+  "ausnahmen": "Für spröde Werkstoffe (z. B. Grauguss) sind bei Passfederverbindungen weder Übermaßpassungen noch gesicherte Traganteilannahmen bei zwei Passfedern zulässig; die DIN-6892-Berechnung gilt nur für metallische Werkstoffe. Bei wechselnder Drehmomentrichtung reicht Methode C nach DIN 6892 nicht aus (Methode B erforderlich). Keilwellen mit Flankenzentrierung sind aufwendiger zu fertigen als innenzentrierte Profile, bei Werkzeugmaschinen wird ausschließlich Innenzentrierung gewählt. Klemmverbindungen mit größeren Drehmomenten müssen zusätzlich durch Passfedern oder Tangentkeile gesichert werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_toleranzfelder_din6885"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellenabsatz_mindest_uebergangsradius"
+    }
+  ]
+}

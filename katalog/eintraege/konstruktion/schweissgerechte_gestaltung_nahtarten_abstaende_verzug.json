@@ -1,0 +1,136 @@
+{
+  "id": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug",
+  "aussage": "Eine schweißgerechte Konstruktion richtet Nahtart, Nahtdicke, Bauteilabstände und Nahtanordnung auf stetigen Kraftfluss, gute Zugänglichkeit und geringen Verzug aus. Bei dynamischer Beanspruchung sind Stumpfnähte vorzuziehen (rechnerische Nahtdicke a = kleinere Blechdicke t), weil sie den Kraftfluss kaum umlenken; Kehlnähte am T-Stoß sollten als Doppelnaht ausgeführt werden. Für Kehlnähte nennt BN 10.050 eine maximale rechnerische Nahtdicke a_max = 0,7 · t_min und Anschlusswinkel von 60–90° bzw. 90–120° (darunter unter 59° bzw. darüber ab 121° Stumpf-/V-/HY-Naht); HS Wismar gibt als Mindestkehlnahtdicke min a_w = 3 mm (für t >= 3 mm) und eine Mindestnahtlänge von 30 mm bzw. 6 · a (Obergrenze für Direktanschluss bei Schweizer-FN: L < 150 · a) an. Zur Vermeidung von Rissen und Verzug dürfen Nahtanhäufungen und Nahtkreuzungen nicht entstehen; in kaltgeformten Bereichen einschließlich eines angrenzenden Abstands von 5 · t darf nur nach Normalglühen oder bei Einhaltung der Mindestbiegeverhältnisse r/t (z. B. r/t >= 3 bis t = 24 mm, >= 2 bis t = 12 mm, >= 1,5 bis t = 8 mm, >= 1 bis t = 4 mm) geschweißt werden. Schweißverzug (Querschrumpfung, Längsschrumpfung, Winkelverzug sowie Beulen bei dünnen Blechen unter etwa 4 mm) steigt ab 6 mm einseitig mehrlagig geschweißter Nähte sprunghaft an und wird durch symmetrische Nahtanordnung, minimale Nahtquerschnitte (unterbrochene Nähte sparen bis zu 75 % Schweißgut), Hohlprofile/Kastenträger, Schweißen von innen nach außen, Vorhalten/Vorspannen sowie anschließende spanende Bearbeitung von Funktionsflächen begrenzt. Geschlossene Hohlprofile erhalten Entlüftungsbohrungen (Ø 8 mm bei Stahl, Ø 6 mm bei Aluminium).",
+  "werte": [
+    {
+      "name": "Maximale Kehlnahtdicke a_max bezogen auf die kleinere Bauteildicke t_min",
+      "wert": 0.7,
+      "einheit": "× t_min"
+    },
+    {
+      "name": "Mindestkehlnahtdicke min a_w (offene Profile/Flacherzeugnisse, t >= 3 mm)",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestlänge einer tragenden Kehlnaht (min l_w, mit l_w >= 6 · a)",
+      "wert": 30,
+      "einheit": "mm"
+    },
+    {
+      "name": "Faktor Mindestkehlnahtlänge bezogen auf die Nahtdicke a (L > 6 · a)",
+      "wert": 6,
+      "einheit": "× a"
+    },
+    {
+      "name": "Obergrenze der rechnerischen Kehlnahtlänge bei Direktanschluss bezogen auf a (L < 150 · a)",
+      "wert": 150,
+      "einheit": "× a"
+    },
+    {
+      "name": "Günstiger Anschlusswinkelbereich für Kehlnähte (Bereich C: 60–90°, Bereich A: 90–120°)",
+      "bereich": [60, 120],
+      "einheit": "°"
+    },
+    {
+      "name": "Breite des an kaltgeformte Zonen angrenzenden kritischen Schweißbereichs (5 · t)",
+      "wert": 5,
+      "einheit": "× t"
+    },
+    {
+      "name": "Nahtdicke ab der einseitiges mehrlagiges Schweißen zu starkem Verzugssprung führt",
+      "wert": 6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Blechdicke unterhalb derer Schrumpfspannungen verstärkt zum Beulen führen",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Schweißgutersparnis durch unterbrochene statt durchgehender Nähte (geringe Auslastung)",
+      "wert": 75,
+      "einheit": "%"
+    },
+    {
+      "name": "Durchmesser Entlüftungsbohrung in geschlossenen Stahl-Hohlprofilen",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Durchmesser Entlüftungsbohrung in geschlossenen Aluminium-Hohlprofilen",
+      "wert": 6,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "Stahl",
+      "Edelstahl",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Schweißen",
+      "MAG-Schweißen",
+      "WIG-Schweißen",
+      "MIG-Schweißen"
+    ],
+    "feature": [
+      "Stumpfnaht",
+      "Kehlnaht",
+      "Doppelkehlnaht",
+      "T-Stoß",
+      "Eckstoß",
+      "Kastenträger",
+      "Hohlprofil"
+    ],
+    "groesse": [
+      "t >= 3 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://broetje-automation.de/wp-content/uploads/2023/12/BN10.050-Schweistechnische-Anweisung-Konstruktion.pdf",
+      "stelle": "Broetje-Automation Werksnorm BN 10.050 – Schweißtechnische Anweisung Konstruktion, Kap. 1.2–1.13 und 2.3",
+      "zitat": "Stumpfnähte sind vorzuziehen. Kehlnähte am T-Stoß als Doppelnaht ausführen. Krasse Querschnittssprünge sind zu vermeiden.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schweissnaht/schweissverbindung.php",
+      "stelle": "Schweizer-FN – Schweißnahtverbindungen, Abschnitte „Stumpfnaht“ und „Kehlnaht“",
+      "zitat": "Bei Stumpfnähten wird die rechnerische Schweißnahtdicke a meistens gleich der Bauteildicke t gesetzt. Die meistens vorhandene Nahtüberhöhung bleibt dabei unberücksichtigt.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://www.fries-gmbh.de/wissen/verzug-beim-schweissen/",
+      "stelle": "Fries GmbH – Verzug beim Schweißen: Ursachen und Gegenmaßnahmen",
+      "zitat": "Das erhitzte Material dehnt sich aus, wird dabei vom kalten Umfeld eingespannt und plastisch gestaucht. Beim Abkühlen schrumpft die Naht und zieht am Bauteil.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "http://www.peterknoedel.de/papers/2006_Konstruieren.pdf",
+      "stelle": "Dr.-Ing. Peter Knödel (DVS-SL Eslohe, 2006) – Schweißgerechtes Konstruieren an ausgewählten Beispielen, Kap. 3.6, S. 10",
+      "zitat": "Beim Schweißen entstehen Eigenspannungen, wenn sich die erhitzten Bereiche des Werkstoffes beim Abkühlen nicht ungehindert verformen können.",
+      "abgerufen": "2026-12-02"
+    },
+    {
+      "url": "https://baustatik-wiki.fiw.hs-wismar.de/mediawiki/index.php/Schwei%C3%9Fn%C3%A4hte_(%C3%9Cbersicht)",
+      "stelle": "Hochschule Wismar (Baustatik-Wiki) – Schweißnähte (Übersicht), Abschnitte „Allgemeine Regeln“ und „Kehlnaht“",
+      "zitat": "Im Bereich von 5 · t kaltverformter Bereiche darf nur geschweißt werden, wenn die kaltverformten Bereiche vor dem Schweißen normalisiert wurden oder die Verhältnisse r/t aus",
+      "abgerufen": "2026-12-02"
+    }
+  ],
+  "begruendung": "Schmelzschweißen bringt lokal konzentrierte Wärme ein: Das erhitzte Schweißgut wird vom kalten Grundwerkstoff an der freien Ausdehnung gehindert, plastisch gestaucht und zieht sich beim Abkühlen zusammen. Dadurch entstehen Eigenspannungen und Verzug (Quer-, Längs-, Winkelverzug sowie Beulen dünner Bleche). Da das Schweißgutvolumen einer Kehlnaht quadratisch mit der Nahtdicke a wächst, vervielfachen überdimensionierte Nähte oder Nahtanhäufungen die Wärmeeinbringung und Schrumpfkräfte. Stumpfnähte und versetzte bzw. symmetrische Nahtanordnungen halten den Kraftfluss stetig (geringe Kerbwirkung bei Ermüdung) und gleichen Schrumpfmomente aus.",
+  "ausnahmen": "Abweichungen und Grenzen: (1) Unterbrochene Kehlnähte sparen zwar Wärme und Schweißgut, dürfen aber bei Korrosionsgefährdung (Spaltkorrosion im Außenbereich oder Nassbetrieb) nicht eingesetzt werden; hier sind umlaufend dichte Nähte nötig. (2) Für dynamisch/ermüdend belastete Bauteile genügen Kehlnaht-Ausführungen nach der rechnerischen Traglast oft nicht – hier fordert die Praxis durchgeschweißte Stumpf- bzw. DHV-Nähte und vergrößerte Übergänge (statisch rechnen, dynamisch konstruieren). (3) Hochfeste Aluminiumlegierungen neigen in der Wärmeeinflusszone zu deutlicher Entfestigung und Heißrissen; Aluminium-Druckguss ist in der Regel nicht schweißbar (BN 10.050). (4) Angaben wie a_max = 0,7 · t_min und Anschlusswinkel aus BN 10.050 entstammen einer betrieblichen Werksnorm und ersetzen im bauaufsichtlichen Stahlbau nicht den rechnerischen Nachweis nach Eurocode 3.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kraftfluss_kerbwirkung_kerbfaktoren"
+    }
+  ]
+}

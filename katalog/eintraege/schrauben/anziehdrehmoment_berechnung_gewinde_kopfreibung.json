@@ -1,0 +1,84 @@
+{
+  "id": "anziehdrehmoment_berechnung_gewinde_kopfreibung",
+  "aussage": "Das Anziehdrehmoment MA zur Erzeugung der Montagevorspannkraft FM setzt sich nach VDI 2230 additiv aus dem Gewindemoment MG (Steigungsmoment plus Gewindereibungsmoment) und dem Kopf- bzw. Mutterreibungsmoment MR (bzw. MK) zusammen: MA = MG + MR. Für ein metrisches ISO-Gewinde mit Flankenwinkel α = 60° gilt für das Gewindemoment MG = FM · (d2 / 2) · tan(φ + ρ') ≈ FM · (d2 / 2) · (P / (π · d2) + 1,155 · μG) mit Flankendurchmesser d2, Steigung P, Steigungswinkel φ = arctan(P / (π · d2)), Reibungswinkel tan(ρ') = μG / cos(α / 2) = 1,155 · μG und Gewindereibungszahl μG. Das Kopf- bzw. Mutterreibungsmoment beträgt MR = μK · FM · D_Km / 2 mit Kopfreibungszahl μK und dem mittleren Reibdurchmesser der Auflagefläche D_Km = (d_w + D_Ki) / 2 (aus Außendurchmesser d_w der Auflagefläche und maßgebendem Innendurchmesser D_Ki = max(D_a, d_ha, d_h, d_a) von Mutterfase, Bauteilfase, Durchgangsbohrung bzw. Kopfauflage). Daraus folgt die Gesamtformel nach VDI 2230: MA = FM · (0,16 · P + 0,58 · d2 · μG + (D_Km / 2) · μK) (mit FM in N und P, d2, D_Km in mm ergibt sich MA in Nmm; für Nm durch 1000 teilen).",
+  "werte": [
+    {
+      "name": "Steigungsmoment-Beiwert (1 / (2 · π) gerundet in 0,16 · P)",
+      "wert": 0.16,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibungs-Beiwert (1 / (2 · cos(30°)) gerundet in 0,58 · d2 · μG)",
+      "wert": 0.58,
+      "einheit": ""
+    },
+    {
+      "name": "Flankenwinkel-Reibungsfaktor (1 / cos(30°))",
+      "wert": 1.155,
+      "einheit": ""
+    },
+    {
+      "name": "Flankenwinkel metrisches ISO-Gewinde",
+      "wert": 60,
+      "einheit": "°"
+    },
+    {
+      "name": "Reibungsverlust-Anteil am Anziehdrehmoment (Kopf- und Gewindereibung)",
+      "bereich": [80, 90],
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Schraubmontage",
+      "Auslegung"
+    ],
+    "feature": [
+      "Regelgewinde",
+      "Feingewinde",
+      "Schraubverbindung",
+      "Kopfauflage"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "8.8",
+      "10.9",
+      "12.9"
+    ]
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/04_Schraubenverbindungen_VDI_2230.pdf",
+      "stelle": "Kapitel 4.1 Anziehdrehmoment, Folien 64–65",
+      "zitat": "Das Anziehdrehmoment zur Erzeugung der (Montage-)Vorspannkraft",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube/schraubenverbindung.php",
+      "stelle": "Abschnitt Anziehdrehmoment / Anziehdrehmoment berechnen",
+      "zitat": "Um die Schraubenverbindung mit der zulässigen Vorspannkraft zu beanspruchen, ist die Schraube mit einem definierten Anziehdrehmoment anzuziehen.",
+      "abgerufen": "2026-12-04"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Seite TI-242, Abschnitt Anziehverfahren",
+      "zitat": "Zahlreiche Versuche sowie theoretische Betrachtungen haben gezeigt, dass 80 bis 90 % des Anziehdrehmomentes für die Überwindung der Reibung unter Kopf und im Gewinde notwendig sind.",
+      "abgerufen": "2026-12-04"
+    }
+  ],
+  "begruendung": "Das Gewinde wirkt mechanisch wie eine um den Flankendurchmesser d2 gewickelte schiefe Ebene mit Steigungswinkel φ und V-förmigen 60°-Flanken; die Keilwirkung des Flankenwinkels vergrößert die Normalkraft und damit den wirksamen Gewindereibwert um den Faktor 1 / cos(30°) ≈ 1,155 (bezogen auf den Radius d2 / 2 ≈ 0,58 · d2). Gleichzeitig bremst die Kreisringauflage unter dem Schraubenkopf oder der Mutter mit dem mittleren Reibhebelarm D_Km / 2. Rund 80 bis 90 % des Drehmoments werden so für Reibung aufgewendet.",
+  "ausnahmen": "Die Faktoren 0,16, 0,58 und 1,155 gelten für metrische ISO-Spitzgewinde mit 60° Flankenwinkel (bei anderen Flankenwinkeln wie Trapez- oder Whitworthgewinde ist cos(α/2) entsprechend anzupassen). Für das maximale zulässige Anziehdrehmoment zur Begrenzung der Schraubenspannung (90 % der Streckgrenze unter kombinierter Zug- und Torsionsbeanspruchung) ist mit der kleinsten anzunehmenden Reibungszahl zu rechnen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "leitet_ab",
+      "ziel": "reibwerte_gewinde_kopfauflage_anziehdrehmoment"
+    }
+  ]
+}

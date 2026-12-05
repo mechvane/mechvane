@@ -1,0 +1,219 @@
+{
+  "id": "oberflaechenbehandlung_eloxal_verzinken_bruenieren_passivieren",
+  "aussage": "Oberflächenbehandlungen beeinflussen Bauteilmaße und Passungen je nach Verfahren grundlegend unterschiedlich: (1) Eloxieren (anodisches Oxidieren von Aluminium) ist eine Umwandlungsschicht, die zu etwa 50 % nach außen wächst und zu 50 % ins Grundmaterial eindringt; Normal-Eloxal liegt bei 10–20 µm (FOT; TOSOMA: 5–25 µm, typisch 10–15 µm, Härte 150–300 HV), was ca. 5–10 µm Maßzuwachs pro Seite ergibt (bei 20 µm ca. 10 µm pro Seite), Harteloxal liegt bei 25–80 µm (FOT; TOSOMA: 25–150 µm, typisch 40–60 µm, Härte 400–600 HV) mit 15–30 µm Maßzuwachs pro Seite (bei 50 µm 25 µm pro Seite; Bohrungen werden enger, Außenmaße größer). (2) Verzinken von Stahl ist eine Auftragsschicht, die voll auf der Oberfläche aufbaut: Galvanisch Verzinken erzeugt 5–25 µm Schichtdicke (Härte ca. 70–150 HV, Temperaturbeständigkeit bis 200 °C), Bandverzinken 7–30 µm und Stück-/Feuerverzinken nach SN EN ISO 1461 typisch 50–150 µm (massive Stahlbauteile > 200 µm; Mindestwerte bei Materialdicke >= 3 mm: mittlere Schichtdicke >= 55 µm, örtlich >= 45 µm; Gewindeteile Ø <= 6 mm: mittel >= 25 µm / örtlich >= 20 µm, Ø > 6 mm: mittel >= 50 µm / örtlich >= 40 µm), wodurch bei Passungen und Gewinden ein Schichtvorhalt oder Nachbearbeiten nötig ist. (3) Brünieren von Stahl ist eine schwarze Eisenoxid-Konversionsschicht mit 0,5–2 µm Dicke (max. 2 µm Oxidationstiefe) und ändert Bauteilabmessungen und Toleranzen praktisch nicht (Korrosionsschutz nur mit Öl/Versiegelung). (4) Passivieren von Edelstahl (Cr > 10,5 %, C < 1,2 %) entfernt mittels Zitronen- oder Mineralsäure freies Fremdeisen nicht abtragend und bildet eine 2–5 nm bzw. ca. 10 nm dünne Chromoxidschicht (maßneutral); geht dem Passivieren jedoch ein chemisches Beizen zur Zunder-/Anlauffarbenentfernung voraus, entsteht ein Metallabtrag von i. d. R. bis ca. 2 µm (Abtragsbeizen bis ca. 8 µm).",
+  "werte": [
+    {
+      "name": "Schichtdicke Normal-Eloxal (FOT 10–20 / TOSOMA 5–25)",
+      "bereich": [5, 25],
+      "einheit": "µm"
+    },
+    {
+      "name": "Schichtdicke Hart-Eloxal (FOT 25–80 / TOSOMA 25–150)",
+      "bereich": [25, 150],
+      "einheit": "µm"
+    },
+    {
+      "name": "Anteil Eloxal-Wachstum nach außen",
+      "wert": 50,
+      "einheit": "%"
+    },
+    {
+      "name": "Maßänderung pro Seite Normal-Eloxal (TOSOMA)",
+      "bereich": [5, 10],
+      "einheit": "µm"
+    },
+    {
+      "name": "Maßänderung pro Seite Hart-Eloxal (TOSOMA)",
+      "bereich": [15, 30],
+      "einheit": "µm"
+    },
+    {
+      "name": "Härte Normal-Eloxal (TOSOMA)",
+      "bereich": [150, 300],
+      "einheit": "HV"
+    },
+    {
+      "name": "Härte Hart-Eloxal (TOSOMA)",
+      "bereich": [400, 600],
+      "einheit": "HV"
+    },
+    {
+      "name": "Schichtdicke Galvanisch Verzinken (Frühschütz)",
+      "bereich": [5, 25],
+      "einheit": "µm"
+    },
+    {
+      "name": "Härte Galvanisch Verzinken (Frühschütz)",
+      "bereich": [70, 150],
+      "einheit": "HV"
+    },
+    {
+      "name": "Max. Temperaturbeständigkeit Galvanisch Verzinken (Frühschütz)",
+      "wert": 200,
+      "einheit": "°C"
+    },
+    {
+      "name": "Schichtdicke Bandverzinken (Metaltec TK003)",
+      "bereich": [7, 30],
+      "einheit": "µm"
+    },
+    {
+      "name": "Schichtdicke Stück-/Feuerverzinken nach SN EN ISO 1461 (Metaltec TK003)",
+      "bereich": [50, 150],
+      "einheit": "µm"
+    },
+    {
+      "name": "Mindest-Zinkschichtdicke mittel Stückverzinken bei Materialdicke >= 3 mm",
+      "wert": 55,
+      "einheit": "µm"
+    },
+    {
+      "name": "Mindest-Zinkschichtdicke mittel Gewindeteile Ø > 6 mm (örtlich 40 µm)",
+      "wert": 50,
+      "einheit": "µm"
+    },
+    {
+      "name": "Schichtdicke / Oxidationstiefe Brünieren (Weerg 0,5–2 / Schirmer max. 2)",
+      "bereich": [0.5, 2],
+      "einheit": "µm"
+    },
+    {
+      "name": "Schichtdicke Passivschicht Edelstahl (Nanoanalytics 2–5 / POLIGRAT ca. 10)",
+      "bereich": [2, 10],
+      "einheit": "nm"
+    },
+    {
+      "name": "Metallabtrag beim chemischen Beizen von Edelstahl (Standard bis 2 / Abtragsbeizen bis 8)",
+      "bereich": [2, 8],
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Aluminium",
+      "EN AW-6060",
+      "EN AW-6082",
+      "EN AW-7075",
+      "Stahl",
+      "Kohlenstoffstahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Eloxieren",
+      "Harteloxieren",
+      "Galvanisch Verzinken",
+      "Feuerverzinken",
+      "Bruenieren",
+      "Passivieren",
+      "Beizen"
+    ],
+    "feature": [
+      "Passung",
+      "Bohrung",
+      "Welle",
+      "Gewinde",
+      "Dichtflaeche"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.fot.de/blog/verfahren-und-techniken/passivierung-eloxieren/wie-veraendert-eloxieren-die-abmessungen-eines-aluminiumbauteils/",
+      "stelle": "FOT Blog – Wie verändert Eloxieren die Abmessungen eines Aluminiumbauteils?, Abschnitt Wachstum & Schichtdicken",
+      "zitat": "Beim Eloxieren wächst die Eloxalschicht zu gleichen Teilen nach innen und nach außen: Rund 50 % der Schichtdicke entstehen durch Umwandlung des Aluminiumgrundwerkstoffs nach innen, die anderen 50 % bauen sich als Oxidschicht nach außen auf.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://tosoma.de/blog/eloxieren-aluminium-maschinenbau",
+      "stelle": "TOSOMA Blog – Eloxieren von Aluminium: Normal-Eloxal vs. Hart-Eloxal & Maßänderung",
+      "zitat": "Die Eloxalschicht wächst zu etwa 50 % nach außen und zu 50 % ins Material hinein. Bei einer Schichtdicke von 10 µm (Normal-Eloxal) vergrößert sich das Außenmaß pro Seite um ca. 5 µm.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://www.fruehschuetz-galvanik.de/verfahren/galvanisch-verzinken-mit-passivierung/",
+      "stelle": "Frühschütz Lohngalvanik – Galvanisch Verzinken mit Passivierung, Wirkprinzip & Technische Daten",
+      "zitat": "Das Stahlbauteil wird in einem zinkhaltigen Elektrolytbad als Kathode geschaltet. Durch Gleichstrom werden Zinkionen an der Oberfläche reduziert und scheiden sich als metallische Zinkschicht ab.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://zentral.amsuisse.ch/fileadmin/Suisse/AM_Suisse/Medien/web/pdf/metaltecsuisse/technik/merkblaetter/TK003_Merkblatt_Verzinken_d.pdf",
+      "stelle": "Metaltec Suisse – Merkblatt TK 003 Feuerverzinken und Duplex-Systeme, Abschnitt 2.1 und 4.5, S. 4 u. 8",
+      "zitat": "Während mittels Bandverzinken lediglich eine ... Schichtdicke von 7 bis 30 Mikrometer erreicht wird, werden beim ... Stückverzinken nach SN EN ISO 1461 Schichtdicken zwischen 50 ... und 150 Mikrometer, bei massiven Stahlbauteilen auch weit über ... 200 Mikrometer erreicht.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://schirmer-galvanik.de/bruenieren/",
+      "stelle": "Schirmer Galvanotechnik – Brünieren (Oxidationstiefe und Konversionsschicht)",
+      "zitat": "Der Fachmann spricht hier von einer Konversionsschicht, da sie als Substrat-Umwandlung weder die Abmessungen und Toleranzen des Bauteiles ändert noch sich von ihm trennen lässt bzw abblättern kann.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://www.weerg.com/de/lernen/brunierung-und-verzinkung",
+      "stelle": "Weerg – Brünierung und Verzinkung: Prinzipien und Anwendungen",
+      "zitat": "Die Brünierung ist ein kontrolliertes Oxidationsverfahren, das hauptsächlich kohlenstoffhaltige und legierte Stähle betrifft. Dabei entsteht eine dünne Eisenoxidschicht auf der Oberfläche. Obwohl diese Schicht sehr dünn ist (0,5–2 µm), verbessert sie die Optik und bietet einen gewissen Schutz vor Korrosion, insbesondere wenn sie mit schützenden Ölen behandelt wird.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://www.nanoanalytics.com/de/auftragsanalytik/beispiele/xps-analyse-von-passivierungsschichten-auf-edelstahloberflaechen.html",
+      "stelle": "Nanoanalytics – XPS-Analyse von Passivierungsschichten auf Edelstahloberflächen",
+      "zitat": "Edelstahl bildet durch Oxidation eine wenige Nanometer dicke Passivierungsschicht, die hauptsächlich aus Chromoxid (Cr₂O₃) besteht. Diese Chromoxid Schicht schützt das Metall vor weiterer Korrosion.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://www.edelstahl-rostfrei.de/fileadmin/user_upload/ISER/downloads/Vortrag_Boehme_Kaiserslautern_2012.pdf",
+      "stelle": "Dr. Olaf Böhme (POLIGRAT) / ISER – Chemische und elektrochemische Oberflächenbehandlung von Edelstahl, S. 4, 9, 15",
+      "zitat": "Passivschichten sind nichtmetallische, farblos transparente, oxidische und kristalline Schichten von etwa 10 nm Dicke.",
+      "abgerufen": "2026-12-01"
+    },
+    {
+      "url": "https://www.blessing.ch/de/verfahren/chemische-oberflaechenbehandlung/passivierungvonedelstahl",
+      "stelle": "Härterei Blessing AG – Passivierung von Edelstahl (Definition & Voraussetzungen)",
+      "zitat": "Unter Passivieren von Edelstahl versteht man die chemische Oxidation des Chroms und Nickels an dessen Oberfläche bei gleichzeitiger Entfernung von Fremdeisen oder Eisenmischkristallen.",
+      "abgerufen": "2026-12-01"
+    }
+  ],
+  "begruendung": "Bei engen Toleranzen (z. B. IT7-Passungen, Gewinden, Lagersitzen) entscheidet der Schichtaufbau-Mechanismus über das erforderliche Fertigungsvorhalt-Maß: Während reines Passivieren (nm-Bereich) und Brünieren (<= 2 µm Substrat-Umwandlung) maßneutral sind, trägt galvanisches Verzinken 5–25 µm und Feuerverzinken 50–150+ µm voll nach außen auf (zudem droht beim Feuerverzinken Verzug durch ~450 °C Zinkschmelze). Beim Eloxieren halbiert sich das Außenwachstum durch die 50:50-Umwandlung: 50 µm Harteloxal verengen einen Bohrungsdurchmesser bereits um ca. 50 µm (2 × 25 µm je Seite) und sprengen eine H7-Passung ohne Vorhalt.",
+  "ausnahmen": "Abweichungen zwischen den Quellen: (1) Eloxaldicken: FOT gibt für Normal-Eloxal 10–20 µm (ungefärbt 10–15, gefärbt 15–20 µm) und für Harteloxal 25–80 µm an, TOSOMA nennt 5–25 µm (Normal) bzw. 25–150 µm (Hart-Eloxal). (2) Legierungseinfluss beim Eloxieren: AlMgSi-Legierungen (EN AW-6060, 6061, 6082) und 7075 sind gut geeignet, Cu-haltige (EN AW-2024) nur eingeschränkt und Al-Guss mit hohem Si-Anteil (z. B. AlSi12) problematisch. (3) Passivschichtdicke bei Edelstahl: Nanoanalytics nennt ≥ 2–5 nm, Böhme/POLIGRAT etwa 10 nm; beim Passivieren selbst findet kein Abtrag statt, vorgeschaltetes Beizen trägt jedoch ca. 2 µm (Abtragsbeizen bis 8 µm) ab. (4) Brünieren eignet sich nicht für austenitische rostfreie Stähle oder Nichteisenmetalle und bietet ohne Beölung/Versiegelung keinen ausreichenden Korrosionsschutz.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "en_aw_6060_t6"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "en_aw_6082_t6"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "en_aw_7075_t6"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "1_4301"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "1_4404"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "s235jr"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "s355j2"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gewindetoleranzen_metrisch_6h_6g"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "aktivatoren_vorbehandlung_anaerobe_schraubensicherung"
+    }
+  ]
+}

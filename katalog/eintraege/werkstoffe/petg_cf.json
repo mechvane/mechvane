@@ -1,0 +1,171 @@
+{
+  "id": "petg_cf",
+  "aussage": "Carbonfaserverstärktes PETG (PETG-CF) für den FDM/FFF-3D-Druck steigert gegenüber unverstärktem PETG den Zug-E-Modul in XY-Richtung auf 2460–3350 MPa bei einer XY-Zugfestigkeit von 35–59 MPa (Z-Richtung 29 MPa bzw. 1340 MPa E-Modul) und verringert Schwindung sowie Stringing. Thermisch bleibt der Verbundwerkstoff jedoch durch die amorphe PETG-Matrix begrenzt (Tg 68 °C, HDT 1,8 MPa 68 °C, HDT 0,45 MPa 69–74 °C, Vicat 85 °C): Unter mechanischer Dauerlast nimmt die Kriechneigung bereits bei mäßig erhöhter Temperatur nahe Tg stark zu, und für den Druck ist eine gehärtete Düse (>= 0,6 mm bei Extrudr XPETG CF) erforderlich.",
+  "werte": [
+    {
+      "name": "Dichte",
+      "bereich": [
+        1.25,
+        1.29
+      ],
+      "einheit": "g/cm³"
+    },
+    {
+      "name": "Elastizitaetsmodul (XY-Druckrichtung)",
+      "bereich": [
+        2460,
+        3350
+      ],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Elastizitaetsmodul (Z-Druckrichtung, Bambu PETG-CF)",
+      "wert": 1340,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugfestigkeit Rm (XY-Druckrichtung)",
+      "bereich": [
+        35,
+        59
+      ],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugfestigkeit Rm (Z-Druckrichtung, Bambu PETG-CF)",
+      "wert": 29,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Bruchdehnung (XY-Druckrichtung)",
+      "bereich": [
+        9.4,
+        10.4
+      ],
+      "einheit": "%"
+    },
+    {
+      "name": "Bruchdehnung (Z-Druckrichtung, Bambu PETG-CF)",
+      "wert": 4.7,
+      "einheit": "%"
+    },
+    {
+      "name": "Biegemodul (XY-Druckrichtung, Bambu PETG-CF)",
+      "wert": 2910,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Biegemodul (Z-Druckrichtung, Bambu PETG-CF)",
+      "wert": 1560,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Biegefestigkeit (XY-Druckrichtung, Bambu PETG-CF)",
+      "wert": 70,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Biegefestigkeit (Z-Druckrichtung, Bambu PETG-CF)",
+      "wert": 48,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Waermeformbestaendigkeit HDT (0.45 MPa)",
+      "bereich": [
+        69,
+        74
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Waermeformbestaendigkeit HDT (1.8 MPa, Bambu PETG-CF)",
+      "wert": 68,
+      "einheit": "°C"
+    },
+    {
+      "name": "Vicat-Erweichungstemperatur",
+      "wert": 85,
+      "einheit": "°C"
+    },
+    {
+      "name": "Glasuebergangstemperatur Tg (Bambu PETG-CF)",
+      "wert": 68,
+      "einheit": "°C"
+    },
+    {
+      "name": "Schmelztemperatur (Bambu PETG-CF)",
+      "wert": 225,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "PETG-CF",
+      "XPETG CF",
+      "Bambu PETG-CF",
+      "Prusament PETG Carbon Fiber",
+      "Spectrum PETG CF"
+    ],
+    "verfahren": [
+      "FDM-Druck",
+      "FFF-Druck"
+    ],
+    "feature": [
+      "Halterung",
+      "Vorrichtung",
+      "Gehaeuse",
+      "Funktionsbauteil"
+    ],
+    "groesse": [
+      "alle"
+    ],
+    "festigkeitsklasse": [
+      "CF-verstaerkt",
+      "XY-Druckrichtung",
+      "Z-Druckrichtung"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Bambu_PETG-CF_Technical_Data_Sheet_V2.pdf",
+      "stelle": "Bambu Lab – Technical Data Sheet PETG-CF (V3.0), Physical & Mechanical Properties",
+      "zitat": "Bambu PETG-CF is a carbon fiber reinforced PETG that offers improved performance and appearance compared to traditional PETG. The specially formulated blend minimizes the risk of warping and nozzle sticking, while still providing a smooth and consistent print quality.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://filamentworld.de/fact-sheets/Extrudr_XPETG-CF_Datenblatt_DE.pdf",
+      "stelle": "Extrudr – Technisches Datenblatt XPETG CF, Abschnitt 1 Beschreibung & Abschnitt 3 Eigenschaften",
+      "zitat": "XPETG CF wurde für ein breites Spektrum an Anwendungen entwickelt, bei denen die Hauptanforderung ein gutes Gleichgewicht zwischen mechanischen und optischen Materialeigenschaften ist.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://spectrumfilaments.com/wp-content/uploads/2024/11/eng_tds_the_filament_petg_cf.pdf",
+      "stelle": "Spectrum Filaments – Technical Data Sheet The Filament PETG CF",
+      "zitat": "3% CF for durability and flexibility; optimized formula; beginner-friendly",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://prusament.com/materials/prusament-petg-carbon-fiber/",
+      "stelle": "Prusa Research – Prusament PETG Carbon Fiber (Characteristics)",
+      "zitat": "Compared to regular Prusament PETG, this material has better dimensional stability, better temperature resistance, higher modulus of elasticity, and is less prone to stringing. On the other hand, its hardness is lower compared to regular PETG.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.kern.de/de/kunststofflexikon/kriechen",
+      "stelle": "Kern GmbH – Kunststoff-Lexikon: Kriechen",
+      "zitat": "Kriechen ist die langsame plastische Verformung eines Werkstoffes unter gleich bleibender Last. Das Kriechverhalten ist meist auch temperaturabhängig. Das Zugkriechmodul ist eine Kennzahl für das Kriechen.",
+      "abgerufen": "2026-12-03"
+    }
+  ],
+  "begruendung": "Kurzgeschnittene Carbonfasern orientieren sich entlang des Extrusionsstrangs und erhöhen Steifigkeit (XY-E-Modul bis 3350 MPa) sowie Maßhaltigkeit im Druck deutlich, während die Festigkeit quer zu den Schichten (Z: 29 MPa Zugfestigkeit, 1340 MPa E-Modul) und die Wärmebeständigkeit weiterhin durch die amorphe PETG-Matrix bestimmt werden. Da thermoplastisches Kriechen stark temperaturabhängig ist und beim Annähern an die Glasübergangstemperatur (Tg = 68 °C) rasant zunimmt, bleibt die Kriechfestigkeit oberhalb von ca. 50–60 °C stark eingeschränkt.",
+  "ausnahmen": "Abweichungen zwischen den Quellen: (1) Festigkeit und E-Modul: Bambu PETG-CF (getempert/getrocknet bei 65 °C / 8 h) nennt 35 MPa XY-Zugfestigkeit und 2460 MPa E-Modul, Spectrum PETG CF (3 % CF) nennt 57,6 MPa Streckspannung (20,4 MPa Bruchspannung), Extrudr XPETG CF erreicht 59 MPa und 3350 MPa. (2) HDT (0,45 MPa): Extrudr 69 °C, Spectrum 70 °C, Bambu 74 °C (bei 1,8 MPa nur 68 °C). (3) Ein normierter Zug-Kriechmodul (ISO 899-1), die Querkontraktionszahl sowie Wärmeleitfähigkeit/Wärmeausdehnung wurden in den herangezogenen Filament-Datenblättern nicht veröffentlicht. (4) Abrasivität und geringere Zähigkeit: gegenüber reinem PETG spröder (Prusa Research), erfordert eine gehärtete Düse (>= 0,6 mm empfohlen) und ist bei Dauerlast oberhalb ca. 50 °C durch PA-CF oder PC/ASA zu ersetzen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "petg"
+    }
+  ]
+}

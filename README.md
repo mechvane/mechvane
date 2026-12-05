@@ -50,14 +50,14 @@ MCP server. SolidCraft stays unchanged as a dependency; Mechvane adds its own la
 ## Quick start
 
 Requirements: Python ≥ 3.11. Everything else comes with `mechvane setup`: it downloads the
-pinned `solidcraft-cli` (v0.52.0) from the
+pinned `solidcraft-cli` (v0.55.0) from the
 [SolidCraft release](https://github.com/tangency-labs/solidcraft/releases) for your platform
 (Linux x86_64/aarch64, Windows x64/arm64, macOS) and checks its SHA256. No build needed;
 rendering works headless too.
 
 ```sh
 pip install mechvane
-mechvane setup        # SolidCraft CLI, a download of about 240 MB, once
+mechvane setup        # SolidCraft CLI, a download of about 165 MB (macOS about 235 MB), once
 mechvane mcp          # MCP server for your agent (see below)
 ```
 

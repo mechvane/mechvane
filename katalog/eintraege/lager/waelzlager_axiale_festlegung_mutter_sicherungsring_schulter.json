@@ -1,0 +1,142 @@
+{
+  "id": "waelzlager_axiale_festlegung_mutter_sicherungsring_schulter",
+  "aussage": "Bei zylindrischen Lagersitzen reicht eine Übermaßpassung allein zur axialen Festlegung eines Wälzlagers nicht aus: Festlager müssen auf Welle und im Gehäuse formschlüssig oder kraftschlüssig gesichert werden (typisch auf einer Seite gegen eine Wellen- oder Gehäuseschulter, auf der Gegenseite durch Wellenmutter/Nutmutter, Sicherungsring, Druckscheibe, Lagerdeckel oder Distanzhülse). Wellenmuttern (z. B. KM/KML mit Sicherungsblech MB für M 10–200 mm / Größen 0–40, HM mit Sicherungsbügel MS für Tr 220–1120 mm, sowie nutfreie Sicherungsmuttern KMFE/KMK und Präzisionsmuttern KMT/KMTA/KMD mit max. Axialschlag 0,005 mm) nehmen hohe Axialkräfte auf und sichern mittels Sicherungsblech in einer Wellennut oder integriertem Klemm-/Stiftmechanismus. Sicherungsringe (Sprengringe) vereinfachen die Konstruktion bei geringem Bauraum, sind aber laut NTN weder für Präzisionsanwendungen noch für hohe Axialkräfte geeignet. Anlageschultern müssen an Welle und Gehäuse höher als der maximale Kantenradius des Lagers (h > rs_max) und mit Übergangsradien kleiner als der kleinste Lagerkantenradius (ra < rs_min) ausgeführt werden; für normale Betriebsbedingungen nennt NTN Passflächenrauheiten Ra <= 0,8 µm (kleine Lager auf Welle) bzw. 1,6 µm (Gehäuse kleine Lager / Welle mittel-groß) bis 3,2 µm (Gehäuse mittel-groß) sowie Rechtwinkligkeit der Anlagefläche in IT3.",
+  "werte": [
+    {
+      "name": "Maximaler Axialschlag Präzisions-Wellenmuttern KMT/KMTA/KMD (SKF)",
+      "wert": 0.005,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gewindedurchmesserbereich Wellenmuttern KM und KML (Größen 0–40, SKF)",
+      "bereich": [10, 200],
+      "einheit": "mm"
+    },
+    {
+      "name": "Gewindedurchmesserbereich Wellenmuttern KMK (Größen 0–20, SKF)",
+      "bereich": [10, 100],
+      "einheit": "mm"
+    },
+    {
+      "name": "Gewindedurchmesserbereich Wellenmuttern KMFE (Größen 4–40, SKF)",
+      "bereich": [20, 200],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maßgenauigkeit Lagersitz Welle / Gehäuse normale Bedingungen (NTN)",
+      "wert": "IT6 / IT7 (IT5)",
+      "einheit": ""
+    },
+    {
+      "name": "Rechtwinkligkeit Anlageschulter Welle und Gehäuse (NTN)",
+      "wert": "IT3",
+      "einheit": ""
+    },
+    {
+      "name": "Passflächenrauheit Ra Welle / Gehäuse kleine Lager (NTN)",
+      "bereich": [0.8, 1.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Passflächenrauheit Ra Welle / Gehäuse mittlere bis große Lager (NTN)",
+      "bereich": [1.6, 3.2],
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Gusseisen",
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Schleifen",
+      "Einstechen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Wellenmutter",
+      "Sicherungsring",
+      "Anlageschulter",
+      "Festlager",
+      "Loslager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.6 Bearing interfaces, S. 178 (Axial location of bearing rings)",
+      "zitat": "Typically, it is not sufficient to use an inter- [...] ference fit alone to axially locate a bearing [...] ring on a cylindrical seat",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.6 Bearing interfaces, S. 178 (Abutments and fillets)",
+      "zitat": "Shaft and housing fillet dimensions should [...] always be smaller than the bearing chamfer",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter 25 Lock nuts, S. 1090 (Anwendungsbereich Wellenmuttern)",
+      "zitat": "Lock nuts are used to locate bearings onto a shaft",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter 25 Lock nuts, S. 1096 (Table 2 & KMT/KMTA Axialschlag)",
+      "zitat": "Maximum axial run-out between the locating face and thread: 0,005 mm",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/gestaltung-lagerung/lagerbefestigung-umgebungskonstruktion/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Sicherung von Wälzlagern mit Maschinenbauelementen",
+      "zitat": "Wälzlager können mithilfe unterschiedlicher Maschinenbauelemente gesichert werden, dazu gehört beispielsweise die Verwendung von Sicherungsmuttern bzw. Sicherungsschrauben oder der Einsatz eines Sicherungsrings (Sprengrings).",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/gestaltung-lagerung/lagerbefestigung-umgebungskonstruktion/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Sicherung von Wälzlagern mit Maschinenbauelementen (Nachteile Sicherungsring)",
+      "zitat": "Wichtig ist zudem zu wissen, dass Sicherungsringe (Sprengringe) gewisse Nachteile aufweisen: Sie sind nicht für Präzisionsanwendungen und ebenso wenig für die Aufnahme hoher axialer Belastungen geeignet.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/gestaltung-lagerung/lagerbefestigung-umgebungskonstruktion/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Bedeutung der Lageranschlussmaße und Genauigkeit von Welle und Gehäuse",
+      "zitat": "Wichtig ist, dass die Höhe h der Anlage eines Lagerrings an Welle sowie Gehäuse (linke Seite der Abbildung) größer als der maximal zulässige Kantenradius des Lagers rs max (rechte Seite der Abbildung) ist.",
+      "abgerufen": "2026-11-29"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/gestaltung-lagerung/fest-loslagerung/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Definition Fest-/Loslager",
+      "zitat": "Das Lager, das eine axiale Bewegung der Welle in Relation zum Gehäuse unterbinden soll, nennt sich Festlager. Dafür muss das Lager mit geeigneten Maschinenbauelementen immer auf der Welle und im Gehäuse axial gesichert werden.",
+      "abgerufen": "2026-11-29"
+    }
+  ],
+  "begruendung": "Axiale Betriebs- und Montagekräfte sowie thermisch bedingtes Wandern können einen zylindrischen Presssitz überwinden. Eine Anlageschulter leitet Axialkräfte sicher in die Welle oder das Gehäuse ein, solange ihre Stirnfläche plan und rechtwinklig (IT3) am Lagerring anliegt und der Übergangsradius ra < rs_min ein Aufreiten auf der Kehlrundung verhindert. Auf der Gegenseite ermöglicht eine gegen Lösen gesicherte Wellenmutter hohe axiale Vorspann- und Haltekräfte, während ein Sicherungsring bei kompaktem Bauraum leichtere Axialkräfte über den Nutgrund überträgt (auf Kosten der Wellenkerbwirkung). Beim Loslager wird je nach Bauart mindestens ein Ring axial frei gelassen (oder bei N/NU-Zylinderrollenlagern im Lager verschoben), um Wärmedehnungen zwängungsfrei auszugleichen.",
+  "ausnahmen": "Ist aus Gründen der Wellenfestigkeit ein großer Kehlradius ra_max > rs_min erforderlich oder reicht die Schulterhöhe nicht aus, muss ein Zwischen-/Distanzring zwischen Lagerring und Schulter eingesetzt werden (SKF Fig. 21, NTN Abschnitt Lageranschlussmaße). Wellenmuttern mit integrierter Klemmung oder radialen Sicherungsstiften (KMFE, KMK, KMT, KMTA) dürfen nicht auf Wellen mit Passfeder- bzw. Längsnut im Gewinde eingesetzt werden, da das Sicherungselement in der Nut beschädigt würde. Bei Spannhülsen und Kegelbohrungen erfolgt die axiale Festlegung über Reibung bzw. Nutmutter auf dem Konus.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_schulter_uebergangsradius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "freistich_din509_form_f_waelzlagersitz"
+    }
+  ]
+}

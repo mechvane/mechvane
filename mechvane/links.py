@@ -31,9 +31,10 @@ def _base(name):
     return re.sub(r"#(\d+|\[[^\]]*\])$", "", name or "")
 
 
-def _occurrences(s):
+def _occurrences(s, comps=None):
     """{occurrence id: {id, name, component, parent, grounded, transform (world), local_transform}}"""
-    comps = s.cmd("component.list")["components"]
+    if comps is None:
+        comps = s.cmd("component.list")["components"]
     raw, first_of = {}, {}
     for c in comps:
         for o in c.get("occurrences", []):

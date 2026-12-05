@@ -11,6 +11,7 @@ from pathlib import Path
 import filecmp
 import shutil
 import tempfile
+import warnings
 
 from . import geometry as g
 from . import hole_tables
@@ -105,7 +106,14 @@ def _restore_backup(ws, doc, copies: dict) -> None:
                 pass
     # 3. Synchronize link geometry in the assembly session
     try:
-        doc.session.cmd("component.update_links")
+        _, blocked = links._update_component_links(doc.session)
+        for b in blocked:
+            name = b.get("name") or b.get("component")
+            warnings.warn(
+                f"rollback could not update {name} (kept old bodies): {b.get('error')}",
+                UserWarning,
+                stacklevel=2,
+            )
     except Exception:
         pass
 
@@ -1473,8 +1481,17 @@ def bolted_connection(
                 "file": str(file_path),
             })
 
-        # Reload modified component geometry in the assembly
-        s.cmd("component.update_links")
+        # Reload modified component geometry in the assembly; abort if a bolted part itself stayed on old bodies
+        _, blocked = links._update_component_links(s)
+        bolted_occs = {p["occurrence"] for p in parts_meta}
+        bolted_comps = {p["occurrence"]["component"] for p in all_penetrations[0]}
+        bolted_blocked = [
+            b for b in blocked
+            if (set(b.get("occurrences", ())) & bolted_occs) or b.get("component") in bolted_comps
+        ]
+        if bolted_blocked:
+            msgs = "; ".join(f"{b.get('name') or b.get('component')}: {b.get('error')}" for b in bolted_blocked)
+            raise SolidCraftError(f"component.update_links failed for bolted part(s): {msgs}")
 
         # Step 2: Ensure standard parts next to the assembly so project subfolders stay self-contained (#196)
         screw_path = _ensure_standard_part(ws, screw_norm, canon_size, length=screw_length, folder=asm_dir)

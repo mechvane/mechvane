@@ -104,8 +104,18 @@ def main(parts):
                     if factor not in runs:
                         runs[factor] = run_plugin(s, str(folder), factor)
                 runs = {p: runs[design_rules._get_cfg(p)["hole_edge_distance_factor"]] for p in PROFILES}
-                ref = {p: sorted((dict(c, face=c["location"]["face"]) for c in design_rules.check(s, p)["checks"]
-                                  if c["rule"] == "hole_edge_distance"), key=key) for p in PROFILES}
+                def _edge_findings(res):
+                    r = res["rules"]["hole_edge_distance"]
+                    src = r.get("source")
+                    out = []
+                    for c in r["findings"]:
+                        item = dict(c, rule="hole_edge_distance", face=c["location"]["face"])
+                        if src is not None and "source" not in item:
+                            item["source"] = src
+                        out.append(item)
+                    return sorted(out, key=key)
+
+                ref = {p: _edge_findings(design_rules.check(s, p, verbose=True)) for p in PROFILES}
             for profile in PROFILES:
                 got, ms = runs[profile]
                 exp = expected(part, profile)

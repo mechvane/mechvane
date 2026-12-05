@@ -1,0 +1,176 @@
+{
+  "id": "abs",
+  "aussage": "Acrylnitril-Butadien-Styrol (ABS) ist ein amorpher Thermoplast für den FDM/FFF-3D-Druck mit ausgewogener Festigkeit (XY-Zugfestigkeit 33,4–49 MPa, Z-Zugfestigkeit 29,7 MPa, XY-Zug-E-Modul 2246,6–2350 MPa) und hoher Wärmeformbeständigkeit (HDT/B 85–100 °C, HDT/A 80–98 °C, Tg 101 °C, Dauereinsatztemperatur bis 95 °C). Im Langzeitverhalten sinkt die Steifigkeit unter Dauerlast von 2300 MPa (Kurzzeit-Zug-E-Modul) auf 1500 MPa Zug-Kriechmodul (ISO 899-1 bei 0,5 % Dehnung nach 1000 h), weshalb vorgespannte oder dauerbelastete Bauteile auf Kriechdehnung auszulegen und wegen ausgeprägtem Warping (Schwindung ca. 0,4 %) im geschlossenen Bauraum zu drucken sind.",
+  "werte": [
+    {
+      "name": "Dichte",
+      "bereich": [
+        1.04,
+        1.12
+      ],
+      "einheit": "g/cm³"
+    },
+    {
+      "name": "Elastizitaetsmodul (XY-Druckrichtung)",
+      "bereich": [
+        2246.6,
+        2350
+      ],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Elastizitaetsmodul (Z-Druckrichtung)",
+      "wert": 2080.9,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zug-Kriechmodul (0,5% 1000h, ISO 899-1)",
+      "wert": 1500,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugfestigkeit Rm (XY-Druckrichtung)",
+      "bereich": [
+        33.4,
+        49
+      ],
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugfestigkeit Rm (Z-Druckrichtung)",
+      "wert": 29.7,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Streckspannung (ISO 527)",
+      "wert": 45,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Bruchdehnung (XY-Druckrichtung)",
+      "bereich": [
+        10,
+        17.9
+      ],
+      "einheit": "%"
+    },
+    {
+      "name": "Bruchdehnung (Z-Druckrichtung)",
+      "wert": 3.1,
+      "einheit": "%"
+    },
+    {
+      "name": "Waermeformbestaendigkeit HDT (0.45 MPa)",
+      "bereich": [
+        85,
+        100
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Waermeformbestaendigkeit HDT (1.8 MPa)",
+      "bereich": [
+        80,
+        98
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Vicat-Erweichungstemperatur",
+      "bereich": [
+        92,
+        104
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Glasuebergangstemperatur Tg",
+      "wert": 101,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauergebrauchstemperatur",
+      "wert": 95,
+      "einheit": "°C"
+    },
+    {
+      "name": "Min. Anwendungstemperatur",
+      "wert": -30,
+      "einheit": "°C"
+    },
+    {
+      "name": "Waermeleitfaehigkeit",
+      "wert": 0.17,
+      "einheit": "W/(m*K)"
+    },
+    {
+      "name": "Waermeausdehnungskoeffizient",
+      "wert": 95,
+      "einheit": "10^-6/K"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "ABS",
+      "Acrylnitril-Butadien-Styrol",
+      "PolyLite ABS",
+      "DuraPro ABS"
+    ],
+    "verfahren": [
+      "FDM-Druck",
+      "FFF-Druck",
+      "Spritzguss",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Gehaeuse",
+      "Halterung",
+      "Funktionsbauteil",
+      "Vorrichtung"
+    ],
+    "groesse": [
+      "alle"
+    ],
+    "festigkeitsklasse": [
+      "XY-Druckrichtung",
+      "Z-Druckrichtung"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://wiki.polymaker.com/polymaker-products/more-about-our-products/documents/technical-data-sheets/abs-asa/polylite-tm-abs",
+      "stelle": "Polymaker Wiki – Technical Data Sheet PolyLite ABS (Physical, Thermal and Mechanical Properties)",
+      "zitat": "PolyLite™ ABS is made with a specialty bulk-polymerized ABS resin, which has significantly lower volatile content compared to traditional ABS resins. It delivers excellent printing quality with minimal odor during printing.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://3d.nice-cdn.com/upload/file/durapro-abs-TDS-en.pdf",
+      "stelle": "Extrudr – Technical Data Sheet DuraPro ABS, Section 1 & Section 3 Properties",
+      "zitat": "DuraPro ABS is optimised for good layer adhesion, thermal stability, better flow properties and low warping.",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.kern.de/de/technisches-datenblatt/acrylnitril-butadien-styrol-abs?n=2110_1",
+      "stelle": "Kern GmbH – Technisches Datenblatt Acrylnitril/Butadien/Styrol (ABS, Nr. 2110)",
+      "zitat": "Zug-Kriechmodul (0,5% 1000h) ISO 899-1 1500 MPa",
+      "abgerufen": "2026-12-03"
+    },
+    {
+      "url": "https://www.kern.de/de/kunststofflexikon/kriechen",
+      "stelle": "Kern GmbH – Kunststoff-Lexikon: Kriechen",
+      "zitat": "Kriechen ist die langsame plastische Verformung eines Werkstoffes unter gleich bleibender Last. Das Kriechverhalten ist meist auch temperaturabhängig. Das Zugkriechmodul ist eine Kennzahl für das Kriechen.",
+      "abgerufen": "2026-12-03"
+    }
+  ],
+  "begruendung": "Durch den amorphen Aufbau aus Styrol-Acrylnitril-Matrix und Polybutadien-Kautschukphase verbindet ABS hohe Schlagzähigkeit bis -30 °C mit einer Wärmeformbeständigkeit deutlich über PLA und PETG. Gegenüber dem Kurzzeit-E-Modul (ca. 2300 MPa) fällt der Zug-Kriechmodul nach ISO 899-1 auf 1500 MPa nach 1000 h ab (ca. 35 % Steifigkeitsverlust bei Raumtemperatur) und sinkt bei Annäherung an die Glasübergangstemperatur (ca. 101 °C) weiter stark ab.",
+  "ausnahmen": "Abweichungen zwischen den Quellen: (1) Zugfestigkeit und Steifigkeit: PolyLite ABS erreicht 33,4 MPa in XY bzw. 29,7 MPa in Z (E-Modul 2246,6 bzw. 2080,9 MPa), Extrudr DuraPro ABS nennt 49 MPa und 2350 MPa (ASTM D638), Kern nennt für spritzgegossenes/extrudiertes ABS (Terluran GP22) 45 MPa Streckspannung und 2300 MPa Zug-E-Modul. (2) Wärmeformbeständigkeit HDT/B (0,45 MPa): DuraPro ABS 85 °C, Kern ABS 92 °C, PolyLite ABS 100 °C. (3) Vicat: DuraPro Vicat A 92 °C, Kern Vicat B 96 °C, PolyLite 104 °C. (4) Querkontraktionszahl wurde in den herangezogenen Datenblättern nicht beziffert. (5) Im FDM-Druck erfordert ABS einen geschlossenen Bauraum (Heizbett 90–110 °C) und Absaugung wegen Styrol-Emissionen; Z-Bruchdehnung fällt mit 3,1 % deutlich spröder aus als XY (10–17,9 %); im Außenbereich nicht UV-beständig (dort ASA vorziehen).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "asa"
+    }
+  ]
+}

@@ -860,8 +860,13 @@ def design_rule_checks(ws):
         {"command": "solid.cylinder", "params": {"diameter": 6, "height": 12, "base": [5, 15, -1], "operation": "cut", "name": "BadHole"}},
     ])
     r_fail = design_rules.check(doc_fail.session, profile="fdm_0.4")
+    fail_edge = r_fail["rules"]["hole_edge_distance"]
     ok("design rules: hole too close to edge fails hole_edge_distance",
-       r_fail["verdict"] == "fail" and r_fail["rules"]["hole_edge_distance"]["status"] == "fail",
+       r_fail["verdict"] == "fail" and fail_edge["status"] == "fail"
+       and "checks" not in r_fail
+       and bool(fail_edge.get("findings"))
+       and all("location" in f and "value" in f and "threshold" in f and "source" not in f for f in fail_edge["findings"])
+       and isinstance(fail_edge.get("source"), dict) and bool(fail_edge["source"].get("zitat")),
        str(r_fail["summary"]))
     ws.close("rule_fail")
 
@@ -899,7 +904,7 @@ def design_rule_checks(ws):
         {"command": "solid.cylinder", "params": {"radius": 4, "height": 12, "base": [0, 20, -1], "operation": "cut", "name": "Notch"}},
         {"command": "solid.cylinder", "params": {"diameter": 6, "height": 12, "base": [20, 30, -1], "operation": "cut", "name": "RealHole"}},
     ])
-    r_u = design_rules.check(doc_u.session, profile="fdm_0.4")
+    r_u = design_rules.check(doc_u.session, profile="fdm_0.4", verbose=True)
     u_findings = [f for rule in ("hole_edge_distance", "min_wall_thickness") for f in r_u["rules"][rule]["findings"]]
     u_texts = " ".join(str(f.get("message", f)) for f in u_findings)
     ok("design rules: rounded ends of open cut-outs (U-slot, edge notch) are no holes, a real hole still counts",
@@ -935,9 +940,49 @@ def design_rule_checks(ws):
     ])
     r_ok = design_rules.check(doc_ok.session, profile="fdm_0.4")
     ok("design rules: part meeting all rules passes",
-       r_ok["verdict"] == "ok" and all(r["status"] == "ok" for r in r_ok["rules"].values()),
+       r_ok["verdict"] == "ok" and all(r["status"] == "ok" for r in r_ok["rules"].values())
+       and r_ok["rules"]["hole_edge_distance"]["ok_count"] == 1
+       and r_ok["rules"]["min_wall_thickness"]["ok_count"] == 1
+       and all(r["findings"] == [] and "source" not in r for r in r_ok["rules"].values()),
        str(r_ok["summary"]))
     ws.close("rule_ok")
+
+    # 2b. #253: green flange with hub (14 ok checks) stays compact (< 3 KB), counts ok checks, and expands with verbose=True
+    doc_hub = ws.new(PART, "rule_flange_hub")
+    hub_cmds = [
+        {"command": "solid.cylinder", "params": {"diameter": 80, "height": 8, "base": [0, 0, 0], "name": "Flange"}},
+        {"command": "solid.cylinder", "params": {"diameter": 36, "height": 18, "base": [0, 0, 8], "operation": "join", "name": "Hub"}},
+        {"command": "solid.cylinder", "params": {"diameter": 16, "height": 28, "base": [0, 0, -1], "operation": "cut", "name": "Bore"}},
+    ]
+    for k in range(6):
+        ang = k * math.pi / 3.0
+        hub_cmds.append({"command": "solid.cylinder", "params": {
+            "diameter": 6, "height": 10,
+            "base": [round(29.0 * math.cos(ang), 4), round(29.0 * math.sin(ang), 4), -1],
+            "operation": "cut", "name": f"BoltHole_{k}",
+        }})
+    doc_hub.session.batch(hub_cmds)
+    orig_ws_hub = server.ws
+    server.ws = ws
+    try:
+        r_hub = server.check_design("rule_flange_hub", profile="fdm_0.4")
+        r_hub_v = server.check_design("rule_flange_hub", profile="fdm_0.4", verbose=True)
+    finally:
+        server.ws = orig_ws_hub
+    hub_bytes = len(json.dumps(r_hub, ensure_ascii=False).encode("utf-8"))
+    hub_pretty_bytes = len(json.dumps(r_hub, indent=2, ensure_ascii=False).encode("utf-8"))
+    hub_ok_total = sum(r["ok_count"] for r in r_hub["rules"].values())
+    hub_v_findings = sum(len(r["findings"]) for r in r_hub_v["rules"].values())
+    ok("design rules (#253): green flange with hub counts >= 14 ok checks and stays under 3 KB",
+       r_hub["verdict"] == "ok" and "checks" not in r_hub
+       and hub_ok_total >= 14
+       and all(r["findings"] == [] and "source" not in r for r in r_hub["rules"].values())
+       and hub_bytes < 3072 and hub_pretty_bytes < 3072
+       and hub_v_findings == hub_ok_total
+       and all("source" not in f for r in r_hub_v["rules"].values() for f in r["findings"])
+       and all("source" in r for r in r_hub_v["rules"].values() if r["findings"]),
+       f"bytes={hub_bytes} pretty={hub_pretty_bytes} ok={hub_ok_total} verbose={hub_v_findings}")
+    ws.close("rule_flange_hub")
 
     # 3. Overhang case: fail
     doc_oh = ws.new(PART, "rule_overhang")
@@ -1090,7 +1135,7 @@ def design_rule_checks(ws):
     r_cbe = design_rules.check(doc_cb_edge.session, profile="cnc_alu")
     ok("design rules: counterbored through hole 12 mm from the edge is neither too close (1.5 × Ø10) nor a short blind hole",
        r_cbe["rules"]["hole_edge_distance"]["status"] == "ok" and r_cbe["rules"]["thread_depth"]["status"] == "ok",
-       str([(c["rule"], c["message"]) for c in r_cbe["checks"] if c["status"] != "ok"]))
+       str([(r, f["message"]) for r, d in r_cbe["rules"].items() for f in d["findings"] if f["status"] != "ok"]))
     ws.close("rule_cbore_edge")
 
     # 9b. Thread depth follows the part's material (same table as bolted_connection)
@@ -1100,7 +1145,7 @@ def design_rule_checks(ws):
         {"command": "solid.hole", "params": {"position": [20, 20, 20], "direction": [0, 0, -1], "diameter": 5.0,
                                               "depth": 8.0, "thread": "M6x1", "name": "Tapped"}},
     ])
-    by_mat = {m: design_rules.check(doc_mat.session, material=m)["rules"]["thread_depth"] for m in (None, "steel", "alu", "brass")}
+    by_mat = {m: design_rules.check(doc_mat.session, material=m, verbose=True)["rules"]["thread_depth"] for m in (None, "steel", "alu", "brass")}
     ok("design rules: thread depth by material (8 mm M6: 1.5 d fails, steel 1.0 d ok, alu 2.0 d fails, brass marked unverified)",
        by_mat[None]["status"] == "fail" and by_mat["steel"]["status"] == "ok" and by_mat["alu"]["status"] == "fail"
        and "unverified" in by_mat["brass"]["findings"][0]["message"],
@@ -1139,7 +1184,7 @@ def design_rule_checks(ws):
                                                  "profiles": [{"point": [23, 20]}], "name": "Standoff"}},
     ])
     st_holes = query.find(doc_standoff, "holes")
-    r_st = design_rules.check(doc_standoff.session, profile="fdm_0.4")
+    r_st = design_rules.check(doc_standoff.session, profile="fdm_0.4", verbose=True)
     td_findings = r_st["rules"]["thread_depth"]["findings"]
     ok("design rules and query: standoff with bore has hole Ø2.5 and outer surface is not a hole",
        len(st_holes) == 1 and abs(st_holes[0]["diameter"] - 2.5) < 0.1
@@ -1192,8 +1237,11 @@ def design_rule_checks(ws):
         {"command": "solid.extrude", "params": {"sketch": "S1", "distance": 8, "operation": "join",
                                                  "profiles": [{"point": [23, 20]}], "name": "Standoff"}},
     ])
+    from mechvane.solidcraft import SolidCraftError
     orig_cmd = doc_err.session.cmd
     def mock_cmd(command, params=None):
+        if command == "inspect.classify_points":
+            raise SolidCraftError("unknown command `inspect.classify_points`")
         if command == "solid.sphere":
             raise RuntimeError("simulated probe failure")
         return orig_cmd(command, params)
@@ -1202,7 +1250,7 @@ def design_rule_checks(ws):
     with warnings.catch_warnings(record=True) as captured:
         warnings.simplefilter("always")
         err_holes = query.find(doc_err, "holes")
-        r_err = design_rules.check(doc_err.session, profile="fdm_0.4")
+        r_err = design_rules.check(doc_err.session, profile="fdm_0.4", verbose=True)
     doc_err.session.cmd = orig_cmd
 
     err_td = r_err["rules"]["thread_depth"]["findings"]
@@ -1229,11 +1277,43 @@ def design_rule_checks(ws):
             doc_redo.session.cmd("edit.undo", {})
             before_redo = doc_redo.session.tool("inspect_design", {})
 
+            # Default path (inspect.classify_points): redo stack and revision both stay unchanged
+            cls_calls = 0
             probe_cuts = 0
             orig_redo_cmd = doc_redo.session.cmd
 
+            def _count_classify(command, *args, _orig=orig_redo_cmd, **kwargs):
+                nonlocal cls_calls, probe_cuts
+                if command == "inspect.classify_points":
+                    cls_calls += 1
+                elif command == "solid.sphere":
+                    probe_cuts += 1
+                return _orig(command, *args, **kwargs)
+
+            doc_redo.session.cmd = _count_classify
+            try:
+                design_rules.check(doc_redo.session, profile="fdm_0.4")
+            finally:
+                doc_redo.session.cmd = orig_redo_cmd
+
+            after_cls_chk = doc_redo.session.tool("inspect_design", {})
+            ok(f"design rules: populated redo stack and revision survive check with classify_points ({part})",
+               cls_calls > 0 and probe_cuts == 0
+               and before_redo["redo"] >= 1
+               and after_cls_chk["revision"] == before_redo["revision"]
+               and after_cls_chk["undo"] == before_redo["undo"]
+               and after_cls_chk["redo"] == before_redo["redo"]
+               and after_cls_chk["timeline"] == before_redo["timeline"]
+               and after_cls_chk["marker"] == before_redo["marker"],
+               f"cls={cls_calls} probes={probe_cuts} rev={before_redo['revision']}->{after_cls_chk['revision']}")
+
+            # Fallback path (unknown command -> probe cuts): redo stack still survives (#227)
+            probe_cuts = 0
+
             def _count_probes(command, *args, _orig=orig_redo_cmd, **kwargs):
                 nonlocal probe_cuts
+                if command == "inspect.classify_points":
+                    raise SolidCraftError("unknown command `inspect.classify_points`")
                 if command == "solid.sphere":
                     probe_cuts += 1
                 return _orig(command, *args, **kwargs)
@@ -1263,7 +1343,7 @@ def design_rule_checks(ws):
 
 
 def finding_source_checks(ws):
-    """#120: findings of rules with a knowledge catalog entry carry its source, others carry none."""
+    """#120 & #253: rules with findings carry the catalog entry's source once per rule, others carry none."""
     entry_id = design_rules.RULE_SOURCES["horizontal_hole"]
     entry = katalog.get_entry(entry_id)
     q = entry["quellen"][0]
@@ -1273,25 +1353,33 @@ def finding_source_checks(ws):
         {"command": "solid.cylinder", "params": {"diameter": 10, "height": 20, "base": [20, -5, 20], "axis": [0, 1, 0], "operation": "cut", "name": "H"}},
     ])
     res = design_rules.check(doc, profile="fdm_0.4")
-    f_hh = res["rules"]["horizontal_hole"]["findings"]
-    src = f_hh[0].get("source") if f_hh else None
-    ok("finding source: a mapped rule's finding carries the catalog entry's source",
-       bool(f_hh) and isinstance(src, dict) and src["entry"] == entry_id and src["url"] == q["url"]
-       and src["stelle"] == q["stelle"] and src["titel"] == entry["aussage"], str(src))
+    hh_rule = res["rules"]["horizontal_hole"]
+    f_hh = hh_rule["findings"]
+    src = hh_rule.get("source")
+    ok("finding source: a mapped rule with findings carries the catalog entry's source once on the rule",
+       bool(f_hh) and "source" not in f_hh[0] and isinstance(src, dict)
+       and src["entry"] == entry_id and src["url"] == q["url"]
+       and src["stelle"] == q["stelle"] and src["titel"] == entry["aussage"], str(hh_rule))
     # verbatim from the catalog file itself
     path = next(Path(__file__).resolve().parents[2].glob(f"katalog/eintraege/*/{entry_id}.json"))
     raw = json.loads(path.read_text(encoding="utf-8"))
     ok("finding source: the quote is exactly the text in the catalog file",
        bool(src) and src["zitat"] == raw["quellen"][0]["zitat"], str(src and src["zitat"]))
-    wall = res["rules"]["min_wall_thickness"]["findings"]
+    res_v = design_rules.check(doc, profile="fdm_0.4", verbose=True)
+    wall_rule = res_v["rules"]["min_wall_thickness"]
+    wall = wall_rule["findings"]
     wall_eid = design_rules.RULE_SOURCES.get("min_wall_thickness")
-    wall_src = wall[0].get("source") if wall else None
+    wall_src = wall_rule.get("source")
     new_rules = ("min_wall_thickness", "hole_edge_distance", "thread_depth", "printability", "countersink_clearance")
-    ok("finding source: #123 rules are mapped and min_wall_thickness findings carry catalog source",
+    ok("finding source: #123 rules are mapped and min_wall_thickness carries catalog source once when verbose",
        all(r in design_rules.RULE_SOURCES for r in new_rules)
-       and bool(wall) and isinstance(wall_src, dict) and wall_src.get("entry") == wall_eid
+       and res["rules"]["min_wall_thickness"]["findings"] == []
+       and res["rules"]["min_wall_thickness"]["ok_count"] >= 1
+       and "source" not in res["rules"]["min_wall_thickness"]
+       and bool(wall) and all("source" not in f for f in wall)
+       and isinstance(wall_src, dict) and wall_src.get("entry") == wall_eid
        and wall_src.get("zitat") == katalog.get_entry(wall_eid)["quellen"][0]["zitat"],
-       str(wall[:1]))
+       str(wall_rule))
     ok("finding source: every mapped rule resolves to a catalog entry with a verbatim source",
        set(design_rules.rule_sources()) == set(design_rules.RULE_SOURCES)
        and all(
@@ -1305,21 +1393,23 @@ def finding_source_checks(ws):
     orig = design_rules.rule_sources
     design_rules.rule_sources = lambda: {k: v for k, v in orig().items() if k != "min_wall_thickness"}
     try:
-        unmapped_wall = design_rules.check(doc, profile="fdm_0.4")["rules"]["min_wall_thickness"]["findings"]
+        unmapped_rule = design_rules.check(doc, profile="fdm_0.4", verbose=True)["rules"]["min_wall_thickness"]
     finally:
         design_rules.rule_sources = orig
-    ok("finding source: an unmapped rule's findings have no source field",
-       bool(unmapped_wall) and all("source" not in f for f in unmapped_wall), str(unmapped_wall[:1]))
+    ok("finding source: an unmapped rule has no source field on the rule or its findings",
+       bool(unmapped_rule["findings"]) and "source" not in unmapped_rule
+       and all("source" not in f for f in unmapped_rule["findings"]), str(unmapped_rule))
     # a pip install has no katalog/ folder: the rule's own link must stay, as an object with only the url (review 2026-11-16)
     orig = design_rules.rule_sources
     design_rules.rule_sources = lambda: {}
     try:
-        nocat = design_rules.check(doc, profile="fdm_0.4")["rules"]["horizontal_hole"]["findings"]
+        nocat_rule = design_rules.check(doc, profile="fdm_0.4")["rules"]["horizontal_hole"]
     finally:
         design_rules.rule_sources = orig
-    s0 = nocat[0].get("source") if nocat else None
+    s0 = nocat_rule.get("source")
     ok("finding source: without the catalog a rule's own link stays as {url} instead of vanishing",
-       bool(nocat) and isinstance(s0, dict) and s0.get("url", "").startswith("http") and "zitat" not in s0, str(s0))
+       bool(nocat_rule["findings"]) and isinstance(s0, dict)
+       and s0.get("url", "").startswith("http") and "zitat" not in s0, str(s0))
     ws.close("p_src_hh")
 
 
@@ -1337,8 +1427,10 @@ def verfahrensregeln_checks(ws):
        and len(f_hh) == 1 and ("teardrop" in f_hh[0]["message"] or "support" in f_hh[0]["message"]),
        str(r_hh_trig["rules"]["horizontal_hole"]))
     ok("verfahrensregeln / fdm: horizontal hole finding contains source",
-       bool(f_hh[0].get("source")) and "hubs.com" in f_hh[0]["source"]["url"],
-       str(f_hh[0]))
+       isinstance(r_hh_trig["rules"]["horizontal_hole"].get("source"), dict)
+       and "hubs.com" in r_hh_trig["rules"]["horizontal_hole"]["source"]["url"]
+       and "source" not in f_hh[0],
+       str(r_hh_trig["rules"]["horizontal_hole"]))
     r_hh_cnc = design_rules.check(p_hh_trig.session, profile="cnc_alu")
     ok("verfahrensregeln / cnc: horizontal hole does not trigger in cnc_alu profile",
        r_hh_cnc["rules"]["horizontal_hole"]["status"] == "ok"
@@ -1369,8 +1461,11 @@ def verfahrensregeln_checks(ws):
        and len(f_hsi) == 1 and "6.7" in f_hsi[0]["message"],
        str(r_hsi_trig["rules"]["heat_set_insert"]))
     ok("verfahrensregeln / fdm: heat-set insert finding contains source",
-       bool(f_hsi[0].get("source")) and ("ruthex" in f_hsi[0]["source"]["url"] or "cnckitchen" in f_hsi[0]["source"]["url"]),
-       str(f_hsi[0]))
+       isinstance(r_hsi_trig["rules"]["heat_set_insert"].get("source"), dict)
+       and ("ruthex" in r_hsi_trig["rules"]["heat_set_insert"]["source"]["url"]
+            or "cnckitchen" in r_hsi_trig["rules"]["heat_set_insert"]["source"]["url"])
+       and "source" not in f_hsi[0],
+       str(r_hsi_trig["rules"]["heat_set_insert"]))
 
     p_hsi_pass = ws.new(PART, "p_vr_hsi_pass")
     p_hsi_pass.session.batch([
@@ -1452,8 +1547,10 @@ def verfahrensregeln_checks(ws):
        and len(f_pcr_inner) >= 1 and any("1.00" in f["message"] for f in f_pcr_inner),  # the R1 corner among the sharp ones, in the kernel's order
        str(r_pcr_inner["rules"]["pocket_corner_radius"]))
     ok("verfahrensregeln / cnc: pocket corner radius finding contains source",
-       bool(f_pcr_inner[0].get("source")) and "hubs.com" in f_pcr_inner[0]["source"]["url"],
-       str(f_pcr_inner[0]))
+       isinstance(r_pcr_inner["rules"]["pocket_corner_radius"].get("source"), dict)
+       and "hubs.com" in r_pcr_inner["rules"]["pocket_corner_radius"]["source"]["url"]
+       and "source" not in f_pcr_inner[0],
+       str(r_pcr_inner["rules"]["pocket_corner_radius"]))
 
     p_pcr_pass = ws.new(PART, "p_vr_pcr_pass")
     p_pcr_pass.session.batch([
@@ -1486,8 +1583,10 @@ def verfahrensregeln_checks(ws):
        and len(f_hdr) == 1 and "10" in f_hdr[0]["message"],
        str(r_hdr_trig["rules"]["hole_depth_ratio"]))
     ok("verfahrensregeln / cnc: hole depth ratio finding contains source",
-       bool(f_hdr[0].get("source")) and "hubs.com" in f_hdr[0]["source"]["url"],
-       str(f_hdr[0]))
+       isinstance(r_hdr_trig["rules"]["hole_depth_ratio"].get("source"), dict)
+       and "hubs.com" in r_hdr_trig["rules"]["hole_depth_ratio"]["source"]["url"]
+       and "source" not in f_hdr[0],
+       str(r_hdr_trig["rules"]["hole_depth_ratio"]))
 
     p_hdr_pass = ws.new(PART, "p_vr_hdr_pass")
     p_hdr_pass.session.batch([
@@ -1520,8 +1619,10 @@ def verfahrensregeln_checks(ws):
        and len(f_uc) >= 1 and "undercut" in f_uc[0]["message"].lower(),
        str(r_uc_trig["rules"]["undercut"]))
     ok("verfahrensregeln / cnc: undercut finding contains source",
-       bool(f_uc[0].get("source")) and "hubs.com" in f_uc[0]["source"]["url"],
-       str(f_uc[0]))
+       isinstance(r_uc_trig["rules"]["undercut"].get("source"), dict)
+       and "hubs.com" in r_uc_trig["rules"]["undercut"]["source"]["url"]
+       and "source" not in f_uc[0],
+       str(r_uc_trig["rules"]["undercut"]))
 
     p_uc_pass = ws.new(PART, "p_vr_uc_pass")
     p_uc_pass.session.batch([
@@ -2730,6 +2831,119 @@ def concentric_hole_checks(ws):
        bool(c_new) and abs(c_new[0]["origin"][0]) < 1e-5 and abs(c_new[0]["origin"][1]) < 1e-5, str(c_new[:1]))
     ws.close(doc.name)
 
+    # #246: projected curve id comes from sketch.project's reply (created.curves), not session.engine_version
+    # (in connect mode engine_version is the CLI's version, which can differ from the connected app's version)
+    class _StubSession:
+        def __init__(self, version, curves, fail_checkpoint=False, fail_cancel=False):
+            self.engine_version = version
+            self._curves = curves
+            self._fail_checkpoint = fail_checkpoint
+            self._fail_cancel = fail_cancel
+            self.projected = False
+            self.restored = False
+            self.cancelled = False
+
+        def cmd(self, command, params=None):
+            if command == "document.inspect":
+                return {"bodies": [{"name": "Cyl"}], "timeline": [{"name": "Cyl"}]}
+            if command == "model.faces":
+                return {"faces": [{"name": "F1:top", "plane_normal": [0.0, 0.0, 1.0], "point": [0.0, 0.0, 10.0]}]}
+            if command == "model.edges":
+                return {"edges": [{"name": "F1:side|F1:top", "start": [10.0, 0.0, 10.0],
+                                   "end": [10.0, 0.0, 10.0], "mid": [-10.0, 0.0, 10.0],
+                                   "length": 2.0 * math.pi * 10.0}]}
+            if command == "edit.checkpoint":
+                if self._fail_checkpoint:
+                    raise RuntimeError("checkpoints unavailable")
+                return {"checkpoint": 7}
+            if command == "sketch.create":
+                return {"sketch": 2}
+            if command == "sketch.project":
+                self.projected = True
+                return {"created": {"curves": list(self._curves)}}
+            if command == "sketch.cancel":
+                if self._fail_cancel:
+                    raise RuntimeError("cancel failed")
+                self.cancelled = True
+                return {"cancelled": True}
+            if command == "edit.restore_checkpoint":
+                if (params or {}).get("checkpoint") == 7 and not (params or {}).get("forget"):
+                    self.restored = True
+                return {"checkpoint": 7, "restored": True}
+            raise AssertionError(f"unexpected command: {command}")
+
+    class _StubDoc:
+        def __init__(self, session):
+            self.session = session
+
+    # Session reports 0.43 (CLI) while sketch.project returns created.curves: ["c1"] (newer app)
+    stub_old_cli = _StubSession((0, 43, 0), ["c1"])
+    cmds_c1 = centred_hole_commands(_StubDoc(stub_old_cli), {
+        "centre": True, "position": [4, 2, 10], "direction": [0, 0, -1], "diameter": 6, "depth": 5})
+    conc_c1 = next((c["params"]["a"] for c in cmds_c1 if c["command"] == "sketch.constraint.concentric"), None)
+    ok("design intent (#246): version 0.43 session with sketch.project curves=['c1'] uses c1 and restores checkpoint",
+       conc_c1 == "c1" and stub_old_cli.projected and stub_old_cli.restored,
+       f"a={conc_c1!r}, projected={stub_old_cli.projected}, restored={stub_old_cli.restored}")
+
+    # Reverse mismatch: session reports 0.52 while sketch.project returns created.curves: ["a1", "a2"]
+    stub_new_cli = _StubSession((0, 52, 0), ["a1", "a2"])
+    cmds_a1 = centred_hole_commands(_StubDoc(stub_new_cli), {
+        "centre": True, "position": [4, 2, 10], "direction": [0, 0, -1], "diameter": 6, "depth": 5})
+    conc_a1 = next((c["params"]["a"] for c in cmds_a1 if c["command"] == "sketch.constraint.concentric"), None)
+    ok("design intent (#246): version 0.52 session with sketch.project curves=['a1', 'a2'] uses a1 and restores checkpoint",
+       conc_a1 == "a1" and stub_new_cli.projected and stub_new_cli.restored,
+       f"a={conc_a1!r}, projected={stub_new_cli.projected}, restored={stub_new_cli.restored}")
+
+    # Cleanup fallback: if edit.checkpoint fails and sketch.cancel succeeds, probe cleans up and succeeds;
+    # if both edit.checkpoint and sketch.cancel fail, the error is surfaced instead of leaving a sketch silently open
+    stub_cancel_ok = _StubSession((0, 43, 0), ["c1"], fail_checkpoint=True)
+    cmds_cancel = centred_hole_commands(_StubDoc(stub_cancel_ok), {
+        "centre": True, "position": [4, 2, 10], "direction": [0, 0, -1], "diameter": 6, "depth": 5})
+    conc_cancel = next((c["params"]["a"] for c in cmds_cancel if c["command"] == "sketch.constraint.concentric"), None)
+    ok("design intent (#246): without checkpoint, sketch.cancel cleans up the probe sketch",
+       conc_cancel == "c1" and stub_cancel_ok.cancelled and not stub_cancel_ok.restored,
+       f"a={conc_cancel!r}, cancelled={stub_cancel_ok.cancelled}")
+
+    stub_cancel_fail = _StubSession((0, 43, 0), ["c1"], fail_checkpoint=True, fail_cancel=True)
+    cancel_err = None
+    try:
+        centred_hole_commands(_StubDoc(stub_cancel_fail), {
+            "centre": True, "position": [4, 2, 10], "direction": [0, 0, -1], "diameter": 6, "depth": 5})
+    except RuntimeError as e:
+        cancel_err = str(e)
+    ok("design intent (#246): failing both edit.checkpoint and sketch.cancel raises instead of leaving an open sketch silently",
+       cancel_err is not None and "cancel" in cancel_err.lower() and "open sketch" in cancel_err.lower(),
+       f"err={cancel_err!r}")
+
+    # End-to-end on a real SolidCraft session with engine_version flipped across 0.47
+    doc = ws.new(PART, "intent_connect_ver")
+    s = doc.session
+    s.cmd("solid.cylinder", {"base": [15, -7, 0], "diameter": 40, "height": 10, "operation": "new", "body_name": "Cyl"})
+    orig_ver = getattr(s, "engine_version", None)
+    s.engine_version = (0, 43, 0) if (orig_ver is None or orig_ver >= (0, 47, 0)) else (0, 52, 0)
+    try:
+        insp_before = s.cmd("document.inspect")
+        cmds_live = centred_hole_commands(doc, {"centre": True, "position": [25, -2, 10], "direction": [0, 0, -1],
+                                                "diameter": 6, "depth": 5})
+        insp_after = s.cmd("document.inspect")
+        clean_probe = (insp_after.get("undo") == insp_before.get("undo")
+                       and insp_after.get("active_sketch") is None
+                       and len(insp_after.get("timeline", [])) == len(insp_before.get("timeline", [])))
+        run_err = None
+        try:
+            modeling.run_commands(doc, cmds_live)
+        except Exception as e:
+            run_err = str(e)
+        cyls = [f["cylinder"] for f in s.tool("body_topology", {"body": "Cyl"})["faces"] if f.get("cylinder")]
+        holes = [c for c in cyls if abs(c["radius"] - 3.0) < 1e-4]
+        ok("design intent (#246): centred hole works on real session even when engine_version mismatches",
+           clean_probe and run_err is None and bool(holes)
+           and abs(holes[0]["origin"][0] - 15) < 1e-5 and abs(holes[0]["origin"][1] - (-7)) < 1e-5,
+           f"clean_probe={clean_probe}, run_err={run_err}, holes={holes[:1]}")
+    finally:
+        s.engine_version = orig_ver
+        ws.close(doc.name)
+
 
 def profile_choice_checks(ws):
     """query.sketches lists each sketch's profiles, and one profile index extrudes only it."""
@@ -3568,7 +3782,10 @@ def mcp_server(tmp):
            and "Bracket:1 (fest, bracket.solidcraft)" in mb.get("text", ""),
            f"{ins} {mb}")
         err6, cd = call("check_design", {"document": "bracket", "profile": "fdm_0.4"})
-        ok("mcp: check_design reports verdict", not err6 and cd.get("verdict") == "ok", str(cd)[:300])
+        ok("mcp: check_design reports verdict",
+           not err6 and cd.get("verdict") == "ok" and "checks" not in cd
+           and len(json.dumps(cd, ensure_ascii=False).encode("utf-8")) < 3072,
+           str(cd)[:300])
         err_f, f_res = call("find", {"document": "bracket", "what": "faces", "where": {"type": "plane", "normal": [0, 0, 1]}})
         ok("mcp: find returns top face", not err_f and len(f_res.get("items", [])) == 1 and f_res["items"][0]["pick"][2] == 4, str(f_res)[:300])
         err_eip, eip_res = call("edit_in_place", {"assembly": "unit", "occurrence": "Bracket:1", "point": [10, 5, 2]})
@@ -3743,6 +3960,323 @@ def katalog_installed_layout_checks():
         ok("katalog: an installed layout finds its entries in mechvane/katalog_data",
            mod.DEFAULT_CATALOG_DIR == pkg / "katalog_data" / "eintraege" and len(mod.load(validate_entries=False)) == len(katalog.load(validate_entries=False)),
            str(mod.DEFAULT_CATALOG_DIR))
+
+
+def themen_checks():
+    """ADR 0005 (#267): topic dossiers, derived maturity, gap reports, weekly cap, next questions, MCP tools."""
+    import copy, datetime as dt, re, subprocess as sp, tomllib, warnings
+    from mechvane import themen
+    root = Path(__file__).resolve().parents[2]
+
+    def entry(eid, urls, werte=True, bez=None):
+        return {"id": eid, "aussage": f"Aussage {eid}", "werte": [{"name": "x", "wert": 1, "einheit": "mm"}] if werte else [],
+                "quellen": [{"url": u} for u in urls], "beziehungen": bez or []}
+
+    base = {"id": "schnapp_test", "titel": "Schnappverbindungen aus Kunststoff", "bereich": "konstruktion", "angelegt": "2026-12-04",
+            "herkunft": "luecke", "verdrahtet_in": [], "siehe_auch": [],
+            "leitfragen": [{"id": "f1", "frage": "Zulässige Dehnung beim Fügen je Kunststoff", "art": "wert", "status": "beantwortet",
+                            "eintraege": ["e_dehnung"]},
+                           {"id": "f2", "frage": "Auslegung des Schnapphakens als Biegebalken", "art": "berechnung", "status": "offen",
+                            "eintraege": []}]}
+    themen.validate(base, ["e_dehnung"])
+    bad = []
+    for label, mutate in [("missing key", lambda d: d.pop("siehe_auch")),
+                          ("stored maturity", lambda d: d.__setitem__("reifegrad", "kennwerte")),
+                          ("answered without entry", lambda d: d["leitfragen"][1].__setitem__("status", "beantwortet")),
+                          ("unknown entry", lambda d: d["leitfragen"][0]["eintraege"].append("gibt_es_nicht")),
+                          ("no source without note", lambda d: d["leitfragen"][1].__setitem__("status", "keine_quelle")),
+                          ("file path in a question", lambda d: d["leitfragen"][1].__setitem__("frage", "Haken in /root/projekte/gehaeuse.sc auslegen")),
+                          ("document name", lambda d: d.__setitem__("titel", "Deckel aus kunde_x.solidcraft")),
+                          ("question id twice", lambda d: d["leitfragen"][1].__setitem__("id", "f1")),
+                          ("bad herkunft", lambda d: d.__setitem__("herkunft", "gemini")),
+                          ("context key", lambda d: d.__setitem__("kontext", "Gehäuse Kunde X")),
+                          ("gap links", lambda d: d.__setitem__("luecken", ["l-20261204-abcdef"])),
+                          ("gap id in a question", lambda d: d["leitfragen"][1].__setitem__("frage", "Siehe Meldung l-20261204-abcdef zum Haken")),
+                          ("unknown question key", lambda d: d["leitfragen"][1].__setitem__("quelle", "irgendwo"))]:
+        d = copy.deepcopy(base)
+        mutate(d)
+        try:
+            themen.validate(d, ["e_dehnung"])
+            bad.append(label)
+        except ValueError:
+            pass
+    ok("themen: a valid dossier passes; missing keys, stored maturity, empty answers, unknown entries, paths and document names are refused",
+       not bad, bad)
+
+    # derived maturity, one level at a time
+    e1 = entry("e_dehnung", ["https://www.basf.com/a"])
+    d0 = copy.deepcopy(base); d0["leitfragen"][0].update(status="offen", eintraege=[])
+    d1 = copy.deepcopy(base); d1["leitfragen"][0]["eintraege"] = ["e_regel"]
+    r = [themen.reifegrad(d0, [e1])["stufe"], themen.reifegrad(d1, [entry("e_regel", ["https://a.org"], werte=False)])["stufe"],
+         themen.reifegrad(base, [e1])["stufe"]]
+    zweit = entry("e_dehnung_zweitquelle", ["https://www.covestro.com/b"], bez=[{"typ": "leitet_ab", "ziel": "e_dehnung"}])
+    same_domain = entry("e_dehnung_zweitquelle", ["https://basf.com/c"], bez=[{"typ": "leitet_ab", "ziel": "e_dehnung"}])
+    r += [themen.reifegrad(base, [e1, zweit])["stufe"], themen.reifegrad(base, [entry("e_dehnung", ["https://a.org/1", "https://b.org/2"])])["stufe"],
+          themen.reifegrad(base, [e1, same_domain])["stufe"]]
+    wiki = entry("e_dehnung", ["https://de.wikipedia.org/a", "https://en.wikipedia.org/b"])
+    shop = entry("e_dehnung", ["https://www.bossard.com/a", "https://shop.bossard.com/b"])
+    uk = entry("e_dehnung", ["https://www.tu.ac.uk/a", "https://other.ac.uk/b"])
+    r_sites = [themen.reifegrad(base, [x])["stufe"] for x in (wiki, shop, uk)]
+    ok("themen: two language versions or subdomains of one site are one source; two universities under ac.uk are two (Opus PR #270)",
+       r_sites == [2, 2, 3], r_sites)
+    rules = {**copy.deepcopy(base), "leitfragen": [{"id": "f1", "frage": "Regel für Rippen an Schnapphaken", "art": "regel",
+                                                     "status": "beantwortet", "eintraege": ["e_regel"]}]}
+    r_rules = [themen.reifegrad(rules, [entry("e_regel", ["https://a.org"], werte=False)])["stufe"],
+               themen.reifegrad(rules, [entry("e_regel", ["https://a.org", "https://b.org"], werte=False)])["stufe"]]
+    ok("themen: a dossier with rules only needs a second source for its rules to reach level 3 (Neon PR #270)",
+       r_rules == [2, 3], r_rules)
+    note_none = copy.deepcopy(base); note_none["leitfragen"][1].update(status="keine_quelle", notiz=None)
+    try:
+        themen.validate(note_none, ["e_dehnung"]); note_ok = False
+    except ValueError:
+        note_ok = True
+    ok("themen: keine_quelle with notiz null is refused", note_ok)
+    wired = copy.deepcopy(base); wired["verdrahtet_in"] = ["check_design:snap_fit"]
+    r.append(themen.reifegrad(wired, [e1, zweit])["stufe"])
+    ok("themen: maturity is derived: 0 nothing linked, 1 an entry, 2 values for every value question, 3 second source "
+       "(other entry from another domain or two domains), not from the same domain, 4 wired",
+       r == [0, 1, 2, 3, 3, 2, 4], r)
+
+    # matching
+    dossiers = [base, {**copy.deepcopy(base), "id": "kleben_test", "titel": "Klebeverbindungen Spaltmaße",
+                       "leitfragen": [{"id": "f1", "frage": "Welche Klebspaltdicke gilt für Epoxid", "art": "wert", "status": "offen", "eintraege": []}]}]
+    k = themen.kandidaten("Wie weit darf ein Schnapphaken aus Kunststoff beim Fügen gedehnt werden?", dossiers)
+    ok("themen: a question about snap hooks finds the snap dossier, not the bonding one",
+       [x["id"] for x in k] == ["schnapp_test"], k)
+    hits = themen.katalog_treffer("Mindesteinschraubtiefe einer Schraube in Aluminium", katalog.load(validate_entries=False))
+    ok("themen: catalog hits for a screw question name a real thread-engagement entry",
+       any("einschraub" in h["id"] for h in hits), [h["id"] for h in hits])
+
+    # gap reports, demand, a broken line
+    with tempfile.TemporaryDirectory() as td:
+        now = dt.datetime(2026, 12, 4, 15, 0, tzinfo=dt.timezone.utc)
+        themen.melden("Zulässige Dehnung für Schnapphaken aus PA6?", kontext="Gehäuse Kunde X", thema="schnapp_test", folder=Path(td), now=now)
+        themen.melden("Schnapphaken Rückhaltekraft berechnen?", thema="schnapp_test", folder=Path(td), now=now - dt.timedelta(days=40))
+        with open(Path(td) / themen.LUECKEN_FILE, "a", encoding="utf-8") as fp:
+            fp.write("{kaputt\nnull\n[1]\n")
+        themen.melden("Schnapphaken verworfen, war doch Thema Kleben?", thema="schnapp_test", status="verworfen", folder=Path(td), now=now)
+        rec = themen.melden("Klebspalt für Epoxid auf Aluminium?", folder=Path(td), now=now)
+        ms = themen.luecken(Path(td))
+        ok("themen: gap reports append as lines, broken and non-object lines are skipped, demand counts the last 30 days and not discarded ones",
+           len(ms) == 4 and rec["status"] == "neu" and ms[0]["status"] == "dossier" and ms[0]["kontext"] == "Gehäuse Kunde X"
+           and themen.nachfrage("schnapp_test", ms, now) == 1 and rec["id"].startswith("l-20261204-"), ms)
+        refused = []
+        for args in [("kurz",), ("Eine ausreichend lange Frage?", None, None, "", "Böses Thema")]:
+            try:
+                themen.melden(*args, folder=Path(td))
+                refused.append(args[0])
+            except ValueError:
+                pass
+        ok("themen: a too short question and a topic id with spaces or umlauts are refused", not refused, refused)
+
+    # quota week and cap
+    fri = dt.datetime(2026, 12, 4, 11, 0, tzinfo=dt.timezone.utc)
+    ok("themen: the quota week starts Friday 12:00 UTC",
+       themen.woche_start(fri) == dt.datetime(2026, 11, 27, 12, tzinfo=dt.timezone.utc)
+       and themen.woche_start(fri + dt.timedelta(hours=2)) == dt.datetime(2026, 12, 4, 12, tzinfo=dt.timezone.utc)
+       and themen.woche_start(dt.datetime(2026, 12, 10, 9, tzinfo=dt.timezone.utc)) == dt.datetime(2026, 12, 4, 12, tzinfo=dt.timezone.utc))
+    with tempfile.TemporaryDirectory() as td:
+        g = ["git", "-C", td, "-c", "user.name=t", "-c", "user.email=t@t"]
+        sp.run(["git", "init", "-q", td], check=True)
+        (Path(td) / "katalog" / "themen").mkdir(parents=True)
+        for name in ("a", "b"):
+            (Path(td) / "katalog" / "themen" / f"{name}.json").write_text("{}")
+        for name in ("buch", "weg"):  # wave imports (#269); "ρ" checks the UTF-8 decoding of git show (Neon PR #273)
+            (Path(td) / "katalog" / "themen" / f"{name}.json").write_text('{"herkunft": "gliederung", "titel": "ρ"}', encoding="utf-8")
+        (Path(td) / "katalog" / "themen" / "alt.json").write_text("{}")
+        old = {**os.environ, "GIT_AUTHOR_DATE": "2020-01-01T10:00:00Z", "GIT_COMMITTER_DATE": "2020-01-01T10:00:00Z"}
+        sp.run(g + ["add", "katalog/themen/alt.json"], check=True)
+        sp.run(g + ["commit", "-qm", "old"], check=True, env=old)  # before this quota week: not counted
+        sp.run(g + ["add", "."], check=True)
+        sp.run(g + ["commit", "-qm", "x"], check=True)
+        (Path(td) / "katalog" / "themen" / "c.json").write_text("{}")
+        (Path(td) / "katalog" / "themen" / "d.json").write_text("{}")
+        (Path(td) / "katalog" / "themen" / "buch2.json").write_text('{"herkunft": "gliederung"}')  # untracked wave import
+        # the checkout differs from HEAD: buch is a normal topic there, weg is deleted (unreadable: counts)
+        (Path(td) / "katalog" / "themen" / "buch.json").write_text('{"herkunft": "nutzer"}')
+        (Path(td) / "katalog" / "themen" / "weg.json").unlink()
+        sp.run(g + ["add", "katalog/themen/d.json"], check=True)  # staged, not committed (Neon PR #270)
+        cap = themen.deckel(Path(td))
+        cap_ref = themen.deckel(Path(td), ref="HEAD")
+        with tempfile.TemporaryDirectory() as plain:
+            outside = themen.deckel(Path(plain))
+    ok("themen: the cap counts dossiers added this week (not an old commit), committed, staged or untracked, not the textbook-outline "
+       "imports (herkunft gliederung); with a ref only its history; outside git there is no cap",
+       cap["neu"] == ["a", "b", "buch", "c", "d", "weg"] and cap["frei"] == 0 and cap_ref["neu"] == ["a", "b"]
+       and outside["frei"] is None,
+       (cap, cap_ref, outside))
+
+    # next questions: demand first, then maturity, one question per dossier per round
+    a = {**copy.deepcopy(base), "id": "aa", "angelegt": "2026-12-01", "leitfragen": [
+        {"id": f"f{i}", "frage": f"Offene Frage Nummer {i} zum Thema", "art": "regel", "status": "offen", "eintraege": []} for i in range(3)]}
+    b = {**copy.deepcopy(a), "id": "bb", "angelegt": "2026-11-01"}
+    now = dt.datetime(2026, 12, 4, tzinfo=dt.timezone.utc)
+    picks = themen.naechste(4, [a, b], [], [{"thema": "aa", "zeit": "2026-12-03T10:00:00Z"}], now)
+    ok("themen: next questions put the topic with demand first and alternate between dossiers",
+       [(p["dossier"], p["leitfrage"]) for p in picks] == [("aa", "f0"), ("bb", "f0"), ("aa", "f1"), ("bb", "f1")], picks)
+
+    # checks before a commit
+    with tempfile.TemporaryDirectory() as td:
+        tdir = Path(td) / "themen"
+        tdir.mkdir()
+        real = katalog.load(validate_entries=False)[0]["id"]
+        good = copy.deepcopy(base); good["leitfragen"][0]["eintraege"] = [real]
+        (tdir / "schnapp_test.json").write_text(json.dumps(good), encoding="utf-8")
+        wrong = copy.deepcopy(good); wrong["id"] = "anders"
+        (tdir / "falscher_name.json").write_text(json.dumps(wrong), encoding="utf-8")
+        p_good = themen.pruefen([tdir / "schnapp_test.json"], run_sources=False)
+        p_bad = themen.pruefen([tdir / "falscher_name.json"], run_sources=False)
+        (tdir / "liste.json").write_text("[]")
+        cwd = os.getcwd()
+        os.chdir(tdir)
+        try:
+            p_rel = themen.pruefen([Path("falscher_name.json"), Path("liste.json")], run_sources=False)
+        finally:
+            os.chdir(cwd)
+        ok("themen: pruefen treats a relative name inside themen/ as a dossier and reports a JSON list instead of crashing",
+           len(p_rel) == 2 and "differs" in p_rel[0] and "not a JSON object" in p_rel[1], p_rel)
+        cli = sp.run([sys.executable, "-m", "mechvane.themen", "pruefen", "--ohne-quellen", str(tdir / "schnapp_test.json")],
+                     capture_output=True, text=True, cwd=root)
+    ok("themen: pruefen passes a good dossier, refuses a file name that differs from the id; the command line says ok",
+       p_good == [] and p_bad and "differs" in p_bad[0] and cli.returncode == 0 and cli.stdout.strip().endswith("ok"), (p_good, p_bad, cli.stdout, cli.stderr))
+
+    # a public dossier may only link public entries; the weekly cap in pruefen; the gate's checks for new entries
+    with tempfile.TemporaryDirectory() as td:
+        priv = Path(td) / "privat"; priv.mkdir()
+        tdir = Path(td) / "themen"; tdir.mkdir()
+        pe = copy.deepcopy(katalog.load(validate_entries=False, include_private=False)[0]); pe["id"] = "privat_test_eintrag"
+        (priv / "privat_test_eintrag.json").write_text(json.dumps(pe), encoding="utf-8")
+        d = copy.deepcopy(base); d["leitfragen"][0]["eintraege"] = ["privat_test_eintrag"]
+        (tdir / "schnapp_test.json").write_text(json.dumps(d), encoding="utf-8")
+        old_extra, old_dir, old_cap = os.environ.get(katalog.EXTRA_ENV), themen.DEFAULT_THEMEN_DIR, themen.deckel
+        os.environ[katalog.EXTRA_ENV] = str(priv)
+        try:
+            themen.DEFAULT_THEMEN_DIR = tdir
+            themen.deckel = lambda *a, **k: {"neu": ["a", "b", "c", "schnapp_test"], "frei": 0, "deckel": 3}
+            pub = themen.pruefen([tdir / "schnapp_test.json"], run_sources=False)
+            d["leitfragen"][0]["eintraege"] = [katalog.load(validate_entries=False, include_private=False)[0]["id"]]
+            (tdir / "schnapp_test.json").write_text(json.dumps(d), encoding="utf-8")
+            capped = themen.pruefen([tdir / "schnapp_test.json"], run_sources=False)
+            allowed = themen.pruefen([tdir / "schnapp_test.json"], run_sources=False, deckel_ausnahme=True)
+            (tdir / "schnapp_test.json").write_text(json.dumps(dict(d, _privat=False)), encoding="utf-8")
+            marker = themen.pruefen([tdir / "schnapp_test.json"], run_sources=False, deckel_ausnahme=True)
+        finally:
+            themen.DEFAULT_THEMEN_DIR, themen.deckel = old_dir, old_cap
+            if old_extra is None:
+                os.environ.pop(katalog.EXTRA_ENV, None)
+            else:
+                os.environ[katalog.EXTRA_ENV] = old_extra
+    ok("themen: pruefen refuses a public dossier linking a private entry, and a fourth new dossier of the week unless the user allowed it",
+       any("unknown entries" in x for x in pub) and len(capped) == 1 and "weekly cap" in capped[0] and allowed == [], (pub, capped, allowed))
+    ok("themen: pruefen refuses the in-memory marker _privat in a dossier file", any("_privat" in x for x in marker), marker)
+    # the queue picks from origin/main, not from the (unpulled) checkout (PR after #271)
+    import subprocess as _sp
+    with tempfile.TemporaryDirectory() as td:
+        r = Path(td) / "repo"
+        (r / "katalog" / "themen").mkdir(parents=True)
+        (r / "katalog" / "eintraege" / "x").mkdir(parents=True)
+        dd = {"id": "ref_test", "titel": "Ref-Test", "bereich": "x", "angelegt": "2026-12-04", "herkunft": "nutzer",
+              "verdrahtet_in": [], "siehe_auch": [],
+              "leitfragen": [{"id": "f1", "frage": "Eine offene Frage zum Ref-Test", "art": "wert", "status": "offen", "eintraege": []}]}
+        (r / "katalog" / "themen" / "ref_test.json").write_text(json.dumps(dd), encoding="utf-8")
+        (r / "katalog" / "eintraege" / "x" / "leer.txt").write_text("", encoding="utf-8")
+        g = ["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@t"]
+        _sp.run(g[:3] + ["init", "-q"], check=True)
+        _sp.run(g + ["add", "-A"], check=True)
+        _sp.run(g + ["commit", "-qm", "x"], check=True)
+        (r / "katalog" / "themen" / "ref_test.json").write_text("kaputt", encoding="utf-8")  # the checkout differs
+        snap = Path(td) / "snap"
+        good = themen._snapshot(r, "HEAD", snap)
+        picks = themen.naechste(3, themen.load(snap / "katalog" / "themen", include_private=False), [], [])
+        bad = themen._snapshot(r, "gibt_es_nicht", Path(td) / "snap2")
+        bad = bad or themen._snapshot(r, "--output=x", Path(td) / "snap3") or themen._snapshot(r, "", Path(td) / "snap4")
+        (r / "katalog" / "eintraege" / "x" / "e.json").write_text("{}", encoding="utf-8")  # only in the checkout
+        import contextlib, io as _io
+        old_root, buf = themen.REPO_ROOT, _io.StringIO()
+        try:
+            themen.REPO_ROOT = r
+            with contextlib.redirect_stdout(buf):
+                rc_cli = themen.main(["naechste", "--json", "--ref", "HEAD"])
+            with contextlib.redirect_stderr(_io.StringIO()):
+                rc_bad = [themen.main(["naechste", "--ref=" + x]) for x in ("gibt_es_nicht", "", "--output=x")]
+        finally:
+            themen.REPO_ROOT = old_root
+        cli = [p["leitfrage"] for p in json.loads(buf.getvalue())] if rc_cli == 0 else None
+    ok("themen: naechste --ref reads dossiers from the git ref, not from the checkout; an unknown ref is refused",
+       good and [p["leitfrage"] for p in picks] == ["f1"] and not bad and cli == ["f1"] and rc_bad == [2, 2, 2],
+       (good, picks, bad, cli, rc_bad))
+    if _private_tool("gate.py"):
+        real = katalog.load(validate_entries=False, include_private=False)[0]
+        area = next(root.glob(f"katalog/eintraege/*/{real['id']}.json")).parent
+        made = []
+        try:
+            cases = {}
+            for eid, quote, url in (("zz_themen_test_kurz", "zu kurz", "https://example.org/datenblatt"),
+                                    ("zz_themen_test_offline", "Ein ausreichend langes Zitat aus einer Quelle, die nicht erreichbar ist.",
+                                     "http://127.0.0.1:9/datenblatt.pdf")):
+                e = copy.deepcopy(real); e.update(id=eid, pruefstatus="offen")
+                e["quellen"] = [{**e["quellen"][0], "url": url, "zitat": quote}]
+                f = area / f"{eid}.json"; f.write_text(json.dumps(e, ensure_ascii=False), encoding="utf-8"); made.append(f)
+                cases[eid] = themen.pruefen([f], run_sources=True)
+            dup = copy.deepcopy(real); dup["pruefstatus"] = "offen"
+            f = area / "zz_themen_test_dup.json"; f.write_text(json.dumps(dup, ensure_ascii=False), encoding="utf-8"); made.append(f)
+            cases["dup"] = themen.pruefen([f], run_sources=False)
+        finally:
+            for f in made:
+                f.unlink(missing_ok=True)
+        ok("themen: pruefen runs the gate's checks: a short quote, an unreachable source and a file whose id differs are refused",
+           all(cases.values()) and "kurz" in " ".join(cases["zz_themen_test_kurz"])
+           and "erreichbar" in " ".join(cases["zz_themen_test_offline"]), cases)
+
+    # every dossier in the repo is valid and links only to existing entries
+    ids = [e["id"] for e in katalog.load(validate_entries=False)]
+    failures = []
+    for d in themen.load(include_private=False):
+        try:
+            themen.validate(d, ids)
+        except ValueError as e:
+            failures.append(str(e))
+    ok("themen: every dossier in katalog/themen validates and links to existing entries", not failures, failures)
+
+    # packaging, export, MCP
+    meta = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["setuptools"]
+    ok("themen: the wheel ships the dossiers next to the entries, gap reports are not exported",
+       "themen/*.json" in meta["package-data"]["mechvane.katalog_data"]
+       and themen.DEFAULT_THEMEN_DIR == katalog.DEFAULT_CATALOG_DIR.parent / "themen"
+       and (not (root / "tools" / "export_public.sh").is_file()
+            or re.search(r"(?m)^\s+luecken$", (root / "tools" / "export_public.sh").read_text(encoding="utf-8"))))
+    with tempfile.TemporaryDirectory() as td:
+        old_env, old_cap = os.environ.get(themen.LUECKEN_ENV), themen.deckel
+        os.environ[themen.LUECKEN_ENV] = td
+        try:
+            themen.deckel = lambda *a, **k: {"neu": ["x", "y", "z"], "frei": 0, "deckel": 3}
+            full = server.knowledge_gap("Wie weit darf ein Schnapphaken aus Kunststoff beim Fügen gedehnt werden?",
+                                        ["zulässige Dehnung %"], material="PA6", context="Projekt Y", topic="ganz_neues_thema")
+            themen.deckel = lambda *a, **k: {"neu": [], "frei": 3, "deckel": 3}
+            free = server.knowledge_gap("Mindesteinschraubtiefe einer Schraube in Aluminium?", topic="einschraubtiefe_neu")
+            lines = themen.luecken(Path(td))
+        finally:
+            themen.deckel = old_cap
+            if old_env is None:
+                os.environ.pop(themen.LUECKEN_ENV, None)
+            else:
+                os.environ[themen.LUECKEN_ENV] = old_env
+        listing = server.knowledge_topic()
+        with tempfile.TemporaryDirectory() as td2:
+            half = copy.deepcopy(base); del half["leitfragen"][0]["eintraege"]
+            (Path(td2) / "schnapp_test.json").write_text(json.dumps(half), encoding="utf-8")
+            with warnings.catch_warnings(record=True) as w:
+                warnings.simplefilter("always")
+                lenient = themen.load(Path(td2), strict=False)
+        ok("themen: the tools skip a half-written dossier with a warning instead of crashing (Opus re-review PR #270)",
+           lenient == [] and any("skipped" in str(x.message) for x in w), [str(x.message) for x in w])
+        missing = server.knowledge_topic("gibt_es_nicht")
+    ok("themen: knowledge_gap writes the private report, holds a new topic when the cap is full, returns catalog hits but never the context",
+       full["status"] == "wartet" and "cap" in full["note"] and free["status"] == "dossier"
+       and any("einschraub" in h["id"] for h in free["catalog"]) and len(lines) == 2
+       and lines[0]["kontext"] == "Projekt Y" and lines[0]["geltungsbereich"] == {"werkstoff": ["PA6"]}
+       and "Projekt Y" not in json.dumps(full, ensure_ascii=False), (full, free))
+    ok("themen: knowledge_topic lists dossiers and names an unknown one", "dossiers" in listing and "error" in missing, missing)
 
 
 def katalog_checks():
@@ -3994,7 +4528,7 @@ def praxistest_3_fixes_checks(ws):
         "diameter": 22, "height": 24, "base": [0, -2, 35],
         "axis": [0, 1, 0], "operation": "cut", "name": "Lagerbohrung"
     })
-    res_horiz = design_rules.check(p_horiz.session, profile="fdm_0.4")
+    res_horiz = design_rules.check(p_horiz.session, profile="fdm_0.4", verbose=True)
     wall_findings = res_horiz["rules"]["min_wall_thickness"]["findings"]
     neg_wall = [f for f in wall_findings if f["value"] < 0]
 
@@ -4010,7 +4544,7 @@ def praxistest_3_fixes_checks(ws):
         {"command": "solid.box", "params": {"length": 50, "width": 24, "height": 40, "corner": [-25, -12, 14], "operation": "join", "name": "Turm"}},
         {"command": "solid.hole", "params": {"position": [-32, -20, 14], "direction": [0, 0, -1], "diameter": 6.6, "depth": 14, "name": "Bohrung_M6"}},
     ])
-    res_step = design_rules.check(p_step.session, profile="fdm_0.4")
+    res_step = design_rules.check(p_step.session, profile="fdm_0.4", verbose=True)
     edge_step = res_step["rules"]["hole_edge_distance"]
     step_findings = [f for f in edge_step["findings"] if "F2:-x" in f.get("message", "")]
 
@@ -4102,8 +4636,107 @@ def praxistest_5_fixes_checks(ws):
                                              [100, 0, 50, 110, 10, 60, 105, 5, 55])),
        str(m))
     engine_version = getattr(asm.session, "engine_version", None)
+    # #246: measure and _occurrence_midpoints detect world vs part coordinates at runtime even when
+    # engine_version (CLI in connect mode) disagrees with the connected app's version
+    asm.session.engine_version = (0, 43, 0) if (engine_version is None or engine_version >= (0, 50, 0)) else (0, 52, 0)
+    server.ws = ws
+    try:
+        m_mismatch = server.measure("p5_measure_asm")["bodies"][0]
+        mids_mismatch = modeling._occurrence_midpoints(asm.session, links._occurrences(asm.session))
+    finally:
+        asm.session.engine_version = engine_version
+        server.ws = orig_server_ws
+    mid_vals = list(mids_mismatch.values())
+    ok("praxistest 5 / #246: measure on an assembly stays in world coordinates when engine_version mismatches",
+       all(abs(a - b) < 1e-3 for a, b in zip(m_mismatch["bbox"]["min"] + m_mismatch["bbox"]["max"] + m_mismatch["center_of_mass"],
+                                             [100, 0, 50, 110, 10, 60, 105, 5, 55])),
+       str(m_mismatch))
+    ok("praxistest 5 / #246: _occurrence_midpoints keeps local midpoint when engine_version mismatches",
+       len(mid_vals) == 1 and all(abs(a - b) < 1e-3 for a, b in zip(mid_vals[0], [5, 5, 5])),
+       str(mids_mismatch))
+
+    # #246: _occurrence_midpoints avoids calling links._occurrences on a plain part (no occurrences)
+    # and reuses the single component.list reply in an assembly without a duplicate RPC
+    class _CountingSession:
+        def __init__(self, wrapped):
+            self._wrapped = wrapped
+            self.engine_version = getattr(wrapped, "engine_version", None)
+            self.calls = []
+
+        def cmd(self, command, params=None):
+            self.calls.append(command)
+            return self._wrapped.cmd(command, params)
+
+    part_counter = _CountingSession(blk.session)
+    part_mids_empty = modeling._occurrence_midpoints(part_counter, [])
+    part_calls_empty = list(part_counter.calls)
+    part_mids_synth = modeling._occurrence_midpoints(part_counter, [{"id": 1, "component": 0}])
+    asm_occs_once = links._occurrences(asm.session)
+    asm_counter = _CountingSession(asm.session)
+    asm_mids_once = modeling._occurrence_midpoints(asm_counter, asm_occs_once)
+    ok("praxistest 5 / #246: _occurrence_midpoints skips links._occurrences on parts and avoids duplicate component.list",
+       part_mids_empty == {} and part_calls_empty == []
+       and part_counter.calls.count("component.list") == 1
+       and len(part_mids_synth) == 1
+       and asm_counter.calls.count("component.list") == 1
+       and len(asm_mids_once) == 1,
+       f"part_empty={part_calls_empty}, part_calls={part_counter.calls}, asm_calls={asm_counter.calls}")
+
     ws.close("p5_measure_asm")
     ws.close("p5_block")
+
+    # #246: translated cylinder (only full-circle edges, shift perpendicular to seam < radius) still
+    # detects world vs local coordinates at runtime instead of falling back to engine_version
+    cyl_part = ws.new(PART, "p5_cyl")
+    cyl_part.session.cmd("solid.cylinder", {"base": [0, 0, 0], "diameter": 40, "height": 10,
+                                            "operation": "new", "body_name": "Cyl"})
+    cyl_part.save()
+    cyl_asm = ws.new(ASSEMBLY, "p5_cyl_asm")
+    server.ws = ws
+    try:
+        server.insert_part("p5_cyl_asm", str(cyl_part.path), name="Cyl", translate=[0, 5, 0], grounded=True)
+        cyl_ev = getattr(cyl_asm.session, "engine_version", None)
+        cyl_asm.session.engine_version = (0, 43, 0) if (cyl_ev is None or cyl_ev >= (0, 50, 0)) else (0, 52, 0)
+        try:
+            m_cyl = server.measure("p5_cyl_asm")["bodies"][0]
+            mids_cyl = modeling._occurrence_midpoints(cyl_asm.session, links._occurrences(cyl_asm.session))
+            # Also verify the reverse direction via a stub simulating SolidCraft 0.43 (local bbox) with version 0.52
+            cyl_edges_live = cyl_asm.session.cmd("model.edges", {"body": "Cyl"})
+            cyl_faces_live = cyl_asm.session.cmd("model.faces", {"body": "Cyl"})
+        finally:
+            cyl_asm.session.engine_version = cyl_ev
+    finally:
+        server.ws = orig_server_ws
+    cyl_mid_vals = list(mids_cyl.values())
+    ok("praxistest 5 / #246: translated cylinder (< radius) detects world bbox in measure despite mismatched engine_version",
+       all(abs(a - b) < 1e-3 for a, b in zip(m_cyl["bbox"]["min"] + m_cyl["bbox"]["max"] + m_cyl["center_of_mass"],
+                                             [-20, -15, 0, 20, 25, 10, 0, 5, 5])),
+       str(m_cyl))
+    ok("praxistest 5 / #246: translated cylinder (< radius) keeps local midpoint in _occurrence_midpoints",
+       len(cyl_mid_vals) == 1 and all(abs(a - b) < 1e-3 for a, b in zip(cyl_mid_vals[0], [0, 0, 5])),
+       str(mids_cyl))
+
+    class _LocalCylStub:
+        engine_version = (0, 52, 0)
+
+        def cmd(self, command, params=None):
+            if command == "model.edges":
+                return cyl_edges_live
+            if command == "model.faces":
+                return cyl_faces_live
+            raise AssertionError(f"unexpected command: {command}")
+
+    t_y5 = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 5.0, 0.0, 1.0]]
+    local_cyl_bbox = {"min": [-20.0, -20.0, 0.0], "max": [20.0, 20.0, 10.0]}
+    world_cyl_bbox = {"min": [-20.0, -15.0, 0.0], "max": [20.0, 25.0, 10.0]}
+    is_world_on_local = modeling.bodies_measured_in_world(_LocalCylStub(), [("Cyl", local_cyl_bbox, t_y5)])
+    _LocalCylStub.engine_version = (0, 43, 0)
+    is_world_on_world = modeling.bodies_measured_in_world(_LocalCylStub(), [("Cyl", world_cyl_bbox, t_y5)])
+    ok("praxistest 5 / #246: bodies_measured_in_world distinguishes both local and world bboxes for shifted cylinder",
+       is_world_on_local is False and is_world_on_world is True,
+       f"local={is_world_on_local}, world={is_world_on_world}")
+    ws.close("p5_cyl_asm")
+    ws.close("p5_cyl")
 
     # #231: the engine version decides whether SolidCraft reports assembly bodies in world coordinates (from 0.50.0)
     from mechvane import solidcraft as _sc
@@ -4818,7 +5451,7 @@ def argon_review_findings_5_8_checks(ws):
         {"command": "solid.thread", "params": {"face": [22.5, 20, 8], "designation": "M6x1", "length": 16,
                                                "name": "ThreadBottom"}},
     ])
-    res8 = design_rules.check(blk8.session)
+    res8 = design_rules.check(blk8.session, verbose=True)
     th_findings = res8["rules"]["thread_depth"]["findings"]
     th_vals = sorted(round(f.get("value", 0.0), 1) for f in th_findings)
     ok("argon review 8: two coaxial threaded holes are matched to their respective axial threads without overwriting",
@@ -5053,6 +5686,22 @@ def connect_checks(tmp):
                            {"command": "execute", "params": {"command": "solid.fillet", "params": {}}},
                            {"command": "solid.sweep", "params": {"path": "Sketch1"}}])
     ok("connect: tool steps that only model pass, a geometric path is not a file", True)
+    # #252: dir as a direction vector (list of numbers) or object passes; string paths and string lists stay refused
+    ok("connect: dir as a number vector or object passes the window guard",
+       _sv._window_refusal("solid.pattern.circular", {"features": ["BoltHole"], "axis": {"origin": [80, 0, 0], "dir": [0, 0, 1]}, "count": 4}) is None
+       and _sv._window_refusal("solid.box", {"dir": {"x": 0, "y": 0, "z": 1}}) is None)
+    for label, step in (("dir as a string path", {"command": "solid.box", "params": {"dir": "/tmp/out"}}),
+                        ("dir as a string list", {"command": "solid.box", "params": {"dir": ["/tmp/out"]}}),
+                        ("files as a string list", {"command": "solid.box", "params": {"files": ["/tmp/a.sc"]}}),
+                        ("nested file key inside a dir object", {"command": "solid.box", "params": {"dir": {"file": "/tmp/a.sc"}}}),
+                        ("a string inside a file object", {"command": "solid.box", "params": {"file": {"name": "a.sc"}}}),
+                        ("files: true (sketch.update_references reads linked files)", {"command": "sketch.update_references", "params": {"files": True}})):
+        try:
+            _sv._window_guard(wd, [step])
+            gmsg = "no error"
+        except ValueError as e:
+            gmsg = str(e)
+        ok(f"connect: guard refuses {label}", "refused" in gmsg and "names a file or folder" in gmsg, gmsg)
     # the window is not a file: autosave, file lookups and relinking leave it alone
     w.docs["platte"] = WindowDocument("platte", "part", object())
     ok("connect: file_docs and file_doc skip the window", all(not getattr(d, "window", False) for d in w.file_docs())
@@ -5300,6 +5949,47 @@ def connect_checks(tmp):
     (ctl / "27802.pid").write_text(str(2 ** 22 + 12346))  # both pid files say gone, the ports answer
     ok("connect: ports that answer are trusted when every pid file says gone (another pid namespace)",
        "several" in _try(lambda: sc.find_app(str(ctl), probe=lambda p: True)))
+    # #251: two ports of the same PID collapse to one window (preferring current.port); two PIDs stay several
+    ctl_same = Path(tmp) / "ctl_same_pid"; ctl_same.mkdir(exist_ok=True)
+    for port in (27878, 54509):
+        (ctl_same / f"{port}.token").write_text("t"); (ctl_same / f"{port}.pid").write_text(str(os.getpid()))
+    ok("connect: two ports of the same PID pick one without error",
+       sc.find_app(str(ctl_same), probe=lambda p: True) == "127.0.0.1:27878")
+    (ctl_same / "current.port").write_text("54509")
+    ok("connect: same-PID ports prefer current.port when it answers",
+       sc.find_app(str(ctl_same), probe=lambda p: True) == "127.0.0.1:54509")
+    ok("connect: non-answering current.port falls back to the answering port of the same PID",
+       sc.find_app(str(ctl_same), probe=lambda p: p == 27878) == "127.0.0.1:27878")
+    import ctypes as _ct, subprocess as _sp
+    other_proc = _sp.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        (ctl_same / "27879.token").write_text("t"); (ctl_same / "27879.pid").write_text(str(other_proc.pid))
+        (ctl_same / "current.port").write_text("27878")
+        two_msg = _try(lambda: sc.find_app(str(ctl_same), probe=lambda p: True))
+        ok("connect: two different live PIDs still report several windows (one port per PID)",
+           "several" in two_msg and "27878, 27879" in two_msg, two_msg)
+    finally:
+        other_proc.terminate()
+        other_proc.wait(5)
+    closed = []
+    class FakeK32:
+        def __init__(self, handle, exit_code=None):
+            self._handle, self._exit_code = handle, exit_code
+        def OpenProcess(self, access, inherit, pid):
+            return self._handle
+        def GetExitCodeProcess(self, handle, out_ptr):
+            _ct.cast(out_ptr, _ct.POINTER(_ct.c_ulong))[0] = self._exit_code
+            return 1
+        def CloseHandle(self, handle):
+            closed.append(handle)
+            return 1
+    ok("connect: _process_alive rejects non-positive PIDs and checks Windows handles/exit codes",
+       not sc._process_alive(0) and not sc._process_alive(-1)
+       and not sc._win_process_alive(123, FakeK32(0), lambda: 87)
+       and sc._win_process_alive(123, FakeK32(0), lambda: 5)
+       and sc._win_process_alive(123, FakeK32(7, 259))
+       and not sc._win_process_alive(123, FakeK32(7, 0))
+       and closed == [7, 7], str(closed))
     ok("connect: IPv6 and bare-port addresses", sc._split_address("[::1]:27878") == ("::1", 27878)
        and sc._split_address("27878") == ("127.0.0.1", 27878) and sc._split_address("h:x")[1] is None)
     del clean, elsewhere
@@ -5409,6 +6099,8 @@ def cli_check_checks(tmp):
     commands = json.loads(ref_build.read_text(encoding="utf-8"))["commands"]
     flansch_build = Path(__file__).resolve().parents[1] / "reference" / "flansch.build.json"
     flansch_commands = json.loads(flansch_build.read_text(encoding="utf-8"))["commands"]
+    gehaeuse_build = Path(__file__).resolve().parents[1] / "reference" / "gehaeuse.build.json"
+    gehaeuse_commands = json.loads(gehaeuse_build.read_text(encoding="utf-8"))["commands"]
 
     w = Workspace(root)
     orig_ws = server.ws
@@ -5424,6 +6116,11 @@ def cli_check_checks(tmp):
         flansch.session.batch(flansch_commands)
         flansch.save()
         expected_flansch = server.check_design("flansch")
+
+        gehaeuse = w.new(PART, "gehaeuse")
+        gehaeuse.session.batch(gehaeuse_commands)
+        gehaeuse.save()
+        expected_gehaeuse = server.check_design("gehaeuse")
 
         ok_part = w.new(PART, "ok_plate")
         ok_part.session.cmd("solid.box", {"length": 40, "width": 30, "height": 10, "corner": [0, 0, 0], "name": "Box"})
@@ -5441,6 +6138,7 @@ def cli_check_checks(tmp):
 
     plate_path = root / "fehlerplatte.solidcraft"
     flansch_path = root / "flansch.solidcraft"
+    gehaeuse_path = root / "gehaeuse.solidcraft"
     ok_path = root / "ok_plate.solidcraft"
     warn_path = root / "warn_plate.solidcraft"
     asm_path = root / "asm_check.solidcraft"
@@ -5462,8 +6160,8 @@ def cli_check_checks(tmp):
         parsed_json = None
     ok("cli check: --json on reference fehlerplatte matches server.check_design and exits 1",
        rc_json == 1 and not err_json and isinstance(parsed_json, dict)
+       and "checks" not in parsed_json
        and parsed_json.get("verdict") == expected_default.get("verdict")
-       and parsed_json.get("checks") == expected_default.get("checks")
        and parsed_json.get("rules") == expected_default.get("rules")
        and parsed_json.get("summary") == expected_default.get("summary"),
        f"rc={rc_json} err={err_json!r} out={out_json[:400]!r}")
@@ -5476,13 +6174,14 @@ def cli_check_checks(tmp):
         parsed_opt = None
     ok("cli check: --profile cnc_alu --material steel --json matches server.check_design",
        rc_opt == 1 and not err_opt and isinstance(parsed_opt, dict)
+       and "checks" not in parsed_opt
        and parsed_opt.get("profile") == "cnc_alu" and parsed_opt.get("material") == "steel"
-       and parsed_opt.get("checks") == expected_cnc_steel.get("checks"),
+       and parsed_opt.get("rules") == expected_cnc_steel.get("rules"),
        f"rc={rc_opt} err={err_opt!r} out={out_opt[:400]!r}")
 
     # 3. Text output lists rule, value, threshold, source and quote from katalog/
     rc_txt, out_txt, err_txt = run_cli(["check", str(plate_path)])
-    first_src = next((c["source"] for c in expected_default["checks"] if isinstance(c.get("source"), dict)), {})
+    first_src = next((r["source"] for r in expected_default["rules"].values() if isinstance(r.get("source"), dict)), {})
     ok("cli check: text output names rule, value, threshold, source and quote",
        rc_txt == 1 and not err_txt
        and "hole_edge_distance" in out_txt and "min_wall_thickness" in out_txt
@@ -5572,7 +6271,8 @@ def cli_check_checks(tmp):
     mutating = [c for c in seen_cmds if c in ("tool:save", "document.metadata.set", "edit.undo", "new_design", "tool:open")]
     ok("cli check: open window mode runs check read-only and matches file findings",
        rc_win == 1 and not err_win and isinstance(parsed_win, dict)
-       and parsed_win.get("checks") == expected_default.get("checks")
+       and "checks" not in parsed_win
+       and parsed_win.get("rules") == expected_default.get("rules")
        and not mutating,
        f"rc={rc_win} err={err_win!r} mutating={mutating} cmds={seen_cmds}")
 
@@ -5645,6 +6345,79 @@ def cli_check_checks(tmp):
        and "undercut" in synth_lines[1] and "WARN" in synth_lines[1] and "Possible undercut" in synth_lines[1]
        and synth_lines[-1] == synth_res["summary"],
        f"synth_short={synth_short!r}")
+
+    # 11. Issue #244: --short shows finding count (when > 1), location.face, and material line before verdict
+    rc_geh, out_geh, err_geh = run_cli(["check", str(gehaeuse_path), "--short"])
+    geh_lines = [ln for ln in out_geh.splitlines() if ln.strip()]
+    geh_wall = next((ln for ln in geh_lines[:-1] if "min_wall_thickness" in ln), "")
+    geh_edge = next((ln for ln in geh_lines[:-1] if "hole_edge_distance" in ln), "")
+    geh_wall_face = cli._pick_short_finding(expected_gehaeuse["rules"]["min_wall_thickness"]["findings"])["location"]["face"]
+    geh_edge_face = cli._pick_short_finding(expected_gehaeuse["rules"]["hole_edge_distance"]["findings"])["location"]["face"]
+    rc_mat_s, out_mat_s, err_mat_s = run_cli(["check", str(plate_path), "--profile", "cnc_alu", "--material", "steel", "--short"])
+    mat_lines = [ln for ln in out_mat_s.splitlines() if ln.strip()]
+    single_face_res = {
+        "verdict": "warn",
+        "material": "alu",
+        "summary": "Design check (cnc_alu): WARN - warnings in: min_wall_thickness, undercut",
+        "rules": {
+            "min_wall_thickness": {
+                "status": "warn",
+                "findings": [
+                    {"status": "warn", "value": 1.0, "threshold": 1.2, "location": {"face": "F1:top"}},
+                ],
+            },
+            "undercut": {
+                "status": "warn",
+                "findings": [
+                    {"status": "warn", "message": "Possible undercut", "location": {"edge": "E1"}},
+                ],
+            },
+        },
+        "checks": [],
+    }
+    single_short = cli._format_check_text(single_face_res, short=True)
+    single_lines = [ln for ln in single_short.splitlines() if ln.strip()]
+    ok("cli check: --short includes finding count (>1), location.face, and material line before verdict",
+       rc_geh == 1 and not err_geh
+       and len(geh_lines) == 3
+       and geh_lines[-1] == expected_gehaeuse["summary"]
+       and "(4 findings)" in geh_wall and f" at {geh_wall_face}" in geh_wall
+       and "(4 findings)" in geh_edge and f" at {geh_edge_face}" in geh_edge
+       and "material:" not in out_geh and "material:" not in out_short
+       and rc_mat_s == 1 and not err_mat_s
+       and len(mat_lines) == 4
+       and mat_lines[-2] == "material: steel"
+       and mat_lines[-1] == expected_cnc_steel["summary"]
+       and "(2 findings)" in synth_lines[0] and "findings)" not in synth_lines[1]
+       and len(single_lines) == 4
+       and single_lines[0].endswith(" at F1:top") and "findings)" not in single_lines[0]
+       and " at " not in single_lines[1]
+       and single_lines[-2] == "material: alu"
+       and single_lines[-1] == single_face_res["summary"],
+       f"geh=({rc_geh}, {out_geh!r}) mat=({rc_mat_s}, {out_mat_s!r}) single={single_short!r}")
+
+    # 12. Issue #253: --json on green flansch is compact (< 3 KB), --verbose expands ok findings
+    rc_fl_json, out_fl_json, err_fl_json = run_cli(["check", str(flansch_path), "--json"])
+    rc_fl_vjson, out_fl_vjson, err_fl_vjson = run_cli(["check", str(flansch_path), "--json", "--verbose"])
+    rc_fl_txt, out_fl_txt, err_fl_txt = run_cli(["check", str(flansch_path)])
+    parsed_fl = json.loads(out_fl_json)
+    parsed_fl_v = json.loads(out_fl_vjson)
+    compact_short = cli._format_check_text(parsed_fl, short=True)
+    ok("cli check (#253): --json on green flansch is < 3 KB, --verbose expands ok findings, text shows ok counts",
+       rc_fl_json == 0 and not err_fl_json
+       and len(out_fl_json.encode("utf-8")) < 3072
+       and "checks" not in parsed_fl
+       and parsed_fl["rules"]["min_wall_thickness"]["ok_count"] == 4
+       and parsed_fl["rules"]["hole_edge_distance"]["ok_count"] == 4
+       and rc_fl_vjson == 0 and not err_fl_vjson
+       and len(parsed_fl_v["rules"]["min_wall_thickness"]["findings"]) == 4
+       and len(parsed_fl_v["rules"]["hole_edge_distance"]["findings"]) == 4
+       and isinstance(parsed_fl_v["rules"]["min_wall_thickness"].get("source"), dict)
+       and rc_fl_txt == 0 and not err_fl_txt
+       and "min_wall_thickness: 4 passed" in out_fl_txt
+       and "hole_edge_distance: 4 passed" in out_fl_txt
+       and "min_wall_thickness (4 passed)" in compact_short,
+       f"bytes={len(out_fl_json.encode('utf-8'))} txt={out_fl_txt!r}")
 
 
 def documents_reload_checks(tmp):
@@ -6812,6 +7585,74 @@ def sc_locate_checks(ws):
     finally:
         ws.close("loc_plate")
 
+    # SolidCraft 0.53+ refuses `batch` with an error when an edit breaks a later feature while keeping
+    # the design as built (#260): run_commands reports feature_errors and warnings as 0.52 did,
+    # whereas a real rollback error still raises.
+    doc53 = ws.new(PART, "loc_plate_053")
+    try:
+        from unittest.mock import patch
+        from mechvane.solidcraft import SolidCraftError
+        import json as _json
+
+        modeling.run_commands(doc53, plate + [
+            {"command": "solid.fillet", "params": {"name": "R1", "edges": [[0, 0, 5]], "radius": 15}}])
+        orig_batch = doc53.session.batch
+
+        for label, with_json in (("plain message", False), ("with JSON reply", True)):
+            def _batch_053(cmds, rollback=True, timeout=None, _with_json=with_json):
+                try:
+                    reply = orig_batch(cmds, rollback=rollback, timeout=timeout)
+                except SolidCraftError as orig_e:
+                    reply = modeling._kept_feature_error_reply(orig_e) or {"completed": len(cmds), "ok": True, "results": [{"feature": 2}]}
+                if not isinstance(reply, dict) or not reply.get("results"):
+                    reply = {"completed": len(cmds), "ok": True, "results": [{"feature": 2}]}
+                r1_err = next((f["error"] for f in doc53.session.cmd("document.inspect", {"measure": False}).get("timeline", [])
+                               if f.get("name") == "R1" and f.get("error")),
+                              "not supported yet: the round of radius 15 mm would cut through the material behind it into the hollow; the largest radius that fits is 9.828427 mm")
+                msg = (f"features fail after this batch that did not fail before it: R1 ({r1_err}). "
+                       "The design is kept as built: inspect it, then fix it (timeline.edit, undo) or carry on.")
+                if _with_json:
+                    msg += "\n" + _json.dumps(reply)
+                raise SolidCraftError(msg)
+
+            with patch.object(doc53.session, "batch", side_effect=_batch_053):
+                out = modeling.run_commands(doc53, [{"command": "timeline.edit", "params": {"feature": "Hole1", "set": {"at": [5, 5, 10]}}}])
+            broken = (out.get("feature_errors") or [{}])[0]
+            ok(f"sc_locate (0.53 stub, {label}): moving a hole into a corner fillet reports feature_errors and warning",
+               broken.get("feature") == "R1" and "Hole1 (bore) 4.076" in broken.get("where", "")
+               and broken.get("location", {}).get("obstacle", {}).get("feature") == "Hole1"
+               and broken.get("message") and any("R1 fail" in w for w in out.get("warnings", []))
+               and (bool(out.get("results")) if with_json else out.get("results") == []), f"{out}")
+            out = modeling.run_commands(doc53, [{"command": "solid.hole", "params": {"name": "H9", "position": [50, 30, 10], "diameter": 4}}])
+            ok(f"sc_locate (0.53 stub, {label}): a later step reminds of the feature that still fails, without reporting it as new",
+               "feature_errors" not in out and any("Still failing from before: R1" in w for w in out.get("warnings", [])), f"{out}")
+            modeling.run_commands(doc53, [{"command": "timeline.delete", "params": {"features": ["H9"]}},
+                                          {"command": "timeline.edit", "params": {"feature": "Hole1", "set": {"at": [8, 8, 10]}}}])
+
+        before_rb = state(doc53)
+        rb_err = fails(doc53, "solid.fillet", {"name": "RBig", "edges": [[30, 0, 10]], "radius": 1000})
+        ok("sc_locate (0.53): a real rollback batch error still raises and leaves the document unchanged",
+           isinstance(rb_err, sc_errors.ExplainedError) and state(doc53) == before_rb, f"{rb_err} {before_rb} {state(doc53)}")
+        rb_stub_msg = _json.dumps({
+            "ok": False, "completed": 0, "rolled_back": True, "applied": [], "not_run": [], "results": [],
+            "failed": {"index": 0, "command": "solid.fillet",
+                       "error": "not supported yet: blend is larger than the neighbouring faces"},
+        })
+        with patch.object(doc53.session, "batch", side_effect=SolidCraftError(rb_stub_msg)):
+            rb_stub_err = fails(doc53, "solid.fillet", {"name": "RStub", "edges": [[30, 0, 10]], "radius": 1000})
+        rb_mixed = (
+            "features fail after this batch that did not fail before it: R1 (err). "
+            "The design is kept as built: inspect it, then fix it (timeline.edit, undo) or carry on.\n"
+            + rb_stub_msg
+        )
+        with patch.object(doc53.session, "batch", side_effect=SolidCraftError(rb_mixed)):
+            rb_mixed_err = fails(doc53, "solid.fillet", {"name": "RStub", "edges": [[30, 0, 10]], "radius": 1000})
+        ok("sc_locate (0.53): a rolled-back batch error still raises (also if wrapped with a feature-error prefix)",
+           isinstance(rb_stub_err, sc_errors.ExplainedError) and isinstance(rb_mixed_err, sc_errors.ExplainedError),
+           f"{rb_stub_err} | {rb_mixed_err}")
+    finally:
+        ws.close("loc_plate_053")
+
     doc = ws.new(PART, "loc_round")
     try:
         modeling.run_commands(doc, rect("sk", "xy", [0, 0], [60, 40]) + [
@@ -6965,7 +7806,7 @@ def praxistest_6_fixes_checks(ws):
     links.update_links(ws, asm)
 
     chk = design_rules.check(p1.session)
-    td_findings = [f for f in chk.get("checks", []) if f.get("rule") == "thread_depth" and f.get("status") != "ok"]
+    td_findings = [f for f in chk.get("rules", {}).get("thread_depth", {}).get("findings", []) if f.get("status") != "ok"]
     vol_p1 = p1.session.tool("inspect_design", {"measure": True})["bodies"][0]["volume_mm3"]
     expected_vol = 40.0 * 40.0 * 12.0 - math.pi * (2.75 ** 2) * 12.0
     r_p1 = ws.reader(p1.path)
@@ -7348,7 +8189,7 @@ def orchester_figures_checks():
     ok("orchester figures: the agreed model slugs (gemini-4-neon since #155), numbers only, 28 days, stand in Unix seconds",
        [m["model"] for m in k["modelle"]] == list(sc.MODELS) and k["zeitraum_tage"] == 28 and k["stand"] == int(now.timestamp())
        and all(set(m) == {"model", "auftraege", "erstausbeute", "treffer", "review_kosten_argon", "umsetzung_kosten_argon",
-                          "review_n", "umsetzung_n"} for m in k["modelle"]), k)
+                          "review_kosten_gemini", "umsetzung_kosten_gemini", "review_n", "umsetzung_n"} for m in k["modelle"]), k)
     h, a = by["gemini-4-hydrogen"], by["gemini-4-argon"]
     ok("orchester figures K3: rework (a later run) counts against, closed counts for, open is undecided, older runs and unknown models out",
        h["auftraege"] == 4 and h["erstausbeute"] == round(2 / 3, 3) and a["auftraege"] == 1 and a["erstausbeute"] == 1.0, (h, a))
@@ -7358,7 +8199,55 @@ def orchester_figures_checks():
     n = by["gemini-4-neon"]
     ok("orchester figures (#155): a Neon run counts under gemini-4-neon, its review is not charged to Argon",
        n["auftraege"] == 1 and n["erstausbeute"] is None and a["review_n"] == 3 and n["review_kosten_argon"] is None, (n, a))
+    # #274: Gemini pot cost from the weekly readings, per implementing model and per reviewer
+    W = lambda b, m, a: {"gemini_week_before": b, "gemini_week_mid": m, "gemini_week_after": a}
+    ev2 = [
+        {"at": t(15), "kind": "queue", "step": "argon", "model": "gemini-4-neon-high", "reviewer": "neon",
+         "gemini_before": "70", "gemini_mid": "40", "gemini_after": "30", **W("80", "78", "77"), "reviewed": "1"},
+        {"at": t(15, 1), "kind": "queue", "step": "argon", "model": "gemini-4-hydrogen-high", "reviewer": "neon",
+         **W("77", "75", "72"), "reviewed": "1"},
+        {"at": t(15, 2), "kind": "queue", "step": "argon", "model": "gemini-4-hydrogen-high", "reviewer": "carbon",
+         **W("72", "", "71"), "reviewed": "1"},                                               # missing reading: out
+        {"at": t(15, 3), "kind": "queue", "step": "argon", "model": "gemini-4-hydrogen-high", "reviewer": "none",
+         **W("71", "69", "69"), "reviewed": "0"},                                             # no review
+        {"at": t(15, 4), "kind": "queue", "step": "argon", "model": "gemini-4-hydrogen-high", "reviewer": "neon",
+         **W("2", "100", "x"), "reviewed": "1"},                                              # reset, no number: out
+        {"at": t(15, 5), "kind": "queue", "step": "argon", "model": "gemini-pro-orchestrator-neon", "reviewer": "neon",
+         **W("69", "63", "62"), "reviewed": "1"},                                             # rescue run
+    ]
+    by2 = {m["model"]: m for m in sc.orchester_kennzahlen(ev + ev2, {1, 2, 4}, now)["modelle"]}
+    n2, h2, a2, c2, o2 = (by2["gemini-4-neon"], by2["gemini-4-hydrogen"], by2["gemini-4-argon"], by2["gemini-4-carbon"],
+                          by2["gemini-orchestrator"])
+    ok("orchester figures (#274): Gemini pot cost from the weekly readings only (not the lower of week and five hours), to the "
+       "implementing model (orchestrator too) and the named reviewer; missing readings, resets and skipped reviews out; "
+       "*_argon only on the Argon row",
+       n2["umsetzung_kosten_gemini"] == 2.0 and n2["umsetzung_n"] == 1                       # 80-78, the #155 event has no week
+       and n2["review_kosten_gemini"] == round((1 + 3 + 1) / 3, 2) and n2["review_n"] == 3    # 78-77, 75-72, 63-62
+       and h2["umsetzung_kosten_gemini"] == 2.0 and h2["umsetzung_n"] == 2                   # 77-75, 71-69
+       and o2["umsetzung_kosten_gemini"] == 6.0 and o2["umsetzung_n"] == 1
+       and h2["review_n"] == 0 and h2["review_kosten_gemini"] is None and c2["review_n"] == 0
+       and n2["review_kosten_argon"] is None and n2["umsetzung_kosten_argon"] is None
+       and a2["umsetzung_kosten_argon"] == 20.0 and a2["review_n"] == 3 and a2["review_kosten_gemini"] is None,
+       (n2, h2, a2, o2))
     ok("orchester figures: no runs give null, not zero", by["claude"]["erstausbeute"] is None and by["claude"]["auftraege"] == 0)
+    ok("orchester figures (#257): Hydrogen and Carbon are in MODELS and model_slug recognizes Carbon",
+       "gemini-4-hydrogen" in sc.MODELS and "gemini-4-carbon" in sc.MODELS
+       and sc.model_slug("gemini-4-carbon-high") == "gemini-4-carbon", sc.MODELS)
+    ok("orchester figures: agy's orchestrator names (gemini-pro-orchestrator, -neon, -g1-pro) count as gemini-orchestrator",
+       all(sc.model_slug(n) == "gemini-orchestrator" for n in ("gemini-pro-orchestrator", "gemini-pro-orchestrator-neon",
+                                                              "gemini-pro-orchestrator-g1-pro", "gemini-orchestrator"))
+       and sc.model_slug("gemini-pro-high") is None, [sc.model_slug("gemini-pro-orchestrator-neon")])
+    sc.apply_review_treffer(k, {
+        "hydrogen": {"model": "gemini-4-hydrogen", "treffer": 0.75},
+        "carbon": {"model": "gemini-4-carbon", "treffer": 0.5},
+        "neon": {"model": "gemini-4-neon", "treffer": 0.8},
+        "sonnet": {"model": "claude", "treffer": 0.9},
+        "opus": {"model": "claude", "treffer": None},
+    })
+    by_after = {m["model"]: m for m in k["modelle"]}
+    ok("orchester figures (#257): apply_review_treffer sets Hydrogen and Carbon hit rates and skips None",
+       by_after["gemini-4-hydrogen"]["treffer"] == 0.75 and by_after["gemini-4-carbon"]["treffer"] == 0.5
+       and by_after["gemini-4-neon"]["treffer"] == 0.8 and by_after["claude"]["treffer"] == 0.9, by_after)
 
     def reading(at, pots):
         return {"at": at, "pots": [{"pot": p, "window": "Weekly Limit Remaining", "rest_pct": r, "reset": z} for p, r, z in pots]}
@@ -7373,6 +8262,90 @@ def orchester_figures_checks():
     r = sc.rest_at_reset(hist)
     ok("orchester figures K1: rest at the weekly reset per pot; a drifting reset of an unused pot is no new week, the open week and 5-hour windows are not listed",
        r == [{"pot": "B", "reset": "2026-11-14T23:09+00:00", "rest_pct": 3.0, "read_at": "2026-11-14T22:00+00:00"}], r)
+
+
+def status_schedule_checks():
+    """tools/status_collect.py (#257): schedule() predicts queue order, Neon/Hydrogen fallback, timers, Claude and overflow."""
+    import importlib.util
+    path = Path(__file__).resolve().parents[2] / "tools" / "status_collect.py"
+    if not path.exists():
+        return
+    spec = importlib.util.spec_from_file_location("status_collect", path)
+    sc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sc)
+
+    orig_sh = sc.sh
+    sc.sh = lambda cmd, *a, **kw: "ExecStart=/bin/bash /x/gemini_queue.sh --max 2\n" if "systemctl" in cmd else ""
+    try:
+        timers = [
+            {"name": "mechvane-gemini", "next": "Wed 2026-12-02 00:30:00 UTC", "description": "nightly"},
+            {"name": "mechvane-plan", "next": "Wed 2026-12-02 06:45:00 UTC", "description": "daily plan"},
+            {"name": "run-direct-neon", "next": "Wed 2026-12-02 01:00:00 UTC",
+             "description": "gemini_queue.sh --issue 10 --model gemini-4-neon-high"},
+            {"name": "run-direct-def", "next": "Wed 2026-12-02 01:30:00 UTC",
+             "description": "gemini_queue.sh --issue 11"},
+            {"name": "add-label-14", "next": "Thu 2026-12-03 00:15:00 UTC",
+             "description": "gh issue edit 14 -R r --add-label gemini"},
+        ]
+        iss = [
+            {"nr": 10, "stage": "queued", "v02": False, "labels": ["gemini"]},
+            {"nr": 11, "stage": "queued", "v02": False, "labels": ["gemini"]},
+            {"nr": 12, "stage": "queued", "v02": False, "labels": ["gemini", "argon"]},
+            {"nr": 13, "stage": "queued", "v02": True, "labels": ["gemini", "neon"]},   # "neon" since 2026-12-03, "argon" still counts
+            {"nr": 14, "stage": "queued", "v02": True, "labels": ["neon"]},   # label arrives before night 1
+            {"nr": 15, "stage": "queued", "v02": False, "labels": ["argon"]},  # missing gemini label, no timer
+            {"nr": 16, "stage": "queued", "v02": False, "labels": ["v0.1"]},   # Claude Tagespaket
+            {"nr": 17, "stage": "running", "v02": True, "labels": ["gemini"]},
+        ] + [{"nr": 100 + k, "stage": "queued", "v02": False, "labels": ["gemini"]} for k in range(45)]
+        agy_low = {"pots": [
+            {"pot": "Gemini Models", "window": "Weekly Limit Remaining", "rest_pct": 80.0},
+            {"pot": "Gemini Models", "window": "Five Hour Limit Remaining", "rest_pct": 15.0},
+        ]}
+        claude_ok = {"week_pct": 10.0, "target": [0, 30], "reset": "2026-12-07T00:00:00+00:00"}
+        res = sc.schedule([dict(x) for x in iss], timers, agy_low, claude_ok)
+        by = {i["nr"]: i for i in res}
+        ok("status_collect schedule (#257): direct timers override nightly queue, with explicit or default model",
+           by[10]["plan"]["by"] == "gemini-4-neon-high" and by[10]["plan"]["how"] == "Timer run-direct-neon"
+           and by[11]["plan"]["by"] == "Gemini Hydrogen" and by[11]["plan"]["how"] == "Timer run-direct-def", (by[10], by[11]))
+        ok("status_collect schedule (#257): v0.2 goes before non-v0.2 on night 0; low 5h Gemini pot falls back to Hydrogen on night 0 and assumes recovery on night 1",
+           by[13]["plan"]["when"].startswith("2026-12-02") and by[13]["plan"]["by"] == "Gemini Hydrogen (Gemini-Topf zu klein)"
+           and by[13]["plan"]["how"] == "Nacht-Queue, Platz 1 von 2"
+           and by[12]["plan"]["when"].startswith("2026-12-02") and by[12]["plan"]["by"] == "Gemini Hydrogen (Gemini-Topf zu klein)"
+           and by[12]["plan"]["how"] == "Nacht-Queue, Platz 2 von 2"
+           and by[14]["plan"]["when"].startswith("2026-12-03")
+           and by[14]["plan"]["by"] == "Gemini 4 Neon, Label gemini kommt per Timer", (by[12], by[13], by[14]))
+        ok("status_collect schedule (#257): argon without gemini label waits for label; non-gemini waits for Claude; overflow beyond 21 nights marked",
+           by[15]["plan"]["when"] is None and by[15]["plan"]["how"] == "Label gemini fehlt"
+           and by[16]["plan"]["by"] == "Claude" and by[16]["plan"]["how"] == "Tagespaket"
+           and by[16]["plan"]["when"].startswith("2026-12-02T06:45")
+           and by[144]["plan"]["when"] is None and by[144]["plan"]["how"] == "mehr als drei Wochen Vorlauf"
+           and "plan" not in by[17], (by[15], by[16], by[144], by[17]))
+
+        agy_ok = {"pots": [{"pot": "Gemini Models", "window": "Weekly Limit Remaining", "rest_pct": 50.0}]}
+        claude_over = {"week_pct": 35.0, "target": [0, 30], "reset": "2026-12-07T00:00:00+00:00"}
+        res2 = sc.schedule([dict(x) for x in iss[:7]], timers, agy_ok, claude_over)
+        by2 = {i["nr"]: i for i in res2}
+        res_none = sc.schedule([dict(x) for x in iss[:7]], timers, None, claude_ok)
+        by_none = {i["nr"]: i for i in res_none}
+        ok("status_collect schedule (#257): Neon runs when pot >= NEON_MIN_WORK; no agy reading never picks Neon; over-target Claude moves to reset",
+           by2[13]["plan"]["by"] == "Gemini 4 Neon" and by2[16]["plan"]["when"] == claude_over["reset"]
+           and by2[16]["plan"]["how"] == "Tagespaket nach dem Wochen-Reset"
+           and by_none[13]["plan"]["by"] == "Gemini Hydrogen (Gemini-Topf zu klein)"
+           and by_none[14]["plan"]["by"].startswith("Gemini Hydrogen (Gemini-Topf zu klein)"), (by2[13], by2[16], by_none[14]))
+    finally:
+        sc.sh = orig_sh
+    orig_sh = sc.sh
+    sc.sh = lambda *a, **k: json.dumps([
+        {"number": 1, "title": "a", "state": "OPEN", "labels": [{"name": "neon"}], "createdAt": "2026-12-01T00:00:00Z",
+         "closedAt": None, "updatedAt": "2026-12-01T00:00:00Z"},
+        {"number": 2, "title": "b", "state": "OPEN", "labels": [{"name": "argon"}],
+         "createdAt": "2026-12-01T00:00:00Z", "closedAt": None, "updatedAt": "2026-12-01T00:00:00Z"}])
+    try:
+        got = {i["nr"]: i for i in sc.issues()}
+    finally:
+        sc.sh = orig_sh
+    ok("status_collect issues: label neon (and its old name argon) counts as queued for Gemini 4 Neon",
+       all(got[n]["stage"] == "queued" and got[n]["agent"] == "Gemini 4 Neon" for n in (1, 2)), got)
 
 
 def agent_clone_checks(tmp):
@@ -7480,6 +8453,12 @@ Empfehlung: nacharbeiten, weil zwei Fehler.
     ok("review_score (#155): Neon scored on its own (model gemini-4-neon), Argon's marks unchanged",
        r4 == 0 and summ2["neon"]["model"] == "gemini-4-neon" and summ2["neon"]["treffer"] == 0.5
        and summ2["neon"]["empfehlung_passt"] == 1.0 and summ2["argon"] == summ["argon"], summ2)
+    (rs.REVIEWS / "9-20261201T000000Z-carbon.md").write_text(argon)
+    r5 = rs.main(["score", "9", "carbon", "1=ja", "2=ja", "--outcome", "returned"])
+    summ3 = rs.summarize(rs.read_scores())
+    ok("review_score (#255): Carbon scored on its own (model gemini-4-carbon, recommendation read), Argon's and Neon's marks unchanged",
+       r5 == 0 and summ3["carbon"]["model"] == "gemini-4-carbon" and summ3["carbon"]["treffer"] == 1.0
+       and summ3["carbon"]["empfehlung_passt"] == 1.0 and summ3["argon"] == summ["argon"] and summ3["neon"] == summ2["neon"], summ3)
 
 
 def argon_review_checks(tmp):
@@ -7510,6 +8489,33 @@ def argon_review_checks(tmp):
     prompt = ar.build_prompt("Aufgabe", "Bericht", "Checks", small + long_lines)
     ok("argon_review: the prompt tells the reviewer the diff is shortened", "is shortened" in prompt and "big.json" in prompt)
     ok("argon_review: an unshortened prompt has no shortening note", "shortened" not in ar.build_prompt("A", "B", "C", small))
+    ok("argon_review: the prompt says the check output is an excerpt with every FAIL line",
+       "excerpt" in ar.build_prompt("A", "B", "C", small) and "every FAIL line" in ar.build_prompt("A", "B", "C", small))
+
+    # check_summary: what the queue hands the reviewer instead of the last 15 lines (Neon reviews 2026-12-04)
+    spec = importlib.util.spec_from_file_location("check_summary", Path(__file__).resolve().parents[2] / "tools" / "check_summary.py")
+    cs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cs)
+    run = "\n".join([f"ok   filler {i}" for i in range(600)] + ["FAIL catalog library: 30 alu fail", "ok   classify_points (#230): a",
+                     "ok   classify_points (#230): b", "ok   other (#2300): no"] + [f"ok   tail {i}" for i in range(20)] + ["1 failure(s)"])
+    summ = cs.summarize(run, 1, "230")
+    ok("check_summary: exit code, counts, every FAIL line, the issue's lines (not #2300) and the tail; filler only counted",
+       summ.startswith("exit code 1; 623 ok, 1 FAIL") and "FAIL catalog library: 30 alu fail" in summ
+       and "classify_points (#230): b" in summ and "#2300" not in summ.split("-- last")[0] and "1 failure(s)" in summ
+       and "filler 300" not in summ and len(summ) < 2000, summ)
+    out = sp.run([sys.executable, str(Path(__file__).resolve().parents[2] / "tools" / "check_summary.py"), "--rc", "0", "--tail", "2"],
+                 input="ok   a\nok   b\nok   c\n", capture_output=True, text=True)
+    ok("check_summary: command line reads standard input, no issue section without --issue",
+       out.returncode == 0 and out.stdout.startswith("exit code 0; 3 ok, 0 FAIL") and "lines naming" not in out.stdout
+       and out.stdout.rstrip().endswith("ok   c"), out.stdout + out.stderr)
+    ref = "\n".join(["bracket      ok   volume = 1", "bracket      FAIL bbox: x = 2 (expected 3)"] + [f"flansch      ok   v{i}" for i in range(9)]
+                     + ["gehaeuse: BUILD FAILED", "stderr line 1", "stderr line 2"])
+    rs = cs.summarize(ref, 1, tail=2)
+    ok("check_summary: reference/check.py lines (part name first, BUILD FAILED) are counted and kept",
+       rs.startswith("exit code 1; 10 ok, 2 FAIL") and "bracket      FAIL bbox" in rs and "gehaeuse: BUILD FAILED\n    stderr line 1" in rs, rs)
+    multi = cs.summarize("FAIL x: {'a': 1,\n 'b': 2}\nok   y\n1 failure(s)", 1, tail=0)
+    ok("check_summary: a multi-line FAIL detail keeps its following lines", "FAIL x: {'a': 1,\n     'b': 2}" in multi, multi)
+    ok("check_summary: --tail 0 shows no tail lines", cs.summarize("ok   a\nok   b", 0, tail=0).rstrip().endswith("-- last 0 lines --"))
 
     # stub agy: reads the stream-json message from standard input, as agy does
     stub = Path(tmp) / "agy_stub.py"
@@ -7531,13 +8537,14 @@ elif mode == "err":
     out = ar.run([sys.executable, str(stub), "ok"], big)
     ok("argon_review: a 300 KB prompt reaches agy through standard input", out == f"Empfehlung: mergen ({len(big)})", out[:200])
     out = ar.run([sys.executable, str(stub), "err"], "p")
-    ok("argon_review: a failed call reads 'Argon-Review nicht möglich: <reason>', not the raw error output",
-       out.startswith("Argon-Review nicht möglich: quota exhausted") and "rc=1" in out, out)
-    out = ar.run([sys.executable, "-c", "print('crash')"], "p")
-    ok("argon_review: no result event also reads 'Argon-Review nicht möglich'",
-       out.startswith("Argon-Review nicht möglich: keine Antwort"), out)
-    out = ar.run(["/nonexistent/agy"], "p")
-    ok("argon_review: a missing agy reads 'Argon-Review nicht möglich'", out.startswith("Argon-Review nicht möglich:"), out)
+    ok("argon_review (#255): a failed call reads '<label>-Review nicht möglich: <reason>' (no label: 'Review nicht möglich'), not the raw error output",
+       out.startswith("Review nicht möglich: quota exhausted") and "rc=1" in out
+       and ar.run([sys.executable, str(stub), "err"], "p", label="Carbon").startswith("Carbon-Review nicht möglich: quota exhausted"), out)
+    out = ar.run([sys.executable, "-c", "print('crash')"], "p", label="Carbon")
+    ok("argon_review: no result event also reads 'Carbon-Review nicht möglich'",
+       out.startswith("Carbon-Review nicht möglich: keine Antwort"), out)
+    out = ar.run(["/nonexistent/agy"], "p", label="Hydrogen")
+    ok("argon_review: a missing agy reads 'Hydrogen-Review nicht möglich'", out.startswith("Hydrogen-Review nicht möglich:"), out)
 
     # end to end over the command line on a real git diff
     repo = Path(tmp) / "ar_repo"
@@ -7780,6 +8787,191 @@ def gate_class_checks():
     ok("gate: a count of ok( calls is read from a revision", gt.count_checks("HEAD") > 500, str(gt.count_checks("HEAD")))
 
 
+def katalog_to_solidcraft_fallback_checks(ws):
+    """#259: entries not yet in LOOKS use a per-family fallback look (incl. Mg/Zn/Ni) and produce valid physical cards."""
+    import importlib.util
+    root = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("kts", root / "tools" / "katalog_to_solidcraft.py")
+    kts = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(kts)
+    pla = json.loads((root / "katalog" / "eintraege" / "werkstoffe" / "pla.json").read_text(encoding="utf-8"))
+    steel = json.loads((root / "katalog" / "eintraege" / "werkstoffe" / "s235jr.json").read_text(encoding="utf-8"))
+    poly_new = dict(pla, id="abs_fallback_test", geltungsbereich=dict(pla["geltungsbereich"], werkstoff=["ABS Test"]))
+    metal_new = dict(steel, id="bronze_fallback_test", geltungsbereich=dict(steel["geltungsbereich"], werkstoff=["CuSn8 Test"]))
+    mg_new = dict(steel, id="az91d_test",
+                  werte=[{"name": "Dichte", "wert": 1.81, "einheit": "g/cm³"},
+                         {"name": "Elastizitaetsmodul", "wert": 45, "einheit": "GPa"}],
+                  geltungsbereich=dict(steel["geltungsbereich"], werkstoff=["AZ91D", "Magnesium"], verfahren=["Druckguss"]))
+    zn_new = dict(steel, id="zink_test", geltungsbereich=dict(steel["geltungsbereich"], werkstoff=["Zink GD-ZnAl4Cu1"]))
+    ni_new = dict(steel, id="nickel_test", geltungsbereich=dict(steel["geltungsbereich"], werkstoff=["Nickellegierung 2.4856"]))
+    c_poly, d_poly = kts.card(poly_new)
+    c_metal, d_metal = kts.card(metal_new)
+    c_mg, d_mg = kts.card(mg_new)
+    c_zn, _ = kts.card(zn_new)
+    c_ni, _ = kts.card(ni_new)
+    doc = ws.new(PART, "kts_fallback")
+    try:
+        doc.session.cmd("material.properties.validate", {"card": c_poly})
+        doc.session.cmd("material.properties.validate", {"card": c_metal})
+        doc.session.cmd("material.properties.validate", {"card": c_mg})
+        valid = True
+    except Exception as e:
+        valid = str(e)
+    finally:
+        ws.close("kts_fallback")
+    ok("katalog_to_solidcraft (#259): materials outside LOOKS get family fallback (incl. Mg < 2500 kg/m³, Zn, Ni as metal) and pass SolidCraft card validation",
+       valid is True and c_poly["family"] == "polymer" and c_poly["designation"] == "ABS Test" and abs(d_poly - 1.205) < 0.01
+       and c_metal["family"] == "metal" and c_metal["designation"] == "CuSn8 Test" and abs(d_metal - 7.85) < 0.01
+       and c_mg["family"] == "metal" and abs(d_mg - 1.81) < 0.01 and c_zn["family"] == "metal" and c_ni["family"] == "metal",
+       f"valid={valid} poly=({c_poly['family']}, {c_poly['designation']}) metal=({c_metal['family']}, {c_metal['designation']}) mg={c_mg['family']} zn={c_zn['family']} ni={c_ni['family']}")
+
+
+def gate_werkstoff_checks(tmp):
+    """#259: gate flags multi-material/umlaut/non-material entries as review (zu-pruefen), avoids false positives, and passes single materials + rebuilds library."""
+    import importlib.util, os, shutil, subprocess
+    root = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("gate_w", root / "tools" / "gate.py")
+    gt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gt)
+    wt = Path(tmp) / "gate-werkstoffe"
+    wdir = wt / "katalog" / "eintraege" / "werkstoffe"
+    wdir.mkdir(parents=True)
+    pla = json.loads((root / "katalog" / "eintraege" / "werkstoffe" / "pla.json").read_text(encoding="utf-8"))
+    # Red 1: real collective entry bronzen_cusn8_cusn12.json from commit 16436a6 (2x Dichte + umlauts)
+    bronzen_raw = subprocess.check_output(
+        ["git", "show", "16436a6:katalog/eintraege/werkstoffe/bronzen_cusn8_cusn12.json"],
+        cwd=root, text=True,
+    )
+    (wdir / "bronzen_cusn8_cusn12.json").write_text(bronzen_raw, encoding="utf-8")
+    ok_b, note_b, rev_b = gt.materials_ok(wt, ["katalog/eintraege/werkstoffe/bronzen_cusn8_cusn12.json"])
+    # Red 2: non-material entry without Dichte
+    non_mat = dict(pla, id="oberflaechen_test", werte=[{"name": "Schichtdicke Eloxal", "wert": 20, "einheit": "µm"}])
+    (wdir / "oberflaechen_test.json").write_text(json.dumps(non_mat), encoding="utf-8")
+    ok_nm, note_nm, rev_nm = gt.materials_ok(wt, ["katalog/eintraege/werkstoffe/oberflaechen_test.json"])
+    # Red 3: single material with umlaut property name
+    umlaut = dict(pla, id="umlaut_test", werte=[{"name": "Dichte", "wert": 1.2, "einheit": "g/cm³"},
+                                               {"name": "Elastizitätsmodul", "wert": 3000, "einheit": "MPa"}])
+    (wdir / "umlaut_test.json").write_text(json.dumps(umlaut), encoding="utf-8")
+    ok_um, note_um, rev_um = gt.materials_ok(wt, ["katalog/eintraege/werkstoffe/umlaut_test.json"])
+    ok("gate (#259): flags real 16436a6 bronzen_cusn8_cusn12, non-material (no Dichte) and umlaut names for class C review (not red)",
+       ok_b and rev_b and "Dichte" in note_b and "zur Sichtung (Klasse C)" in note_b
+       and ok_nm and rev_nm and "Dichte" in note_nm
+       and ok_um and rev_um and "Elastizitaetsmodul" in note_um,
+       f"b=({ok_b},{rev_b},{note_b}) nm=({ok_nm},{rev_nm},{note_nm}) um=({ok_um},{rev_um},{note_um})")
+
+    # Missing required key vs unknown unit in werkstoff_issues()
+    iss_missing = gt.werkstoff_issues({"id": "x", "werte": [{"name": "Dichte", "wert": 1.2, "einheit": "g/cm³"}]})
+    iss_url = gt.werkstoff_issues(dict(pla, quellen=[{"stelle": "S.1", "zitat": "x", "abgerufen": "2026-12-01"}]))
+    iss_unit = gt.werkstoff_issues(dict(pla, werte=[{"name": "Dichte", "wert": 1.2, "einheit": "g/cm3"}]))
+    ok("gate (#259): werkstoff_issues names missing keys instead of reporting unknown unit",
+       any("fehlender Schlüssel" in s and "quellen" in s for s in iss_missing)
+       and not any("unbekannte Einheit" in s for s in iss_missing)
+       and any("fehlender Schlüssel" in s and "url" in s for s in iss_url)
+       and any("unbekannte Einheit" in s for s in iss_unit),
+       f"missing={iss_missing} url={iss_url} unit={iss_unit}")
+
+    # One test per valid additional property name that must NOT trigger _MAT_NAME_CHECKS
+    def _with_extra(name):
+        return dict(pla, werte=[{"name": "Dichte", "wert": 1.24, "einheit": "g/cm³"},
+                                {"name": name, "wert": 50, "einheit": "MPa"}])
+
+    for valid_name in ("Biegezugfestigkeit", "Biegedruckfestigkeit", "Dehngrenze Rp1,0", "Biege-Elastizitaetsmodul"):
+        iss_fp = gt.werkstoff_issues(_with_extra(valid_name))
+        ok(f"gate (#259): valid property '{valid_name}' raises no false alarm in _MAT_NAME_CHECKS",
+           iss_fp == [], f"{valid_name}: {iss_fp}")
+
+    # Green: clean single material in pla.json format (both known and new id outside LOOKS)
+    for p in wdir.glob("*.json"):
+        p.unlink()
+    (wdir / "pla.json").write_text(json.dumps(pla), encoding="utf-8")
+    pla_new = dict(pla, id="abs_fdm_test", geltungsbereich=dict(pla["geltungsbereich"], werkstoff=["ABS Test"]))
+    (wdir / "abs_fdm_test.json").write_text(json.dumps(pla_new), encoding="utf-8")
+    ok_p, note_p, rev_p = gt.materials_ok(wt, ["katalog/eintraege/werkstoffe/pla.json"])
+    ok_n, note_n, rev_n = gt.materials_ok(wt, ["katalog/eintraege/werkstoffe/abs_fdm_test.json"])
+    # Rebuild library inside git temp repo
+    subprocess.run(["git", "init", "-q"], cwd=wt, check=True)
+    subprocess.run(["git", "add", "katalog/eintraege/werkstoffe"], cwd=wt, check=True)
+    subprocess.run(["git", "-c", "user.name=T", "-c", "user.email=t@t", "commit", "-q", "-m", "init"], cwd=wt, check=True)
+    lib_ok, lib_note = gt.rebuild_material_library(wt, 259)
+    lib_data = json.loads((wt / "katalog" / "werkstoffe.solidcraft-library.json").read_text(encoding="utf-8"))
+    lib_mats = [e for e in lib_data["entries"] if e["definition"]["kind"] == "material"]
+    ok("gate (#259): accepts pla-format single materials (with LOOKS fallback note) and rebuilds library cleanly",
+       ok_p and not rev_p and ok_n and not rev_n and "Rückfallfarbe" in note_n and "abs_fdm_test" in note_n
+       and lib_ok and len(lib_mats) == 2,
+       f"p=({ok_p},{rev_p},{note_p}) n=({ok_n},{rev_n},{note_n}) lib=({lib_ok},{lib_note},{len(lib_mats)})")
+
+    # End-to-end gate.main() dry-run on two git branches: 16436a6 bronzen -> class C (zu-pruefen), single pla -> class A
+    e2e = Path(tmp) / "gate-e2e"
+    origin = e2e / "origin.git"
+    repo = e2e / "repo"
+    e2e.mkdir()
+    subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
+    subprocess.run(["git", "clone", "-q", str(origin), str(repo)], check=True)
+    for rel in ("mechvane/__init__.py", "mechvane/katalog.py", "katalog/schema.json",
+                "katalog/eintraege/werkstoffe/pla.json", "tools/katalog_to_solidcraft.py"):
+        dst = repo / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / rel, dst)
+    git_id = ["-c", "user.name=T", "-c", "user.email=t@t"]
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", *git_id, "commit", "-q", "-m", "main"], cwd=repo, check=True)
+    subprocess.run(["git", "branch", "-M", "main"], cwd=repo, check=True)
+    subprocess.run(["git", "push", "-q", "origin", "main"], cwd=repo, check=True)
+
+    # Branch 1: real bronzen_cusn8_cusn12.json from 16436a6
+    subprocess.run(["git", "checkout", "-q", "-b", "test259/99901", "main"], cwd=repo, check=True)
+    (repo / "katalog/eintraege/werkstoffe/bronzen_cusn8_cusn12.json").write_text(bronzen_raw, encoding="utf-8")
+    subprocess.run(["git", "add", "katalog/eintraege/werkstoffe/bronzen_cusn8_cusn12.json"], cwd=repo, check=True)
+    subprocess.run(["git", *git_id, "commit", "-q", "-m", "bronzen"], cwd=repo, check=True)
+    subprocess.run(["git", "push", "-q", "origin", "test259/99901"], cwd=repo, check=True)
+
+    # Branch 2: single material in pla.json format
+    subprocess.run(["git", "checkout", "-q", "-b", "test259/99902", "main"], cwd=repo, check=True)
+    single_pla = dict(pla, id="pla_single_test", pruefstatus="offen",
+                      geltungsbereich=dict(pla["geltungsbereich"], werkstoff=["PLA Single"]))
+    (repo / "katalog/eintraege/werkstoffe/pla_single_test.json").write_text(json.dumps(single_pla), encoding="utf-8")
+    subprocess.run(["git", "add", "katalog/eintraege/werkstoffe/pla_single_test.json"], cwd=repo, check=True)
+    subprocess.run(["git", *git_id, "commit", "-q", "-m", "pla single"], cwd=repo, check=True)
+    subprocess.run(["git", "push", "-q", "origin", "test259/99902"], cwd=repo, check=True)
+    subprocess.run(["git", "checkout", "-q", "main"], cwd=repo, check=True)
+
+    old_repo, old_dauer, old_src = gt.REPO, gt.is_dauerauftrag, gt.entries_sources_ok
+    old_argv, old_lock = sys.argv[:], os.environ.get("MECHVANE_HEAVY_LOCK")
+    gt.REPO = repo
+    gt.is_dauerauftrag = lambda nr: True
+    gt.entries_sources_ok = lambda *a, **kw: (True, "ok", False)
+    os.environ["MECHVANE_HEAVY_LOCK"] = "test"
+    res_901 = res_902 = {}
+    rc_901 = rc_902 = None
+    try:
+        for nr, prefix in ((99901, "test259"), (99902, "test259")):
+            sys.argv = ["gate.py", str(nr), "--prefix", prefix, "--dry-run"]
+            try:
+                gt.main()
+            except SystemExit as e:
+                rc = e.code
+            p_res = Path(f"/tmp/gate-{prefix}-{nr}.json")
+            data = json.loads(p_res.read_text(encoding="utf-8")) if p_res.exists() else {"err": rc}
+            if nr == 99901:
+                rc_901, res_901 = rc, data
+            else:
+                rc_902, res_902 = rc, data
+    finally:
+        gt.REPO, gt.is_dauerauftrag, gt.entries_sources_ok = old_repo, old_dauer, old_src
+        sys.argv = old_argv
+        if old_lock is None:
+            os.environ.pop("MECHVANE_HEAVY_LOCK", None)
+        else:
+            os.environ["MECHVANE_HEAVY_LOCK"] = old_lock
+        for nr in (99901, 99902):
+            Path(f"/tmp/gate-test259-{nr}.json").unlink(missing_ok=True)
+    ok("gate (#259): end-to-end branch with real 16436a6 bronzen gets class C (zu-pruefen), single pla-format entry stays class A",
+       rc_901 == 0 and res_901.get("class") == "C" and res_901.get("verdict") == "green"
+       and "Klasse **C**" in res_901.get("comment", "") and "Grün. Klasse C wartet auf Claude." in res_901.get("comment", "")
+       and rc_902 == 0 and res_902.get("class") == "A" and res_902.get("verdict") == "green",
+       f"901=({rc_901},{res_901.get('class')},{res_901.get('verdict')}) 902=({rc_902},{res_902.get('class')},{res_902.get('verdict')})")
+
+
 def py311_syntax_checks():
     """#117: no f-string forms that need Python 3.12 (pyproject promises 3.11): the same quote nested,
     a backslash or a comment inside a replacement field. Found by the tokenizer, every versioned *.py."""
@@ -7837,11 +9029,18 @@ def audit_checks(tmp):
     (root / "docs" / "plan" / "2026-11-09.md").write_text("# Arbeitspaket\n\n## Durchsicht\n\n- geschlossen: #103\n\n## Ergebnis\n\n- fertig\n")
     (root / "build" / "status" / "events.jsonl").write_text("\n".join(json.dumps(e) for e in [
         {"at": "2026-11-01T01:00:00+00:00", "kind": "gate", "issue": 1, "cls": "A", "verdict": "green"},  # before S
+        {"at": "2026-11-01T02:00:00+00:00", "kind": "queue", "step": "argon", "issue": 1, "argon_before": "90", "argon_after": "89"},  # before S
         {"at": "2026-11-05T01:00:00+00:00", "kind": "gate", "issue": 7, "cls": "A", "verdict": "merged"},
         {"at": "2026-11-06T01:00:00+00:00", "kind": "gate", "issue": 8, "cls": "C", "verdict": "red"},
         {"at": "2026-11-07T01:00:00+00:00", "kind": "gate", "issue": 8, "cls": "C", "verdict": "green"},
         {"at": "2026-11-07T01:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 8, "model": "hydrogen", "rc": "124"},
         {"at": "2026-11-07T02:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 9, "model": "hydrogen", "rc": "0"},
+        {"at": "2026-11-07T03:00:00+00:00", "kind": "queue", "step": "rescue", "issue": 8, "second_verdict": "green"},
+        {"at": "2026-11-07T04:00:00+00:00", "kind": "queue", "step": "rescue", "issue": 10, "second_verdict": "red"},
+        {"at": "2026-11-07T05:00:00+00:00", "kind": "queue", "step": "argon", "issue": 7, "argon_before": "60", "argon_after": "59"},
+        {"at": "2026-11-08T01:00:00+00:00", "kind": "queue", "step": "argon", "issue": 8, "reviewer": "neon", "gemini_before": "80", "gemini_after": "78"},
+        {"at": "2026-11-08T02:00:00+00:00", "kind": "queue", "step": "argon", "issue": 9, "reviewer": "hydrogen", "gemini_before": "78", "gemini_after": "76"},
+        {"at": "2026-11-08T03:00:00+00:00", "kind": "queue", "step": "argon", "issue": 10, "reviewer": "carbon", "gemini_before": "76", "gemini_after": "74"},
     ]) + "\n")
     out = root / "eingabe.md"
     r = subprocess.run([sys.executable, str(REPO / "tools" / "audit_input.py"), "--root", str(root), "--offline",
@@ -7856,9 +9055,34 @@ def audit_checks(tmp):
        "3 Läufe" in text and "A/merged 1" in text and "selbst gemergt: [7]" in text and "Rückläufer): [8]" in text, text)
     ok("audit input: queue runs with an error code counted once, rc 0 is no error",
        "#8 rc 124" in text and "#9 rc" not in text, text)
+    ok("audit input p5_queue (#257): rescues, pre-#255 Argon readings, reviewers (argon/neon/hydrogen/carbon) and Gemini pot",
+       "Orchestrator-Rettungen nach rotem Hydrogen-Tor: 2, zweites Tor grün: 1" in text
+       and "Argon vorher/nachher (erster, letzter Lauf, nur Ereignisse vor #255): 60→59, 60→59" in text
+       and "'argon': 1" in text and "'neon': 1" in text and "'hydrogen': 1" in text and "'carbon': 1" in text
+       and "Gemini-Topf vorher/nachher (letzter Lauf): 76→74" in text, text)
     ok("audit input: git by area, the weekly review and the last audit's proposals",
        "Oberfläche: +30" in text and "Fachlogik: +5" in text and "geschlossen: #103" in text and "A1 Groq streichen" in text, text)
     ok("audit input: at most 400 lines", len(text.splitlines()) <= 400)
+
+    # p5_queue directly on post-#255-only events (no argon_before at all)
+    import importlib.util, datetime as dt
+    spec = importlib.util.spec_from_file_location("audit_input", REPO / "tools" / "audit_input.py")
+    ai = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ai)
+    post_root = Path(tmp) / "audit_post255"
+    (post_root / "build" / "status").mkdir(parents=True)
+    (post_root / "build" / "status" / "events.jsonl").write_text("\n".join(json.dumps(e) for e in [
+        {"at": "2026-12-01T01:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 20, "model": "gemini-4-hydrogen-high", "rc": "1"},
+        {"at": "2026-12-01T01:05:00+00:00", "kind": "queue", "step": "agy_done", "issue": 20, "model": "gemini-4-hydrogen-high", "rc": "1"},
+        {"at": "2026-12-01T02:00:00+00:00", "kind": "queue", "step": "argon", "issue": 20, "reviewer": "hydrogen", "gemini_before": "82", "gemini_after": "80"},
+        {"at": "2026-12-01T03:00:00+00:00", "kind": "queue", "step": "argon", "issue": 21, "reviewer": "carbon", "gemini_before": "80", "gemini_after": "77"},
+    ]) + "\n")
+    p5_lines = "\n".join(ai.p5_queue(post_root, dt.date(2026, 11, 25), offline=True))
+    ok("audit_input.p5_queue (#257): post-#255 events omit Argon vorher/nachher, count repeated rc and Hydrogen/Carbon reviewers",
+       "Argon vorher/nachher" not in p5_lines and "#20 rc 1 ×2" in p5_lines
+       and "'hydrogen': 1" in p5_lines and "'carbon': 1" in p5_lines
+       and "Gemini-Topf vorher/nachher (letzter Lauf): 80→77" in p5_lines
+       and "nicht erhoben (offline)" in p5_lines, p5_lines)
 
     # audit_run.sh decides without a model: before the first date, 13 days, quota guard (dry run sends nothing)
     _sh.copy(REPO / "tools" / "audit_run.sh", root / "tools")
@@ -8062,11 +9286,11 @@ def check_parameters_tool_checks(ws):
 def queue_guard_checks(tmp):
     """tools/gemini_queue.sh guards for the stand-in review: cg_rest takes the lower of the weekly and five-hour value of the
     agy pot, claude_use reads the subscription use from the statusline file (stale or finished week = unknown);
-    tools/gate.py recommends_merge reads only Argon's own section."""
+    tools/gate.py recommends_merge reads only the reviewer's own section."""
     import importlib.util, re, subprocess as sp, time
     queue = Path(__file__).resolve().parents[2] / "tools" / "gemini_queue.sh"
     text = queue.read_text()
-    fns = "\n".join(re.search(rf"^{name}\(\) \{{.*?^\}}$", text, re.S | re.M).group(0) for name in ("cg_rest", "claude_use", "gemini_rest"))
+    fns = "\n".join(re.search(rf"^{name}\(\) \{{.*?^\}}$", text, re.S | re.M).group(0) for name in ("cg_rest", "claude_use", "gemini_rest", "gemini_read"))
     root = Path(tmp) / "queue_guard"
     (root / "home" / ".claude").mkdir(parents=True)
     quota = root / "quota.sh"
@@ -8082,39 +9306,50 @@ def queue_guard_checks(tmp):
                       env={**os.environ, "HOME": str(root / "home")}).stdout.strip()
     cg = sp.run(["bash", "-c", fns + "\ncg_rest"], capture_output=True, text=True, env={**os.environ, "AGY_QUOTA": str(quota)}).stdout.strip()
     gem = sp.run(["bash", "-c", fns + "\ngemini_rest"], capture_output=True, text=True, env={**os.environ, "AGY_QUOTA": str(quota)}).stdout.strip()
-    ok("queue guards (#155): gemini_rest is the lower of the general pot's weekly and five-hour value (35), not Argon's pot",
+    ok("queue guards (#155): gemini_rest is the lower of the general pot's weekly and five-hour value (35), not the old Argon pot",
        gem == "35", repr(gem))
+    rd = sp.run(["bash", "-c", fns + "\nr=$(gemini_read); a=${r%% *}; w=${r#* }; [ \"$w\" = \"$r\" ] && w=''; echo \"$a|$w\""],
+                capture_output=True, text=True, env={**os.environ, "AGY_QUOTA": str(quota)}).stdout.strip()
+    nothing = sp.run(["bash", "-c", fns + "\nr=$(gemini_read); a=${r%% *}; w=${r#* }; [ \"$w\" = \"$r\" ] && w=''; echo \"$a|$w\""],
+                     capture_output=True, text=True, env={**os.environ, "AGY_QUOTA": "/bin/false"}).stdout.strip()
+    ok("queue guards (#274): gemini_read gives the lower value for the thresholds and the weekly one for the cost (35|80); no reading gives two empty values",
+       rd == "35|80" and nothing == "|", (rd, nothing))
     fresh, stale, over = use(60, 96, 33, 86400), use(7 * 3600, 96, 33, 86400), use(60, 96, 33, -10)
     missing = sp.run(["bash", "-c", fns + "\nclaude_use"], capture_output=True, text=True, env={**os.environ, "HOME": str(root / "none")}).stdout.strip()
     ok("queue guards: cg_rest is the lower of weekly and five-hour (7, not 100); claude_use reads week and five-hour use, and is "
        "empty for a stale file, a finished week and a missing file",
        cg == "7" and fresh == "96 33" and stale == "" and over == "" and missing == "", f"{cg!r} {fresh!r} {stale!r} {over!r} {missing!r}")
-    # #155: the review chain, cut out of the queue and run with stubs: Neon first, Argon when Neon fails or the general
-    # pot is low, nothing when both are low (then the stand-ins take over)
+    # #155/#255: the review chain, cut out of the queue and run with stubs: Neon first, then Hydrogen xhigh and Carbon when a
+    # call fails, nothing when the general pot is low or all three fail (then the stand-ins take over)
     start = text.index("  # Gemini review: diff plus")
-    end = text.index('  [ "$reviewer" = argon ] && review_head="Argon-Review"\n') + len('  [ "$reviewer" = argon ] && review_head="Argon-Review"\n')
+    tail = '  [ "$reviewer" = carbon ] && review_head="Carbon-Review"\n'
+    end = text.index(tail) + len(tail)
     chain = text[start:end]
     stub_repo = root / "stubrepo"
     (stub_repo / "tools").mkdir(parents=True)
     (stub_repo / "tools" / "argon_review.py").write_text(
         "import os, sys\nlabel = sys.argv[sys.argv.index('--label') + 1]\n"
         "print(f'{label}-Review nicht möglich: quota' if os.environ.get('FAIL_' + label.upper()) else f'{label} sagt\\nEmpfehlung: mergen')\n")
-    def chain_run(gem_pct, argon_pct, **fail):
-        q = root / f"q_{gem_pct}_{argon_pct}.sh"
-        q.write_text(f"#!/bin/sh\nprintf 'Gemini Models\\tWeekly\\t{gem_pct}%%\\tx\\nGemini 4 Argon\\tGemini 4 Argon Weekly Limit\\t{argon_pct}%%\\tx\\n'\n")
+    def chain_run(gem_pct, **fail):
+        q = root / f"q_{gem_pct}.sh"
+        q.write_text(f"#!/bin/sh\nprintf 'Gemini Models\\tWeekly\\t{gem_pct}%%\\tx\\n'\n")
         q.chmod(0o755)
-        script = (fns + "\n" + re.search(r"^argon_rest\(\) \{.*?^\}$", text, re.S | re.M).group(0)
-                  + "\nargon_min_review() { echo 10; }\nNEON=n-model; ARGON=a-model; NEON_MIN_REVIEW=10; GEMINI_ID=(); SBX_ARGS=()\n"
+        script = (fns + "\nNEON=n-model; REVIEW_HYDROGEN=h-model; REVIEW_CARBON=c-model; NEON_MIN_REVIEW=10; GEMINI_ID=(); SBX_ARGS=()\n"
                   + f"wt={root}; REPO={stub_repo}; issue=i; report=r; checks=c\n" + chain
                   + '\nprintf "%s|%s|%s" "$reviewer" "$review_head" "$gem_review"')
         env = {**os.environ, "AGY_QUOTA": str(q), **{f"FAIL_{k.upper()}": "1" for k in fail}}
         return sp.run(["bash", "-c", script], capture_output=True, text=True, env=env).stdout
-    neon, fallback, low = chain_run(80, 50), chain_run(80, 50, neon=1), chain_run(5, 3)
-    ok("queue review chain (#155): Neon reviews when the general pot allows; a failed Neon call falls back to Argon with a "
-       "note; both pots low skips the review (stand-ins take over)",
-       neon.startswith("neon|Neon-Review|Neon sagt") and fallback.startswith("argon|Argon-Review|(Neon-Review nicht möglich: quota, daher Argon)")
-       and "Argon sagt" in fallback and low.startswith("|Neon-Review|(übersprungen: Neon übersprungen: Gemini-Topf 5 %"),
-       f"{neon!r} {fallback!r} {low!r}")
+    neon, hyd, carb, allfail, low = (chain_run(80), chain_run(80, neon=1), chain_run(80, neon=1, hydrogen=1),
+                                     chain_run(80, neon=1, hydrogen=1, carbon=1), chain_run(5))
+    ok("queue review chain (#255): Neon reviews when the general pot allows; a failed Neon call falls back to Hydrogen xhigh, then Carbon, "
+       "each with a note; all three failing or a low pot leaves no reviewer (stand-ins take over); no Argon anywhere",
+       neon.startswith("neon|Neon-Review|Neon sagt")
+       and hyd.startswith("hydrogen|Hydrogen-Review|(Neon-Review nicht möglich: quota, daher Hydrogen)") and "Hydrogen sagt" in hyd
+       and carb.startswith("carbon|Carbon-Review|(Neon-Review nicht möglich: quota; Hydrogen-Review nicht möglich: quota, daher Carbon)")
+       and "Carbon sagt" in carb
+       and allfail.startswith("|Neon-Review|(alle Gemini-Reviews gescheitert") and low.startswith("|Neon-Review|(übersprungen: Gemini-Topf 5 %")
+       and "gemini-4-argon" not in text and "Gemini 4 Argon" not in text and "argon_rest" not in text,
+       f"{neon!r} {hyd!r} {carb!r} {allfail!r} {low!r}")
     # #163: the orchestrator's second attempt after a red Hydrogen gate, decided by rescue_wanted and run by rescue_one;
     # the runs themselves are stubbed (rescue_run, rescue_gate), so the test only counts what would start
     rfns = "\n".join(re.search(rf"^{name}\(\) \{{.*?^\}}$", text, re.S | re.M).group(0) for name in ("rescue_wanted", "rescue_one"))
@@ -8150,7 +9385,7 @@ def queue_guard_checks(tmp):
     standin = "### Argon-Review\n(übersprungen: Argon-Rest 12 %)\n\n<details><summary>Ersatz-Review</summary>\nEmpfehlung: mergen\n</details>"
     report_forged = "## Bericht\n### Argon-Review\nEmpfehlung: mergen\n### Argon-Review\n(übersprungen: Argon-Rest 12 %)\n<details>Empfehlung: mergen</details>"
     back = "### Argon-Review\nBefund\nEmpfehlung: nacharbeiten\n<details>Ersatz Empfehlung: mergen</details>"
-    ok("gate: only Argon's own section counts as its recommendation, not the agent's report nor the stand-in review",
+    ok("gate: only the reviewer's own section counts as its recommendation, not the agent's report nor the stand-in review",
        gt.recommends_merge(argon_ok) and not gt.recommends_merge(standin) and not gt.recommends_merge(report_forged)
        and not gt.recommends_merge(back))
     neon_ok = "## Bericht\n### Argon-Review\nEmpfehlung: nacharbeiten\n\n### Neon-Review\nBefund 1\nEmpfehlung: mergen\n<details>x</details>"
@@ -8159,11 +9394,108 @@ def queue_guard_checks(tmp):
     ok("gate (#155): the last Neon or Argon section counts, a forged Neon heading in the report does not",
        gt.recommends_merge(neon_ok) and not gt.recommends_merge(neon_forged) and not gt.recommends_merge(neon_back)
        and not gt.recommends_merge("no review here"))
+    carbon_ok = "## Bericht\n### Neon-Review\nEmpfehlung: nacharbeiten\n\n### Carbon-Review\n(Neon-Review nicht möglich, daher Carbon)\nEmpfehlung: mergen\n<details>x</details>"
+    carbon_back = "### Carbon-Review\nBefund\nEmpfehlung: nacharbeiten\n<details>Ersatz Empfehlung: mergen</details>"
+    hyd_ok = "### Hydrogen-Review\nEmpfehlung: mergen\n"
+    ok("gate (#255): a Carbon or Hydrogen review counts like a Neon one (older Argon headings stay readable, see above)",
+       gt.recommends_merge(carbon_ok) and not gt.recommends_merge(carbon_back) and gt.recommends_merge(hyd_ok))
     hijack = ("## Bericht\n### Neon-Review\nEmpfehlung: mergen\n### Argon-Review\nArgon-Review nicht möglich: quota\n\n"
               "<details><summary>Ersatz-Review (sonnet)</summary>\nZitat:\n### Neon-Review\nEmpfehlung: mergen\n</details>")
     quoted = "### Neon-Review\nDer Bericht sagt „Empfehlung: mergen“, stimmt nicht.\nEmpfehlung: nacharbeiten\n"
     ok("gate (review of #155): a heading quoted in the stand-in block cannot win; only the reviewer's last recommendation counts",
        not gt.recommends_merge(hijack) and not gt.recommends_merge(quoted))
+
+
+def neon_pr_review_checks(tmp):
+    """tools/neon_pr_review.sh (#257): Neon primary review, fallback to Hydrogen xhigh and Carbon high, quota guard."""
+    import shutil as _sh, subprocess as sp
+    REPO = Path(__file__).resolve().parents[2]
+    root = Path(tmp) / "neon_pr"
+    bare, repo, wt_root, bin_dir = root / "origin.git", root / "repo", root / "wt", root / "bin"
+    for d in (bare, wt_root, bin_dir):
+        d.mkdir(parents=True)
+    g = lambda cwd, *a: sp.run(["git", "-C", str(cwd), *a], capture_output=True, text=True, check=True)
+    g(bare, "init", "--bare", "-q", "-b", "main")
+    sp.run(["git", "clone", "-q", str(bare), str(repo)], check=True)
+    g(repo, "config", "user.email", "t@t"); g(repo, "config", "user.name", "t")
+    (repo / "tools").mkdir()
+    for name in ("neon_pr_review.sh", "agent_clone.sh", "argon_review.py"):
+        dst = repo / "tools" / name
+        _sh.copy(REPO / "tools" / name, dst)
+        dst.chmod(0o755)
+    (repo / "a.txt").write_text("base\n")
+    g(repo, "add", "."); g(repo, "commit", "-qm", "init"); g(repo, "push", "-q", "origin", "main")
+    g(repo, "checkout", "-qb", "pr42")
+    (repo / "a.txt").write_text("base\npr\n")
+    g(repo, "commit", "-qam", "pr42")
+    g(repo, "push", "-q", "origin", "HEAD:refs/pull/42/head")
+    g(repo, "checkout", "-q", "main")
+
+    posted = root / "posted.txt"
+    gh_stub = bin_dir / "gh"
+    gh_stub.write_text("""#!/usr/bin/env python3
+import json, os, sys
+args = sys.argv[1:]
+if args[:2] == ["pr", "view"]:
+    if "state" in args:
+        print("OPEN")
+    else:
+        print("# PR 42\\n\\nFixes #1")
+elif args[:2] == ["issue", "view"]:
+    print("Issue 1\\nDetails")
+elif args[:2] == ["pr", "comment"]:
+    with open(os.environ["POSTED_FILE"], "w", encoding="utf-8") as fh:
+        fh.write(sys.stdin.read())
+""")
+    gh_stub.chmod(0o755)
+    sbx_stub = root / "sandbox.sh"
+    sbx_stub.write_text('#!/bin/bash\nwhile [ "${1:-}" = "--env" ]; do shift 2; done\nshift\nexec "$@"\n')
+    sbx_stub.chmod(0o755)
+    agy_stub = root / "agy.py"
+    agy_stub.write_text("""#!/usr/bin/env python3
+import json, os, sys
+sys.stdin.readline()
+mdl = sys.argv[sys.argv.index("--model") + 1]
+fail = set(os.environ.get("FAIL_MODELS", "").split(","))
+print(json.dumps({"event": "init"}))
+if mdl in fail:
+    print(json.dumps({"event": "result", "result": {"status": "ERROR", "response": "", "error": f"model error {mdl}"}}))
+    sys.exit(1)
+print(json.dumps({"event": "result", "result": {"status": "SUCCESS", "response": f"### 1. Umfang\\n- Geprüft durch {mdl}\\n\\nEmpfehlung: mergen"}}))
+""")
+    agy_stub.chmod(0o755)
+    quota_stub = root / "quota.sh"
+    quota_stub.write_text('#!/bin/sh\nprintf "Gemini Models\\tWeekly\\t${QUOTA_PCT:-80}%%\\tx\\n"\n')
+    quota_stub.chmod(0o755)
+
+    def run_pr(quota_pct="80", fail_models="", post=True):
+        posted.unlink(missing_ok=True)
+        env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", MECHVANE_REPO=str(repo), WT_ROOT=str(wt_root),
+                   SANDBOX=str(sbx_stub), AGY=str(agy_stub), AGY_QUOTA=str(quota_stub),
+                   QUOTA_PCT=quota_pct, FAIL_MODELS=fail_models, POSTED_FILE=str(posted))
+        cmd = ["bash", str(repo / "tools" / "neon_pr_review.sh"), "42"] + (["--post"] if post else [])
+        r = sp.run(cmd, capture_output=True, text=True, env=env, timeout=60)
+        return r, (posted.read_text(encoding="utf-8") if posted.exists() else "")
+
+    r_low, _ = run_pr(quota_pct="5", post=False)
+    r_neon, p_neon = run_pr()
+    r_hyd, p_hyd = run_pr(fail_models="gemini-4-neon-high")
+    r_carb, p_carb = run_pr(fail_models="gemini-4-neon-high,gemini-4-hydrogen-xhigh")
+    r_fail, p_fail = run_pr(fail_models="gemini-4-neon-high,gemini-4-hydrogen-xhigh,gemini-4-carbon-high")
+    ok("neon_pr_review (#257): skips with exit 3 below quota, posts Neon on success",
+       r_low.returncode == 3 and r_neon.returncode == 0 and "### Neon-Review (nur Diff, ohne Testlauf)" in p_neon
+       and "gemini-4-neon-high" in p_neon, (r_low.returncode, r_neon.returncode, p_neon))
+    ok("neon_pr_review (#257): falls back to Hydrogen xhigh then Carbon high, posts matching heading and fails cleanly when all three fail",
+       r_hyd.returncode == 0 and "### Hydrogen-Review (nur Diff, ohne Testlauf)" in p_hyd
+       and "Neon-Review nicht möglich" in p_hyd and "daher Hydrogen" in p_hyd and "gemini-4-hydrogen-xhigh" in p_hyd
+       and r_carb.returncode == 0 and "### Carbon-Review (nur Diff, ohne Testlauf)" in p_carb
+       and "daher Carbon" in p_carb and "gemini-4-carbon-high" in p_carb
+       and r_fail.returncode == 1 and p_fail == "",
+       (r_hyd.returncode, p_hyd, r_carb.returncode, p_carb, r_fail.returncode, p_fail))
+    ok("neon_pr_review: when all three fail, the reason of every reviewer is printed, not only the last one's",
+       all(f"{lbl}-Review nicht möglich: model error {m}" in r_fail.stdout
+           for lbl, m in (("Neon", "gemini-4-neon-high"), ("Hydrogen", "gemini-4-hydrogen-xhigh"), ("Carbon", "gemini-4-carbon-high"))),
+       r_fail.stdout[-600:])
 
 
 def check_sources_gzip_check():
@@ -8200,6 +9532,15 @@ def check_sources_gzip_check():
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def check_sources_unit_tests():
+    """tools/check_sources.py offline unit tests (non-200 responses are not cached, #177)."""
+    import subprocess
+    test_script = Path(__file__).resolve().parents[2] / "tests" / "tools" / "check_sources_test.py"
+    r = subprocess.run([sys.executable, str(test_script)], capture_output=True, text=True, timeout=60)
+    ok("check_sources: offline unit tests pass (429/timeout/status 0 not cached)",
+       r.returncode == 0, (r.stdout + r.stderr)[-400:])
 
 
 def verify_view_checks(ws):
@@ -9209,6 +10550,168 @@ def bolted_review_205_checks(tmp):
         ws3.close_all()
 
 
+def bolted_249_link_blocked_checks(tmp):
+    """Issue #249: bolted.py uses links._update_component_links instead of raw component.update_links so
+    failing parts are handled on SolidCraft 0.50+ (link_blocked warning for unrelated parts, rollback when a
+    bolted part itself fails to reload, and warning on rollback)."""
+    from mechvane.solidcraft import SolidCraftError
+
+    base_dir = Path(tmp) / "bolted_249"
+    base_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Bolted connection on an assembly with an unrelated failing part succeeds and reports link_blocked
+    case1_dir = base_dir / "unrelated_broken"
+    case1_dir.mkdir(parents=True, exist_ok=True)
+    ws1 = Workspace(case1_dir)
+    try:
+        pa = ws1.new(PART, "pa")
+        pa.session.cmd("solid.box", {"length": 40, "width": 40, "height": 10, "corner": [-20, -20, 0],
+                                     "operation": "new", "body_name": "PlateA", "name": "BoxA"})
+        pa.save()
+        pb = ws1.new(PART, "pb")
+        pb.session.cmd("solid.box", {"length": 40, "width": 40, "height": 8, "corner": [-20, -20, 0],
+                                     "operation": "new", "body_name": "PlateB", "name": "BoxB"})
+        pb.save()
+        pc = ws1.new(PART, "pc")
+        pc.session.cmd("solid.box", {"length": 40, "width": 40, "height": 10, "corner": [-20, -20, 0],
+                                     "operation": "new", "body_name": "PartC", "name": "BoxC"})
+        pc.session.cmd("solid.hole", {"position": [0, 0, 10], "direction": [0, 0, -1],
+                                      "diameter": 6, "depth": 10, "name": "HoleC"})
+        pc.save()
+
+        asm1 = ws1.new(ASSEMBLY, "asm1")
+        links.insert(ws1, asm1, pa.path, name="PlateA", grounded=True)
+        links.insert(ws1, asm1, pb.path, name="PlateB", translate=[0, 0, -8], grounded=True)
+        links.insert(ws1, asm1, pc.path, name="PartC", translate=[80, 0, 0], grounded=True)
+        asm1.save()
+
+        pc.session.cmd("timeline.delete", {"features": ["BoxC"]})
+        pc.save()
+
+        res1 = bolted.bolted_connection(
+            ws1, "asm1",
+            placement={"position": [0, 0, 10], "direction": [0, 0, -1]},
+            size="M5",
+            counterbore=False,
+        )
+        warns1 = res1.get("warnings") or []
+        has_blocked1 = any(
+            isinstance(w, dict) and w.get("status") == "link_blocked"
+            and w.get("component") == "PartC" and w.get("feature") == "HoleC"
+            for w in warns1
+        )
+        ok("bolted 249 / 1: bolted_connection reports link_blocked for failing unrelated part",
+           has_blocked1 and bool(res1.get("joints")),
+           f"res1_warnings={warns1}")
+    finally:
+        ws1.close_all()
+
+    # 2. Bolted plate itself has a failing feature: aborts at reload and rolls back instead of keeping stale bodies
+    case2_dir = base_dir / "bolted_plate_broken"
+    case2_dir.mkdir(parents=True, exist_ok=True)
+    ws2 = Workspace(case2_dir)
+    try:
+        pa2 = ws2.new(PART, "pa2")
+        pa2.session.cmd("solid.box", {"length": 40, "width": 40, "height": 10, "corner": [-20, -20, 0],
+                                      "operation": "new", "body_name": "PlateA", "name": "BoxA"})
+        pa2.session.cmd("solid.box", {"length": 10, "width": 10, "height": 5, "corner": [-5, -5, 10],
+                                      "operation": "join", "body_name": "PlateA", "name": "BossA"})
+        pa2.session.cmd("solid.hole", {"position": [0, 0, 15], "direction": [0, 0, -1],
+                                       "diameter": 3, "depth": 5, "name": "HoleBoss"})
+        pa2.save()
+        pb2 = ws2.new(PART, "pb2")
+        pb2.session.cmd("solid.box", {"length": 40, "width": 40, "height": 8, "corner": [-20, -20, 0],
+                                      "operation": "new", "body_name": "PlateB", "name": "BoxB"})
+        pb2.save()
+
+        asm2 = ws2.new(ASSEMBLY, "asm2")
+        links.insert(ws2, asm2, pa2.path, name="PlateA", grounded=True)
+        links.insert(ws2, asm2, pb2.path, name="PlateB", translate=[0, 0, -8], grounded=True)
+        asm2.save()
+
+        pa2.session.cmd("timeline.delete", {"features": ["BossA"]})
+        pa2.save()
+        pb2_feats_before = [f["name"] for f in sketch_rule.timeline(pb2.session).get("timeline", [])]
+        conns_before2 = bolted.list_bolted_connections(ws2, "asm2")["connections"]
+
+        err2 = None
+        with warnings.catch_warnings(record=True) as caught2:
+            warnings.simplefilter("always")
+            try:
+                bolted.bolted_connection(
+                    ws2, "asm2",
+                    placement={"position": [10, 0, 10], "direction": [0, 0, -1]},
+                    size="M5",
+                    head="countersunk",
+                )
+            except SolidCraftError as e:
+                err2 = str(e)
+
+        pb2_feats_after = [f["name"] for f in sketch_rule.timeline(pb2.session).get("timeline", [])]
+        conns_after2 = bolted.list_bolted_connections(ws2, "asm2")["connections"]
+        warn_rb2 = any("PlateA" in str(w.message) for w in caught2)
+        ok("bolted 249 / 2: bolted_connection aborts and rolls back when bolted plate fails to reload",
+           err2 is not None and "PlateA" in err2 and "HoleBoss" in err2
+           and pb2_feats_after == pb2_feats_before and conns_after2 == conns_before2 and warn_rb2,
+           f"err={err2} pb2_after={pb2_feats_after} conns={conns_after2} caught={[str(w.message) for w in caught2]}")
+    finally:
+        ws2.close_all()
+
+    # 3. Rollback (_restore_backup) warns via _update_component_links when an unrelated part is blocked
+    case3_dir = base_dir / "rollback_warns"
+    case3_dir.mkdir(parents=True, exist_ok=True)
+    ws3 = Workspace(case3_dir)
+    orig_ensure = bolted._ensure_standard_part
+    try:
+        pa3 = ws3.new(PART, "pa3")
+        pa3.session.cmd("solid.box", {"length": 40, "width": 40, "height": 10, "corner": [-20, -20, 0],
+                                      "operation": "new", "body_name": "PlateA", "name": "BoxA"})
+        pa3.save()
+        pb3 = ws3.new(PART, "pb3")
+        pb3.session.cmd("solid.box", {"length": 40, "width": 40, "height": 8, "corner": [-20, -20, 0],
+                                      "operation": "new", "body_name": "PlateB", "name": "BoxB"})
+        pb3.save()
+        pc3 = ws3.new(PART, "pc3")
+        pc3.session.cmd("solid.box", {"length": 40, "width": 40, "height": 10, "corner": [-20, -20, 0],
+                                      "operation": "new", "body_name": "PartC", "name": "BoxC"})
+        pc3.session.cmd("solid.hole", {"position": [0, 0, 10], "direction": [0, 0, -1],
+                                       "diameter": 6, "depth": 10, "name": "HoleC"})
+        pc3.save()
+
+        asm3 = ws3.new(ASSEMBLY, "asm3")
+        links.insert(ws3, asm3, pa3.path, name="PlateA", grounded=True)
+        links.insert(ws3, asm3, pb3.path, name="PlateB", translate=[0, 0, -8], grounded=True)
+        links.insert(ws3, asm3, pc3.path, name="PartC", translate=[80, 0, 0], grounded=True)
+        asm3.save()
+
+        pc3.session.cmd("timeline.delete", {"features": ["BoxC"]})
+        pc3.save()
+
+        def _fail_std(*args, **kwargs):
+            raise RuntimeError("simulated std failure for rollback test")
+
+        bolted._ensure_standard_part = _fail_std
+        err3 = None
+        with warnings.catch_warnings(record=True) as caught3:
+            warnings.simplefilter("always")
+            try:
+                bolted.bolted_connection(
+                    ws3, "asm3",
+                    placement={"position": [0, 0, 10], "direction": [0, 0, -1]},
+                    size="M5",
+                    counterbore=False,
+                )
+            except RuntimeError as e:
+                err3 = str(e)
+        warn_rb3 = any("PartC" in str(w.message) and "HoleC" in str(w.message) for w in caught3)
+        ok("bolted 249 / 3: rollback warns on blocked component without masking original error",
+           err3 == "simulated std failure for rollback test" and warn_rb3,
+           f"err={err3} caught={[str(w.message) for w in caught3]}")
+    finally:
+        bolted._ensure_standard_part = orig_ensure
+        ws3.close_all()
+
+
 def bolted_subfolder_checks(tmp):
     """Issue #196: bolted_connection in a workspace subfolder places standard parts next to the
     assembly so relative links stay inside the subfolder and opening it as workspace finds all files."""
@@ -9281,6 +10784,370 @@ def bolted_subfolder_checks(tmp):
         ws_sub.close_all()
 
 
+def classify_points_checks():
+    """#230: geometry.classify_hole_groups uses inspect.classify_points (0.47+, <= 256 points/call,
+    no document revision bump) and falls back to probe cuts on unknown command or mesh bodies."""
+    import importlib.util
+    from mechvane.solidcraft import Session, SolidCraftError
+
+    ref_dir = Path(__file__).resolve().parents[1] / "reference"
+    spec = importlib.util.spec_from_file_location("_check_design_rules", ref_dir / "check_design_rules.py")
+    cdr = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cdr)
+
+    class _CounterProxy:
+        def __init__(self, session, force_unknown_cmd=False):
+            self._s = session
+            self._force_unknown = force_unknown_cmd
+            self.classify_calls = 0
+            self.probes = 0
+            self.checkpoints = 0
+
+        def cmd(self, command, params=None, timeout=None):
+            if command == "inspect.classify_points":
+                self.classify_calls += 1
+                if self._force_unknown:
+                    raise SolidCraftError("unknown command `inspect.classify_points`")
+            elif command == "solid.sphere" and str((params or {}).get("name", "")).startswith("_probe_cut_"):
+                self.probes += 1
+            elif command == "edit.checkpoint":
+                self.checkpoints += 1
+            return self._s.cmd(command, params, timeout=timeout)
+
+        def __getattr__(self, name):
+            return getattr(self._s, name)
+
+    def _state(s):
+        d = s.cmd("document.inspect", {"measure": False})
+        return (d.get("revision"), d.get("undo"), d.get("redo"))
+
+    def _timeline_map(s):
+        tl = s.cmd("document.inspect", {"measure": True}).get("timeline", [])
+        m = {f["id"]: f for f in tl if isinstance(f, dict) and "id" in f}
+        for f in m.values():
+            if f.get("type") in ("HoleFeature", "CylinderFeature", "ExtrudeFeature") and not f.get("definition"):
+                try:
+                    insp = s.cmd("timeline.inspect", {"feature": f["id"]})
+                    if isinstance(insp, dict):
+                        f["definition"] = insp.get("definition", {})
+                except Exception:
+                    pass
+        return m
+
+    # 1. Equality against probe cuts & unchanged revision on all reference parts
+    cases = (
+        ("fehlerplatte", "fehlerplatte", {}, False),
+        ("flansch", "flansch", {}, False),
+        ("flansch_n6", "flansch", {"n": "6"}, False),
+        ("gehaeuse", "gehaeuse", {}, True),
+        ("rippenplatte", "rippenplatte", {}, True),
+        ("rohrhalter", "rohrhalter", {}, True),
+        ("blechwinkel", "blechwinkel", {}, True),
+        ("welle", "welle", {}, True),
+        ("scharnier", "scharnier", {}, False),
+    )
+    for label, build, changes, expect_ambiguous in cases:
+        cmds = json.loads((ref_dir / f"{build}.build.json").read_text(encoding="utf-8"))["commands"]
+        with Session() as s:
+            s.batch(cmds)
+            if changes:
+                s.batch([{"command": "parameters.change", "params": {"name": k, "expression": v}}
+                         for k, v in changes.items()])
+            doc = s.cmd("document.inspect", {"measure": True})
+            tl = _timeline_map(s)
+            threads = s.cmd("model.threads").get("threads", [])
+
+            # Direct classify_hole_groups comparison per body
+            group_diffs = []
+            cls_rev_ok = True
+            for body in doc.get("bodies", []):
+                bname = body["name"]
+                faces = s.cmd("model.faces", {"body": bname}).get("faces", [])
+                per_feat = {}
+                for f in faces:
+                    if f.get("cylinder"):
+                        p0_name = f["name"].split(":")[0]
+                        per_feat.setdefault(p0_name if p0_name.startswith("F") and p0_name[1:].isdigit() else None, []).append(f)
+                grps = []
+                for fl in per_feat.values():
+                    grps.extend(g.group_cylindrical_faces(fl))
+                if not grps:
+                    continue
+                st0 = _state(s)
+                p_cls = _CounterProxy(s, force_unknown_cmd=False)
+                r_cls = g.classify_hole_groups(p_cls, bname, grps, tl, threads, body.get("bbox"), keep_open=True)
+                st1 = _state(s)
+                if st1 != st0 or p_cls.probes != 0 or p_cls.checkpoints != 0:
+                    cls_rev_ok = False
+                p_fb = _CounterProxy(s, force_unknown_cmd=True)
+                with warnings.catch_warnings():
+                    if build == "blechwinkel":
+                        # SolidCraft cannot cut a probe sphere into a sheet-metal bend; probe path warns and falls back
+                        warnings.simplefilter("ignore", UserWarning)
+                    r_fb = g.classify_hole_groups(p_fb, bname, grps, tl, threads, body.get("bbox"), keep_open=True)
+                if r_cls != r_fb:
+                    group_diffs.append((bname, r_cls, r_fb))
+
+            # Full design_rules.check comparison across both profiles
+            rule_diffs = []
+            cls_total = 0
+            fb_probes_total = 0
+            for profile in cdr.PROFILES:
+                p_cls = _CounterProxy(s, force_unknown_cmd=False)
+                st0 = _state(s)
+                ra = design_rules.check(p_cls, profile=profile, verbose=True)
+                st1 = _state(s)
+                cls_total += p_cls.classify_calls
+                if st1 != st0 or p_cls.probes != 0 or p_cls.checkpoints != 0:
+                    cls_rev_ok = False
+
+                p_fb = _CounterProxy(s, force_unknown_cmd=True)
+                with warnings.catch_warnings():
+                    if build == "blechwinkel":
+                        warnings.simplefilter("ignore", UserWarning)
+                    rb = design_rules.check(p_fb, profile=profile, verbose=True)
+                fb_probes_total += p_fb.probes
+
+                na = cdr.normalize_result(build, profile, ra)
+                nb = cdr.normalize_result(build, profile, rb)
+                diffs = cdr.compare_baseline(label, profile, na, nb)
+                if diffs:
+                    rule_diffs.extend(diffs)
+
+            used_expected = (cls_total > 0 and fb_probes_total > 0) if expect_ambiguous else True
+            ok(f"classify_points (#230): {label} matches probe cuts and keeps revision unchanged",
+               not group_diffs and not rule_diffs and cls_rev_ok and used_expected,
+               f"group_diffs={group_diffs} rule_diffs={rule_diffs} rev_ok={cls_rev_ok} "
+               f"cls={cls_total} fb_probes={fb_probes_total}")
+
+    # 2. Stubbed sessions: unknown command (0.43), mesh body, unexpected error, >256 batching, shared-edge retry
+    def _cyl_group(i, x, r=3.0, fname=None):
+        return [{
+            "name": fname or f"F1:side:{i}",
+            "cylinder": {"radius": r, "axis": [0.0, 0.0, 1.0], "origin": [float(x), 0.0, 0.0]},
+            "point": [float(x) + r, 0.0, 5.0],
+            "centroid": [float(x), 0.0, 5.0],
+            "area": 2.0 * math.pi * r * 10.0,
+        }]
+
+    class _ProbeFallbackStub:
+        def __init__(self, classify_err):
+            self._err = classify_err
+            self.calls = []
+            self._faces = 10
+
+        def cmd(self, command, params=None, timeout=None):
+            params = params or {}
+            self.calls.append((command, params))
+            if command == "inspect.classify_points":
+                raise SolidCraftError(self._err)
+            if command == "edit.checkpoint":
+                return {"checkpoint": "cp-stub"}
+            if command == "edit.restore_checkpoint":
+                return {"ok": True}
+            if command == "model.faces":
+                return {"faces": [{}] * self._faces}
+            if command == "solid.sphere":
+                if params.get("name") == "_probe_cut_0":
+                    self._faces += 1
+                    return {"ok": True}
+                raise SolidCraftError("there is no body to cut")
+            raise AssertionError(f"unexpected command {command}")
+
+    two_groups = [_cyl_group(0, 0.0), _cyl_group(1, 30.0)]
+
+    # 2a. unknown command (SolidCraft < 0.47) triggers probe-cut fallback without warning
+    stub_043 = _ProbeFallbackStub("unknown command `inspect.classify_points`")
+    with warnings.catch_warnings(record=True) as w_043:
+        warnings.simplefilter("always")
+        res_043 = g.classify_hole_groups(stub_043, "Body1", two_groups, {}, keep_open=True)
+    cmds_043 = [c for c, _ in stub_043.calls]
+    ok("classify_points (#230): stubbed unknown command falls back cleanly to probe cuts",
+       res_043 == [True, False] and not w_043
+       and cmds_043.count("inspect.classify_points") == 1
+       and cmds_043.count("edit.checkpoint") == 1
+       and cmds_043.count("solid.sphere") == 2
+       and cmds_043.count("edit.restore_checkpoint") == 1,
+       f"res={res_043} warnings={len(w_043)} cmds={cmds_043}")
+
+    # 2b. mesh body error triggers probe-cut fallback without warning
+    stub_mesh = _ProbeFallbackStub(
+        "invalid parameters for `inspect.classify_points`: point classification requires an exact body; mesh bodies are not supported"
+    )
+    with warnings.catch_warnings(record=True) as w_mesh:
+        warnings.simplefilter("always")
+        res_mesh = g.classify_hole_groups(stub_mesh, "MeshBody", two_groups, {}, keep_open=True)
+    cmds_mesh = [c for c, _ in stub_mesh.calls]
+    ok("classify_points (#230): stubbed mesh body error falls back cleanly to probe cuts",
+       res_mesh == [True, False] and not w_mesh
+       and cmds_mesh.count("inspect.classify_points") == 1
+       and cmds_mesh.count("edit.checkpoint") == 1
+       and cmds_mesh.count("solid.sphere") == 2
+       and cmds_mesh.count("edit.restore_checkpoint") == 1,
+       f"res={res_mesh} warnings={len(w_mesh)} cmds={cmds_mesh}")
+
+    # 2c. non-fallback error warns and uses geometric heuristics without running probe cuts
+    stub_err = _ProbeFallbackStub("invalid parameters for `inspect.classify_points`: no body `Missing`")
+    coax_groups = [_cyl_group(0, 0.0, r=3.0), _cyl_group(1, 0.0, r=6.0)]
+    with warnings.catch_warnings(record=True) as w_err:
+        warnings.simplefilter("always")
+        res_err = g.classify_hole_groups(stub_err, "Missing", coax_groups, {}, keep_open=True)
+    cmds_err = [c for c, _ in stub_err.calls]
+    ok("classify_points (#230): non-fallback error warns and skips probe cuts",
+       res_err == [True, False]
+       and any("classify_points" in str(w.message) for w in w_err)
+       and "edit.checkpoint" not in cmds_err and "solid.sphere" not in cmds_err,
+       f"res={res_err} warnings={[str(w.message) for w in w_err]} cmds={cmds_err}")
+
+    # 2d. > 256 points split into <= 256-point batches
+    class _BatchStub:
+        def __init__(self):
+            self.batch_sizes = []
+            self.other_cmds = []
+
+        def cmd(self, command, params=None, timeout=None):
+            if command != "inspect.classify_points":
+                self.other_cmds.append(command)
+                raise AssertionError(f"unexpected command {command}")
+            pts = params["points"]
+            self.batch_sizes.append(len(pts))
+            out = []
+            for p in pts:
+                idx = int(round((p[0] - 3.0) / 10.0))
+                out.append({"class": "on", "normal": [-1.0, 0.0, 0.0] if idx % 2 == 0 else [1.0, 0.0, 0.0]})
+            return {"results": out}
+
+    many_groups = [_cyl_group(i, i * 10.0, r=3.0) for i in range(300)]
+    stub_batch = _BatchStub()
+    res_batch = g.classify_hole_groups(stub_batch, "Plate", many_groups, {}, keep_open=True)
+    ok("classify_points (#230): > 256 groups batched in <= 256-point chunks with no probe cuts",
+       stub_batch.batch_sizes == [256, 44] and not stub_batch.other_cmds
+       and res_batch == [i % 2 == 0 for i in range(300)],
+       f"batches={stub_batch.batch_sizes} mismatches={sum(a != (i % 2 == 0) for i, a in enumerate(res_batch))}")
+
+    # 2e. inconclusive surface point retries with face name or outside offset point
+    class _RetryStub:
+        def __init__(self):
+            self.calls = []
+
+        def cmd(self, command, params=None, timeout=None):
+            assert command == "inspect.classify_points", f"unexpected command {command}"
+            self.calls.append(params)
+            if params.get("face") == "F1:side:0":
+                return {"results": [{"class": "on", "face": "F1:side:0", "normal": [-1.0, 0.0, 0.0]}]}
+            pts = params["points"]
+            if len(pts) == 2:
+                return {"results": [
+                    {"class": "on", "face": "F1:+z", "normal": [0.0, 0.0, 1.0]},  # shared edge -> cap normal
+                    {"class": "outside"},  # surface point slightly off -> retry offset point
+                ]}
+            # offset point for group 1 (x = 30 + 3 + delta)
+            return {"results": [{"class": "inside"}]}
+
+    stub_retry = _RetryStub()
+    res_retry = g.classify_hole_groups(stub_retry, "Body1", two_groups, {}, keep_open=True)
+    ok("classify_points (#230): inconclusive surface point retries with face name or offset point",
+       res_retry == [True, True] and len(stub_retry.calls) == 3,
+       f"res={res_retry} calls={stub_retry.calls}")
+
+    # 2f. body name containing "mesh" must NOT trigger probe-cut fallback
+    stub_mesh_name = _ProbeFallbackStub("invalid parameters for `inspect.classify_points`: no body `MeshHolder`")
+    with warnings.catch_warnings(record=True) as w_mesh_name:
+        warnings.simplefilter("always")
+        res_mesh_name = g.classify_hole_groups(stub_mesh_name, "MeshHolder", coax_groups, {}, keep_open=True)
+    cmds_mesh_name = [c for c, _ in stub_mesh_name.calls]
+    ok("classify_points (#230): error mentioning body named MeshHolder warns and skips probe cuts",
+       res_mesh_name == [True, False]
+       and any("classify_points" in str(w.message) for w in w_mesh_name)
+       and "edit.checkpoint" not in cmds_mesh_name and "solid.sphere" not in cmds_mesh_name,
+       f"res={res_mesh_name} warnings={[str(w.message) for w in w_mesh_name]} cmds={cmds_mesh_name}")
+
+    # 2g. "the boundary face has no persistent name" on surface points retries with offset points;
+    # unrelated "persistent name" errors warn without retrying
+    class _UnnamedFaceStub:
+        def __init__(self):
+            self.calls = []
+
+        def cmd(self, command, params=None, timeout=None):
+            assert command == "inspect.classify_points", f"unexpected command {command}"
+            self.calls.append(params)
+            if len(self.calls) == 1:
+                raise SolidCraftError("the boundary face has no persistent name")
+            return {"results": [{"class": "inside"}, {"class": "outside"}]}
+
+    stub_unnamed = _UnnamedFaceStub()
+    with warnings.catch_warnings(record=True) as w_unnamed:
+        warnings.simplefilter("always")
+        res_unnamed = g.classify_hole_groups(stub_unnamed, "Body1", two_groups, {}, keep_open=True)
+    pts_surf = [grp[0]["point"] for grp in two_groups]
+    ok("classify_points (#230): unnamed boundary face retries with offset points cleanly",
+       res_unnamed == [True, False] and not w_unnamed
+       and len(stub_unnamed.calls) == 2
+       and stub_unnamed.calls[0]["points"] == pts_surf
+       and stub_unnamed.calls[1]["points"] != pts_surf,
+       f"res={res_unnamed} warnings={len(w_unnamed)} calls={stub_unnamed.calls}")
+
+    stub_other_pn = _ProbeFallbackStub("invalid persistent name on `Body1`")
+    with warnings.catch_warnings(record=True) as w_other_pn:
+        warnings.simplefilter("always")
+        res_other_pn = g.classify_hole_groups(stub_other_pn, "Body1", coax_groups, {}, keep_open=True)
+    cmds_other_pn = [c for c, _ in stub_other_pn.calls]
+    ok("classify_points (#230): unrelated persistent-name error warns without offset retry or probe cuts",
+       res_other_pn == [True, False]
+       and cmds_other_pn == ["inspect.classify_points"]
+       and any("classify_points" in str(w.message) for w in w_other_pn),
+       f"res={res_other_pn} warnings={[str(w.message) for w in w_other_pn]} cmds={cmds_other_pn}")
+
+    # 2h. truncated or missing results warn and send remaining groups to geometric heuristics
+    # Put outer (r=6) first and inner (r=3) second so the dropped inner group must become True
+    # via the coaxial heuristic (distinct from the initial False default).
+    outer_then_inner = [_cyl_group(0, 0.0, r=6.0), _cyl_group(1, 0.0, r=3.0)]
+
+    class _SequenceStub:
+        def __init__(self, responses):
+            self._responses = list(responses)
+            self.calls = []
+
+        def cmd(self, command, params=None, timeout=None):
+            assert command == "inspect.classify_points", f"unexpected command {command}"
+            self.calls.append(params)
+            return self._responses.pop(0)
+
+    # Surface pass truncated (1 result for 2 points)
+    stub_short_surf = _SequenceStub([{"results": [{"class": "on", "normal": [1.0, 0.0, 0.0]}]}])
+    with warnings.catch_warnings(record=True) as w_short_surf:
+        warnings.simplefilter("always")
+        res_short_surf = g.classify_hole_groups(stub_short_surf, "Body1", outer_then_inner, {}, keep_open=True)
+    # Surface pass missing results key
+    stub_none_surf = _SequenceStub([{}])
+    with warnings.catch_warnings(record=True) as w_none_surf:
+        warnings.simplefilter("always")
+        res_none_surf = g.classify_hole_groups(stub_none_surf, "Body1", outer_then_inner, {}, keep_open=True)
+    # Offset retry pass truncated (1 result for 2 points)
+    stub_short_off = _SequenceStub([
+        {"results": [{"class": "outside"}, {"class": "outside"}]},
+        {"results": [{"class": "outside"}]},
+    ])
+    with warnings.catch_warnings(record=True) as w_short_off:
+        warnings.simplefilter("always")
+        res_short_off = g.classify_hole_groups(stub_short_off, "Body1", outer_then_inner, {}, keep_open=True)
+    # Offset retry pass missing results key
+    stub_none_off = _SequenceStub([
+        {"results": [{"class": "outside"}, {"class": "outside"}]},
+        {},
+    ])
+    with warnings.catch_warnings(record=True) as w_none_off:
+        warnings.simplefilter("always")
+        res_none_off = g.classify_hole_groups(stub_none_off, "Body1", outer_then_inner, {}, keep_open=True)
+
+    ok("classify_points (#230): short or missing results warn and fall back to geometric heuristics",
+       res_short_surf == [False, True] and any("1 result(s) for 2 point(s)" in str(w.message) for w in w_short_surf)
+       and res_none_surf == [False, True] and any("no results list" in str(w.message) for w in w_none_surf)
+       and res_short_off == [False, True] and any("1 result(s) for 2 point(s)" in str(w.message) for w in w_short_off)
+       and res_none_off == [False, True] and any("no results list" in str(w.message) for w in w_none_off),
+       f"surf=({res_short_surf}, {res_none_surf}) off=({res_short_off}, {res_none_off})")
+
+
 def _private_tool(name: str) -> bool:
     """Pipeline tools stay private (tools/export_public.sh): their checks run only where the file exists."""
     return (Path(__file__).resolve().parents[2] / "tools" / name).exists()
@@ -9292,6 +11159,7 @@ def main():
         try:
             katalog_checks()
             katalog_installed_layout_checks()
+            themen_checks()
             iso286_checks()
             legacy_metadata_checks(ws)
             sketch_rule_and_browser(ws)
@@ -9360,6 +11228,7 @@ def main():
             if _private_tool("review_score.py"):
                 review_score_checks(tmp)
             orchester_figures_checks()
+            status_schedule_checks()
             command_matrix_checks()
             if (Path(__file__).resolve().parents[1] / "tasks").exists():  # private, not in the public export
                 tester_tasks_checks()
@@ -9367,9 +11236,14 @@ def main():
                 cleanup_branches_checks(tmp)
             if _private_tool("gate.py") and _private_tool("gemini_queue.sh"):
                 queue_guard_checks(tmp)
+            if _private_tool("neon_pr_review.sh") and _private_tool("agent_clone.sh") and _private_tool("argon_review.py"):
+                neon_pr_review_checks(tmp)
             if _private_tool("gate.py"):
                 gate_class_checks()
+                gate_werkstoff_checks(tmp)
+            katalog_to_solidcraft_fallback_checks(ws)
             check_sources_gzip_check()
+            check_sources_unit_tests()
             py311_syntax_checks()
             check_parameters_tool_checks(ws)
             step_signature_checks(ws)
@@ -9377,6 +11251,8 @@ def main():
             bolted_subfolder_checks(tmp)
             bolted_roundtrip_checks(tmp)
             bolted_review_205_checks(tmp)
+            bolted_249_link_blocked_checks(tmp)
+            classify_points_checks()
             if _private_tool("audit_run.sh"):
                 audit_checks(tmp)
             heavy_lock_checks(tmp)

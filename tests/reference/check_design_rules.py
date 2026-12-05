@@ -55,7 +55,18 @@ def normalize_finding(finding: dict) -> dict:
 
 def normalize_result(part: str, profile: str, result: dict) -> dict:
     """Convert a design_rules.check() result dict into a canonical baseline payload."""
-    findings = [normalize_finding(c) for c in result.get("checks", [])]
+    rules = result.get("rules")
+    if isinstance(rules, dict):
+        findings = []
+        for r_name, r_data in rules.items():
+            rule_src = r_data.get("source")
+            for f in r_data.get("findings", []):
+                item = dict(f, rule=r_name)
+                if "source" not in item and rule_src is not None:
+                    item["source"] = rule_src
+                findings.append(normalize_finding(item))
+    else:
+        findings = [normalize_finding(c) for c in result.get("checks", [])]
     findings.sort(key=lambda f: (
         f["rule"],
         f["status"],
@@ -175,7 +186,7 @@ def run_part(part: str, update: bool = False) -> bool:
     with Session() as session:
         session.batch(commands)
         for profile in PROFILES:
-            result = design_rules.check(session, profile=profile)
+            result = design_rules.check(session, profile=profile, verbose=True)
             actual = normalize_result(part, profile, result)
             path = fixture_path(part, profile)
             if update:
