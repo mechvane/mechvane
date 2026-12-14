@@ -1,0 +1,215 @@
+{
+  "id": "stahlschrauben_erhoehte_temperatur_festigkeit_vorspannung_kriechen",
+  "aussage": "Bei erhöhten Betriebstemperaturen sinken Streckgrenze bzw. 0,2-%-Dehngrenze und Elastizitätsmodul von Stahlschrauben und damit die elastisch ertragbare sowie verbleibende Vorspannkraft. Nach ISO 898-1 Anhang A gelten für Standard-Stahlschrauben folgende Richtwerte der unteren Streckgrenze ReL bzw. 0,2-%-Dehngrenze Rp0,2 (bezogen auf +20 °C): Festigkeitsklasse 8.8 fällt von 640 N/mm² (+20 °C) auf 590 N/mm² (+100 °C, Faktor 0,92), 540 N/mm² (+200 °C, Faktor 0,84), 510 N/mm² (+250 °C, Faktor 0,80) und 480 N/mm² (+300 °C, Faktor 0,75); Klasse 10.9 fällt von 940 N/mm² auf 875 N/mm² (+100 °C, Faktor 0,93), 790 N/mm² (+200 °C, Faktor 0,84), 745 N/mm² (+250 °C, Faktor 0,79) und 705 N/mm² (+300 °C, Faktor 0,75); Klasse 12.9 fällt von 1100 N/mm² auf 1020 N/mm² (+100 °C, Faktor 0,93), 925 N/mm² (+200 °C, Faktor 0,84), 875 N/mm² (+250 °C, Faktor 0,80) und 825 N/mm² (+300 °C, Faktor 0,75); Klasse 5.6 fällt von 300 N/mm² auf 270 N/mm² (+100 °C, Faktor 0,90), 230 N/mm² (+200 °C, Faktor 0,77), 215 N/mm² (+250 °C, Faktor 0,72) und 195 N/mm² (+300 °C, Faktor 0,65). Bei nichtrostenden austenitischen Schrauben A2 und A4 (Festigkeitsklassen 70/80) sinkt Rp0,2 gegenüber Raumtemperatur auf 85 % (+100 °C), 80 % (+200 °C), 75 % (+300 °C) und 70 % (+400 °C); der statische Elastizitätsmodul vergüteter Schraubenstähle (z. B. C35E, 40CrMoV4-7) sinkt von 211 kN/mm² (+20 °C) auf 186 kN/mm² (+300 °C, Faktor 0,88). Die Vorspannkraft geht im Betrieb zum einen proportional zur Abnahme der Streckgrenze und des E-Moduls (sowie über Differenzwärmedehnungen) zurück, zum anderen durch zeitabhängiges Kriechen (Spannungsrelaxation): Deutliche zeitabhängige Vorspannkraftverluste durch Kriechen bzw. Relaxation sind bei Stahlschrauben ab Betriebstemperaturen über 240 °C bis 250 °C (allgemein ab etwa 50 % der Rekristallisationstemperatur, geschätzt als 40–50 % der absoluten Schmelztemperatur) zu beachten.",
+  "werte": [
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 8.8 bei +20 °C",
+      "wert": 640,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 8.8 bei +100 °C",
+      "wert": 590,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 8.8 bei +200 °C",
+      "wert": 540,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 8.8 bei +250 °C",
+      "wert": 510,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 8.8 bei +300 °C",
+      "wert": 480,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 10.9 bei +20 °C",
+      "wert": 940,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 10.9 bei +100 °C",
+      "wert": 875,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 10.9 bei +200 °C",
+      "wert": 790,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 10.9 bei +250 °C",
+      "wert": 745,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 10.9 bei +300 °C",
+      "wert": 705,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 12.9 bei +20 °C",
+      "wert": 1100,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 12.9 bei +100 °C",
+      "wert": 1020,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 12.9 bei +200 °C",
+      "wert": 925,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 Klasse 12.9 bei +300 °C",
+      "wert": 825,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Streckgrenze ReL Klasse 5.6 bei +20 °C",
+      "wert": 300,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Streckgrenze ReL Klasse 5.6 bei +100 °C",
+      "wert": 270,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Streckgrenze ReL Klasse 5.6 bei +200 °C",
+      "wert": 230,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Streckgrenze ReL Klasse 5.6 bei +250 °C",
+      "wert": 215,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Streckgrenze ReL Klasse 5.6 bei +300 °C",
+      "wert": 195,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 A2/A4 (70/80) bei +100 °C (% von RT)",
+      "wert": 85,
+      "einheit": "%"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 A2/A4 (70/80) bei +200 °C (% von RT)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 A2/A4 (70/80) bei +300 °C (% von RT)",
+      "wert": 75,
+      "einheit": "%"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 A2/A4 (70/80) bei +400 °C (% von RT)",
+      "wert": 70,
+      "einheit": "%"
+    },
+    {
+      "name": "Statischer Elastizitätsmodul vergüteter Schraubenstähle bei +20 °C",
+      "wert": 211,
+      "einheit": "kN/mm²"
+    },
+    {
+      "name": "Statischer Elastizitätsmodul vergüteter Schraubenstähle bei +300 °C",
+      "wert": 186,
+      "einheit": "kN/mm²"
+    },
+    {
+      "name": "Grenztemperatur deutlicher Vorspannkraftverlust Stahl (Würth)",
+      "wert": 240,
+      "einheit": "°C"
+    },
+    {
+      "name": "Grenztemperatur Kriechen und Relaxation Stahl (Nord-Lock)",
+      "wert": 250,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Edelstahl",
+      "A2",
+      "A4"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Schraubmontage"
+    ],
+    "feature": [
+      "Schraube",
+      "Schraubverbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "5.6",
+      "8.8",
+      "10.9",
+      "12.9",
+      "A2-70",
+      "A4-70",
+      "A4-80"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.d-a.ch/da/download-center/technische-dokumentationen-und-brosch%C3%BCren/befestigungstechnik/normteile-befestigungstechnik-3.pdf",
+      "stelle": "Seiten 820 und 825 (Mechanische Eigenschaften bei erhöhten Temperaturen nach EN ISO 898-1 Anhang A sowie nichtrostende Stähle)",
+      "zitat": "Mechanische Eigenschaften bei erhöhten Temperaturen nach EN ISO 898-1, Anhang A",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Seite TI-231, Tabelle 1 (Untere Streckgrenze Rel / 0,2-Dehngrenze Rp 0,2 bei erhöhten Temperaturen)",
+      "zitat": "Die mechanischen Eigenschaften von metrischen Schrauben aus Stahl sowie deren Prüfung und Kennzeichnung sind in ISO 898-1 festgelegt.",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.nord-lock.com/de-ch/learnings/verschraubungstipps/2019/die-experten-welche-auswirkungen-hat-warme-auf-vorgespannte-schraubenverbindungen/",
+      "stelle": "Abschnitt Negative Auswirkungen auf Schraubenverbindungen",
+      "zitat": "Bei Betriebstemperaturen über 250 °C treten in legierten und unlegierten Stählen die Phänomene Kriechen und Relaxation in Erscheinung. Obwohl die Schrauben bei Betriebstemperatur im elastischen Bereich vorgespannt werden, geht ein Teil der Vorspannung proportional zur Abnahme der Streckgrenze der Schraube verloren.",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.wuerth-industrie.ch/web/media/downloads/pdf/exclude/2018_Broschuere_Connect_Band_V.pdf",
+      "stelle": "Abschnitt 1.2 Ursachen des Vorspannkraftverlustes",
+      "zitat": "In vorgespannten Verbindungen kann zusätzlich ein „Kriechen“ der Werkstoffe auftreten.",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://assets.eu.ctfassets.net/0vp0u5uh75zd/4oHYaqwInMR5SBVvgZp3OF/bc3ab926e5c06723902533025f65809e/025_028_Schrauben_Muttern_warmfeste_Staehle_Fastening_DE_01_2025.pdf",
+      "stelle": "Seiten 25–26 (Statischer Elastizitätsmodul nach DIN EN 10269 und Werkstoffübersicht über +300 °C)",
+      "zitat": "Anhaltswerte für die Dichte und den statischen Elastizitätsmodul nach DIN EN 10269 (alt DIN 17240)",
+      "abgerufen": "2026-12-05"
+    }
+  ],
+  "begruendung": "Mit steigender Temperatur nimmt die thermische Atombewegung zu, wodurch Versetzungsbewegungen erleichtert werden: Sowohl der Elastizitätsmodul als auch die Streckgrenze bzw. Dehngrenze sinken. Oberhalb von rund 40 bis 50 % der absoluten Schmelztemperatur bzw. etwa 50 % der Rekristallisationstemperatur (bei Schraubenstählen oberhalb von 240–250 °C) aktiviert thermisch unterstütztes Versetzungskriechen eine zeitabhängige plastische Verformung, die bei eingespannter Schraube als Spannungsrelaxation die Vorspannkraft dauerhaft abbaut.",
+  "ausnahmen": "Die temperaturabhängigen Dehngrenzen nach ISO 898-1 Anhang A sind Richtwerte und dürfen nicht als Abnahme- oder Prüfwerte verwendet werden. Für Dauerbetriebstemperaturen über +300 °C sind Standard-Vergütungsstähle (5.6 bis 12.9) nicht mehr geeignet; hier müssen warmfeste bzw. hochwarmfeste Werkstoffe nach DIN EN 10269 / DIN 267-13 (z. B. 25CrMo4, 21CrMoV5-7) verwendet werden. Bei verspannten Leichtmetall- oder Kunststoffbauteilen (z. B. Aluminium) tritt Kriechen der Gegenlage bereits deutlich unterhalb von 240 °C auf.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "festigkeitsklassen_schrauben_streckgrenze_zugfestigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "vorspannkraftverlust_waermedehnung_berechnung"
+    }
+  ]
+}

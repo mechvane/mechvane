@@ -7,6 +7,42 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-14
+
+### Added
+
+- `mechvane check --short`: one line per rule (status, rule, value, threshold) followed by the verdict, without source blocks or quotes.
+- Learning knowledge catalog ([ADR 0005](https://github.com/mechvane/mechvane/blob/main/docs/adr/0005-lernender-katalog.md)): `knowledge_gap` records a question the catalog cannot answer yet (privately, on your machine) and shows matching entries and topic dossiers; `knowledge_topic` reads a topic dossier with its guiding questions and a maturity level derived from the linked, sourced entries. `python3 -m mechvane.themen` checks dossiers and lists the next open questions.
+- Private book search (#280): with `MECHVANE_BOOK_DIR` pointing at the page cache of a book you own, `python3 -m mechvane.buch index` builds a local full-text index (SQLite FTS5, nothing leaves your machine) and the MCP tools `book_search` and `book_page` find the page with its printed page number and a short passage. Only works cleared for this are indexed; Mechvane ships no book text.
+- `connect_window` warns when the SolidCraft app and the CLI Mechvane drives it with differ in major or minor version (#281). The app's version is read from its control channel, because the bridged CLI answers with its own.
+- Knowledge catalog search for agents: `knowledge_search` ranks catalog entries for a question in German or English (optional area, material and process filters) and returns the statement, values with units, scope, check status and one source per hit, with the words that matched; `knowledge_entry` returns a whole entry with its neighbours (`gilt_fuer`, `leitet_ab`, `widerspricht`, `ersetzt`). Hits are ranked by shared words, not meaning, so an agent still checks that a hit answers its question. `knowledge_gap` now points to the search first.
+- Plugin `mechvane-checks` (U3): the rules `horizontal_hole`, `hole_depth_ratio`, `countersink_clearance`, `printability`, `pocket_corner_radius` and `undercut` as plugin entries next to `hole_edge_distance`; the entry `all-rules` takes a profile. The design profiles now live in `mechvane/data/design_profiles.json`, shared by the Python checks and the plugin.
+- Plugin `mechvane-checks`: the rule `min_wall_thickness` (wall to edge, wall between holes, smallest body dimension) as entry `min-wall-thickness`, included in `all-rules`.
+
+### Changed
+
+- Built and tested with **SolidCraft 0.60.0** (was 0.43.0); `mechvane setup` fetches it (about 140 MB); on macOS the CLI now comes as one archive per architecture (Apple silicon or Intel), because SolidCraft no longer ships a universal CLI. Newer SolidCraft versions bring the plugin interface and `inspect.classify_points`, which Mechvane's checks use next. Mechvane adapts to what changed: projected circles in sketches, STEP import, the mesh export, parts that fail in an assembly (`update_links`), and world coordinates in assemblies.
+- On Windows with only Intel graphics `solidcraft-cli … --save` crashed in the Intel Vulkan driver up to SolidCraft 0.52.0, the last version checked without a workaround (the app itself starts on Direct3D 12 since 0.52 according to its release notes); set the user variable `WGPU_BACKEND` to `dx12` for your own command-line calls (Mechvane does this itself for the command line it starts).
+- Design checks and hole queries now classify ambiguous cylindrical faces via SolidCraft's read-only `inspect.classify_points` instead of temporary probe sphere cuts, leaving the document revision unchanged and running faster on cold models. Older SolidCraft versions without `inspect.classify_points` and mesh bodies fall back automatically to probe cuts.
+- `mechvane check --short`: include finding counts when a rule has multiple findings, append the picked finding's `location.face` (`at <face>`), and show `material: <name>` before the verdict when a material is set.
+- `check_design` and `mechvane check --json`: passing (`ok`) checks are now only counted per rule (`ok_count`) unless `verbose=True` (`--verbose` in the CLI), the duplicate `checks` list was removed, and each rule's catalog `source` is included once per rule instead of on every finding. Warnings and failures keep location, value, threshold, and rule source.
+- A centred hole (`centre: true`) is refused in an assembly (including the assembly open in the SolidCraft window): it would edit the assembly's timeline instead of the part file (#281).
+- Designs that Mechvane saves with SolidCraft 0.60.0 use SolidCraft's design format 85: open them in SolidCraft 0.60.0 or later. Designs from every earlier version still open (#282, #322).
+- `mechvane setup` fetches SolidCraft's standalone CLI archive on Linux and Windows instead of the full app archive (about 140 MB instead of about 185 MB, #284).
+
+### Fixed
+
+- Centred holes on circular faces (`centred_hole_commands`) now read the projected curve id from `sketch.project` (`created.curves`) at runtime instead of guessing it from `session.engine_version`, so connect mode works even when the connected SolidCraft app differs in version from `solidcraft-cli`.
+- Assembly `measure` and occurrence midpoint calculations now detect at runtime whether SolidCraft reports assembly body bounding boxes in world or part coordinates rather than relying solely on `session.engine_version`, avoiding double-transformed coordinates when CLI and app versions differ in connect mode.
+- `bolted_connection` now stops and rolls back when a bolted part cannot be reloaded (a feature fails) instead of keeping its old bodies; failing unrelated parts are still reported as `link_blocked`.
+- `connect_window(..., "auto")` and `mechvane check`: group answering control ports by PID (preferring `current.port`) so one SolidCraft instance with multiple ports no longer fails with "several SolidCraft windows are open", and check `<port>.pid` on Windows via `OpenProcess`.
+- With a connected SolidCraft window, an axis given as `{origin, dir}` (for example in `solid.pattern.circular` or `solid.revolve`) is no longer refused as if `dir` named a folder. Paths, including path lists, are still refused.
+- `modeling.run_commands` (`run`): handle SolidCraft 0.53's "features fail after this batch ... The design is kept as built" batch error by reporting the newly failing features in `feature_errors` (with `sc_locate` location and obstacle) and `warnings` as on SolidCraft 0.52, while keeping genuine rolled-back batch errors as raised errors.
+- Catalog search (#332): split the glossary into English terms (`en`) and German synonyms/norms/material codes (`de`); German/code keys now switch off as soon as the catalog uses them in content fields (ignoring source headings in `stelle`), while English keys stay active until their words occur in at least 1% of catalog entries (minimum 2), preventing English retrieval from degrading as the catalog grows.
+- Catalog search (#332): return no hits instead of unrelated entries when the best partial match falls below `MIN_SCORE` (2.0) or matches only one distinct catalog word on a question with at least three concepts, so `knowledge_search` points to `knowledge_gap` on uncovered topics (`empty_ok` > 0).
+- `knowledge_gap` lists related catalog entries again for weak partial matches (it ignores the empty-result threshold that `knowledge_search` uses), so a gap report shows candidates to cross-check.
+- Catalog search: English questions found fewer entries as the catalog grew (hit@5 English 0.767 to 0.633), because glossary keys such as "snap ring" were switched off as soon as their words appeared in a single catalog entry. The limit is now two entries (0.733).
+
 ## [0.1.1] - 2026-11-27
 
 ### Changed

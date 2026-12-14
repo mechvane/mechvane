@@ -1,0 +1,117 @@
+{
+  "id": "tellerfederpaket_randreibung_reibungsfaktor",
+  "aussage": "Bei der Abschätzung der Kraft eines Tellerfederpakets berücksichtigt der dimensionslose Reibungsfaktor für die Randreibung w_R (bei Mubea als Eckenreibung µ_R an den endseitigen Lasteinleitungsrändern I und III bezeichnet) die Reibung an den Auflagen zwischen den Endtellern des Pakets und den Krafteinleitungselementen. Nach der Richtwerttabelle auf neue-physik.de liegt w_R je nach Tellerfederreihe (DIN 2093 / DIN EN 16983) und Schmierung (Öl, Fett, Molykote + Öl 1:1) im Bereich 0,011 bis 0,040 (Rechner-Eingabebereich 0,012 bis 0,040): Reihe A 0,024 bis 0,040, Reihe B 0,016 bis 0,026 und Reihe C 0,011 bis 0,018 (zum Vergleich Mantelreibung w_M zwischen parallelen Tellern: 0,003 bis 0,032). Auf die Paketkraft wirkt sich die Randreibung gemeinsam mit der Mantelreibung als Hysterese aus: Bei der Einfederung (Belastung) erzeugen die Reibungskräfte an den Rändern ein dem Belastungsmoment entgegengesetztes Moment und erhöhen die erforderliche Einfederungskraft (bzw. verringern bei gegebener äußerer Kraft die nutzbare Federkraft F' gegenüber F_ges, z. B. im Rechenbeispiel auf neue-physik.de von 2500 N auf 2425 N bei n = 1 und w_R = 0,03); bei der Ausfederung (Entlastung) wirken die Reibungsmomente gleichgerichtet zum Lastmoment und setzen die abgegebene bzw. erforderliche Haltekraft herab. Häussermann beziffert die daraus entstehende Kraftdifferenz (Hysterese) bereits bei einer Einzelfeder auf glatten, gerundeten und gefetteten Auflagen auf ca. 2–4 % der Vorwärtsbelastungskraft (bei erhöhter Reibung über 10 %).",
+  "werte": [
+    {
+      "name": "Reibungsfaktor Randreibung w_R Tellerfederpaket (Gesamtbereich Reihen A–C, neue-physik.de)",
+      "wert": "0,011 bis 0,040 (Rechner-Eingabebereich 0,012 bis 0,040)",
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe A (Öl-Schmierung, neue-physik.de)",
+      "wert": "0,027 bis 0,040",
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe A (Fett-Schmierung, neue-physik.de)",
+      "bereich": [0.024, 0.037],
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe A (Molykote + Öl 1:1, neue-physik.de)",
+      "bereich": [0.027, 0.033],
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe B (Öl-Schmierung, neue-physik.de)",
+      "bereich": [0.017, 0.026],
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe B (Fett-Schmierung, neue-physik.de)",
+      "bereich": [0.016, 0.024],
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe B (Molykote + Öl 1:1, neue-physik.de)",
+      "bereich": [0.017, 0.021],
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe C (Öl-Schmierung, neue-physik.de)",
+      "bereich": [0.012, 0.018],
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe C (Fett-Schmierung, neue-physik.de)",
+      "bereich": [0.011, 0.017],
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Randreibung w_R Reihe C (Molykote + Öl 1:1, neue-physik.de)",
+      "bereich": [0.012, 0.015],
+      "einheit": ""
+    },
+    {
+      "name": "Reibungsfaktor Mantelreibung w_M zum Vergleich (Reihen A–C, neue-physik.de)",
+      "bereich": [0.003, 0.032],
+      "einheit": ""
+    },
+    {
+      "name": "Kraftdifferenz (Hysterese) zwischen Vorwärts- und Rückwärtsbelastung an reibungsarmer Auflage (Einzelfeder, Häussermann)",
+      "bereich": [2, 4],
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "C67S",
+      "C75S",
+      "51CrV4",
+      "Federstahl"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Federmontage"
+    ],
+    "feature": [
+      "Tellerfeder",
+      "Federpaket",
+      "Federkennlinie",
+      "Hysterese"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.neue-physik.de/364.8_Berechnungstool_Tellerfeder.php",
+      "stelle": "Tabelle Reibungsfaktor W (Mantel, Rand) und Schritt 2 Gesamtkraft Fges ermitteln",
+      "zitat": "Bei Berücksichtigung der Reibung und der geforderten Kraft von 2500 N und einer Anzahl von 1 Einzelfedern pro Federpaket beträgt die zur Verfügung stehende Federkraft:",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://tellerfedern-mubea.de/wp-content/uploads/2023/05/Mubea-Tellerfedern-Handbuch_2023_DE.pdf",
+      "stelle": "Kapitel 3.13 Reibung (S. 29: Reibung an der Einzeltellerfeder und Reibung in Tellerfederpaketen)",
+      "zitat": "Gemäß Abb. 3.22 bilden die Reibungskräfte µR · F(µR) [...] bei der Einfederung ein dem Belastungsmoment [...] entgegenwirkendes Moment und erhöhen damit [...] die erforderliche Einfederungskraft F(µR).",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://haussermann.com/wp-content/uploads/1-Physik-der-Tellerfeder.pdf",
+      "stelle": "Abschnitt Kennlinien - Hysterese (S. 10)",
+      "zitat": "bei Belastung der Tellerfeder infolge der [...] Reibungseinflüsse an den Auflagen höhere [...] Federkräfte als bei Entlastung.",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "begruendung": "Beim Einfedern stellt sich der Tellerkegel flacher, sodass die äußeren und inneren Auflagelinien (Tellerränder I und III) radial auf den Endplatten gleiten und Reibmomente erzeugen; dickere bzw. steifere Federn der Reihe A weisen größere Auflagerkräfte und kleinere Hebelarmverhältnisse als Reihe C auf, weshalb w_R von Reihe C über B nach A ansteigt. Da trockene oder raue Auflagen die Gleitreibung deutlich vergrößern, senkt geeignete Schmierung (z. B. Molykote + Öl oder Fett) zusammen mit gehärteten, glatten und gerundeten Auflageflächen sowohl w_R als auch die Hysteresebreite.",
+  "ausnahmen": "Die tabellierten Richtwerte w_R und w_M erfassen die Lasteinleitungs- und Paketreibung bei geschmierten, glatten Auflagen unter ruhiger Belastung. Zusätzliche Führungsreibung an Innenbolzen oder Außenhülse (besonders bei quer verschobenen Tellern in langen Federsäulen aus Paketen) kann die Reibungskräfte laut Mubea-Handbuch erheblich vergrößern und wird von w_R allein nicht vollständig abgedeckt. Im Gegensatz dazu bauen anhaltende Betriebsvibrationen nach Häussermann die Reibung teilweise ab, sodass sich die reale Federkraft zwischen Be- und Entlastungskennlinie auf einen Mittelwert einpendelt und die Hysterese kaum noch auftritt. Tellerfedern der Gruppe 3 (Tellerdicke über 6 mm) werden nach Mubea mit Auflageflächen hergestellt; ob die tabellierten Werte w_R dafür oder für geschlitzte Spezialtellerfedern gelten, belegen die zitierten Quellen nicht.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "tellerfedern_kennlinie_stapelung"
+    }
+  ]
+}

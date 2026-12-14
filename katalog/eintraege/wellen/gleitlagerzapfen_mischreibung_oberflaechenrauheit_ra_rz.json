@@ -1,0 +1,184 @@
+{
+  "id": "gleitlagerzapfen_mischreibung_oberflaechenrauheit_ra_rz",
+  "aussage": "Im Mischreibungsbetrieb (Anlauf, Auslauf, oszillierende Schwenkbewegung oder Grenzreibung) darf der Wellenzapfen weder zu rau noch zu glatt sein: Zu große Rauheitsspitzen durchstoßen den Schmierfilm bzw. wirken auf weiche Lagermetalle, PTFE-/POM-Schichten, Kunststoffe und Kohlegraphit abrasiv wie eine Feile; zu glatte Oberflächen (Adhäsion bzw. fehlender Transferfilm) können Schmierstoff schlecht halten oder PTFE-Einlauftransfer behindern. Richtwerte für die maximal zulässige bzw. empfohlene Oberflächenrauheit des Gleitlagerzapfens (Ra bzw. Rz in µm) nach THN, AMTAG, GLT Bearings, FLURO, igus, Morgan, SGL Carbon und Oiltech Bearings: (1) Ölgetränkte Sinterbronze: Ra < 0,8 µm (THN) bzw. Ra <= 0,6 µm (AMTAG für AMS-B). (2) Ölgetränktes Sintereisen: Ra < 0,8 µm (THN) bzw. strenger Ra <= 0,3 µm (AMTAG für AMS-E); MoS2-Sinterlager: Ra < 0,8 µm (THN). (3) Gerollte Massivbronze (CuSn8): Ra <= 0,8 µm (THN). (4) Gegossene Massivbronze und Bronze mit Festschmierstoff-Einsätzen: Ra <= 1,0 µm (THN) bzw. Rz <= 6,3 µm (GLT Bearings BRO-MAS). (5) Metall-Polymer-Verbundlager (PTFE- bzw. POM-Verbund): Ra <= 0,4 µm (THN für PTFE- und POM-Verbund) bzw. Rz <= 4 µm (GLT Bearings COM-KU/S und < Rz 4 µm für COM-KU/X); für hochbelastete zylindrische PTFE-Gleitbuchsen (GB...ZW) fordert FLURO Rz <= 1 µm (für wartungsfreie Gelenklager max. Rz 10 µm). (6) Faserverbundgleitlager: Ra <= 0,8 µm (THN). (7) Vollkunststoff-Gleitlager (iglidur): Empfohlene Zapfenrauheit Ra = 0,20 µm (andere Hersteller Ra = 0,3 µm bzw. Rz = 2 µm; igus). (8) Kohlegraphit-Lager (Trockenlauf / Mischreibung): 0,25 bis 0,5 µm für schwere Belastung (Feindrehen 2 µm nur für leichte Trockenanwendungen, Morgan) bzw. Rz = 0,5 bis 0,8 µm (SGL Carbon SIGRAFINE). (9) Weißmetall-Gleitlager (Babbitt): Zapfenoberfläche typisch ca. Ra = 0,4 µm (Oiltech Bearings; Drucklagerscheibe 0,3 bis 0,4 µm Ra).",
+  "werte": [
+    {
+      "name": "Maximale Zapfenrauheit Ra bei Sinterbronze, Sintereisen und MoS2-Sinterlagern (THN: Ra < 0,8 µm)",
+      "wert": 0.8,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Zapfenrauheit Ra bei Sinterbronze AMS-B (AMTAG)",
+      "wert": 0.6,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Zapfenrauheit Ra bei Sintereisen AMS-E (AMTAG)",
+      "wert": 0.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Zapfenrauheit Ra bei gerollter Bronze CuSn8 und Faserverbund (THN)",
+      "wert": 0.8,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Zapfenrauheit Ra bei Massivbronze und Festschmierstoff-Bronze (THN)",
+      "wert": 1.0,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Zapfenrautiefe Rz bei Massivbronze BRO-MAS (GLT Bearings)",
+      "wert": 6.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Zapfenrauheit Ra bei PTFE- und POM-Verbundlagern (THN)",
+      "wert": 0.4,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Zapfenrautiefe Rz bei PTFE-Verbund COM-KU/S und POM-Verbund COM-KU/X (GLT Bearings)",
+      "wert": 4,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Zapfenrautiefe Rz bei hochbelasteten PTFE-Gleitbuchsen GB...ZW (FLURO)",
+      "wert": 1,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximale Gegenlaufrautiefe Rz bei wartungsfreien Gelenklagern (FLURO)",
+      "wert": 10,
+      "einheit": "µm"
+    },
+    {
+      "name": "Empfohlene Zapfenrauheit Ra bei Vollkunststoff-Gleitlagern iglidur (igus; Rz 2 µm bei anderen Herstellern)",
+      "wert": 0.2,
+      "einheit": "µm"
+    },
+    {
+      "name": "Empfohlene Zapfenrauheit bei Kohlegraphit für schwere Belastung (Morgan)",
+      "bereich": [0.25, 0.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Empfohlene Zapfenrautiefe Rz bei Kohlegraphit SIGRAFINE (SGL Carbon)",
+      "bereich": [0.5, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Richtwert Zapfenrauheit Ra bei Weißmetall-Gleitlagern / Babbitt (Oiltech Bearings; Druckring 0,3–0,4 µm)",
+      "wert": 0.4,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Sinterbronze",
+      "Sintereisen",
+      "CuSn8",
+      "Massivbronze",
+      "PTFE-Verbund",
+      "POM-Verbund",
+      "Faserverbund",
+      "Vollkunststoff",
+      "Kohlegraphit",
+      "Weißmetall"
+    ],
+    "verfahren": [
+      "Schleifen",
+      "Feindrehen",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Gleitlagerzapfen",
+      "Gleitlager",
+      "Lagerstelle",
+      "Oberflächenrauheit"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://prod.thn-cdn.com/brochures/fr/2025/THN-FR-FR-Coussinets-V1.0-2025.pdf",
+      "stelle": "THN Katalog Coussinets V1.0-2025, S. 8, 12, 16, 20, 24, 28, 32 und Übersichtstabelle S. 38–39 (Rugosité de l’arbre Ra)",
+      "zitat": "Rugosité de l’arbre Ra                              < 0,8                     < 0,8                  < 0,8               Ra ≤ 0,4                Ra ≤ 0,4",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.amtag.de/media/files/sintermetall-gleitlager-ams-produktbroschuere_view.pdf",
+      "stelle": "AMTAG Produktbroschüre Sintermetall-Gleitlager AMS, Abschnitt Welle (S. 12)",
+      "zitat": "einer Oberflächengüte von Ra ≤ 0,6 µm.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.glt-bearings.com/de/produkte/com-ku-s/",
+      "stelle": "Datenblatt COM-KU/S (Stahl/Bronze/PTFE) – Abschnitt Wellenwerkstoff",
+      "zitat": "Stahl > 200 HB geschliffen, Rautiefe Rz ≤ 4",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.glt-bearings.com/de/produkte/com-ku-x/",
+      "stelle": "Datenblatt COM-KU/X (Stahl/Bronze/POM) – Abschnitt Wellenwerkstoff",
+      "zitat": "Stahl, > 200HB geschliffen, Rautiefe < Rz 4",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.glt-bearings.com/de/produkte/bro-mas/",
+      "stelle": "Datenblatt BRO-MAS (Massivbronze) – Abschnitt Wellenwerkstoff",
+      "zitat": "geschliffen, Rautiefe ≤ Rz 6,3",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://fluro.de/04_service-support/downloads/hochleistung/hochleistung_englisch_2015.pdf",
+      "stelle": "FLURO High Performance Catalogue, S. 17 (wartungsfreie Gelenklager Rz10) und S. 64 (Sliding bushings GB...ZW Rz ≤ 1)",
+      "zitat": "HRc ≥ 55 and a roughness of Rz ≤ 1.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.igus.de/gleitlager/wiki/wellenwerkstoffe",
+      "stelle": "igus Gleitlager-Wiki – Welche Rauheit für Welle und Aufnahme?",
+      "zitat": "Durch eine Reihe von Versuchen hat igus eine empfohlene Rauheit für iglidur-Gleitlager ermittelt, die bei Ra = 0,20 µm liegt. Andere Hersteller geben z.B. Ra 0,3 µm oder Rz 2 µm an.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.morganperformancecarbon.com/media/dzzluovf/white-paper-morgan-carbon-bearings.pdf",
+      "stelle": "Morgan Performance Carbon White Paper, Section 10 Shaft material and finish (S. 17)",
+      "zitat": "roughness of 0,25 to 0,5 microns, is recommended.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.sglcarbon.com/pdf/SGL-Broschuere-Spezialgraphite-fuer-die-Automobilindustrie-DE.pdf",
+      "stelle": "SGL Carbon SIGRAFINE Spezialgraphite, Berechnungsrichtlinien Trockenlauf/Mischreibung (S. 20)",
+      "zitat": "In der Regel harte Werkstoffe, z. B. HRC > 50, Rz = 0,5 … 0,8 μm",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://oiltechbrg.com/technical-library/bearing-rules-of-thumb/",
+      "stelle": "Oiltech Bearings Technical Library – Bearing Rules of Thumb (Clearance, Tolerance and Surface Finish)",
+      "zitat": "Typical published figure at 100 mm diameter. Confirm the drawing and inspect for taper, lobing, scoring and local repair steps as well as roughness.",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Im Mischreibungsbereich berühren sich die Rauheitsspitzen von Zapfen und Lagerwerkstoff trotz Teil- oder Grenzschmierung direkt. Je dünner, spröder oder weicher die funktionelle Gleitschicht ist (PTFE-Einlauftransferfolie bei Verbundlagern, weiches Weißmetall, selbstschmierender Polymer- oder Kohlegraphit-Werkstoff), desto feiner muss der Zapfen geschliffen oder gefinisht sein (typisch Ra <= 0,2 bis 0,4 µm bzw. Rz <= 1 bis 4 µm), um abrasiven Verschleiß und ein Durchstoßen des Schmierfilms zu verhindern. Massivbronze und Festschmierstoff-Bronze vertragen dank größerer Wandstärke und Fettschmierung etwas rauere Zapfen (Ra <= 0,8 bis 1,0 µm bzw. Rz <= 6,3 µm). Zugleich darf die Welle bei Polymer- und PTFE-Lagern nicht spiegelglatt werden, weil sonst Adhäsion (igus) bzw. mangelnde Verankerung des PTFE-Transferfilms den Verschleiß wieder erhöht.",
+  "ausnahmen": "Herstellerangaben für identische Werkstoffgruppen weichen teils ab: So nennt THN für Sinterbronze und Sintereisen pauschal Ra < 0,8 µm, während AMTAG strenger Ra <= 0,6 µm (Sinterbronze) bzw. Ra <= 0,3 µm (Sintereisen) vorschreibt; bei PTFE-Verbundbuchsen erlaubt GLT COM-KU/S Rz <= 4 µm, während FLURO für hochbelastete GB...ZW-Buchsen Rz <= 1 µm fordert und bei rauerem Zapfen einen Lebensdauer-Abminderungsfaktor f6 = 1,357 · 0,737^Rz ansetzt. Bei Morgan gilt Feindrehen bis 2 µm (2 microns) ausdrücklich nur für leichte Trockenanwendungen. Neben Ra und Rz ist auf Drallfreiheit (keine gewindeartige Vorschubriefe, die Schmierstoff axial herauspumpt) und Korrosionsschutz der Gegenlauffläche zu achten.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_mischreibung_mindesthaerte_hb_hrc"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_mischreibung_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_passungen_gleit_press_dicht"
+    }
+  ]
+}

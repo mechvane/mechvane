@@ -71,8 +71,14 @@ _POLYMER_HINT = re.compile(
     r"\babs\b|\basa\b|\btpu\b|\bpom\b|\bpeek\b|\bptfe\b|\bpa6\b|\bpa12\b|\bpa-cf\b|\bpetg-cf\b|\bpp\b|\bpc\b)",
     re.I,
 )
+_LIGHT_METAL_HINT = re.compile(
+    r"(magnesium|leichtmetall|beryllium|\bmg(?:al|zn|mn|si|y|re|zr|li)\w*|"
+    r"\bmg-(?:legierung|guss|druckguss|werkstoff|al|zn|mn|si|y|re|zr|li)\w*|"
+    r"\b(?:az|am|ae|as|zk|we|ze|aj)\d{2}(?:[a-z]|hp)?\b|\ben[- ]m[bc]\w*)",
+    re.I,
+)
 _METAL_HINT = re.compile(
-    r"(stahl|gusseisen|sandguss|kokillenguss|druckguss|strangguss|schleuderguss|\bguss\b|"
+    r"(stahl|gusseisen|sandguss|kokillenguss|druckguss|strangguss|schleuderguss|thixomolding|\bguss\b|"
     r"aluminium|\balu\b|titan|kupfer|bronze|messing|magnesium|zink|nickel|\bmg(?:al|zn)\w*|"
     r"legierung|metall|schweissen|haerten|vergueten|en-gj|en aw-|en ac-|en-mb)",
     re.I,
@@ -117,10 +123,14 @@ def infer_family(entry: dict) -> str:
     """Infer 'metal' or 'polymer' for catalog entries without an explicit LOOKS entry."""
     gb = entry.get("geltungsbereich") or {}
     text = " ".join([
-        entry.get("id", ""),
+        entry.get("id", "").replace("_", " "),
         *(gb.get("werkstoff") or []),
         *(gb.get("verfahren") or []),
     ])
+    # Explicit light-metal hints (Mg and Mg alloys < 2500 kg/m³) beat the density rule
+    # even when a process also mentions a polymer-associated term (e.g. Thixomolding / Spritzguss).
+    if _LIGHT_METAL_HINT.search(text):
+        return "metal"
     is_poly = bool(_POLYMER_HINT.search(text))
     is_metal = bool(_METAL_HINT.search(text))
     if is_poly and not is_metal:

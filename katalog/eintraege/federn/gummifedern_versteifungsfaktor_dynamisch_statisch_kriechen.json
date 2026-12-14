@@ -1,0 +1,193 @@
+{
+  "id": "gummifedern_versteifungsfaktor_dynamisch_statisch_kriechen",
+  "aussage": "Gummifedern und Elastomerlager versteifen unter dynamischer Schwingbeanspruchung gegenüber ihrer quasistatischen Federrate (Versteifungsfaktor = c_dyn / c_stat > 1) und verformen sich unter konstanter statischer Dauerlast zeitabhängig weiter (Kriechen bzw. Setzen): (1) Versteifungsfaktor c_dyn / c_stat bei Kautschuk-Schwingungsdämpfern (NR, CR, NBR): Im allgemeinen Bereich liegt das Verhältnis von dynamischer zu statischer Steifigkeit zwischen 1,2 und 1,9 (STS), während für schwach gedämpfte Elastomere bei kleinerer Anregung ca. 1,1 (Sheridan) und für Standard-MEGI-Gummimetallelemente als Vorauslegungsrichtwert c_dyn ≈ 1,2 · c genannt werden. Nach Schweizer-FN steigt der dynamische Versteifungsfaktor (bei Wegamplitude s_0 = 0,5 mm) mit der Shore-A-Härte an: 1,18 (40 Shore A), 1,20 (45 Shore A), 1,24 (50 Shore A), 1,27 (55 Shore A), 1,29 (60 Shore A), 1,31 (65 Shore A) und 1,32 (70 Shore A). (2) Versteifungsfaktor bei Polyurethan-Elastomeren (PUR): Geschlossenzelliges PUR-Elastomer (Getzner Sylodyn) erreicht c_dyn / c_stat von 1,15 bis 1,40; bei höher dämpfendem PUR-Elastomer (KRAIBURG PURASYS vibradyn, Formfaktor q = 3, 10 Hz nach DIN 53513) liegt der dynamische E-Modul (0,92 bis 8,88 N/mm²) je nach Typ etwa um den Faktor 1,28 bis 1,70 über dem statischen E-Modul (0,63 bis 5,21 N/mm²). (3) Kriechwerte K bei statischer Dauerlast (NR, CR, NBR, PUR): Das Kriechen verläuft bei konstanter Temperatur linear zum Logarithmus der Zeit (unabhängig von Druck- oder Schubbelastung) gemäß Δs = K · s_6 · n, mit der Anfangseinfederung s_6 nach 6 s und der Anzahl Zeitdekaden n (Schweizer-FN). Die zugehörigen Kriechwerte K (entsprechend 2 bis 5 % Federwegzunahme je Zeitdekade) betragen nach Schweizer-FN für Naturkautschuk NR 0,02 (40 Shore A), 0,03 (55 Shore A) und 0,04 (65 Shore A), für Chloropren-Kautschuk CR 0,04 (40 Shore A), 0,05 (55 Shore A) und 0,05 (65 Shore A) sowie für Nitril-Kautschuk NBR 0,04 (40 und 55 Shore A) und 0,05 (65 Shore A). Für eine Standzeit von ca. 20 Jahren wird die Hälfte der gesamten Kriechzunahme bereits nach 24 h erreicht (endgültige Maschinenausrichtung nach 1 bis 2 Tagen). Bei 60 °C ist das Kriechen je nach Mischung 2- bis 9-mal größer als bei 25 °C (Mecanocaucho); für gegossene PUR-Federn (92 Shore A) wird eine Setzneigung von 5 bis 8 % der Ursprungshöhe angegeben (HUG Technik / EFFBE).",
+  "werte": [
+    {
+      "name": "Formel Kriechzunahme des Federwegs von Elastomerlagern (Schweizer-FN)",
+      "wert": "Δs = K · s_6 · n",
+      "einheit": "mm"
+    },
+    {
+      "name": "Verhältnis dynamische zu statische Steifigkeit Gummi-Schwingungsdämpfer allgemein (STS)",
+      "bereich": [1.2, 1.9],
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor schwach gedämpfter Elastomere Richtwert (Sheridan / MEGI 1,2)",
+      "bereich": [1.1, 1.2],
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor Elastomerlager bei s0 = 0,5 mm, 40 bis 70 Shore A (Schweizer-FN)",
+      "bereich": [1.18, 1.32],
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor bei 40 Shore A und Amplitude s0 = 0,5 mm (Schweizer-FN)",
+      "wert": 1.18,
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor bei 45 Shore A und Amplitude s0 = 0,5 mm (Schweizer-FN)",
+      "wert": 1.2,
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor bei 50 Shore A und Amplitude s0 = 0,5 mm (Schweizer-FN)",
+      "wert": 1.24,
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor bei 55 Shore A und Amplitude s0 = 0,5 mm (Schweizer-FN)",
+      "wert": 1.27,
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor bei 60 Shore A und Amplitude s0 = 0,5 mm (Schweizer-FN)",
+      "wert": 1.29,
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor bei 65 Shore A und Amplitude s0 = 0,5 mm (Schweizer-FN)",
+      "wert": 1.31,
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor bei 70 Shore A und Amplitude s0 = 0,5 mm (Schweizer-FN)",
+      "wert": 1.32,
+      "einheit": ""
+    },
+    {
+      "name": "Versteifungsfaktor Cdyn/Cstat geschlossenzelliges PUR-Elastomer Sylodyn (Getzner)",
+      "bereich": [1.15, 1.4],
+      "einheit": ""
+    },
+    {
+      "name": "Statischer E-Modul PURASYS vibradyn bei Formfaktor q = 3 (KRAIBURG PuraSys)",
+      "bereich": [0.63, 5.21],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dynamischer E-Modul PURASYS vibradyn bei Formfaktor q = 3 (KRAIBURG PuraSys)",
+      "bereich": [0.92, 8.88],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Kriechwert K Naturkautschuk NR (40 bis 65 Shore A; 0,02 / 0,03 / 0,04, Schweizer-FN)",
+      "bereich": [0.02, 0.04],
+      "einheit": ""
+    },
+    {
+      "name": "Kriechwert K Chloropren-Kautschuk CR (40 bis 65 Shore A; 0,04 / 0,05 / 0,05, Schweizer-FN)",
+      "bereich": [0.04, 0.05],
+      "einheit": ""
+    },
+    {
+      "name": "Kriechwert K Nitril-Kautschuk NBR (40 bis 65 Shore A; 0,04 / 0,04 / 0,05, Schweizer-FN)",
+      "bereich": [0.04, 0.05],
+      "einheit": ""
+    },
+    {
+      "name": "Belastungszeit bis zur Hälfte des 20-Jahres-Kriechwertes (Schweizer-FN)",
+      "wert": 24,
+      "einheit": "h"
+    },
+    {
+      "name": "Setzneigung PUR-Elastomerfedern 92 Shore A bezogen auf Ursprungshöhe (HUG Technik / EFFBE)",
+      "bereich": [5, 8],
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Naturkautschuk (NR)",
+      "Chloropren-Kautschuk (CR)",
+      "Nitril-Kautschuk (NBR)",
+      "Polyurethan (PUR)",
+      "Elastomer"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Schwingungsisolierung",
+      "Vulkanisieren"
+    ],
+    "feature": [
+      "Gummifeder",
+      "Elastomerfeder",
+      "Gummi-Metall-Element",
+      "Federsteifigkeit",
+      "Kriechen"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/lagerung/lagerdaten/lagerdaten.php",
+      "stelle": "Schweizer-FN Lagerdaten – Abschnitte Setzen bzw. Kriechen (Tabelle Kriechwerte NR/CR/NBR, 24 h / 20 Jahre) und Versteifungsfaktor (40–70 Shore A, s0 = 0,5 mm)",
+      "zitat": "Das Kriechen verläuft für eine lineare Federcharakteristik bei konstanter Temperatur linear proportional zum Logarithmus der Zeit. Es ist unabhängig von der Belastungsart (Druck, Schub).",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.sts-schwingungstechnik.de/konstruktionsaspekte/",
+      "stelle": "STS Schwingungstechnik – Konstruktionsaspekte (Dynamische Steifigkeit)",
+      "zitat": "Für die in diesem Katalog aufgeführten Dämpfer liegt das Verhältnis zwischen 1,2 und 1,9.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.roth-ing.de/de/med/62662e30-0bc2-11f0-b619-fdb2816a7eef/b4530970-15ee-11e7-789d-da6dd8e01f7b/0/Megi_Katalog_2010.pdf",
+      "stelle": "MEGI Metallgummi Produktinformation, S. 69–70 (Härteabstufungen) und S. 74 (Dynamische Federrate cdyn ≈ 1,2 · c)",
+      "zitat": "MEGI-Elemente werden im allgemeinen in drei Härteabstufungen (weich, mittel, hart) geliefert.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Sheridan-1992.pdf",
+      "stelle": "Sheridan (1992) – Chapter 8 Elastomeric Isolators, S. 240",
+      "zitat": "A dynamic-to-static ratio of 1.1 is reasonable for the low damped elastomer",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.getzner.com/de/produkte/sylodyn",
+      "stelle": "Getzner Werkstoffe – Produktseite Sylodyn (PUR-Elastomer Eigenschaften)",
+      "zitat": "Versteifungsfaktor (Cdyn/Cstat) von 1,15 bis 1,40",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.kraiburg-purasys.com/wp-content/uploads/2017/02/vibradyn_Produktuebersicht.pdf",
+      "stelle": "KRAIBURG PuraSys – PURASYS vibradyn Produktübersicht (Statischer vs. dynamischer E-Modul bei q = 3)",
+      "zitat": "Mechanischer Verlustfaktor (2)                           0,06            0,03                  0,03                 0,04",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.mecanocaucho.com/de/inhalt/rubber-to-metal-mounts-design-de",
+      "stelle": "AMC Mecanocaucho – Designrichtlinien Gummi-Metall-Schwingungsdämpfer (Kriechen bei 60 °C vs. 25 °C)",
+      "zitat": "Bei 60ºC (140ºF) ist das Kriechen des Elastomers je nach Mischung zwei- bis neunmal größer als bei 25ºC (80ºF).",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.hug-technik.com/elastomerfeder.html",
+      "stelle": "HUG Technik – Elastomerfedern (EFFBE PUR 92 Shore A Setzneigung)",
+      "zitat": "Setzneigung: 5 - 8 % der Ursprungshöhe",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Elastomere sind viskoelastische Werkstoffe: Bei schneller zyklischer Schwingungsanregung können die Polymerketten und Füllstoffnetzwerke (Payne-Effekt) der Verformung nicht vollständig relaxierend folgen, sodass die dynamische Federrate c_dyn stets höher ausfällt als die statische Federrate c_stat. Naturkautschuk (NR) zeigt aufgrund seiner geringen inneren Dämpfung relativ niedrige Versteifungsfaktoren (typisch 1,1 bis 1,4) und die geringsten Kriechwerte (K = 0,02 bis 0,04 je Zeitdekade), während polare Synthesekautschuke wie CR und NBR stärker kriechen (K = 0,04 bis 0,05) und durch höhere Dämpfung bzw. Füllstoffanteile meist größere dynamische Versteifungsfaktoren erreichen.",
+  "ausnahmen": "Der Versteifungsfaktor ist keine reine Werkstoffkonstante, sondern steigt deutlich bei kleineren Schwingungsamplituden (z. B. Körperschall gegenüber s_0 = 0,5 mm), höheren Frequenzen und tiefen Temperaturen (Annäherung an die Glasübergangstemperatur). Umgekehrt beschleunigen höhere Umgebungstemperaturen das Kriechen massiv (2- bis 9-fach bei 60 °C gegenüber 25 °C) und überlagern bei Dauerwärme chemisches Kriechen (Nachvernetzung / Alterung), sodass die einfach-logarithmische Kriechgerade dort nicht mehr gilt. Für EPDM, Butylkautschuk (IIR) und Silikonkautschuk (VMQ) liegen in frei zugänglichen herstellerübergreifenden Tabellen keine einheitlichen Kriechwerte K bzw. Versteifungsfaktoren vor; hier sind spezifische Mischungsdatenblätter (z. B. Verlustfaktor tan δ und DMA-Kurven) maßgeblich.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_shore_haerte_schubmodul_elastizitaetsmodul"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_steifigkeit_formfaktor_druck_schub_zug"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_zulaessige_verformung_dehnung_dauerbelastung_temperatur"
+    }
+  ]
+}

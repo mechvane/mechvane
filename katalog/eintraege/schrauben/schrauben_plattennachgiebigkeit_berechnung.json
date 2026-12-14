@@ -1,0 +1,104 @@
+{
+  "id": "schrauben_plattennachgiebigkeit_berechnung",
+  "aussage": "Die elastischen Nachgiebigkeiten von Schraube (δS = 1/cS) und verspannten Teilen (δP = 1/cP) werden zur Berechnung des Kraftverhältnisses ΦK = δP / (δS + δP) und des Vorspannkraftverlusts durch Setzen FZ = fZ / (δS + δP) benötigt. (1) Nachgiebigkeit der Schraube δS: Die Schraube wird als Reihenschaltung elastischer Einzelabschnitte innerhalb und außerhalb der Klemmlänge lK modelliert, deren Nachgiebigkeiten sich nach dem Hookeschen Gesetz addieren: δS = δKo + Σ(li / (ES · Ai)) + δG + δM. Berücksichtigt werden die Ersatzdehnlänge des Schraubenkopfes (lKo = 0,5 · d für Sechskantschrauben bzw. 0,4 · d für Zylinderschrauben auf Nennquerschnitt AN = π/4 · d²; Schweizer-FN setzt pauschal 0,4 · d an), die zylindrischen Schaftabschnitte innerhalb von lK (Nennquerschnitt AN bzw. Taillenquerschnitt AT mit dT ≈ 0,9 · d3 bei Dehnschrauben), der freie Gewindeteil innerhalb von lK (nach VDI 2230 / HS Anhalt / ECSS mit Kernquerschnitt A3 = π/4 · d3², nach Schweizer-FN mit Spannungsquerschnitt AS), der eingeschraubte Gewindeabschnitt (lG = 0,5 · d auf A3 bzw. AS) sowie die Verformung von Mutter bzw. Innengewinde (lM = 0,4 · d bei Durchsteckverbindung DSV mit E-Modul ES auf AN; lM = 0,33 · d bei Einschraubverbindung ESV mit E-Modul EP bzw. EM des Innengewindeträgers auf AN). (2) Nachgiebigkeit der verspannten Teile δP: Der dreidimensionale Druckspannungsbereich (Rotationsparaboloid) zwischen Kopf- bzw. Mutterauflage (Durchmesser dw ≈ s) und Bohrungsdurchmesser dh wird durch einen Ersatz-Verformungskegel mit Kegelwinkel φ und ggf. eine zylindrische Verformungshülse angenähert. Maßgebend ist der Vergleich zwischen vorhandenem Außendurchmesser DA und dem Grenzdurchmesser DA,Gr = dw + w · lK · tan φ (Verbindungskoeffizient w = 1 für DSV als Doppelkegel, w = 2 für ESV als Einfachkegel; Kegelwinkel tan φ = 0,362 + 0,032 · ln(βL/2) + 0,153 · ln(y) für DSV bzw. tan φ = 0,348 + 0,013 · ln(βL) + 0,193 · ln(y) für ESV mit βL = lK/dw und y = DA'/dw). Drei Fälle entstehen: (a) Schmale Hülse (DA ≤ dw): rein zylindrische Hülse mit δP = 4 · lK / (EP · π · (DA² − dh²)); (b) voll ausgebildeter Verformungskegel (DA ≥ DA,Gr): geschlossene logarithmische Kegelformel; (c) begrenzter Kegel (dw < DA < DA,Gr): Reihenschaltung aus Kegelanteil δP^V und zylindrischem Hülsenanteil δP^H (bei mehreren Werkstoffen Zerlegung der Schichten in Teilkegel und Teilhülsen und Summation δP = Σ δPi).",
+  "werte": [
+    {
+      "name": "Ersatzdehnlänge Schraubenkopf Sechskantschraube (Faktor auf d, auf AN)",
+      "wert": 0.5,
+      "einheit": "x d"
+    },
+    {
+      "name": "Ersatzdehnlänge Schraubenkopf Innensechskant-/Zylinderschraube (Faktor auf d, auf AN)",
+      "wert": 0.4,
+      "einheit": "x d"
+    },
+    {
+      "name": "Ersatzdehnlänge eingeschraubtes Gewinde lG (Faktor auf d, auf A3)",
+      "wert": 0.5,
+      "einheit": "x d"
+    },
+    {
+      "name": "Ersatzdehnlänge Mutter bei Durchsteckverbindung DSV lM (Faktor auf d, auf AN)",
+      "wert": 0.4,
+      "einheit": "x d"
+    },
+    {
+      "name": "Ersatzdehnlänge Gewindebohrung bei Einschraubverbindung ESV lM (Faktor auf d, auf AN)",
+      "wert": 0.33,
+      "einheit": "x d"
+    },
+    {
+      "name": "Taillendurchmesser Dehnschraube dT (Richtwert auf Kerndurchmesser d3)",
+      "wert": 0.9,
+      "einheit": "x d3"
+    },
+    {
+      "name": "Verbindungskoeffizient w für Durchsteckverbindung (DSV)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Verbindungskoeffizient w für Einschraubverbindung (ESV)",
+      "wert": 2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Aluminium",
+      "Gusseisen"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Schraubmontage"
+    ],
+    "feature": [
+      "Schraubverbindung",
+      "Durchsteckverbindung",
+      "Einschraubverbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "8.8",
+      "10.9",
+      "12.9"
+    ]
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/04_Schraubenverbindungen_VDI_2230.pdf",
+      "stelle": "Kapitel 3.1 Nachgiebigkeiten, Folien 30–44",
+      "zitat": "Auch die Bereiche außerhalb der Klemmlänge beeinflussen die Nachgiebigkeit der Schraube!",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://ecss.nl/wp-content/uploads/2023/02/ECSS-E-HB-32-23A-Rev.1(6February2023).pdf",
+      "stelle": "Abschnitte 7.5 und 7.6 (Compliance of the Fastener / Clamped Parts), Tabelle 7-1, Seiten 73–79",
+      "zitat": "In the general case of a fastener with varying shank diameters, such as Figure 7-9, the total elongation of the fastener is the sum of the elongations of its constituent segments (i.e. head, nut, and shank).",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube/schraubenverbindung.php",
+      "stelle": "Abschnitte Nachgiebigkeit der Schraube und Nachgiebigkeit der verspannten Teile",
+      "zitat": "Die Schraubennachgiebigkeit wird ermittelt, in dem die Schraube in verschiedene Einzelelemente aufgeteilt wird. Die einzelnen Schrauben Nachgiebigkeiten werden als in Reihe geschaltete Steifigkeiten berechnet.",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "begruendung": "Axial beanspruchte Abschnitte der Schraube tragen dieselbe Zugkraft und verformen sich deshalb wie in Reihe geschaltete Federn additiv (δS = Σ δi), wobei Kopfverformung und Gewindeeinschraubbereich außerhalb von lK als empirische Ersatzlängen messbar zur Gesamtnachgiebigkeit beitragen. In den verspannten Teilen breitet sich die Druckspannung unter der Kopfauflage kegelförmig aus und wird analytisch durch Ersatzkegel bzw. bei begrenzter Bauteilbreite durch Ersatzhülsen abgebildet; beide Nachgiebigkeiten zusammen bestimmen über ΦK = δP/(δS + δP) den Betriebskraftanteil der Schraube und über FZ = fZ/(δS + δP) den Setzverlust.",
+  "ausnahmen": "Abweichende Querschnittswahl in den Quellen: HS Anhalt (nach VDI 2230) und ECSS-E-HB-32-23A setzen für das freie und eingeschraubte Gewinde den Kernquerschnitt A3 an, während Schweizer-FN für das freie Gewinde den Spannungsquerschnitt AS und für den Kopf pauschal 0,4 · d nennt. Bei mehreren geschichteten Fügeteilen oder asymmetrischer Bauteilgeometrie ist der kleinste Kantenabstand (al,min = DA,min/2) bzw. eine Schichtzerlegung anzusetzen; Nachgiebigkeiten der Trennfugen und weicher Flachdichtungen sind im reinen Kegel-/Hülsenmodell nicht enthalten.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kraftverhaeltnis_verspannungsschaubild_betriebskraftanteil"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "setzverluste_vorspannkraft_trennfuge"
+    }
+  ]
+}

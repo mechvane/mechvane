@@ -1,0 +1,354 @@
+{
+  "id": "achsen_wellen_zapfen",
+  "titel": "Achsen, Wellen und Zapfen: Gestalten, Auslegen und Nachweisen",
+  "bereich": "wellen",
+  "angelegt": "2026-12-06",
+  "herkunft": "gliederung",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Welche Beanspruchungen (Torsion, Biegung, Querkraft) treten an drehend umlaufenden Wellen und an feststehenden Achsen jeweils auf, und welche Folgen hat das für die Dimensionierung?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "achsen_wellen_beanspruchung_dimensionierung"
+      ]
+    },
+    {
+      "id": "f2",
+      "frage": "Welche konstruktiven Maßnahmen verringern die Kerbwirkung an Wellenabsätzen und Wellenübergängen?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "wellenabsatz_kerbwirkung_konstruktive_massnahmen"
+      ]
+    },
+    {
+      "id": "f3",
+      "frage": "Welche Richtwerte gelten für die Kerbwirkungszahl eines Wellenabsatzes mit Übergangsradius bei Biegung und bei Torsion?",
+      "art": "wert",
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "Frei zugängliche Quellen (schweizer-fn.de, hs-anhalt.de DIN 743, innorat.ch, roymech.org) liefern für Wellenabsätze mit Übergangsradius entweder nur Formzahlen Kt/αk, nur Biegewerte ohne textuelle Formlegende oder Rechner ohne ablesbare Richtwerttabelle für βkb und βkt; DIN 743-2 und Lehrbuchtabellen liegen nur kostenpflichtig bzw. als Bild-Diagramme vor."
+    },
+    {
+      "id": "f4",
+      "frage": "Welche Kennwerte, also Durchmesser, Länge und Zentrierbohrung, legt DIN 748-1 für zylindrische Wellenenden fest?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din748_1_zylindrische_wellenenden"
+      ]
+    },
+    {
+      "id": "f5",
+      "frage": "Welches Kegelverhältnis und welche Kegelgröße hat das kegelige Wellenende nach DIN 1448-1, und welche Kennwerte gehören zum Außengewinde?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din1448_1_kegelige_wellenenden_aussengewinde"
+      ]
+    },
+    {
+      "id": "f6",
+      "frage": "Wie wird die Nabenmutter am kegeligen Wellenende vorgespannt und gegen Lösen gesichert?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "nabenmutter_kegeliges_wellenende_vorspannen_sichern"
+      ]
+    },
+    {
+      "id": "f7",
+      "frage": "Welches axiale Flächenmoment 2. Grades hat ein Vollkreisquerschnitt, und in welcher Einheit wird es angegeben?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "vollkreis_axiales_flaechenmoment_zweiten_grades"
+      ]
+    },
+    {
+      "id": "f8",
+      "frage": "Welches Widerstandsmoment gegen Biegung hat ein Vollkreisquerschnitt, und in welcher Einheit wird es angegeben?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "vollkreis_biegewiderstandsmoment"
+      ]
+    },
+    {
+      "id": "f9",
+      "frage": "Welches polare Widerstandsmoment gegen Torsion hat ein Vollkreisquerschnitt, und in welcher Einheit wird es angegeben?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "vollkreis_polares_torsionswiderstandsmoment"
+      ]
+    },
+    {
+      "id": "f10",
+      "frage": "Welche Flächenmomente 2. Grades und Widerstandsmomente gelten für einen Kreisringquerschnitt (Hohlwelle), und in welchen Einheiten werden sie angegeben?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "kreisring_flaechenmomente_widerstandsmomente"
+      ]
+    },
+    {
+      "id": "f11",
+      "frage": "Welche zulässigen Neigungswinkel an Lagerstellen gelten für Wälzlager verschiedener Bauarten?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_zulaessige_neigungswinkel_schiefstellung"
+      ]
+    },
+    {
+      "id": "f12",
+      "frage": "Welche Richtwerte für die zulässige Durchbiegung an Zahnrädern, Lagerstellen und Dichtungen gelten für Wellen und Achsen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "wellen_achsen_zulaessige_durchbiegung_richtwerte"
+      ]
+    },
+    {
+      "id": "f13",
+      "frage": "Wie werden die Stützkräfte einer einfach gelagerten Welle mit gleichbleibendem Querschnitt unter einer Einzelkraft berechnet?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "welle_einfach_gelagert_stuetzkraefte_einzelkraft"
+      ]
+    },
+    {
+      "id": "f14",
+      "frage": "Mit welchen Kenngrößen wird die Verformung einer Welle mit Querschnittsänderung berechnet, wenn die Belastung links oder rechts von der Lagerstelle wirkt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "welle_querschnittsaenderung_verformung_kenngroessen"
+      ]
+    },
+    {
+      "id": "f15",
+      "frage": "Welche Freistichform ist für Wälzlagersitze auf Wellen vorzusehen, und welche Maße hat sie?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "freistich_din509_form_f_waelzlagersitz"
+      ]
+    },
+    {
+      "id": "f16",
+      "frage": "Welcher Mindestübergangsradius ist an reinen Wellenabsätzen ohne Freistich einzuhalten?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "wellenabsatz_mindest_uebergangsradius"
+      ]
+    },
+    {
+      "id": "f17",
+      "frage": "Welcher Mindestrandabstand gilt bei Wellen-Sicherungsringen nach DIN 471 zwischen Nut und Wellenkante?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "sicherungsring_welle_din471_randabstand"
+      ]
+    },
+    {
+      "id": "f18",
+      "frage": "Welche Toleranzfelder werden für Wellen- und Nabennut einer Standard-Passfederverbindung vorgesehen?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "passfedernut_toleranzfelder_din6885"
+      ]
+    },
+    {
+      "id": "f19",
+      "frage": "Nach welchen Kriterien wählt man zwischen Passfeder-, Keilwellen- und Klemmverbindung bei einer Welle-Nabe-Verbindung aus?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "welle_nabe_passfeder_keilwelle_klemmverbindung"
+      ]
+    },
+    {
+      "id": "f20",
+      "frage": "Wie führt man den Festigkeitsnachweis einer Welle mit der Vergleichsspannung und welche Sicherheit gegen Fließen wird dabei ermittelt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "welle_festigkeitsnachweis_vergleichsspannung_fliessen"
+      ]
+    },
+    {
+      "id": "f21",
+      "frage": "Wie wird der Dauerfestigkeitsnachweis einer Welle nach DIN 743 geführt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "welle_dauerfestigkeitsnachweis_din743"
+      ]
+    },
+    {
+      "id": "f22",
+      "frage": "Welche Einflussfaktoren für Oberflächenrauheit und Bauteilgröße gehen in die Dauerfestigkeit einer Welle ein, und welche Richtwerte gelten für sie?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "wellen_dauerfestigkeit_oberflaeche_groesse_einflussfaktoren"
+      ]
+    },
+    {
+      "id": "f23",
+      "frage": "Welche zulässige Flächenpressung gilt für Passfedern in der Nabennut, und in welcher Einheit wird sie angegeben?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "passfeder_nabennut_zulaessige_flaechenpressung"
+      ]
+    },
+    {
+      "id": "f24",
+      "frage": "Welche zulässige Flächenpressung gilt für Gleitlagerzapfen bei Mischreibung, und in welcher Einheit wird sie angegeben?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gleitlagerzapfen_mischreibung_zulaessige_flaechenpressung"
+      ]
+    },
+    {
+      "id": "f25",
+      "frage": "Welcher pv-Grenzwert gilt für Gleitlager aus unterschiedlichen Werkstoffen, und welche Einheit hat er?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gleitlager_werkstoffe_pv_grenzwert_einheit"
+      ]
+    },
+    {
+      "id": "f26",
+      "frage": "Welches Verhältnis von Lagerbreite zu Zapfendurchmesser ist bei Gleitlagerzapfen üblich?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gleitlagerzapfen_lagerbreite_durchmesser_verhaeltnis"
+      ]
+    },
+    {
+      "id": "f27",
+      "frage": "Wie berechnet man die kritische Drehzahl einer Welle näherungsweise, zum Beispiel nach Rayleigh?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "welle_kritische_drehzahl_rayleigh_naeherung"
+      ]
+    },
+    {
+      "id": "f28",
+      "frage": "Welche Rautiefe Ra ist für Lagersitze von Wellen üblich, und in welcher Einheit wird sie angegeben?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "wellenlagersitz_rautiefe_ra"
+      ]
+    },
+    {
+      "id": "f29",
+      "frage": "Welches Kegelverhältnis, welche Kegelgrößen und welche Innengewinde kennzeichnen kegelige Wellenenden nach DIN 1449?",
+      "art": "wert",
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "Frei zugängliche Quellen (VEM-Hauptkatalog_KAP6_de.pdf S. 6/54–6/58, technisches-zeichnen.net, Wikipedia Wellenende) belegen für DIN 1449 nur das Kegelverhältnis 1:10 und die Befestigung mit Scheibe und Befestigungsschraube im Innengewinde (VEM S. 6/53 nennt für SPH/S10H 132–280 unter IM B3K/DIN 1448 nur zylindrische Maße und Zentrierbohrungen M12–M20 ohne Kegelmaße l2/d2); die Maßtabelle der Kegelgrößen und zugeordneten Innengewinde liegt nur in der kostenpflichtigen Norm DIN 1449:1970-01 bzw. kostenpflichtigen Tabellenbüchern (Hoischen S. 280) oder nicht zitierfähigen Normspiegeln vor."
+    },
+    {
+      "id": "f30",
+      "frage": "Welche Richtwerte gelten für den Einflussfaktor der Oberflächenverfestigung K_V (z. B. durch Nitrieren, Einsatzhärten, Kugelstrahlen oder Festwalzen) auf die Dauerfestigkeit einer Welle nach DIN 743?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "wellen_oberflaechenverfestigung_kv_din743"
+      ]
+    },
+    {
+      "id": "f31",
+      "frage": "Welche Mindest-Zapfenhärte (in HB oder HRC) ist bei Gleitlagerzapfen je Lagerwerkstoff im Mischreibungsbetrieb erforderlich?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gleitlagerzapfen_mischreibung_mindesthaerte_hb_hrc"
+      ]
+    },
+    {
+      "id": "f32",
+      "frage": "Welcher maximale pv-Wert gilt im Trockenlauf für reine Kunststoff-Gleitlager (z. B. POM, PA 6, PTFE-Compound, PEEK) sowie Kohlegraphit-Lager?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "kunststoff_kohlegraphit_gleitlager_pv_trockenlauf"
+      ]
+    },
+    {
+      "id": "f33",
+      "frage": "Welcher Übermaßverlust durch plastische Glättung der Rauheitsspitzen ist beim Aufpressen von Wälzlagern oder Pressverbänden auf geschliffene gegenüber gedrehten Wellen anzusetzen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "pressverband_waelzlager_uebermassverlust_glaettung_geschliffen_gedreht"
+      ]
+    },
+    {
+      "id": "f34",
+      "frage": "Welche Form- und Lagetoleranzen (Rundheit, Zylindrizität, Rechtwinkligkeit der Anlageschulter) gelten für Wälzlagersitze auf Wellen unter normalen Betriebsbedingungen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "wellenlagersitz_form_lagetoleranzen_normale_betriebsbedingungen"
+      ]
+    },
+    {
+      "id": "f35",
+      "frage": "Welche Mindest-Einhärtetiefe (Eht) bzw. Nitrierhärtetiefe (Nht) und Oberflächenhärte sind erforderlich, damit die Richtwerte des Verfestigungsfaktors K_V nach DIN 743-2 angewendet werden dürfen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din743_2_kv_eht_nht_oberflaechenhaerte"
+      ]
+    },
+    {
+      "id": "f36",
+      "frage": "Welche Oberflächenrauheit (Ra oder Rz in µm) ist am Gleitlagerzapfen je Lagerwerkstoff im Mischreibungsbetrieb einzuhalten?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gleitlagerzapfen_mischreibung_oberflaechenrauheit_ra_rz"
+      ]
+    },
+    {
+      "id": "f37",
+      "frage": "Welches Betriebslagerspiel (in % vom Wellendurchmesser) und welche Wandstärken- sowie Längenverhältnisse gelten für Gleitlager aus Kohlegraphit bzw. thermoplastischem Vollkunststoff im Trockenlauf?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f38",
+      "frage": "Welche Form- und Lagetoleranzen (Rundheit, Parallelität/Gesamtrundlauf, Planlauf der Anlageschulter) gelten für Wälzlagersitze auf Wellen bei Lagern höherer Genauigkeitsklassen (P6, P5, P4)?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f39",
+      "frage": "Wie wird beim statischen bzw. Dauerfestigkeitsnachweis randschichtverfestigter Wellen nach DIN 743-1 ein Anriss unterhalb der gehärteten Randschicht im Übergang zum Kernwerkstoff nachgewiesen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

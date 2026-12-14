@@ -1,0 +1,147 @@
+{
+  "id": "druck_zugfeder_auslegungsgang_kraft_weg_bauraum",
+  "aussage": "Die Auslegung einer zylindrischen Schraubendruck- oder Schraubenzugfeder nach DIN EN 13906-1 / -2 aus Vorgaben zu Federkraft, Federweg und Bauraum folgt einem zweistufigen, iterativen Vorgehen aus Funktions- und Festigkeitsnachweis: (1) Anforderungen und Bauraum erfassen: Kräfte F_1 und F_2 an den Arbeitspunkten L_1 und L_2 (Hub s_h = |L_1 − L_2|), zulässige Einbaudurchmesser (max. Außendurchmesser D_a bzw. Hülsendurchmesser, min. Innendurchmesser D_i bzw. Dorndurchmesser), Beanspruchungsart (statisch/quasistatisch bis 10^4 Lastspiele vs. dynamisch > 10^4 Lastspiele), Einsatztemperatur, Umgebungsmedium, Lagerungs- bzw. Ösenart sowie Toleranzgütegrad (DIN EN 15800 / DIN 2095 für Druckfedern, DIN 2097 für Zugfedern). (2) Erforderliche Federrate R bestimmen: R = (F_2 − F_1) / s_h (bzw. bei Zugfedern mit innerer Vorspannkraft F_0, typisch 10 % bis 30 % der Maximalkraft: R = (F − F_0) / (L − L_0)). (3) Werkstoff, mittleren Windungsdurchmesser D und Drahtdurchmesser d iterativ wählen: Werkstoff festlegen (Schubmodul G, E-Modul, R_m(d)); D aus dem radialen Bauraum eingrenzen (D = D_a − d = D_i + d, bei Druckfedern Außendurchmesser-Aufweitung ΔD_e beim Einfedern berücksichtigen) und ein Wickelverhältnis w = D / d nach DIN EN 13906-1 zwischen 4 und 20 einhalten (am wirtschaftlichsten w = 6 bis 12; bei dynamischen Zugfedern mindestens w = 4 bis 5). Aus der erforderlichen Tragfähigkeit bei F_2 (bzw. Blockkraft F_c) wird d abgeschätzt und auf Normdrahtmaße gerundet: statisch über die unkorrigierte Schubspannung τ = (8 · D · F) / (π · d³) <= τ_zul (Druckfeder τ_zul = 0,5 · R_m und Block τ_czul = 0,56 · R_m; Zugfeder τ_zul = 0,45 · R_m), dynamisch über die mit dem Bergsträsser-Faktor k = (w + 0,5) / (w − 0,75) korrigierte Schubspannung τ_k = k · τ im Goodman-Diagramm (Grenzlastspielzahl N >= 10^7 bei kaltgeformten Federn). (4) Wirksame Windungszahl n berechnen: n = (G · d^4) / (8 · D^3 · R) und auf herstellbare Werte abstimmen (ggf. D oder d nachführen; bei Zugfedern zudem erreichbare Vorspannkraft F_0 prüfen). (5) Gesamtwindungen n_t, Längen und Endprüfungen festlegen: Bei kaltgeformten Druckfedern (ab d >= 0,5 mm i. d. R. angelegt und geschliffen) gilt n_t = n + 2, Blocklänge L_c = n_t · d_max (ungeschliffen L_c = (n_t + 1,5) · d_max), kleinste nutzbare Länge L_n = L_c + S_a mit S_a = (0,0015 · D^2 / d + 0,1 · d) · n (Einbaulänge L_2 >= L_n prüfen), ungespannte Länge L_0 = L_1 + F_1 / R = L_n + s_n sowie Knicksicherheit (L_0 / D < 2,6 / ν bzw. s_K > s) und Blockfestigkeit (τ_c <= τ_czul). Bei Zugfedern folgen Körperlänge L_K = (n_t + 1) · d, ungespannte Länge L_0 = L_K + 2 · L_H (Ösenhöhe L_H z. B. 0,55 bis 0,80 · D_i bei halber bzw. 0,80 bis 1,10 · D_i bei ganzer deutscher Öse), Begrenzung auf s_2 <= 0,8 · s_n (80 % des Maximalwegs gegen Relaxation) sowie Prüfung der Ösenbeanspruchung. Werden Bauraum-, Spannungs- oder Knickgrenzen verletzt, werden d, D, n oder Werkstoff iterativ angepasst.",
+  "werte": [
+    {
+      "name": "Zulässiger Bereich des Wickelverhältnisses w = D / d nach DIN EN 13906-1 (PYT Parts)",
+      "bereich": [4, 20],
+      "einheit": ""
+    },
+    {
+      "name": "Wirtschaftlichster Bereich des Wickelverhältnisses w = D / d (PYT Parts)",
+      "bereich": [6, 12],
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlenes Mindest-Wickelverhältnis D / d für dynamische Zugfedern (Egli Federn)",
+      "bereich": [4, 5],
+      "einheit": ""
+    },
+    {
+      "name": "Typischer Anteil der inneren Vorspannkraft F_0 an der maximalen Zugfederkraft (Egli Federn)",
+      "bereich": [10, 30],
+      "einheit": "%"
+    },
+    {
+      "name": "Lastspielzahlgrenze zwischen statischer/quasistatischer und dynamischer Beanspruchung (Gutekunst)",
+      "wert": 10000,
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Maximale Wegausnutzung von Zugfedern gegen Relaxation (s_2 = 0,8 · s_n, Gutekunst)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Formel erforderliche Federrate R aus zwei Arbeitspunkten",
+      "wert": "R = (F_2 - F_1) / |L_1 - L_2| = (G · d^4) / (8 · D^3 · n)",
+      "einheit": "N/mm"
+    },
+    {
+      "name": "Formel erforderliche wirksame Windungszahl n aus Federrate R",
+      "wert": "n = (G · d^4) / (8 · D^3 · R)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel unkorrigierte Schubspannung τ im Federdraht",
+      "wert": "τ = (8 · D · F) / (π · d³)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel korrigierte Schubspannung τ_k nach Bergsträsser",
+      "wert": "τ_k = k · τ mit k = (D/d + 0,5) / (D/d − 0,75)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel freie Länge Druckfeder L_0 aus Arbeitspunkt bzw. kleinster nutzbarer Länge",
+      "wert": "L_0 = L_1 + F_1 / R = L_n + s_n = L_c + S_a + s_n",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel freie Länge Zugfeder L_0 aus Körperlänge L_K und Ösenhöhe L_H",
+      "wert": "L_0 = L_K + 2 · L_H = (n_t + 1) · d + 2 · L_H",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Kaltumformen",
+      "Winden"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Zugfeder",
+      "Schraubenfeder",
+      "Federrate",
+      "Drahtdurchmesser",
+      "Windungszahl"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://blog.federnshop.com/auslegung-metallfedern-berechnung/",
+      "stelle": "Gutekunst Federn Blog – Auslegung Metallfedern Teil 2 Berechnung (Anforderungen, Zweistufigkeit, Druck- und Zugfederformeln)",
+      "zitat": "Jede Federberechnung besteht aus zwei Stufen: Funktionsnachweis: Überprüfung der Federrate, der Kräfte und der Federwege, des Schwingungsverhaltens etc. Festigkeitsnachweis: Überprüfung auf Einhaltung der zulässigen Spannungen bzw. Dauerfestigkeitsnachweis. Dazu ist eine iterative Vorgehensweise erforderlich.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.4 Berechnung (S. 10–18: Druckfedern, Zugfedern, Tab. 1.6 & 1.7)",
+      "zitat": "Nach einem Vergleich mit der tatsächlich vorhandenen Spannung, muss durch iterative Vorgehensweise die Federdimensionierung überarbeitet werden.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://pytparts.de/blog/druckfeder-berechnen",
+      "stelle": "PYT Parts Blog – Druckfeder berechnen nach DIN EN 13906-1 (Schritte 1–5, Wickelverhältnis w, Bauraum D_a/D_i, Beispiel)",
+      "zitat": "Das Wickelverhältnis w = D/d sollte nach DIN EN 13906-1 zwischen 4 und 20 liegen. Unter 4 lässt sich der Draht kaum noch wickeln und die Spannungsüberhöhung wird groß. Über 20 wird die Feder instabil und schwer maßhaltig zu fertigen. Am wirtschaftlichsten sind Werte zwischen etwa 6 und 12.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.eglifedern.ch/blog/zugfeder-funktion-auslegung-kauf",
+      "stelle": "Egli Federn Blog – Wie wird eine Zugfeder ausgelegt? (Schrittfolge Anforderungen, Federrate, D/d, n, Spannung, Endbauform, Zeichnung)",
+      "zitat": "Die Auslegung folgt einer klaren Schrittfolge, die sicherstellt, dass Federrate, Bauraum, Lebensdauer und Werkstoff aufeinander abgestimmt sind.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch22.html",
+      "stelle": "eAssistant HTML-Handbuch, Kap. 22 Druckfeder nach DIN EN 13906-1 (Kräfte/Wege, Querfederung, Windungen, Enden, Lagerungsbeiwerte)",
+      "zitat": "Dabei werden während der manuellen Definition der Federgeometrie je nach vorgegebenen Eingabewert die von diesem Wert abhängigen Daten automatisch berechnet.",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Da die Federrate R = (G · d^4) / (8 · D^3 · n) vom Drahtdurchmesser in vierter Potenz und vom mittleren Windungsdurchmesser in dritter Potenz abhängt, während die Schubspannung τ = (8 · D · F) / (π · d^3) kubisch auf d reagiert und die Zugfestigkeit R_m selbst mit steigendem d abnimmt, sind Geometrie, Steifigkeit und Festigkeit nicht unabhängig auflösbar. Eine geschlossene Einmalrechnung scheitert zudem an diskreten Normdrahtstärken, Bauraumbeschränkungen, der Blocklängenbedingung (L_2 >= L_c + S_a) bzw. Knicksicherheit bei Druckfedern sowie an der gekoppelten inneren Vorspannung F_0 und Ösenfestigkeit bei Zugfedern, weshalb ein iterativer Abgleich erforderlich ist.",
+  "ausnahmen": "Für warmgeformte Schraubenfedern entfallen bei Zugfedern die innere Vorspannung (Luftspalt ca. 0,5 bis 5 mm zwischen den Windungen, τ_zul ≈ 400 bis 600 N/mm² bis 25 mm Stabdurchmesser) und beim Dauerfestigkeitsnachweis gilt N >= 2 · 10^6 statt 10^7. Bei Zugfedern mit angebogenen Ösen existieren keine allgemeingültigen Dauerfestigkeitsdiagramme, da die Übergangsbögen der Ösen (70–80 % der Ermüdungsbrüche) maßgebend werden können; für dynamische Zugbelastung sind eingerollte oder eingeschraubte Endstücke oder umgelenkte Druckfedern vorzuziehen. Bei geführten Druckfedern (Dorn/Hülse) entfällt die Knickprüfung, jedoch ist Führungsspiel für die Außendurchmesser-Vergrößerung ΔD_e sowie Reibverschleiß zu berücksichtigen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_schubspannung_vorspannung_korrekturfaktor"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_dauerfestigkeit_schubspannung_goodman"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_knickung_knickfederweg"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_oesenformen_spannung_festigkeit"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "fdm_0.4": {
+    "name": "FDM 3D-Druck (0.4 mm Düse)",
+    "min_wall_thickness": 1.2,
+    "hole_edge_distance_factor": 1.5,
+    "thread_depth_factor": 1.5,
+    "min_hole_diameter": 2.0,
+    "max_overhang_angle": 45.0,
+    "build_direction": [
+      0,
+      0,
+      1
+    ],
+    "check_horizontal_holes": true,
+    "check_heat_set_inserts": true
+  },
+  "cnc_alu": {
+    "name": "CNC Fräsen (Aluminium)",
+    "min_wall_thickness": 1.0,
+    "hole_edge_distance_factor": 1.5,
+    "thread_depth_factor": 1.5,
+    "min_hole_diameter": 1.0,
+    "max_overhang_angle": null,
+    "check_pocket_corner_radius": true,
+    "check_hole_depth_ratio": true,
+    "check_undercuts": true
+  }
+}

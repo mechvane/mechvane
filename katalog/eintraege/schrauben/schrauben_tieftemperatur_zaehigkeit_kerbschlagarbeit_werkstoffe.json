@@ -1,0 +1,116 @@
+{
+  "id": "schrauben_tieftemperatur_zaehigkeit_kerbschlagarbeit_werkstoffe",
+  "aussage": "Bei tiefen Betriebstemperaturen neigen unlegierte und niedriglegierte ferritische Stähle zum Zähigkeitsabfall (Steilabfall bzw. Übergang vom duktilen zum spröden Bruch), sodass schlagartige oder hoch beanspruchte Verbindungen ohne ausreichende Kerbschlagzähigkeit spröde versagen können. Als Maß für die Tieftemperaturzähigkeit dient die Kerbschlagarbeit KV im Charpy-Pendelschlagversuch (bevorzugt an der kerbempfindlicheren ISO-V-Probe gegenüber der ISO-U-Probe, dokumentiert über Werkstoffprüfzeugnisse nach EN 10204 3.1/3.2). Für Stahlschrauben nach ISO 898-1 ist in den Festigkeitsklassen 5.6, 8.8, 9.8 und 10.9 eine Mindest-Kerbschlagarbeit von KV = 27 J festgelegt (für 12.9 in Untersuchung; Vergleich Baustahl S355J2: mindestens 27 J bei -20 °C). Für speziell kaltzähe Schraubenwerkstoffe nach DIN 267-13 verlangt Bossard an der jeweiligen unteren Betriebstemperaturgrenze mindestens KV = 40 J. Werkstoffwahl: Ferritische Edelstähle (F1) sind unter -20 °C zu meiden; martensitische, ferritische und Duplex-Edelstähle (ISO 3506) eignen sich bis -40 °C. Für noch tiefere Temperaturen werden kaltzähe legierte Stähle (z. B. 25CrMo4 / 1.7218 bis -60 °C, 26CrMo4 / 1.7219 Kennzeichen KA, 12Ni19 bzw. X12Ni5 / 1.5680 Kennzeichen KB bis -120 °C bzw. -195 °C nach SEW) sowie insbesondere austenitische nichtrostende Stähle eingesetzt, deren kubisch-flächenzentriertes Gitter keinen ausgeprägten Sprödbruchübergang aufweist: A2 (1.4301, 1.4303), A2L (1.4307) und KC/KD (1.6900, 1.6903) erreichen -196 °C bis -200 °C (nach AD bis -253 °C; volle Tieftemperatureignung bis -200 °C bei Festigkeit 70/80), während molybdänhaltige Sorten wie A4L (1.4404) und A5 (1.4571) bei Schrauben mit Kopf wegen Gefügeinhomogenitäten auf -60 °C begrenzt bleiben (ohne Kopf bis -200 °C).",
+  "werte": [
+    {
+      "name": "Mindest-Kerbschlagarbeit KV Schrauben 5.6, 8.8, 9.8, 10.9 (ISO 898-1)",
+      "wert": 27,
+      "einheit": "J"
+    },
+    {
+      "name": "Mindest-Kerbschlagarbeit KV kaltzähe Schraubenwerkstoffe (DIN 267-13 / Bossard)",
+      "wert": 40,
+      "einheit": "J"
+    },
+    {
+      "name": "Vergleichswert Mindest-Kerbschlagarbeit Baustahl S355J2 bei -20 °C",
+      "wert": 27,
+      "einheit": "J"
+    },
+    {
+      "name": "Untere Temperaturgrenze ferritischer Edelstahl F1",
+      "wert": -20,
+      "einheit": "°C"
+    },
+    {
+      "name": "Untere Temperaturgrenze martensitischer, ferritischer und Duplex-Edelstähle (ISO 3506)",
+      "wert": -40,
+      "einheit": "°C"
+    },
+    {
+      "name": "Untere Temperaturgrenze 25CrMo4 (1.7218) sowie A4L/A5-Schrauben mit Kopf",
+      "wert": -60,
+      "einheit": "°C"
+    },
+    {
+      "name": "Untere Temperaturgrenze X12Ni5 / 12Ni19 (1.5680, KB, Bossard)",
+      "wert": -120,
+      "einheit": "°C"
+    },
+    {
+      "name": "Untere Temperaturgrenze austenitische nichtrostende Stähle (ISO 3506)",
+      "wert": -196,
+      "einheit": "°C"
+    },
+    {
+      "name": "Untere Temperaturgrenze A2/A2L (1.4301, 1.4303, 1.4307) bzw. A4L/A5 ohne Kopf",
+      "wert": -200,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "kaltzäher Stahl",
+      "Edelstahl",
+      "A2",
+      "A4",
+      "Duplex"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Werkstoffauswahl"
+    ],
+    "feature": [
+      "Schraube",
+      "Schraubverbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "5.6",
+      "8.8",
+      "9.8",
+      "10.9",
+      "A2-70",
+      "A4-70",
+      "A4-80"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.ernstthomas.de/wp-content/uploads/2025/04/InternetTabelleGueteklassen.pdf",
+      "stelle": "Seite 1, Tabelle Güteklassen von Schrauben in Anlehnung an DIN EN ISO 898-1 (Zeile Kerbschlagarbeit KVk,l)",
+      "zitat": "Güteklassen von Schrauben in Anlehnung an DIN EN ISO 898-1",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://assets.eu.ctfassets.net/0vp0u5uh75zd/4oHYaqwInMR5SBVvgZp3OF/bc3ab926e5c06723902533025f65809e/025_028_Schrauben_Muttern_warmfeste_Staehle_Fastening_DE_01_2025.pdf",
+      "stelle": "Seite 26 (Werkstoffübersicht für Anwendungstemperaturen von -200 °C bis -10 °C nach DIN 267, Teil 13)",
+      "zitat": "Werkstoffübersicht für Anwendungstemperaturen von – 200 °C bis – 10 °C",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Seiten TI-235, TI-236, TI-239 und TI-253 (Tieftemperaturverhalten nichtrostender Stähle, kaltzähe Stähle und Kerbschlagprüfung)",
+      "zitat": "Das Ergebnis der Kerbschlagarbeit wird insbesondere dazu verwendet, um die Verwendbarkeit von Stahl bei tiefen Temperaturen einzuschätzen.",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.kleineberg.de/blog/was-ist-die-kerbschlagarbeit-und-warum-wird-sie-geprueft/",
+      "stelle": "Abschnitt Warum spielt die Prüftemperatur eine entscheidende Rolle?",
+      "zitat": "Ferritische Stähle, also unlegierte und niedriglegierte Baustähle, zeigen diesen Übergang besonders ausgeprägt. Austenitische Stähle und viele Aluminiumlegierungen verhalten sich dagegen auch bei tiefen Temperaturen noch zäh.",
+      "abgerufen": "2026-12-05"
+    }
+  ],
+  "begruendung": "Kubisch-raumzentrierte (ferritische) Stähle verlieren unterhalb ihrer werkstoffabhängigen Übergangstemperatur ihre plastische Verformungsfähigkeit und brechen spröde, besonders unter mehrachsigen Spannungszuständen an Gewindekerben und bei schlagartiger Beanspruchung. Austenitische Chrom-Nickel-Stähle (kubisch-flächenzentriertes Gitter) und nickellegierte bzw. feinkörnige kaltzähe Vergütungsstähle bewahren dagegen auch bei kryogenen Temperaturen ein ausreichendes Arbeitsaufnahmevermögen.",
+  "ausnahmen": "Für die höchste Standard-Festigkeitsklasse 12.9 weist die ISO-898-1-Tabelle keinen verbindlichen Mindestwert der Kerbschlagarbeit aus (Werte in Untersuchung). Bei molybdänhaltigen austenitischen Edelstählen (A4L / 1.4404, A5 / 1.4571) kann wegen des Mo-Gehalts unterhalb von -60 °C kein homogenes austenitisches Mikrogefüge vorausgesetzt werden, weshalb Schrauben mit Kopf dort auf -60 °C begrenzt sind.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "festigkeitsklassen_schrauben_streckgrenze_zugfestigkeit"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "passfeder_nabennut_zulaessige_flaechenpressung",
+  "aussage": "Die zulässige Flächenpressung p_zul für Passfedern in der Nabennut wird in N/mm² (MPa) angegeben und richtet sich nach Werkstofffestigkeit (Streckgrenze R_e bzw. R_p0,2 bei duktilen Werkstoffen, Zugfestigkeit R_m bei spröden Werkstoffen wie Grauguss), Stützwirkung der Nabe sowie Belastungsart. In der klassischen Lehrbuch- und Formelsammlungspraxis (Schweizer-FN, HS Anhalt) gilt für Stahlnaben p_zul = R_e / S_F mit S_F = 1,1 bis 1,5 und für Graugussnaben p_zul = R_m / S_B mit S_B = 1,5 bis 2,0; alternativ tabelliert Schweizer-FN Naben-Grundpressungswerte p_0 in N/mm² (Stahl 150, Temperguss 110, ausgehärtete AlCuMg-Legierung 100, Grauguss 90, ausgehärtete AlMg-/AlMn-Legierung 90, AlSi-/AlSiMg-Gusslegierung 70, Bronze/Messing 50 N/mm²), die je nach Beanspruchung abgemindert werden (einseitig ruhend 0,8·p_0, einseitig leichte Stöße 0,7·p_0, einseitig starke Stöße 0,6·p_0, wechselnd leichte Stöße 0,45·p_0, wechselnd starke Stöße 0,25·p_0). Im genaueren Nachweis nach DIN 6892 (eAssistant) beträgt die zulässige Grundpressung p_zul = f_S · f_H · R_e (bzw. R_p0,2) für duktile Werkstoffe mit Naben-Stützfaktor f_S = 1,5 (bei Einsatzhärtung Härteeinflussfaktor f_H = 1,15, sonst 1,0) und p_zul = f_S · R_m für spröde Werkstoffe (f_S = 2,0 für Grauguss mit Lamellengraphit), multipliziert mit dem Lastrichtungswechselfaktor f_W für p_eqzul = f_W · p_zul bzw. dem Lastspitzenhäufigkeitsfaktor f_L für p_maxzul = f_L · p_zul (für einzelne Lastspitzen ist das 1,3- bis 1,5-fache der dauernd ertragbaren Pressung zulässig).",
+  "werte": [
+    {
+      "name": "Einheit der zulässigen Flächenpressung p_zul in der Nabennut",
+      "wert": "N/mm² (MPa)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut Stahl (Schweizer-FN)",
+      "wert": 150,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut Temperguss (Schweizer-FN)",
+      "wert": 110,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut AlCuMg-Legierung ausgehärtet (Schweizer-FN)",
+      "wert": 100,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut Grauguss (Schweizer-FN)",
+      "wert": 90,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut AlMg-/AlMn-Legierung ausgehärtet (Schweizer-FN)",
+      "wert": 90,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut AlSi-/AlSiMg-Gusslegierung (Schweizer-FN)",
+      "wert": 70,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut Bronze/Messing (Schweizer-FN)",
+      "wert": 50,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Sicherheitsfaktor S_F gegen Fließgrenze für Stahlnabe (p_zul = R_e / S_F)",
+      "bereich": [1.1, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsfaktor S_B gegen Bruchgrenze für Graugussnabe (p_zul = R_m / S_B)",
+      "bereich": [1.5, 2.0],
+      "einheit": ""
+    },
+    {
+      "name": "Stützfaktor f_S der Nabe für duktile Werkstoffe nach DIN 6892 (eAssistant)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Stützfaktor f_S der Nabe für Grauguss mit Lamellengraphit nach DIN 6892 (eAssistant)",
+      "wert": 2.0,
+      "einheit": ""
+    },
+    {
+      "name": "Überlastfaktor f_L für einzelne Lastspitzen gegenüber dauernd ertragbarer Flächenpressung (DIN 6892 / eAssistant)",
+      "bereich": [1.3, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Formel zulässige Flächenpressung Nabennut über Werkstofffestigkeit (klassisch / DIN 6892)",
+      "wert": "p_zul = R_e / S_F (Stahl) bzw. R_m / S_B (Grauguss); nach DIN 6892 p_zul = f_S · f_H · R_p0,2 (duktil) bzw. f_S · R_m (spröde)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel zulässige Flächenpressung Nabennut über Grundpressungswert p_0 nach Beanspruchung (Schweizer-FN)",
+      "wert": "p_zul = 0,8·p_0 (einseitig ruhend); 0,7·p_0 (einseitig leichte Stöße); 0,6·p_0 (einseitig starke Stöße); 0,45·p_0 (wechselnd leichte Stöße); 0,25·p_0 (wechselnd starke Stöße)",
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Grauguss",
+      "Temperguss",
+      "Aluminium",
+      "Bronze",
+      "Messing"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Passfeder",
+      "Nabennut",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Abschnitt Passfeder – Zulässige Pressung nach [1] und [2]",
+      "zitat": "Grundpressungswert p 0 bei Naben",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Kapitel Formschlüssige Verbindungen, Folie 107 (Zulässige Flächenpressung Nabe aus Stahl und Grauguss)",
+      "zitat": "Bei Passfederverbindungen hängt die Flächenpressung der Fügepartner sowohl von der angreifenden Umfangskraft als auch von der auf Pressung beanspruchten Flächen ab.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "Kapitel 16 Passfeder nach DIN 6892, Abschnitte 16.4, 16.5, 16.11 und 16.12",
+      "zitat": "Die wirksame Flächenpressung zwischen Passfeder und Wellen- bzw. Nabennutwand darf zulässige Grenzwerte nicht überschreiten.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "An der Kontaktfläche zwischen Passfeder und Nabennutwand muss die übertragene Umfangskraft F_u = 2 · M_t / d über die meist kleinere tragende Nabennuthöhe (h - t_1) aufgenommen werden, weshalb die Nabennut bei schwächerem Nabenwerkstoff (z. B. Grauguss oder Aluminium) oft den maßgebenden Festigkeitsengpass bildet. Durch die mehrachsige Druckabstützung im umgebenden Nabenvolumen liegt die zulässige Flächenpressung je nach Duktilität und Stützwirkung über bzw. im Bereich der einachsigen Werkstoffstreckgrenze, während Stöße und insbesondere Lastrichtungswechsel wegen Kippens und Schwingungsverschleiß eine deutliche Abminderung erfordern.",
+  "ausnahmen": "Die beiden Berechnungsansätze weichen methodisch ab: Schweizer-FN unterscheidet zwischen dem überschlägigen Festigkeitsansatz über R_p0,2 / S_F bzw. R_m / S_B (mit Sicherheitsfaktoren S_F = 1,1 bis 1,5 bzw. S_B = 1,5 bis 2,0, übereinstimmend mit HS Anhalt) und festen Grundpressungswerten p_0 mit Stoß- und Wechselfaktoren, während DIN 6892 (eAssistant) mit Stützfaktoren f_S > 1 (f_S = 1,5 bzw. 2,0 bei Naben) und Härteeinflussfaktor f_H rechnet und Stöße über den Anwendungsfaktor K_A sowie Lastrichtungswechsel über f_W abbildet. Bei wechselnder Beanspruchung oder starken Stößen sind Passfederverbindungen ohne Übermaßsitz nicht zu empfehlen; bei harter Welle und weicher Nabe ist stets gesondert zu prüfen, ob die Nabe (p_zul,Nabe) oder die Welle maßgebend ist.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_belastungsarten_festigkeitsnachweis"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_toleranzfelder_din6885"
+    }
+  ]
+}

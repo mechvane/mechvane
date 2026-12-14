@@ -1,0 +1,194 @@
+{
+  "id": "din988_passscheiben_stuetzscheiben_abmessungen",
+  "aussage": "Passscheiben und Stützscheiben nach DIN 988 (keine entsprechende ISO-Norm) werden durch ihren Innendurchmesser d1 (Toleranzfeld D12, abgestimmt auf den Wellen- bzw. Bolzendurchmesser im Bereich 3 bis 170 mm), den fest zugeordneten Außendurchmesser d2 (Toleranzfeld d12, 6 bis 200 mm) und die Nenndicke h bzw. s (0,1 bis 2,0 mm, Toleranz +0/−h_min) gekennzeichnet; die Normbezeichnung lautet z. B. „Passscheibe DIN 988 10 x 16 x 0,5“. Nach TorqBolt gelten als genormte Nenndicken h (mit Mindestdicke in Klammern): 0,1 (0,07), 0,15 (0,12), 0,2 (0,16), 0,3 (0,25), 0,5 (0,45), 1,0 (0,95), 1,1 (1,05), 1,2 (1,15), 1,3 (1,25), 1,4 (1,35), 1,5 (1,45), 1,6 (1,55), 1,7 (1,65), 1,8 (1,75), 1,9 (1,85) und 2,0 (1,95) mm (ab d1 = 100 x 125 mm typischerweise 0,1 bis 1,0 mm). Übereinstimmend nach TorqBolt, Schrauben-Lexikon (Wegertseder) und Normquelle lauten die zugeordneten Durchmesserpaarungen d1 / d2 (in mm): 3 / 6; 4 / 8; 5 / 10; 6 / 12; 7 / 13; 8 / 14; 9 / 15; 10 / 16; 11 / 17; 12 / 18; 13 / 19; 14 / 20; 15 / 21; 16 / 22; 17 / 24; 18 / 25; 19 / 26 (TorqBolt); 20 / 28; 22 / 30 oder 32; 25 / 35 oder 36; 26 / 37; 28 / 40; 30 / 40 (Wegertseder PDF) oder 42; 32 / 45; 35 / 45; 36 / 45; 37 / 47; 40 / 50; 42 / 52; 45 / 55 oder 56; 48 / 60; 50 / 62 oder 63; 52 / 65; 55 / 68; 56 / 70 oder 72; 60 / 75; 63 / 80; 65 / 85; 70 / 90; 75 / 95; 80 / 100; 85 / 105; 90 / 110; 95 / 115; 100 / 120 oder 125; 105 / 130; 110 / 140; 120 / 150; 130 / 160; 140 / 170; 150 / 180; 160 / 190; 170 / 200.",
+  "werte": [
+    {
+      "name": "Innendurchmesser-Nennbereich d1 (Toleranzfeld D12) nach DIN 988 (TorqBolt)",
+      "bereich": [3, 170],
+      "einheit": "mm"
+    },
+    {
+      "name": "Außendurchmesser-Nennbereich d2 (Toleranzfeld d12) nach DIN 988 (TorqBolt)",
+      "bereich": [6, 200],
+      "einheit": "mm"
+    },
+    {
+      "name": "Nenndickenspektrum h bzw. s nach DIN 988 (TorqBolt)",
+      "bereich": [0.1, 2],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 3 mm: Außendurchmesser d2 (d12)",
+      "wert": 6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 4 mm: Außendurchmesser d2 (d12)",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 5 mm: Außendurchmesser d2 (d12)",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 6 mm: Außendurchmesser d2 (d12)",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Außendurchmesser d2 (d12)",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Außendurchmesser d2 (d12)",
+      "wert": 16,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Außendurchmesser d2 (d12)",
+      "wert": 18,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 14 mm: Außendurchmesser d2 (d12)",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 15 mm: Außendurchmesser d2 (d12)",
+      "wert": 21,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Außendurchmesser d2 (d12)",
+      "wert": 22,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 17 mm: Außendurchmesser d2 (d12)",
+      "wert": 24,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 18 mm: Außendurchmesser d2 (d12)",
+      "wert": 25,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Außendurchmesser d2 (d12)",
+      "wert": 28,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 22 mm: Außendurchmesser d2 (d12, je nach Reihe)",
+      "bereich": [30, 32],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Außendurchmesser d2 (d12, je nach Reihe)",
+      "bereich": [35, 36],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 28 mm: Außendurchmesser d2 (d12)",
+      "wert": 40,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 mm: Außendurchmesser d2 (d12, Standard 42 mm; Wegertseder PDF auch 40 mm)",
+      "bereich": [40, 42],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 35 mm: Außendurchmesser d2 (d12)",
+      "wert": 45,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 40 mm: Außendurchmesser d2 (d12)",
+      "wert": 50,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 45 mm: Außendurchmesser d2 (d12, je nach Reihe)",
+      "bereich": [55, 56],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 50 mm: Außendurchmesser d2 (d12, je nach Reihe)",
+      "bereich": [62, 63],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 60 mm: Außendurchmesser d2 (d12)",
+      "wert": 75,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 80 mm: Außendurchmesser d2 (d12)",
+      "wert": 100,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 100 mm: Außendurchmesser d2 (d12, je nach Reihe)",
+      "bereich": [120, 125],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Federstahl",
+      "Edelstahl A2"
+    ],
+    "verfahren": [
+      "Stanzen",
+      "Montage"
+    ],
+    "feature": [
+      "Passscheibe",
+      "Stützscheibe",
+      "Welle",
+      "Bohrung",
+      "Sicherungsring"
+    ],
+    "groesse": [
+      "d1 = 3..170 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://torqbolt.com/din-988-shim-washers-dimensions-standards-specifications.html",
+      "stelle": "Tabelle DIN 988 Dimensions (Thickness h = 0.1..2.0 mm, Inside Diameter D1 D12 = 3..170 mm, Outside Diameter D2 d12 = 6..200 mm)",
+      "zitat": "DIN 988 Dimensions THICKNESS H MAX. = NOMINAL",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://normquelle.de/blogs/ratgeber/passscheiben-din-988-tabelle",
+      "stelle": "Abschnitte Tabelle: Innen- und Außendurchmesser nach DIN 988, Bezeichnung lesen und Die richtige Dicke ermitteln",
+      "zitat": "Passscheiben nach DIN 988 sind dünne, präzise Ringscheiben zum Ausgleichen von Axialspiel auf Wellen und in Bohrungen. Innen- und Außendurchmesser sind fest zugeordnet; die Dicke wählen Sie nach dem Spiel, das ausgeglichen werden soll.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.schrauben-lexikon.de/download/t_1650.pdf",
+      "stelle": "Datenblatt DIN 988 Paßscheiben (Wegertseder GmbH, d1 = 4..40 mm / d2 = 8..50 mm)",
+      "zitat": "Technische Abmessungen Wir weisen ausdrücklich darauf hin, dass alle Angaben ohne Gewähr sind DIN 988 Paßscheiben",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "begruendung": "Durch das Übermaß-Toleranzfeld D12 für den Innendurchmesser d1 und das Untermaß-Toleranzfeld d12 für den Außendurchmesser d2 lässt sich jede DIN-988-Scheibe klemmfrei sowohl auf eine h-tolerierte Welle aufschieben als auch in eine H-tolerierte Bohrung einlegen. Die enge Stufung der Nenndicken von 0,1 mm bis 2,0 mm (mit einseitiger Minustoleranz bis −0,05 mm) ermöglicht das gezielte Ausgleichen von Axialspiel zwischen Wälzlagern, Naben und Sicherungsringen nach DIN 471/472.",
+  "ausnahmen": "Die angegebenen Maße und Toleranzen gelten für starre Ausgleichs- und Stützscheiben nach DIN 988 (entspricht keiner ISO-Norm); für federnden Spielausgleich bei Wärmedehnung oder Verschleiß sind Tellerfedern nach DIN EN 16983 (DIN 2093) vorzusehen. Abweichungen zwischen Anbietern: Wegertseder (t_1650.pdf) führt für d1 = 30 mm zusätzlich d2 = 40 mm an (TorqBolt und Normquelle nennen 42 mm); einzelne Händler bieten daneben Sondergrößen außerhalb DIN 988 (z. B. 10 × 14 mm) oder größere Stützscheiben-Dicken ab 2,5 mm an. Beim Einbau an Wälzlagern muss d2 so gewählt werden, dass die Scheibe nicht am Lageraußenring oder an der Dichtung schleift.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    }
+  ]
+}

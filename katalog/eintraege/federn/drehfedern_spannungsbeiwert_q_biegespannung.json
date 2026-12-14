@@ -1,0 +1,119 @@
+{
+  "id": "drehfedern_spannungsbeiwert_q_biegespannung",
+  "aussage": "Bei zylindrischen Drehfedern (Schenkelfedern) aus Runddraht beansprucht das eingeleitete Drehmoment M den Federdraht auf Biegung; durch die Drahtkrümmung verschiebt sich bei elastischer Verformung die neutrale Faser zum Krümmungsmittelpunkt hin, sodass die maximale Biegespannung auf der Innenseite der Windung deutlich höher liegt als die elementare Biegespannung σ = 32 · M / (π · d³). Zur Bestimmung dieser maximalen Biegespannung σ_q = q · σ wird nach DIN EN 13906-3 (Gutekunst, S & P Federnwerk) der Spannungsbeiwert q (Spannungskorrekturfaktor) angesetzt, der allein vom Wickelverhältnis w = D / d (Verhältnis von mittlerem Windungsdurchmesser D zu Drahtdurchmesser d, im üblichen Auslegungsbereich c = 4 bis 16 laut MITcalc) abhängt: q = (D/d + 0,07) / (D/d − 0,75) = (w + 0,07) / (w − 0,75). Je kleiner das Wickelverhältnis D/d (d. h. je enger die Feder gewickelt ist), desto steiler steigt q an (z. B. q ≈ 1,25 bei D/d = 4 gegenüber q ≈ 1,07 bei D/d = 12) und nähert sich für sehr große D/d dem Wert 1. In der anglo-amerikanischen Auslegungspraxis nach Wahl / Spring Manufacturers Institute (SMI) wird für die Drahtinnenseite analog der Faktor K_BID = (4·C² − C − 1) / (4·C·(C − 1)) bzw. die Näherung K_BID = (4·C − 1) / (4·C − 4) (für die Außenseite K_BOD = (4·C + 1) / (4·C + 4)) mit C = D / d verwendet. Die korrigierte Biegespannung σ_q ist bei dynamischer (zyklischer) Beanspruchung zwingend für den Nachweis von Oberspannung und Hubspannung (Grenzlastspielzahl 10^7 nach EN 13906-3) sowie bei Belastung entgegen dem Wickelsinn anzusetzen; bei rein statischer Belastung im Wickelsinn mit günstigen Kaltumform-Eigenspannungen darf ohne Spannungskorrektur (q = 1) gerechnet werden (Gutekunst: bei dynamischer Beanspruchung gilt die korrigierte Spannung). Als zulässige Biegespannung nennt Gutekunst σ_zul = 0,7 · R_m, CSPI als höchste Auslegungsspannung typisch 75 % der Zugfestigkeit.",
+  "werte": [
+    {
+      "name": "Formel Spannungsbeiwert q nach DIN EN 13906-3 (Gutekunst)",
+      "wert": "q = (D/d + 0,07) / (D/d − 0,75)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel korrigierte Biegespannung σ_q (Drehfeder aus Runddraht)",
+      "wert": "σ_q = q · σ = q · 32 · M / (π · d³)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Wahl-Spannungskorrekturfaktor Innenseite K_BID (Näherung, SMI/CSPI)",
+      "wert": "K_BID = (4·C − 1) / (4·C − 4)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Wahl-Spannungskorrekturfaktor Außenseite K_BOD (Näherung, SMI/CSPI)",
+      "wert": "K_BOD = (4·C + 1) / (4·C + 4)",
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener Bereich des Wickelverhältnisses c = D/d für Drehfedern (MITcalc)",
+      "bereich": [4, 16],
+      "einheit": ""
+    },
+    {
+      "name": "Spannungskorrekturfaktor bei statischer Belastung mit günstigen Eigenspannungen (SMI/CSPI)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor zulässige statische Biegespannung σ_zul / R_m (Gutekunst, EN 13906-3)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Typische maximale statische Auslegungs-Biegespannung bezogen auf Mindestzugfestigkeit (SMI/CSPI)",
+      "wert": 75,
+      "einheit": "%"
+    },
+    {
+      "name": "Grenzlastspielzahl für Dauerfestigkeitsnachweis nach EN 13906-3 (Gutekunst)",
+      "wert": "10^7",
+      "einheit": "Lastwechsel"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "EN 10270-1",
+      "1.4310"
+    ],
+    "verfahren": [
+      "Kaltumformen",
+      "Federauslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Drehfeder",
+      "Schenkelfeder",
+      "Spannungsbeiwert",
+      "Biegespannung",
+      "Wickelverhältnis"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.4.4.2 Berechnung von Drehfedern (Schenkelfedern) – Festigkeitsnachweis (S. 19–20)",
+      "zitat": "Die vorhandene Biegespannung wird ermittelt und mit der zulässigen Spannung verglichen. Bei dynamischer Beanspruchung muss wiederum die korrigierte Spannung zum Vergleich herangezogen werden.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.federnwerk.com/blog/schenkelfeder-auslegung/",
+      "stelle": "S & P Federnwerk – Schenkelfeder-Auslegung (Abschnitt Aufbau und physikalische Grundlagen von Schenkelfedern)",
+      "zitat": "Für verlässliche Berechnungen spielen Korrekturfaktoren wie der Spannungsfaktor q sowie die zulässige Biegehubspannung σqh eine zentrale Rolle.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.chinaspringparts.com/resources/torsion-spring-stress.html",
+      "stelle": "SMI / CSPI Torsion Spring Design Resources – Torsion Spring Stress (KBID / KBOD und statische Korrektur)",
+      "zitat": "During elastic deflection of a curved beam, the neutral axis shifts toward the center of curvature, causing higher stress at the inner surface than the outer.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.chinaspringparts.com/PDF/Torsion.pdf",
+      "stelle": "CSPI / Newcomb Spring (SMI) – Torsion Springs, Basic Design Formulas for Torsion Springs (Round Wire, 75 % tensile strength)",
+      "zitat": "It is always best to design these springs to wind up in use and to apply force in the direction of the wind – otherwise unfavorable bending stresses will occur.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/springs/help/en/springs.htm",
+      "stelle": "MITcalc Springs Help – Torsion springs of round wires, Recommended spring dimensions (spring index c = 4 - 16)",
+      "zitat": "Correction coefficient represents the spring additional stress resulting from its curvature.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Bei einem gekrümmten Balken (gewickelter Federdraht einer Schenkelfeder) sind die inneren Fasern entlang des kleineren Krümmungsradius kürzer als die äußeren, sodass bei gleicher Winkeländerung innen eine größere Dehnung und damit eine überproportional höhere Biegespannung entsteht. Der Spannungsbeiwert q bildet genau diese geometrische Spannungsüberhöhung als Funktion des Wickelverhältnisses D/d ab und verhindert bei schwingender Last den vorzeitigen Anriss auf der Drahtinnenseite.",
+  "ausnahmen": "Die Gleichungen für q = (D/d + 0,07) / (D/d − 0,75) und K_BID gelten für zylindrische Drehfedern aus Runddraht; für rechteckige oder quadratische Drahtquerschnitte sind abweichende Querschnitts- und Krümmungsbeiwerte erforderlich. Bei scharfen Schenkelabbiegungen am Übergang vom Federkörper zum Schenkel treten zusätzliche, örtlich höhere Biegespannungen mit eigenem Abbiegeradius-Einfluss auf, die oft höher als die Körperspannung liegen. Abweichungen zwischen europäischer und US-Praxis: EN 13906-3 / Gutekunst verwendet q = (D/d + 0,07) / (D/d − 0,75) und σ_zul = 0,7 · R_m (Gutekunst: zulässige Biegespannung), während SMI / CSPI K_BID = (4·C − 1) / (4·C − 4) und als höchste Auslegungsspannung typisch 75 % der Zugfestigkeit angibt, mit günstigen Eigenspannungen bei Belastung im Wickelsinn.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "drehfedern_schenkelfedern_federrate_vorspannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_spannungskorrekturfaktor_bergstraesser_wahl"
+    }
+  ]
+}

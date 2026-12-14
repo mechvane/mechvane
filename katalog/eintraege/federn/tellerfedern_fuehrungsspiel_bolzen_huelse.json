@@ -1,0 +1,162 @@
+{
+  "id": "tellerfedern_fuehrungsspiel_bolzen_huelse",
+  "aussage": "Zwischen einer Tellerfedersäule (DIN EN 16983, ehemals DIN 2093) und ihrem Führungselement — bevorzugt einem Führungsbolzen bzw. -dorn bei Innenführung (Bezugsmaß Tellerinnendurchmesser D_i) oder einer Führungshülse bei Außenführung (Bezugsmaß Telleraußendurchmesser D_e bzw. D_a) — ist über die gesamte Führungslänge ein durchmesserabhängiges Spiel erforderlich, damit sich die Teller beim Einfedern radial frei verformen können und eine angemessene Schmierung sowie klemmfreie Führung gesichert bleiben. Sowohl das Mubea-Tellerfedern-Handbuch als auch Febrotec geben als Normwert nach DIN 2093 das Gesamtspiel T (Differenz der Durchmesser von Bohrung und Bolzen bzw. Hülse und Teller) wie folgt an: bis 16 mm -> 0,2 mm; über 16 bis 20 mm -> 0,3 mm; über 20 bis 26 mm -> 0,4 mm; über 26 bis 31,5 mm -> 0,5 mm; über 31,5 bis 50 mm -> 0,6 mm; über 50 bis 80 mm -> 0,8 mm; über 80 bis 140 mm -> 1,0 mm; über 140 bis 250 mm -> 1,6 mm; über 250 mm (Mubea) -> 2,0 mm. Febrotec empfiehlt für engere Führung alternativ reduzierte Gesamtspiele von 0,15 / 0,20 / 0,25 / 0,30 / 0,40 / 0,60 / 0,75 / 1,20 mm in denselben Bereichen bis 250 mm sowie 2,60 mm für 250 bis 660 mm. Weil alle Tabellenwerte das diametrale Gesamtspiel T (Durchmesserdifferenz) angeben, entspricht das mittige Radialspiel je Seite jeweils dem halben Tabellenwert s_rad = T / 2 (nach DIN 2093 bzw. Mubea also 0,10 bis 1,00 mm je Seite). Bei dynamischer Beanspruchung muss das Führungselement zudem eine glatte Oberfläche und eine Oberflächenhärte von mindestens 55 HRC aufweisen.",
+  "werte": [
+    {
+      "name": "Umrechnung mittiges Radialspiel s_rad aus diametralem Gesamtspiel T",
+      "wert": "s_rad = T / 2",
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T (Durchmesserdifferenz) nach DIN 2093 / Mubea (Di bzw. De <= 16 mm)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T nach DIN 2093 / Mubea (Di bzw. De > 16 bis 20 mm)",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T nach DIN 2093 / Mubea (Di bzw. De > 20 bis 26 mm)",
+      "wert": 0.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T nach DIN 2093 / Mubea (Di bzw. De > 26 bis 31,5 mm)",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T nach DIN 2093 / Mubea (Di bzw. De > 31,5 bis 50 mm)",
+      "wert": 0.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T nach DIN 2093 / Mubea (Di bzw. De > 50 bis 80 mm)",
+      "wert": 0.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T nach DIN 2093 / Mubea (Di bzw. De > 80 bis 140 mm)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T nach DIN 2093 / Mubea (Di bzw. De > 140 bis 250 mm)",
+      "wert": 1.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtspiel T nach Mubea (Di bzw. De > 250 mm)",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Bereich Di/Da <= 16 bis 250 mm)",
+      "bereich": [0.15, 1.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da <= 16 mm)",
+      "wert": 0.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da > 16 bis 20 mm)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da > 20 bis 26 mm)",
+      "wert": 0.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da > 26 bis 31,5 mm)",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da > 31,5 bis 50 mm)",
+      "wert": 0.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da > 50 bis 80 mm)",
+      "wert": 0.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da > 80 bis 140 mm)",
+      "wert": 0.75,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da 140 bis 250 mm)",
+      "wert": 1.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlenes Gesamtspiel Febrotec (Di/Da 250 bis 660 mm)",
+      "wert": "2,60",
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Oberflächenhärte Führungselement (Bolzen oder Hülse, Mubea)",
+      "wert": 55,
+      "einheit": "HRC"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "C67S",
+      "C75S",
+      "51CrV4",
+      "Federstahl"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Federmontage"
+    ],
+    "feature": [
+      "Tellerfeder",
+      "Federsäule",
+      "Führungsbolzen",
+      "Führungshülse"
+    ],
+    "groesse": [
+      "Di / De bis 660 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://tellerfedern-mubea.de/wp-content/uploads/2023/05/Mubea-Tellerfedern-Handbuch_2023_DE.pdf",
+      "stelle": "Kapitel 3.10 Führungselemente und Bild 3.17 (S. 22–23: Gesamtspiel T nach Di oder De, Härte >= 55 HRC)",
+      "zitat": "Bei beiden Führungsarten a. innen und b. [...] außen ist ein Spiel T zwischen Federsäule [...] und Führungselement erforderlich, um eine [...] angemessene Schmierung zu gewährleisten [...] und eine einwandfreie Führung zu sichern.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.febrotec.de/de-DE/faq/tellerfedern",
+      "stelle": "Abschnitt „Welches Führungsspiel ist zwischen Tellerfeder und Hülse oder Dorn vorzusehen?“",
+      "zitat": "Welches Führungsspiel ist zwischen Tellerfeder und Hülse oder Dorn vorzusehen? [...] Die Werte beziehen sich als Differenz zum Durchmesser.",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "begruendung": "Beim Einfedern stellt sich der Tellerkegel flacher: der Außendurchmesser D_e vergrößert sich geringfügig und der Innendurchmesser D_i verkleinert sich, zudem addieren sich die Durchmesser- und Koaxialitätstoleranzen (h12/H12) über die gestapelte Säule. Zu geringes Spiel führt zu Klemmen und starker Führungsreibung an Bolzen oder Hülse, während zu großes Spiel ein seitliches Ausknicken oder Verschieben der Pakete begünstigt und damit ungleichmäßige Querkräfte und zusätzliche Reibung erzeugt.",
+  "ausnahmen": "Die Tabellenwerte bezeichnen die Durchmesserdifferenz (Gesamtspiel T), nicht das einseitige Radialspiel; außerdem unterscheiden sich die Normwerte nach DIN 2093 (0,2 bis 1,6 mm bis 250 mm, Mubea über 250 mm: 2,0 mm) von den engeren Herstellerempfehlungen von Febrotec (0,15 bis 1,20 mm bis 250 mm, 2,60 mm für 250 bis 660 mm). Die Mindesthärte von 55 HRC gilt nach Mubea für dynamische Beanspruchung; bei rein statischer oder selten wechselnder Belastung können Führungselemente geringerer Festigkeit verwendet werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "tellerfedern_kennlinie_stapelung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "tellerfederpaket_randreibung_reibungsfaktor"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "iso2341_bolzen_mit_kopf_abmessungen",
+  "aussage": "Bolzen mit Kopf nach DIN EN ISO 2341 (ehemals DIN EN 22341, funktional ähnlich DIN 1444; Form A ohne Splintloch, Form B mit Splintloch) werden durch den Nenndurchmesser d (Toleranzfeld h11, Gesamtbereich 3 bis 100 mm), den Kopfdurchmesser d_k (Toleranzfeld h14, 5 bis 120 mm), die Kopfhöhe k (Toleranzfeld js14, 1 bis 13 mm) und die Nennlänge l unter dem Kopf (handelsüblicher Bereich 6 bis 200 mm, gestuft nach d) gekennzeichnet; ergänzend kommen bei Form B der Splintlochdurchmesser d_l (H13, 0,8 bis 13 mm) und der Endabstand l_e min (1,6 bis 16 mm) sowie Fasen c, e und der Unterkopfradius r hinzu. Übereinstimmend nach mbo Oßwald (d = 4 bis 90 mm) und Engineering Hardware (d = 3 bis 100 mm) gelten für (d / d_k / k / Bereich l in mm): 3 / 5 / 1 / 6–30; 4 / 6 / 1 / 8–40; 5 / 8 / 1,6 / 10–50; 6 / 10 / 2 / 12–60; 8 / 14 / 3 / 16–80; 10 / 18 / 4 / 20–100; 12 / 20 / 4 / 24–120; 14 / 22 / 4 / 28–140; 16 / 25 / 4,5 / 32–160; 18 / 28 / 5 / 35–180; 20 / 30 / 5 / 40–200; 22 / 33 / 5,5 / 45–200; 24 / 36 / 6 / 50–200; 27 / 40 / 6 / 55–200; 30 / 44 / 8 / 60–200; 33 / 47 / 8 / 65–200; 36 / 50 / 8 / 70–200; 40 / 55 / 8 / 80–200; 45 / 60 / 9 / 90–200; 50 / 66 / 9 / 100–200; 55 / 72 / 11 / 120–200; 60 / 78 / 12 / 120–200; 70 / 90 / 13 / 140–200; 80 / 100 / 13 / 160–200; 90 / 110 / 13 / 180–200; 100 / 120 / 13 / 200. Die übliche Längentoleranz nach mbo Oßwald beträgt ±0,25 mm bis l = 50 mm (Ausnahme l = 12..50 mm: ±0,5 mm; l = 8..10 mm: ±0,25 mm) und ±0,75 mm ab l = 55 bis 200 mm.",
+  "werte": [
+    {
+      "name": "Nenndurchmesserbereich d (h11) nach ISO 2341",
+      "bereich": [3, 100],
+      "einheit": "mm"
+    },
+    {
+      "name": "Kopfdurchmesserbereich dk (h14) nach ISO 2341 (für d = 3..100 mm)",
+      "bereich": [5, 120],
+      "einheit": "mm"
+    },
+    {
+      "name": "Kopfhöhenbereich k (js14) nach ISO 2341 (für d = 3..100 mm)",
+      "bereich": [1, 13],
+      "einheit": "mm"
+    },
+    {
+      "name": "Handelsüblicher Nennlängenbereich l nach ISO 2341",
+      "bereich": [6, 200],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 6 mm: Kopfdurchmesser dk (h14)",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 6 mm: Kopfhöhe k (js14)",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 8 mm: Kopfdurchmesser dk (h14)",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 8 mm: Kopfhöhe k (js14)",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 10 mm: Kopfdurchmesser dk (h14)",
+      "wert": 18,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 10 mm: Kopfhöhe k (js14)",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 12 mm: Kopfdurchmesser dk (h14)",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 12 mm: Kopfhöhe k (js14)",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 16 mm: Kopfdurchmesser dk (h14)",
+      "wert": 25,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 16 mm: Kopfhöhe k (js14)",
+      "wert": 4.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 20 mm: Kopfdurchmesser dk (h14)",
+      "wert": 30,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 20 mm: Kopfhöhe k (js14)",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 24 mm: Kopfdurchmesser dk (h14)",
+      "wert": 36,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 24 mm: Kopfhöhe k (js14)",
+      "wert": 6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 30 mm: Kopfdurchmesser dk (h14)",
+      "wert": 44,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 30 mm: Kopfhöhe k (js14)",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 40 mm: Kopfdurchmesser dk (h14)",
+      "wert": 55,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 40 mm: Kopfhöhe k (js14)",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 50 mm: Kopfdurchmesser dk (h14)",
+      "wert": 66,
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 50 mm: Kopfhöhe k (js14)",
+      "wert": 9,
+      "einheit": "mm"
+    },
+    {
+      "name": "Werkstoffhärte Automatenstahl für Bolzen nach ISO 2341 (AmesWeb)",
+      "bereich": [125, 245],
+      "einheit": "HV"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Automatenstahl",
+      "Stahl",
+      "Edelstahl",
+      "A2",
+      "A4"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Kaltstauchen",
+      "Montage"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzenverbindung",
+      "Gelenk"
+    ],
+    "groesse": [
+      "3 mm",
+      "4 mm",
+      "5 mm",
+      "6 mm",
+      "8 mm",
+      "10 mm",
+      "12 mm",
+      "14 mm",
+      "16 mm",
+      "18 mm",
+      "20 mm",
+      "22 mm",
+      "24 mm",
+      "27 mm",
+      "30 mm",
+      "33 mm",
+      "36 mm",
+      "40 mm",
+      "45 mm",
+      "50 mm",
+      "55 mm",
+      "60 mm",
+      "70 mm",
+      "80 mm",
+      "90 mm",
+      "100 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.mbo-osswald.de/konfiguratoren/bolzen-din-en-22341-iso-2341-form-b",
+      "stelle": "Maßtabelle Bolzen DIN EN 22341 / ISO 2341 Form B (d h11 = 4..90 mm, dk h14, dl H13, k js14, le min, Längen l = 8..200 mm mit min/max)",
+      "zitat": "Bolzen mit Kopf DIN EN 22341 / ISO 2341 Form B",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://engineeringhardware.com/guide/standard/iso-2341-iso-2341a-clevis-pin-with-head/",
+      "stelle": "Tabellen Dimensions Specified by ISO 2341 und Dimensions & Specifications (d = 3..100 mm, dk, k, dl, le, Length range l)",
+      "zitat": "ISO 2341 specifies the dimensions and tolerances for clevis pins with head (no cotter pin hole).",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://amesweb.info/Fasteners/Pins/Clevis_Pins_Dimensions_Metric.aspx",
+      "stelle": "Notes und Parameterliste ISO 2341 / ISO 2340 (Toleranzen d h11, dk h14, dl H13; Härte 125–245 HV)",
+      "zitat": "ISO 2341 and ISO 2340 specify the characteristics of clevis pins with and without head respectively for nominal diameters from 3 to 100 mm inclusive.",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Der flache Zylinderkopf bildet auf einer Seite des Gelenks einen definierten axialen Anschlag gegen Durchrutschen, während das enge Schafttoleranzfeld h11 eine montagefreundliche Spielpassung in H9/H11-Gelenkbohrungen sicherstellt. Die genormte Abstufung der Längen l (ab ca. 2·d bis 10·d bzw. maximal 200 mm) stellt sicher, dass zwischen Lagerlasche und Splintloch bzw. Sicherungsring genügend Überstand für die axiale Sicherung bleibt.",
+  "ausnahmen": "ISO 2341 ersetzt die frühere DIN 1444, weicht jedoch laut Schrauben-Lexikon bei einzelnen handelsüblichen Nennlängen von DIN 1444 ab (beim Austausch Altkonstruktionen prüfen). Im Datenblatt von Engineering Hardware sind bei d = 45, 50, 55, 60 mm einzelne Kopfhöhen-Spaltenwerte k im Vergleich zu mbo Oßwald korrekt zugeordnet (d_l = 10 mm, k = 9 / 9 / 11 / 12 mm), während dort für Form A bereits Splintlochmaße d_l und l_e mitgeführt werden. Bei wechselnder Querbelastung im Bahnbereich empfiehlt AmesWeb die nächstgrößere Splintabmessung.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenk_axiale_sicherung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_flaechenpressung_projektionsflaeche"
+    }
+  ]
+}

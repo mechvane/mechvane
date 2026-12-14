@@ -1,0 +1,134 @@
+{
+  "id": "stiftverbindung_lochleibungspressung_projektionsflaeche",
+  "aussage": "Die Lochleibungspressung (mittlerer Lochleibungsdruck p bzw. σ_l) zwischen einem Stift und der zylindrischen Bohrungswand des Bauteils wird über p = F / A_proj ≤ p_zul nachgewiesen. Da die reale Berührungsfläche über den Halbkreis gekrümmt und die Pressungsverteilung über dem Umfang ungleichmäßig ist, wird vereinfachend eine mittlere Flächenpressung über die senkrecht zur Kraftrichtung in die Ebene projizierte rechteckige Kontaktfläche A_proj angesetzt: Bei einem einteiligen Querschnitt (Stiftdurchmesser d, tragende Bauteildicke bzw. Lochleibungslänge s oder l) gilt A_proj = d · s (bzw. d · l) und bei n gleichmäßig tragenden Schnitten/Laschen A_proj = n · d · s (z. B. zweischnittig A_proj = 2 · d · s_1, sofern die Mittellaschendicke s_2 > 2 · s_1 ist). Je nach Stiftanordnung gelten im Maschinenbau spezifische Berechnungsansätze (HS Anhalt, Schweizer-FN): (1) Steckstift unter Querkraft F im Hebelarm l bis Plattenoberkante und Einspanndicke s: Überlagerung von Biege- und Querkraftpressung zu p_max = M_b / W_b + F / A = 6 · F · (l + s/2) / (d · s²) + F / (d · s) ≤ p_zul; (2) Querstift unter Drehmoment M_t zwischen Welle (Durchmesser D_i) und Nabe (Außendurchmesser D_a): In der Nabe mit zwei gegenüberliegenden Projektionsflächen p_a = F_t / (d · (D_a − D_i)) = 4 · M_t / (d · (D_a² − D_i²)) ≤ p_zul,Nabe (F_t = M_t / r_m mit r_m = (D_a + D_i)/4) und in der durchgebohrten Welle mit linearer Pressungsverteilung über die Bohrungslänge D_i über W_b = d · D_i² / 6 zu p_i = M_t / W_b = 6 · M_t / (D_i² · d) ≤ p_zul,Welle; (3) Längsstift unter Drehmoment M_t an der Fuge D mit Umfangskraft F_u = 2 · M_t / D und halber Stiftprojektion A = (d/2) · l: p = F_u / A = 4 · M_t / (D · d · l) ≤ p_zul. Der Nachweis ist getrennt für alle beteiligten Bauteile gegen die zulässige Pressung p_zul des jeweils schwächeren Werkstoffs zu führen.",
+  "werte": [
+    {
+      "name": "Richtwert-Durchmesserverhältnis Querstift zu Wellendurchmesser d / D_i (HS Anhalt)",
+      "bereich": [0.2, 0.3],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert-Nabenverhältnis Querstiftverbindung D_a / D_i (HS Anhalt)",
+      "bereich": [2, 2.5],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert-Durchmesserverhältnis Längsstift zu Wellendurchmesser d / D (HS Anhalt)",
+      "bereich": [0.13, 0.2],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert-Längenverhältnis Längsstift zu Wellendurchmesser l / D (HS Anhalt)",
+      "bereich": [1, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige ruhende Flächenpressung Paarung Stahl auf Stahl (Richtwert JUS-Spanntechnik)",
+      "bereich": [100, 150],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige ruhende Flächenpressung Paarung Stahl auf Grauguss GJL (Richtwert JUS-Spanntechnik)",
+      "bereich": [50, 70],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige ruhende Flächenpressung Paarung Stahl auf Bronze (Richtwert JUS-Spanntechnik)",
+      "bereich": [25, 40],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige ruhende Flächenpressung Paarung Stahl auf Aluminium (Richtwert JUS-Spanntechnik)",
+      "bereich": [25, 35],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige ruhende Flächenpressung Paarung Stahl auf Kunststoff PA/POM (Richtwert JUS-Spanntechnik)",
+      "bereich": [8, 15],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel projizierte Lochleibungsfläche A_proj (n tragende Schnitte)",
+      "wert": "A_proj = n · d · s",
+      "einheit": "mm²"
+    },
+    {
+      "name": "Formel mittlere Lochleibungspressung p",
+      "wert": "p = F / A_proj ≤ p_zul",
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Stahlguss",
+      "Grauguss",
+      "Bronze",
+      "Messing",
+      "Aluminium",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis",
+      "Stiftverbindung"
+    ],
+    "feature": [
+      "Stift",
+      "Zylinderstift",
+      "Querstift",
+      "Steckstift",
+      "Längsstift",
+      "Lochleibung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Vorlesung Maschinenelemente, Kapitel 3 Formschlüssige Verbindungen – Versagensursache Flächenpressung Querstift, Folie 39",
+      "zitat": "Da die übertragende Zylinderfläche halbkreisförmig ist und zum anderen die Kräfteverteilung auf dem Halbkreis unregelmäßig ist, wird zur Berechnung ein gemittelter Wert für pd angenommen und die Zylinderfläche A in die Ebene projiziert.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+      "stelle": "Übung Maschinenelemente, Kapitel 1 Stiftverbindungen (Steckstift, Querstift, Längsstift, Beanspruchbarkeit), Folien 4–7",
+      "zitat": "Zulässige Beanspruchungen von Stiftverbindungen (Schlecht, FS S.145)",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Lochleibungsdruck",
+      "stelle": "Artikel Lochleibungsdruck, Abschnitt Berechnung",
+      "zitat": "Da die übertragende Zylinderfläche halbkreisförmig und die Kräfteverteilung auf dem Halbkreis unregelmäßig ist (vgl. untere Ansicht im oberen Bild), wird zur Berechnung ein gemittelter Wert für σl angenommen und die Zylinderfläche vereinfachend in die Ebene projiziert",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/flaechenpressung-berechnen-2/",
+      "stelle": "Abschnitte Bolzen- und Lochleibung und Zulässige Flächenpressung: Richtwerte für gängige Werkstoffpaarungen",
+      "zitat": "Bei Bolzen-, Stift- und Nietverbindungen wird nicht die Querschnittsfläche des Bolzens angesetzt, sondern die projizierte Fläche aus Durchmesser und tragender Länge:",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Abschnitte Steckstift, Längsstift, Querstift und Zulässige Beanspruchung für glatte Stifte bei Presssitz",
+      "zitat": "Zulässige Beanspruchung für glatte Stifte bei Presssitz",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "begruendung": "In einer Bohrung liegt der zylindrische Stift über eine halbkreisförmige Mantelfläche an, auf der die Radialpressung entlang des Bogenwinkels ungleichmäßig (näherungsweise kosinusförmig) verteilt ist. Da die Kraftrichtung senkrecht zur Stiftachse wirkt, trägt die projizierte Rechteckfläche A_proj = d · s den gesamten Kraftfluss in das Bauteil ab. Durch diese Normierung lassen sich mittlere Lochleibungspressungen unmittelbar mit den auf derselben Projektionsfläche definierten zulässigen Werkstoffgrenzwerten p_zul vergleichen und plastische Lochaufweitungen oder Ausschlagen der Bohrung verhindern.",
+  "ausnahmen": "Die einfache Formel p = F / (d · s) setzt starre, gleichmäßig über die tragende Länge anliegende Bauteile voraus; bei biegeweichen Stiften, großem Hebelarm (Steckstift) oder Drehmomentübertragung in einer durchgebohrten Welle (Querstift) entsteht eine dreieck- bzw. trapezförmige Pressungsverteilung über die Einspannlänge, weshalb der Biegeanteil (Faktor 6 über W_b) mitberücksichtigt werden muss. Die zulässigen Pressungswerte hängen stark von Stiftform und Belastungsart ab: Für glatte Stifte im Presssitz nennt die Literatur bei S235 ruhend 98 N/mm² (schwellend 72, wechselnd 36 N/mm²), während bei Kerbstiften nach Schweizer-FN nur 0,7 · p_zul angesetzt werden darf; die Pauschalrichtwerte von JUS-Spanntechnik (z. B. 100–150 N/mm² für Stahl/Stahl ruhend) sind für hochfeste Paarungen entsprechend grober orientiert.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_flaechenpressung_projektionsflaeche"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stiftverbindung_zweischnittig_scherspannung"
+    }
+  ]
+}

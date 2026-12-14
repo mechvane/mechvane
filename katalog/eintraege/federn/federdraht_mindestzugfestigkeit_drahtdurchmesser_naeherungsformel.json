@@ -1,0 +1,171 @@
+{
+  "id": "federdraht_mindestzugfestigkeit_drahtdurchmesser_naeherungsformel",
+  "aussage": "Die Mindestzugfestigkeit R_m (bzw. S_ut) eines runden, kaltgezogenen Federdrahts nimmt infolge der höheren Kaltverfestigung bei dünneren Drähten mit abnehmendem Drahtdurchmesser d deutlich zu und wird durch zwei etablierte Näherungsformeln beschrieben: (1) Im europäischen Federbau (auf Basis DIN 17223 / EN 10270, verwendet u. a. in HEXAGON und Kubo) über die logarithmische Näherungsformel R_m = R_m0 - D_RM · log10(d / d_0) beziehungsweise mit Bezugsdrahtdurchmesser d_0 = 1 mm vereinfacht R_m = R_m0 - D_RM · log10(d). Darin gehen als Konstanten die Basis-Zugfestigkeit R_m0 beim Referenzdurchmesser d_0 = 1 mm (in N/mm²) sowie der werkstoff- und sortenspezifische Steigungs-/Abnahmefaktor D_RM (in N/mm² je Durchmesserdekade) ein (Beispielwerte nach Kubo für DIN 17223: Sorte B / 1.0600 R_m0 = 1980 N/mm², D_RM = 740 N/mm²; Sorte C/D / 1.1200/1.1211 R_m0 = 2220 N/mm², D_RM = 820 N/mm²; rostfrei 1.4310 R_m0 = 1820 N/mm², D_RM = 550 N/mm²; Federbronze R_m0 = 1060 N/mm², D_RM = 230 N/mm²; HEXAGON-Rechenbeispiel: RM0 = 1850 N/mm², DRM = 710 N/mm², DR0 = 1 mm). (2) Im US-/angelsächsischen Raum (Shigley Gl. 10-14, Roymech, Anowysis) über die Potenz-Näherungsformel S_ut = A / d^m mit der werkstoffabhängigen Konstanten A (in MPa · mm^m, entspricht rechnerisch S_ut bei d = 1 mm) und dem dimensionslosen Exponenten m (nach Roymech z. B. für Music Wire d = 0,1–6,5 mm: A = 2211 MPa, m = 0,145; Oil-Tempered d = 0,5–12 mm: A = 1855 MPa, m = 0,187; Chrome-Vanadium d = 0,8–12 mm: A = 2005 MPa, m = 0,168; Chrome-Silicon d = 1,6–10 mm: A = 1975 MPa, m = 0,108).",
+  "werte": [
+    {
+      "name": "Logarithmische Näherungsformel Mindestzugfestigkeit Federdraht (HEXAGON / EN 10270)",
+      "wert": "Rm = RM0 - DRM · log10(d / DR0)",
+      "einheit": "N/mm² (= MPa)"
+    },
+    {
+      "name": "Bezugs-Drahtdurchmesser DR0 (kaltgeformter Federdraht)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Potenz-Näherungsformel Zugfestigkeit Federdraht (Shigley Gl. 10-14 / Roymech)",
+      "wert": "Sut = A / d^m",
+      "einheit": "MPa"
+    },
+    {
+      "name": "Logarithmische Basis-Zugfestigkeit RM0 – Patentiert gezogener Draht Sorte B (1.0600, d = 0,3–17 mm, Kubo)",
+      "wert": 1980,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Logarithmische Steigungskonstante DRM – Sorte B (1.0600, Kubo)",
+      "wert": 740,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Logarithmische Basis-Zugfestigkeit RM0 – Sorte C / D (1.1200 / 1.1211, Kubo)",
+      "wert": 2220,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Logarithmische Steigungskonstante DRM – Sorte C / D (1.1200 / 1.1211, Kubo)",
+      "wert": 820,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Logarithmische Basis-Zugfestigkeit RM0 – Nichtrostender Federstahl 1.4310 (d = 0,1–12 mm, Kubo)",
+      "wert": 1820,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Logarithmische Steigungskonstante DRM – Nichtrostender Federstahl 1.4310 (Kubo)",
+      "wert": 550,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Logarithmische Basis-Zugfestigkeit RM0 – Federbronze (d = 0,1–12 mm, Kubo)",
+      "wert": 1060,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Logarithmische Steigungskonstante DRM – Federbronze (Kubo)",
+      "wert": 230,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Potenz-Konstante A – Music Wire (d = 0,1–6,5 mm, Roymech)",
+      "wert": 2211,
+      "einheit": "MPa·mm^m"
+    },
+    {
+      "name": "Potenz-Exponent m – Music Wire (d = 0,1–6,5 mm, Roymech)",
+      "wert": 0.145,
+      "einheit": ""
+    },
+    {
+      "name": "Potenz-Konstante A – Oil-Tempered (d = 0,5–12 mm, Roymech)",
+      "wert": 1855,
+      "einheit": "MPa·mm^m"
+    },
+    {
+      "name": "Potenz-Exponent m – Oil-Tempered (d = 0,5–12 mm, Roymech)",
+      "wert": 0.187,
+      "einheit": ""
+    },
+    {
+      "name": "Potenz-Konstante A – Chrome-Vanadium (d = 0,8–12 mm, Roymech)",
+      "wert": 2005,
+      "einheit": "MPa·mm^m"
+    },
+    {
+      "name": "Potenz-Exponent m – Chrome-Vanadium (d = 0,8–12 mm, Roymech)",
+      "wert": 0.168,
+      "einheit": ""
+    },
+    {
+      "name": "Potenz-Konstante A – Chrome-Silicon (d = 1,6–10 mm, Roymech)",
+      "wert": 1975,
+      "einheit": "MPa·mm^m"
+    },
+    {
+      "name": "Potenz-Exponent m – Chrome-Silicon (d = 1,6–10 mm, Roymech)",
+      "wert": 0.108,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "DIN 17223",
+      "EN 10270-1",
+      "EN 10270-2",
+      "EN 10270-3",
+      "1.4310",
+      "CuSn6"
+    ],
+    "verfahren": [
+      "Kaltziehen",
+      "Federauslegung"
+    ],
+    "feature": [
+      "Federdraht",
+      "Druckfeder",
+      "Zugfeder",
+      "Schenkelfeder",
+      "Mindestzugfestigkeit"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.hexagon.de/info49/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 49 – Federwerkstoffe - Datenbank",
+      "zitat": "Wenn man eine Tabelle oder ein Diagramm mit der Zugfestigkeit in Abhängigkeit vom Drahtdurchmesser vorliegen hat, kann man daraus die Parameter Rm0 und DRM errechnen. Den Referenz-Drahtdurchmesser D0 kann man bei kaltgeformtem Draht meist auf 1 mm festlegen.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.hexagon.de/info68/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 68 – FED1,2,3,5,6,7,8 - Werkstoffdatenbank erweitern",
+      "zitat": "Das Programm berechnet dann z.B. den Parameter DRM der Formel: Rm = RM0 - DRM * log(d/DR0), wenn man außer der Zugfestigkeit Rm0 bei Drahtdurchmesser DR0 noch einen zweiten Drahtdurchmesser und die zugehörige Zugspannung eingibt.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.kubo.ch/docs/Downloads/Kubo_Hauptkatalog_Kap_09.pdf",
+      "stelle": "Kubo Hauptkatalog Kap. 9 Normfedern, Tabelle Federwerkstoffe (S. 9.4)",
+      "zitat": "Die Rm-Werte sind Näherungswerte und abhängig von ... Draht-Ø und Temperatur.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://roymech.org/Useful_Tables/Springs/Springs_Materials",
+      "stelle": "Roymech – Spring Materials, Abschnitt Strength vs. Wire Diameter (Sut = A / d^m)",
+      "zitat": "The tensile strength versus the wire diameter is almost a straight line when plotted on log-log paper . The equation for this line is.. Sut = A / dm",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://anowysis.com/analysis-tools/mechanical/springs/spring-design/method/",
+      "stelle": "Anowysis – Spring Design Method, Abschnitt Wire strength and moduli",
+      "zitat": "Spring wire is stronger the smaller it is drawn, so the tensile strength is a function of diameter: Sut = A/dm (Eq. 10-14) with the constants A and m of Table 10-4 for music wire A228, hard-drawn A227, oil-tempered A229, chrome-vanadium A232, chrome-silicon A401, 302 stainless A313 (three diameter bands) and phosphor bronze B159 (three bands).",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Beim Kaltziehen runder Federdrähte erfährt ein dünnerer Draht einen höheren Umformgrad (Ziehgrad), wodurch Versetzungsdichte und Kaltverfestigung stark ansteigen. Deshalb sinkt die Mindestzugfestigkeit R_m mit steigendem Drahtdurchmesser d monoton ab und lässt sich über die jeweiligen genormten Durchmesserbereiche näherungsweise halblogarithmisch (R_m = R_m0 - D_RM · log10(d / d_0)) oder doppelt-logarithmisch als Potenzfunktion (S_ut = A / d^m) darstellen.",
+  "ausnahmen": "Beide Formeln sind Näherungen für jeweils festgelegte Werkstoffsorten und Drahtdurchmesserbereiche (bei Kubo in der gedruckten PDF-Tabelle steht durch ein zweisprachiges Satzartefakt „bis/à“ statt Minuszeichen vor dem log(d)-Term, gemeint ist jeweils R_m0 − D_RM · log(d); bei Federbronze/Messing gilt oberhalb d > 3 mm Zugfestigkeit nach Vereinbarung). Für hochtemperaturbeständige Ausscheidungshärter wie Inconel X-750 und Nimonic 90 nimmt laut HEXAGON Infobrief 68 die Zugfestigkeit nicht mit dem Drahtdurchmesser ab. Für verbindliche Nachweise nach EN 10270-1/-2/-3 sind bei Abweichungen gegenüber der Näherung (im HEXAGON-Beispiel bei d = 2 mm: 4 N/mm²) die gestuften Tabellenwerte der Norm oder Herstellerdatenblätter maßgebend.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_stahl_kupferlegierungen"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "comment": "Plate 1.1 mm thick (below the FDM minimum 1.2, above the CNC minimum 1.0), two Ø4 holes 0.5 mm apart, a counterbored hole (its wall counts, its edge distance does not), a loose 20 x 10 x 1.1 mm shim (a body of its own), and a Ø12 boss with a coaxial Ø10 bore (wall 1.0 mm)",
+ "commands": [
+  {"command": "solid.box", "params": {"length": 60, "width": 30, "height": 1.1, "corner": [-30, -15, 0], "name": "Plate"}},
+  {"command": "solid.hole", "params": {"position": [-15, 0, 1.1], "diameter": 4, "name": "H1"}},
+  {"command": "solid.hole", "params": {"position": [-10.5, 0, 1.1], "diameter": 4, "name": "H2"}},
+  {"command": "solid.hole", "params": {"position": [0, 10, 1.1], "diameter": 3, "type": "counterbore", "cb_diameter": 6, "cb_depth": 0.4, "name": "Cbore"}},
+  {"command": "solid.box", "params": {"length": 20, "width": 10, "height": 1.1, "corner": [35, -5, 0], "operation": "new", "name": "Shim"}},
+  {"command": "sketch.create", "params": {"plane": "XY", "name": "Boss"}},
+  {"command": "sketch.circle.center", "params": {"center": [15, 0], "radius": 6}},
+  {"command": "sketch.finish", "params": {}},
+  {"command": "solid.extrude", "params": {"distance": 6, "operation": "join", "name": "BossBody"}},
+  {"command": "solid.hole", "params": {"position": [15, 0, 6], "diameter": 10, "name": "Bore"}}
+ ]
+}

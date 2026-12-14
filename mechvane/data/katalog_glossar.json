@@ -1,0 +1,4772 @@
+{
+"en": {
+"bolt": [
+"schraube",
+"schrauben",
+"schraubverbindung"
+],
+"bolts": [
+"schraube",
+"schrauben",
+"schraubverbindung"
+],
+"screw": [
+"schraube",
+"schrauben",
+"schraubverbindung"
+],
+"screws": [
+"schraube",
+"schrauben",
+"schraubverbindung"
+],
+"fastener": [
+"schraube",
+"schrauben",
+"schraubverbindung"
+],
+"fasteners": [
+"schraube",
+"schrauben",
+"schraubverbindung"
+],
+"machine screw": [
+"schraube",
+"schrauben",
+"schraubverbindung"
+],
+"cap screw": [
+"zylinderschraube",
+"innensechskant",
+"iso 4762"
+],
+"socket head cap screw": [
+"innensechskant",
+"zylinderschraube"
+],
+"shcs": [
+"innensechskant",
+"zylinderschraube"
+],
+"socket cap screw": [
+"innensechskant",
+"zylinderschraube"
+],
+"allen screw": [
+"innensechskant",
+"zylinderschraube"
+],
+"allen bolt": [
+"innensechskant",
+"zylinderschraube"
+],
+"allen key screw": [
+"innensechskant",
+"zylinderschraube"
+],
+"hex socket screw": [
+"innensechskant",
+"zylinderschraube"
+],
+"hex bolt": [
+"sechskantschraube",
+"iso 4017",
+"iso 4014"
+],
+"hex head bolt": [
+"sechskantschraube",
+"iso 4017"
+],
+"hex screw": [
+"sechskantschraube",
+"iso 4017"
+],
+"hexagon head screw": [
+"sechskantschraube",
+"iso 4017"
+],
+"hexagon bolt": [
+"sechskantschraube",
+"iso 4017"
+],
+"countersunk screw": [
+"senkschraube",
+"iso 10642",
+"senkung"
+],
+"flat head screw": [
+"senkschraube",
+"senkkopf"
+],
+"csk screw": [
+"senkschraube",
+"senkkopf"
+],
+"countersunk": [
+"senkung",
+"kegelsenkung",
+"senkschraube"
+],
+"countersink": [
+"senkung",
+"kegelsenkung",
+"senken"
+],
+"counterbore": [
+"flachsenkung",
+"zylindersenkung",
+"senkung"
+],
+"cbore": [
+"flachsenkung",
+"senkung"
+],
+"spotface": [
+"flachsenkung",
+"senken"
+],
+"nuts": [
+"mutter",
+"sechskantmutter"
+],
+"hex nut": [
+"sechskantmutter",
+"iso 4032",
+"mutter"
+],
+"lock nut": [
+"mutter",
+"schraubensicherung",
+"sicherung"
+],
+"castle nut": [
+"kronenmutter",
+"wellenmutter",
+"splint"
+],
+"shaft nut": [
+"wellenmutter",
+"nabenmutter",
+"kronenmutter"
+],
+"washer": [
+"unterlegscheibe",
+"scheibe",
+"iso 7089"
+],
+"flat washer": [
+"unterlegscheibe",
+"scheibe",
+"iso 7089"
+],
+"plain washer": [
+"unterlegscheibe",
+"scheibe"
+],
+"spring washer": [
+"federring",
+"federscheibe",
+"unwirksame"
+],
+"lock washer": [
+"federring",
+"zahnscheibe",
+"federscheibe"
+],
+"split lock washer": [
+"federring",
+"din 127"
+],
+"serrated washer": [
+"zahnscheibe",
+"fächerscheibe"
+],
+"star washer": [
+"zahnscheibe",
+"fächerscheibe"
+],
+"tooth lock washer": [
+"zahnscheibe",
+"fächerscheibe"
+],
+"wedge lock washer": [
+"sperrverzahnung",
+"losdrehsicherung"
+],
+"stud": [
+"stiftschraube",
+"einschraubende"
+],
+"stud bolt": [
+"stiftschraube",
+"einschraubende"
+],
+"threaded rod": [
+"gewindebolzen",
+"gewindespindel",
+"gewinde"
+],
+"set screw": [
+"stift",
+"gewinde"
+],
+"grub screw": [
+"stift"
+],
+"self tapping screw": [
+"gewindefurchende",
+"direktverschraubung"
+],
+"self-tapping screw": [
+"gewindefurchende",
+"direktverschraubung"
+],
+"thread forming screw": [
+"gewindefurchende",
+"gewindeformende",
+"direktverschraubung"
+],
+"sheet metal screw": [
+"gewindefurchende",
+"din 7500"
+],
+"plastic screw": [
+"direktverschraubung",
+"delta pt",
+"thermoplaste"
+],
+"thread rolling screw": [
+"gewindefurchende",
+"gewindeformende"
+],
+"screw boss": [
+"schraubdom",
+"dom"
+],
+"screw dome": [
+"schraubdom",
+"dom"
+],
+"strength class": [
+"festigkeitsklasse",
+"festigkeitsklassen"
+],
+"property class": [
+"festigkeitsklasse",
+"festigkeitsklassen",
+"iso 898-1"
+],
+"grade 8.8": [
+"8.8",
+"festigkeitsklasse",
+"iso 898-1"
+],
+"grade 10.9": [
+"10.9",
+"festigkeitsklasse"
+],
+"grade 12.9": [
+"12.9",
+"festigkeitsklasse"
+],
+"tightening torque": [
+"anziehdrehmoment",
+"drehmoment",
+"montagevorspannkraft"
+],
+"torque": [
+"drehmoment",
+"anziehdrehmoment"
+],
+"torque wrench": [
+"drehmomentschlüssel",
+"anziehfaktor"
+],
+"assembly torque": [
+"anziehdrehmoment",
+"montagevorspannkraft"
+],
+"preload": [
+"vorspannkraft",
+"vorspannung",
+"montagevorspannkraft"
+],
+"bolt preload": [
+"vorspannkraft",
+"montagevorspannkraft",
+"vorspannung"
+],
+"clamp load": [
+"vorspannkraft",
+"klemmkraft",
+"restklemmkraft"
+],
+"clamping force": [
+"klemmkraft",
+"vorspannkraft"
+],
+"pretension": [
+"vorspannung",
+"vorspannkraft"
+],
+"joint diagram": [
+"verspannungsschaubild",
+"kraftverhältnis"
+],
+"load factor": [
+"kraftverhältnis",
+"krafteinleitungsfaktor"
+],
+"embedding": [
+"setzbetrag",
+"setzverluste",
+"setzen"
+],
+"embedment": [
+"setzbetrag",
+"setzverluste",
+"setzen"
+],
+"preload loss": [
+"vorspannkraftverlust",
+"setzverluste",
+"vorspannkraft"
+],
+"settling": [
+"setzbetrag",
+"setzverluste"
+],
+"tightening factor": [
+"anziehfaktor"
+],
+"friction coefficient": [
+"reibungszahl",
+"reibwert",
+"reibungsfaktor"
+],
+"coefficient of friction": [
+"reibungszahl",
+"reibwert"
+],
+"thread friction": [
+"gewindereibung",
+"gewindereibwert",
+"reibungszahl"
+],
+"head friction": [
+"kopfreibung",
+"kopfauflage"
+],
+"bearing surface": [
+"kopfauflage",
+"auflage",
+"flächenpressung"
+],
+"bearing pressure": [
+"flächenpressung",
+"lochleibung",
+"pressung"
+],
+"surface pressure": [
+"flächenpressung",
+"pressung"
+],
+"contact pressure": [
+"flächenpressung",
+"fugendruck",
+"pressung"
+],
+"bearing stress": [
+"lochleibung",
+"flächenpressung"
+],
+"hole bearing": [
+"lochleibung",
+"lochleibungspressung"
+],
+"shear strength": [
+"scherfestigkeit",
+"abscher",
+"scherkraft"
+],
+"shear force": [
+"scherkraft",
+"abscher",
+"querkraft"
+],
+"single shear": [
+"scherfuge",
+"abscher"
+],
+"double shear": [
+"zweischnittig",
+"scherfuge"
+],
+"shear connection": [
+"scherverbindung",
+"passschraube",
+"lochleibung"
+],
+"fit bolt": [
+"passschraube",
+"lochspiel"
+],
+"fitted bolt": [
+"passschraube",
+"lochspiel"
+],
+"slip resistant": [
+"gleitfest",
+"gleitwiderstand",
+"schlupf"
+],
+"slip-critical": [
+"gleitfest",
+"gleitwiderstand",
+"schlupf"
+],
+"structural steel": [
+"stahlbau",
+"baustahl"
+],
+"edge distance": [
+"randabstand",
+"endabstand",
+"kante"
+],
+"end distance": [
+"endabstand",
+"randabstand"
+],
+"pitch spacing": [
+"lochabstand",
+"abstand",
+"randabstand"
+],
+"bolt spacing": [
+"lochabstand",
+"randabstand"
+],
+"clearance hole": [
+"durchgangsloch",
+"durchgangsbohrung",
+"iso 273"
+],
+"through hole": [
+"durchgangsbohrung",
+"durchgangsloch",
+"bohrung"
+],
+"blind hole": [
+"sackloch",
+"bohrungstiefe",
+"gewindeauslauf"
+],
+"tapped hole": [
+"innengewinde",
+"gewindebohren",
+"kernloch"
+],
+"tool clearance": [
+"werkzeugfreiraum",
+"freiraum",
+"zugänglich"
+],
+"wrench clearance": [
+"werkzeugfreiraum",
+"schlüsselweite",
+"steckschlüssel"
+],
+"socket clearance": [
+"werkzeugfreiraum",
+"steckschlüssel"
+],
+"wrench size": [
+"schlüsselweite"
+],
+"across flats": [
+"schlüsselweite"
+],
+"spanner": [
+"maulschlüssel",
+"ringschlüssel",
+"schlüsselweite"
+],
+"design for assembly": [
+"montagegerecht",
+"montage",
+"werkzeugfreiraum"
+],
+"dfa": [
+"montagegerechte",
+"montage"
+],
+"loosening": [
+"losdrehen",
+"losdrehsicherung",
+"lösen"
+],
+"self loosening": [
+"losdrehen",
+"losdrehsicherung"
+],
+"vibration loosening": [
+"losdrehen",
+"querbeanspruchung",
+"losdrehsicherung"
+],
+"locking": [
+"sicherung",
+"schraubensicherung",
+"losdrehsicherung"
+],
+"thread locker": [
+"schraubensicherung",
+"loctite",
+"anaerob"
+],
+"threadlocker": [
+"schraubensicherung",
+"loctite",
+"anaerob"
+],
+"thread locking": [
+"schraubensicherung",
+"loctite"
+],
+"blue loctite": [
+"loctite 243",
+"loctite 222",
+"schraubensicherung"
+],
+"red loctite": [
+"loctite",
+"schraubensicherung",
+"anaerob"
+],
+"retaining compound": [
+"loctite",
+"welle-nabe",
+"klebespalt"
+],
+"primer": [
+"aktivator",
+"vorbehandlung"
+],
+"activator": [
+"aktivator",
+"aktivatoren",
+"vorbehandlung"
+],
+"aerospace fastener": [
+"raumfahrt",
+"nasa",
+"schraubensicherung"
+],
+"cotter pin": [
+"splint",
+"splintloch",
+"iso 1234"
+],
+"clevis pin": [
+"bolzen",
+"splint",
+"gelenk"
+],
+"pin": [
+"stift",
+"bolzen",
+"zylinderstift"
+],
+"pins": [
+"stift",
+"stifte",
+"bolzen"
+],
+"dowel pin": [
+"zylinderstift",
+"passstift",
+"iso 2338"
+],
+"dowel": [
+"zylinderstift",
+"passstift"
+],
+"locating pin": [
+"passstift",
+"zylinderstift",
+"passbohrung"
+],
+"roll pin": [
+"spannstift",
+"spannhülse",
+"spiralspannstift"
+],
+"spring pin": [
+"spannstift",
+"spannhülse",
+"iso 8752"
+],
+"slotted spring pin": [
+"spannstift",
+"spannhülse",
+"iso 8752"
+],
+"groove pin": [
+"kerbstift",
+"iso 8740"
+],
+"taper pin": [
+"kegelstift",
+"stift"
+],
+"pin joint": [
+"bolzenverbindung",
+"bolzen",
+"gelenk"
+],
+"hinge pin": [
+"bolzen",
+"gelenk",
+"bolzenverbindung"
+],
+"axle": [
+"achse",
+"achsen",
+"achshalter"
+],
+"axle retainer": [
+"achshalter",
+"din 15058"
+],
+"shaft": [
+"welle",
+"wellen"
+],
+"clevis": [
+"gabel",
+"bolzenverbindung"
+],
+"retaining ring": [
+"sicherungsring",
+"sicherungsringnut"
+],
+"snap ring": [
+"sicherungsring",
+"sicherungsringnut"
+],
+"circlip": [
+"sicherungsring",
+"sicherungsringnut"
+],
+"e-clip": [
+"sicherungsring",
+"sicherungsringnut"
+],
+"seeger ring": [
+"sicherungsring"
+],
+"external circlip": [
+"sicherungsring",
+"welle"
+],
+"internal circlip": [
+"sicherungsring",
+"bohrung",
+"gehäuse"
+],
+"circlip groove": [
+"sicherungsringnut",
+"nutmaß",
+"nuttiefe"
+],
+"snap ring groove": [
+"sicherungsringnut",
+"nutmaß"
+],
+"shim": [
+"passscheibe",
+"stützscheibe",
+"din 988"
+],
+"shim washer": [
+"passscheibe",
+"stützscheibe",
+"din 988"
+],
+"spacer ring": [
+"passscheibe",
+"stützscheibe"
+],
+"adjusting washer": [
+"passscheibe",
+"din 988"
+],
+"thread": [
+"gewinde",
+"gewindegänge"
+],
+"threads": [
+"gewinde"
+],
+"internal thread": [
+"innengewinde",
+"gewinde",
+"kernloch"
+],
+"external thread": [
+"außengewinde",
+"gewinde"
+],
+"tapping": [
+"gewinde",
+"gewindebohren",
+"kernloch"
+],
+"tap": [
+"gewindebohren",
+"gewindeschneiden",
+"kernloch"
+],
+"tap drill": [
+"kernloch",
+"kernlochbohrer",
+"kernlochbohrung"
+],
+"tap drill size": [
+"kernloch",
+"kernlochbohrer",
+"din 336"
+],
+"pilot hole": [
+"kernloch",
+"vorloch",
+"kernlochbohrung"
+],
+"pilot drill": [
+"kernloch",
+"vorlochbohrung"
+],
+"core hole": [
+"kernloch",
+"kernlochbohrung"
+],
+"thread mill": [
+"gewindefräsen"
+],
+"thread milling": [
+"gewindefräsen"
+],
+"thread cutting": [
+"gewindeschneiden",
+"gewindebohren",
+"gewinde"
+],
+"thread forming": [
+"gewindefurchen",
+"gewindefurchende",
+"gewindeformende"
+],
+"thread rolling": [
+"gewinderollen",
+"gewindefurchen"
+],
+"thread whirling": [
+"gewindewirbeln",
+"gewinderollen"
+],
+"thread depth": [
+"gewindetiefe",
+"gewindelänge",
+"einschraubtiefe"
+],
+"thread length": [
+"gewindelänge",
+"gewindetiefe"
+],
+"thread engagement": [
+"einschraubtiefe",
+"eingriffslänge",
+"tragende"
+],
+"engagement length": [
+"einschraubtiefe",
+"eingriffslänge"
+],
+"thread run-out": [
+"gewindeauslauf",
+"gewindefreistich",
+"auslauf"
+],
+"thread runout": [
+"gewindeauslauf",
+"gewindefreistich"
+],
+"thread relief": [
+"gewindefreistich",
+"gewindeauslauf",
+"din 76"
+],
+"thread undercut": [
+"gewindefreistich",
+"gewindeauslauf"
+],
+"thread tolerance": [
+"gewindetoleranz",
+"toleranzgrad",
+"6h"
+],
+"coarse thread": [
+"regelgewinde",
+"steigung"
+],
+"fine thread": [
+"feingewinde",
+"steigung"
+],
+"pitch": [
+"steigung",
+"teilung"
+],
+"lead": [
+"steigung",
+"gewindesteigung"
+],
+"thread pitch": [
+"steigung",
+"gewindesteigung",
+"regelgewinde"
+],
+"iso metric thread": [
+"metrisch",
+"iso 965",
+"regelgewinde"
+],
+"stress area": [
+"spannungsquerschnitt"
+],
+"tensile stress area": [
+"spannungsquerschnitt",
+"zugspannung"
+],
+"thread insert": [
+"gewindeeinsatz",
+"helicoil",
+"gewindeeinsätze"
+],
+"threaded insert": [
+"gewindeeinsatz",
+"einschmelz",
+"gewindeeinsätze"
+],
+"heat set insert": [
+"einschmelz",
+"gewindeeinsatz",
+"wärmeeinbettung"
+],
+"heat-set insert": [
+"einschmelz",
+"gewindeeinsatz",
+"wärmeeinbettung"
+],
+"heat staking": [
+"wärmeeinbettung",
+"einschmelz"
+],
+"wire thread insert": [
+"helicoil",
+"gewindeeinsatz"
+],
+"brass insert": [
+"messing",
+"gewindeeinsatz",
+"einschmelz"
+],
+"insert": [
+"gewindeeinsatz",
+"einsatz"
+],
+"pull-out force": [
+"auszugskraft",
+"gewindeeinsatz"
+],
+"pullout": [
+"auszugskraft",
+"gewindeeinsatz"
+],
+"acme thread": [
+"trapezgewinde",
+"bewegungsschraube"
+],
+"lead screw": [
+"bewegungsschraube",
+"gewindespindel",
+"trapezgewinde"
+],
+"leadscrew": [
+"bewegungsschraube",
+"gewindespindel",
+"trapezgewinde"
+],
+"power screw": [
+"bewegungsschraube",
+"gewindespindel",
+"selbsthemmung"
+],
+"screw jack": [
+"bewegungsschraube",
+"selbsthemmung"
+],
+"self locking": [
+"selbsthemmung",
+"wirkungsgrad"
+],
+"self-locking": [
+"selbsthemmung",
+"wirkungsgrad"
+],
+"efficiency": [
+"wirkungsgrad"
+],
+"screw efficiency": [
+"wirkungsgrad",
+"bewegungsschraube"
+],
+"helix angle": [
+"steigungswinkel",
+"steigung"
+],
+"lead angle": [
+"steigungswinkel",
+"steigung"
+],
+"buckling": [
+"knicken",
+"knicknachweis",
+"knickung"
+],
+"slenderness": [
+"schlankheitsgrad",
+"knicknachweis"
+],
+"critical speed": [
+"drehzahl",
+"biegekritische"
+],
+"tr thread": [
+"trapezgewinde",
+"din 103"
+],
+"limits and fits": [
+"passung",
+"iso 286",
+"grenzabmaß"
+],
+"clearance fit": [
+"spielpassung",
+"spiel",
+"passung"
+],
+"transition fit": [
+"treibsitz",
+"passung"
+],
+"interference fit": [
+"presspassung",
+"übermaß",
+"pressverband"
+],
+"shrink fit": [
+"aufschrumpfen",
+"pressverband",
+"dehnsitz"
+],
+"force fit": [
+"presspassung",
+"pressverband"
+],
+"slip fit": [
+"gleitsitz",
+"spielpassung"
+],
+"sliding fit": [
+"gleitsitz",
+"spielpassung"
+],
+"running fit": [
+"spielpassung",
+"gleitsitz"
+],
+"locational fit": [
+"passung"
+],
+"loose fit": [
+"spielpassung",
+"spiel"
+],
+"tight fit": [
+"festsitz",
+"presspassung",
+"übermaß"
+],
+"snug fit": [
+"steckverbindung",
+"spiel",
+"passung"
+],
+"push fit": [
+"steckverbindung",
+"spiel",
+"passung"
+],
+"interference": [
+"übermaß",
+"presspassung"
+],
+"allowance": [
+"übermaß",
+"spiel",
+"zuschlag"
+],
+"shaft basis": [
+"passung"
+],
+"hole basis": [
+"einheitsbohrung",
+"passung"
+],
+"basic hole": [
+"einheitsbohrung",
+"bohrung"
+],
+"m6 fit": [
+"m6",
+"zylinderstift",
+"übermaß"
+],
+"it grade": [
+"grundtoleranz",
+"it7",
+"it6"
+],
+"it class": [
+"grundtoleranz",
+"toleranzgrad"
+],
+"fundamental deviation": [
+"grenzabmaß",
+"grundtoleranz",
+"abmaß"
+],
+"limit deviation": [
+"grenzabmaß",
+"abmaß"
+],
+"general tolerance": [
+"allgemeintoleranz",
+"iso 2768",
+"toleranzklasse"
+],
+"general tolerances": [
+"allgemeintoleranz",
+"iso 2768"
+],
+"medium tolerance": [
+"allgemeintoleranz",
+"toleranzklasse",
+"iso 2768"
+],
+"machining tolerance": [
+"standardtoleranz",
+"toleranz",
+"zerspanung"
+],
+"stack-up": [
+"toleranzkette",
+"maßkette"
+],
+"closing dimension": [
+"schließmaß",
+"toleranzkette"
+],
+"surface roughness": [
+"oberflächenrauheit",
+"rauheit",
+"mittenrauwert"
+],
+"roughness": [
+"rauheit",
+"rauwert",
+"oberflächenrauheit"
+],
+"surface finish": [
+"oberflächenrauheit",
+"rauheit",
+"mittenrauwert"
+],
+"thermal expansion": [
+"ausdehnungskoeffizient",
+"wärmeausdehnung"
+],
+"cte": [
+"ausdehnungskoeffizient",
+"wärmeausdehnungskoeffizient"
+],
+"coefficient of thermal expansion": [
+"ausdehnungskoeffizient",
+"wärmeausdehnungskoeffizient"
+],
+"thermal conductivity": [
+"wärmeleitfähigkeit",
+"waermeleitfaehigkeit"
+],
+"reference temperature": [
+"bezugstemperatur",
+"20 °c"
+],
+"hardness": [
+"härte",
+"haerte",
+"brinellhaerte"
+],
+"hardening": [
+"härten",
+"einsatzhaerten"
+],
+"bearing": [
+"lager",
+"wälzlager",
+"lagersitz"
+],
+"bearings": [
+"lager",
+"wälzlager"
+],
+"ball bearing": [
+"rillenkugellager",
+"kugellager",
+"wälzlager"
+],
+"deep groove ball bearing": [
+"rillenkugellager",
+"din 625",
+"wälzlager"
+],
+"cylindrical roller bearing": [
+"wälzlager"
+],
+"rolling bearing": [
+"wälzlager",
+"lagersitz"
+],
+"rolling element bearing": [
+"wälzlager"
+],
+"bearing seat": [
+"lagersitz",
+"wälzlagersitz",
+"lagersitze"
+],
+"bearing fit": [
+"lagersitz",
+"wälzlagersitz",
+"passung"
+],
+"bearing housing": [
+"gehäusebohrung",
+"gehäuse",
+"lagersitz"
+],
+"housing bore": [
+"gehäusebohrung",
+"gehäuse"
+],
+"outer ring": [
+"außenring"
+],
+"point load": [
+"punktlast",
+"spielpassung"
+],
+"circumferential load": [
+"umfangslast",
+"übermaßpassung"
+],
+"fixed bearing": [
+"festlager",
+"axiale"
+],
+"floating bearing": [
+"loslager",
+"axial verschiebbare"
+],
+"locating bearing": [
+"festlager"
+],
+"non-locating bearing": [
+"loslager"
+],
+"bearing clearance": [
+"lagerluft",
+"c3",
+"radiale"
+],
+"internal clearance": [
+"lagerluft",
+"c3"
+],
+"c3 clearance": [
+"lagerluft",
+"c3"
+],
+"bearing life": [
+"lebensdauer",
+"l10",
+"nominelle lebensdauer"
+],
+"rating life": [
+"lebensdauer",
+"l10",
+"iso 281"
+],
+"dynamic load rating": [
+"lebensdauer",
+"l10",
+"c /"
+],
+"grease": [
+"fett",
+"fettschmierung",
+"schmierung"
+],
+"lubrication": [
+"schmierung",
+"fettschmierung"
+],
+"relubrication": [
+"nachschmierung",
+"nachschmierintervall"
+],
+"regreasing": [
+"nachschmierung",
+"nachschmierintervall"
+],
+"bearing nut": [
+"wellenmutter",
+"präzisionsmutter"
+],
+"bearing shoulder": [
+"schulter",
+"wellenabsatz",
+"lagersitz"
+],
+"shoulder fillet": [
+"übergangsradius",
+"wellenabsatz",
+"schulter"
+],
+"fillet radius": [
+"übergangsradius",
+"radius",
+"rundungsradius"
+],
+"misalignment": [
+"schiefstellung",
+"neigungswinkel"
+],
+"tilting": [
+"schiefstellung",
+"neigungswinkel"
+],
+"angular misalignment": [
+"schiefstellung",
+"neigungswinkel"
+],
+"self-aligning": [
+"schiefstellung",
+"neigungswinkel"
+],
+"bearing chamfer": [
+"einführfase",
+"kantenabstand",
+"fase"
+],
+"plain bearing": [
+"gleitlager",
+"gleitlagerung",
+"lagerbuchse"
+],
+"sleeve bearing": [
+"gleitlager",
+"lagerbuchse",
+"buchse"
+],
+"bushing": [
+"buchse",
+"lagerbuchse",
+"gleitlager"
+],
+"bush": [
+"buchse",
+"lagerbuchse",
+"gleitlager"
+],
+"journal bearing": [
+"gleitlager",
+"gleitlagerung"
+],
+"pv value": [
+"pv-wert",
+"pv",
+"gleitlager"
+],
+"pv limit": [
+"pv-wert",
+"pv",
+"gleitlager"
+],
+"press-in bushing": [
+"einpressbuchse",
+"einpressen"
+],
+"seal": [
+"dichtung",
+"abdichtung",
+"dichtring"
+],
+"rotary shaft seal": [
+"radialwellendichtring",
+"rwdr",
+"din 3760"
+],
+"shaft seal": [
+"radialwellendichtring",
+"rwdr",
+"dichtung"
+],
+"oil seal": [
+"radialwellendichtring",
+"rwdr",
+"din 3760"
+],
+"lip seal": [
+"radialwellendichtring",
+"rwdr"
+],
+"shaft end": [
+"wellenende",
+"kegeliges wellenende",
+"zylindrische wellenenden"
+],
+"tapered shaft": [
+"kegeliges wellenende",
+"kegel",
+"din 1448"
+],
+"taper": [
+"kegel",
+"kegelverhältnis"
+],
+"keyway": [
+"passfedernut",
+"nut",
+"wellennut"
+],
+"parallel key": [
+"passfeder",
+"din 6885",
+"passfedernut"
+],
+"feather key": [
+"passfeder",
+"passfedernut"
+],
+"key slot": [
+"passfedernut",
+"wellennut",
+"nabennut"
+],
+"keyseat": [
+"passfedernut",
+"wellennut"
+],
+"spline": [
+"keilwelle",
+"welle-nabe-verbindung"
+],
+"splined shaft": [
+"keilwelle",
+"welle-nabe-verbindung"
+],
+"spline shaft": [
+"keilwelle"
+],
+"shaft hub connection": [
+"welle-nabe-verbindung",
+"passfeder",
+"pressverband"
+],
+"shaft-hub connection": [
+"welle-nabe-verbindung",
+"passfeder",
+"pressverband"
+],
+"clamp connection": [
+"klemmverbindung",
+"welle-nabe-verbindung"
+],
+"clamping hub": [
+"klemmverbindung",
+"welle-nabe"
+],
+"center hole": [
+"zentrierbohrung",
+"wellenende"
+],
+"centre hole": [
+"zentrierbohrung",
+"wellenende"
+],
+"centering hole": [
+"zentrierbohrung"
+],
+"shaft shoulder": [
+"wellenabsatz",
+"absatz",
+"schulter"
+],
+"shaft step": [
+"wellenabsatz",
+"absatz"
+],
+"stepped shaft": [
+"wellenabsatz",
+"querschnittsänderung",
+"absatz"
+],
+"undercut": [
+"freistich",
+"hinterschnitt",
+"gewindefreistich"
+],
+"relief groove": [
+"freistich",
+"din 509",
+"einstich"
+],
+"grinding relief": [
+"freistich",
+"din 509",
+"schleifen"
+],
+"stress concentration": [
+"kerbwirkung",
+"formzahl",
+"kerbfaktor"
+],
+"stress concentration factor": [
+"formzahl",
+"kerbwirkung",
+"kerbfaktoren"
+],
+"notch": [
+"kerbe",
+"kerbwirkung",
+"kerbfaktoren"
+],
+"notch effect": [
+"kerbwirkung",
+"kerbfaktoren"
+],
+"kt factor": [
+"formzahl",
+"kerbwirkung"
+],
+"force flow": [
+"kraftfluss",
+"kerbwirkung"
+],
+"fatigue": [
+"dauerfestigkeit",
+"dauerbruch",
+"ermüdung"
+],
+"fatigue strength": [
+"dauerfestigkeit",
+"dauerfestigkeitsnachweis",
+"dauerhubfestigkeit"
+],
+"endurance limit": [
+"dauerfestigkeit",
+"dauerbruch"
+],
+"fatigue life": [
+"dauerfestigkeit",
+"lebensdauer",
+"lastspiel"
+],
+"fatigue check": [
+"dauerfestigkeitsnachweis",
+"din 743"
+],
+"safety factor": [
+"sicherheit",
+"mindestsicherheit",
+"sicherheitsfaktor"
+],
+"factor of safety": [
+"sicherheit",
+"mindestsicherheit",
+"sicherheitsfaktor"
+],
+"equivalent stress": [
+"vergleichsspannung",
+"vergleichsmoment"
+],
+"distortion energy": [
+"gestaltänderung",
+"vergleichsspannung"
+],
+"yield": [
+"streckgrenze",
+"dehngrenze",
+"fließen"
+],
+"yielding": [
+"fließen",
+"streckgrenze",
+"bleibende verformung"
+],
+"yield strength": [
+"dehngrenze",
+"streckgrenze",
+"rp0,2"
+],
+"proof stress": [
+"dehngrenze",
+"rp0,2"
+],
+"tensile strength": [
+"zugfestigkeit",
+"rm"
+],
+"uts": [
+"zugfestigkeit",
+"rm"
+],
+"elongation": [
+"bruchdehnung",
+"dehnung"
+],
+"elongation at break": [
+"bruchdehnung"
+],
+"young's modulus": [
+"elastizitätsmodul",
+"elastizitaetsmodul",
+"e-modul"
+],
+"youngs modulus": [
+"elastizitätsmodul",
+"elastizitaetsmodul"
+],
+"modulus of elasticity": [
+"elastizitätsmodul",
+"elastizitaetsmodul"
+],
+"shear modulus": [
+"schubmodul",
+"gleitmodul"
+],
+"poisson's ratio": [
+"querkontraktionszahl"
+],
+"poisson ratio": [
+"querkontraktionszahl"
+],
+"density": [
+"dichte"
+],
+"impact toughness": [
+"kerbschlagarbeit",
+"zähigkeit"
+],
+"notch impact": [
+"kerbschlagarbeit"
+],
+"low temperature": [
+"tieftemperatur",
+"kaltzäh",
+"zähigkeitsabfall"
+],
+"cryogenic": [
+"tieftemperatur",
+"kaltzäh"
+],
+"brittle fracture": [
+"spröden bruch",
+"zähigkeitsabfall",
+"tieftemperatur"
+],
+"high temperature": [
+"warmfest",
+"temperatur"
+],
+"elevated temperature": [
+"warmfest"
+],
+"creep": [
+"kriechen",
+"kriechmodul"
+],
+"heat resistant": [
+"warmfest",
+"hochwarmfest",
+"temperatur"
+],
+"moment of inertia": [
+"flächenmoment",
+"flächenträgheitsmoment"
+],
+"second moment of area": [
+"flächenmoment",
+"flächenträgheitsmoment"
+],
+"area moment": [
+"flächenmoment",
+"flächenträgheitsmoment"
+],
+"section modulus": [
+"widerstandsmoment",
+"biegewiderstandsmoment"
+],
+"hollow shaft": [
+"hohlwelle",
+"kreisring",
+"kreisringquerschnitt"
+],
+"tube": [
+"rohr",
+"kreisring"
+],
+"solid shaft": [
+"vollwelle",
+"vollkreis"
+],
+"round bar": [
+"rundstab",
+"vollkreis"
+],
+"deflection": [
+"durchbiegung",
+"biegelinie",
+"verformung"
+],
+"bending": [
+"biegung",
+"biegen",
+"biegemoment"
+],
+"bending moment": [
+"biegemoment",
+"biegung"
+],
+"bending stiffness": [
+"biegesteifigkeit"
+],
+"stiffness": [
+"steifigkeit",
+"federrate",
+"biegesteifigkeit"
+],
+"simply supported": [
+"einfach gelagert",
+"einfeldträger",
+"lager"
+],
+"reaction force": [
+"stützkraft",
+"lager"
+],
+"support reaction": [
+"stützkraft",
+"lager"
+],
+"i-beam": [
+"träger",
+"profil"
+],
+"rib": [
+"rippe",
+"versteifungsrippe",
+"rippendicke"
+],
+"ribs": [
+"rippen",
+"versteifungsrippe",
+"rippe"
+],
+"stiffener": [
+"rippe",
+"versteifungsrippe",
+"steg"
+],
+"gusset": [
+"stützrippe",
+"rippe"
+],
+"pin bearing pressure": [
+"flächenpressung",
+"bolzen",
+"lochleibung"
+],
+"clevis joint": [
+"bolzenverbindung",
+"gabel",
+"bolzen"
+],
+"joint pin": [
+"bolzen",
+"gelenk"
+],
+"pivot": [
+"gelenk",
+"drehpunkt",
+"bolzen"
+],
+"hinge": [
+"scharnier",
+"gelenk",
+"bolzen"
+],
+"pin retention": [
+"splint",
+"achshalter"
+],
+"pin locking": [
+"splint",
+"sicherungsring"
+],
+"headed pin": [
+"bolzen mit kopf",
+"iso 2341"
+],
+"pin with head": [
+"bolzen mit kopf",
+"iso 2341"
+],
+"spring": [
+"feder",
+"federn",
+"druckfeder"
+],
+"springs": [
+"feder",
+"federn"
+],
+"compression spring": [
+"druckfeder",
+"schraubenfeder",
+"federrate"
+],
+"coil spring": [
+"schraubenfeder",
+"druckfeder",
+"zugfeder"
+],
+"helical spring": [
+"schraubenfeder",
+"druckfeder"
+],
+"extension spring": [
+"zugfeder",
+"federöse",
+"ösenformen"
+],
+"tension spring": [
+"zugfeder",
+"federöse"
+],
+"torsion spring": [
+"drehfeder",
+"schenkelfeder",
+"drehmoment"
+],
+"leg spring": [
+"schenkelfeder",
+"drehfeder"
+],
+"spring rate": [
+"federrate"
+],
+"spring constant": [
+"federrate"
+],
+"spring stiffness": [
+"federrate"
+],
+"spring index": [
+"wickelverhältnis"
+],
+"wire diameter": [
+"drahtdurchmesser",
+"drahtstärke",
+"federdraht"
+],
+"spring wire": [
+"federdraht",
+"federstahldraht",
+"en 10270"
+],
+"music wire": [
+"federstahldraht",
+"federdraht",
+"patentiert"
+],
+"piano wire": [
+"federstahldraht",
+"patentiert",
+"federdraht"
+],
+"spring steel": [
+"federstahl",
+"federstahldraht"
+],
+"solid height": [
+"blocklänge",
+"auf block",
+"block"
+],
+"free length": [
+"freie",
+"ungespannte",
+"federlänge"
+],
+"spring buckling": [
+"knickung",
+"ausknicken",
+"knickfederweg"
+],
+"spring end": [
+"federenden",
+"endwindungen",
+"federende"
+],
+"ground ends": [
+"geschliffene federenden",
+"angeschliffene",
+"endwindungen"
+],
+"closed ends": [
+"endwindungen",
+"angelegte"
+],
+"spring eye": [
+"federöse",
+"öse",
+"ösenformen"
+],
+"stress correction factor": [
+"spannungskorrekturfaktor",
+"spannungsbeiwert"
+],
+"shot peening": [
+"kugelstrahlen"
+],
+"disc spring": [
+"tellerfeder",
+"tellerfedern",
+"tellerfederpaket"
+],
+"belleville": [
+"tellerfeder",
+"tellerfedern"
+],
+"belleville washer": [
+"tellerfeder",
+"tellerfedern"
+],
+"disk spring": [
+"tellerfeder",
+"tellerfedern"
+],
+"disc spring stack": [
+"federsäule",
+"federpaket",
+"tellerfeder"
+],
+"spring stack": [
+"federsäule",
+"federpaket",
+"stapelung"
+],
+"stacking": [
+"stapelung",
+"federpaket",
+"federsäule"
+],
+"series stacking": [
+"stapelung",
+"federsäule"
+],
+"parallel stacking": [
+"stapelung",
+"federpaket"
+],
+"guide pin": [
+"führungsbolzen",
+"führungshülse"
+],
+"guide sleeve": [
+"führungshülse",
+"führungsbolzen"
+],
+"friction hysteresis": [
+"hysterese",
+"randreibung",
+"reibungsfaktor"
+],
+"spring material": [
+"federwerkstoffe",
+"federstahl",
+"federdraht"
+],
+"gland": [
+"einbauraum",
+"o-ring-nut",
+"nut"
+],
+"groove depth": [
+"nuttiefe",
+"nutmaß"
+],
+"groove width": [
+"nutbreite",
+"nutmaß"
+],
+"cord diameter": [
+"schnurstärke",
+"o-ring"
+],
+"cross section": [
+"schnurstärke",
+"querschnitt",
+"querschnittsverpressung"
+],
+"squeeze": [
+"verpressung",
+"querschnittsverpressung"
+],
+"compression": [
+"verpressung",
+"querschnittsverpressung",
+"druck"
+],
+"gland fill": [
+"nutfüllgrad",
+"einbauraum"
+],
+"groove fill": [
+"nutfüllgrad",
+"freiraum"
+],
+"lead-in chamfer": [
+"einführschräge",
+"einführfase",
+"fase"
+],
+"lead in chamfer": [
+"einführschräge",
+"einführfase"
+],
+"entry chamfer": [
+"einführschräge",
+"einführfase"
+],
+"face seal": [
+"axial",
+"dichtfläche",
+"o-ring"
+],
+"gasket": [
+"flachdichtung",
+"dichtung",
+"dichtflächen"
+],
+"bolt tightening sequence": [
+"anzugsreihenfolge",
+"flansch"
+],
+"cross pattern": [
+"anzugsreihenfolge",
+"flansch"
+],
+"sealing surface": [
+"dichtfläche",
+"dichtflächen"
+],
+"sealing face": [
+"dichtfläche",
+"dichtflächen"
+],
+"rubber": [
+"elastomer",
+"nbr",
+"shore"
+],
+"waterproof": [
+"wasserdicht",
+"dichtung",
+"leckage"
+],
+"watertight": [
+"wasserdicht",
+"dichtung",
+"leckage"
+],
+"leakage": [
+"leckage",
+"dichtung"
+],
+"airtight": [
+"dichtung"
+],
+"ip rating": [
+"wasserdicht",
+"dichtung"
+],
+"sealed enclosure": [
+"druck- und wasserdichten",
+"dichtflansch",
+"o-ring"
+],
+"adhesive": [
+"kleben",
+"klebstoff",
+"klebeverbindung"
+],
+"glue": [
+"kleben",
+"klebstoff",
+"klebverbindung"
+],
+"gluing": [
+"kleben",
+"klebeverbindungen"
+],
+"bonding": [
+"kleben",
+"klebeverbindung",
+"klebefuge"
+],
+"adhesive joint": [
+"klebeverbindung",
+"klebverbindung",
+"klebefuge"
+],
+"bond line": [
+"klebefuge",
+"klebespalt"
+],
+"lap joint": [
+"überlappungsklebung",
+"überlappung",
+"überlappungslänge"
+],
+"lap shear": [
+"überlappungsklebung",
+"scher"
+],
+"overlap length": [
+"überlappungslänge",
+"überlappung"
+],
+"peel": [
+"schäl",
+"klebeverbindung"
+],
+"peel stress": [
+"schäl"
+],
+"cleavage": [
+"schäl",
+"biegebeanspruchung"
+],
+"epoxy": [
+"kleben",
+"klebstoff"
+],
+"cyanoacrylate": [
+"kleben",
+"klebstoff"
+],
+"superglue": [
+"kleben",
+"klebstoff"
+],
+"surface preparation": [
+"vorbehandlung",
+"reiniger",
+"aktivator"
+],
+"degrease": [
+"reiniger",
+"vorbehandlung"
+],
+"sheet metal": [
+"blech",
+"blechbearbeitung",
+"biegen"
+],
+"sheet thickness": [
+"blechdicke"
+],
+"gauge": [
+"blechdicke",
+"blech"
+],
+"bend": [
+"biegen",
+"biegekante",
+"biegeradius"
+],
+"bending radius": [
+"biegeradius",
+"mindestbiegeradius"
+],
+"bend radius": [
+"biegeradius",
+"mindestbiegeradius"
+],
+"minimum bend radius": [
+"mindestbiegeradius",
+"biegeradius"
+],
+"inside bend radius": [
+"biegeradius",
+"innenradius"
+],
+"bend line": [
+"biegelinie",
+"biegekante"
+],
+"bend allowance": [
+"abwicklung",
+"k-faktor",
+"biegen"
+],
+"bend deduction": [
+"abwicklung",
+"k-faktor"
+],
+"flat pattern": [
+"abwicklung",
+"k-faktor",
+"blech"
+],
+"unfold": [
+"abwicklung",
+"blech"
+],
+"blank": [
+"abwicklung",
+"blech"
+],
+"k factor": [
+"k-faktor",
+"abwicklung"
+],
+"springback": [
+"biegen",
+"freibiegen"
+],
+"air bending": [
+"freibiegen",
+"gesenkweite"
+],
+"bottoming": [
+"gesenkbiegen",
+"prägebiegen"
+],
+"die width": [
+"gesenkweite"
+],
+"v-die": [
+"gesenkweite",
+"gesenkbiegen"
+],
+"press brake": [
+"biegen",
+"gesenkweite",
+"freibiegen"
+],
+"minimum flange": [
+"mindestschenkellänge",
+"mindestflanschfaktor",
+"schenkel"
+],
+"leg length": [
+"schenkellänge",
+"schenkel"
+],
+"bend relief": [
+"biegefreischnitt",
+"freischnitt"
+],
+"relief cut": [
+"biegefreischnitt",
+"freischnitt"
+],
+"relief notch": [
+"biegefreischnitt",
+"freischnitt"
+],
+"hole to bend": [
+"lochabstand",
+"biegelinie",
+"biegekante"
+],
+"hole near bend": [
+"lochabstand",
+"biegelinie",
+"biegetangente"
+],
+"punching": [
+"stanzen",
+"lochdurchmesser"
+],
+"stamping": [
+"stanzen",
+"tiefziehen",
+"blech"
+],
+"punch": [
+"stanzen"
+],
+"deep drawing": [
+"tiefziehen"
+],
+"minimum hole diameter": [
+"mindestlochdurchmesser",
+"mindest-bohrungsdurchmesser",
+"lochdurchmesser"
+],
+"minimum hole size": [
+"mindestlochdurchmesser",
+"mindest-bohrungsdurchmesser"
+],
+"welding": [
+"schweißen",
+"schweissen",
+"schweißgerechte"
+],
+"weld": [
+"schweißen",
+"schweissen",
+"naht"
+],
+"welded joint": [
+"schweißen",
+"naht",
+"schweissteil"
+],
+"fillet weld": [
+"kehlnaht",
+"kehlnahtdicke",
+"schweiß"
+],
+"butt weld": [
+"stumpfnaht",
+"naht"
+],
+"throat thickness": [
+"kehlnahtdicke",
+"nahtdicke",
+"kehlnaht"
+],
+"weld throat": [
+"kehlnahtdicke",
+"kehlnaht"
+],
+"weld size": [
+"kehlnahtdicke",
+"nahtdicke"
+],
+"weld length": [
+"kehlnaht",
+"länge"
+],
+"weld distortion": [
+"verzug",
+"schweißen"
+],
+"distortion": [
+"verzug",
+"schweißen"
+],
+"tig": [
+"wig-schweißen",
+"schweißen"
+],
+"gmaw": [
+"mag-schweißen",
+"mig-schweißen"
+],
+"gtaw": [
+"wig-schweißen"
+],
+"brazing": [
+"loeten"
+],
+"soldering": [
+"loeten"
+],
+"anodizing": [
+"eloxieren",
+"eloxal",
+"oberflächenbehandlung"
+],
+"anodising": [
+"eloxieren",
+"eloxal"
+],
+"anodized": [
+"eloxal",
+"eloxieren"
+],
+"anodize": [
+"eloxieren",
+"eloxal"
+],
+"hard anodizing": [
+"harteloxieren",
+"hart-eloxal"
+],
+"hardcoat": [
+"harteloxieren",
+"hart-eloxal"
+],
+"galvanizing": [
+"verzinken",
+"verzinkt"
+],
+"galvanising": [
+"verzinken",
+"verzinkt"
+],
+"zinc plating": [
+"verzinken",
+"galvanisch",
+"verzinkt"
+],
+"zinc plated": [
+"verzinkt",
+"verzinken"
+],
+"electroplating": [
+"galvanisch",
+"oberflächenbehandlung"
+],
+"plating": [
+"galvanisch",
+"schicht",
+"oberflächenbehandlung"
+],
+"coating": [
+"schicht",
+"oberflächenbehandlung"
+],
+"coating thickness": [
+"schichtdicke"
+],
+"layer thickness": [
+"schichtdicke"
+],
+"black oxide": [
+"bruenieren",
+"oberflächenbehandlung"
+],
+"blackening": [
+"bruenieren"
+],
+"surface treatment": [
+"oberflächenbehandlung"
+],
+"dimensional change": [
+"maßänderung",
+"schichtdicke",
+"eloxal"
+],
+"corrosion": [
+"korrosion",
+"korrosionsbeständigkeit",
+"rost"
+],
+"corrosion resistance": [
+"korrosionsbeständigkeit",
+"korrosion",
+"nichtrostend"
+],
+"rust": [
+"korrosion",
+"rost",
+"nichtrostend"
+],
+"galvanic corrosion": [
+"kontaktkorrosion",
+"bimetall",
+"spannungsreihe"
+],
+"cnc machining": [
+"cnc-fräsen",
+"cnc-drehen",
+"zerspanung"
+],
+"machining": [
+"zerspanung",
+"zerspanen",
+"fräsen"
+],
+"milling": [
+"fräsen",
+"cnc-fräsen",
+"fraesen"
+],
+"turning": [
+"drehen",
+"cnc-drehen",
+"drehteil"
+],
+"lathe": [
+"drehen",
+"drehteil",
+"cnc-drehen"
+],
+"drilling": [
+"bohren",
+"bohrung",
+"cnc-bohren"
+],
+"drill": [
+"bohren",
+"bohrung",
+"spiralbohrer"
+],
+"drill bit": [
+"spiralbohrer",
+"bohren",
+"kernlochbohrer"
+],
+"reaming": [
+"reiben"
+],
+"reamer": [
+"reiben"
+],
+"boring": [
+"bohren",
+"bohrung"
+],
+"grinding": [
+"schleifen",
+"rundschleifen"
+],
+"honing": [
+"honen",
+"läppen"
+],
+"lapping": [
+"läppen",
+"honen"
+],
+"broaching": [
+"räumen",
+"nutenstoßen"
+],
+"end mill": [
+"fräser",
+"fräserradius",
+"werkzeug"
+],
+"endmill": [
+"fräser",
+"fräserradius"
+],
+"cutter": [
+"fräser",
+"werkzeug"
+],
+"cutter radius": [
+"fräserradius",
+"werkzeugradius"
+],
+"tool radius": [
+"werkzeugradius",
+"fräserradius"
+],
+"corner radius": [
+"innenradius",
+"vertikale innenecke"
+],
+"internal corner": [
+"innenradius",
+"vertikale innenecke",
+"innenecke"
+],
+"inside corner": [
+"innenradius",
+"innenecke"
+],
+"pocket": [
+"tasche",
+"frästasche",
+"kavität"
+],
+"pocket depth": [
+"taschentiefe",
+"kavitätstiefe",
+"tiefe"
+],
+"cavity": [
+"kavität",
+"tasche",
+"kavitätstiefe"
+],
+"deep pocket": [
+"taschentiefe",
+"kavitätstiefe"
+],
+"wall thickness": [
+"wandstärke",
+"wanddicke",
+"mindestwandstärke"
+],
+"minimum wall thickness": [
+"mindestwandstärke",
+"wandstärke"
+],
+"thin wall": [
+"wandstärke",
+"mindestwandstärke"
+],
+"thin walls": [
+"wandstärke",
+"mindestwandstärke",
+"steg"
+],
+"feature size": [
+"mindestdicke",
+"merkmale",
+"geometrie"
+],
+"hole depth": [
+"bohrungstiefe",
+"bohrtiefe",
+"tiefe"
+],
+"drill depth": [
+"bohrtiefe",
+"bohrungstiefe"
+],
+"depth to diameter": [
+"tiefen-durchmesser",
+"bohrungstiefe",
+"durchmesser"
+],
+"l/d ratio": [
+"tiefen-durchmesser-verhältnis",
+"bohrtiefe",
+"bohrungstiefe"
+],
+"deep hole": [
+"bohrungstiefe",
+"bohrtiefe"
+],
+"3-axis": [
+"3-achs",
+"fräsen",
+"cnc-fräsen"
+],
+"3 axis": [
+"3-achs",
+"fräsmaschinen"
+],
+"multi-axis": [
+"mehrachs",
+"hinterschnitt"
+],
+"5-axis": [
+"mehrachs",
+"fräsen"
+],
+"fixturing": [
+"spannfläche",
+"aufspannung",
+"schraubstock"
+],
+"workholding": [
+"spannfläche",
+"aufspannung",
+"schraubstock"
+],
+"vise": [
+"schraubstock",
+"spann",
+"aufspannung"
+],
+"clamping": [
+"aufspannung",
+"spannfläche",
+"spannbacken"
+],
+"part size": [
+"bauteilgröße",
+"aufspannung"
+],
+"max part size": [
+"bauteilgröße",
+"seitenbearbeitung"
+],
+"t-slot": [
+"t-nut",
+"hinterschnitt"
+],
+"dovetail": [
+"schwalbenschwanz",
+"hinterschnitt"
+],
+"dovetail cutter": [
+"schwalbenschwanzfräser",
+"schwalbenschwanz"
+],
+"undercuts": [
+"hinterschnitt",
+"hinterschnitte"
+],
+"woodruff": [
+"scheibenfräser",
+"hinterschnitt"
+],
+"chamfer": [
+"fase",
+"einführfase"
+],
+"fillet": [
+"rundung",
+"verrundung",
+"radius"
+],
+"edge break": [
+"fase",
+"kante",
+"verrundung"
+],
+"deburr": [
+"fase",
+"kante"
+],
+"edge rounding": [
+"kantenverrundung",
+"verrundung",
+"radius"
+],
+"counterbore depth": [
+"senktiefe",
+"senktiefen",
+"flachsenkung"
+],
+"spot face": [
+"flachsenkung",
+"senken"
+],
+"countersink depth": [
+"senktiefe",
+"kegelsenkung"
+],
+"adjacent wall": [
+"nachbarwand",
+"steg",
+"freiraum"
+],
+"free machining steel": [
+"automatenstahl",
+"zerspanung"
+],
+"free-cutting steel": [
+"automatenstahl",
+"zerspanung"
+],
+"free cutting": [
+"automatenstahl",
+"zerspanung"
+],
+"machinability": [
+"zerspanung",
+"automatenstahl"
+],
+"swarf": [
+"zerspanung"
+],
+"lead free": [
+"bleifrei",
+"bleifreies"
+],
+"3d printing": [
+"3d-druck",
+"fdm",
+"druck"
+],
+"3d print": [
+"3d-druck",
+"fdm-druck"
+],
+"additive manufacturing": [
+"3d-druck",
+"fdm",
+"sls"
+],
+"fused deposition modeling": [
+"fdm",
+"fff",
+"3d-druck"
+],
+"nozzle": [
+"düse",
+"düsendurchmesser",
+"0,4-mm-düse"
+],
+"nozzle diameter": [
+"düsendurchmesser",
+"düse"
+],
+"layer height": [
+"schicht"
+],
+"layer adhesion": [
+"schichthaftung",
+"z-richtung"
+],
+"layer lines": [
+"schichthaftung",
+"z-richtung"
+],
+"anisotropy": [
+"richtungsabhängig",
+"xy",
+"z-richtung"
+],
+"print orientation": [
+"druckrichtung",
+"xy",
+"z-richtung"
+],
+"build direction": [
+"druckrichtung",
+"z-richtung",
+"druckaufbaurichtung"
+],
+"build orientation": [
+"druckrichtung",
+"druckaufbaurichtung"
+],
+"overhang": [
+"überhang",
+"überhänge",
+"stützstruktur"
+],
+"overhangs": [
+"überhänge",
+"überhang"
+],
+"overhang angle": [
+"überhangwinkel",
+"überhang"
+],
+"bridging": [
+"brücke"
+],
+"support material": [
+"stützstruktur",
+"stütze"
+],
+"without support": [
+"stützfrei",
+"stütze",
+"überhang"
+],
+"horizontal holes": [
+"liegende bohrungen",
+"tropfenform"
+],
+"teardrop": [
+"tropfenform",
+"liegende bohrungen"
+],
+"teardrop hole": [
+"tropfenform",
+"liegende bohrung"
+],
+"sagging": [
+"durchhängen",
+"liegende bohrung",
+"brücke"
+],
+"moving parts": [
+"beweglich",
+"spalt",
+"gelenk"
+],
+"movable parts": [
+"beweglich",
+"spalt",
+"gelenk"
+],
+"hex nut pocket": [
+"sechskantmuttertasche",
+"muttertasche"
+],
+"nut trap": [
+"sechskantmuttertasche",
+"muttertasche"
+],
+"nut pocket": [
+"sechskantmuttertasche",
+"muttertasche"
+],
+"nut slot": [
+"muttertasche",
+"sechskanttasche"
+],
+"captive nut": [
+"muttertasche",
+"sechskantmuttertasche"
+],
+"selective laser sintering": [
+"sls",
+"lasersintern"
+],
+"multi jet fusion": [
+"mjf",
+"sls"
+],
+"printed thread": [
+"gedruckte gewinde",
+"gewinde"
+],
+"watertight print": [
+"wasserdicht",
+"perimeter",
+"z-nähte"
+],
+"z seam": [
+"z-nähte",
+"perimeter"
+],
+"injection molding": [
+"spritzguss",
+"kunststoffspritzguss",
+"spritzgussteil"
+],
+"injection moulding": [
+"spritzguss",
+"kunststoffspritzguss"
+],
+"draft angle": [
+"entformungsschräge",
+"schräge"
+],
+"draft": [
+"entformungsschräge",
+"schräge"
+],
+"draft angles": [
+"entformungsschräge"
+],
+"demolding": [
+"entformungsschräge"
+],
+"grained surface": [
+"narbung",
+"textur"
+],
+"snap fit": [
+"schnappverbindung",
+"schnapphaken",
+"randfaserdehnung"
+],
+"snap-fit": [
+"schnappverbindung",
+"schnapphaken",
+"randfaserdehnung"
+],
+"snap hook": [
+"schnapphaken",
+"schnappverbindung"
+],
+"cantilever snap": [
+"schnapphaken",
+"biegebalken",
+"randfaserdehnung"
+],
+"permissible strain": [
+"randfaserdehnung",
+"dehnung"
+],
+"allowable strain": [
+"randfaserdehnung",
+"dehnung"
+],
+"living hinge": [
+"filmscharnier",
+"scharnier"
+],
+"nominal wall": [
+"nennwandstärke",
+"nennwandstärken",
+"wandstärke"
+],
+"sink mark": [
+"rippendicke",
+"wandstärke",
+"rippe"
+],
+"rib thickness": [
+"rippendicke",
+"versteifungsrippe"
+],
+"rib to wall ratio": [
+"rippendicke",
+"wandstärke",
+"grundwand"
+],
+"wall transition": [
+"wandübergang",
+"wanddickenübergang",
+"wandstärke"
+],
+"uniform wall": [
+"gleichmäßige wanddicken",
+"wandstärke",
+"wanddicke"
+],
+"corner radii": [
+"innenradius",
+"außenradius",
+"kantenverrundung"
+],
+"outer radius": [
+"außenradius",
+"kantenverrundung"
+],
+"screw bosses plastic": [
+"schraubdom",
+"dom",
+"stützrippe"
+],
+"boss diameter": [
+"schraubdom",
+"außendurchmesser"
+],
+"screw thread plastic": [
+"direktverschraubung",
+"einschraubtiefe",
+"kunststoff"
+],
+"plastic thread": [
+"direktverschraubung",
+"gewindeeinsatz",
+"thermoplaste"
+],
+"thermoset": [
+"duroplaste",
+"duroplast"
+],
+"casting": [
+"guss",
+"giessen",
+"gussteil"
+],
+"cast": [
+"guss",
+"gussteil",
+"gießen"
+],
+"die casting": [
+"druckguss",
+"zinkdruckguss"
+],
+"investment casting": [
+"feinguss",
+"guss"
+],
+"permanent mold": [
+"kokillenguss",
+"guss"
+],
+"casting design": [
+"gussgerechte",
+"wanddicken",
+"gussteile"
+],
+"shrinkage": [
+"lunker",
+"schwindungsspannungen",
+"schwindung"
+],
+"cast iron": [
+"gusseisen",
+"grauguss",
+"en-gjl-250"
+],
+"grey iron": [
+"grauguss",
+"gusseisen",
+"lamellengraphit"
+],
+"gray iron": [
+"grauguss",
+"gusseisen"
+],
+"damping": [
+"schwingungsdämpfung",
+"dämpfung",
+"daempfer"
+],
+"forging": [
+"warmumformen",
+"warmpressen",
+"umformen"
+],
+"extruded profile": [
+"strangpressprofile",
+"profil",
+"strangpressen"
+],
+"aluminium profile": [
+"profil",
+"strangpressen",
+"en aw-6060"
+],
+"t-slot profile": [
+"nutprofil",
+"profil"
+],
+"steel": [
+"stahl",
+"baustahl",
+"stähle"
+],
+"carbon steel": [
+"stahl",
+"baustahl",
+"kohlenstoffstahl"
+],
+"mild steel": [
+"baustahl",
+"s235jr",
+"stahl"
+],
+"structural steel s235": [
+"s235jr",
+"baustahl",
+"1.0038"
+],
+"quenched and tempered steel": [
+"vergütungsstahl",
+"vergütet"
+],
+"quench and temper": [
+"vergütungsstahl",
+"vergütet"
+],
+"heat treatable steel": [
+"vergütungsstahl"
+],
+"heat treatment": [
+"härten",
+"einsatzhaerten"
+],
+"tempering": [
+"vergütet"
+],
+"alloy steel": [
+"legierter",
+"vergütungsstahl",
+"42crmo4"
+],
+"chrome moly": [
+"42crmo4",
+"1.7225",
+"vergütungsstahl"
+],
+"chromoly": [
+"42crmo4",
+"vergütungsstahl"
+],
+"case hardening": [
+"einsatzhaerten",
+"einsatzgehaertet",
+"aufkohlen"
+],
+"case hardened": [
+"einsatzgehaertet",
+"einsatzhaerten",
+"einsatzstahl"
+],
+"case hardening steel": [
+"einsatzstahl",
+"16mncr5",
+"aufkohlen"
+],
+"carburizing": [
+"aufkohlen",
+"einsatzhaerten",
+"einsatzstahl"
+],
+"carburising": [
+"aufkohlen",
+"einsatzhaerten"
+],
+"surface hardness": [
+"oberflächenhärte",
+"randhärte",
+"einsatzgehaertet"
+],
+"gear": [
+"zahnrad",
+"zahnräder"
+],
+"resulfurized steel": [
+"automatenstahl",
+"schwefel",
+"zerspanung"
+],
+"leaded steel": [
+"11smnpb30",
+"automatenstahl",
+"blei"
+],
+"stainless": [
+"edelstahl",
+"nichtrostend",
+"rostfrei"
+],
+"stainless steel": [
+"edelstahl",
+"nichtrostend",
+"rostfrei"
+],
+"ss": [
+"edelstahl",
+"nichtrostend"
+],
+"304 stainless": [
+"1.4301",
+"aisi 304",
+"edelstahl"
+],
+"316 stainless": [
+"1.4404",
+"aisi 316l",
+"v4a"
+],
+"galling": [
+"edelstahl",
+"nichtrostend",
+"schraube"
+],
+"wrought aluminium": [
+"knetlegierung",
+"aluminium",
+"en aw"
+],
+"cast aluminium": [
+"aluminiumguss",
+"aluguss",
+"en ac"
+],
+"cast aluminum": [
+"aluminiumguss",
+"aluguss",
+"en ac"
+],
+"en aw": [
+"aluminium",
+"knetlegierung"
+],
+"temper": [
+"t6",
+"t4",
+"zustand"
+],
+"brass": [
+"messing",
+"cuzn",
+"ms58"
+],
+"free-machining brass": [
+"cuzn39pb3",
+"zerspanungsmessing",
+"ms58"
+],
+"tin bronze": [
+"zinnbronze",
+"cusn8",
+"cusn12"
+],
+"phosphor bronze": [
+"cusn8",
+"zinnbronze",
+"bronze"
+],
+"cast bronze": [
+"gussbronze",
+"cusn12-c",
+"bronze"
+],
+"gunmetal": [
+"rotguss",
+"gussbronze",
+"bronze"
+],
+"copper": [
+"kupfer",
+"cu-etp",
+"e-cu"
+],
+"oxygen free copper": [
+"kupfer",
+"cu-etp"
+],
+"busbar": [
+"schiene",
+"kupfer",
+"cu-etp"
+],
+"grade 5 titanium": [
+"titan grade 5",
+"ti-6al-4v",
+"titan"
+],
+"grade 23": [
+"eli",
+"titan"
+],
+"zinc die cast": [
+"zinkdruckguss",
+"druckguss"
+],
+"cf nylon": [
+"pa-cf",
+"carbonfaserverstärktes",
+"polyamid"
+],
+"heat deflection temperature": [
+"waermeformbestaendigkeit",
+"hdt"
+],
+"glass transition": [
+"thermoplaste",
+"hdt"
+],
+"max service temperature": [
+"dauergebrauchstemperatur",
+"temperatur"
+],
+"continuous use temperature": [
+"dauergebrauchstemperatur"
+],
+"melting point": [
+"schmelzbereich",
+"schmelz"
+],
+"moisture absorption": [
+"trocken",
+"polyamid"
+],
+"uv resistant": [
+"uv",
+"witterungsbestaendige",
+"aussengehaeuse"
+],
+"spring steel wire": [
+"federstahldraht",
+"en 10270-1"
+],
+"design rule": [
+"richtwert",
+"regel",
+"empfohlen"
+],
+"manufacturability": [
+"fertigung",
+"machbar"
+],
+"dfm": [
+"fertigungshinweis",
+"machbar"
+],
+"design for manufacturing": [
+"fertigung",
+"konstruktion"
+],
+"design for manufacture": [
+"fertigung"
+],
+"minimum distance": [
+"mindestabstand",
+"abstand"
+],
+"minimum spacing": [
+"mindestabstand",
+"abstand"
+],
+"interference check": [
+"kollision",
+"freiraum"
+],
+"bolted joint": [
+"schraubverbindung",
+"verschraubung"
+],
+"bolting": [
+"verschraubung",
+"schraubverbindung",
+"schraubmontage"
+],
+"hot rolled": [
+"gewalzt",
+"walz"
+],
+"cold drawn": [
+"kaltgezogen",
+"kaltziehen"
+],
+"cold forming": [
+"kaltumformen",
+"kaltumformbarkeit"
+],
+"self lubricating": [
+"gleitlager",
+"iglidur",
+"einmalschmierung"
+],
+"dry running": [
+"trockenlauf",
+"gleitlager"
+],
+"engineering toolbox": [
+"richtwert"
+],
+"minimum engagement": [
+"mindesteinschraubtiefe",
+"einschraubtiefe"
+],
+"through bolt": [
+"durchsteckverbindung",
+"schraubverbindung"
+],
+"tapped joint": [
+"einschraubverbindung",
+"schraubverbindung"
+],
+"stripped thread": [
+"gewindeeinsatz",
+"helicoil",
+"einschraubtiefe"
+],
+"thread repair": [
+"gewindeeinsatz",
+"helicoil"
+],
+"hole tolerance": [
+"bohrung",
+"toleranz",
+"passung"
+],
+"hole diameter": [
+"lochdurchmesser",
+"bohrungsdurchmesser",
+"durchmesser"
+],
+"round hole": [
+"bohrung",
+"loch"
+],
+"cross hole": [
+"querstift",
+"bohrung"
+],
+"cross pin": [
+"querstift",
+"stift"
+],
+"transverse pin": [
+"querstift",
+"stift"
+],
+"shear pin": [
+"stift",
+"scherkraft",
+"abscher"
+],
+"bearing journal": [
+"zapfen",
+"lagersitz"
+],
+"motor shaft": [
+"wellenende",
+"din 748",
+"zylindrische wellenenden"
+],
+"gearbox housing": [
+"gehäuse"
+],
+"light metal": [
+"leichtmetall",
+"aluminium",
+"magnesium"
+],
+"extra cost": [
+"mehrkosten",
+"aufpreis"
+],
+"special tool": [
+"sonderwerkzeuge",
+"sonderwerkzeug"
+],
+"custom tool": [
+"sonderwerkzeug",
+"sonderwerkzeuge"
+],
+"curved edge": [
+"gekrümmte",
+"kontur",
+"spannbacken"
+],
+"soft jaws": [
+"spannbacken",
+"sonderspannbacken"
+]
+},
+"de": {
+"inbus": [
+"innensechskant",
+"zylinderschraube"
+],
+"imbus": [
+"innensechskant",
+"zylinderschraube"
+],
+"inbusschraube": [
+"innensechskant",
+"zylinderschraube"
+],
+"imbusschraube": [
+"innensechskant",
+"zylinderschraube"
+],
+"innensechskant": [
+"zylinderschraube"
+],
+"nut": [
+"passfedernut",
+"o-ring-nut"
+],
+"nord-lock": [
+"sperrverzahnung",
+"losdrehsicherung"
+],
+"federring": [
+"din 127",
+"schraubensicherung"
+],
+"zahnscheibe": [
+"fächerscheibe"
+],
+"delta pt": [
+"direktverschraubung"
+],
+"8.8": [
+"festigkeitsklasse"
+],
+"10.9": [
+"festigkeitsklasse"
+],
+"12.9": [
+"festigkeitsklasse"
+],
+"a2-70": [
+"edelstahlschrauben",
+"iso 3506"
+],
+"a4-70": [
+"a4",
+"edelstahl",
+"iso 3506"
+],
+"a2": [
+"edelstahl",
+"nichtrostend"
+],
+"a4": [
+"edelstahl",
+"nichtrostend"
+],
+"vdi 2230": [
+"vorspannkraft",
+"schraubverbindung"
+],
+"vdi2230": [
+"vdi 2230",
+"vorspannkraft"
+],
+"relaxation": [
+"setzverluste",
+"setzbetrag",
+"kriechen"
+],
+"eurocode 3": [
+"en 1993",
+"stahlbau"
+],
+"ec3": [
+"eurocode 3",
+"en 1993-1-8",
+"stahlbau"
+],
+"ec9": [
+"eurocode 9",
+"en 1999",
+"aluminiumbau"
+],
+"eurocode 9": [
+"aluminiumbau"
+],
+"loctite": [
+"schraubensicherung",
+"anaerob"
+],
+"loctite 243": [
+"schraubensicherung"
+],
+"loctite 222": [
+"schraubensicherung"
+],
+"loctite 270": [
+"loctite",
+"schraubensicherung"
+],
+"loctite 603": [
+"klebespalt"
+],
+"loctite 638": [
+"klebespalt"
+],
+"loctite 648": [
+"klebespalt"
+],
+"nasa": [
+"raumfahrt",
+"schraubensicherung"
+],
+"seegerring": [
+"sicherungsring",
+"sicherungsringnut"
+],
+"seeger": [
+"sicherungsring"
+],
+"passscheibe": [
+"din 988",
+"spielausgleich"
+],
+"6h": [
+"gewindetoleranzen",
+"innengewinde"
+],
+"6g": [
+"gewindetoleranzen",
+"außengewinde"
+],
+"6h/6g": [
+"6h",
+"6g",
+"gewindetoleranzen"
+],
+"m6": [
+"regelgewinde",
+"schraube"
+],
+"m8": [
+"regelgewinde"
+],
+"m10": [
+"regelgewinde"
+],
+"m12": [
+"regelgewinde"
+],
+"m3": [
+"regelgewinde"
+],
+"m4": [
+"regelgewinde"
+],
+"m5": [
+"regelgewinde"
+],
+"helicoil": [
+"gewindeeinsatz",
+"gewindepanzerung"
+],
+"ruthex": [
+"gewindeeinsatz",
+"einschmelz"
+],
+"hitsert": [
+"gewindeeinsatz"
+],
+"iso 286": [
+"passung",
+"grenzabmaß"
+],
+"h7": [
+"bohrung",
+"passung"
+],
+"h8": [
+"bohrung",
+"passung"
+],
+"h6": [
+"bohrung"
+],
+"g6": [
+"welle",
+"spielpassung"
+],
+"f7": [
+"welle",
+"spielpassung"
+],
+"k6": [
+"wälzlager",
+"welle"
+],
+"j6": [
+"wälzlager",
+"welle"
+],
+"p9": [
+"passfedernut",
+"wellennut"
+],
+"js9": [
+"nabennut",
+"passfedernut"
+],
+"h11": [
+"bolzen"
+],
+"h13": [
+"durchgangsbohrung",
+"splintloch"
+],
+"it7": [
+"grundtoleranz"
+],
+"it6": [
+"grundtoleranz"
+],
+"iso 2768": [
+"allgemeintoleranz"
+],
+"2768-m": [
+"iso 2768",
+"allgemeintoleranz",
+"toleranzklasse"
+],
+"worst-case": [
+"toleranzkette"
+],
+"rss": [
+"statistisch",
+"toleranzkette"
+],
+"ra": [
+"mittenrauwert",
+"rauheit"
+],
+"rz": [
+"rautiefe",
+"rauheit"
+],
+"6000": [
+"rillenkugellager"
+],
+"6200": [
+"rillenkugellager",
+"6204"
+],
+"6204": [
+"rillenkugellager"
+],
+"l10": [
+"nominelle lebensdauer",
+"iso 281"
+],
+"iso 281": [
+"lebensdauer",
+"l10"
+],
+"simmerring": [
+"radialwellendichtring",
+"rwdr",
+"din 3760"
+],
+"rwdr": [
+"radialwellendichtring"
+],
+"din 509": [
+"freistich"
+],
+"din 743": [
+"dauerfestigkeitsnachweis",
+"welle"
+],
+"von mises": [
+"vergleichsspannung",
+"vergleichsmoment",
+"gestaltänderung"
+],
+"charpy": [
+"kerbschlagarbeit",
+"kv"
+],
+"iso 2341": [
+"bolzen mit kopf"
+],
+"iso 2340": [
+"bolzen ohne kopf"
+],
+"iso 2338": [
+"zylinderstift"
+],
+"din 7": [
+"zylinderstift"
+],
+"iso 8752": [
+"spannstift"
+],
+"iso 8740": [
+"kerbstift"
+],
+"iso 4762": [
+"zylinderschraube"
+],
+"din 912": [
+"zylinderschraube"
+],
+"iso 4017": [
+"sechskantschraube"
+],
+"din 933": [
+"sechskantschraube",
+"iso 4017"
+],
+"din 931": [
+"sechskantschraube",
+"iso 4014"
+],
+"iso 4032": [
+"sechskantmutter"
+],
+"din 934": [
+"sechskantmutter"
+],
+"din 125": [
+"scheibe",
+"iso 7089"
+],
+"iso 7089": [
+"scheibe"
+],
+"iso 7092": [
+"scheibe"
+],
+"din 7991": [
+"senkschraube",
+"iso 10642"
+],
+"iso 10642": [
+"senkschraube"
+],
+"din 74": [
+"senkung"
+],
+"din 471": [
+"sicherungsring"
+],
+"din 472": [
+"sicherungsring",
+"bohrung"
+],
+"din 988": [
+"passscheibe",
+"stützscheibe"
+],
+"din 6885": [
+"passfeder"
+],
+"din 103": [
+"trapezgewinde"
+],
+"din 336": [
+"kernloch"
+],
+"din 13": [
+"feingewinde"
+],
+"iso 273": [
+"durchgangsloch"
+],
+"din 974": [
+"senkung"
+],
+"din 7500": [
+"gewindefurchende"
+],
+"din 3760": [
+"radialwellendichtring"
+],
+"din 1448": [
+"kegeliges wellenende"
+],
+"din 748": [
+"wellenenden"
+],
+"din 15058": [
+"achshalter"
+],
+"din 7190": [
+"pressverband"
+],
+"din 2093": [
+"tellerfeder"
+],
+"din 13906": [
+"druckfeder",
+"feder"
+],
+"en 13906": [
+"13906",
+"druckfeder",
+"zugfeder"
+],
+"en 10270": [
+"federdraht",
+"federstahldraht"
+],
+"din 835": [
+"stiftschraube"
+],
+"din 938": [
+"stiftschraube"
+],
+"din 939": [
+"stiftschraube",
+"grauguss"
+],
+"din 940": [
+"stiftschraube"
+],
+"din 267": [
+"schrauben"
+],
+"din 1445": [
+"bolzen"
+],
+"iso 3506": [
+"edelstahl"
+],
+"iso 965": [
+"gewinde"
+],
+"din 127": [
+"federring"
+],
+"din 6797": [
+"zahnscheibe"
+],
+"din 7980": [
+"federring"
+],
+"iso 15065": [
+"senkung"
+],
+"iso 1234": [
+"splint"
+],
+"din 94": [
+"splint"
+],
+"din 2768": [
+"iso 2768",
+"allgemeintoleranz"
+],
+"bergsträsser": [
+"spannungskorrekturfaktor"
+],
+"goodman": [
+"dauerfestigkeit",
+"hubspannung"
+],
+"oring": [
+"o-ring",
+"o-ring-nut"
+],
+"o ring": [
+"o-ring",
+"o-ring-nut"
+],
+"ptfe": [
+"dichtung"
+],
+"nbr": [
+"elastomer",
+"dichtung"
+],
+"fkm": [
+"elastomer",
+"dichtung"
+],
+"viton": [
+"fkm",
+"elastomer"
+],
+"epdm": [
+"elastomer"
+],
+"elastomer": [
+"dichtung"
+],
+"shore a": [
+"elastomer",
+"tpu"
+],
+"dc01": [
+"stahl",
+"blech"
+],
+"5754": [
+"aluminium",
+"almg3"
+],
+"6061": [
+"aluminium",
+"alu",
+"almg1sicu"
+],
+"6061-t6": [
+"6061",
+"aluminium",
+"t6"
+],
+"warping": [
+"verzug",
+"schwindungsspannungen"
+],
+"mig": [
+"mig-schweißen",
+"schweißen"
+],
+"mag": [
+"mag-schweißen",
+"schweißen"
+],
+"cnc": [
+"zerspanung",
+"fräsen"
+],
+"radius": [
+"verrundet",
+"innenradius"
+],
+"fdm": [
+"fdm-druck",
+"fff"
+],
+"fff": [
+"fdm",
+"fff-druck"
+],
+"filament": [
+"fdm",
+"3d-druck"
+],
+"perimeter": [
+"wandstärke"
+],
+"infill": [
+"vollmaterial",
+"perimeter",
+"füllung"
+],
+"print-in-place": [
+"beweglich",
+"spalt"
+],
+"sla": [
+"photopolymer",
+"3d-druck"
+],
+"resin": [
+"photopolymer",
+"sla"
+],
+"msla": [
+"sla",
+"photopolymer"
+],
+"sls": [
+"lasersintern",
+"3d-druck"
+],
+"mjf": [
+"sls",
+"3d-druck"
+],
+"gjl": [
+"en-gjl-250",
+"grauguss",
+"gusseisen"
+],
+"gg-25": [
+"grauguss",
+"en-gjl-250"
+],
+"s235jr": [
+"baustahl",
+"1.0038"
+],
+"st37": [
+"s235",
+"baustahl"
+],
+"st 37": [
+"st37",
+"s235",
+"baustahl"
+],
+"st52": [
+"s355",
+"baustahl"
+],
+"1.0038": [
+"s235jr",
+"baustahl"
+],
+"1.0577": [
+"s355j2",
+"baustahl"
+],
+"c45": [
+"1.0503",
+"vergütungsstahl"
+],
+"c45e": [
+"c45",
+"vergütungsstahl",
+"1.0503"
+],
+"1045": [
+"c45",
+"1.0503",
+"vergütungsstahl"
+],
+"1.0503": [
+"c45"
+],
+"ck45": [
+"c45",
+"vergütungsstahl"
+],
+"e295": [
+"stahl"
+],
+"42crmo4": [
+"1.7225",
+"vergütungsstahl"
+],
+"4140": [
+"42crmo4",
+"1.7225",
+"vergütungsstahl"
+],
+"scm440": [
+"42crmo4",
+"1.7225"
+],
+"1.7225": [
+"42crmo4"
+],
+"16mncr5": [
+"1.7131",
+"einsatzstahl"
+],
+"11smnpb30": [
+"automatenstahl",
+"1.0718"
+],
+"12l14": [
+"11smnpb30",
+"automatenstahl"
+],
+"inox": [
+"edelstahl",
+"nichtrostend",
+"rostfrei"
+],
+"rostfrei": [
+"edelstahl",
+"nichtrostend"
+],
+"edelstahl": [
+"nichtrostend",
+"rostfrei"
+],
+"304": [
+"1.4301",
+"aisi 304",
+"edelstahl"
+],
+"aisi 304": [
+"1.4301",
+"edelstahl"
+],
+"18/8": [
+"1.4301",
+"aisi 304",
+"edelstahl"
+],
+"1.4301": [
+"x5crni18-10",
+"v2a"
+],
+"x5crni18-10": [
+"1.4301"
+],
+"v2a": [
+"1.4301",
+"edelstahl"
+],
+"303": [
+"1.4305",
+"aisi 303",
+"edelstahl"
+],
+"aisi 303": [
+"1.4305",
+"edelstahl"
+],
+"1.4305": [
+"aisi 303"
+],
+"316": [
+"1.4404",
+"aisi 316l",
+"v4a"
+],
+"316l": [
+"1.4404",
+"aisi 316l",
+"v4a"
+],
+"1.4404": [
+"aisi 316l",
+"v4a"
+],
+"v4a": [
+"1.4404",
+"1.4571"
+],
+"316ti": [
+"1.4571",
+"aisi 316ti",
+"v4a"
+],
+"1.4571": [
+"aisi 316ti",
+"v4a"
+],
+"duplex": [
+"edelstahl"
+],
+"alu": [
+"aluminium"
+],
+"6082": [
+"en aw-6082",
+"alsi1mgmn",
+"aluminium"
+],
+"6082-t6": [
+"en aw-6082",
+"aluminium",
+"t6"
+],
+"6060": [
+"en aw-6060",
+"almgsi0,5",
+"strangpressprofile"
+],
+"6063": [
+"en aw-6060",
+"almgsi0,5",
+"strangpressprofile"
+],
+"7075": [
+"en aw-7075",
+"alzn5,5mgcu",
+"aluminium"
+],
+"7075-t6": [
+"en aw-7075",
+"aluminium",
+"t6"
+],
+"5083": [
+"en aw-5083",
+"almg4,5mn0,7",
+"aluminium"
+],
+"5052": [
+"almg",
+"aluminium",
+"en aw"
+],
+"2007": [
+"en aw-2007",
+"alcumgpb",
+"aluminium"
+],
+"2024": [
+"alcumg",
+"aluminium"
+],
+"almg3": [
+"aluminium"
+],
+"almgsi": [
+"aluminium"
+],
+"alsi10mg": [
+"aluminiumguss",
+"aluguss"
+],
+"en-aw": [
+"en aw",
+"aluminium"
+],
+"t6": [
+"warmausgehärtet",
+"aluminium"
+],
+"h111": [
+"naturharte",
+"aluminium"
+],
+"cuzn39pb3": [
+"messing",
+"zerspanungsmessing"
+],
+"cw614n": [
+"cuzn39pb3",
+"messing"
+],
+"ms58": [
+"cuzn39pb3",
+"messing"
+],
+"messing": [
+"cuzn39pb3"
+],
+"bronze": [
+"zinnbronze",
+"cusn8"
+],
+"cusn8": [
+"zinnbronze",
+"cw453k"
+],
+"rotguss": [
+"bronze"
+],
+"cu-etp": [
+"kupfer",
+"cw004a"
+],
+"ti6al4v": [
+"ti-6al-4v",
+"titan"
+],
+"ti-6al-4v": [
+"titan",
+"grade 5"
+],
+"titan": [
+"ti-6al-4v"
+],
+"zamak": [
+"zinkdruckguss",
+"druckguss"
+],
+"inconel": [
+"nickelbasis",
+"nicr20"
+],
+"pla": [
+"polylactid",
+"fdm"
+],
+"petg": [
+"fdm",
+"3d-druck"
+],
+"abs": [
+"acrylnitril-butadien-styrol",
+"fdm"
+],
+"asa": [
+"acrylnitril-styrol-acrylat",
+"witterungsbestaendige"
+],
+"tpu": [
+"thermoplastisches polyurethan",
+"flexiblen"
+],
+"tpu 95a": [
+"shore",
+"flexiblen"
+],
+"pa": [
+"pa6",
+"polyamid",
+"pa12"
+],
+"pa6": [
+"polyamid 6",
+"nylon 6"
+],
+"pa12": [
+"polyamid 12",
+"sls"
+],
+"pa 2200": [
+"pa12",
+"sls"
+],
+"pa6-gf30": [
+"glasfaser",
+"polyamid 6 gf30"
+],
+"pa-cf": [
+"carbonfaser",
+"fdm"
+],
+"petg-cf": [
+"carbonfaser",
+"fdm"
+],
+"pom": [
+"pom-c",
+"polyoxymethylen",
+"polyacetal"
+],
+"pom-c": [
+"polyacetal",
+"polyoxymethylen"
+],
+"acetal": [
+"polyacetal",
+"pom-c",
+"polyoxymethylen"
+],
+"delrin": [
+"pom-c",
+"polyacetal",
+"polyoxymethylen"
+],
+"polyacetal": [
+"pom-c"
+],
+"pc": [
+"polycarbonat"
+],
+"makrolon": [
+"polycarbonat",
+"pc"
+],
+"lexan": [
+"polycarbonat"
+],
+"pc/abs": [
+"bayblend"
+],
+"pp": [
+"polypropylen"
+],
+"teflon": [
+"ptfe",
+"dichtung"
+],
+"polymer": [
+"kunststoff",
+"kunststoffe"
+],
+"hdt": [
+"waermeformbestaendigkeit"
+],
+"verschraubung": [
+"schraubverbindung"
+],
+"dübel": [
+"gewindeeinsatz",
+"einsatz",
+"gewindeeinsätze"
+],
+"spreizdübel": [
+"spannstift",
+"spannhülse",
+"kerbstift"
+],
+"kerbstift": [
+"iso 8740",
+"stift"
+],
+"stiftschraube": [
+"einschraubende"
+],
+"madenschraube": [
+"stift",
+"gewinde",
+"schraube"
+],
+"maden schraube": [
+"stift",
+"gewinde"
+],
+"blechschraube": [
+"gewindefurchende",
+"din 7500"
+],
+"spaxschraube": [
+"gewindefurchende",
+"direktverschraubung"
+],
+"holzschraube": [
+"gewindefurchende",
+"direktverschraubung"
+],
+"kegelsenkung": [
+"senkung",
+"senken"
+],
+"unterlegscheibe": [
+"scheibe",
+"iso 7089"
+],
+"beilagscheibe": [
+"unterlegscheibe",
+"scheibe",
+"passscheibe"
+],
+"u-scheibe": [
+"unterlegscheibe",
+"scheibe"
+],
+"scheibe": [
+"unterlegscheibe"
+],
+"mutter": [
+"sechskantmutter"
+],
+"sicherungsmutter": [
+"mutter",
+"schraubensicherung"
+],
+"selbstsichernde mutter": [
+"mutter",
+"schraubensicherung",
+"sicherung"
+],
+"schraubensicherung": [
+"losdrehsicherung",
+"loctite"
+],
+"drehmoment": [
+"anziehdrehmoment"
+],
+"anzugsmoment": [
+"anziehdrehmoment",
+"drehmoment"
+],
+"anzugsdrehmoment": [
+"anziehdrehmoment",
+"drehmoment"
+],
+"anzugsmomente": [
+"anziehdrehmoment",
+"drehmoment"
+],
+"bohrerdurchmesser": [
+"kernlochbohrer",
+"spiralbohrer"
+],
+"sackloch": [
+"gewindeauslauf"
+],
+"freiraum": [
+"werkzeugfreiraum"
+],
+"flachsenkung": [
+"senkung"
+],
+"lagersitz": [
+"wälzlagersitz"
+],
+"wellenmutter": [
+"nabenmutter"
+],
+"nutmutter": [
+"wellenmutter",
+"präzisionsmutter"
+],
+"kugellager": [
+"rillenkugellager",
+"wälzlager"
+],
+"rillenkugellager": [
+"din 625"
+],
+"wellendichtring": [
+"radialwellendichtring",
+"rwdr"
+],
+"wellenabsatz": [
+"übergangsradius"
+],
+"übergangsradius": [
+"wellenabsatz"
+],
+"pressverband": [
+"übermaß",
+"fugendruck"
+],
+"schrumpfsitz": [
+"aufschrumpfen",
+"pressverband"
+],
+"übermaß": [
+"presspassung"
+],
+"rautiefe": [
+"rz"
+],
+"rauheit": [
+"rauwert",
+"mittenrauwert"
+],
+"abkanten": [
+"biegen",
+"biegekante",
+"freibiegen"
+],
+"kanten": [
+"biegen",
+"biegekante"
+],
+"verzinken": [
+"galvanisch"
+],
+"brünieren": [
+"bruenieren"
+],
+"beschichtung": [
+"schicht",
+"oberflächenbehandlung"
+],
+"lackieren": [
+"schicht"
+],
+"pulverbeschichten": [
+"schicht",
+"oberflächenbehandlung"
+],
+"löten": [
+"loeten"
+],
+"fräsen": [
+"cnc-fräsen"
+],
+"drehen": [
+"cnc-drehen"
+],
+"schleifen": [
+"rundschleifen"
+],
+"spanen": [
+"zerspanung",
+"zerspanen"
+],
+"tasche": [
+"frästasche"
+],
+"fase": [
+"einführfase"
+],
+"rundung": [
+"radius",
+"verrundung"
+],
+"verrundung": [
+"radius"
+],
+"wellennut": [
+"passfedernut"
+],
+"gummiring": [
+"o-ring",
+"dichtung",
+"elastomer"
+],
+"spannscheibe": [
+"federscheibe",
+"tellerfeder"
+],
+"tellerfeder": [
+"din 2093"
+],
+"druckfeder": [
+"schraubenfeder"
+],
+"zugfeder": [
+"federöse"
+],
+"drehfeder": [
+"schenkelfeder"
+],
+"schenkelfeder": [
+"drehfeder"
+],
+"klavierdraht": [
+"federstahldraht",
+"patentiert",
+"federdraht"
+],
+"niro": [
+"edelstahl",
+"nichtrostend",
+"rostfrei"
+],
+"automatenstahl": [
+"zerspanung"
+],
+"baustahl": [
+"s235jr"
+],
+"vergütungsstahl": [
+"42crmo4"
+],
+"einsatzstahl": [
+"16mncr5"
+],
+"grauguss": [
+"en-gjl-250"
+],
+"gusseisen": [
+"grauguss"
+],
+"alu guss": [
+"aluminiumguss",
+"aluguss"
+],
+"aluguss": [
+"aluminiumguss"
+],
+"kupfer": [
+"cu-etp"
+],
+"3d-druck": [
+"fdm-druck"
+],
+"fdm druck": [
+"fdm-druck",
+"fdm",
+"3d-druck"
+],
+"druckbarkeit": [
+"überhang",
+"3d-druck"
+],
+"druckguss": [
+"zinkdruckguss"
+],
+"lunker": [
+"schwindungsspannungen"
+],
+"rippe": [
+"versteifungsrippe"
+],
+"scharnier": [
+"gelenk"
+],
+"gelenk": [
+"bolzen"
+],
+"lager": [
+"wälzlager"
+],
+"dichtung": [
+"abdichtung"
+],
+"ausknicken": [
+"knickfederweg"
+],
+"durchbiegung": [
+"biegelinie"
+],
+"streckgrenze": [
+"dehngrenze"
+],
+"zugfestigkeit": [
+"rm"
+],
+"flächenpressung": [
+"lochleibungspressung"
+],
+"scherspannung": [
+"schubspannung"
+],
+"schubspannung": [
+"scherspannung"
+],
+"wärmedehnung": [
+"ausdehnungskoeffizient"
+],
+"kontaktkorrosion": [
+"bimetall"
+],
+"losdrehsicherung": [
+"schraubensicherung"
+],
+"eurocode": [
+"en 1993",
+"stahlbau"
+],
+"mindestscherkraft": [
+"scherkraft"
+]
+}
+}

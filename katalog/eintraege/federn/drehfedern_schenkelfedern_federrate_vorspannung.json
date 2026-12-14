@@ -3,26 +3,6 @@
   "aussage": "Zylindrische Drehfedern (Schenkelfedern) nach DIN EN 13906-3 speichern Rotationsenergie durch Biegebeanspruchung des Federdrahts und weisen bei zylindrischem Federkörper eine lineare Momentfederrate R_M = M / α = (M_2 - M_1) / (α_2 - α_1) = (d^4 · E) / (3667 · D · n) in Nmm/° auf (Federarbeit W = 0,5 · M · α; Federkraft am Hebelarm R_H: F = M / R_H; Biegespannung σ = 32 · M / (π · d^3)). Anders als Zugfedern besitzen Schenkelfedern herstellungsbedingt keine innere Windungsvorspannung; eine Betriebsvorspannung (Vorspannwinkel α_1, Vorspannmoment M_1) wird erst durch die Einbaulage erzeugt, wobei die Windungen entweder ausreichenden Abstand halten oder sich ohne Vorspannung berühren, um Reibung (Hystereseverlust) zu vermeiden. Die Belastung darf grundsätzlich nur im Wickelsinn erfolgen (aufbiegende Belastung entgegen dem Wickelsinn verkürzt die Lebensdauer erheblich), da sich dabei der Innendurchmesser auf D_in = D · n / (n + α / 360) - d verengt und die Körperlänge L_k = (n + 1,5) · d auf L_kn = (n + 1,5 + α / 360) · d anwächst. Für den Führungsdorn empfiehlt Febrotec 10 % Spiel zur gespannten Feder. Statisch gilt σ_zul = 0,7 · R_m mit dem Spannungskorrekturfaktor q = (D/d + 0,07) / (D/d - 0,75) für dynamische Beanspruchung (Dauerfestigkeitsnachweis nach EN 13906-3 bis 10^7 Lastwechsel); für hohe dynamische Lebensdauer empfehlen Gutekunst und S & P Federnwerk eine Auslastung von 70–80 % der zulässigen Spannung, Febrotec eine Reduktion des statischen Katalogdrehmoments um ca. 40 %.",
   "werte": [
     {
-      "name": "Nennerfaktor in der Momentfederrate-Formel R_M = (d^4 · E) / (3667 · D · n)",
-      "wert": 3667,
-      "einheit": ""
-    },
-    {
-      "name": "Zählerfaktor in der Biegespannungsformel σ = 32 · M / (π · d^3)",
-      "wert": 32,
-      "einheit": ""
-    },
-    {
-      "name": "Zählerkonstante des Spannungskorrekturfaktors q = (D/d + 0,07) / (D/d - 0,75)",
-      "wert": 0.07,
-      "einheit": ""
-    },
-    {
-      "name": "Nennerkonstante des Spannungskorrekturfaktors q = (D/d + 0,07) / (D/d - 0,75)",
-      "wert": 0.75,
-      "einheit": ""
-    },
-    {
       "name": "Faktor zulässige statische Biegespannung σ_zul / R_m",
       "wert": 0.7,
       "einheit": ""
@@ -43,16 +23,6 @@
       "einheit": "%"
     },
     {
-      "name": "Körperlängen-Zuschlag auf Drahtdurchmesser L_k = (n + 1,5) · d",
-      "wert": 1.5,
-      "einheit": ""
-    },
-    {
-      "name": "Vollwinkel-Bezug der Windungszahländerung α / 360",
-      "wert": 360,
-      "einheit": "°"
-    },
-    {
       "name": "Bogenmaß-Umrechnungsfaktor für den Schenkel-Federweg s_n = α_n · R_H / 57,3",
       "wert": 57.3,
       "einheit": "°/rad"
@@ -61,6 +31,31 @@
       "name": "Grenzlastspielzahl für Dauerfestigkeitsnachweis nach EN 13906-3",
       "wert": "10^7",
       "einheit": "Lastwechsel"
+    },
+    {
+      "name": "Formel Momentfederrate R_M zylindrische Drehfeder (DIN EN 13906-3)",
+      "wert": "R_M = M / α = (M_2 - M_1) / (α_2 - α_1) = (d^4 · E) / (3667 · D · n)",
+      "einheit": "Nmm/°"
+    },
+    {
+      "name": "Formel Biegespannung σ Drehfeder",
+      "wert": "σ = 32 · M / (π · d^3)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Spannungskorrekturfaktor q Drehfeder",
+      "wert": "q = (D/d + 0,07) / (D/d - 0,75)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Innendurchmesser D_in der gespannten Drehfeder",
+      "wert": "D_in = D · n / (n + α / 360) - d",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Körperlänge L_kn der gespannten Drehfeder",
+      "wert": "L_kn = (n + 1,5 + α / 360) · d",
+      "einheit": "mm"
     }
   ],
   "geltungsbereich": {

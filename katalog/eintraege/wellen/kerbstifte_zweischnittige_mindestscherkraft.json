@@ -1,0 +1,149 @@
+{
+  "id": "kerbstifte_zweischnittige_mindestscherkraft",
+  "aussage": "Kerbstifte aus Stahl nach DIN EN ISO 8740 (Zylinderkerbstifte mit Fase, ersetzt DIN 1473), ISO 8741 (Steckkerbstifte, ersetzt DIN 1474), ISO 8742 (Knebelkerbstifte mit kurzen Kerben, ersetzt DIN 1475), ISO 8744 (Kegelkerbstifte, ersetzt DIN 1471) und ISO 8745 (Passkerbstifte, ersetzt DIN 1472) weisen je Nenndurchmesser d₁ im Bereich d₁ = 1,5 bis 12 mm identische genormte zweischnittige Mindest-Abscherkräfte bis zum Bruch (in kN) auf: Nach ISO betragen diese für Stahlstifte 1,6 kN (d = 1,5 mm), 2,84 kN (d = 2 mm), 4,4 kN (d = 2,5 mm), 6,4 kN (d = 3 mm), 11,3 kN (d = 4 mm), 17,6 kN (d = 5 mm), 25,4 kN (d = 6 mm), 45,2 kN (d = 8 mm), 70,4 kN (d = 10 mm) und 101,8 kN (d = 12 mm). Die älteren DIN-Normen (DIN 1471–1475) legten ab d = 2,5 mm teils etwas niedrigere Werte fest (1,6; 2,85; 4,25; 6,15; 10,6; 16,5; 22,8; 40,5; 63,2 und 91 kN sowie für DIN 1471/1473 bis d = 25 mm zusätzlich 124 kN bei d = 14 mm, 156,8 kN bei d = 16 mm, 236,5 kN bei d = 20 mm und 370,1 kN bei d = 25 mm).",
+  "werte": [
+    {
+      "name": "Kerbstifte Stahl ISO 8740/8741/8742/8744/8745 zweischnittige Mindestscherkraft Bereich d = 1,5..12 mm",
+      "bereich": [1.6, 101.8],
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 1,5 mm: zweischnittige Mindestscherkraft",
+      "wert": 1.6,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 2 mm: zweischnittige Mindestscherkraft",
+      "wert": 2.84,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 2,5 mm: zweischnittige Mindestscherkraft",
+      "wert": 4.4,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 3 mm: zweischnittige Mindestscherkraft",
+      "wert": 6.4,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 4 mm: zweischnittige Mindestscherkraft",
+      "wert": 11.3,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 5 mm: zweischnittige Mindestscherkraft",
+      "wert": 17.6,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 6 mm: zweischnittige Mindestscherkraft",
+      "wert": 25.4,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 8 mm: zweischnittige Mindestscherkraft",
+      "wert": 45.2,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 10 mm: zweischnittige Mindestscherkraft",
+      "wert": 70.4,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift ISO d = 12 mm: zweischnittige Mindestscherkraft",
+      "wert": 101.8,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstifte DIN 1471/1473 ältere zweischnittige Mindestscherkraft Bereich d = 1,5..12 mm",
+      "bereich": [1.6, 91],
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift DIN 1471/1473 d = 16 mm: zweischnittige Mindestscherkraft",
+      "wert": 156.8,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift DIN 1471/1473 d = 20 mm: zweischnittige Mindestscherkraft",
+      "wert": 236.5,
+      "einheit": "kN"
+    },
+    {
+      "name": "Kerbstift DIN 1471/1473 d = 25 mm: zweischnittige Mindestscherkraft",
+      "wert": 370.1,
+      "einheit": "kN"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl"
+    ],
+    "verfahren": [
+      "Stiftverbindung",
+      "Scherprüfung"
+    ],
+    "feature": [
+      "Kerbstift",
+      "Kegelkerbstift",
+      "Zylinderkerbstift",
+      "Passkerbstift",
+      "Stiftverbindung"
+    ],
+    "groesse": [
+      "1,5 mm",
+      "2 mm",
+      "2,5 mm",
+      "3 mm",
+      "4 mm",
+      "5 mm",
+      "6 mm",
+      "8 mm",
+      "10 mm",
+      "12 mm",
+      "14 mm",
+      "16 mm",
+      "20 mm",
+      "25 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Reyher Technische Informationen, S. 117–118 (Maße für Stifte: Kerbstifte ISO 8744/DIN 1471, ISO 8740/DIN 1473, ISO 8741/DIN 1474, ISO 8745/DIN 1472, ISO 8742/DIN 1475)",
+      "zitat": "zweischnittige Mindestkraft in kN",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://fullerfasteners.com/tech/din-1471-specifications-grooved-pins-full-length-taper-grooved/",
+      "stelle": "DIN 1471 Specifications – Grooved pins – Full Length Taper Grooved (Minimum Double Shear, kN, d = 1,5..25 mm)",
+      "zitat": "DIN 1471 Specifications – Grooved pins – Full Length Taper Grooved",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://fullerfasteners.com/tech/din-1473-specifications-grooved-pins-full-length-parallel-grooved-with-chamfer/",
+      "stelle": "DIN 1473 Specifications – Grooved pins – Full-length parallel grooved with chamfer (Minimum Double Shear, kN, d = 0,8..25 mm)",
+      "zitat": "Grooved pins – Full-length parallel grooved with chamfer",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Kerbstifte werden durch eingepresste Längskerben mit aufgeworfenen Wulsten (d₂ > d₁) kraft- und formschlüssig in ungehärteten bzw. gebohrten Passbohrungen verankert. Da die Kerben und deren unterschiedliche Länge (durchgehend bei ISO 8740/8744 vs. Teilbereich bei ISO 8741/8742/8745) den Querschnitt lokal verformen, normieren die Produktnormen die zweischnittige Mindestbruchkraft direkt je Durchmesser in kN. Bei identischem Nenndurchmesser liegt die zweischnittige Mindestscherkraft von ISO-Kerbstiften aus Stahl (z. B. 25,4 kN bei d = 6 mm, 70,4 kN bei d = 10 mm) in derselben Größenordnung wie bei schweren geschlitzten Spannstiften nach ISO 8752 (26,04 kN bzw. 70,16 kN).",
+  "ausnahmen": "Die Werte gelten ausschließlich für unlegierte Stahl-Kerbstifte im zweischnittigen Scherversuch bis zum Bruch (ohne Betriebssicherheitsbeiwert); für die Auslegung auf Betriebs- oder Stoßlasten ist ein angemessener Sicherheitsfaktor sowie die Lochleibungsfestigkeit der gefügten Teile zu berücksichtigen, und bei einschnittiger Belastung halbiert sich die übertragbare Scherkraft näherungsweise. Für Kerbstifte aus nichtrostendem Stahl (A1/A2/A4) oder Nichteisenmetallen gelten geringere Werte. Abweichung zwischen ISO und früherer DIN: Reyher weist für alle fünf Kerbstiftnormen (ISO 8740–8745) die höheren ISO-Werte (z. B. d = 12 mm: 101,8 kN) neben den älteren DIN-Werten (91 kN) aus; Fuller Fasteners führt auf den DIN-1471/1473-Datenblättern noch die älteren DIN-Werte sowie zusätzliche Durchmesser außerhalb d = 1,5..12 mm (DIN 1473 ab d = 0,8 mm: 0,45 kN bis d = 25 mm: 370,1 kN).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "spannstifte_zweischnittige_mindestscherkraft"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2338_zylinderstifte_ungehaertet_abmessungen"
+    }
+  ]
+}

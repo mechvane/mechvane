@@ -1,0 +1,202 @@
+{
+  "id": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_en10270_2_3",
+  "aussage": "Bei statisch oder quasistatisch belasteten kaltgeformten Schraubenfedern aus ölschlussvergütetem Federstahldraht nach EN 10270-2 (z. B. FD, TD, VDC, VDSiCr) sowie aus nichtrostendem Federstahldraht nach EN 10270-3 (z. B. 1.4310, 1.4568, 1.4401, 1.4571) gelten in der Standardauslegung nach DIN EN 13906-1 / Gutekunst dieselben auf die drahtdurchmesserabhängige Mindestzugfestigkeit R_m bezogenen Grenzwerte wie bei EN 10270-1: Für Schraubendruckfedern im Betrieb τ_zul = 0,5 · R_m und bei Belastung bis auf Blocklänge τ_czul = 0,56 · R_m (jeweils mit der unkorrigierten Nenn-Torsionsschubspannung τ = 8 · D · F / (π · d³)); für Schraubenzugfedern τ_zul = 0,45 · R_m (mit Praxisempfehlung, nur 80 % des maximalen Federwegs s_n auszunutzen). Der werkstoffspezifische Unterschied zwischen EN 10270-2 und EN 10270-3 liegt damit in der jeweiligen Mindestzugfestigkeit R_m(d) und dem Schubmodul G: Nach Gutekunst-Datenblättern liegt R_m über d = 0,07 bis 19,00 mm bei EN 10270-2 VDC bei 1288 bis 2262 N/mm² (bei d = 1,00 mm: 1800 N/mm² -> τ_zul = 900 N/mm², τ_czul = 1008 N/mm²), bei hochfestem EN 10270-2 VDSiCr bei 1534 bis 2629 N/mm² (bei d = 1,00 mm: 2110 N/mm² -> τ_zul = 1055 N/mm², τ_czul = 1181,6 N/mm²), bei EN 10270-3 1.4310 bei 1088 bis 2548 N/mm² (bei d = 1,00 mm: 1855 N/mm² -> τ_zul = 927,5 N/mm², τ_czul = 1038,8 N/mm²) und bei ausscheidungshärtendem EN 10270-3 1.4568 bei 1253 bis 2713 N/mm² (bei d = 1,00 mm: 2020 N/mm² -> τ_zul = 1010 N/mm², τ_czul = 1131,2 N/mm²). Bei d = 3,0 mm nennt Hennlich für EN 10270-3 Werte von R_m = 1600 N/mm² (τ_k,zul = 900 N/mm²) für 1.4310, 1770 N/mm² (τ_k,zul = 970 N/mm²) für 1.4568 und 1900 N/mm² (τ_k,zul = 1030 N/mm²) für 1.4568RS.",
+  "werte": [
+    {
+      "name": "Formel zulässige Torsionsschubspannung Druckfeder im Betrieb statisch τ_zul",
+      "wert": "0,5 · Rm",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel zulässige Torsionsschubspannung Druckfeder bei Blocklänge τ_czul",
+      "wert": "0,56 · Rm",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel zulässige Torsionsschubspannung Zugfeder statisch τ_zul",
+      "wert": "0,45 · Rm",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Verhältnis τ_zul / Rm für Druckfedern im Betrieb statisch (Gutekunst)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Verhältnis τ_czul / Rm für Druckfedern bei Blocklänge (Gutekunst / Hennlich)",
+      "wert": 0.56,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert zulässige Schubspannung Druckfeder statisch (% von Rm, PYT Parts)",
+      "wert": 50,
+      "einheit": "%"
+    },
+    {
+      "name": "Verhältnis τ_zul / Rm für Zugfedern statisch (Gutekunst)",
+      "wert": 0.45,
+      "einheit": ""
+    },
+    {
+      "name": "Mindestzugfestigkeit Rm EN 10270-2 VDC über d = 0,07..19,00 mm (Gutekunst)",
+      "bereich": [1288, 2262],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit Rm EN 10270-2 VDC bei d = 1,00 mm (Gutekunst)",
+      "wert": 1800,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit Rm EN 10270-2 VDSiCr über d = 0,07..19,00 mm (Gutekunst)",
+      "bereich": [1534, 2629],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit Rm EN 10270-2 VDSiCr bei d = 1,00 mm (Gutekunst)",
+      "wert": 2110,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit Rm EN 10270-3 1.4310 über d = 0,07..19,00 mm (Gutekunst)",
+      "bereich": [1088, 2548],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit Rm EN 10270-3 1.4310 bei d = 1,00 mm (Gutekunst)",
+      "wert": 1855,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit Rm EN 10270-3 1.4568 über d = 0,07..19,00 mm (Gutekunst)",
+      "bereich": [1253, 2713],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit Rm EN 10270-3 1.4568 bei d = 1,00 mm (Gutekunst)",
+      "wert": 2020,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige korrigierte Schubspannung τ_k,zul bei d = 3,0 mm für EN 10270-3 1.4310 (Rm = 1600 N/mm², Hennlich)",
+      "wert": 900,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige korrigierte Schubspannung τ_k,zul bei d = 3,0 mm für EN 10270-3 1.4568 (Rm = 1770 N/mm², Hennlich)",
+      "wert": 970,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige korrigierte Schubspannung τ_k,zul bei d = 3,0 mm für EN 10270-3 1.4568RS (Rm = 1900 N/mm², Hennlich)",
+      "wert": 1030,
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "EN 10270-2",
+      "EN 10270-3",
+      "VDC",
+      "VDSiCr",
+      "1.4310",
+      "1.4568",
+      "1.4401",
+      "1.4571"
+    ],
+    "verfahren": [
+      "Kaltumformen",
+      "Ölschlussvergüten",
+      "Ausscheidungshärten",
+      "Federauslegung"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Zugfeder",
+      "Schraubenfeder",
+      "Torsionsschubspannung"
+    ],
+    "groesse": [
+      "0,07 mm",
+      "1,00 mm",
+      "3,0 mm",
+      "19,00 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://blog.federnshop.com/zugfestigkeit-federwerkstoffe/",
+      "stelle": "Gutekunst Federn Blog – Zugfestigkeit Federwerkstoffe (Faktoren τzul / τczul für EN 10270-2 und EN 10270-3)",
+      "zitat": "Dabei beträgt die zulässige Schubspannung je nach Federntyp: Druckfedern » Ʈzul = 0,5 · Rm » bzw. bei Belastung auf Block Ʈczul=0,56 · Rm Zugfedern » Ʈzul = 0,45 · Rm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.3.2 Ventilfederdraht EN 10270-2, Kap. 1.3.3 Nichtrostender Federstahl & Kap. 1.4.2 Festigkeitsnachweis",
+      "zitat": "Hergestellt wird der Draht durch Ziehen und nachfolgendem Ölschlusshärten, um eine hohe Festigkeit zu erreichen.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://blog.federnshop.com/wp-content/uploads/Gutekunst_Zugfestigkeit_EN10270-2VDC.pdf",
+      "stelle": "Gutekunst Datenblatt Zugfestigkeit EN 10270-2-VDC (d = 0,07..19,00 mm)",
+      "zitat": "Zugfestigkeit von Federstahldraht nach DIN EN 10270-2-VDC in Abhängigkeit vom Durchmesser",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://blog.federnshop.com/wp-content/uploads/Gutekunst_Zugfestigkeit_EN10270-2VDSiCr.pdf",
+      "stelle": "Gutekunst Datenblatt Zugfestigkeit EN 10270-2-VDSiCr (d = 0,07..19,00 mm)",
+      "zitat": "Zugfestigkeit von Federstahldraht nach DIN EN 10270-2-VDSiCr in Abhängigkeit vom Durchmesser",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://blog.federnshop.com/wp-content/uploads/Gutekunst_Zugfestigkeit_EN10270-3-1.4310.pdf",
+      "stelle": "Gutekunst Datenblatt Zugfestigkeit EN 10270-3-1.4310 (d = 0,07..19,00 mm)",
+      "zitat": "Zugfestigkeit von Federstahldraht nach DIN EN 10270-3-1.4310 in Abhängigkeit vom Durchmesser",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://blog.federnshop.com/wp-content/uploads/Gutekunst_Zugfestigkeit_EN10270-3-1.4568.pdf",
+      "stelle": "Gutekunst Datenblatt Zugfestigkeit EN 10270-3-1.4568 (d = 0,07..19,00 mm)",
+      "zitat": "Zugfestigkeit von Federstahldraht nach DIN EN 10270-3-1.4568 in Abhängigkeit vom Durchmesser",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://pytparts.de/blog/druckfeder-berechnen",
+      "stelle": "PYT Parts – Druckfeder berechnen nach DIN EN 13906-1, Abschnitt Wie hoch darf die Spannung sein?",
+      "zitat": "Bei statischer oder selten wechselnder Belastung gilt als Richtwert für kaltgeformte Federn eine zulässige Spannung von etwa 50 % der Mindestzugfestigkeit des Drahts, gerechnet bei Blocklänge.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.hennlich.at/fileadmin/user_upload/HAT/Produktkategorien/Federn_Maschinenelemente/Federn/Federnkatalog.pdf",
+      "stelle": "Hennlich Federnkatalog, Werkstofftabelle S. 7, Abb. 1 S. 9 (τ = 0,56·Rm) und Vergleich V2A/EN 10270-3 bei d = 3,0 mm S. 11",
+      "zitat": "Die Werte beziehen sich auf eine Drahtstärke von 3,0 mm.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.metalleschmidt.de/de/draht/nichtrostender-federstahldraht/",
+      "stelle": "Metalle Schmidt – Nichtrostender Federstahldraht (Zugfestigkeit EN-ISO 6931-1 / EN 10270-3 für 1.4310, 1.4401, 1.4568)",
+      "zitat": "Die Oberfläche des Nichtrostender Federstahldraht muss, soweit praktisch möglich, frei von Riefen, Narben und anderen Oberflächenfehlern sein",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Auch bei ölschlussvergüteten Drähten nach EN 10270-2 und nichtrostenden Federstahldrähten nach EN 10270-3 wird im statischen Nachweis nach DIN EN 13906-1 auf die drahtdurchmesserabhängige Mindestzugfestigkeit R_m zurückgegriffen, weil Hersteller keine einheitlichen R_p-Garantiewerte über alle Drahtstärken angeben. Während ölschlussvergüteter SiCr-Ventilfederdraht (VDSiCr nach EN 10270-2) vor allem hohe Zugfestigkeiten und Schwingfestigkeit auch bei mittleren bis größeren Durchmessern und Temperaturen bis 160–170 °C bietet, erreicht nichtrostender 1.4310 etwas niedrigere Festigkeiten (und einen geringeren Schubmodul G ≈ 70 000–73 000 N/mm²), während ausscheidungshärtender 1.4568 nahezu das Festigkeitsniveau von VDSiCr erreicht.",
+  "ausnahmen": "Abgrenzungen und Unterschiede zwischen Quellen: (1) PYT Parts nennt pauschal rund 50 % von R_m bei Blocklänge, während Gutekunst zwischen τ_zul = 0,5 · R_m im Betrieb und τ_czul = 0,56 · R_m auf Block unterscheidet (und Hennlich in Abb. 1 exakt τ = 0,56 · R_m abbildet; auf S. 11 nennt Hennlich bei d = 3,0 mm τ_k,zul = 900 N/mm² bei R_m = 1600 N/mm² für 1.4310 als korrigierte dynamische Vergleichsgröße). (2) Bei EN 10270-3 unterscheiden sich Zugfestigkeiten nach Normreihe deutlich zwischen Standard-1.4310 (NS vs. HS bei Metalle Schmidt, bei d = 0,80–1,00 mm 1900–2190 vs. 2050–2360 MPa), molybdänhaltigem 1.4401 (niedrigere R_m: 1575–1820 MPa bei d = 0,80–1,00 mm) und ausscheidungshärtendem 1.4568. (3) Bei erhöhten Temperaturen sinkt die zulässige Beanspruchung durch Relaxation: Hennlich nennt für die Warmfestigkeitsgrenze eine maximale Belastung unter 60 % von τ_k,zul bzw. 30 % von R_m. (4) Im Gutekunst-Datenblatt für 1.4310 steht bei d = 0,70 mm der Ausreißer 1648 N/mm² (offensichtlicher Tippfehler statt ca. 1948 N/mm²).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_drahtsorte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federdraht_mindestzugfestigkeit_drahtdurchmesser_naeherungsformel"
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "id": "din472_sicherungsringe_bohrungen_nutabmessungen",
+  "aussage": "Sicherungsringe für Bohrungen nach DIN 472 (Regelausführung, Nennmaß gleich Bohrungsdurchmesser d_1 = 8 bis 300 mm bei Reyher bzw. bis 360 mm mit Zwischengrößen bei Reyher und Wegertseder sowie 8 bis 1000 mm im Gesamtkatalog von Seeger-Orbis) erfordern in der Bohrung eine rechteckige Umfangsnut, die durch den Nutdurchmesser d_2 (mit einseitiger Plustoleranz zur Sicherstellung einer radialen Vorspannung; Grenze d_2,max = d_3,min im ungespannten Zustand), die Mindest-Nutbreite m (abgestimmt auf die Ringdicke s) und die davon abhängige Nuttiefe t = (d_2 - d_1) / 2 festgelegt ist. Der Mindestabstand n der Nut zur Bohrungskante (Bundbreite) richtet sich nach den Maßtabellen (in der Regel n >= 3 · t), und die Nut darf auf der Lastseite höchstens mit r = 0,1 · s gerundet werden. Übereinstimmend nach Seeger-Orbis, Reyher und Wegertseder gelten für gängige Bohrungsdurchmesser d_1 (Angaben d_1 / d_2 / m / t in mm): 8 / 8,4 / 0,9 / 0,2; 10 / 10,4 / 1,1 / 0,2; 12 / 12,5 / 1,1 / 0,25; 15 / 15,7 / 1,1 / 0,35; 16 / 16,8 / 1,1 / 0,4; 18 / 19 / 1,1 / 0,5; 20 / 21 / 1,1 / 0,5; 22 / 23 / 1,1 / 0,5; 25 / 26,2 / 1,3 / 0,6; 28 / 29,4 / 1,3 / 0,7; 30 / 31,4 / 1,3 / 0,7; 32 / 33,7 / 1,3 / 0,85; 35 / 37 / 1,6 / 1; 40 / 42,5 / 1,85 / 1,25; 45 / 47,5 / 1,85 / 1,25; 50 / 53 / 2,15 / 1,5; 60 / 63 / 2,15 / 1,5; 70 / 73 / 2,65 / 1,5; 80 / 83,5 / 2,65 / 1,75; 90 / 93,5 / 3,15 / 1,75; 100 / 103,5 / 3,15 / 1,75.",
+  "werte": [
+    {
+      "name": "Formel Nuttiefe t für Sicherungsringnut in Bohrungen (DIN 472)",
+      "wert": "t = (d_2 - d_1) / 2",
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximaler Nutgrund-Übergangsradius auf Lastseite bezogen auf Ringdicke s (r = 0,1 · s)",
+      "wert": 0.1,
+      "einheit": "x s"
+    },
+    {
+      "name": "Bohrungsdurchmesserbereich DIN 472 (Seeger-Orbis Gesamtkatalog)",
+      "bereich": [8, 1000],
+      "einheit": "mm"
+    },
+    {
+      "name": "Bohrungsdurchmesserbereich DIN 472 Regelausführung nach Norm (Reyher)",
+      "bereich": [8, 300],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Nutdurchmesser d2",
+      "wert": 8.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Nutbreite m",
+      "wert": 0.9,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Nuttiefe t",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Nutdurchmesser d2",
+      "wert": 10.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Nuttiefe t",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Nutdurchmesser d2",
+      "wert": 12.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Nuttiefe t",
+      "wert": 0.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 15 mm: Nutdurchmesser d2",
+      "wert": 15.7,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 15 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 15 mm: Nuttiefe t",
+      "wert": 0.35,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Nutdurchmesser d2",
+      "wert": 16.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Nuttiefe t",
+      "wert": 0.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 18 mm: Nutdurchmesser d2",
+      "wert": 19,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 18 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 18 mm: Nuttiefe t",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Nutdurchmesser d2",
+      "wert": 21,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Nuttiefe t",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 22 mm: Nutdurchmesser d2",
+      "wert": 23,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 22 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 22 mm: Nuttiefe t",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Nutdurchmesser d2",
+      "wert": 26.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Nutbreite m",
+      "wert": 1.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Nuttiefe t",
+      "wert": 0.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 28 mm: Nutdurchmesser d2",
+      "wert": 29.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 28 mm: Nutbreite m",
+      "wert": 1.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 28 mm: Nuttiefe t",
+      "wert": 0.7,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 mm: Nutdurchmesser d2",
+      "wert": 31.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 mm: Nutbreite m",
+      "wert": 1.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 mm: Nuttiefe t",
+      "wert": 0.7,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 32 mm: Nutdurchmesser d2",
+      "wert": 33.7,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 32 mm: Nutbreite m",
+      "wert": 1.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 32 mm: Nuttiefe t",
+      "wert": 0.85,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 35 mm: Nutdurchmesser d2",
+      "wert": 37,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 35 mm: Nutbreite m",
+      "wert": 1.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 35 mm: Nuttiefe t",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 40 mm: Nutdurchmesser d2",
+      "wert": 42.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 40 mm: Nutbreite m",
+      "wert": 1.85,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 40 mm: Nuttiefe t",
+      "wert": 1.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 45 mm: Nutdurchmesser d2",
+      "wert": 47.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 45 mm: Nutbreite m",
+      "wert": 1.85,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 45 mm: Nuttiefe t",
+      "wert": 1.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 50 mm: Nutdurchmesser d2",
+      "wert": 53,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 50 mm: Nutbreite m",
+      "wert": 2.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 50 mm: Nuttiefe t",
+      "wert": 1.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 60 mm: Nutdurchmesser d2",
+      "wert": 63,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 60 mm: Nutbreite m",
+      "wert": 2.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 60 mm: Nuttiefe t",
+      "wert": 1.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 70 mm: Nutdurchmesser d2",
+      "wert": 73,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 70 mm: Nutbreite m",
+      "wert": 2.65,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 70 mm: Nuttiefe t",
+      "wert": 1.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 80 mm: Nutdurchmesser d2",
+      "wert": 83.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 80 mm: Nutbreite m",
+      "wert": 2.65,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 80 mm: Nuttiefe t",
+      "wert": 1.75,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 90 mm: Nutdurchmesser d2",
+      "wert": 93.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 90 mm: Nutbreite m",
+      "wert": 3.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 90 mm: Nuttiefe t",
+      "wert": 1.75,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 100 mm: Nutdurchmesser d2",
+      "wert": 103.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 100 mm: Nutbreite m",
+      "wert": 3.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 100 mm: Nuttiefe t",
+      "wert": 1.75,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Federstahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Einstechen"
+    ],
+    "feature": [
+      "Sicherungsring",
+      "Sicherungsringnut",
+      "Bohrung"
+    ],
+    "groesse": [
+      "d1 = 8..1000 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/pdf_datenblaetter/datenblatt_seeger-ringe_472.pdf",
+      "stelle": "Maßlisten J 8 – J 58, J 60 – J 150 bis J 460 – J 1000 / DIN 472 (Nutdurchmesser d2 mit Toleranz, Nutbreite m min, Nuttiefe t, Bundbreite n)",
+      "zitat": "Seeger-Ringe für Bohrungen [...] J 8 – J 58 / DIN 472",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/zertifikate/SEEGER-KATALOGUE-light-2022_11.pdf",
+      "stelle": "Abschnitt 8.1 Gestaltung der Nut (S. 128–129) und Maßliste JS 20 – JS 100 (S. 54–55)",
+      "zitat": "bei Bohrungsringen d 2 max. = d 3 min.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "S. TI-94 bis TI-97 (DIN 472 Regelausführung d1 = 8..300 mm, Zwischengrößen bis 360 mm)",
+      "zitat": "Sicherungsringe (Halteringe) [...] für Bohrungen [...] Regelausführung",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.wegertseder.com/DIN-472-Sicherungsringe-fuer-Bohrungen-Regelausfuehrung",
+      "stelle": "Technische Maße für DIN 472 Sicherungsringe für Bohrungen, Regelausführung (d1 = 8..360 mm)",
+      "zitat": "Die Bohrlochsicherungen werden auf einer Bohrungsnut angebracht. Die Sicherung muss an den Bohrlochdurchmesser angepasst werden.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Der Innensicherungsring überträgt axiale Kräfte über die umlaufende Nutwand auf die volle Nutfläche A_N im Gehäuse bzw. in der Bohrung. Da der ungespannte Außendurchmesser d_3 größer als der Nutdurchmesser d_2 ist, sitzt der Ring mit radialer Vorspannung im Nutgrund. Die Mindestnutbreite m liegt geringfügig über der Ringdicke s für klemmfreie Montage, während scharfkantige Nutflanken (r <= 0,1 · s auf der Lastseite) ein Heraushebeln des Rings verhindern und die Bundbreite n ein Ausbrechen der Bohrungskante ausschließt.",
+  "ausnahmen": "Die tabellierten Nutbreiten m gelten für die Regelausführung nach DIN 472 bei einseitiger Axialbelastung. Bei der schweren/verstärkten Ausführung (JS 20 – JS 100 bei Seeger-Orbis) bleiben d_2 und t unverändert, während Ringdicke s und Mindestnutbreite m größer sind (z. B. Bohrung 20 mm: s = 1,50 mm, m = 1,60 mm statt s = 1,00 mm, m = 1,10 mm). Bei wechselseitiger Kraftübertragung auf beide Nutwände ist m möglichst eng an die Ringdicke s anzupassen. Ohne relevante Massenkräfte in der Ringebene darf t zur Erhöhung der Nuttragfähigkeit bis zur Grenze d_2,max = d_3,min vergrößert werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din471_sicherungsringe_wellen_nutabmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 (1) New releases of tangency-labs/solidcraft since the last run (release notes go into the report).
 (2) Command difference: `list_commands` of the installed CLI against the latest stable and the latest pre-release
     (downloaded once into build/canary/<version>/, SHA256 checked by tools/sc_canary.py): new, removed and changed
-    commands, and commands that went from "planned" to available. For new ones: whether Mechvane's code mentions them.
+    commands, and commands that went from "planned" to available. For listed commands: whether mechvane/ or plugins/ mentions them.
 (3) Watched upstream issues (tools/upstream_watched.json): reports the ones that are closed, with the place in the
     repository to update.
 
@@ -76,13 +76,90 @@ def diff_commands(old: dict[str, dict], new: dict[str, dict]) -> dict:
             "changed": changed, "ready": ready}
 
 
+CODE_GLOBS = (
+    "mechvane/**/*.py",
+    "mechvane/**/*.js",
+    "plugins/**/*.rs",
+    "plugins/**/*.py",
+    "plugins/**/plugin.json",
+)
+_SKIP_PARTS = frozenset(("target", "__pycache__", "node_modules"))
+_DETAILS_RE = re.compile(r"<details\b[^>]*>.*?</details>", re.IGNORECASE | re.DOTALL)
+_SUMMARY_RE = re.compile(r"<summary\b[^>]*>(.*?)</summary>", re.IGNORECASE | re.DOTALL)
+_BOILERPLATE_SUMMARY_RE = re.compile(r"download|install|compatibility|migration|which file", re.IGNORECASE)
+_WHATS_NEW_HEADING_RE = re.compile(
+    r"(?im)^(?:#{1,6}\s+what['’]?s\s+(?:new|changed)\b[^\n]*|\*\*what['’]?s\s+(?:new|changed)\b[^*\n]*\*\*[:.]?\s*)$"
+)
+_MD_HEADING_RE = re.compile(r"(?m)^#{1,6}\s+\S")
+
+
+def diff_command_ids(d: dict) -> list[str]:
+    """All command ids listed in a diff that receive a ✔/✘ coverage mark."""
+    return d["new_available"] + d["ready"] + d["removed"] + [c["id"] for c in d["changed"]]
+
+
 def mentioned_in_mechvane(ids: list[str], files: list[Path] | None = None) -> dict[str, bool]:
-    """For each command id: does a Python or JavaScript file of Mechvane name it? (Every command is reachable
+    """For each command id: does a source file in mechvane/ or plugins/ name it? (Every command is reachable
     through the generic `run`/`command` tools; "not named" means there is no dedicated handling, check or dialog.)"""
     if files is None:
-        files = [p for pat in ("mechvane/**/*.py", "mechvane/**/*.js") for p in ROOT.glob(pat)]
+        files = [
+            p for pat in CODE_GLOBS for p in ROOT.glob(pat)
+            if not any(part in _SKIP_PARTS for part in p.relative_to(ROOT).parts)
+        ]
     text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in files if p.is_file())
     return {cid: (f'"{cid}"' in text or f"'{cid}'" in text) for cid in ids}
+
+
+def _is_boilerplate_details(block: str) -> bool:
+    sm = _SUMMARY_RE.search(block)
+    if sm and _BOILERPLATE_SUMMARY_RE.search(sm.group(1)):
+        return True
+    return bool(re.search(r"(?im)^\*\*Which file\?\*\*", block))
+
+
+def _strip_leading_rule(text: str) -> str:
+    text = text.lstrip()
+    while re.match(r"^(?:---+|\*\*\*+|___+)\s*(?:\n|$)", text):
+        text = re.sub(r"^(?:---+|\*\*\*+|___+)\s*(?:\n|$)", "", text, count=1).lstrip()
+    return text.strip()
+
+
+def _strip_boilerplate_details(text: str) -> str:
+    cleaned = _DETAILS_RE.sub(lambda m: "" if _is_boilerplate_details(m.group(0)) else m.group(0), text)
+    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+
+
+def extract_release_notes(body: str) -> str:
+    """Return release notes starting at the 'What's new' / changelog section, without download boilerplate."""
+    text = (body or "").replace("\r\n", "\n").strip()
+    if not text:
+        return ""
+
+    boilerplate_details = [m for m in _DETAILS_RE.finditer(text) if _is_boilerplate_details(m.group(0))]
+    heading = None
+    for m in _WHATS_NEW_HEADING_RE.finditer(text):
+        if not any(d.start() <= m.start() < d.end() for d in boilerplate_details):
+            heading = m
+            break
+
+    # Download boilerplate wrapped in <details> before any "What's new" heading (SolidCraft 0.53-nightly+).
+    if boilerplate_details and (heading is None or boilerplate_details[0].end() <= heading.start()):
+        after = _strip_leading_rule(text[boilerplate_details[0].end():])
+        if after:
+            return _strip_boilerplate_details(after)
+
+    # Explicit "What's new" / "What's Changed" heading (older releases without <details>, or <details> at the end).
+    if heading is not None:
+        return _strip_boilerplate_details(text[heading.start():])
+
+    # Unwrapped download boilerplate ("**Which file?**") followed by another Markdown heading (e.g. "## New").
+    which_file = re.search(r"(?im)^\*\*Which file\?\*\*", text)
+    if which_file is not None:
+        next_heading = _MD_HEADING_RE.search(text, which_file.end())
+        if next_heading is not None:
+            return _strip_boilerplate_details(text[next_heading.start():])
+
+    return _strip_boilerplate_details(text)
 
 
 def issue_news(watched: list[dict], states: dict[str, str], previous: dict[str, str]) -> list[dict]:
@@ -102,7 +179,7 @@ def new_releases(releases: list[dict], seen: list[str]) -> list[dict]:
 
 
 def render_report(day: str, installed: str, releases_new: list[dict], diffs: dict[str, dict], coverage: dict[str, bool],
-                  issues: list[dict], notes_limit: int = 1800) -> str:
+                  issues: list[dict], notes_limit: int | None = 4000) -> str:
     L = [f"# Upstream-Bestandsaufnahme {day}", "",
          f"Installierte SolidCraft-Version: **{installed}**. Erzeugt von `tools/upstream_watch.py` (ohne Modell).", ""]
     L.append("## Neue Releases seit dem letzten Lauf")
@@ -111,8 +188,14 @@ def render_report(day: str, installed: str, releases_new: list[dict], diffs: dic
     for r in releases_new:
         kind = "Vorabversion" if r.get("prerelease") else "stabil"
         L.append(f"\n### {r.get('tag_name')} ({kind}, {str(r.get('published_at') or '')[:10]})")
-        body = (r.get("body") or "").strip()
-        L.append(body[:notes_limit] + (" …" if len(body) > notes_limit else "") if body else "_ohne Release-Notes_")
+        body = extract_release_notes(r.get("body") or "")
+        if body:
+            if notes_limit is not None and len(body) > notes_limit:
+                L.append(body[:notes_limit] + " …")
+            else:
+                L.append(body)
+        else:
+            L.append("_ohne Release-Notes_")
     L.append("\n## Befehlsdifferenz")
     if not diffs:
         L.append("\nKeine neuere Version als die installierte zum Vergleichen.")
@@ -123,16 +206,14 @@ def render_report(day: str, installed: str, releases_new: list[dict], diffs: dic
                  f"entfernt: {len(d['removed'])}")
         for title, ids in (("Neu verfügbar", d["new_available"]), ("Jetzt verfügbar", d["ready"])):
             if ids:
-                L.append(f"\n{title} (✔ = Mechvane-Code nennt den Befehl, ✘ = nur über `run`/`command` erreichbar):")
-                L += [f"- {'✔' if coverage.get(c) else '✘'} `{c}`" for c in ids[:60]]
-                if len(ids) > 60:
-                    L.append(f"- … und {len(ids) - 60} weitere")
+                L.append(f"\n{title} (✔ = `mechvane/` oder `plugins/` nennt den Befehl, ✘ = nur über `run`/`command` erreichbar):")
+                L += [f"- {'✔' if coverage.get(c) else '✘'} `{c}`" for c in ids]
         if d["removed"]:
-            L.append("\nEntfernt (prüfen, ob Mechvane sie nutzt):")
-            L += [f"- `{c}`" for c in d["removed"][:40]]
+            L.append("\nEntfernt (✔ = `mechvane/` oder `plugins/` nennt den Befehl, ✘ = nicht genannt):")
+            L += [f"- {'✔' if coverage.get(c) else '✘'} `{c}`" for c in d["removed"]]
         if d["changed"]:
-            L.append("\nGeändert:")
-            L += [f"- `{c['id']}` ({c['what']})" for c in d["changed"][:40]]
+            L.append("\nGeändert (✔ = `mechvane/` oder `plugins/` nennt den Befehl, ✘ = nicht genannt):")
+            L += [f"- {'✔' if coverage.get(c['id']) else '✘'} `{c['id']}` ({c['what']})" for c in d["changed"]]
     L.append("\n## Beobachtete Upstream-Issues")
     if not issues:
         L.append("\nKeines geschlossen.")
@@ -212,7 +293,7 @@ def main() -> int:
         old = snapshot_from_list(json.loads(Path(a.offline[0]).read_text(encoding="utf-8")))
         new = snapshot_from_list(json.loads(Path(a.offline[1]).read_text(encoding="utf-8")))
         d = diff_commands(old, new)
-        cov = mentioned_in_mechvane(d["new_available"] + d["ready"])
+        cov = mentioned_in_mechvane(diff_command_ids(d))
         print(render_report(day, "(offline)", [], {"offline": d}, cov, []))
         return 0
 
@@ -254,7 +335,7 @@ def main() -> int:
         if snap and base:
             d = diff_commands(base, snap)
             diffs[f"{installed} → {ver} ({kind})"] = d
-            coverage.update(mentioned_in_mechvane(d["new_available"] + d["ready"]))
+            coverage.update(mentioned_in_mechvane(diff_command_ids(d)))
 
     watched = json.loads(WATCHED.read_text(encoding="utf-8"))["issues"]
     states = gh_issue_states(watched)

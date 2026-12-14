@@ -1,0 +1,136 @@
+{
+  "id": "welle_querschnittsaenderung_verformung_kenngroessen",
+  "aussage": "Bei einer abgesetzten Welle mit Querschnittsänderungen hängt das axiale Flächenträgheitsmoment I_y(x) = π · d(x)⁴ / 64 (bzw. bei Torsion das polare Flächenträgheitsmoment I_p(x) = π · d(x)⁴ / 32) abschnittsweise vom örtlichen Durchmesser d_i ab, sodass auch die Biegesteifigkeit E · I_y(x) über die Wellenlänge L_ges bzw. die einzelnen Abschnittslängen l_k stufenweise springt. Wirkt eine Belastung (Einzelkraft F, Streckenlast q oder Biegemoment, ggf. zerlegt in zwei orthogonale Ebenen xz und yz) links oder rechts von einer Lagerstelle — also zwischen den Lagern oder auf einem überhängenden Wellenende bei fliegender Lagerung —, bestimmen neben dem Elastizitätsmodul E (bzw. Schubmodul G bei Torsion) und den Schnittgrößen (Lagerkräfte F_A, F_B, Querkraft F_Q(x), Biegemomentenverlauf M_b(x)) die abschnittsweisen Flächenträgheitsmomente I_y,k, die zugehörigen Abschnittslängen l_k sowie die Lageabstände x_k bzw. a von Kraftangriff und Querschnittssprüngen zu den Lagerstellen A und B die elastische Verformung. Zur Berechnung dienen vier gleichwertige Verfahren: (1) das Zerlegen in zwei gedanklich eingespannte Freiträger links und rechts vom Bezugspunkt bzw. Lager mit Aufsummieren der Einzel-Durchbiegungen f_A, f_B und Einzel-Neigungen und anschließender Drehung über den Lagerabstand L auf gleiche Lagerhöhe (Neigungswinkel α = (f_A − f_B) / L), (2) das Mohrsche Verfahren mit der Ersatzstreckenlast q_ers(x) = M_b(x) / I_y(x), aus der die Ersatzlagerkraft F_Aers, die Neigung f'(x) = (1 / E) · (F_Aers − ∫ M_b(s) / I_y(s) ds) und die Biegelinie f(x) = (1 / E) · (F_Aers · x − ∫ (M_b(s) / I_y(s)) · (x − s) ds) folgen, (3) der Satz von Castigliano f = Σ ∫ (M_b,k / (E · I)) · (∂M_b,k / ∂F) dz über alle Abschnitte l_k oder (4) die stückweise Integration von E · I_y(x) · f''(x) = −M_b(x) mit Übergangsbedingungen. Wirkt die Kraft außerhalb der Lager (fliegende Lagerung), weichen die Randbedingungen des Biegemoments von denen der Biegelinie ab, weshalb beim Mohrschen Verfahren bzw. bei direkter Integration eine Schusslinien-Korrektur y = (f_0(x_2) / L_ges) · x durch beide Lagerstellen erforderlich ist (für konstanten Querschnitt gibt Strommer bei fliegender Lagerung f = F · (l − a)² · l / (3 · E · I_y), α_A = F · a · (l − a) / (6 · E · I_y) und α_B = F · a · (l − a) / (3 · E · I_y) an). Bei räumlicher Belastung in zwei Ebenen werden Durchbiegung und Neigung je Ebene getrennt ermittelt und vektoriell zu f_res = √(f_xz² + f_yz²) und α_res = √(α_xz² + α_yz²) überlagert; für den Gesamtverdrehwinkel unter Torsion gilt φ_ges = (T / G) · Σ (L_Tk / I_pk) mit üblicher zulässiger Verdrillung δ_zul = φ / L_T von 0,25 bis 0,5 °/m (4 bis 9 · 10⁻³ rad/m).",
+  "werte": [
+    {
+      "name": "Axiales Flächenträgheitsmoment je Wellenabschnitt i (Vollkreis)",
+      "wert": "I_y,i = π · d_i⁴ / 64",
+      "einheit": "mm⁴"
+    },
+    {
+      "name": "Polares Flächenträgheitsmoment je Wellenabschnitt k (Vollkreis)",
+      "wert": "I_p,k = π · d_k⁴ / 32",
+      "einheit": "mm⁴"
+    },
+    {
+      "name": "Differentialgleichung der Biegelinie (veränderlicher Querschnitt)",
+      "wert": "E · I_y(x) · f''(x) = −M_b(x)",
+      "einheit": ""
+    },
+    {
+      "name": "Mohrsche Ersatzstreckenlast q_ers(x)",
+      "wert": "q_ers(x) = M_b(x) / I_y(x)",
+      "einheit": "N/mm³"
+    },
+    {
+      "name": "Biegelinie nach Verfahren von Mohr (Durchbiegung f(x))",
+      "wert": "f(x) = (1 / E) · (F_Aers · x − ∫_0^x (M_b(s) / I_y(s)) · (x − s) ds)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Neigungswinkel f'(x) nach Verfahren von Mohr",
+      "wert": "f'(x) = (1 / E) · (F_Aers − ∫_0^x (M_b(s) / I_y(s)) ds)",
+      "einheit": "rad"
+    },
+    {
+      "name": "Schusslinien-Korrektur bei ungleichen Randbedingungen (z. B. fliegende Lagerung)",
+      "wert": "y = (f_0(x_2) / L_ges) · x",
+      "einheit": "mm"
+    },
+    {
+      "name": "Satz von Castigliano (Biegeanteil über Wellenabschnitte l_k)",
+      "wert": "f = Σ ∫_{l_k} (M_b,k / (E · I)) · (∂M_b,k / ∂F) dz",
+      "einheit": "mm"
+    },
+    {
+      "name": "Neigungswinkel aus Freiträger-Durchbiegungen an Lager A und B",
+      "wert": "α = (f_A − f_B) / L",
+      "einheit": "rad"
+    },
+    {
+      "name": "Durchbiegung f am Kraftangriff bei fliegender Lagerung (konstanter Querschnitt, Strommer)",
+      "wert": "f = F · (l − a)² · l / (3 · E · I_y)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Neigungswinkel α_A und α_B bei fliegender Lagerung (konstanter Querschnitt, Strommer)",
+      "wert": "α_A = F · a · (l − a) / (6 · E · I_y); α_B = F · a · (l − a) / (3 · E · I_y)",
+      "einheit": "rad"
+    },
+    {
+      "name": "Resultierende Durchbiegung und Neigung bei Belastung in zwei Ebenen",
+      "wert": "f_res = √(f_xz² + f_yz²); α_res = √(α_xz² + α_yz²)",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtverdrehwinkel einer abgesetzten Welle unter konstantem Torsionsmoment T",
+      "wert": "φ_ges = (T / G) · Σ (L_Tk / I_pk)",
+      "einheit": "rad"
+    },
+    {
+      "name": "Übliche zulässige bezogene Verdrehung (Verdrillung δ_zul = φ / L_T, HS Anhalt)",
+      "bereich": [0.25, 0.5],
+      "einheit": "°/m"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Auslegung",
+      "Verformungsnachweis"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Wellenabsatz",
+      "Lagersitz"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_3_Achsen_und_Wellen_Verformung.pdf",
+      "stelle": "Kapitel 1 (Torsion, S. 3–5), Kapitel 2.1–2.3 (Biegelinie, Castigliano, Mohr, zwei Ebenen, S. 6–18) und Kapitel 3.2 (Schusslinie, fliegende Lagerung, S. 26–30)",
+      "zitat": "Die Korrektur der Biegelinie mittels Schusslinie ist auch beim Mohrschen Verfahren notwendig, sofern gilt: Randbedingungen des Biegemomentes ≠ Randbedingungen der Biegelinie",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/06_ME_Wellen_und_Achsen_Stud.pdf",
+      "stelle": "Kapitel 6.7 Nachweis der Einhaltung der zulässigen Verformung: Biegeverformungen und Verdrehungen (S. 99–114)",
+      "zitat": "Für Wellen mit veränderlichen Querschnitten wird folgende Vorgehensweise empfohlen: 1. Erfassen der Orte der Lagerung und Krafteinleitung, der Durchmesser und Längen",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/formeln/auflagerreaktionen-durchbiegung-winkel/",
+      "stelle": "Tabelle mit Formeln für statisch bestimmte Träger: Festlager – Loslager – Einzellast (= Fliegende Lagerung) und Erklärung der Variablen",
+      "zitat": "Festlager – Loslager – Einzellast (= Fliegende Lagerung)",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Biegelinie",
+      "stelle": "Abschnitt Differentialbeziehungen (Euler-Bernoulli-Gleichung und Randbedingungen)",
+      "zitat": "Damit die Durchbiegung berechnet werden kann, muss der Elastizitätsmodul des Materials bekannt sein. Ferner muss vorab das Flächenträgheitsmoment des Balkenquerschnitts ermittelt und der Verlauf der äußeren Streckenlast qz(x) oder der Verlauf von Biegemoment oder Querkraft bestimmt werden.",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "begruendung": "Weil die Biegekrümmung f''(x) = −M_b(x) / (E · I_y(x)) an jedem Ort x umgekehrt proportional zum lokalen Flächenträgheitsmoment I_y(x) ~ d(x)⁴ ist, gehen dünnere Absätze mit der vierten Potenz des Durchmessers überproportional in Durchbiegung und Lagerneigung ein; zusätzlich entscheidet die Lage der Kraft links oder rechts einer Lagerstelle über Vorzeichen und Verlauf von M_b(x) sowie darüber, ob über den Lagern Momentenfreiheit herrscht oder ein Kragmoment eine Schusslinien-Korrektur erzwingt.",
+  "ausnahmen": "Die Gleichungen der Euler-Bernoulli-Balkentheorie I. Ordnung gelten für linear-elastisches Werkstoffverhalten, kleine Verformungen ((w')² ≪ 1) und schlanke Wellen, bei denen Schubverformung (Timoshenko-Term V(x)/(G·Ã(x))) vernachlässigbar ist. Bei schroffen Durchmessersprüngen wird näherungsweise mit stufenförmigem I_y(x) gerechnet (lokale Nachgiebigkeit am Übergangsradius bleibt unberücksichtigt); bei mehr als zwei Lagern oder eingespannten Lagern ist die Welle statisch unbestimmt, sodass zusätzliche Verträglichkeitsbedingungen (z. B. Satz von Menabrea bzw. Übergangsbedingungen) nötig sind.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_einfach_gelagert_stuetzkraefte_einzelkraft"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellen_achsen_zulaessige_durchbiegung_richtwerte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_zulaessige_neigungswinkel_schiefstellung"
+    }
+  ]
+}

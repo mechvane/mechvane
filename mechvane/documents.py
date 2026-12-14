@@ -5,7 +5,7 @@ import weakref
 from pathlib import Path
 
 from . import METADATA_KEY, files_on_disk, files_relative, read_metadata
-from .solidcraft import Session, SolidCraftError
+from .solidcraft import Session, SolidCraftError, app_version
 
 PART, ASSEMBLY = "part", "assembly"
 
@@ -123,6 +123,19 @@ class Document:
         return {"name": self.name, "kind": self.kind, "path": str(self.path)}
 
 
+def _version_warning(session, app):
+    """A plain warning when the SolidCraft app and Mechvane's CLI differ in major or minor version (#281): the CLI
+    runs the checks and builds the commands, the app executes them, and a newer or older app can read the same
+    command differently. None when they match or the app's version is unknown."""
+    cli = getattr(session, "engine_version", None)
+    if not app or not cli or tuple(app[:2]) == tuple(cli[:2]):
+        return None
+    fmt = lambda v: ".".join(str(n) for n in v)
+    return (f"SolidCraft app {fmt(app)} differs from the CLI {fmt(cli)} that Mechvane drives it with: results can "
+            "differ (hole positions, face ids, rule values). Use the same version for both (`mechvane setup` "
+            "installs the pinned one).")
+
+
 class WindowDocument(Document):
     """The design open in the running SolidCraft window (`connect_window`). The user owns it: it is read and
     edited through the window's own session, never opened, replaced or saved from here (the user saves, in the
@@ -212,7 +225,10 @@ class WindowDocument(Document):
         raise ValueError(f"{self.name!r} is the design in the open SolidCraft window: Mechvane does not write its metadata")
 
     def info(self):
-        return {"name": self.name, "kind": self.kind, "window": True}
+        out = {"name": self.name, "kind": self.kind, "window": True}
+        if getattr(self, "version_warning", None):
+            out["warning"] = self.version_warning
+        return out
 
 
 class Workspace:
@@ -299,6 +315,7 @@ class Workspace:
             if kind is None:
                 kind = ASSEMBLY if s.cmd("component.links").get("links") else PART
             doc = WindowDocument(name, kind, s)
+            doc.version_warning = _version_warning(s, app_version(s.address, token=token))
         except Exception:
             s.close()
             raise

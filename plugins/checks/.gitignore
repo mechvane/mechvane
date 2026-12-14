@@ -1,0 +1,3 @@
+target/
+mechvane-checks/*.wasm
+*.zip

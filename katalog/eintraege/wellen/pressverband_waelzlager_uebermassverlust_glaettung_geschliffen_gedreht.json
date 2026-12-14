@@ -1,0 +1,169 @@
+{
+  "id": "pressverband_waelzlager_uebermassverlust_glaettung_geschliffen_gedreht",
+  "aussage": "Beim Fügen von Pressverbänden oder beim Aufpressen von Wälzlagern verringert sich das gemessene geometrische Übermaß U durch plastische und elastische Glättung der Rauheitsspitzen um den Setzbetrag bzw. Übermaßverlust s auf das wirksame Übermaß U_w = U − s. Nach DIN 7190-1 (neuere Ausgabe laut schweizer-fn.de) beträgt die Glättung s = 0,4 · (R_zA + R_zI), während die ältere Ausgabe der DIN 7190 (eAssistant, HS Anhalt) konservativer mit s = 0,8 · (R_zA + R_zI) rechnet (R_zA = gemittelte Rautiefe Außenteil/Nabe/Lagerring, R_zI = gemittelte Rautiefe Innenteil/Welle). Der Unterschied zwischen geschliffenen und gedrehten Wellen entsteht über die wirksame Rautiefe R_zI: Für geschliffene Wälzlagersitze nennt der SKF-Katalog (Table 4) je nach Durchmesser und Toleranzklasse IT5–IT7 Richtwerte von Ra = 0,4 bis 1,6 µm (für d <= 500 mm; Baouch nennt für Schleifen allgemein Ra = 0,1 bis 1,6 µm), was nach DIN 7190 (eAssistant) bei Ra = 0,8 µm einem Mittelwert Rz = 6,3 µm (Spanne 3,15–10 µm) bzw. bei Ra = 1,6 µm einem Mittelwert Rz = 12,5 µm (Spanne 6,3–20 µm) entspricht; zusammen mit einem geschliffenen Gegenpartner ergibt sich für geschliffene Wellen ein vergleichsweise kleiner Übermaßverlust (z. B. bei Rz_Welle = 6,3 µm und vernachlässigbar glattem bzw. geschliffenem Lagerring je nach Berechnungsfaktor 0,4 vs. 0,8 rund 2,5 bis 10 µm). Geschlichtete gedrehte Wellen weisen dagegen größere Rauheiten auf (Schlichtdrehen Ra = 0,8 bis 3,2 µm laut Stauberstahl; Drehen allgemein Ra = 0,8 bis 6,3 µm laut Baouch), entsprechend DIN-7190-Mittelwerten Rz = 12,5 µm (bei Ra = 1,6 µm) bis Rz = 20 µm (bei Ra = 3,2 µm, Spanne 12,5–31,5 µm), sodass der Übermaßverlust beim Aufpressen auf gedrehte Wellen etwa doppelt bis dreimal so hoch ausfällt wie auf geschliffene Wellen (außer beim Feindrehen mit Ra = 0,2 bis 0,8 µm).",
+  "werte": [
+    {
+      "name": "Formel Übermaßverlust (Setzung s) durch Rauheitsglättung nach neuerer DIN 7190-1",
+      "wert": "0,4 · (RzA + RzI)",
+      "einheit": "µm (oder mm bei Rz in mm)"
+    },
+    {
+      "name": "Formel Übermaßverlust (Setzung s) durch Rauheitsglättung nach älterer DIN 7190",
+      "wert": "0,8 · (RzA + RzI)",
+      "einheit": "µm (oder mm bei Rz in mm)"
+    },
+    {
+      "name": "Glättungsfaktor s / (RzA + RzI) nach neuerer DIN 7190-1 (schweizer-fn.de)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Glättungsfaktor s / (RzA + RzI) nach älterer DIN 7190 (eAssistant / HS Anhalt)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Mittenrauwert Ra geschliffener Wellenlagersitze (SKF Table 4, d <= 500 mm, IT5–IT7)",
+      "bereich": [0.4, 1.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Mittenrauwert Ra Schleifen allgemein in der Fertigung (Baouch)",
+      "bereich": [0.1, 1.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Mittenrauwert Ra Feindrehen (Stauberstahl)",
+      "bereich": [0.2, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Mittenrauwert Ra Schlichtdrehen (Stauberstahl)",
+      "bereich": [0.8, 3.2],
+      "einheit": "µm"
+    },
+    {
+      "name": "Mittenrauwert Ra Drehen/Fräsen allgemein (Baouch)",
+      "bereich": [0.8, 6.3],
+      "einheit": "µm"
+    },
+    {
+      "name": "Gemittelte Rautiefe Rz Mittelwert nach DIN 7190 bei Ra = 0,8 µm (eAssistant)",
+      "wert": 6.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Gemittelte Rautiefe Rz Spanne nach DIN 7190 bei Ra = 0,8 µm (eAssistant)",
+      "bereich": [3.15, 10],
+      "einheit": "µm"
+    },
+    {
+      "name": "Gemittelte Rautiefe Rz Mittelwert nach DIN 7190 bei Ra = 1,6 µm (eAssistant)",
+      "wert": 12.5,
+      "einheit": "µm"
+    },
+    {
+      "name": "Gemittelte Rautiefe Rz Spanne nach DIN 7190 bei Ra = 1,6 µm (eAssistant)",
+      "bereich": [6.3, 20],
+      "einheit": "µm"
+    },
+    {
+      "name": "Gemittelte Rautiefe Rz Mittelwert nach DIN 7190 bei Ra = 3,2 µm (eAssistant)",
+      "wert": 20,
+      "einheit": "µm"
+    },
+    {
+      "name": "Gemittelte Rautiefe Rz Spanne nach DIN 7190 bei Ra = 3,2 µm (eAssistant)",
+      "bereich": [12.5, 31.5],
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Wälzlagerstahl",
+      "Vergütungsstahl",
+      "Gusseisen"
+    ],
+    "verfahren": [
+      "Schleifen",
+      "Drehen",
+      "Feindrehen",
+      "Längspressen",
+      "Aufschrumpfen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Pressverband",
+      "Lagersitz",
+      "Welle",
+      "Übermaßpassung",
+      "Oberflächenrauheit"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "Kapitel 15.10 Setzung/Oberflächenglättung, Gleichung s = 0,8(RzA + RzI) und Tabelle Vergleich Ra mit Rz nach DIN 7190",
+      "zitat": "Infolge von Glättung der Rauheitsspitzen beim Fügen steht im gefügten Zustand nur noch das wirksame Übermaß",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/pressverbindung/pressverbindung.php",
+      "stelle": "Abschnitt Wirksames Übermaß abzüglich Glättung",
+      "zitat": "Die neueste Normausgabe berücksichtigt nur eine Glättung von 0.4 , gegenüber früher 0,8.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/05_Zylindrische_Pressverbaende_DIN_7190.pdf",
+      "stelle": "Kapitel 2.1 Vorgehensweise – Glättung, Übermaßverlust (Folie 39)",
+      "zitat": "Infolge der Einebnung der Oberflächen beim Fügen (Längspress- oder Querpressverband) ist der sogenannte Übermaßverlust",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue (PUB BU/P1 17000/1 EN), Chapter B.6 Bearing interfaces, S. 147 (Table 4)",
+      "zitat": "which are normally assumed for shaft seats.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.stauberstahl.com/fileadmin/Bilder/Wiki/Download_PDFs/Oberflaechenguete_von_Stahl.pdf",
+      "stelle": "Tabelle Fertigungsverfahren (Drehen: schruppen/schlichten/feindrehen) und N-Klassen-Tabelle (Schleifen für Lager/Wellen)",
+      "zitat": "Verwendet für normal geschliffene Flächen, Passflächen für Lager und Dichtungen, Wellen nach dem Rundschleifen, Verzahnungen nach dem Schleifen.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/rugosite-ra-tableau-classes-procedes/",
+      "stelle": "Section 1 Which Ra each process can hold (Turning, milling vs. Grinding)",
+      "zitat": "Common Ra ranges (µm) in production. These are ballpark figures: tool, material, speeds and machine easily shift them.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/shaftconf/help/en/shaftconf.htm",
+      "stelle": "Section 2.30 Mounting smoothness of surface, possibly coupling subsidence (Longitudinal vs. Transverse press)",
+      "zitat": "When using pressure, surface unevenness of connected parts is partially stripped and smoothed. This results in reduction of the original assembly interference and thus reduction of the coupling loading capacity.",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Beim mechanischen Aufpressen verformen sich die mikroskopischen Rauheitsspitzen der Fügeflächen plastisch bzw. werden teilweise abgeschert, sodass sich die effektive Fugenüberdeckung verringert. Da gedrehte Wellen im Schlichtbetrieb deutlich höhere Rautiefen Rz aufweisen als geschliffene Wellen, geht bei gedrehten Sitzen ein größerer Anteil des geometrischen Übermaßes durch Glättung verloren. Bei engen IT5/IT6-Wälzlagerpassungen kann dieser Übermaßverlust einen wesentlichen Teil des Mindestübermaßes aufzehren und Ringwandern oder Passungsrost begünstigen; deshalb setzen Wälzlagerhersteller wie SKF für Wellensitze standardmäßig Schleifen voraus.",
+  "ausnahmen": "Abweichungen und Randbedingungen: (1) Für den Glättungsfaktor nennen eAssistant und HS Anhalt nach älterer DIN 7190 den Wert 0,8, schweizer-fn.de für die neuere Normausgabe DIN 7190-1 hingegen 0,4; bei sicherheitskritischen Längspressverbänden ohne eigene Versuche ist die konservative Annahme 0,8 bzw. eine direkte Rz-Messung vorzuziehen. (2) Beim thermischen Aufschrumpfen (Querpressverband) fällt die Rauheitsglättung nach MITcalc und Baouch deutlich geringer aus als beim kalten Längseinpressen, da die Spitzen nicht axial abgeschert werden. (3) Gehärtete und präzisionsgeschliffene Wälzlager-Innenringe besitzen eine sehr geringe eigene Rauheit, sodass bei der Lagerberechnung im Wesentlichen die Rautiefe der Welle maßgebend ist. (4) Durch Feindrehen lassen sich zwar ähnlich niedrige Ra-Werte (0,2–0,8 µm) wie beim Schleifen erzielen, gedrehte Oberflächen besitzen jedoch ausgeprägtere periodische Drehriefen (ungünstigerer Traganteil Rmr).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellenlagersitz_rautiefe_ra"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_passungen_gleit_press_dicht"
+    }
+  ]
+}

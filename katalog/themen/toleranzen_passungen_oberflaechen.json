@@ -1,0 +1,169 @@
+{
+  "id": "toleranzen_passungen_oberflaechen",
+  "titel": "Toleranzen, Passungen und Oberflächenbeschaffenheit im Konstruktionsbedarf",
+  "bereich": "passungen",
+  "angelegt": "2026-12-06",
+  "herkunft": "gliederung",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Wie groß ist die Grundtoleranz in µm für den Toleranzgrad IT8 im Nennmaßbereich über 18 bis 30 mm nach DIN EN ISO 286-1?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f2",
+      "frage": "Wie berechnet man die Grundtoleranz IT aus dem Nennmaß, dem Einheitsfaktor i und dem Zahlenfaktor des Toleranzgrades nach DIN EN ISO 286-1?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f3",
+      "frage": "Welche Toleranzgrade IT eignen sich für Feinpassungen, Passungen im Maschinenbau und grobe Toleranzen, und nach welchen Kriterien wählt man sie?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f4",
+      "frage": "Welche Allgemeintoleranzen gelten nach ISO 2768-1 für Längenmaße von 0,5 bis 3 mm in den Klassen fein, mittel und grob?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Wie werden Winkelmaße nach ISO 2768 mit allgemeinen Toleranzen versehen, und wovon hängt der zulässige Winkelfehler ab?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f6",
+      "frage": "Wie groß ist das Mindest- und Höchstspiel in µm bei der Passung H8/f7 im Nennmaßbereich über 18 bis 30 mm?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f7",
+      "frage": "Wie groß ist das Mindest- und Höchstübermaß in µm bei der Übergangspassung H7/p6 im Nennmaßbereich über 18 bis 30 mm?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f8",
+      "frage": "Wie berechnet man Höchst- und Mindestspiel bzw. Höchst- und Mindestübermaß aus den Grenzabmaßen von Bohrung und Welle?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f9",
+      "frage": "Welche ISO-Passung wählt man für einen Wälzlagerinnenring, der unter Umfangslast umläuft (Wanderring), und welche Konsequenz hat das für das Übermaß?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f10",
+      "frage": "Wie berechnet man das wirksame Übermaß eines zylindrischen Pressverbands nach Abzug des Setzbetrags durch Rauheitsglättung?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "pressverbaende_uebermass_fugendruck_fuegekraft"
+      ]
+    },
+    {
+      "id": "f11",
+      "frage": "Welcher Reibwert wird für das Fügen eines Stahl-auf-Stahl-Pressverbands üblicherweise angesetzt, und in welchem Bereich liegt er bei trockenem bzw. geschmiertem Fügen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f12",
+      "frage": "Welcher Ra-Wert in µm ist durch Schleifen typischerweise erreichbar, und wie hängt er von Schleifverfahren und Schleifkorn ab?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f13",
+      "frage": "Welcher Rz-Richtwert in µm ist für eine statische Dichtfläche bei O-Ring-Abdichtung üblich?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f14",
+      "frage": "Wie ordnet man spanend gefertigten Oberflächen Rauheitswerte Rz und Ra über den ISO-Toleranzgrad IT zu, und welche Richtwerte gelten dafür?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f15",
+      "frage": "Um welchen Betrag in µm wächst das Bauteilmaß durch eine Verzinkungsschicht, und welche Schichtdicke ist dafür als Richtwert anzusetzen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f16",
+      "frage": "Wie berechnet man die Standardabweichung eines Schließmaßes aus den Streuungen der Einzelmaße einer Toleranzkette (quadratische Addition)?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f17",
+      "frage": "Wie berechnet man die Längenänderung eines Bauteils durch Temperaturdifferenz, und welche Bezugstemperatur gilt für Maßangaben?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "waermedehnung_ausdehnungskoeffizienten_spielwahl"
+      ]
+    },
+    {
+      "id": "f18",
+      "frage": "Welche Wärmeausdehnungskoeffizienten in 1/K gelten für Stahl, Aluminium und technische Kunststoffe bei Raumtemperatur?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f19",
+      "frage": "Welche Toleranzzone ergibt sich bei einer Geradheitstoleranz nach DIN EN ISO 1101 für eine Achse oder Kante, und wie wird sie in der Zeichnung angegeben?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f20",
+      "frage": "Wie wird die Parallelitätstoleranz nach DIN EN ISO 1101 zwischen zwei Flächen oder einer Fläche und einer Bezugsebene definiert?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f21",
+      "frage": "Wie groß ist die zulässige Ebenheitsabweichung in µm für eine Dichtfläche mit Gummidichtung im Maschinenbau als Richtwert?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f22",
+      "frage": "Welcher Ra-Wert in µm ist durch Drehen von Stahl typischerweise erreichbar, und welche Vorschub- und Radiusgrößen bestimmen ihn?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

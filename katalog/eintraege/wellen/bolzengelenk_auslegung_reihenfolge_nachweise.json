@@ -1,0 +1,157 @@
+{
+  "id": "bolzengelenk_auslegung_reihenfolge_nachweise",
+  "aussage": "Ein querbelastetes Bolzengelenk (z. B. Stange in Gabelkopf) wird in fünf geordneten Schritten ausgelegt, wobei der maßgebende Nachweis vom Einbau- und Bewegungsfall abhängt: (1) Last, Betriebsart und Einbaufall festlegen: Äußere Kraft F mit Anwendungsfaktor K_A sowie Einbaufall nach Passung (Fall 1: Spielpassung in Gabel und Stange; Fall 2: Übermaß in Gabel, Spiel in Stange; Fall 3: Spiel in Gabel, Übermaß in Stange) und Bewegungszustand (**gleitend** bei Schwenk-/Drehgelenk vs. **nicht gleitend** bei fester Verbindung) bestimmen. Bei gleitenden Flächen sinkt die zulässige Flächenpressung p_zul erheblich (MITcalc: bis zu 80 % niedriger als bei festsitzenden Verbindungen), und der Bolzen muss härter als die Laschen sein (eAssistant, ingenieurkurse.de). (2) Geometrie und Bolzendurchmesser d vorauslegen: Übliche Maßverhältnisse (Schweizer-FN, HS Anhalt) für gleitende Flächen sind t_S / d = 1,6 und t_G / d = 0,6 (bei nicht gleitenden Flächen t_S / d = 1,0 und t_G / d = 0,5) sowie Nabendurchmesser D / d ≈ 2,5 bis 3,0 (Stahl/Stahlguss) bzw. 3,0 bis 3,5 (Gusseisen); für den Vordurchmesser liefert die Biege-Bemessungsgleichung d ≈ k · sqrt(F / σ_b,zul) mit Einspannfaktor k (gleitend: k = 1,9 für Fall 1; 1,4 für Fall 2; 1,2 für Fall 3) einen Startwert. (3) Hauptnachweise am Bolzen und den Lageraugen führen: Geprüft werden (a) **Flächenpressung** p = F / (d · t_S) <= p_zul bzw. F / (2 · d · t_G) <= p_zul gegen den niedrigeren Werkstoffwert von Bolzen und Lasche/Gabel, (b) **Biegespannung** σ_b = M_b,max / W_b = (32 · M_b,max) / (π · d³) <= σ_b,zul mit einbaufallabhängigem Biegemoment und (c) **Scherspannung** τ_s = F / (2 · A_s) (bzw. mit Schubverteilungsfaktor 4/3 bei HS Anhalt) <= τ_s,zul sowie bei kombinierter Biege- und Schubbeanspruchung die **Vergleichsspannung** σ_V = sqrt(σ_b² + 3 · τ²) <= σ_V,zul. Dabei gilt als Regel für den maßgebenden Nachweis: **Bei gleitenden Flächen (Bolzengelenk) ist die Flächenpressung p maßgebend** (Verschleiß-, Fress- und Verformungsgefahr im Gleitsitz), **bei nicht gleitenden Flächen die Biegung σ_b** (eAssistant Kap. 19.2.4); **auf reine Abscherung versagt ein Bolzen selten** (baecut). Bei kurzen, steif eingespannten Bolzen tritt die Biegung zurück; bei biegeweichen Bolzen muss zudem geprüft werden, ob übermäßige Bolzendurchbiegung die Pressung an die Scherebenen verlagert und ein verfrühtes Versagen der Lasche auslöst (MechaniCalc). (4) Angrenzende Bauteile nachweisen: Wangenquerschnitt des Augenstabs auf Zug/Biegung sowie Augenende gegen Abscheren/Ausreißen prüfen (HS Anhalt, MechaniCalc). (5) Axiale Sicherung zuletzt gestalten: Erst nach Festlegung von Durchmesser und Sitzbreiten werden Sicherungselemente (Splinte, Sicherungsringe, Sicherungsscheiben, Achshalter) gewählt und eventuelle Ringnuten wegen ihrer hohen Kerbwirkung ausschließlich an den **biegungsfreien Bolzenenden** außerhalb der Kraftübertragungszone platziert (ingenieurkurse.de), was die nutzbare bzw. Gesamtlänge des Bolzens abschließend bestimmt.",
+  "werte": [
+    {
+      "name": "Absenkung der zulässigen Flächenpressung bei drehenden Gelenkbolzen gegenüber Festverbindungen (MITcalc)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Richtverhältnis Stangenbreite zu Bolzendurchmesser t_S / d bei gleitenden Flächen (Schweizer-FN / HS Anhalt)",
+      "wert": 1.6,
+      "einheit": ""
+    },
+    {
+      "name": "Richtverhältnis Gabelbreite zu Bolzendurchmesser t_G / d bei gleitenden Flächen (Schweizer-FN / HS Anhalt)",
+      "wert": 0.6,
+      "einheit": ""
+    },
+    {
+      "name": "Richtverhältnis Stangenbreite zu Bolzendurchmesser t_S / d bei nicht gleitenden Flächen (Schweizer-FN / HS Anhalt)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Richtverhältnis Gabelbreite zu Bolzendurchmesser t_G / d bei nicht gleitenden Flächen (Schweizer-FN / HS Anhalt)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Richtverhältnis Augendurchmesser zu Bolzendurchmesser D / d für Stahl und Stahlguss (Schweizer-FN / HS Anhalt)",
+      "bereich": [2.5, 3.0],
+      "einheit": ""
+    },
+    {
+      "name": "Richtverhältnis Augendurchmesser zu Bolzendurchmesser D / d für Gusseisen (Schweizer-FN / HS Anhalt)",
+      "bereich": [3.0, 3.5],
+      "einheit": ""
+    },
+    {
+      "name": "Einspannfaktor k zur Bolzen-Vorauslegung bei gleitenden Flächen (Fall 3 bis Fall 1, Schweizer-FN / HS Anhalt)",
+      "bereich": [1.2, 1.9],
+      "einheit": ""
+    },
+    {
+      "name": "Einspannfaktor k zur Bolzen-Vorauslegung bei nicht gleitenden Flächen (Fall 2/3 bis Fall 1, Schweizer-FN / HS Anhalt)",
+      "bereich": [1.1, 1.6],
+      "einheit": ""
+    },
+    {
+      "name": "Formel Vorauslegungs-Durchmesser Bolzen",
+      "wert": "d ≈ k · sqrt(F / σ_b,zul)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Vergleichsspannung Bolzen (Biegung und Querkraftschub nach GEH)",
+      "wert": "σ_V = sqrt(σ_b² + 3 · τ²)",
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Einsatzstahl",
+      "Automatenstahl",
+      "Stahlguss",
+      "Gusseisen",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis",
+      "Konstruktion"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzengelenk",
+      "Bolzenverbindung",
+      "Gabelkopf",
+      "Lagerauge"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch19.html",
+      "stelle": "Kapitel 19.2.4 Querbelastete Bolzenverbindung, 19.3.1 Bolzen bzw. Vollstift, 19.4 Werkstoffauswahl",
+      "zitat": "Bei einer Bolzenverbindung werden die Bolzen auf Biegung, Schub und Flächenpressung beansprucht. Bei nicht gleitenden Flächen ist die Biegung maßgebend, bei gleitenden Flächen die Flächenpressung.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+      "stelle": "Kapitel 2 Bolzenverbindungen – Maßverhältnisse, wirkende Spannungen, Bemessungsgleichung (Folien 10–13)",
+      "zitat": "Davon ausgehend, dass die Biegebeanspruchung maßgebend ist, folgt durch Umwandlung vorangestellter Gleichungen folgende Bemessungsgleichung:",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Abschnitt Bolzenverbindungen – Bauteilabmessungen, Näherungsformel für den Bolzendurchmesser, Augenstab",
+      "zitat": "- bei nicht gleitenden Flächen: t S / d = 1,0 und t G / d = 0,5",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.baecut.de/rechner/bolzennachweis/",
+      "stelle": "Rechner Bolzennachweis – Einordnung von Abscherung, Lochleibung und Biegung",
+      "zitat": "Ein Bolzen versagt selten auf Abscherung, meistens auf Lochleibung oder Biegung.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/pins/help/en/pins.htm",
+      "stelle": "Abschnitt Process of calculation sowie 1.13/1.18 Permitted pressure und Strength checks [3]",
+      "zitat": "In rotating connections, the permitted pressures [1.17, 1.22] are considerably lower (by up to 80%).",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://mechanicalc.com/reference/lug-analysis",
+      "stelle": "Abschnitt Double Shear Joint Strength – Wechselwirkung Bolzenbiegung und Laschenfestigkeit",
+      "zitat": "Since bending in the pin affects the strength of the lug, it is critical to account for the pin strength when analyzing the joint.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-1/verbindungen-und-verbindungselemente/formschluessige-welle-nabe-verbindungen/sicherungsringe-splinte-und-federstecker.html",
+      "stelle": "Abschnitt Sicherungsringe – Anordnung wegen Kerbwirkung an biegungsfreien Bolzenenden",
+      "zitat": "Wegen der oben erwähnten hohen Kerbwirkung der Nuten empfiehlt es sich, die Ringe ausschließlich an den biegungsfreien Enden von Bolzen, Achsen oder Wellen anzuordnen.",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Bei einem Bolzengelenk wirken die Nachweise gekoppelt: Der Bolzendurchmesser d bestimmt sowohl die Biege- (∝ 1/d³) und Scherfestigkeit (∝ 1/d²) als auch über die Projektionsfläche d · t die mittlere Flächenpressung. Weil bei gleitender Relativbewegung (Gelenk mit Spielpassung) Verschleiß, Schmierfilmverdrängung und Fressen bereits bei weit niedrigeren Pressungen (MITcalc: die zulässige Pressung liegt bei drehenden Verbindungen deutlich niedriger) einsetzen als bei festsitzenden Verbindungen, dominiert dort meist die Flächenpressung und erfordert breitere Sitze (t_S / d = 1,6 statt 1,0). Erst nachdem Durchmesser, Sitzbreiten und Laschenquerschnitte feststehen, lassen sich die axialen Sicherungselemente außerhalb der Biegezone an den Bolzenenden platzieren, ohne den hochbeanspruchten Schaft durch Nuten oder Querbohrungen zu schwächen.",
+  "ausnahmen": "Die Daumenregel „gleitend -> Flächenpressung maßgebend, nicht gleitend -> Biegung maßgebend“ (eAssistant) schließt nicht aus, dass bei großem axialen Spalt zwischen Stange und Gabelschenkeln oder schmalen Gabelschenkeln auch beim Gelenkbolzen die Biegung (oder Biege-Schub-Vergleichsspannung) begrenzend wird; umgekehrt kann bei sehr kurz eingespannten Bolzen die Biegung vernachlässigbar bleiben und die Scherung bzw. Lochleibung dominieren. Der Einspannfaktor k für Fall 3 (Spiel in der Gabel, Übermaß in der Stange) ist zwischen den Quellen nicht einheitlich: HS Anhalt nennt 1,2 (gleitend) bzw. 1,1 (nicht gleitend), Schweizer-FN ordnet „Stange Übermaß, Gabel Spiel“ dagegen k = 1,6 (1,9) zu; der Eintrag folgt HS Anhalt. Bei eingepressten Gleitlagerbuchsen im Auge gilt die Buchsen-Flächenpressung bzw. der pv-Wert getrennt für Paarung Bolzen/Buchse und Buchse/Auge (MechaniCalc).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_flaechenpressung_projektionsflaeche"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenke_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_biegemoment_lagerstellen_berechnung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenk_axiale_sicherung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stiftverbindung_zweischnittig_scherspannung"
+    }
+  ]
+}

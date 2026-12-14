@@ -1,0 +1,192 @@
+{
+  "id": "iso2340_bolzen_ohne_kopf_abmessungen",
+  "aussage": "Bolzen ohne Kopf nach DIN EN ISO 2340 (ehemals DIN EN 22340, Nachfolger der zurückgezogenen DIN 1443; Form A ohne Splintlöcher, Form B mit beidseitigen Splintlöchern) werden durch den Nenndurchmesser d (Toleranzfeld h11, Gesamtbereich 3 bis 100 mm), die Nennlänge l (handelsüblicher Bereich 6 bis 200 mm, gestuft nach d), die Endfase c max (1 bis 6 mm) sowie bei Form B durch den Splintlochdurchmesser dl bzw. d1 (Toleranzfeld H13, 0,8 bis 13 mm) und den Mindest-Splintlochabstand le min von der Bolzenstirnfläche bis zur Lochmitte (1,6 bis 16 mm; Klemmlänge lh = l − 2 · le bei symmetrischer Anordnung) gekennzeichnet. Übereinstimmend nach fasten.it (DIN EN 22340, d = 3–100 mm), Engineering Hardware (ISO 2340, d = 3–100 mm) und mbo Oßwald (DIN EN 22340 / ISO 2340 Form B, d = 5–100 mm) gelten für (d / dl H13 / c max / le min / Bereich l in mm): 3 / 0,8 / 1 / 1,6 / 6–30; 4 / 1 / 1 / 2,2 / 8–40; 5 / 1,2 / 2 / 2,9 / 10–50; 6 / 1,6 / 2 / 3,2 / 12–60; 8 / 2 / 2 / 3,5 / 16–80; 10 / 3,2 / 2 / 4,5 / 20–100; 12 / 3,2 / 3 / 5,5 / 24–120; 14 / 4 / 3 / 6 / 28–140; 16 / 4 / 3 / 6 / 32–160; 18 / 5 / 3 / 7 / 35–180; 20 / 5 / 4 / 8 / 40–200; 22 / 5 / 4 / 8 / 45–200; 24 / 6,3 / 4 / 9 / 50–200; 27 / 6,3 / 4 / 9 / 55–200; 30 / 8 / 4 / 10 / 60–200; 33 / 8 / 4 / 10 / 65–200; 36 / 8 / 4 / 10 / 70–200; 40 / 8 / 4 / 10 / 80–200; 45 / 10 / 4 / 12 / 90–200; 50 / 10 / 4 / 12 / 100–200; 55 / 10 / 6 / 14 / 120–200; 60 / 10 / 6 / 14 / 120–200; 70 / 13 / 6 / 16 / 140–200; 80 / 13 / 6 / 16 / 160–200; 90 / 13 / 6 / 16 / 180–200; 100 / 13 / 6 / 16 / 200. Die Längentoleranz nach mbo Oßwald beträgt ±0,25 mm bei l = 10 mm, ±0,5 mm bei l = 12 bis 50 mm und ±0,75 mm bei l = 55 bis 200 mm. Hinweis zur Normabgrenzung: DIN 1433 (früher Bolzen ohne Kopf ohne ISO-Nachfolger) wurde zurückgezogen; DIN 1445 ist kein Bolzen ohne Kopf, sondern ein Bolzen mit Kopf und Gewindezapfen (siehe din1445_bolzen_mit_kopf_gewindezapfen).",
+  "werte": [
+    {
+      "name": "Nenndurchmesserbereich d (h11) nach ISO 2340",
+      "bereich": [3, 100],
+      "einheit": "mm"
+    },
+    {
+      "name": "Handelsüblicher Nennlängenbereich l nach ISO 2340",
+      "bereich": [6, 200],
+      "einheit": "mm"
+    },
+    {
+      "name": "Splintlochdurchmesserbereich dl (H13) nach ISO 2340 Form B",
+      "bereich": [0.8, 13],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Splintlochabstand le min nach ISO 2340 Form B",
+      "bereich": [1.6, 16],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Endfase c max nach ISO 2340",
+      "bereich": [1, 6],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 6 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [1.6, 3.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 8 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [2, 3.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 10 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [3.2, 4.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 12 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [3.2, 5.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 16 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [4, 6],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 20 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [5, 8],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 24 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [6.3, 9],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 30 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [8, 10],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 40 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [8, 10],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 50 mm: Splintlochdurchmesser dl (H13) / Mindest-Splintlochabstand le min",
+      "bereich": [10, 12],
+      "einheit": "mm"
+    },
+    {
+      "name": "Werkstoffhärte Automatenstahl für Bolzen nach ISO 2340 (AmesWeb)",
+      "bereich": [125, 245],
+      "einheit": "HV"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Automatenstahl",
+      "Stahl",
+      "Edelstahl",
+      "A2",
+      "A4"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Kaltstauchen",
+      "Montage"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzenverbindung",
+      "Gelenk",
+      "Splint"
+    ],
+    "groesse": [
+      "3 mm",
+      "4 mm",
+      "5 mm",
+      "6 mm",
+      "8 mm",
+      "10 mm",
+      "12 mm",
+      "14 mm",
+      "16 mm",
+      "18 mm",
+      "20 mm",
+      "22 mm",
+      "24 mm",
+      "27 mm",
+      "30 mm",
+      "33 mm",
+      "36 mm",
+      "40 mm",
+      "45 mm",
+      "50 mm",
+      "55 mm",
+      "60 mm",
+      "70 mm",
+      "80 mm",
+      "90 mm",
+      "100 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.mbo-osswald.de/konfiguratoren/bolzen-din-en-22340-iso-2340-form-b",
+      "stelle": "Maßtabelle Bolzen DIN EN 22340 / ISO 2340 Form B (d h11 = 5..100 mm, dl H13, c max, le min, Längen l = 10..200 mm mit min/max)",
+      "zitat": "Zwar handelt es sich bei einem Bolzen nach DIN EN 22340 / ISO 2340 Form B prinzipiell um einen genormten Bolzen, jedoch sind die Einbausituationen oftmals individuell und spezifisch und selten gleicht ein Bolzen dem anderen.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/din_en_22340",
+      "stelle": "Maßtabelle DIN EN 22340 (d = 3..100 mm, d1, c max, le min, handelsübliche Längen l = 6..200 mm)",
+      "zitat": "This norm specifies the characteristics of products without (type A) and with split pin holes (type B) with metric dimensions and nominal diameters from 3 mm up to and including 100 mm with reference to International Standards",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://engineeringhardware.com/guide/standard/iso-2340-iso-2340ab-headless-clevis-pins/",
+      "stelle": "Tabelle Dimensions Specified by ISO 2340 (d = 3..100 mm, Plain und with split pin holes, Length range l)",
+      "zitat": "ISO 2340 specifies the dimensions and tolerances for headless clevis pins (plain and with cotter pin holes).",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://amesweb.info/Fasteners/Pins/Clevis_Pins_Dimensions_Metric.aspx",
+      "stelle": "Notes und Parameterliste ISO 2341 / ISO 2340 (Toleranzen d h11, dl H13, Klemmlänge lh = l - 2*le, Härte 125–245 HV)",
+      "zitat": "ISO 2341 and ISO 2340 specify the characteristics of clevis pins with and without head respectively for nominal diameters from 3 to 100 mm inclusive.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://online-schrauben.de/shop/ipage/technische-daten-DIN-1443-b-cat-253462",
+      "stelle": "Technische Maße für DIN 1443 Bolzen ohne Kopf, Form B mit Splintlöcher (d = 4..24 mm)",
+      "zitat": "Technische Maße für DIN 1443 Bolzen ohne Kopf, Form B mit Splintlöcher ähnl. ISO 2340",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Normative Veränderungen bei Bolzen und Stiften, Seite TI-10",
+      "zitat": "Bolzen 1443 2340 Teilweise andere Nennlängen [...] Diese DIN-Normen wurden zurückgezogen",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Kopflose Bolzen nach ISO 2340 ermöglichen eine symmetrische, beidseitig montierbare Gelenkverbindung mit engem Schafttoleranzfeld h11 für montagefreundliche Spielpassungen in Lageraugen und Gabelköpfen. Der Mindestabstand le min stellt zwischen Bolzenstirnfläche und Splintloch ausreichend Restwandstärke gegen Ausreißen des Splints unter axialen Verschiebe- oder Stoßkräften sicher, während die Endfase c das Einführen in das Gelenkauge erleichtert.",
+  "ausnahmen": "DIN EN ISO 2340 ersetzt DIN 1443 (mit teilweise abweichenden Nennlängen laut Reyher TI-10), während DIN 1433 ohne ISO-Nachfolger zurückgezogen wurde. Im Unterschied zur Fragestellung zu Bolzen ohne Kopf regelt DIN 1445 Bolzen mit Kopf und Gewindezapfen (ohne Splintloch; siehe din1445_bolzen_mit_kopf_gewindezapfen). In der Webtabelle von mbo Oßwald enthalten die Längen-Grenzwerte für l = 12 mm („112,5“ statt 12,5 mm), l = 65 mm („64,28“) und l = 95 mm („95,78“) offensichtliche Tippfehler gegenüber der ±0,5- bzw. ±0,75-mm-Reihe. Bei wechselnden Querbelastungen im Bahnbereich empfiehlt AmesWeb die nächstgrößere Splintabmessung; wird eine von l − 2·le abweichende Klemmlänge lh benötigt, ist lh in der Bezeichnung anzugeben, wobei le niemals kleiner als le min sein darf.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenk_axiale_sicherung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2341_bolzen_mit_kopf_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din1445_bolzen_mit_kopf_gewindezapfen"
+    }
+  ]
+}

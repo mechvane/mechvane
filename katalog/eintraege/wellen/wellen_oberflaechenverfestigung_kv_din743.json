@@ -1,0 +1,155 @@
+{
+  "id": "wellen_oberflaechenverfestigung_kv_din743",
+  "aussage": "Beim Dauerfestigkeitsnachweis von Achsen und Wellen nach DIN 743 (vgl. welle_dauerfestigkeitsnachweis_din743) berücksichtigt der Einflussfaktor der Oberflächenverfestigung K_V (in K_σ = (β_σ / K_2(d) + 1 / K_Fσ − 1) / K_V und K_τ = (β_τ / K_2(d) + 1 / K_Fτ − 1) / K_V) die Steigerung der Dauerfestigkeit durch verfestigte Randzonen und Druckeigenspannungen infolge thermochemischer, thermischer oder mechanischer Verfahren. DIN 743-2 (Ausgabe nach schweizer-fn.de und baymp.de) nennt für den Durchmesserbereich 7 bzw. 8 mm <= d <= 25 mm sowie den Übergangsbereich 25 mm <= d <= 40 mm folgende Richtwertspannen für K_V: Nitrieren (d = 8..25 mm: 1,15–1,25; d = 25..40 mm: 1,10–1,15), Einsatzhärten (d = 8..25 mm: 1,20–2,10; d = 25..40 mm: 1,10–1,50), Karbonitrierhärten / Carbonitrieren (d = 8..25 mm: 1,10–1,90; d = 25..40 mm: 1,00–1,40), Rollen bzw. Festwalzen (d = 7..25 mm: 1,20–1,40; d = 25..40 mm: 1,10–1,25), Kugelstrahlen (d = 7..25 mm: 1,10–1,30; d = 25..40 mm: 1,10–1,20) sowie Induktiv- und Flammhärten (d = 7..25 mm: 1,20–1,60; d = 25..40 mm: 1,10–1,40). Nach den Auslegungsregeln der HS Anhalt wird zwischen ungekerbten Proben (Zeile u, wenn die Kerbwirkungszahl bereits an oberflächenverfestigten Proben ermittelt wurde) und gekerbten Bauteilen (Zeile g, wenn die Kerbwirkungszahl an nicht verfestigten Proben bestimmt wurde) unterschieden; liegen keine bauteilbezogenen Versuchsergebnisse vor, sind konservativ die kleineren Werte anzusetzen. Im Bereich 25 mm <= d <= 40 mm erfolgt eine lineare Abnahme, und für Wellendurchmesser d > 40 mm ist ohne Versuchsnachweis K_V = 1 zu setzen.",
+  "werte": [
+    {
+      "name": "Durchmesserbereich untere Stufe für K_V Nitrieren, Einsatzhärten und Karbonitrieren",
+      "bereich": [8, 25],
+      "einheit": "mm"
+    },
+    {
+      "name": "Durchmesserbereich untere Stufe für K_V Rollen (Festwalzen), Kugelstrahlen und Induktiv-/Flammhärten",
+      "bereich": [7, 25],
+      "einheit": "mm"
+    },
+    {
+      "name": "Durchmesserbereich obere Übergangsstufe für K_V mit linearer Abnahme (alle Verfahren)",
+      "bereich": [25, 40],
+      "einheit": "mm"
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Nitrieren (8 <= d <= 25 mm)",
+      "bereich": [1.15, 1.25],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Nitrieren (25 <= d <= 40 mm)",
+      "bereich": [1.1, 1.15],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Einsatzhärten (8 <= d <= 25 mm)",
+      "bereich": [1.2, 2.1],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Einsatzhärten (25 <= d <= 40 mm)",
+      "bereich": [1.1, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Karbonitrierhärten / Carbonitrieren (8 <= d <= 25 mm)",
+      "bereich": [1.1, 1.9],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Karbonitrierhärten / Carbonitrieren (25 <= d <= 40 mm)",
+      "bereich": [1.0, 1.4],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Rollen / Festwalzen (7 <= d <= 25 mm)",
+      "bereich": [1.2, 1.4],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Rollen / Festwalzen (25 <= d <= 40 mm)",
+      "bereich": [1.1, 1.25],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Kugelstrahlen (7 <= d <= 25 mm)",
+      "bereich": [1.1, 1.3],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Kugelstrahlen (25 <= d <= 40 mm)",
+      "bereich": [1.1, 1.2],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Induktiv- und Flammhärten (7 <= d <= 25 mm)",
+      "bereich": [1.2, 1.6],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V Induktiv- und Flammhärten (25 <= d <= 40 mm)",
+      "bereich": [1.1, 1.4],
+      "einheit": ""
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V für Wellendurchmesser d > 40 mm ohne Versuchsnachweis",
+      "wert": 1,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Einsatzstahl",
+      "Nitrierstahl"
+    ],
+    "verfahren": [
+      "Nitrieren",
+      "Einsatzhärten",
+      "Karbonitrieren",
+      "Festwalzen",
+      "Kugelstrahlen",
+      "Induktivhärten",
+      "Flammhärten"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Wellenabsatz",
+      "Rundnut",
+      "Oberflächenverfestigung"
+    ],
+    "groesse": [
+      "7..40 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/wellen_achsen/wellen_achsen_start.php",
+      "stelle": "Abschnitt Einflussfaktor für Oberflächenverfestigung Kv (Tabelle Kv Faktor für Nitrieren, Einsatzhärten, Karbonitrierhärten, Rollen, Kugelstrahlen, Induktivhärten/Flammhärten)",
+      "zitat": "Der Einflussfaktor der Oberflächenverfestigung Kv berücksichtigt den Einfluss (Eigenspannung, Härte) des veränderten Oberflächenzustandes durch das jeweilige technologische Verfahren auf die Dauerfestigkeit.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.baymp.de/docu/n743.pdf",
+      "stelle": "Anleitung ZN743 / BayMP (S. 2, Tabelle Auszug aus DIN 743-2 für KV: Nitrieren, Einsatzhärten, Carbonitrieren, Rollen, Kugelstrahlen, Induktiv- und Flammhärten)",
+      "zitat": "DIN 743 wird KV immer zu 1 gesetzt.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Kap. 3.3 Einflussfaktor der Oberflächenverfestigung (Folien 43–44)",
+      "zitat": "Liegen keine Versuchsergebnisse vor, so sind die kleineren Werte zu verwenden.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Festwalzen",
+      "stelle": "Abschnitte Einleitung, Vergleich mit dem Glattwalzen und Einstichverfahren (Rollen bzw. Kugeln an Wellenabsätzen)",
+      "zitat": "Wie beim Glattwalzen wird die Randschicht mit Hilfe einer oder mehrerer Rollen bzw. Kugeln plastifiziert und umgeformt.",
+      "abgerufen": "2026-12-12"
+    }
+  ],
+  "begruendung": "Thermochemische, thermische und mechanische Verfestigungsverfahren erhöhen die Randzonenfestigkeit und erzeugen oberflächennahe Druckeigenspannungen, welche die Rissinitiierung unter schwingender Biege- und Torsionsbeanspruchung verzögern und Kerbwirkungen (z. B. an Wellenabsätzen und Rundnuten) abmildern. Da die Einhärte- bzw. Verfestigungstiefe gegenüber dem Querschnitt bei wachsendem Wellendurchmesser an relativer Wirkung verliert, sinken die Richtwerte zwischen 25 mm und 40 mm linear ab und nähern sich oberhalb von 40 mm ohne experimentellen Bauteilnachweis dem neutralen Faktor K_V = 1 an.",
+  "ausnahmen": "Ohne gesicherte Versuchsergebnisse am verfestigten Bauteil bzw. an gleichartig behandelten Proben sind stets die unteren Grenzwerte der Tabellenbereiche anzusetzen (in den Zahlenbeispielen der DIN 743 wird K_V konservativ oft pauschal zu 1 gesetzt). Wird die Kerbwirkungszahl β bereits experimentell an oberflächenverfestigten Proben bestimmt, erfasst K_V nur noch die Erhöhung der Grundwerkstoff-Dauerfestigkeit (ungekerbte Zeile u, meist K_V = 1 bei reinem Zug/Druck), nicht erneut die Kerbwirkungsverbesserung. Bei fehlender Mindesteinhärte- oder Nitriertiefe, scharfen Schleifkerben nach der Wärmebehandlung oder Zug-Eigenspannungen in der Übergangszone dürfen die Verfestigungsfaktoren nicht angesetzt werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_dauerfestigkeitsnachweis_din743"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellen_dauerfestigkeit_oberflaeche_groesse_einflussfaktoren"
+    }
+  ]
+}

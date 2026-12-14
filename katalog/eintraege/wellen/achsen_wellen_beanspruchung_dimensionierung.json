@@ -1,0 +1,92 @@
+{
+  "id": "achsen_wellen_beanspruchung_dimensionierung",
+  "aussage": "Achsen und Wellen unterscheiden sich grundlegend in Funktion und Beanspruchungsart: (1) Achsen tragen und lagern rotierende oder schwingende Maschinenteile und übertragen kein Drehmoment; ihre Hauptbeanspruchung ist daher reine Biegung (σb = Mb / Wb) mit Querkraftscherung (und ggf. Längskräften) als Zusatzbeanspruchung, jedoch ohne Torsion. Bei feststehenden (stillstehenden) Achsen liegt die Biegung ruhend oder zumeist schwellend vor (Flachbiegung mit Mittelspannung σbm = σbn / 2 und Ausschlagspannung σba = σbn / 2; in Überschlagsrechnungen wegen überlagerter Schwing- und Stoßlasten meist als Schwellbeanspruchung angesetzt); ihre Querschnittsform muss nicht zwingend rund sein. Bei drehend umlaufenden Achsen kehrt sich die Faserrichtung zur äußeren Querkraft bei jeder Umdrehung um, sodass immer Wechselbiegung (Umlaufbiegung mit σbm = 0, σba = σbn) vorliegt und ein dynamischer Dauerfestigkeitsnachweis maßgebend wird. (2) Wellen sind stets drehbeweglich ausgeführt und übertragen neben Querkräften und Biegemomenten (als Umlaufbiegung) immer auch Drehmomente, weshalb sie kombiniert auf Torsion (τt = Mt / Wt; statisch bei gleichförmigem Dauerbetrieb, schwellend bei häufigem An-/Ausschalten oder wechselnd im Reversierbetrieb, wobei selbst bei statischer Torsion ein dynamischer Anteil Mta = (KA − 1) · Mt,nenn zu berücksichtigen ist) und Biegung beansprucht werden, ergänzt um Querkraftschub (nach HS Anhalt nur bei gedrungenen Wellen l/d < 5 kerbspannungsrelevant; in DIN 743 kein dominierender Querkraftschub) und ggf. Axialkräfte. Für die Dimensionierung folgt daraus: zunächst Überschlagsrechnung des Entwurfsdurchmessers (nach Niemann je nach Bauart ruhende Achse, umlaufende Achse, reine Torsionswelle oder Welle unter Torsion und Biegung mit entsprechend reduzierter zulässiger Nennspannung oder Vergleichsmoment Mv = sqrt(Mb² + (φ · Mt)²) mit Hypothesenfaktor φ = 1,73 nach GEH), danach an den kritischen Querschnitten mit Kerbwirkung sowohl Nachweis gegen Fließen/Gewaltbruch aus den Maximalspannungen (SF) als auch Dauerfestigkeitsnachweis gegen Ermüdungsbruch aus den Ausschlag- und Mittelspannungen (SD, z. B. nach DIN 743), sowie Prüfung der Steifigkeit (Durchbiegung, Neigung, Verdrehung) und der kritischen Drehzahlen.",
+  "werte": [
+    {
+      "name": "Hypothesenfaktor φ für Vergleichsmoment nach GEH (schweizer-fn.de)",
+      "wert": 1.73,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert zulässige Durchbiegung Wellen und Achsen im Maschinenbau",
+      "wert": 0.3,
+      "einheit": "mm/m"
+    },
+    {
+      "name": "Richtwert zulässige Durchbiegung Wellen und Achsen im Werkzeugmaschinenbau",
+      "wert": 0.2,
+      "einheit": "mm/m"
+    },
+    {
+      "name": "Richtwert zulässige Verdrehung bei Torsion",
+      "wert": 0.25,
+      "einheit": "°/m"
+    },
+    {
+      "name": "Grenz-Schlankheitsverhältnis l/d für Kerbspannung bei Querkraftschub (HS Anhalt)",
+      "wert": 5,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Baustahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis",
+      "Drehen"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Wellenabsatz",
+      "Lagersitz"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/06_ME_Wellen_und_Achsen_Stud.pdf",
+      "stelle": "Kapitel 6.1 Einführung (Folien 5–10), Kapitel 6.3 (Folie 38) und Kapitel 6.6 Tragfähigkeitsnachweis (Folie 79)",
+      "zitat": "Neben der Drehmomentenübertragung übernehmen Wellen zusätzlich Abstützaufgaben (Querkräfte und Biegemomente, auch Längskräfte). Wellen sind immer drehbeweglich ausgeführt.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Kapitel 1.1 Anwendungsbereich (Folien 3–8)",
+      "zitat": "Bei Wellen und umlaufenden Achsen tritt Biegung immer wechselnd auf!",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch26.html",
+      "stelle": "Kapitel 26 Überschlägige Wellendimensionierung nach Niemann (Abschnitt 26.3 Belastungsarten)",
+      "zitat": "Bei der Dimensionierung ist zwischen Wellen zu unterscheiden, die allein auf Torsion beansprucht werden und solchen, die zusätzlich Biegespannungen übertragen. Entsprechend ist die zulässige Torsions-Nennspannung unterschiedlich anzusetzen.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/wellen_achsen/wellen_achsen_start.php",
+      "stelle": "Abschnitte Wellendurchmesser bei Biege- und Torsionsbelastung, Zulässige Verformungen und Gestaltfestigkeit",
+      "zitat": "Der oben ermittelte Durchmesser, bei Biegebelastung, ist nur an der Stelle mit dem höchsten Biegemoment erforderlich.",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "begruendung": "Durch die Drehung eines Bauteils unter ortsfester Querkraft wandert jede Randfaser periodisch von der Zug- in die Druckzone, sodass umlaufende Achsen und Wellen stets einer Wechselbiegung unterliegen, gegen die die Wechselfestigkeit σbW und Kerbwirkungen maßgebend sind. Bei stillstehenden Achsen bleibt die Belastungsrichtung relativ zum Querschnitt konstant (ruhend oder schwellend), wodurch Kerben deutlich geringeren Einfluss auf Ermüdung haben und die Streck- bzw. Schwellfestigkeit sowie Querkraftschub bei kurzen Zapfen im Vordergrund stehen. Bei Wellen überlagert sich zusätzlich die Torsionsschubspannung mit der Biegewechselspannung zu einem mehrachsigen Spannungszustand.",
+  "ausnahmen": "DIN 743 gilt laut HS Anhalt und eAssistant nur für nicht geschweißte Wellen und Achsen aus Stahl im Temperaturbereich −40 °C bis 150 °C ohne dominierenden Querkraftschub und ohne Knickgefahr; bei kurzen Trägern oder Zapfen (l/d < 5) ist der Querkraftschub mit einzubeziehen. Bei der überschlägigen Dimensionierung (Niemann / schweizer-fn.de) ist zu beachten, dass der daraus bestimmte Durchmesser oft nicht durch die Festigkeit allein, sondern durch zulässige Durchbiegung (z. B. 0,2 mm/m im Werkzeugmaschinenbau, 0,3 mm/m im allgemeinen Maschinenbau, 0,5 mm/m im Landmaschinenbau), zulässige Lagerneigung oder biege- bzw. drehkritische Drehzahlen begrenzt wird.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kraftfluss_kerbwirkung_kerbfaktoren"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellenabsatz_mindest_uebergangsradius"
+    }
+  ]
+}

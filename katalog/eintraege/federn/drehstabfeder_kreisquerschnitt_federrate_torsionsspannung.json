@@ -1,0 +1,96 @@
+{
+  "id": "drehstabfeder_kreisquerschnitt_federrate_torsionsspannung",
+  "aussage": "Eine gerade Drehstabfeder (Torsionsstab) mit Vollkreisquerschnitt (Durchmesser d, wirksame federnde Länge L bzw. l zwischen den Einspannstellen, Schubmodul G) wird um ihre Längsachse auf Torsion beansprucht. Mit dem polaren Flächenträgheitsmoment des Kreisquerschnitts I_p = I_t = π · d⁴ / 32 und dem polaren Widerstandsmoment W_p = W_t = π · d³ / 16 ergibt sich unter dem Torsionsmoment M_t der elastische Verdrehwinkel φ (im Bogenmaß rad) zu φ = (M_t · L) / (G · I_p) = (32 · M_t · L) / (π · G · d⁴). Daraus folgt die lineare Drehfederrate (Torsionsfederrate / Direktionsmoment D) bezogen auf das Bogenmaß zu R_φ = M_t / φ = (G · I_p) / L = (π · G · d⁴) / (32 · L) (in Nmm/rad bzw. Nm/rad) sowie bezogen auf das Gradmaß (α in ° mit 1 rad = 180°/π) zu R_M = M_t / α = (π² · G · d⁴) / (5760 · L) (in Nmm/°): Eine Verdopplung des Stabdurchmessers d erhöht die Federrate um den Faktor 16, eine größere wirksame Länge L verringert sie umgekehrt proportional. Die Schubspannung wächst linear mit dem Radius und erreicht ihr Maximum an der äußersten Randfaser (r = d / 2): τ_t,max = M_t / W_p = (16 · M_t) / (π · d³) <= τ_zul, ausgedrückt über den Verdrehwinkel φ (in rad), den Schubmodul G, den Durchmesser d und die wirksame Länge L gilt gleichwertig τ_t,max = (G · d · φ) / (2 · L). Die bei linearer Kennlinie gespeicherte Federarbeit beträgt W = 0,5 · M_t · φ.",
+  "werte": [
+    {
+      "name": "Formel Verdrehwinkel φ einer Drehstabfeder (Vollkreis, in rad)",
+      "wert": "φ = (M_t · L) / (G · I_p) = (32 · M_t · L) / (π · G · d⁴)",
+      "einheit": "rad"
+    },
+    {
+      "name": "Formel Torsions-Federrate R_φ (Drehfederrate, Vollkreis, bezogen auf rad)",
+      "wert": "R_φ = M_t / φ = (G · I_p) / L = (π · G · d⁴) / (32 · L)",
+      "einheit": "Nmm/rad (bzw. Nm/rad)"
+    },
+    {
+      "name": "Formel Momentfederrate R_M (Drehfederrate, Vollkreis, bezogen auf °)",
+      "wert": "R_M = M_t / α = (π² · G · d⁴) / (5760 · L)",
+      "einheit": "Nmm/°"
+    },
+    {
+      "name": "Formel maximale Torsionsspannung τ_t,max aus Torsionsmoment M_t (Vollkreis)",
+      "wert": "τ_t,max = M_t / W_p = (16 · M_t) / (π · d³)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel maximale Torsionsspannung τ_t,max aus Verdrehwinkel φ, G, d und L (Vollkreis)",
+      "wert": "τ_t,max = (G · d · φ) / (2 · L)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel gespeicherte Federarbeit W einer Drehstabfeder (φ in rad)",
+      "wert": "W = 0,5 · M_t · φ",
+      "einheit": "Nmm (bzw. J)"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Stahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Federauslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Drehstabfeder",
+      "Torsionsstab",
+      "Federrate",
+      "Torsionsspannung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://de.wikipedia.org/wiki/Drehstabfeder",
+      "stelle": "Abschnitte Berechnung von Verformung und Festigkeit (1.1 Elastische Verformung und 1.2 Festigkeit)",
+      "zitat": "Beim Verdrehen des Stabes um seine Längsachse entstehen in seinen Querschnitten Scherspannungen, die Torsionsspannungen genannt werden und mit dem von außen angebrachten Torsionsmoment im Gleichgewicht stehen.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Torsion_(Mechanik)",
+      "stelle": "Abschnitte Torsion ohne Verwölbung und Torsionsträgheitsmoment",
+      "zitat": "Ausschließlich für Kreis- und für geschlossene Kreisringquerschnitte ist das Torsionsträgheitsmoment gleich dem polaren Flächenträgheitsmoment Ip:",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/torsion-berechnen/",
+      "stelle": "Abschnitt Torsion berechnen – die wichtigsten Formeln (Wp, It, τt, φ)",
+      "zitat": "Für kreisrunde und kreisringförmige Querschnitte – der mit Abstand häufigste Fall bei Wellen – lässt sich Torsion vergleichsweise einfach mit geschlossenen Formeln berechnen.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://blog.federnshop.com/torsionsfedern/",
+      "stelle": "Abschnitt Stab- und Drehstabfeder",
+      "zitat": "Die Stab- oder Drehstabfeder hat einen gestreckten, stabförmigen Aufbau. Wird der Stab um seine eigene Längsachse verdreht, entsteht eine Schubspannung.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Bei einem geraden Stab mit Vollkreisquerschnitt bleiben ebene Querschnitte bei reiner Torsion eben und verwölbungsfrei, sodass das Torsionsträgheitsmoment I_t exakt mit dem polaren Flächenträgheitsmoment I_p = π · d⁴ / 32 zusammenfällt und die Schubspannungsverteilung rotationssymmetrisch linear mit dem Radius bis zum Randmaximum τ_t,max = M_t / W_p ansteigt (anders als bei gewundenen Schraubenfedern ist daher kein Krümmungskorrekturfaktor erforderlich). Da sowohl die Steifigkeit (d⁴) als auch die Tragfähigkeit (d³) stark vom Stabdurchmesser abhängen, erzielt eine große wirksame Stablänge L bei kleinem d eine weiche Kennlinie mit hohem elastischem Verdrehweg.",
+  "ausnahmen": "Die geschlossenen Formeln gelten nur im linear-elastischen Bereich (τ_t,max <= τ_zul) für gerade, ungekerbte Stäbe mit Vollkreisquerschnitt unter reiner Torsion. Übergänge an den Einspannenden (Vierkant-, Sechskant- oder Kerbzahnköpfe mit höherem Durchmesser) verdrehen sich nur anteilig und werden über eine angepasste wirksame Länge L sowie Kerbwirkungsfaktoren (und ggf. überlagerte Biegung bei einseitiger Krafteinleitung) berücksichtigt. Für Hohlwellen (Kreisringquerschnitt) gelten I_p = π · (D⁴ - d_i⁴) / 32 und W_p = π · (D⁴ - d_i⁴) / (16 · D), für Rechteck- oder geschichtete Blattstabquerschnitte treten Querschnittsverwölbungen auf, sodass St.-Venantsche Beiwerte erforderlich sind.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "vollkreis_polares_torsionswiderstandsmoment"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_stahl_kupferlegierungen"
+    }
+  ]
+}

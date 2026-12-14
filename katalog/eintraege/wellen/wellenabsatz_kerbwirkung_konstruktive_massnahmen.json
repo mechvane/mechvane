@@ -1,0 +1,90 @@
+{
+  "id": "wellenabsatz_kerbwirkung_konstruktive_massnahmen",
+  "aussage": "Die Kerbwirkung an Wellenabsätzen und Querschnittsübergängen entsteht durch die Umlenkung und Verdichtung des Kraftflusses und lässt sich durch gezielte konstruktive Maßnahmen deutlich senken: (1) Kerben grundsätzlich vermeiden oder abmildern und das Überlagern mehrerer Kerbarten an derselben Stelle (z. B. Wellenabsatz unmittelbar neben Passfedernut, Sicherungsringnut, Querbohrung oder inneren Werkstofffehlern wie Lunkern) strikt verhindern. (2) Übergangsradien großzügig ausrunden statt scharfkantig absetzen und unnötig große Durchmessersprünge (D/d) vermeiden; besonders im Bereich kleiner Radienverhältnisse r/d zwischen 0,01 und 0,05 steigt die Formzahl αk sehr steil an, während fließende bzw. spannungsoptimierte Konturen (z. B. Baud-Profil für gleichmäßige Randfaserspannung) den Kraftfluss sanft umlenken. (3) Wenn ein rechter Winkel als axiale Lagerschulter erforderlich ist, einen kerbwirkungsarmen Freistich wählen – etwa nach DIN 509 Form H mit größerem Übergangsradius statt der platzsparenderen Form G mit höherer Kerbwirkung. (4) Bei unvermeidbaren Hauptkerben (scharfer Wellenabsatz für Wälzlager, Sicherungsringnut, Passfeder) gezielte Entlastungskerben neben der Gefahrenstelle anordnen, um den Kraftfluss sanfter umzuleiten; hierbei sind Nuttiefe und die dadurch höher belasteten Nachbarbereiche rechnerisch zu prüfen. (5) Im Kerbgrund eine möglichst geringe Oberflächenrauheit (Feinstbearbeitung/Polieren) vorsehen, da raue Oberflächen als zusätzliche Mikrokerben wirken.",
+  "werte": [
+    {
+      "name": "Bereich kleiner Radienverhältnisse r/d mit besonders steilem Formzahlanstieg",
+      "bereich": [0.01, 0.05],
+      "einheit": ""
+    },
+    {
+      "name": "Typischer Bereich der Formzahl Kt im Maschinenbau (Einbock Akademie)",
+      "bereich": [1, 5],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Baustahl",
+      "Gusseisen",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Schleifen",
+      "Auslegung"
+    ],
+    "feature": [
+      "Wellenabsatz",
+      "Übergangsradius",
+      "Freistich",
+      "Entlastungskerbe",
+      "Welle"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/formzahl/",
+      "stelle": "Abschnitte Definition der Formzahl und Ermittlung in der Praxis",
+      "zitat": "Je kleiner der Übergangsradius und je größer der Durchmessersprung an einer Kerbe, desto höher fällt αk aus – und desto empfindlicher reagiert das Bauteil auf schwingende Belastung.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.einbock-akademie.de/entlastungskerbe-mythos-oder-wirklichkeit/",
+      "stelle": "Abschnitte Entlastungskerben und Auf den Punkt",
+      "zitat": "Sinn macht es immer dann über Entlastungskerben nachzudenken, wenn die „Hauptkerbe“ nicht vermeidbar ist. Dies kann bei z.B. Sicherungsringnutzen, Passfedern oder auch scharfen Wellenabsetzen (Kugellagersitze) der Fall sein.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.maschinenbau-wissen.de/skript3/konstrkution-entwicklung/technisches-zeichnen/163-freistich",
+      "stelle": "Abschnitt Freistichformen nach DIN 509",
+      "zitat": "Freistichform H kommt zur Anwendung, wenn die Kerbwirkung in der Kante gering sein soll.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.maschinenbau-wissen.de/skript3/mechanik/festigkeitslehre/119-kerbwirkung",
+      "stelle": "Abschnitt Einfluss der Form einer Kerbe",
+      "zitat": "Eine spitze oder tiefe Kerbe besitzt eine stärkere Wirkung als eine gerundete oder flache Kerbe. Diese Erkenntnis ist für die Konstruktion äußerst interessant. Ein Konstruktions-Tipp heißt hier also ganz klar: Kerben sollten immer verrundet werden!",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/06_ME_Wellen_und_Achsen_Stud.pdf",
+      "stelle": "Kapitel 6.3 Kerbwirkung / Kerbreduzierende Gestaltung (Folien 50–55 und 71)",
+      "zitat": "Tragfähigkeitssteigerungen lassen sich durch Anwendung von Entlastungskerben erzielen, wobei die Nuttiefe der Entlastungskerben von großem Einfluss sind.",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "begruendung": "Abrupte Querschnittssprünge stören den gleichmäßigen Kraftfluss, verdichten die Kraftlinien am Übergang und erzeugen einen mehrachsigen Zugspannungszustand im Kerbgrund, der bei dynamischer Beanspruchung (insbesondere Umlaufbiegung) Ermüdungsrisse einleitet. Große Übergangsradien, ausgerundete Freistiche (DIN 509 Form H), eine strömungsgünstige Konturführung und gezielt gesetzte Entlastungskerben lenken den Kraftfluss weicher um und bauen die Spitzenspannung σmax = αk · σn ab; das Entkoppeln verschiedener Kerben verhindert deren gegenseitige Verstärkung.",
+  "ausnahmen": "Entlastungskerben erhöhen zwangsläufig die Spannungen in benachbarten, zuvor weniger belasteten Querschnitten (Einbock Akademie) und müssen daher geometrisch passend (Nuttiefe, Abstand) ausgelegt werden. Große Übergangsradien dürfen an Lagersitzen oder Nabenanschlägen nicht mit der Fase des Gegenbauteils kollidieren (Aufreiten); dort sind genormte Freistiche (DIN 509) oder Übergangsradien r_a < r_s,min vorzusehen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellenabsatz_mindest_uebergangsradius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "freistich_din509_form_f_waelzlagersitz"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kraftfluss_kerbwirkung_kerbfaktoren"
+    }
+  ]
+}

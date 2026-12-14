@@ -1,0 +1,246 @@
+{
+  "id": "spannstifte_zweischnittige_mindestscherkraft",
+  "aussage": "Geschlitzte Spannstifte (Spannhülsen) und Spiralspannstifte aus Federstahl besitzen genormte zweischnittige Mindest-Abscherkräfte bis zum Bruch (in kN), die stark mit dem Nenndurchmesser d ansteigen und sich zwischen schwerer, leichter und spiralgewickelter Bauform unterscheiden: (1) Geschlitzte Spannstifte, schwere Ausführung nach DIN EN ISO 8752 (ersetzt DIN 1481, Federstahl, zweischnittig): d = 1 mm -> 0,7 kN; d = 1,5 mm -> 1,58 kN; d = 2 mm -> 2,82 kN; d = 2,5 mm -> 4,38 kN; d = 3 mm -> 6,32 kN; d = 3,5 mm -> 9,06 kN; d = 4 mm -> 11,24 kN; d = 4,5 mm -> 15,36 kN; d = 5 mm -> 17,54 kN; d = 6 mm -> 26,04 kN; d = 8 mm -> 42,76 kN; d = 10 mm -> 70,16 kN; d = 12 mm -> 104,1 kN; d = 13 mm -> 115,12 kN; d = 14 mm -> 144,7 kN; d = 16 mm -> 171 kN; d = 18 mm -> 222,5 kN; d = 20 mm -> 280,6 kN; d = 21 mm -> 298,2 kN; d = 25 mm -> 438,5 kN; d = 28 mm -> 542,6 kN; d = 30 mm -> 631,4 kN; d = 35 mm -> 859 kN; d = 40 mm -> 1068 kN (Fuller Fasteners nennt zudem d = 32 mm -> 684 kN, d = 38 mm -> 1003 kN, d = 45 mm -> 1360 kN, d = 50 mm -> 1685 kN). (2) Geschlitzte Spannstifte, leichte Ausführung nach ISO 13337 (entspricht DIN 7346, Federstahl, zweischnittig): d = 2 mm -> 1,5 kN; d = 2,5 mm -> 2,4 kN; d = 3 mm -> 3,5 kN; d = 4 mm -> 8 kN; d = 5 mm -> 10,4 kN; d = 6 mm -> 18 kN; d = 8 mm -> 24 kN; d = 10 mm -> 40 kN; d = 12 mm -> 48 kN; d = 13 mm -> 66 kN; d = 16 mm -> 98 kN; d = 21 mm -> 168 kN. (3) Spiralspannstifte, Regelausführung nach ISO 8750 (entspricht DIN 7343, Federstahl, zweischnittig): d = 1 mm -> 0,6 kN; d = 1,5 mm -> 1,45 kN; d = 2 mm -> 2,5 kN; d = 2,5 mm -> 3,9 kN; d = 3 mm -> 5,5 kN; d = 3,5 mm -> 7,5 kN; d = 4 mm -> 9,6 kN; d = 5 mm -> 15 kN; d = 6 mm -> 22 kN; d = 8 mm -> 39 kN; d = 10 mm -> 62 kN; d = 12 mm -> 89 kN; d = 14 mm -> 120 kN; d = 16 mm -> 155 kN (Fuller zusätzlich d = 0,8 mm -> 0,4 kN; d = 1,2 mm -> 0,9 kN; d = 20 mm -> 250 kN).",
+  "werte": [
+    {
+      "name": "ISO 8752 (schwere Spannstifte, Federstahl) zweischnittige Mindestscherkraft Bereich d = 1..40 mm",
+      "bereich": [0.7, 1068],
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 1 mm: zweischnittige Mindestscherkraft",
+      "wert": 0.7,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 1,5 mm: zweischnittige Mindestscherkraft",
+      "wert": 1.58,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 2 mm: zweischnittige Mindestscherkraft",
+      "wert": 2.82,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 2,5 mm: zweischnittige Mindestscherkraft",
+      "wert": 4.38,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 3 mm: zweischnittige Mindestscherkraft",
+      "wert": 6.32,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 4 mm: zweischnittige Mindestscherkraft",
+      "wert": 11.24,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 5 mm: zweischnittige Mindestscherkraft",
+      "wert": 17.54,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 6 mm: zweischnittige Mindestscherkraft",
+      "wert": 26.04,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 8 mm: zweischnittige Mindestscherkraft",
+      "wert": 42.76,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 10 mm: zweischnittige Mindestscherkraft",
+      "wert": 70.16,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 12 mm: zweischnittige Mindestscherkraft",
+      "wert": 104.1,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 16 mm: zweischnittige Mindestscherkraft",
+      "wert": 171,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 20 mm: zweischnittige Mindestscherkraft",
+      "wert": 280.6,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 25 mm: zweischnittige Mindestscherkraft",
+      "wert": 438.5,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 30 mm: zweischnittige Mindestscherkraft",
+      "wert": 631.4,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8752 d = 40 mm: zweischnittige Mindestscherkraft",
+      "wert": 1068,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 13337 / DIN 7346 (leichte Spannstifte, Federstahl) zweischnittige Mindestscherkraft Bereich d = 2..21 mm",
+      "bereich": [1.5, 168],
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 13337 d = 3 mm: zweischnittige Mindestscherkraft",
+      "wert": 3.5,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 13337 d = 4 mm: zweischnittige Mindestscherkraft",
+      "wert": 8,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 13337 d = 6 mm: zweischnittige Mindestscherkraft",
+      "wert": 18,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 13337 d = 8 mm: zweischnittige Mindestscherkraft",
+      "wert": 24,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 13337 d = 10 mm: zweischnittige Mindestscherkraft",
+      "wert": 40,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 13337 d = 12 mm: zweischnittige Mindestscherkraft",
+      "wert": 48,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8750 / DIN 7343 (Spiralspannstifte Regelausführung, Federstahl) zweischnittige Mindestscherkraft Bereich d = 1..16 mm",
+      "bereich": [0.6, 155],
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8750 d = 2 mm: zweischnittige Mindestscherkraft (Federstahl)",
+      "wert": 2.5,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8750 d = 4 mm: zweischnittige Mindestscherkraft (Federstahl)",
+      "wert": 9.6,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8750 d = 6 mm: zweischnittige Mindestscherkraft (Federstahl)",
+      "wert": 22,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8750 d = 8 mm: zweischnittige Mindestscherkraft (Federstahl)",
+      "wert": 39,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8750 d = 10 mm: zweischnittige Mindestscherkraft (Federstahl)",
+      "wert": 62,
+      "einheit": "kN"
+    },
+    {
+      "name": "ISO 8750 d = 12 mm: zweischnittige Mindestscherkraft (Federstahl)",
+      "wert": 89,
+      "einheit": "kN"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl"
+    ],
+    "verfahren": [
+      "Stiftverbindung",
+      "Scherprüfung"
+    ],
+    "feature": [
+      "Spannstift",
+      "Spannhülse",
+      "Spiralspannstift",
+      "Stiftverbindung"
+    ],
+    "groesse": [
+      "1 mm",
+      "1,5 mm",
+      "2 mm",
+      "2,5 mm",
+      "3 mm",
+      "3,5 mm",
+      "4 mm",
+      "4,5 mm",
+      "5 mm",
+      "6 mm",
+      "8 mm",
+      "10 mm",
+      "12 mm",
+      "13 mm",
+      "14 mm",
+      "16 mm",
+      "18 mm",
+      "20 mm",
+      "21 mm",
+      "25 mm",
+      "28 mm",
+      "30 mm",
+      "35 mm",
+      "40 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Reyher Technische Informationen, S. 120–121 (Maße für Stifte: ISO 8752, ISO 8750, ISO 13337, Abscherkraft zweischnittig in kN)",
+      "zitat": "zweischnittig in kN, nur für Federstahl",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.schrauben-lexikon.de/norm/ISO_8752.asp",
+      "stelle": "Schrauben-Lexikon Technische Maße ISO 8752 / DIN 1481 (Abscherkraft für d = 1..40 mm)",
+      "zitat": "(austauschbar mit DIN 1481 Unterschied: Form A unter 12mm Durchmesser mit 2 Fasen (bisher nur bis 6mm))",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://fullerfasteners.com/tech/iso-8752-specifications-spring-type-straight-pins-slotted/",
+      "stelle": "ISO 8752 Specifications – Spring-type straight pins - slotted, Heavy duty (Minimum Double Shear, kN, d = 1..50 mm)",
+      "zitat": "Spring-type straight pins - slotted Heavy duty",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://fullerfasteners.com/tech/iso-8750-specifications-spring-type-straight-pins-coiled/",
+      "stelle": "ISO 8750 Specifications – Spring-type straight pins - coiled, Standard Duty (Minimum Double Shear, kN)",
+      "zitat": "Spring-type straight pins - coiled Standard Duty",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://fullerfasteners.com/tech/din-7346-specifications-spring-type-straight-pins/",
+      "stelle": "DIN 7346 Specifications – Spring-type Straight Pins (Minimum Double Shear, kN)",
+      "zitat": "DIN 7346 Specifications –  Spring-type Straight Pins",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Da Spannstifte und Spiralspannstifte hohle, geschlitzte bzw. spiralig gewickelte Federquerschnitte besitzen, lässt sich ihre Bruch-Scherkraft nicht einfach aus Vollkreisfläche mal Werkstoff-Scherfestigkeit berechnen. Deshalb geben die Normen und Herstellerkataloge im genormten Scherversuch (zwei Scherfugen) die zweischnittige Mindestbruchkraft in kN direkt als durchmesser- und bauformabhängigen Kennwert an; die Wandstärke s bestimmt dabei den tragenden Querschnitt (schwere Ausführung ISO 8752 trägt bei gleichem Durchmesser etwa das 1,5- bis 2-Fache der leichten Ausführung ISO 13337).",
+  "ausnahmen": "Alle genannten Werte sind Mindestbruchkräfte für Federstahl im zweischnittigen Prüfversuch (ohne Sicherheitsbeiwert); für die Auslegung im Betrieb ist ein ausreichender Sicherheitsfaktor gegen Bruch und bleibende Verformung sowie die Lochleibung im Bauteil anzusetzen, und bei einschnittiger Belastung halbiert sich die Scherkraft näherungsweise. Für nichtrostenden Stahl (z. B. A2 / 1.4310) gelten deutlich niedrigere Abscherkräfte (bei Fuller Fasteners ISO 8750 z. B. Reihe b bei d = 2 mm: 1,9 kN statt 2,5 kN, bei d = 6 mm: 16,8 kN statt 22 kN, bei d = 12 mm: 67 kN statt 89 kN). Bei ISO 8752 nennt Fuller bei d = 13 mm 115,1 kN statt 115,12 kN (Reyher/Schrauben-Lexikon) sowie zusätzlich Richtwerte bis d = 50 mm (1685 kN); bei ISO 8752 in der Tabelle von Schrauben-Lexikon enthält d = 18 mm einen offensichtlichen Satzfehler bei d1 (16,9 statt 18,9) und d = 35 mm bei d2 (221,5 statt 21,5), die Abscherkräfte stimmen jedoch mit Reyher und Fuller überein.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2338_zylinderstifte_ungehaertet_abmessungen"
+    }
+  ]
+}

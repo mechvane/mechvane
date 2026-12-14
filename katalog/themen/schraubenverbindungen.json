@@ -189,50 +189,64 @@
       "id": "f21",
       "frage": "Um welchen Faktor mindern sich Festigkeit und Vorspannung von Stahlschrauben bei erhöhter Betriebstemperatur, und ab welcher Temperatur ist Kriechen zu beachten?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "stahlschrauben_erhoehte_temperatur_festigkeit_vorspannung_kriechen"
+      ]
     },
     {
       "id": "f22",
       "frage": "Welche Anforderungen an Zähigkeit und Kerbschlagarbeit stellt man an Schrauben und Werkstoffe bei tiefen Temperaturen, und welche Werkstoffe sind dafür geeignet?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schrauben_tieftemperatur_zaehigkeit_kerbschlagarbeit_werkstoffe"
+      ]
     },
     {
       "id": "f23",
       "frage": "Welche Beiwerte alpha_b und k1 gelten für die Lochleibungstragfähigkeit von Schraubenverbindungen im Stahl- und Aluminiumbau nach EC3 und EC9?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "lochleibungstragfaehigkeit_alpha_b_k1_ec3_ec9"
+      ]
     },
     {
       "id": "f24",
       "frage": "Wie berechnet man die Schlupfkraft einer gleitfesten, planmäßig vorgespannten Schraubenverbindung im Stahlbau?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "gleitwiderstand_schlupfkraft_ec3"
+      ]
     },
     {
       "id": "f25",
       "frage": "Welche Steigung und welcher Flankendurchmesser gelten für metrische Trapezgewinde nach DIN 103?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "din103_trapezgewinde_steigung_flankendurchmesser"
+      ]
     },
     {
       "id": "f26",
       "frage": "Welche zulässigen Flächenpressungen gelten für Mutter und Gewindeflanken von Bewegungsschrauben, abhängig von Werkstoffpaarung und Betriebsart?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "bewegungsschrauben_zulaessige_flaechenpressung"
+      ]
     },
     {
       "id": "f27",
       "frage": "Wie berechnet man Wirkungsgrad und Selbsthemmung einer Bewegungsschraube aus Steigungswinkel und Reibungswinkel?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "bewegungsschrauben_wirkungsgrad_selbsthemmung"
+      ]
     },
     {
       "id": "f28",
@@ -257,12 +271,59 @@
       "id": "f30",
       "frage": "Wie werden die elastischen Nachgiebigkeiten von Schraube (Reihenschaltung der Schaft- und Gewindeabschnitte) und verspannten Teilen (Verformungskegel bzw. -hülse) für die Berechnung von Kraftverhältnis und Vorspannkraftverlust ermittelt?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schrauben_plattennachgiebigkeit_berechnung"
+      ]
     },
     {
       "id": "f31",
       "frage": "Wie wird die maximal zulässige Montagevorspannkraft unter Berücksichtigung von kombinierter Zug- und Torsionsbeanspruchung beim Anziehen (Streckgrenzenausnutzung) berechnet?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "montagevorspannkraft_zulaessig_zug_torsion"
+      ]
+    },
+    {
+      "id": "f32",
+      "frage": "Welche warmfesten und hochwarmfesten Schraubenwerkstoffe werden oberhalb von +300 °C eingesetzt, und welche maximalen Dauerbetriebstemperaturen sowie 0,2-%-Dehngrenzen gelten dafür?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "warmfeste_schraubenwerkstoffe_ueber_300c"
+      ]
+    },
+    {
+      "id": "f33",
+      "frage": "Wie berechnen sich die Abschertragfähigkeit Fv,Rd und die kombinierte Zug-Abscher-Interaktion von Schraubenverbindungen im Stahlbau nach EN 1993-1-8?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "abschertragfaehigkeit_zug_interaktion_ec3"
+      ]
+    },
+    {
+      "id": "f34",
+      "frage": "Wie werden Knicksicherheit (nach Euler oder Tetmajer) und biegekritische Drehzahl bei druckbeanspruchten oder schlanken Bewegungsschrauben berechnet?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "bewegungsschrauben_knicksicherheit_biegekritische_drehzahl"
+      ]
+    },
+    {
+      "id": "f35",
+      "frage": "Welche Gewindereibwerte gelten bei Bewegungsgewinden in Ruhe und in Bewegung für typische Werkstoffpaarungen und Schmierzustände?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "bewegungsschrauben_gewindereibwerte_ruhe_bewegung"
+      ]
+    },
+    {
+      "id": "f36",
+      "frage": "Wie berechnet sich die Durchstanztragfähigkeit Bp,Rd eines Schraubenkopfes oder einer Mutter im Stahlbau nach EN 1993-1-8, und ab welcher Mindestblechdicke ist der Nachweis nicht mehr maßgebend?",
       "art": "berechnung",
       "status": "offen",
       "eintraege": []

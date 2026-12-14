@@ -98,14 +98,9 @@
       "einheit": ""
     },
     {
-      "name": "Bezugstemperatur-Faktor Zähler in G_t = G_20 · (3620 - T) / 3600",
-      "wert": 3620,
-      "einheit": ""
-    },
-    {
-      "name": "Normierungs-Nenner in G_t = G_20 · (3620 - T) / 3600",
-      "wert": 3600,
-      "einheit": ""
+      "name": "Formel Schubmodul G_t bei Temperatur T (Näherung)",
+      "wert": "G_t = G_20 · (3620 - T) / 3600",
+      "einheit": "N/mm²"
     }
   ],
   "geltungsbereich": {

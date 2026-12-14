@@ -1,0 +1,90 @@
+{
+  "id": "bolzen_flaechenpressung_projektionsflaeche",
+  "aussage": "Die mittlere Flächenpressung (Lochleibungsdruck) eines querbelasteten Bolzens im Lagerauge oder in der Gabel wird vereinfachend als Quotient aus der zu übertragenden Querkraft F und der senkrecht zur Kraftrichtung projizierten Kontaktfläche A_proj berechnet: p = F / A_proj <= p_zul (in N/mm² bzw. MPa). Statt der gekrümmten Zylindermantelfläche oder der Bolzenquerschnittsfläche wird dabei als Projektionsfläche das Rechteck aus Bolzendurchmesser d und tragender Bauteildicke bzw. Lochleibungslänge angesetzt: Bei einem einteiligen Lagerauge bzw. einer Stange der Breite t_S (oder Länge l) gilt A_proj = d · t_S (bzw. d · l) und damit p = F / (d · t_S); bei einer zweischnittigen Gabel mit zwei gleich dicken Laschen der Breite t_G gilt A_proj = 2 · d · t_G und damit p = F / (2 · d · t_G). Der Nachweis p <= p_zul ist getrennt für alle Kontaktpartner (Stange und Gabel) gegen den zulässigen Wert des jeweils schwächeren Werkstoffs zu führen.",
+  "werte": [
+    {
+      "name": "Übliches Maßverhältnis Stangenbreite zu Bolzendurchmesser tS / d (Richtwert Aufbau Bolzenverbindung)",
+      "bereich": [1.5, 1.7],
+      "einheit": ""
+    },
+    {
+      "name": "Übliches Maßverhältnis Stangenbreite zu Gabelbreite tS / tG (zweischnittige Bolzenverbindung)",
+      "bereich": [2.0, 3.5],
+      "einheit": ""
+    },
+    {
+      "name": "Auslegungs-Maßverhältnis tS / d bei nicht gleitenden Flächen (HS Anhalt)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Auslegungs-Maßverhältnis tG / d bei nicht gleitenden Flächen (HS Anhalt)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Auslegungs-Maßverhältnis tS / d bei gleitenden Flächen (HS Anhalt)",
+      "wert": 1.6,
+      "einheit": ""
+    },
+    {
+      "name": "Auslegungs-Maßverhältnis tG / d bei gleitenden Flächen (HS Anhalt)",
+      "wert": 0.6,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Stahlguss",
+      "Grauguss",
+      "Bronze",
+      "Messing",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzenverbindung",
+      "Lagerauge",
+      "Gabel",
+      "Gelenk"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+      "stelle": "Kapitel 2.1 Beanspruchung – Bolzenverbindungen, Folien 10–13",
+      "zitat": "Davon ausgehend, dass die Biegebeanspruchung maßgebend ist, folgt durch Umwandlung vorangestellter Gleichungen folgende Bemessungsgleichung:",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/flaechenpressung-berechnen-2/",
+      "stelle": "Abschnitt Flächenpressung berechnen – die Formel / Bolzen- und Lochleibung",
+      "zitat": "Bei Bolzen-, Stift- und Nietverbindungen wird nicht die Querschnittsfläche des Bolzens angesetzt, sondern die projizierte Fläche aus Durchmesser und tragender Länge:",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://qomio.de/tools/flaechenpressung-rechner",
+      "stelle": "Abschnitte Flächenpressung berechnen: die Formel und Welche Fläche gilt?",
+      "zitat": "Entscheidend ist die tatsächlich tragende Fläche – bei gewölbten Kontakten die projizierte Fläche.",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "begruendung": "Zwischen zylindrischem Bolzen und Bohrungswand liegt ein gewölbter Kontakt mit ungleichmäßiger, näherungsweise kosinusförmiger Druckverteilung über den Umfang vor. Durch Projektion der Kontaktfläche in eine Ebene senkrecht zur Kraftrichtung ergibt sich mit A_proj = d · t bzw. 2 · d · t_G ein einfacher, praxisbewährter Rechenwert für die mittlere Flächenpressung, der unmittelbar mit den empirisch auf derselben Bezugsfläche ermittelten zulässigen Pressungswerten p_zul verglichen werden kann.",
+  "ausnahmen": "Die einfache Projektionsformel setzt gleichmäßiges Tragen über die volle Breite t_S bzw. 2 · t_G voraus; bei starker Bolzendurchbiegung, großem Lagerspiel oder Schiefstellung treten örtlich deutlich höhere Kantenpressungen auf. Bei schräg zur Kontaktfläche wirkender Kraft ist nur die Normalkomponente anzusetzen; bei Linien- oder Punktkontakt ohne vollflächige Bohrungsumschließung ist die Spitzenpressung nach Hertz maßgebend.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenke_zulaessige_flaechenpressung"
+    }
+  ]
+}

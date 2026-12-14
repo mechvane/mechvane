@@ -3,26 +3,6 @@
   "aussage": "Bei einachsigem Zug oder Druck hängt die Dehnsteifigkeit Sz,d = E · A linear nur vom Elastizitätsmodul E und der Querschnittsfläche A ab, unabhängig von der Querschnittsform. Bei Biegung hängt die Biegesteifigkeit Sb = E · Iy dagegen vom axialen Flächenträgheitsmoment Iy = ∫ z² dA ab, in das der Abstand z zur neutralen Faser quadratisch eingeht. Durch Querschnitte mit großem Randabstand (Hohlprofile, I-Träger, Kastenprofile) und durch den Satz von Huygens-Steiner (Iy = Īy + Δz² · A) lässt sich die Biegesteifigkeit gegenüber Vollprofilen bei gleichem oder geringerem Materialeinsatz stark steigern. Gängige axiale Flächenträgheitsmomente um die Schwerachse: Rechteck Iy = b · h³ / 12 (Widerstandsmoment Wy = b · h² / 6), Kastenprofil Iy = (B · H³ − b · h³) / 12, Vollkreis Iy = π · d⁴ / 64, Kreisring/Rohr Iy = π · (R⁴ − r⁴) / 4 = π · (D⁴ − d⁴) / 64, gleichschenkliges Dreieck Iy = a · h³ / 36. Bei breiten Querschnitten erhöht behinderte Querkontraktion die Biegesteifigkeit um bis zu 33 % (Faktor 4/3 bei Poissonzahl μ = 0,5). Im Leichtbau werden biege- und knickbeanspruchte Vollprofile durch Hohlprofile ersetzt sowie flache Wände entlang der Hauptbelastungsrichtung mit Sicken oder Rippen versteift. Für Spritzgussrippen empfiehlt Envalior: Rippenbreite 50–60 % der Wandstärke, Rippenhöhe maximal das 3-Fache der Wandstärke, Rippenabstand mindestens das 2-Fache der Wandstärke, Fußradius 25–50 % der Wandstärke (mindestens 0,4 mm) und Entformungsschräge 1–1,5°.",
   "werte": [
     {
-      "name": "Nenner axiales Flächenträgheitsmoment Rechteck (Iy = b · h³ / 12)",
-      "wert": 12,
-      "einheit": ""
-    },
-    {
-      "name": "Nenner axiales Flächenträgheitsmoment Vollkreis (Iy = π · d⁴ / 64)",
-      "wert": 64,
-      "einheit": ""
-    },
-    {
-      "name": "Nenner axiales Flächenträgheitsmoment Kreisring/Rohr (Iy = π · (R⁴ − r⁴) / 4)",
-      "wert": 4,
-      "einheit": ""
-    },
-    {
-      "name": "Nenner axiales Flächenträgheitsmoment Dreieck (Iy = a · h³ / 36)",
-      "wert": 36,
-      "einheit": ""
-    },
-    {
       "name": "Maximale Zunahme der Biegesteifigkeit breiter Querschnitte (behinderte Querkontraktion, μ = 0,5)",
       "wert": 33,
       "einheit": "%"
@@ -61,6 +41,51 @@
       "name": "Verlust der Torsionssteifigkeit bei leicht versetzten Rippen am Kastenprofil",
       "wert": 35,
       "einheit": "%"
+    },
+    {
+      "name": "Formel Dehnsteifigkeit Sz,d",
+      "wert": "Sz,d = E · A",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Biegesteifigkeit Sb",
+      "wert": "Sb = E · Iy",
+      "einheit": "N · mm²"
+    },
+    {
+      "name": "Formel Satz von Huygens-Steiner Flächenträgheitsmoment",
+      "wert": "Iy = Īy + Δz² · A",
+      "einheit": "mm⁴"
+    },
+    {
+      "name": "Formel axiales Flächenträgheitsmoment Rechteck",
+      "wert": "Iy = b · h³ / 12",
+      "einheit": "mm⁴"
+    },
+    {
+      "name": "Formel Widerstandsmoment Rechteck",
+      "wert": "Wy = b · h² / 6",
+      "einheit": "mm³"
+    },
+    {
+      "name": "Formel axiales Flächenträgheitsmoment Kastenprofil",
+      "wert": "Iy = (B · H³ − b · h³) / 12",
+      "einheit": "mm⁴"
+    },
+    {
+      "name": "Formel axiales Flächenträgheitsmoment Vollkreis",
+      "wert": "Iy = π · d⁴ / 64",
+      "einheit": "mm⁴"
+    },
+    {
+      "name": "Formel axiales Flächenträgheitsmoment Kreisring/Rohr",
+      "wert": "Iy = π · (R⁴ − r⁴) / 4 = π · (D⁴ − d⁴) / 64",
+      "einheit": "mm⁴"
+    },
+    {
+      "name": "Formel axiales Flächenträgheitsmoment Dreieck (Schwerachse parallel zur Grundseite a)",
+      "wert": "Iy = a · h³ / 36",
+      "einheit": "mm⁴"
     }
   ],
   "geltungsbereich": {

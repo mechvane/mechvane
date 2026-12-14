@@ -1,0 +1,205 @@
+{
+  "id": "schraubendruckfedern_kalt_warmgeformt_festigkeitsnachweis",
+  "aussage": "Der Festigkeitsnachweis zylindrischer Schraubendruckfedern nach DIN EN 13906-1 folgt bei kalt- und warmgeformten Federn demselben Grundprinzip über die unkorrigierte bzw. mit dem Faktor k korrigierte Torsionsschubspannung (τ bzw. τ_k = k · τ), unterscheidet sich jedoch wesentlich bei Werkstoff- und Durchmesserbereich, statischen Grenzspannungen, Toleranzen/Setzabstand sowie den zugrunde liegenden Dauerfestigkeitswerten und Grenzlastspielzahlen: (1) Herstellung und Normen: Kaltgeformte Druckfedern werden bis ca. 16 mm Drahtdurchmesser (Sonderausführungen bis 25 mm) bei Raumtemperatur aus vorgezogenen oder ölschlussvergüteten Drähten (EN 10270-1/-2/-3) gewickelt und spannungsarmgeglüht (Toleranzen nach EN 15800 bzw. DIN 2095). Warmgeformte Federn werden bei Draht- bzw. Stabdurchmessern über 10 mm (typisch 10 bis 60 mm) aus warmgewalzten Stählen nach EN 10089 im erhitzten Zustand gewunden und anschließend vergütet (Toleranzen nach DIN 2096). (2) Statischer Festigkeitsnachweis: Bei kaltgeformten Federn leitet sich τ_zul (0,5 · R_m) bzw. τ_czul (0,56 · R_m) unmittelbar aus der drahtdurchmesserabhängigen Mindestzugfestigkeit R_m des Drahtes ab. Bei warmgeformten Federn enthält EN 13906-1 (Abschn. 10.1.2) zusätzlich zur Werkstoffgrenze nach EN 10089 (τ_z = 0,56 · R_m) eine werkstoffunabhängige, durchmesserabhängige Obergrenze für τ_zul (nach HEXAGON näherungsweise τ_z = 840 - 250 · log(d / 20) in MPa), wobei der kleinere Wert maßgebend ist und hochfeste Stähle (z. B. 60SiCr7) bei dicken Stäben oft durch diese Normgrenze beschnitten werden; außerdem gilt ein eigener Mindestabstand s_a zur Blocklänge. (3) Dauerfestigkeitsnachweis und Konsequenzen für die Wahl der Dauerfestigkeitswerte: Kaltgeformte Federn gelten nach EN 13906-1 erst bei N >= 10^7 Lastspielen als dauerfest (Zeitfestigkeitsdiagramm bei 10^6 bzw. 10^5, Zeitfestigkeitsfaktor τ_hz(10^6)/τ_hz(10^7) = 1,25 in EN 13906-1 bzw. 1,1 bis 1,15 für moderne/ultrahochvergütete Drähte nach VDFI/IGF 19693 BR); die Norm liefert dazu zehn differenzierte Goodman-Schaubilder nach Drahtsorte (z. B. DH/SH, TDC/FDC/VDC, nichtrostend), Drahtdurchmesser und Kugelstrahlen. Warmgeformte Federn gelten dagegen bereits bei N >= 2 · 10^6 Lastspielen als dauerfest (Zeitfestigkeit N < 2 · 10^6, Zeitfestigkeitskurve bei 10^5). EN 13906-1 enthält dafür nur ein einziges Goodman-Diagramm mit Kurven für Stabdurchmesser 10, 15, 25, 35 und 50 mm, das ausschließlich für warmgewalzte Stähle nach EN 10089 mit geschliffener oder geschälter und kugelgestrahlter Oberfläche gilt. Konsequenzen: (a) Bei Überschreitung der zulässigen Dauerhubfestigkeit fällt die rechnerische Lebensdauer warmgeformter Federn bereits unter 2 · 10^6 statt knapp unter 10^7 Lastspiele; (b) ohne Entzunderung/Schutzgas gegen Randentkohlung und mechanisches Schälen/Schleifen plus Kugelstrahlen dürfen die normativen Dauerfestigkeitswerte warmgeformter Federn nicht angesetzt werden; (c) eine sortenspezifische Optimierung der Dauerfestigkeit zwischen verschiedenen EN-10089-Stählen bildet das einzelne EN-13906-1-Diagramm nicht ab, und neuere Berechnungsregelwerke wie die FKM-Richtlinie Federn (1. Aufl. 2020, d = 1,0 bis 12,0 mm) oder das VDFI-Forschungsprojekt IGF 19693 BR gelten nur für kaltgeformte Federn.",
+  "werte": [
+    {
+      "name": "Grenzlastspielzahl Dauerfestigkeit kaltgeformter Schraubendruckfedern (DIN EN 13906-1)",
+      "wert": "10^7",
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Grenzlastspielzahl Dauerfestigkeit warmgeformter Schraubendruckfedern (DIN EN 13906-1)",
+      "wert": "2·10^6",
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Lastspielzahl des Zeitfestigkeitsdiagramms warmgeformter Federn (DIN EN 13906-1, HEXAGON)",
+      "wert": "10^5",
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Lastspielzahl des Zeitfestigkeitsdiagramms kaltgeformter Federn (DIN EN 13906-1, HEXAGON)",
+      "wert": "10^6",
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Anzahl der Goodman-Dauerfestigkeitsdiagramme in DIN EN 13906-1 für kaltgeformte Federn (TU Ilmenau)",
+      "wert": 10,
+      "einheit": ""
+    },
+    {
+      "name": "Anzahl der Goodman-Dauerfestigkeitsdiagramme in DIN EN 13906-1 für warmgeformte Federn (HEXAGON)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Stabdurchmesser-Stützstellen im EN-13906-1-Goodman-Diagramm für warmgeformte Federn (HEXAGON)",
+      "bereich": [10, 50],
+      "einheit": "mm"
+    },
+    {
+      "name": "Üblicher Drahtdurchmesserbereich kaltgeformter Druckfedern (MITcalc / Löbke)",
+      "bereich": [0.2, 16],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Stabdurchmesser für warmgeformte Federn nach EN 10089 (HEXAGON / MITcalc)",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Zeitfestigkeitsfaktor E6_E7 = tau_hz(10^6)/tau_hz(10^7) nach EN 13906-1 (HEXAGON)",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Zeitfestigkeitsfaktor E6_E7 nach IGF 19693 BR / VDFI L-001 (VDSiCr/DH bis 1.4310, HEXAGON)",
+      "bereich": [1.1, 1.15],
+      "einheit": ""
+    },
+    {
+      "name": "Drahtdurchmesser-Geltungsbereich der FKM-Richtlinie Federn (nur kaltgeformte Federn, ihf)",
+      "bereich": [1.0, 12.0],
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel zulässige Schubspannung tau_zmax warmgeformter Druckfedern nach EN 13906-1 Abschn. 10.1.2 (HEXAGON-Näherung)",
+      "wert": "tau_z = min(0,56 · R_m ; 840 - 250 · log(d / 20))",
+      "einheit": "MPa"
+    },
+    {
+      "name": "Formel Mindestabstand s_a zur Blocklänge warmgeformter vs. kaltgeformter Druckfedern (HS Anhalt)",
+      "wert": "warm: s_a = 0,02 · n · (D_m + d) ; kalt: s_a = n · (0,0015 · (D_m / d)^2 + 0,1 · d)",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahldraht",
+      "EN 10270-1",
+      "EN 10270-2",
+      "EN 10270-3",
+      "EN 10089",
+      "51CrV4",
+      "60SiCr7"
+    ],
+    "verfahren": [
+      "Kaltformen",
+      "Warmformen",
+      "Vergüten",
+      "Kugelstrahlen",
+      "Schälen",
+      "Schleifen",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Schraubendruckfeder",
+      "Druckfeder",
+      "Dauerfestigkeit",
+      "Goodman-Diagramm",
+      "Zeitfestigkeit"
+    ],
+    "groesse": [
+      "d <= 16 mm (kaltgeformt)",
+      "d > 10 mm bis 60 mm (warmgeformt)"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.hexagon.de/info174/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 174 – Warmgeformte Federn in EN 13906 (2E6 vs. 1E7, genau ein Goodman-Diagramm für EN 10089 geschliffen/geschält, kugelgestrahlt)",
+      "zitat": "In EN 13906 gibt es genau ein Dauerfestigkeitsschaubild für warmgeformte Federn: für warmgewalzte Stähle nach EN 10089 mit geschliffener oder geschälter Oberfläche, kugelgestrahlt. Anders als bei kaltgeformten Federn gilt die Feder als dauerfest bei 2 Millionen Lastspielen, nicht bei 10 Millionen wie kaltgeformte Federn.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.hexagon.de/pdf/info160.pdf",
+      "stelle": "HEXAGON Infobrief Nr. 160 – Warmgeformte Federn: 2E6 Lastzyklen (Stabdurchmesser 10–50 mm, Zeitfestigkeit 1E5, geschliffen/geschält)",
+      "zitat": "Die Dauerfestigkeitsschaubilder für warmgeformte Federn gelten nur für Federn nach EN 10089 mit geschliffener oder geschälter Oberfläche.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.hexagon.de/info168/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 168 – Warmgeformte Stäbe nach EN 10089 (EN 13906-1 Abschn. 10.1.2 tau_z vs. 0,56·Rm)",
+      "zitat": "In EN 13906-1 gibt es unter 10.1.2 ein Diagramm für tauzul in Abhängigkeit vom Draht- oder Stabdurchmesser, aber unabhängig vom Werkstoff.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.hexagon.de/info196/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 196 – Zeitfestigkeit (1E6 vs. 1E7, Faktor E6_E7 = 1,25 bzw. 1,1–1,15 nach IGF 19693 BR)",
+      "zitat": "In der EN 13906-1 gibt es Goodman-Diagramme als Dauerfestigkeitsschaubilder (10 Mill. Lastspiele) und Zeitfestigkeitsschaubilder (1 Mill. Lastspiele).",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch22.html",
+      "stelle": "eAssistant Handbuch Kap. 22.3.6 Beanspruchungsart (N >= 10^7 vs. N >= 2·10^6) und 22.5 (DIN 2095 vs. DIN 2096)",
+      "zitat": "Je nach Herstellverfahren des gewählten Werkstoffes, also warmgewalzt oder kaltgeformt, erfolgt die Berechnung der Toleranzen gemäß DIN 2095 oder DIN 2096.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://blog.federnshop.com/beanspruchung-druckfedern/",
+      "stelle": "Gutekunst Federn Blog – Beanspruchungsarten Druckfedern (N >= 10^7 vs. N >= 2·10^6, Bild 12–22 DIN EN 13906-1)",
+      "zitat": "Die zulässige Oberspannung τko wird je Federwerkstofftyp aus dem Dauerfestigkeitsschaubild (Goodman-Diagramm) aus der DIN EN 13906-1 (Bild 12 bis Bild 22) herausgelesen.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://umformtechnik.net/content/location/103415",
+      "stelle": "Petrich/Kletzin (TU Ilmenau, IGF 19693 BR) – Erneuerung der Dauerfestigkeitsschaubilder für kaltgeformte Schraubendruckfedern in DIN EN 13906-1",
+      "zitat": "Die Schaubilder sind allerdings über 50 Jahre alt und entsprechen nicht mehr dem aktuellen Stand moderner Federwerkstoffe und Fertigungsverfahren und somit daraus hergestellter Federn.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://ihf-ffm.de/wissen/fkm-richtlinie-federn",
+      "stelle": "ihf Ingenieurgesellschaft – FKM-Richtlinie Rechnerischer Festigkeitsnachweis für Federn und Federelemente",
+      "zitat": "gilt vorrangig für Federn und Federelemente aus ölschlussvergüteten, patentiert gezogenen und korrosionsbeständigen Drähten mit Drahtdurchmessern von 1,0 bis 12,0 mm",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/08_ME_Federn_Stud.pdf",
+      "stelle": "HS Anhalt Vorlesung Maschinenelemente (Prof. H. Gruss) – Federn Folien 77–81 (Schubgrenzspannungen, Blocksetzen s_a)",
+      "zitat": "Für die Ermittlung der Schubgrenzspannungen wurden Versuche an Federn durchgeführt, die neben den Werkstoffkennwerten auch den Einfluss des Herstellungsverfahrens (kaltgezogen, vergütet, warmgeformt, kugelgestrahlt, …) berücksichtigen.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00018683/ilm1-2009100104.pdf",
+      "stelle": "TU Ilmenau Historie Federntechnik – Kap. 3.3.1 Wärmebehandlungsverfahren (Randentkohlung)",
+      "zitat": "wobei durch Anwendung geeigneten Schutzgases Oberflächenbeeinträchtigungen wie Randentkohlung vermieden werden konnten.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/springs/help/en/springs.htm",
+      "stelle": "MITcalc Springs Help – Compression springs (cold wound <= 16 mm, hot forming > 10 mm)",
+      "zitat": "Springs with wire diameter up to approx. 16 mm are usually cold wound. Hot forming shall be used for the production of heavily loaded springs of greater sizes with a diameter of the over 10 mm.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.loebke-federn.de/produkte/druckfedern/",
+      "stelle": "Löbke Federn – Druckfedern (Kaltgeformt bis 25 mm, Warmgeformt DIN 2096-1 / EN 13906-1)",
+      "zitat": "Wir fertigen kaltgeformte Druckfedern mit Drahtdurchmessern von 0,2 mm bis 25,0 mm.",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Beim Kaltwickeln profitiert der Federdraht von der hohen Gleichmäßigkeit, glatten Ziehoberfläche und Kaltverfestigung bzw. Ölschlussvergütung des Ausgangsdrahts, sodass erst oberhalb von 10^7 Lastspielen der Wöhler-Knickpunkt angesetzt wird und je Drahtsorte unterschiedliche Dauerfestigkeitskurven vorliegen. Bei der Warmformgebung großer Stabquerschnitte (> 10 mm) wird der Stahl auf Umform- und Härtetemperatur erwärmt und anschließend vergütet; dabei drohen Zunderbildung, Oberflächenkerben und Randentkohlung, während die Ziehkaltverfestigung fehlt und der technologische Größeneinfluss dicker Querschnitte wirkt. Deshalb erreicht der Ermüdungsabfall sein Plateau in den EN-13906-1-Versuchen bereits bei 2 · 10^6 Lastspielen, und die dortigen Dauerfestigkeitswerte setzen zwingend eine spanend geschälte oder geschliffene, randschichtfehlerfreie und kugelgestrahlte Oberfläche voraus.",
+  "ausnahmen": "Im Übergangsbereich der Drahtdurchmesser von 10 mm bis etwa 16 mm (bzw. bis 25 mm bei spezialisierten Kaltwickelanlagen wie Löbke) überlappen sich Kalt- und Warmformgebung: Hier muss der Festigkeitsnachweis strikt zum gewählten Halbzeug und Fertigungsweg passen (EN 10270 mit N >= 10^7 vs. EN 10089 mit N >= 2 · 10^6). Nicht geschälte bzw. nicht kugelgestrahlte warmgeformte Federn sowie hochfeste EN-10089-Sonderstähle erreichen die EN-13906-1-Werte nicht automatisch oder erfordern bauteilbezogene Schwingversuche bzw. projektspezifische Freigaben.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_dauerfestigkeit_schubspannung_goodman"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_schubspannungsamplitude_1e7_vorspannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_drahtsorte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_spannungskorrekturfaktor_bergstraesser_wahl"
+    }
+  ]
+}

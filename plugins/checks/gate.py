@@ -1,0 +1,196 @@
+"""Gate U2/U3 (#220, #221): the plugin's findings for every ported rule against design_rules.check, for hole_edge_distance also
+the reference baselines.
+Builds each reference part (tests/reference/*.build.json) in a headless session, runs the plugin on it and
+compares its findings
+- with the baselines tests/reference/design_rules/<part>.<profile>.json: face, status, value, threshold, point
+  and catalog entry, for both profiles (both use the factor 1.5);
+- with design_rules.check in the same session: the whole finding (message, location, source with quote);
+  the counter-tests in plugins/checks/tests/ have no baseline and are compared with it only.
+Prints the plugin's run time per part.
+Run with the SolidCraft target version (env SOLIDCRAFT_CLI):
+    SOLIDCRAFT_CLI=<path to solidcraft-cli 0.50.0> python3 plugins/checks/gate.py [part ...]
+"""
+import json
+import time
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from mechvane import design_rules  # noqa: E402
+from mechvane.solidcraft import Session  # noqa: E402
+
+PARTS = ("flansch", "gehaeuse", "rippenplatte", "fehlerplatte")
+# counter-tests without a baseline, only compared with design_rules.check (plugins/checks/tests/)
+EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2")
+PROFILES = ("fdm_0.4", "cnc_alu")
+# extra runs with an explicit build_direction: (part, profile, build_direction)
+DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), ("flaechenregeln", "cnc_alu", "+X"))
+# the rules the plugin has ported so far; each is compared finding by finding with design_rules.check
+RULES = ("min_wall_thickness", "hole_edge_distance", "horizontal_hole", "hole_depth_ratio", "countersink_clearance", "printability",
+         "pocket_corner_radius", "undercut")
+# findings a counter-test must give, so that an empty list on both sides cannot pass: (part, profile, rule) -> count
+MUST = {("lochregeln", "fdm_0.4", "horizontal_hole"): 1, ("lochregeln", "cnc_alu", "hole_depth_ratio"): 1,
+        ("lochregeln", "fdm_0.4", "hole_depth_ratio"): 0, ("lochregeln", "cnc_alu", "horizontal_hole"): 0,
+        # wandstaerke: five walls to the edge (two holes, the counterbored hole with bore and recess, the dome bore), the wall
+        # between the two close holes and the shim's thickness (cnc_alu has one finding less, the counts come from Python)
+        ("wandstaerke", "fdm_0.4", "min_wall_thickness"): 7, ("wandstaerke", "cnc_alu", "min_wall_thickness"): 6,
+        # printability: the flange underside, the countersink's downward face and the 1.5 mm hole; pocket_corner_radius: four
+        # sharp pocket corners and four 0.8 mm corner blends; undercut: the flange underside and the countersink's face
+        ("flaechenregeln", "fdm_0.4", "printability"): 3, ("flaechenregeln", "cnc_alu", "pocket_corner_radius"): 8,
+        ("flaechenregeln", "cnc_alu", "undercut"): 2, ("flaechenregeln", "fdm_0.4", "undercut"): 0,
+        ("flaechenregeln", "cnc_alu", "printability"): 0, ("flaechenregeln", "fdm_0.4", "pocket_corner_radius"): 0,
+        # the countersink in the pocket floor sits next to a wall, but it no longer notches it (SolidCraft 0.40 on): the rule stays silent
+        ("flaechenregeln", "fdm_0.4", "countersink_clearance"): 0, ("flaechenregeln", "cnc_alu", "countersink_clearance"): 0,
+        # lochregeln2: the deep Ø3 × 35 mm counterbore is skipped by the :cbore: exception; the plain Ø3 × 35 mm hole and the Ø2.5 hole with depth "30 mm" warn in cnc_alu
+        ("lochregeln2", "cnc_alu", "hole_depth_ratio"): 2, ("lochregeln2", "fdm_0.4", "hole_depth_ratio"): 0,
+        # wandstaerke2: 4 ok edge-wall findings; the non-overlapping opposite blind holes are skipped, the overlapping opposite pair warns once
+        ("wandstaerke2", "fdm_0.4", "min_wall_thickness"): 5, ("wandstaerke2", "cnc_alu", "min_wall_thickness"): 5,
+        # build_direction +X: on lochregeln the vertical Ø8 hole becomes horizontal and the side hole's base overhangs; on flaechenregeln pocket corners and undercuts change
+        ("lochregeln", "fdm_0.4", "horizontal_hole", "+X"): 1, ("lochregeln", "fdm_0.4", "printability", "+X"): 1,
+        ("lochregeln", "fdm_0.4", "hole_depth_ratio", "+X"): 0, ("lochregeln", "cnc_alu", "horizontal_hole", "+X"): 0,
+        ("lochregeln", "cnc_alu", "hole_depth_ratio", "+X"): 1,
+        ("flaechenregeln", "cnc_alu", "pocket_corner_radius", "+X"): 6, ("flaechenregeln", "cnc_alu", "undercut", "+X"): 3}
+TOL = 0.01
+
+
+def close(a, b):
+    return len(a) == len(b) and all(abs(x - y) <= TOL for x, y in zip(a, b))
+
+
+def key(f):
+    return (f["face"], f["status"], f.get("message", ""))
+
+
+def where(f):
+    """A finding's face, its edge (pocket_corner_radius reports sharp edges) or its body (the smallest dimension)."""
+    loc = f["location"]
+    return loc.get("face") or loc.get("edge") or loc.get("body") or ""
+
+
+def expected(part, profile, rule="hole_edge_distance"):
+    if part in EXTRA:
+        return None
+    d = json.loads((ROOT / "tests/reference/design_rules" / f"{part}.{profile}.json").read_text(encoding="utf-8"))
+    return sorted((f for f in d["findings"] if f["rule"] == rule), key=key)
+
+
+def run_plugin(session, folder, profile, entry="all-rules", build_direction=None):
+    """The plugin's result for one profile: {rule: {"status", "findings"}}, findings sorted, plus the run time in ms."""
+    insp = session.cmd("plugin.inspect", {"path": folder})
+    params = {"profile": profile}
+    if build_direction is not None:
+        params["build_direction"] = build_direction
+    t0 = time.perf_counter()
+    out = session.cmd("plugin.run", {"path": folder, "approval": insp["approval"], "entry": entry,
+                                     "params": params})
+    ms = (time.perf_counter() - t0) * 1000
+    res = out.get("result", out)
+    if isinstance(res, str):
+        res = json.loads(res)
+    return {r: {"status": v["status"], "findings": sorted((dict(f, face=where(f)) for f in v["findings"]), key=key)}
+            for r, v in res.items() if r in RULES}, ms  # a "debug" key beside the rules is ignored
+
+
+def same_as_baseline(exp, got):
+    return len(exp) == len(got) and all(
+        a["face"] == b["face"] and a["status"] == b["status"] and abs(a["value"] - b["value"]) <= TOL
+        and abs(a["threshold"] - b["threshold"]) <= TOL
+        # the pick point model.faces reports differs between platforms; the baselines are from Linux
+        and (not sys.platform.startswith("linux") or close(a["point"], b["location"]["point"]))
+        and a.get("source") == (b.get("source") or {}).get("entry")
+        for a, b in zip(exp, got))
+
+
+def same_as_check(ref, got):
+    """Whole findings equal, numbers to TOL (Python and Rust may differ in the last float digits)."""
+    if len(ref) != len(got):
+        return False
+    for a, b in zip(ref, got):
+        b = {k: v for k, v in b.items() if k != "face"}
+        # the same keys, and a face stays a face and an edge an edge (pocket_corner_radius reports edges)
+        if set(a) != set(b) or set(a["location"]) != set(b["location"]) or where(a) != where(b):
+            return False
+        if not close(a["location"]["point"], b["location"]["point"]):
+            return False
+        if any(a[k] != b[k] for k in ("rule", "status", "message", "source")):
+            return False
+        # undercut, overhang and countersink findings carry no value or threshold
+        if any(abs(a[k] - b[k]) > TOL for k in ("value", "threshold") if k in a):
+            return False
+    return True
+
+
+def python_rules(session, profile, build_direction=None):
+    """design_rules.check in the same session, as {rule: {"status", "findings"}} with the same shape as the plugin's."""
+    res = design_rules.check(session, profile, build_direction=build_direction, verbose=True)["rules"]
+    out = {}
+    for rule in RULES:
+        r = res[rule]
+        src = r.get("source")
+        items = []
+        for c in r["findings"]:
+            item = dict(c, rule=rule, face=where(c))
+            if src is not None and "source" not in item:
+                item["source"] = src
+            items.append(item)
+        out[rule] = {"status": r["status"], "findings": sorted(items, key=key)}
+    return out
+
+
+def main(parts):
+    pkg_src = HERE / "mechvane-checks"
+    bad = 0
+    with tempfile.TemporaryDirectory() as tmp_short:
+        # SolidCraft refuses Windows 8.3 short names (RUNNER~1 on the CI runner): use the long path
+        tmp = str(Path(tmp_short).resolve())
+        folder = Path(tmp) / "mechvane-checks"
+        shutil.copytree(pkg_src, folder, ignore=shutil.ignore_patterns("*.zip", "tests"))
+        for part in parts:
+            build = HERE / "tests" / f"{part}.build.json" if part in EXTRA else ROOT / f"tests/reference/{part}.build.json"
+            commands = json.loads(build.read_text(encoding="utf-8"))["commands"]
+            with Session(allow_paths=[tmp]) as s:
+                s.batch(commands)
+                runs = [(p, None) for p in PROFILES] + [(p, d) for pt, p, d in DIRECTIONS if pt == part]
+                for profile, direction in runs:
+                    got, ms = run_plugin(s, str(folder), profile, build_direction=direction)
+                    ref = python_rules(s, profile, build_direction=direction)
+                    msgs = []
+                    for rule in RULES:
+                        g_, r_ = got[rule], ref[rule]
+                        live = [{k: v for k, v in c.items() if k != "face"} for c in r_["findings"]]
+                        if g_["status"] != r_["status"]:
+                            msgs.append(f"{rule}: status {g_['status']} / check {r_['status']}")
+                        if not same_as_check(live, g_["findings"]):
+                            msgs.append(f"{rule}: findings differ from design_rules.check")
+                        exp = expected(part, profile, rule) if direction is None and rule in ("hole_edge_distance", "min_wall_thickness") else None
+                        if exp is not None and not same_as_baseline(exp, g_["findings"]):
+                            msgs.append(f"{rule}: findings differ from the baseline")
+                        want = MUST.get((part, profile, rule) if direction is None else (part, profile, rule, direction))
+                        if want is not None and len(g_["findings"]) != want:
+                            msgs.append(f"{rule}: expected {want} finding(s), got {len(g_['findings'])}")
+                        # the single-rule entry gives the same result as the entry for all rules
+                        single = rule.replace("_", "-")
+                        one = run_plugin(s, str(folder), profile, single, build_direction=direction)[0][rule]
+                        if one != g_:
+                            msgs.append(f"entry {single} differs from all-rules")
+                    n = "/".join(str(len(got[r]["findings"])) for r in RULES)
+                    run_label = f"{profile} {direction}" if direction else profile
+                    print(f"{part:12} {run_label:12} {'ok ' if not msgs else 'DIFF'} findings {n}  {ms:.0f} ms")
+                    for m in msgs:
+                        print("   ", m)
+                    if msgs:
+                        bad += 1
+                        for r in RULES:
+                            for a in got[r]["findings"]:
+                                print("   plugin  ", a)
+                            for a in ref[r]["findings"]:
+                                print("   check   ", a)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:] or PARTS + EXTRA))

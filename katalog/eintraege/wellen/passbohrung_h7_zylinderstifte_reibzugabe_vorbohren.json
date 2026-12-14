@@ -1,0 +1,148 @@
+{
+  "id": "passbohrung_h7_zylinderstifte_reibzugabe_vorbohren",
+  "aussage": "Passbohrungen im Toleranzfeld H7 für Zylinderstifte (z. B. ungehärtet nach DIN EN ISO 2338 oder durchgehärtet nach DIN EN ISO 8734) können mit einem Spiralbohrer allein nicht sicher hergestellt werden, da dessen Bohrungstoleranz für das enge H7-Feld (z. B. bei Ø 6 mm nur 0,012 mm Breite) zu grob ist. Deshalb wird die Bohrung zunächst mit einem definierten diametralen Untermaß (Reibzugabe) vorgebohrt und anschließend mit einer Reibahle H7 auf Fertigmaß gerieben (Vorbohrdurchmesser = Nenndurchmesser minus Reibzugabe). Als allgemeine Richtwerte für das Vorbohren mit Spiralbohrer (Normquelle / Tabelle Reibzugaben) gelten: über 0,8 bis 1,2 mm: 0,05 mm; über 1,2 bis 1,6 mm: 0,05 bis 0,10 mm; über 1,6 bis 3 mm: 0,15 mm (z. B. Stift Ø 3 mm -> Vorbohrer 2,85 mm); über 3 bis 5 mm: 0,10 bis 0,20 mm; über 5 bis 10 mm: 0,20 bis 0,30 mm (z. B. Stift Ø 6 mm -> 5,70 bis 5,80 mm; Ø 10 mm -> 9,70 bis 9,80 mm); über 10 bis 20 mm: 0,25 bis 0,30 mm; über 20 bis 30 mm: 0,30 bis 0,40 mm. Werkstoffspezifische Tabellen der Werkzeughersteller (Hommel Hercules, Sartorius Werkzeuge) geben für feste Reibahlen in Stahl (bis 700 N/mm², Automatenstahl, Grauguss) bei Ø 3–5 mm 0,1 bis 0,2 mm, bei Ø 5–10 mm 0,2 mm, bei Ø 10–20 mm 0,2 bis 0,3 mm (Baustahl und hochfester Stahl bis 1100 N/mm²: 0,2 mm) und bei Ø 20–30 mm 0,3 bis 0,4 mm an, während für weiche bzw. langspanende Werkstoffe wie Kupfer und Aluminiumlegierungen ab Ø 10 mm größere Zugaben (0,3 bis 0,4 mm bei Ø 10–20 mm; 0,4 bis 0,5 mm bei Ø 20–30 mm) empfohlen werden.",
+  "werte": [
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser über 0,8 bis 1,2 mm (Tabelle Reibzugaben)",
+      "wert": 0.05,
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser über 1,2 bis 1,6 mm (Normquelle / Tabelle Reibzugaben)",
+      "bereich": [0.05, 0.1],
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser über 1,6 bis 3 mm (Normquelle / Tabelle Reibzugaben)",
+      "wert": 0.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser 3 bis 5 mm (Normquelle / Hommel Hercules / Sartorius)",
+      "bereich": [0.1, 0.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser über 5 bis 10 mm, allgemein (Normquelle / Tabelle Reibzugaben)",
+      "bereich": [0.2, 0.3],
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser 5 bis 10 mm, Stahl/Grauguss/Messing (Hommel Hercules / Sartorius)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser über 10 bis 20 mm, allgemein (Normquelle / Tabelle Reibzugaben)",
+      "bereich": [0.25, 0.3],
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser 10 bis 20 mm, Stahl bis 700 N/mm² und Grauguss (Hommel Hercules / Sartorius)",
+      "bereich": [0.2, 0.3],
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser 10 bis 20 mm, Kupfer und langspanende Leichtmetalle (Hommel Hercules / Sartorius)",
+      "bereich": [0.3, 0.4],
+      "einheit": "mm"
+    },
+    {
+      "name": "Reibzugabe (Vorbohr-Untermaß) Durchmesser über 20 bis 30 mm, Stahl bis 700 N/mm² / allgemein (Normquelle / Sartorius)",
+      "bereich": [0.3, 0.4],
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlener Vorbohrdurchmesser für Passbohrung Ø 3 H7 (Normquelle)",
+      "wert": 2.85,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlener Vorbohrdurchmesser für Passbohrung Ø 6 H7 (Normquelle)",
+      "bereich": [5.7, 5.8],
+      "einheit": "mm"
+    },
+    {
+      "name": "Aufschlag auf die Reibzugabe bei Schälreibahlen (Hommel Hercules)",
+      "wert": 20,
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Automatenstahl",
+      "Grauguss",
+      "Messing",
+      "Bronze",
+      "Aluminiumlegierung",
+      "Kupfer"
+    ],
+    "verfahren": [
+      "Bohren",
+      "Vorbohren",
+      "Reiben"
+    ],
+    "feature": [
+      "Passbohrung",
+      "Bohrung",
+      "Zylinderstift",
+      "Passstift",
+      "Stiftverbindung"
+    ],
+    "groesse": [
+      "0,8 bis 30 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://normquelle.de/blogs/ratgeber/passstift-bohrung-vorbohren-reiben",
+      "stelle": "Abschnitte Kurz gesagt, Wie groß muss ich vorbohren? (Tabelle) und Welcher Vorbohrer passt zu welchem Stift?",
+      "zitat": "Für einen Passstift bohren Sie die Bohrung etwas kleiner vor und reiben sie dann mit einer Reibahle auf das Fertigmaß H7. Bei einem 6-mm-Stift liegt das Untermaß nach gängigen Reibzugabe-Tabellen bei 0,2 bis 0,3 mm, also ein Vorbohrer von etwa 5,7 bis 5,8 mm.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.hommel-hercules.com/uploads/schnittdaten/Grundlagen_Reiben.pdf",
+      "stelle": "Abschnitte Aufmaß beim Vorbohren und Tabelle Die Vorbohrdurchmesser",
+      "zitat": "Die Reibaufmaß darf auf keine Fall zu klein gewählt werden da sonst nur eine elastische und plastische Verformung stattfindet. Dabei entsteht an der Schneide durch Druck und Reibung erhöhter Verschleiß.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.sartorius-werkzeuge.de/supplyImagesHeiler/DOCUS/SW-0410_2024.pdf",
+      "stelle": "S. 1 Abschnitt Untermaße zum Reiben (Richtwerte)",
+      "zitat": "Normal wird das vorgebohrte Loch in einem Arbeitsgang gerieben, wofür bei Verwendung fester Reibahlen die in nachstehender Tabelle angegebenen Untermaße empfohlen werden.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://reibahlen.tools/assets/files/Tabelle-Reibzugaben.pdf",
+      "stelle": "Tabelle Untermaße (Reibzugabe) für vorgebohrte Löcher zum Reiben",
+      "zitat": "Untermaße (Reibzugabe) für vorgebohrte Löcher zum Reiben",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Ist die Reibzugabe zu klein, kommen die Schneiden der Reibahle nicht sicher zum Schneiden, sondern drücken und verformen den Werkstoff nur elastisch-plastisch; dies führt zu starkem Schneidenverschleiß, vorzeitiger Abstumpfung und schlechter Oberfläche. Ist die Reibzugabe zu groß, werden die Reibahlenschneiden überlastet und können die vorgebohrte Bohrung nicht mehr maßhaltig und zylindrisch auf H7 aufreiben. Durch das definierte Untermaß entsteht eine gleichmäßige, dünne Spanabnahme bei guter Führung der Reibahle in der Vorbohrung.",
+  "ausnahmen": "Abweichungen und Sonderfälle: (1) Für Schälreibahlen ist die Reibzugabe wegen der besonderen Schneidengeometrie um ca. 20 % zu erhöhen (Hommel Hercules); bei Reibahlen mit geschlitztem Körper oder eingesetzten Messern ist sie zu verringern (Sartorius). (2) Bei besonders harten Werkstoffen oder höchsten Anforderungen an die Oberflächengüte der Bohrungswandung wird in zwei Arbeitsgängen vor- und fertiggerieben, wobei die Tabellenwerte hälftig aufgeteilt werden (Sartorius). (3) Bei geschlitzten Spannstiften (z. B. ISO 8752) ist kein Reiben auf H7 nötig; sie werden in eine normale Bohrung mit Nenndurchmesser (Toleranzfeld H12) eingesetzt. (4) Zu verbinden sind Passbohrungen bei auszurichtenden Bauteilen möglichst gemeinsam im gespannten Zustand.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2338_zylinderstifte_bohrung_passung_festsitz"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2338_zylinderstifte_ungehaertet_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso8734_zylinderstifte_durchgehaertet_abmessungen_haerte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passung_h7_m6_zylinderstifte"
+    }
+  ]
+}

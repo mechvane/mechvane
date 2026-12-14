@@ -1,0 +1,200 @@
+{
+  "id": "din6799_sicherungsscheiben_wellen_abmessungen",
+  "aussage": "Sicherungsscheiben für Wellen nach DIN 6799 (Bauform RA, radial aufsteckbare Dreipunkt-Sicherungsscheiben ohne Zangenlöcher) werden nach dem Nennmaß gleich dem Nutdurchmesser d_2 bezeichnet und decken den Bereich d_2 = 0,8 bis 24,0 mm (für Wellendurchmesser d_1 = 1,0 bis 38,0 mm; Seeger-Orbis listet RA 1,2 bis RA 24,0, Reyher 0,8 bis 24, Wegertseder Maße 0,8 bis 19) ab. Die maßgebenden Abmessungen der Scheibe sind die Dicke s (0,20 bis 2,00 mm), der maximale Außendurchmesser d_3 (bei Reyher/Wegertseder 2,25 bis 44,6 mm) bzw. der ungespannte max. Außendurchmesser d_4 max (bei Seeger-Orbis 2,90 bis 43,50 mm) sowie die lichte Greifer-/Öffnungsbreite a der Scheibe (bei Seeger-Orbis 1,01 bis 21,88 mm); auf der Welle werden der Nutdurchmesser d_2 (Minustoleranz −0,060 bis −0,130 mm), die Mindest-Nutbreite m (knapp über s: 0,24 bis 2,05 mm) und der Mindest-Randabstand bzw. die Bundbreite n (0,4 bis 4,0 mm) gefertigt. Übereinstimmend nach Seeger-Orbis und Reyher gelten für die genormten Größen (Angaben d_2 / d_1-Bereich / Dicke s / Nutbreite m / Bundbreite n in mm, dazu Seeger d_4 max bzw. a und Reyher d_3): 0,8 / 1–1,4 / 0,2 / 0,24 / 0,4 (d_3 = 2,25); 1,2 / 1,4–2,0 / 0,3 / 0,34 / 0,6 (d_4 max = 2,90, d_3 = 3,25, a = 1,01); 1,5 / 2,0–2,5 / 0,4 / 0,44 / 0,8 (d_4 max = 3,90, d_3 = 4,25, a = 1,28); 1,9 / 2,5–3,0 / 0,5 / 0,54 / 1,0 (d_4 max = 4,40, d_3 = 4,8, a = 1,61); 2,3 / 3,0–4,0 / 0,6 / 0,64 / 1,0 (d_4 max = 5,90, d_3 = 6,3, a = 1,94); 3,2 / 4,0–5,0 / 0,6 / 0,64 / 1,0 (d_4 max = 6,90, d_3 = 7,3, a = 2,70); 4,0 / 5,0–7,0 / 0,7 / 0,74 / 1,2 (d_4 max = 8,85, d_3 = 9,3, a = 3,34); 5,0 / 6,0–8,0 / 0,7 / 0,74 / 1,2 (d_4 max = 10,85, d_3 = 11,3, a = 4,11); 6,0 / 7,0–9,0 / 0,7 / 0,74 / 1,2 (d_4 max = 11,80, d_3 = 12,3, a = 5,26); 7,0 / 8,0–11,0 / 0,9 / 0,94 / 1,5 (d_4 max = 13,80, d_3 = 14,3, a = 5,84); 8,0 / 9,0–12,0 / 1,0 / 1,05 / 1,8 (d_4 max = 15,75, d_3 = 16,3, a = 6,52); 9,0 / 10,0–14,0 / 1,1 / 1,15 / 2,0 (d_4 max = 18,20, d_3 = 18,8 bei Reyher bzw. 18,3 bei Wegertseder, a = 7,63); 10,0 / 11,0–15,0 / 1,2 / 1,25 / 2,0 (d_4 max = 19,70, d_3 = 20,4, a = 8,32); 12,0 / 13,0–18,0 / 1,3 / 1,35 / 2,5 (d_4 max = 22,70, d_3 = 23,4, a = 10,45); 15,0 / 16,0–24,0 / 1,5 / 1,55 / 3,0 (d_4 max = 28,70, d_3 = 29,4, a = 12,61); 19,0 / 20,0–31,0 / 1,75 / 1,80 / 3,5 (d_4 max = 36,50, d_3 = 37,6, a = 15,92); 24,0 / 25,0–38,0 / 2,0 / 2,05 / 4,0 (d_4 max = 43,50, d_3 = 44,6, a = 21,88).",
+  "werte": [
+    {
+      "name": "Nennmaßbereich Nutdurchmesser d_2 nach DIN 6799 (Reyher 0,8–24 / Seeger RA 1,2–24,0)",
+      "bereich": [0.8, 24],
+      "einheit": "mm"
+    },
+    {
+      "name": "Abgedeckter Wellendurchmesserbereich d_1 für DIN 6799 (Größe 0,8 bis 24)",
+      "bereich": [1, 38],
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 0,8 (d1 = 1–1,4 mm): Dicke s / Nutbreite m / Bundbreite n / Außendurchmesser d3 (Reyher)",
+      "wert": "s = 0,2 mm, m = 0,24 mm, n = 0,4 mm, d3 = 2,25 mm",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 0,8: Dicke s",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 0,8: Nutbreite m",
+      "wert": 0.24,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 0,8: Außendurchmesser d3 (Reyher / Wegertseder)",
+      "wert": 2.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 1,2 (d1 = 1,4–2,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,30 mm, m = 0,34 mm, n = 0,6 mm, a = 1,01 mm, d4 max = 2,90 mm (d3 = 3,25 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 1,5 (d1 = 2,0–2,5 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,40 mm, m = 0,44 mm, n = 0,8 mm, a = 1,28 mm, d4 max = 3,90 mm (d3 = 4,25 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 1,9 (d1 = 2,5–3,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,50 mm, m = 0,54 mm, n = 1,0 mm, a = 1,61 mm, d4 max = 4,40 mm (d3 = 4,8 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 2,3 (d1 = 3,0–4,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,60 mm, m = 0,64 mm, n = 1,0 mm, a = 1,94 mm, d4 max = 5,90 mm (d3 = 6,3 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 3,2 (d1 = 4,0–5,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,60 mm, m = 0,64 mm, n = 1,0 mm, a = 2,70 mm, d4 max = 6,90 mm (d3 = 7,3 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 4,0 (d1 = 5,0–7,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,70 mm, m = 0,74 mm, n = 1,2 mm, a = 3,34 mm, d4 max = 8,85 mm (d3 = 9,3 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 5,0 (d1 = 6,0–8,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,70 mm, m = 0,74 mm, n = 1,2 mm, a = 4,11 mm, d4 max = 10,85 mm (d3 = 11,3 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 6,0 (d1 = 7,0–9,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,70 mm, m = 0,74 mm, n = 1,2 mm, a = 5,26 mm, d4 max = 11,80 mm (d3 = 12,3 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 7,0 (d1 = 8,0–11,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 0,90 mm, m = 0,94 mm, n = 1,5 mm, a = 5,84 mm, d4 max = 13,80 mm (d3 = 14,3 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 8,0 (d1 = 9,0–12,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 1,00 mm, m = 1,05 mm, n = 1,8 mm, a = 6,52 mm, d4 max = 15,75 mm (d3 = 16,3 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 9,0 (d1 = 10,0–14,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 1,10 mm, m = 1,15 mm, n = 2,0 mm, a = 7,63 mm, d4 max = 18,20 mm (d3 = 18,8 bzw. 18,3 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 10,0 (d1 = 11,0–15,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 1,20 mm, m = 1,25 mm, n = 2,0 mm, a = 8,32 mm, d4 max = 19,70 mm (d3 = 20,4 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 12,0 (d1 = 13,0–18,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 1,30 mm, m = 1,35 mm, n = 2,5 mm, a = 10,45 mm, d4 max = 22,70 mm (d3 = 23,4 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 15,0 (d1 = 16,0–24,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 1,50 mm, m = 1,55 mm, n = 3,0 mm, a = 12,61 mm, d4 max = 28,70 mm (d3 = 29,4 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 19,0 (d1 = 20,0–31,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 1,75 mm, m = 1,80 mm, n = 3,5 mm, a = 15,92 mm, d4 max = 36,50 mm (d3 = 37,6 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 24,0 (d1 = 25,0–38,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
+      "wert": "s = 2,00 mm, m = 2,05 mm, n = 4,0 mm, a = 21,88 mm, d4 max = 43,50 mm (d3 = 44,6 mm)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Scheibendicke s über alle Größen DIN 6799 (0,8 bis 24)",
+      "bereich": [0.2, 2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Nutbreite m über alle Größen DIN 6799 (0,8 bis 24)",
+      "bereich": [0.24, 2.05],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Bundbreite / Randabstand n über alle Größen DIN 6799 (0,8 bis 24)",
+      "bereich": [0.4, 4],
+      "einheit": "mm"
+    },
+    {
+      "name": "Außendurchmesser d_3 (Reyher, Größe 0,8 bis 24)",
+      "bereich": [2.25, 44.6],
+      "einheit": "mm"
+    },
+    {
+      "name": "Ungespannter max. Außendurchmesser d_4 max (Seeger RA 1,2 bis RA 24,0)",
+      "bereich": [2.9, 43.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "Lichte Öffnungs-/Greiferbreite a der Sicherungsscheibe (Seeger RA 1,2 bis RA 24,0)",
+      "bereich": [1.01, 21.88],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Stahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Einstechen",
+      "Stanzen"
+    ],
+    "feature": [
+      "Sicherungsscheibe",
+      "Sicherungsringnut",
+      "Welle",
+      "Bolzen"
+    ],
+    "groesse": [
+      "d2 = 0,8..24,0 mm",
+      "d1 = 1,0..38,0 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/zertifikate/SEEGER-KATALOGUE-light-2022_11.pdf",
+      "stelle": "Maßliste 32 (S. 68–69): RA 1,2 – RA 24,0 / DIN 6799 (d1, d2, s, d4 max, a, m, n, F_N)",
+      "zitat": "Seeger-Sicherungsscheiben Seeger-Rings for shafts Segments extérieurs Seeger",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "S. TI-99: DIN 6799 Sicherungsscheiben für Wellen (Maße 0,8 bis 24)",
+      "zitat": "Sicherungsscheiben und Sicherungsringe DIN 6799",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.wegertseder.com/DIN-6799-Sicherungsscheiben-fuer-Wellen",
+      "stelle": "Technische Maße für DIN 6799 Sicherungsscheiben für Wellen (Maße 0,8 bis 19)",
+      "zitat": "DIN 6799 Sicherungsscheiben für Wellen sind meist gestanzte Sicherungsmittel, die auf Wellen aufgesteckt werden. Sie eignen sich für kleinere Durchmesser bis ca. 38 mm.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Im Gegensatz zu axial aufgeschobenen Sicherungsringen nach DIN 471 wird die DIN-6799-Sicherungsscheibe radial in die Einstichnut geschoben und stützt sich über drei innere Lappen auf dem Nutgrund (Durchmesser d_2) ab. Dadurch lässt sie sich bereits bei kleinen Wellendurchmessern ab 1 mm ohne Zangenlöcher montieren und in der Serienfertigung mit Greifern oder Ringspendern zuführen; die Nutbreite m liegt jeweils geringfügig (0,04 bis 0,05 mm) über der Scheibendicke s, damit die Scheibe ohne Klemmen einrastet, während der Mindest-Randabstand n ein Ausbrechen der belasteten Nutwand verhindert.",
+  "ausnahmen": "Anders als bei DIN 471 bezeichnet das Nennmaß bei DIN 6799 nicht den Wellendurchmesser d_1, sondern den Nutdurchmesser d_2, sodass ein Nennmaß jeweils einen gesamten Wellendurchmesserbereich abdeckt. Seeger-Orbis listet im Gesamtkatalog Maße ab RA 1,2 (ohne 0,8) und unterscheidet den ungespannten maximalen Außendurchmesser d_4 max (z. B. 19,70 mm bei RA 10,0) von dem bei Reyher und Wegertseder angegebenen Maß d_3 (20,4 mm bei Größe 10); bei Größe 9 weicht zudem d_3 zwischen Reyher (18,8 mm) und Wegertseder (18,3 mm) ab, und Wegertseder führt in der Maßtabelle nur Werte bis Größe 19 auf. Die in der Tabelle genannten Bundbreiten n und Nuttragfähigkeiten F_N beziehen sich laut Seeger auf den dort angegebenen Bezugs-Wellendurchmesser d_1' und variieren bei abweichendem Wellendurchmesser.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din471_sicherungsringe_wellen_nutabmessungen"
+    }
+  ]
+}

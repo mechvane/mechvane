@@ -1,0 +1,432 @@
+{
+  "id": "din471_sicherungsringe_wellen_nutabmessungen",
+  "aussage": "Sicherungsringe für Wellen nach DIN 471 (Regelausführung, Nennmaß gleich Wellendurchmesser d_1 = 3 bis 300 mm laut Reyher bzw. 3 bis 1000 mm laut Seeger-Orbis; Wegertseder-Shop bis 107 mm) erfordern auf der Welle eine rechteckige Umfangsnut, die durch den Nutdurchmesser d_2 (mit einseitiger Minustoleranz zur Sicherstellung einer radialen Vorspannung gegen Fliehkräfte; Grenze d_2,min >= d_3,max im ungespannten Zustand), die Mindest-Nutbreite m (abgestimmt auf die Ringdicke s) und die davon abhängige Nuttiefe t = (d_1 - d_2) / 2 festgelegt ist. Der Mindestabstand n der Nut zur Wellenkante (Bundbreite) muss mindestens n >= 3 · t betragen (vgl. sicherungsring_welle_din471_randabstand), und die Nut darf auf der Lastseite höchstens mit r = 0,1 · s gerundet werden. Übereinstimmend nach Seeger-Orbis, Reyher und Wegertseder gelten für gängige Wellendurchmesser d_1 (Angaben d_1 / d_2 / m / t in mm): 4 / 3,8 / 0,5 / 0,1; 6 / 5,7 / 0,8 / 0,15; 8 / 7,6 / 0,9 / 0,2; 10 / 9,6 / 1,1 / 0,2; 12 / 11,5 / 1,1 / 0,25; 15 / 14,3 / 1,1 / 0,35; 16 / 15,2 / 1,1 / 0,4; 18 / 17 / 1,3 / 0,5; 20 / 19 / 1,3 / 0,5; 22 / 21 / 1,3 / 0,5; 25 / 23,9 / 1,3 / 0,55; 28 / 26,6 / 1,6 / 0,7; 30 / 28,6 / 1,6 / 0,7; 32 / 30,3 / 1,6 / 0,85; 35 / 33 / 1,6 / 1; 40 / 37,5 / 1,85 / 1,25; 45 / 42,5 / 1,85 / 1,25; 50 / 47 / 2,15 / 1,5; 60 / 57 / 2,15 / 1,5; 70 / 67 / 2,65 / 1,5; 80 / 76,5 / 2,65 / 1,75; 90 / 86,5 / 3,15 / 1,75; 100 / 96,5 / 3,15 / 1,75.",
+  "werte": [
+    {
+      "name": "Formel Nuttiefe t für Sicherungsringnut auf Wellen (DIN 471)",
+      "wert": "t = (d_1 - d_2) / 2",
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximaler Nutgrund-Übergangsradius auf Lastseite bezogen auf Ringdicke s (r <= 0,1 · s)",
+      "wert": 0.1,
+      "einheit": "x s"
+    },
+    {
+      "name": "Wellendurchmesserbereich DIN 471 (Seeger-Orbis Gesamtkatalog)",
+      "bereich": [3, 1000],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich DIN 471 (Reyher Technische Informationen)",
+      "bereich": [3, 300],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 4 mm: Nutdurchmesser d2",
+      "wert": 3.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 4 mm: Nutbreite m",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 4 mm: Nuttiefe t",
+      "wert": 0.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 6 mm: Nutdurchmesser d2",
+      "wert": 5.7,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 6 mm: Nutbreite m",
+      "wert": 0.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 6 mm: Nuttiefe t",
+      "wert": 0.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Nutdurchmesser d2",
+      "wert": 7.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Nutbreite m",
+      "wert": 0.9,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Nuttiefe t",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Nutdurchmesser d2",
+      "wert": 9.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Nuttiefe t",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Nutdurchmesser d2",
+      "wert": 11.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Nuttiefe t",
+      "wert": 0.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 15 mm: Nutdurchmesser d2",
+      "wert": 14.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 15 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 15 mm: Nuttiefe t",
+      "wert": 0.35,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Nutdurchmesser d2",
+      "wert": 15.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Nutbreite m",
+      "wert": 1.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Nuttiefe t",
+      "wert": 0.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 18 mm: Nutdurchmesser d2",
+      "wert": 17,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 18 mm: Nutbreite m",
+      "wert": 1.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 18 mm: Nuttiefe t",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Nutdurchmesser d2",
+      "wert": 19,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Nutbreite m",
+      "wert": 1.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Nuttiefe t",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 22 mm: Nutdurchmesser d2",
+      "wert": 21,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 22 mm: Nutbreite m",
+      "wert": 1.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 22 mm: Nuttiefe t",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Nutdurchmesser d2",
+      "wert": 23.9,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Nutbreite m",
+      "wert": 1.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Nuttiefe t",
+      "wert": 0.55,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 28 mm: Nutdurchmesser d2",
+      "wert": 26.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 28 mm: Nutbreite m",
+      "wert": 1.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 28 mm: Nuttiefe t",
+      "wert": 0.7,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 mm: Nutdurchmesser d2",
+      "wert": 28.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 mm: Nutbreite m",
+      "wert": 1.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 mm: Nuttiefe t",
+      "wert": 0.7,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 32 mm: Nutdurchmesser d2",
+      "wert": 30.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 32 mm: Nutbreite m",
+      "wert": 1.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 32 mm: Nuttiefe t",
+      "wert": 0.85,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 35 mm: Nutdurchmesser d2",
+      "wert": 33,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 35 mm: Nutbreite m",
+      "wert": 1.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 35 mm: Nuttiefe t",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 40 mm: Nutdurchmesser d2",
+      "wert": 37.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 40 mm: Nutbreite m",
+      "wert": 1.85,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 40 mm: Nuttiefe t",
+      "wert": 1.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 45 mm: Nutdurchmesser d2",
+      "wert": 42.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 45 mm: Nutbreite m",
+      "wert": 1.85,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 45 mm: Nuttiefe t",
+      "wert": 1.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 50 mm: Nutdurchmesser d2",
+      "wert": 47,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 50 mm: Nutbreite m",
+      "wert": 2.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 50 mm: Nuttiefe t",
+      "wert": 1.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 60 mm: Nutdurchmesser d2",
+      "wert": 57,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 60 mm: Nutbreite m",
+      "wert": 2.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 60 mm: Nuttiefe t",
+      "wert": 1.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 70 mm: Nutdurchmesser d2",
+      "wert": 67,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 70 mm: Nutbreite m",
+      "wert": 2.65,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 70 mm: Nuttiefe t",
+      "wert": 1.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 80 mm: Nutdurchmesser d2",
+      "wert": 76.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 80 mm: Nutbreite m",
+      "wert": 2.65,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 80 mm: Nuttiefe t",
+      "wert": 1.75,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 90 mm: Nutdurchmesser d2",
+      "wert": 86.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 90 mm: Nutbreite m",
+      "wert": 3.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 90 mm: Nuttiefe t",
+      "wert": 1.75,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 100 mm: Nutdurchmesser d2",
+      "wert": 96.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 100 mm: Nutbreite m",
+      "wert": 3.15,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 100 mm: Nuttiefe t",
+      "wert": 1.75,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Federstahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Einstechen"
+    ],
+    "feature": [
+      "Sicherungsring",
+      "Sicherungsringnut",
+      "Welle"
+    ],
+    "groesse": [
+      "d1 = 3..1000 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/pdf_datenblaetter/datenblatt_seeger-ringe_471.pdf",
+      "stelle": "Maßlisten A 3 – A 56 und A 57 – A 152 / DIN 471 (Nutdurchmesser d2 mit Toleranz, Nutbreite m min, Nuttiefe t, Bundbreite n)",
+      "zitat": "Seeger-Ringe für Wellen [...] A 3 – A 56 / DIN 471",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/zertifikate/SEEGER-KATALOGUE-light-2022_11.pdf",
+      "stelle": "Formelzeichen t (S. 17) und Abschnitt 8.1 Gestaltung der Nut (S. 128–129)",
+      "zitat": "Nuttiefe t = 1/2 (d 1 – d2).",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "S. TI-90 bis TI-93 (DIN 471 Regelausführung d1 = 3..300 mm und Schwere Ausführung d1 = 15..60 mm)",
+      "zitat": "Sicherungsringe (Halteringe) [...] für Wellen [...] Regelausführung",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.wegertseder.com/DIN-471-Sicherungsringe-fuer-Wellen-Regelausfuehrung",
+      "stelle": "Technische Maße für DIN 471 Sicherungsringe für Wellen, Regelausführung (d1 = 3..107 mm)",
+      "zitat": "Die DIN 471 normiert Sicherungsringe, die als Maschinenelement zur axialen Lagesicherung von Bauteilen, beispielsweise Wälzlagern auf einer Welle oder Achse eingesetzt werden.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Der Sicherungsring stützt sich über die umlaufende Nutwand gegen axiale Kräfte ab und überträgt diese über die volle Nutfläche A_N in den Wellenstumpf. Weil der ungespannte Ringdurchmesser d_3 geringfügig kleiner als der Nutdurchmesser d_2 ist, sitzt der Ring mit radialer Vorspannung im Nutgrund und widersteht Fliehkräften sowie Schwingungen. Die Nutbreite m liegt knapp über der Ringdicke s, damit der Ring ohne Klemmen einrastet, während scharfkantige Anlageflächen (r <= 0,1 · s auf der Lastseite) ein Heraushebeln des Rings verhindern.",
+  "ausnahmen": "Die tabellierten Nutbreiten m gelten für die Regelausführung nach DIN 471 und einseitige Kraftübertragung; für die schwere/verstärkte Ausführung (AS 12–100 bei Seeger-Orbis, 15–60 mm bei Reyher) bleiben d_2 und t gleich, während s und die Mindestnutbreite m größer sind (z. B. Welle 20 mm: s = 1,75 mm, m = 1,85 mm). Bei wechselseitiger Axialbelastung auf beide Nutflanken muss die Nutbreite m möglichst eng an die Ringdicke s angepasst werden. Bei hohen Drehzahlen kann t zugunsten höherer Ringvorspannung verkleinert, ohne relevante Fliehkräfte dagegen bis zur Grenze d_2,min = d_3,max vergrößert werden. Wegen der Kerbwirkung sollen Sicherungsringnuten möglichst nur an wenig biegebelasteten Wellenabschnitten liegen; bei abgerundeten oder gefasten Wälzlager-Innenringen sind Stützscheiben nach DIN 988 zwischenzulegen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din988_passscheiben_stuetzscheiben_abmessungen"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "montagevorspannkraft_zulaessig_zug_torsion",
+  "aussage": "Beim drehmomentgesteuerten Anziehen einer vorgespannten Schraube entsteht neben der axialen Zugspannung σM = FM / A0 durch das Gewindereibungsmoment MG zusätzlich eine Torsionsspannung τM = MG / Wp (mit dem maßgebenden Querschnitt A0 = π/4 · d0², dem polaren Widerstandsmoment Wp = π/16 · d0³ und dem relevanten Durchmesser d0 = min(d_min im Schaft, dS im Gewinde bzw. dT bei Taillenschrauben)). Nach VDI 2230 wird die daraus resultierende Vergleichsspannung nach der Gestaltänderungsenergiehypothese (GEH) σ_red,M = sqrt(σM² + 3 · τM²) auf den Ausnutzungsgrad ν der Mindeststreckgrenze bzw. Mindest-0,2-%-Dehngrenze begrenzt: σ_red,M <= σ_red,M,zul = ν · Rp0,2,min, wobei im Regelfall ν = 0,9 (90 % Ausnutzung) angesetzt wird. Einsetzen der Zugspannung und der über das Gewindemoment MG = FM · (d2/2) · (P/(π·d2) + 1,155 · μG,min) ausgedrückten Torsionsspannung liefert die zulässige Montagezugspannung σM,zul = (ν · Rp0,2,min) / sqrt(1 + 3 · (3/2 · (d2/d0) · (P/(π·d2) + 1,155 · μG,min))²) und die maximal zulässige Montagevorspannkraft FM,zul = σM,zul · A0 = (ν · Rp0,2,min · A0) / sqrt(1 + 3 · (3/2 · (d2/d0) · (P/(π·d2) + 1,155 · μG,min))²). Bei torsionsfreien Anziehverfahren (z. B. hydraulisches oder thermisches Anziehen) entfällt der Torsionsanteil und es gilt σM,zul = ν · Rp0,2,min bzw. FM,zul = ν · Rp0,2,min · A0. Für eine grobe Überschlagsrechnung bei ca. 90 % Streckgrenzenausnutzung gibt schweizer-fn.de FV = x · Rp0,2 · AS mit dem reibwertabhängigen Faktor x = 0,90 (μ = 0,08), x = 0,85 (μ = 0,10), x = 0,82 (μ = 0,12) und x = 0,80 (μ = 0,14) an; bei Festigkeitsklassen unter 8.8 kann FM,Tab über das Verhältnis Re(*.*) / Rp0,2(8.8) skaliert werden.",
+  "werte": [
+    {
+      "name": "Regelwert Streckgrenzenausnutzungsgrad ν beim drehmomentgesteuerten Anziehen (VDI 2230)",
+      "wert": 0.9,
+      "einheit": ""
+    },
+    {
+      "name": "Streckgrenzenausnutzung beim drehmomentgesteuerten Anziehen (Standardwert in Prozent)",
+      "wert": 90,
+      "einheit": "%"
+    },
+    {
+      "name": "Mindest-Streckgrenzenausnutzung beim überelastischen streckgrenz- und drehwinkelgesteuerten Anziehen",
+      "wert": 100,
+      "einheit": "%"
+    },
+    {
+      "name": "Flankenwinkel-Reibungsfaktor (1 / cos(30°)) im Gewindemoment (VDI 2230)",
+      "wert": 1.155,
+      "einheit": ""
+    },
+    {
+      "name": "Überschlagsfaktor x = FV / (Rp0,2 · AS) bei Reibwert μ = 0,08 (schweizer-fn.de)",
+      "wert": 0.9,
+      "einheit": ""
+    },
+    {
+      "name": "Überschlagsfaktor x = FV / (Rp0,2 · AS) bei Reibwert μ = 0,10 (schweizer-fn.de)",
+      "wert": 0.85,
+      "einheit": ""
+    },
+    {
+      "name": "Überschlagsfaktor x = FV / (Rp0,2 · AS) bei Reibwert μ = 0,12 (schweizer-fn.de)",
+      "wert": 0.82,
+      "einheit": ""
+    },
+    {
+      "name": "Überschlagsfaktor x = FV / (Rp0,2 · AS) bei Reibwert μ = 0,14 (schweizer-fn.de)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Taillendurchmesser dT bei Dehnschrauben bezogen auf Kerndurchmesser d3 (VDI 2230)",
+      "wert": 0.9,
+      "einheit": "x d3"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl"
+    ],
+    "verfahren": [
+      "Schraubmontage",
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Regelgewinde",
+      "Feingewinde",
+      "Schraubverbindung",
+      "Dehnschraube"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "8.8",
+      "10.9",
+      "12.9"
+    ]
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/04_Schraubenverbindungen_VDI_2230.pdf",
+      "stelle": "Kapitel 5.1 Montagebeanspruchung, Folien 71–75",
+      "zitat": "Damit hängt die zulässige Montagevorspannkraft von folgenden Einflussgrößen ab:",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube/schraubenverbindung.php",
+      "stelle": "Abschnitte Vergleichsspannung und Näherungsformel für Vorspannkraft bzw. Schraubendurchmesser bei ca. 90 % der Streckgrenze",
+      "zitat": "Die maßgebende Spannung für eine Schraubenverbindung, ist die Vergleichspannung nach der Gestaltänderungs-Hypothese.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch14.html",
+      "stelle": "Kapitel 14.3.1 Anziehverfahren",
+      "zitat": "Für das am häufigsten angewandte drehmomentgesteuerte Anziehen wird üblicherweise eine 90%ige Ausnutzung der Mindeststreckgrenze zugrunde gelegt.",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "begruendung": "Während des drehmomentgesteuerten Anziehens überlagern sich axiale Zugspannung aus der Vorspannkraft und Schubspannung aus dem über die Gewindereibung eingeleiteten Torsionsmoment zu einem zweiachsigen Spannungszustand. Maßgebend für das Einsetzen plastischer Verformung ist daher die GEH-Vergleichsspannung. Die Begrenzung auf 90 % von Rp0,2,min (ν = 0,9) hält eine Sicherheitsreserve von 10 % für den zusätzlichen Betriebskraftanteil vor, und der Ansatz der kleinsten anzunehmenden Gewindereibungszahl μG,min im Berechnungsgang für FM,zul vermeidet ein unzulässiges Überschreiten der Streckgrenze bei niedriger Reibung; bei gleicher Montagevorspannkraft ergibt geringere Reibung allerdings eine kleinere Torsionsspannung und damit ein höheres zulässiges FM,zul (was sich in der Näherung von schweizer-fn.de über steigende Faktoren x von 0,80 bei μ = 0,14 auf 0,90 bei μ = 0,08 zeigt).",
+  "ausnahmen": "Die detaillierte VDI-2230-Formel gilt primär für hochfeste Stahlschrauben der Festigkeitsklassen 8.8 bis 12.9 mit metrischem 60°-Spitzgewinde; für Klassen unter 8.8 lässt sich der Tabellenwert über das Verhältnis Re / Rp0,2(8.8) umrechnen. Bei überelastischem streckgrenz- oder drehwinkelgesteuertem Anziehen werden Schrauben auf mindestens 100 % ihrer Streckgrenze beansprucht, während bei rein axialem (hydraulischem oder thermischem) Anziehen keine Montage-Torsion auftritt.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "anziehdrehmoment_berechnung_gewinde_kopfreibung"
+    },
+    {
+      "typ": "leitet_ab",
+      "ziel": "festigkeitsklassen_schrauben_streckgrenze_zugfestigkeit"
+    },
+    {
+      "typ": "leitet_ab",
+      "ziel": "reibwerte_gewinde_kopfauflage_anziehdrehmoment"
+    }
+  ]
+}

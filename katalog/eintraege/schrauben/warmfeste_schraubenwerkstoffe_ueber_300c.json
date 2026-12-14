@@ -1,0 +1,216 @@
+{
+  "id": "warmfeste_schraubenwerkstoffe_ueber_300c",
+  "aussage": "Standard-Schraubenstähle nach ISO 898-1 (Festigkeitsklassen 5.6 bis 12.9) sind nur bis +300 °C ausgelegt. Für dauerhafte Betriebstemperaturen oberhalb von +300 °C werden warmfeste, hochwarmfeste und Nickelbasis-Schraubenwerkstoffe nach DIN EN 10269 (ehem. DIN 17240) und DIN 267-13 eingesetzt. Die maximalen Anwendungstemperaturen im Dauerbetrieb (DIN 267-13 nach Bossard) sowie die Mindestwerte der 0,2-%-Dehngrenze Rp0,2 (DIN EN 10269 nach Bossard und BGH) betragen: C35E (1.1181, Kennzeichen Y/YK, d <= 60 mm) bis +350 °C (Muttern +50 °C höher) mit Rp0,2 = 300 N/mm² (+20 °C), 192 N/mm² (+300 °C) und 173 N/mm² (+400 °C); 35B2 (1.5511, YB, d <= 60 mm) bis +350 °C mit denselben Rp0,2-Werten; 24CrMo5 (1.7258, G) bis +400 °C; 25CrMo4 (1.7218, KG, d <= 100 mm) bis +550 °C im Langzeitbetrieb nach DIN 267-13 (Bossard / din2510.com; Reyher und din2510.com nennen +500 °C als Obergrenze bzw. Kurzzeitgrenze) mit Rp0,2 = 440 N/mm² (+20 °C), 428 N/mm² (+100 °C), 412 N/mm² (+200 °C), 363 N/mm² (+300 °C), 304 N/mm² (+400 °C) und 235 N/mm² (+500 °C); 42CrMo4 (1.7225, GC, d <= 60 mm) bis +500 °C mit Rp0,2 = 730 (+20 °C), 562 (+300 °C), 475 (+400 °C) und 375 N/mm² (+500 °C); 40CrMoV4-6 (1.7711, GB, d <= 100 mm) bis +520 °C mit Rp0,2 = 700 (+20 °C), 593 (+300 °C), 554 (+400 °C), 470 (+500 °C) und 293 N/mm² (+600 °C); 21CrMoV5-7 (1.7709, GA, d <= 160 mm) bis +550 °C mit Rp0,2 >= 550 N/mm² (+20 °C), >= 460 N/mm² (+300 °C) und >= 350 N/mm² (+500 °C); X22CrMoV12-1 (1.4923, V/VH, d <= 160 mm) bis +580 °C (Zunderbeständigkeit bis +600 °C laut BGH) mit Rp0,2 = 600 N/mm² (+20 °C, +QT1; +QT2 >= 700 N/mm²), 480 (+300 °C), 420 (+400 °C) und 335 N/mm² (+500 °C); X19CrMoNbVN11-1 (1.4913, VW, d <= 160 mm) bis +580 °C mit Rp0,2 = 750 (+20 °C), 627 (+300 °C), 577 (+400 °C), 495 (+500 °C) und 305 N/mm² (+600 °C); X7CrNiMoBNb16-16 (1.4986, S) bis +650 °C; X6NiCrTiMoVB25-15-2 bzw. X5NiCrTi26-5 (1.4980, SD, d <= 160 mm) bis +650 °C mit Rp0,2 = 600 (+20 °C), 540 (+300 °C), 520 (+400 °C), 490 (+500 °C) und 430 N/mm² (+600 °C); NiCr20TiAl (2.4952, SB) bis +700 °C.",
+  "werte": [
+    {
+      "name": "Max. Dauerbetriebstemperatur C35E (1.1181) / 35B2 (1.5511) nach DIN 267-13",
+      "wert": 350,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauerbetriebstemperatur 24CrMo5 (1.7258) nach DIN 267-13",
+      "wert": 400,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauerbetriebstemperatur 42CrMo4 (1.7225) nach DIN 267-13",
+      "wert": 500,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauerbetriebstemperatur 40CrMoV4-6 (1.7711) nach DIN 267-13",
+      "wert": 520,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauerbetriebstemperatur 25CrMo4 (1.7218) (Reyher/Kurzzeit vs. DIN 267-13 Langzeit)",
+      "bereich": [500, 550],
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauerbetriebstemperatur 21CrMoV5-7 (1.7709) nach DIN 267-13 / BGH",
+      "wert": 550,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauerbetriebstemperatur X22CrMoV12-1 (1.4923) / X19CrMoNbVN11-1 (1.4913)",
+      "wert": 580,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauerbetriebstemperatur X7CrNiMoBNb16-16 (1.4986) / X6NiCrTiMoVB25-15-2 (1.4980)",
+      "wert": 650,
+      "einheit": "°C"
+    },
+    {
+      "name": "Max. Dauerbetriebstemperatur NiCr20TiAl (2.4952) nach DIN 267-13",
+      "wert": 700,
+      "einheit": "°C"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. C35E (1.1181) bei +20 °C / +300 °C / +400 °C",
+      "bereich": [173, 300],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 25CrMo4 (1.7218, d <= 100 mm) bei +20 °C",
+      "wert": 440,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 25CrMo4 (1.7218) bei +300 °C / +400 °C / +500 °C",
+      "bereich": [235, 363],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 42CrMo4 (1.7225, d <= 60 mm) bei +20 °C",
+      "wert": 730,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 42CrMo4 (1.7225) bei +300 °C / +500 °C",
+      "bereich": [375, 562],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 40CrMoV4-6 (1.7711, d <= 100 mm) bei +20 °C",
+      "wert": 700,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 40CrMoV4-6 (1.7711) bei +300 °C / +600 °C",
+      "bereich": [293, 593],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 21CrMoV5-7 (1.7709, d <= 160 mm) bei +20 °C",
+      "wert": 550,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 21CrMoV5-7 (1.7709) bei +300 °C",
+      "wert": 460,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 21CrMoV5-7 (1.7709) bei +500 °C",
+      "wert": 350,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. X22CrMoV12-1 (1.4923, +QT1) bei +20 °C",
+      "wert": 600,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. X22CrMoV12-1 (1.4923) bei +300 °C / +500 °C",
+      "bereich": [335, 480],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. X19CrMoNbVN11-1 (1.4913, d <= 160 mm) bei +20 °C",
+      "wert": 750,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. X19CrMoNbVN11-1 (1.4913) bei +300 °C / +600 °C",
+      "bereich": [305, 627],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 1.4980 (X5NiCrTi26-5 / X6NiCrTiMoVB25-15-2, d <= 160 mm) bei +20 °C",
+      "wert": 600,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Dehngrenze Rp0,2 min. 1.4980 bei +300 °C / +600 °C",
+      "bereich": [430, 540],
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "C35E",
+      "35B2",
+      "24CrMo5",
+      "25CrMo4",
+      "42CrMo4",
+      "40CrMoV4-6",
+      "21CrMoV5-7",
+      "X22CrMoV12-1",
+      "X19CrMoNbVN11-1",
+      "X7CrNiMoBNb16-16",
+      "X6NiCrTiMoVB25-15-2",
+      "NiCr20TiAl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Hochtemperaturbetrieb"
+    ],
+    "feature": [
+      "Schraube",
+      "Dehnschraube",
+      "Mutter",
+      "Schraubverbindung"
+    ],
+    "groesse": [
+      "d <= 60 mm",
+      "d <= 100 mm",
+      "d <= 160 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://assets.eu.ctfassets.net/0vp0u5uh75zd/4oHYaqwInMR5SBVvgZp3OF/bc3ab926e5c06723902533025f65809e/025_028_Schrauben_Muttern_warmfeste_Staehle_Fastening_DE_01_2025.pdf",
+      "stelle": "Seiten 25–26 (Tabellen nach DIN EN 10269 und Werkstoffübersicht über +300 °C nach DIN 267, Teil 13)",
+      "zitat": "Werkstoffübersicht für Anwendungstemperaturen über + 300 °C",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://bgh.de/media/16/3e/b0/1710317238/BGH%201.7709%20Datenblatt.pdf?ts=1791198230",
+      "stelle": "Datenblatt 1.7709 (21CrMoV5-7), Einsatzgebiet und Mechanische Eigenschaften nach DIN EN 10269",
+      "zitat": "Mindestwerte der 0,2 %-Dehngrenze bei erhöhten Temperaturen",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://bgh.de/media/40/fa/63/1710317148/BGH%201.4923%20datasheet.pdf?ts=1793014410",
+      "stelle": "Datenblatt 1.4923 (X22CrMoV12-1), Properties und Mechanical Properties acc. to DIN EN 10269",
+      "zitat": "Mechanical Properties acc. to DIN EN 10269",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.grimm-edelstahlhandel.de/1-4923-das-werkstoffdatenblatt/",
+      "stelle": "Werkstoffdatenblatt 1.4923, Abschnitt Einsatztemperatur und Festigkeitsstufen QT1/QT2",
+      "zitat": "Der Werkstoff 1.4923 bzw. X22CrMoV12-1 ist ein nichtrostender, hochwarmfester Chrom-Stahl mit einer maximal zu erreichenden Härte von 590 HV. Er verfügt über einen Molybdän- und Vanadium-Zusatz und kann bis zu einer Temperatur von 580°C eingesetzt werden.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.reyher.de/unternehmen/aktuelles/detail/werkstoff-17218-fuer-die-chemische-industrie/",
+      "stelle": "Fachbeitrag Werkstoff 1.7218 für die chemische Industrie",
+      "zitat": "Verbindungselemente aus dem Werkstoff 1.7218 (25CrMo4), der sich insbesondere durch seine Temperaturbeständigkeit von -60 °C bis +500 °C auszeichnet, finden zum Beispiel im Bereich von Rohrleitungsnetzen ihren Einsatz.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://din2510.com/din-2510-material-25crmo4",
+      "stelle": "Abschnitt DIN 267-13 properties für 25CrMo4 (1.7218, KG)",
+      "zitat": "Minimum service temperature −60 °C; maximum short-term service 500 °C; maximum long-term service 550 °C.",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Legierungszusätze wie Chrom, Molybdän, Vanadium und Niob bilden fein verteilte Karbide bzw. Karbonitride, die das Versetzungskriechen bei erhöhten Temperaturen behindern und eine ausreichende 0,2-%-Dehngrenze sowie Zeitstandfestigkeit oberhalb von +300 °C sicherstellen. Oberhalb von rund +580 °C bis +600 °C wechseln ferritisch-martensitische Chromstähle auf ausscheidungshärtende austenitische Stähle (1.4980/1.4986 bis +650 °C) und Nickelbasislegierungen (NiCr20TiAl bis +700 °C), um Verzunderung und Spannungsrelaxation zu beherrschen.",
+  "ausnahmen": "Für Muttern aus C35E und 35B2 darf die übliche obere Dauerbetriebstemperatur laut Bossard (DIN 267-13) um 50 °C höher liegen als bei Schrauben. Bei 25CrMo4 (1.7218, KG) nennen Reyher und din2510.com (Kurzzeit) +500 °C als Grenze, während Bossard und din2510.com (Langzeit nach DIN 267-13:2007-05) +550 °C ausweisen. Für 1.4923 gilt die Druckgeräterichtlinie nur in Stufe +QT1 (Rp0,2 >= 600 N/mm², nicht +QT2 >= 700 N/mm²). Bei hohen Dauerbetriebstemperaturen reicht die Warmdehngrenze Rp0,2 allein nicht aus; zusätzlich sind Zeitstandfestigkeit, Spannungsrelaxation (z. B. nach DIN EN 10269 / AD 2000-W7) und Differenzwärmedehnung zwischen Schraube und Flansch nachzuweisen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stahlschrauben_erhoehte_temperatur_festigkeit_vorspannung_kriechen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "festigkeitsklassen_schrauben_streckgrenze_zugfestigkeit"
+    }
+  ]
+}

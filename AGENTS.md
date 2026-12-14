@@ -35,7 +35,9 @@ Nightly and on pushes to `main` in the public repository, `.github/workflows/pla
   parts, bolted connections, design rules, glTF export (meshes in `mesh.py`)
 - `katalog/` – knowledge catalog (schema `katalog/schema.json`, entries `katalog/eintraege/`, topic dossiers
   `katalog/themen/` per [ADR 0005](docs/adr/0005-lernender-katalog.md), checked with `python3 -m mechvane.themen pruefen`),
-  material library for SolidCraft (`tools/katalog_to_solidcraft.py`)
+  material library for SolidCraft (`tools/katalog_to_solidcraft.py`). Agents ask the catalog with `knowledge_search` and
+  `knowledge_entry` (hits are ranked by shared words, check that one answers the question) and call `knowledge_gap` only when
+  nothing does
 - `docs/adr/` – architecture decisions; `docs/mechvane-mcp.md` – tools and data model (German)
 - `roadmap.json` – public roadmap at mechvane.dev/roadmap (statuses: done, next, progress, planned, later)
 - `website/` – the website at mechvane.dev; `tools/build_demo_site.py` builds the Pages site (website, media, roadmap)

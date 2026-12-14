@@ -1,0 +1,169 @@
+{
+  "id": "federdraht_kupferlegierungen_zugfestigkeit",
+  "aussage": "Die Zugfestigkeit R_m von Federdrähten aus Kupferlegierungen hängt maßgeblich von der Legierung, dem Kaltverformungs- bzw. Aushärtungszustand und dem Drahtdurchmesser ab (1 N/mm² = 1 MPa): (1) Federbronze CuSn6 (CW452K, 2.1020) nach DIN EN 12166 deckt über alle Zustände 340 bis mindestens 980 N/mm² ab (weich R340–R380: 340–480; viertelhart R420–R480: 420–590; halbhart R510–R590: 510–710; dreiviertelhart R600–R700: 600–830; hart R740–R830: 740–980) und erreicht im Federzustand „federhart“ (d = 0,1 bis 4,0 mm) Mindestzugfestigkeiten von 900 bis 980 N/mm² (R900 über 1,5 bis 4,0 mm min. 900 N/mm², R980/R950 über 0,5 bis 1,5 mm min. 950 N/mm², R980 von 0,1 bis 0,5 mm min. 980 N/mm²; Gutekunst Federn 1x1 nennt CuSn6 R950). (2) Zinnbronze CuSn8 (CW453K, 2.1030) nach DIN EN 12166 liegt über alle Zustände bei 390 bis mindestens 1000 N/mm² (Vinco weich ab 380 N/mm²) und im Zustand „federhart“ (d = 0,1 bis 4,0 mm) bei mindestens 900 bis 1000 N/mm² (R900 / R950 / R1000). (3) Messingdrähte CuZn36 (CW507L, 2.0335) und CuZn37 (CW508L, 2.0321) nach DIN EN 12166 reichen von 280 bis mindestens 800 N/mm² (weich R280–R360: 280–450 N/mm²) und erreichen „federhart“ (d = 0,1 bis 4,0 mm) mindestens 700 bis 800 N/mm² (R700 über 1,5 bis 4,0 mm, R750 über 0,5 bis 1,5 mm, R800 von 0,1 bis 0,5 mm; Gutekunst nennt CuZn36 R700). (4) Kupfer-Beryllium CuBe2 (CW101C, 2.1247) erreicht durch Ausscheidungshärten die höchsten Festigkeiten aller Kupferlegierungen: vor dem Aushärten (geglüht bis hart gezogen, EN 12166 / ASTM B197M) 390 bis 1140 N/mm², nach dem Aushärten (ca. 325 °C) 1100 bis 1590 N/mm² (Bronmetal EN 12166: R1100 1100–1320 bis R1310 1310–1520 N/mm²; Lamineries Matthey ASTM B197M für d < 4 mm: AT/TF00 1100–1380 bis HT/TH04 1340–1590 N/mm²). (5) Kupfer-Kobalt-Beryllium CuCo2Be (CW104C, 2.1285) liegt als Runddraht nach EN 12166 je nach Zustand (R240 bis R750) zwischen 240 und 970 N/mm² (ausgehärtet R680 680–900 bzw. R750 750–970 N/mm²). (6) Neusilber CuNi18Zn20 (CW409J, 2.0740) wird als EN-12166-Federdraht verwendet (Gutekunst 1x1); als Anhaltswert aus der Bandnorm EN 1652 / EN 1654 (Vinco) liegt CuNi18Zn20 zwischen 380 und 730 N/mm² (R380 weich 380–450 bis R640 federhart 640–730 N/mm²; CuNi18Zn27 bis 800 N/mm²).",
+  "werte": [
+    {
+      "name": "Zugfestigkeit R_m CuSn6 Draht EN 12166 gesamt (weich bis federhart min.)",
+      "bereich": [340, 980],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit R_m CuSn6 Draht EN 12166 federhart (d = 0,1 bis 4,0 mm)",
+      "bereich": [900, 980],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m CuSn8 Draht EN 12166 gesamt (weich bis federhart min.)",
+      "bereich": [390, 1000],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit R_m CuSn8 Draht EN 12166 federhart (d = 0,1 bis 4,0 mm)",
+      "bereich": [900, 1000],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m CuZn36 / CuZn37 Draht EN 12166 gesamt (weich bis federhart min.)",
+      "bereich": [280, 800],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestzugfestigkeit R_m CuZn36 / CuZn37 Draht EN 12166 federhart (d = 0,1 bis 4,0 mm)",
+      "bereich": [700, 800],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m CuBe2 Draht nicht ausgehärtet (geglüht bis hart)",
+      "bereich": [390, 1140],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m CuBe2 Draht ausgehärtet (EN 12166 / ASTM B197M)",
+      "bereich": [1100, 1590],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m CuCo2Be Runddraht EN 12166 (R240 bis R750)",
+      "bereich": [240, 970],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m CuNi18Zn20 Bandrichtbereich EN 1652 / EN 1654 (weich R380 bis federhart R640)",
+      "bereich": [380, 730],
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "CuSn6",
+      "CuSn8",
+      "CuZn36",
+      "CuZn37",
+      "CuBe2",
+      "CuCo2Be",
+      "CuNi18Zn20",
+      "EN 12166"
+    ],
+    "verfahren": [
+      "Kaltziehen",
+      "Ausscheidungshärten",
+      "Federauslegung"
+    ],
+    "feature": [
+      "Federdraht",
+      "Druckfeder",
+      "Zugfeder",
+      "Schenkelfeder",
+      "Zugfestigkeit"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://kupfer.de/wp-content/uploads/2019/11/CuSn6-1.pdf",
+      "stelle": "Deutsches Kupferinstitut – Werkstoff-Datenblatt CuSn6, Abschnitt 4.1.6 Drähte nach DIN EN 12166 (S. 5–6)",
+      "zitat": "4.1.6 Drähte - nach DIN EN 12166 -",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://kupfer.de/wp-content/uploads/2019/11/CuSn8-1.pdf",
+      "stelle": "Deutsches Kupferinstitut – Werkstoff-Datenblatt CuSn8, Abschnitt 4.1.6 Drähte nach DIN EN 12166 (S. 5–6)",
+      "zitat": "4.1.6 Drähte - nach DIN EN 12166 -",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://kupfer.de/wp-content/uploads/2019/11/CuZn36-1.pdf",
+      "stelle": "Deutsches Kupferinstitut – Werkstoff-Datenblatt CuZn36, Abschnitt 4.1.4 Drähte nach DIN EN 12166 (S. 5–6)",
+      "zitat": "4.1.4 Drähte - nach DIN EN 12166 -",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://kupfer.de/wp-content/uploads/2019/11/CuZn37-1.pdf",
+      "stelle": "Deutsches Kupferinstitut – Werkstoff-Datenblatt CuZn37, Abschnitt 4.1.4 Drähte nach DIN EN 12166 (S. 5–6)",
+      "zitat": "4.1.4 Drähte - nach DIN EN 12166 -",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.matthey.ch/fileadmin/user_upload/downloads/fichetechnique/EN/CuBe2_Emery_v27E.pdf",
+      "stelle": "Lamineries Matthey – Technical Data Sheet CuBe2 Emery Low Lead, Mechanical properties of wires (ASTM B197M, d < 4 mm, S. 2)",
+      "zitat": "These tempers do not correspond exactly to those of the EN 12166 standard, but are in accordance to the ASTM B197M standard.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.bronmetal.com/de/legiertes-kupfer/runddrahte-aus-legiertem-kupfer/",
+      "stelle": "Bronmetal – Runddrähte aus legiertem Kupfer, Mechanische Eigenschaften CuBe2 (CW101C) und CuCo2Be (CW104C)",
+      "zitat": "Im Bereich der technischen Datenblätter finden Sie Angaben zu den mechanischen Eigenschaften in Bezug auf Zugfestigkeit, konventionelle Streckgrenze, Dehnung und HV-Härte.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.bronmetal.com/de/messing/messingdraht/",
+      "stelle": "Bronmetal – Messingdraht, Mechanische Eigenschaften CuZn36/CuZn37 bis federhart",
+      "zitat": "Bronmetal liefert CuZn-Messingdraht auf Rollen zum Kaltprägen.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.vinco.es/en/wire/non-ferrous-wire/bronze-wire/",
+      "stelle": "Vinco – Bronze Wire, Mechanical properties EN 12166:1998 (CuSn6, CuSn8)",
+      "zitat": "At VINCO we have two chemical compositions for bronze wire consisting of copper and 6% and 8% tin respectively.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.vinco.es/en/wire/non-ferrous-wire/brass-wire/",
+      "stelle": "Vinco – Brass Wire, Mechanical properties EN 12166:1998 (CuZn37)",
+      "zitat": "At VINCO we offer you three varieties of chemical compositions for brass wire subject to the EN 12166 Standard that affects copper and alloy wires for general uses:",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.vinco.es/en/strip/non-ferrous-strip/nickel-silver-strip/",
+      "stelle": "Vinco – Nickel Silver Strip, Mechanical properties EN 1652 / EN 1654 (CuNi18Zn20, CuNi18Zn27)",
+      "zitat": "Nickel silver strip is made of an alloy of copper -the main component-, zinc and nickel, very similar to silver but in an economical form.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Tabelle 1.1 (CuSn6 R950, CuZn36 R700, CuBe2, CuNi18Zn20, CuCo2Be nach EN 12166, S. 6)",
+      "zitat": "Diese Werkstoffkenngrößen drücken das Verhältnis zwischen Spannung und Dehnung aus und sollten einen möglichst hohen Wert aufweisen (siehe Tabelle 1.1)",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Nicht-ausscheidungshärtende Kupferlegierungen (Messing CuZn36/37, Zinnbronze CuSn6/8, Neusilber CuNi18Zn20) gewinnen ihre Federfestigkeit ausschließlich durch Kaltziehen; daher steigen die genormten Mindestzugfestigkeiten mit kleinerem Drahtdurchmesser (stärkerer Kaltverformung) bis auf 700–800 N/mm² bei Messing und 900–1000 N/mm² bei Zinnbronze an. Ausscheidungshärtbares Kupfer-Beryllium (CuBe2) lässt sich im weichen oder vorgezogenen Zustand leicht zur Feder wickeln und erreicht anschließend durch Auslagern bei ca. 310–350 °C Zugfestigkeiten von 1100 bis 1590 N/mm² – nahe an Federstählen, jedoch antimagnetisch, funkenfrei und elektrisch gut leitfähig.",
+  "ausnahmen": "Abweichungen und Abgrenzungen: (1) Für CuSn6 im Zustand federhart (0,5–1,5 mm) bezeichnet das Kupferinstitut die Stufe wie 0,1–0,5 mm als „R980“ bei min. 950 N/mm², Vinco dagegen als „R950“; bei CuSn6/CuSn8 weist Vinco in einzelnen Zeilen offensichtliche Übertragungsfehler gegenüber den Kupferinstituts-Tabellen auf (z. B. CuSn6 3/4 Hard 0,5–1,5 mm „R770“ statt R670; CuSn8 1/4 Hard „R550“ statt R460 und weich 380 statt 390 N/mm²). (2) Für CuBe2-Draht gelten bei Bronmetal Werte nach EN 12166 (390–1520 N/mm² für d = 0,2–10 mm), bei Lamineries Matthey dagegen ASTM B197M (400–1590 N/mm² für d < 4 mm); Matthey weist ausdrücklich darauf hin, dass die ASTM-Zustände nicht exakt denen der EN 12166 entsprechen. (3) Für Neusilberdraht CuNi18Zn20 nach EN 12166 lagen keine frei abrufbaren Draht-Festigkeitstabellen vor; der angegebene Bereich 380–730 N/mm² stammt aus der Bandnorm EN 1652 / EN 1654 (dünne gezogene Drähte können durch stärkere Kaltverfestigung abweichen). (4) Mit steigendem Drahtdurchmesser (> 4 mm) sinken die erreichbaren Zugfestigkeiten deutlich ab, und in der Federauslegung sind die zulässigen Torsions- bzw. Biegespannungen jeweils anteilig aus R_m herzuleiten.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_stahl_kupferlegierungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federdraht_mindestzugfestigkeit_drahtdurchmesser_naeherungsformel"
+    }
+  ]
+}

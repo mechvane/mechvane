@@ -1,0 +1,128 @@
+{
+  "id": "druckfedern_knickung_knickfederweg",
+  "aussage": "Ungeführte zylindrische Schraubendruckfedern neigen beim Zusammendrücken zum seitlichen Ausknicken, wenn das Schlankheitsverhältnis aus freier (ungespannter) Federlänge L_0 und mittlerem Windungsdurchmesser D einen vom Lagerungsfall abhängigen Grenzwert überschreitet. Als Faustregel für Stahlfedern nach DIN EN 13906-1 gilt eine Druckfeder als unbedingt knicksicher, solange L_0 / D < 2,6 / ν bleibt (je nach Endenlagerung bei beiden Enden parallel geführt / fest-fest mit ν = 0,5 bis etwa L_0 / D ≈ 5,2; ein Ende eingespannt, ein Ende gelenkig mit ν = 0,7 bis ≈ 3,7; beide Enden gelenkig oder verschiebbar-fest mit ν = 1,0 bis ≈ 2,6; ein Ende eingespannt, ein Ende frei mit ν = 2,0 bis ≈ 1,3). Wird diese Grenze überschritten, tritt Knicken bei Erreichen der kritischen Knicklänge L_k nach einem zugehörigen Knickfederweg s_K = L_0 − L_k ein. In die Berechnung des Knickfederwegs nach EN 13906-1 (Gutekunst Federn 1x1 / eAssistant) gehen neben L_0, D und dem Verhältnis von Schubmodul G zu Elastizitätsmodul E die Endenlagerung über den Lagerungsbeiwert ν (auch mit n bezeichnet) als wirksame Knicklänge ν · L_0 ein: s_K = L_0 · (0,5 / (1 − G/E)) · [1 − sqrt(1 − ((1 − G/E) / (0,5 + G/E)) · (π · D / (ν · L_0))²)]. Je kleiner ν (festere Einspannung der Federenden), desto kleiner wird der Term ν · L_0, desto größer fällt der Knickfederweg s_K aus und desto kleiner wird L_k. Theoretische Knicksicherheit liegt vor, wenn der Knickfederweg größer als der genutzte Federweg ist (s_K / s > 1 bzw. L_2 > L_k); bei Unterschreitung oder dynamisch hoch belasteten Federn mit geringer Reserve muss die Feder über einen Innendorn oder in einer Außenhülse geführt werden, wobei Spiel wegen der Außendurchmesser-Vergrößerung beim Einfedern vorzusehen ist.",
+  "werte": [
+    {
+      "name": "Lagerungsbeiwert ν beide Enden parallel geführt / fest-fest (DIN EN 13906-1)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Knickgrenze L_0/D für Stahl-Druckfeder bei ν = 0,5 (beide Enden parallel geführt)",
+      "wert": 5.2,
+      "einheit": ""
+    },
+    {
+      "name": "Lagerungsbeiwert ν ein Ende eingespannt, ein Ende gelenkig (DIN EN 13906-1)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Knickgrenze L_0/D für Stahl-Druckfeder bei ν = 0,7 (eingespannt-gelenkig)",
+      "wert": 3.7,
+      "einheit": ""
+    },
+    {
+      "name": "Lagerungsbeiwert ν beide Enden gelenkig bzw. verschiebbar-fest (DIN EN 13906-1)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Knickgrenze L_0/D für Stahl-Druckfeder bei ν = 1,0 (beide Enden gelenkig)",
+      "wert": 2.6,
+      "einheit": ""
+    },
+    {
+      "name": "Lagerungsbeiwert ν ein Ende eingespannt, ein Ende frei (DIN EN 13906-1)",
+      "wert": 2.0,
+      "einheit": ""
+    },
+    {
+      "name": "Knickgrenze L_0/D für Stahl-Druckfeder bei ν = 2,0 (eingespannt-frei)",
+      "wert": 1.3,
+      "einheit": ""
+    },
+    {
+      "name": "Mindestverhältnis Knickfederweg zu genutztem Federweg s_K / s für theoretische Knicksicherheit",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Formel Knickfederweg s_K nach EN 13906-1",
+      "wert": "s_K = L_0 · (0,5 / (1 − G/E)) · [1 − sqrt(1 − ((1 − G/E) / (0,5 + G/E)) · (π · D / (ν · L_0))²)]",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Knicksicherheitsgrenze Stahl-Druckfeder (Faustregel)",
+      "wert": "L_0 / D < 2,6 / ν",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "nichtrostender Federstahl"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Federmontage"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Schraubenfeder",
+      "Knickfederweg",
+      "Knicklänge",
+      "Federendenlagerung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://pytparts.de/blog/druckfeder-berechnen",
+      "stelle": "PYT Parts Blog – Druckfeder berechnen nach DIN EN 13906-1, Abschnitt Schritt 5: Knicksicherheit prüfen & Häufige Fragen",
+      "zitat": "Lange, schlanke Druckfedern knicken seitlich aus, bevor sie ihren vollen Hub erreichen. Maßgeblich ist das Verhältnis von ungespannter Länge zu mittlerem Windungsdurchmesser, also L₀/D, und die Art der Lagerung an den Enden.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch22.html",
+      "stelle": "eAssistant HTML-Handbuch, Kapitel 22, Abschnitt 22.3.5 Lagerungsarten",
+      "zitat": "Einige Federn können ausknicken. Die zugehörige Federlänge wird als Knicklänge (Lk) und der bis dahin zurückgelegte Federweg als Knickfederweg (sK) bezeichnet. Ein Einfluss der Federendenlagerung wird durch den Lagerungsbeiwert ν berücksichtigt.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://blog.federnshop.com/auslegung-metallfedern-berechnung/",
+      "stelle": "Gutekunst Federn Blog – Auslegung Metallfedern Teil 2 Berechnung, Abschnitt Geometriebeziehungen Druckfedern",
+      "zitat": "Knickfederweg (gültig für verschiedene Lagerungsbeiwerte n, siehe EN 13906-1:2002)",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.federnshop.com/de/produkte/druckfedern.html",
+      "stelle": "Gutekunst Federnshop – Druckfedern Technische Hinweise (Abschnitt Ausknicken der Druckfedern)",
+      "zitat": "Die angegebene Zahl in der Spalte \"Lk\", ist die Länge der gespannten Druckfeder ab der die Gefahr des Ausknickens bei Federendenlagerung (v=0,5) besteht.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.hennlich.at/fileadmin/user_upload/HAT/Produktkategorien/Federn_Maschinenelemente/Federn/Federnkatalog.pdf",
+      "stelle": "Hennlich Federnkatalog, Technische Beschreibung Druckfedern – Ausknicken, S. 18",
+      "zitat": "Schlanke Druckfedern neigen zum Ausbiegen und Ausknicken. Die Knicksicherheit einer Feder ist abhängig vom Verhältnis Länge zu Durchmesser, der spezifischen Belastung und von der Lagerungsart.",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "begruendung": "Unter axialer Druckkraft verhält sich eine schraubenförmig gewundene Feder gegenüber seitlicher Auslenkung wie ein schub- und biegeweicher Stab (Haringx-Modell): Bei großem Schlankheitsgrad L_0/D übersteigt die axiale Druckkraft bei einem bestimmten Federweg s_K die kritische Stabilitätsschwelle, sodass die Feder seitlich ausweicht. Eine steife, planparallele Einspannung der Federenden (kleiner Lagerungsbeiwert ν = 0,5) verkürzt die effektive Knicklänge ν · L_0 auf die Hälfte gegenüber gelenkiger Lagerung (ν = 1,0) und vergrößert dadurch sowohl die Grenzzahl L_0/D für unbedingte Knicksicherheit als auch den nutzbaren Knickfederweg s_K.",
+  "ausnahmen": "Die Faustformel L_0 / D < 2,6 / ν gilt für übliche Federstähle (G/E ≈ 0,38 bis 0,40); für Werkstoffe mit anderem G/E-Verhältnis (z. B. nichtrostende Stähle oder Kupferlegierungen) ist der genaue Radikand ((1 − G/E)/(0,5 + G/E)) · (π·D / (ν·L_0))² ≥ 1 aus der EN-13906-1-Gleichung auszuwerten. Wird der Radikand negativ, existiert kein reeller Knickfederweg (in Katalogen mit L_k = 0,00 angegeben) und die Feder ist bis auf L_n bzw. Blocklänge L_c knicksicher. Bei dynamisch hoch beanspruchten Federn fordert Hennlich eine deutliche Sicherheitsreserve gegen Ausknicken, da schon leichtes Ausbiegen die Lebensdauer stark reduziert. Geführte Federn (Dorn- oder Hülsenführung) können nicht ausknicken, unterliegen bei dynamischer Belastung jedoch Reibverschleiß an der Führung.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "leitet_ab",
+      "ziel": "druckfedern_knickung_lagerungsbeiwerte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand"
+    }
+  ]
+}

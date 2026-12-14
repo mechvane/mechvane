@@ -1,0 +1,348 @@
+{
+  "id": "bolzen_stifte_sicherungselemente",
+  "titel": "Bolzen-, Stiftverbindungen und Sicherungselemente",
+  "bereich": "wellen",
+  "angelegt": "2026-12-06",
+  "herkunft": "gliederung",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Welche zulässige mittlere Flächenpressung p_zul (in N/mm²) ist für Bolzen in Gelenken und Drehpunkten bei niedrigen Gleitgeschwindigkeiten üblich, und wovon hängt sie ab?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "bolzen_gelenke_zulaessige_flaechenpressung"
+      ]
+    },
+    {
+      "id": "f2",
+      "frage": "Wie wird die mittlere Flächenpressung eines Bolzens im Lagerauge berechnet, und welche Fläche ist dabei als Projektionsfläche anzusetzen?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "bolzen_flaechenpressung_projektionsflaeche"
+      ]
+    },
+    {
+      "id": "f3",
+      "frage": "Welche konstruktiven Maßnahmen verhindern, dass ein Bolzen im Gelenk axial wandert?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "bolzen_gelenk_axiale_sicherung"
+      ]
+    },
+    {
+      "id": "f4",
+      "frage": "Welche Abmessungen (Nenndurchmesser, Kopfdurchmesser, Kopfhöhe, Länge) kennzeichnen Bolzen mit Kopf nach DIN EN ISO 2341?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso2341_bolzen_mit_kopf_abmessungen"
+      ]
+    },
+    {
+      "id": "f5",
+      "frage": "Welche Abmessungen (Nenndurchmesser, Länge, Splintlochabstand) kennzeichnen Bolzen ohne Kopf nach DIN EN ISO 2340 und DIN 1445?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso2340_bolzen_ohne_kopf_abmessungen",
+        "din1445_bolzen_mit_kopf_gewindezapfen"
+      ]
+    },
+    {
+      "id": "f6",
+      "frage": "Welche Splintgröße (Nenndurchmesser in mm) passt zu einem gegebenen Bolzendurchmesser, und welcher Splintlochdurchmesser ist dafür vorzusehen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "splintgroesse_splintlochdurchmesser_bolzen_iso1234"
+      ]
+    },
+    {
+      "id": "f7",
+      "frage": "Welche Abmessungen (Nenndurchmesser und Länge) haben ungehärtete Zylinderstifte nach DIN EN ISO 2338 in den gängigen Größen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso2338_zylinderstifte_ungehaertet_abmessungen"
+      ]
+    },
+    {
+      "id": "f8",
+      "frage": "Welches Toleranzfeld bzw. welche Passung der Bohrung ist für Zylinderstifte nach DIN EN ISO 2338 zu wählen, damit der Stift festsitzt?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso2338_zylinderstifte_bohrung_passung_festsitz"
+      ]
+    },
+    {
+      "id": "f9",
+      "frage": "Welche Mindestscherkraft (in kN) muss eine zweischnittige Stiftverbindung bis zum Bruch aufnehmen, abhängig vom Stiftdurchmesser?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "spannstifte_zweischnittige_mindestscherkraft",
+        "kerbstifte_zweischnittige_mindestscherkraft"
+      ]
+    },
+    {
+      "id": "f10",
+      "frage": "Wie berechnet sich die Scherspannung in einem zweischnittigen Stift aus der Querkraft und dem Stiftquerschnitt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "stiftverbindung_zweischnittig_scherspannung"
+      ]
+    },
+    {
+      "id": "f11",
+      "frage": "Wie wird die Lochleibungspressung zwischen Stift und Bauteil nachgewiesen, und welche Projektionsfläche gilt dabei?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "stiftverbindung_lochleibungspressung_projektionsflaeche"
+      ]
+    },
+    {
+      "id": "f12",
+      "frage": "Welche zulässige Schubspannung (in N/mm²) ist für ungehärtete Stahlstifte anzusetzen, und wie hängt sie von der Festigkeitsklasse ab?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "stiftverbindung_ungehaertet_zulaessige_schubspannung"
+      ]
+    },
+    {
+      "id": "f13",
+      "frage": "Welche Abmessungen (Innendurchmesser, Außendurchmesser, Dicke) haben Pass- und Stützscheiben nach DIN 988 für eine gegebene Wellenabmessung?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din988_passscheiben_stuetzscheiben_abmessungen"
+      ]
+    },
+    {
+      "id": "f14",
+      "frage": "Wann setzt man eine Passscheibe und wann eine Stützscheibe ein, und welche Funktion hat jede davon?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "din988_passscheibe_stuetzscheibe_einsatz_funktion"
+      ]
+    },
+    {
+      "id": "f15",
+      "frage": "Welche Abmessungen (Nennmaße, Achsdurchmesser, Schraubenabstand) hat ein Achshalter nach DIN 15058 für einen gegebenen Achsdurchmesser?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "achshalter_din15058_abmessungen"
+      ]
+    },
+    {
+      "id": "f16",
+      "frage": "Welche Nutabmessungen (Nutdurchmesser, Nutbreite, Nuttiefe) sind für Sicherungsringe für Wellen nach DIN 471 erforderlich?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din471_sicherungsringe_wellen_nutabmessungen"
+      ]
+    },
+    {
+      "id": "f17",
+      "frage": "Welche Nutabmessungen sind für Sicherungsringe für Bohrungen nach DIN 472 erforderlich?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din472_sicherungsringe_bohrungen_nutabmessungen"
+      ]
+    },
+    {
+      "id": "f19",
+      "frage": "Welche Abmessungen (Nutdurchmesser, Dicke, Breite) haben Sicherungsscheiben für Wellen nach DIN 6799?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "din6799_sicherungsscheiben_wellen_abmessungen"
+      ]
+    },
+    {
+      "id": "f20",
+      "frage": "Wie wählt man zwischen Sicherungsscheibe nach DIN 6799 und Sicherungsring, und welche axialen Kräfte können sie jeweils aufnehmen?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "sicherungsscheibe_din6799_sicherungsring_din471_auswahl_axialkraft"
+      ]
+    },
+    {
+      "id": "f21",
+      "frage": "Wie berechnet sich die axiale Belastbarkeit eines Sicherungsrings in der Nut, also die Kraft bis zum Herausspringen oder Scheren?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "sicherungsring_axiale_belastbarkeit_berechnung"
+      ]
+    },
+    {
+      "id": "f22",
+      "frage": "Welche Sicherungselemente gelten gegen dynamisches Losdrehen als unwirksam, und warum?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "unwirksame_sicherungselemente"
+      ]
+    },
+    {
+      "id": "f23",
+      "frage": "Welche Anforderungen gelten an die Querbohrung für einen Splint in einem Bolzen, damit keine unzulässige Kerbwirkung entsteht?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "bolzen_querbohrung_splint_kerbwirkung_anforderungen"
+      ]
+    },
+    {
+      "id": "f24",
+      "frage": "Welche Schlitzanordnung und Wandstärke sind bei Spannhülsen (Spannstiften) zu wählen, und wie beeinflusst die Schlitzrichtung die Federwirkung?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "spannhuelsen_schlitzanordnung_wandstaerke_federwirkung"
+      ]
+    },
+    {
+      "id": "f25",
+      "frage": "Wie groß ist die Einpresskraft bei einem Stift mit Presssitz, und wie wird sie abgeschätzt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "stift_presssitz_einpresskraft_abschaetzung"
+      ]
+    },
+    {
+      "id": "f26",
+      "frage": "Welche Mindesthärte bzw. Oberflächenhärte (in HRC oder HV) ist für Bolzen und Stifte in Gelenken üblich?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "bolzen_stifte_gelenke_mindesthaerte_hrc_hv"
+      ]
+    },
+    {
+      "id": "f27",
+      "frage": "Wie berechnet sich das maximale Biegemoment in einem Bolzen, der als Balken zwischen zwei Lagerstellen belastet wird?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "bolzen_biegemoment_lagerstellen_berechnung"
+      ]
+    },
+    {
+      "id": "f28",
+      "frage": "In welcher Reihenfolge wird ein Bolzengelenk ausgelegt (Flächenpressung, Biegung, Scherung, Sicherung), und welche Nachweise sind jeweils maßgebend?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "bolzengelenk_auslegung_reihenfolge_nachweise"
+      ]
+    },
+    {
+      "id": "f29",
+      "frage": "Welche Abmessungen (Nenndurchmesser, Länge, Spitzenausführung) und Mindesthärte gelten für durchgehärtete Zylinderstifte nach DIN EN ISO 8734?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso8734_zylinderstifte_durchgehaertet_abmessungen_haerte"
+      ]
+    },
+    {
+      "id": "f30",
+      "frage": "Welche Reibzugabe bzw. welches Vorbohr-Untermaß ist vor dem Reiben einer H7-Passbohrung für Zylinderstifte vorzusehen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "passbohrung_h7_zylinderstifte_reibzugabe_vorbohren"
+      ]
+    },
+    {
+      "id": "f31",
+      "frage": "Welche Entlüftungsmaßnahmen sind bei eingepressten Zylinderstiften in Sacklochbohrungen erforderlich?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "zylinderstift_sackloch_entlueftung_abflachung_bohrung"
+      ]
+    },
+    {
+      "id": "f32",
+      "frage": "Welche zweischnittigen Mindest-Abscherkräfte (in kN) gelten für Spann- und Kerbstifte aus nichtrostendem Stahl (z. B. A1, A2, 1.4310) im Vergleich zu Feder- oder unlegiertem Stahl?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "spannstifte_kerbstifte_nichtrostend_mindestscherkraft"
+      ]
+    },
+    {
+      "id": "f33",
+      "frage": "Welche zulässige Lochleibungspressung p_zul (in N/mm²) gilt für glatte Stifte und Kerbstifte bei ruhender, schwellender und wechselnder Belastung je Bauteilwerkstoff?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f34",
+      "frage": "Ab welcher Grenzdrehzahl (Abhebedrehzahl durch Fliehkraft) hebt eine Sicherungsscheibe nach DIN 6799 bzw. ein Sicherungsring nach DIN 471 aus der Wellennut ab?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f35",
+      "frage": "Welche Aufnahmebohrungstoleranz (z. B. H12) und welche Endenfasen gelten für geschlitzte Spannhülsen nach ISO 8752 und ISO 13337 in Abhängigkeit vom Nenndurchmesser?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f36",
+      "frage": "Welche Mindesthärte und Einhärtetiefe (Eht / Rht) gelten für einsatz- oder induktionsgehärtete Gelenkbolzen in Abhängigkeit vom Bolzendurchmesser?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f37",
+      "frage": "Wie wird bei einem gleichzeitig auf Biegung und Querkraftschub beanspruchten Bolzen die Vergleichsspannung gebildet, und welcher zulässige Vergleichswert gilt?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f38",
+      "frage": "Welche Maßverhältnisse (Augendurchmesser, Wangenbreite, Scheitelhöhe) und Festigkeitsnachweise (Zug im Nettoquerschnitt, Abscheren) gelten für den Augenstab bzw. Gabelkopf einer Bolzenverbindung?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f39",
+      "frage": "Welche Abmessungen (Gewindegröße, Gewindetiefe, Schutzsenkung) hat das Auszugs-Innengewinde von Zylinderstiften für Sacklöcher nach DIN EN ISO 8735 (früher DIN 7979) je Stiftdurchmesser?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f40",
+      "frage": "Welcher Sicherheitsfaktor gegenüber der statischen zweischnittigen Mindest-Abscherkraft gilt bei schwellender oder stoßartiger Querbelastung von Spann- und Kerbstiften?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

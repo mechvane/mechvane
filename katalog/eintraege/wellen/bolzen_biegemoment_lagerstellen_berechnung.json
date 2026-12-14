@@ -1,0 +1,107 @@
+{
+  "id": "bolzen_biegemoment_lagerstellen_berechnung",
+  "aussage": "Bei einer zweischnittigen, querbelasteten Bolzenverbindung (Gabel mit zwei Schenkeln der Breite t_G, mittlere Stange der Breite t_S, Stangenkraft F) wird der Bolzen näherungsweise als Balken zwischen zwei Lagerstellen modelliert; maßgebend für das maximale Biegemoment M_b,max sind die Einbau- und Passungsverhältnisse nach Lehrunterlagen der Hochschule Anhalt und Schweizer-FN: (1) Fall 1 – Spielpassung in Gabel und Stange (frei aufliegender Träger): M_b,max = (1/8) · F · (t_S + 2 · t_G). (2) Fall 2 – Übermaßpassung in Gabel und Spielpassung in Stange (beidseitig eingespannter Träger): M_b,max = (1/8) · F · t_S. (3) Fall 3 – Spielpassung in Gabel und Übermaßpassung in Stange (mittig eingespannter Träger): M_b,max = (1/4) · F · t_G. Aus M_b,max ergibt sich im Vollkreisquerschnitt (Durchmesser d) die Nennbiegespannung σ_b = M_b,max / W_b = (32 · M_b,max) / (π · d³) <= σ_b,zul. Liegt zwischen Stange und Gabelschenkeln zusätzlich ein Spalt g (Gesamthebelarm über Laschendicken t_1, t_2 und Spalt g nach MechaniCalc), vergrößert sich der Momentenarm entsprechend; biegt sich ein weicher Bolzen merklich durch, verlagert sich die Pressung näher an die Scherebenen, wodurch sich das Biegemoment laut Molcon und Hoblit (zitiert bei MechaniCalc) jedoch meist um höchstens 25 % verringert. Für plastische Tragreserven duktiler Bolzen (> 5 % Dehnung) nennt das bei MechaniCalc zitierte Air Force Manual den plastischen Biegebeiwert k_b,P = 1,56 (Bereich 1,0 rein elastisch bis 1,7 vollplastisch).",
+  "werte": [
+    {
+      "name": "Maximales Biegemoment Fall 1 (Spielpassung in Gabel und Stange, frei aufliegender Träger)",
+      "wert": "M_b,max = (1/8) · F · (t_S + 2 · t_G)",
+      "einheit": "Nmm"
+    },
+    {
+      "name": "Maximales Biegemoment Fall 2 (Übermaßpassung in Gabel, Spielpassung in Stange, beidseitig eingespannter Träger)",
+      "wert": "M_b,max = (1/8) · F · t_S",
+      "einheit": "Nmm"
+    },
+    {
+      "name": "Maximales Biegemoment Fall 3 (Spielpassung in Gabel, Übermaßpassung in Stange, mittig eingespannter Träger)",
+      "wert": "M_b,max = (1/4) · F · t_G",
+      "einheit": "Nmm"
+    },
+    {
+      "name": "Formel Biegespannung σ_b im Vollkreisbolzen",
+      "wert": "σ_b = M_b,max / W_b = (32 · M_b,max) / (π · d³)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Abminderung des Bolzen-Biegemoments durch Lastkonzentration an Scherebenen (Molcon & Hoblit / MechaniCalc)",
+      "wert": 25,
+      "einheit": "%"
+    },
+    {
+      "name": "Plastischer Biegebeiwert k_b,P des Bolzens (elastisch bis vollplastisch, Air Force Manual / MechaniCalc)",
+      "bereich": [1.0, 1.7],
+      "einheit": ""
+    },
+    {
+      "name": "Plastischer Biegebeiwert k_b,P für duktile Bolzen (> 5 % Dehnung, Air Force Manual / MechaniCalc)",
+      "wert": 1.56,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Einsatzstahl",
+      "Automatenstahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzenverbindung",
+      "Gabel",
+      "Lagerauge",
+      "Gelenk"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+      "stelle": "Kapitel 2 Bolzenverbindungen – Aufbau/Gestaltung einer Bolzenverbindung und Wirkende Spannungen (Folien 11–13)",
+      "zitat": "Davon ausgehend, dass die Biegebeanspruchung maßgebend ist, folgt durch Umwandlung vorangestellter Gleichungen folgende Bemessungsgleichung:",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Abschnitt Bolzenverbindungen – Max. Biegemoment je Einbaufall (frei aufliegend, beidseitig eingespannt, mittig eingespannt)",
+      "zitat": "Der Bolzen wird als frei aufliegender Träger angenommen.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://mechanicalc.com/reference/lug-analysis",
+      "stelle": "Abschnitt Double Shear Joint Design – Pin Bending Strength (Molcon & Hoblit, Air Force Manual kb.P)",
+      "zitat": "One effect that helps the situation is that as the load concentrates near the shear planes, the bending arm is reduced, and therefore the bending moment in the pin is reduced.  However, a study cited by Molcon and Hoblit found that this decrease in bending moment is \"seldom more than 25 percent and usually much less.\"",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/pins/help/en/pins.htm",
+      "stelle": "Abschnitt Clevis pin for rotating rod-clevis connection – Pin bending stress",
+      "zitat": "Clevis pins are used for detachable, rotating connections of mechanical",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Zwischen den Mitten der äußeren Lagerstellen (Gabelschenkel der Dicke t_G) und der inneren Stange (Dicke t_S) wirkt die übertragene Querkraft F mit verteilter Flächenpressung über die jeweiligen Bohrungsbreiten. Bei Spielpassung in Gabel und Stange trägt der Bolzen wie ein frei aufliegender Balken mit verteilter Last in Feldmitte und Gegenkräften an beiden Auflagern (M_b,max = 1/8 · F · (t_S + 2 · t_G)). Eine Übermaßpassung in der Gabel oder in der Stange verhindert die Bolzenverdrehung am jeweiligen Sitz und verschiebt das Momentenmaximum auf die Einspannstelle bzw. halbiert den wirksamen Hebelarm auf t_S/8 bzw. t_G/4.",
+  "ausnahmen": "Die Standardformeln der HS Anhalt und von Schweizer-FN setzen eine spielfreie Berührung ohne nennenswerten axialen Luftspalt zwischen Gabel und Stange voraus; bei merklichem Spalt g zwischen den Laschen ist der Spaltanteil im Hebelarm zusätzlich zu berücksichtigen (vgl. MechaniCalc). Bei sehr kurz eingespannten Bolzen bzw. bei gleitenden Gelenkbolzen dominiert häufig nicht die Biegung, sondern die Flächenpressung (Lochleibung) bzw. Querkraftscherung (vgl. bolzen_gelenke_zulaessige_flaechenpressung). Bei überwiegender Biege- und Schubüberlagerung ist zusätzlich die Vergleichsspannung nachzuweisen; bei unzureichender Biegesteifigkeit des Bolzens steigen die Kantenpressungen an den Laschenrändern stark an.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_flaechenpressung_projektionsflaeche"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenke_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stiftverbindung_zweischnittig_scherspannung"
+    }
+  ]
+}

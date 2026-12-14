@@ -25,7 +25,10 @@ def references(definition, ids):
     def walk(v):
         if isinstance(v, dict):
             # A work feature by name (up to 0.21) or by feature id ("feature": 1, since 0.25)
-            if v.get("type") in ("construction", "plane", "axis", "point") and ("name" in v or "id" in v or "feature" in v):
+            # (SolidCraft 0.60 types a projected work plane "construction_plane", earlier versions "plane")
+            kind = v.get("type")
+            if (kind in ("construction", "plane", "axis", "point") or str(kind).startswith("construction_")) \
+                    and ("name" in v or "id" in v or "feature" in v):
                 out.add(v["name"] if "name" in v else ids.get(v.get("id", v.get("feature"))))
             for k, x in v.items():
                 if k in ("sketch", "path_sketch") and isinstance(x, int):

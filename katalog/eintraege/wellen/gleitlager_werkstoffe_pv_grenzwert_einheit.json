@@ -1,0 +1,186 @@
+{
+  "id": "gleitlager_werkstoffe_pv_grenzwert_einheit",
+  "aussage": "Der pv-Wert eines Gleitlagers ist das Produkt aus der spezifischen Flächenpressung p = F / (d · b) (in N/mm² bzw. MPa) und der Gleitgeschwindigkeit v = π · d · n (in m/s): pv = p · v. Er wird in N/mm² · m/s bzw. MPa · m/s angegeben (physikalisch gleichwertig zu W/mm² bzw. MW/m², da 1 N/mm² · m/s = 1 N·m / (s · mm²) = 1 W/mm²) und dient als Maß für die im Gleitkontakt erzeugte Reibungswärme je projizierter Lagerfläche. Im Betrieb muss pv unter dem werkstoff- und schmierungsabhängigen Grenzwert pv_zul bleiben, da sonst übermäßiger Verschleiß, thermische Erweichung oder Fressen eintritt. Richtwerte für pv_zul nach Herstellerangaben (AMTAG, SGT, KS Permaglide, Deinhammer, in N/mm² · m/s bzw. MPa · m/s): ölgetränkte Sintereisenlager (AMS-E, AMTAG) max. 1,8 geschmiert; ölgetränkte Sinterbronzelager max. 1,8 geschmiert (AMS-B, AMTAG) bzw. max. 1,6 im kontinuierlichen Lauf (SGT; Sinterbronze mit Festschmierstoff AMOS 0,4 trocken und 1,6 geschmiert bei AMTAG); gerollte Massivbronze CuSn8 max. 2,8 geschmiert (AMBz 09/092 AMTAG, FB09 SGT); POM-Verbundgleitlager (Stahl/Bronze/POM mit Schmiertaschen) 2,8 geschmiert (AMV-POM, AMTAG) bzw. 2,8 bis 4,3 trocken und 22 bis 50 ölgeschmiert je nach Compound (KX bleifrei / Acetal / bleihaltig, SGT), Permaglide KS P200/P202/P203 wartungsarm 3,3; PTFE-Verbundgleitlager (Stahl/Bronze/PTFE) 3,6 trocken und 50 geschmiert (AMV-K AMTAG, KU bleifrei SGT) bzw. Bronze/PTFE 3,0 trocken und 40 geschmiert (AMV-K-W, AMTAG), während Permaglide für KS P10 1,8 und bleifreies KS P14 1,6 im Trockenlauf angibt (Deinhammer nennt als typischen Bereich wartungsfreier Verbundlager 1 bis 3 N/mm² · m/s); Bimetall-Verbundlager Stahl/Bleibronze (AMV-BIMET, AMTAG) 2,8 fettgeschmiert und 10,0 ölgeschmiert. Bei Vollkunststoff-Gleitlagern (z. B. iglidur) gibt es keinen vom Einbau unabhängigen Festwert, weil die Wärmeabfuhr über Welle und Gehäuse (Wärmeleitzahlen: Kunststoff 0,24, V2A 16, Stahl 46, Grauguss 58, Aluminium 204 W/(m·K)) sowie die Einschaltdauer (Erhöhung im Aussetzbetrieb unter 10 min) den zulässigen pv-Wert bestimmen.",
+  "werte": [
+    {
+      "name": "Formel pv-Wert (Reibungswärme-Kennwert Gleitlager)",
+      "wert": "pv = p · v = (F / (d · b)) · (π · d · n)",
+      "einheit": "N/mm² · m/s (MPa · m/s)"
+    },
+    {
+      "name": "Maximaler pv-Wert Sintereisen ölgetränkt AMS-E geschmiert (AMTAG)",
+      "wert": 1.8,
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Sinterbronze ölgetränkt geschmiert (AMTAG AMS-B / SGT Dauerlauf)",
+      "bereich": [1.6, 1.8],
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Sinterbronze mit Festschmierstoff AMOS (trocken / geschmiert, AMTAG)",
+      "bereich": [0.4, 1.6],
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert gerollte Massivbronze CuSn8 geschmiert (AMBz 09 AMTAG / FB09 SGT)",
+      "wert": 2.8,
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Typischer pv-Bereich wartungsfreier Verbundgleitlager (Deinhammer)",
+      "bereich": [1, 3],
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert PTFE-Verbundgleitlager Stahl/Bronze/PTFE trocken (KS P14 / KS P10 / AMV-K, KU)",
+      "bereich": [1.6, 3.6],
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert PTFE-Verbundgleitlager geschmiert (AMV-K-W Bronze / AMV-K, KU Stahl)",
+      "bereich": [40, 50],
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Bronze/PTFE-Verbundlager AMV-K-W im Trockenlauf (AMTAG)",
+      "wert": 3.0,
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert POM-Verbundgleitlager trocken / wartungsarm (SGT KX / KS P200)",
+      "bereich": [2.8, 4.3],
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert POM-Verbundgleitlager ölgeschmiert (SGT KX)",
+      "bereich": [22, 50],
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Bimetall-Verbundlager Stahl/Bleibronze AMV-BIMET (fett- / ölgeschmiert, AMTAG)",
+      "bereich": [2.8, 10.0],
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Grenz-Einschaltzeit für erhöhten zulässigen pv-Wert im Aussetzbetrieb (iglidur, igus)",
+      "wert": 10,
+      "einheit": "min"
+    },
+    {
+      "name": "Wärmeleitzahl von Lager- und Wellenwerkstoffen (Kunststoff bis Aluminium, igus)",
+      "bereich": [0.24, 204],
+      "einheit": "W/(m·K)"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Sintereisen",
+      "Sinterbronze",
+      "CuSn8",
+      "PTFE-Verbund",
+      "POM-Verbund",
+      "Bimetall",
+      "Polymer",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Gleitlager",
+      "Gleitlagerzapfen",
+      "pv-Wert"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.amtag.de/media/files/01_datenblaetter_amtag_gleitlager_web.pdf",
+      "stelle": "Datenblätter AMS-E (S. 2), AMS-B (S. 4), AMOS (S. 6), AMV-K (S. 8), AMV-K-W (S. 10), AMV-POM (S. 16), AMV-BIMET (S. 18), AMBz 09/092 (S. 20, 22)",
+      "zitat": "maximaler pv-Wert geschmiert [N/mm² m/s] 1,8",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.amtag.de/media/files/sintermetall-gleitlager-ams-produktbroschuere_view.pdf",
+      "stelle": "S. 6–7 (Zulässige Belastungen und pv-Diagramm, p = MPa = N/mm², v = m/s)",
+      "zitat": "1,8 = zulässiger Wert für die Werkstoffe B und E",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/3-technische-dokumentat-ion/3-6-toleranzen-berechnungen",
+      "stelle": "SGT Technische Dokumentation – Toleranzen – Berechnungen (pv-Wert Sinterbronze)",
+      "zitat": "Der maximale pv-Wert von 1.6 soll nicht überschritten werden. Dabei ist zu beachten, dass höhere Drehzahlen die Belastbarkeit mindern.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/5-gerollte-gleitlager-standardg-leitlager-genormt/5-1-fb09-gleitlager-cusn8",
+      "stelle": "SGT Gerollte Gleitlager – FB09 CuSn8 (max. pv-Wert 2,8 N/mm²·m/s)",
+      "zitat": "FB09 ist ein gerolltes Gleitlager, welches in speziellen Anwendungsfällen und besonders bei hohen Kräften und langsamer Radialgeschwindigkeit angewendet werden kann.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/5-gerollte-gleitlager-standardg-leitlager-genormt/5-2-ku-gleitlager-standard-bleifrei",
+      "stelle": "SGT Gerollte Gleitlager – KU bleifrei (PV-Grenzwert 3,6 bzw. 50 N/mm²·m/s)",
+      "zitat": "KU Standard Gleitlager sollten nicht bearbeitet werden (kein Bohren oder Schleifen), weder auf dem inneren noch auf dem äusseren Durchmesser.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/5-gerollte-gleitlager-standardg-leitlager-genormt/5-5-kx-standard-gleitlager-pom",
+      "stelle": "SGT Gerollte Gleitlager – KX POM (pv-Werte trocken 2,8–4,3 / ölgeschmiert 22–50 N/mm²·m/s)",
+      "zitat": "Das KX Gleitlager POM bleifrei ist aus umwelttechnischen Gründen entwickelt worden und eignet sich deshalb auch für Anwendungen in der Lebensmittelindustrie.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.permaglide.com/en/plain-bearings/material-information/ks-p10",
+      "stelle": "KS Permaglide P10 Material Information (Permitted pv value pv_zul = 1,8 MPa·m/s)",
+      "zitat": "P10 is a leaded, robust sliding material with maximum tribological performance.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.permaglide.com/en/plain-bearings/material-information/ks-p14",
+      "stelle": "KS Permaglide P14 Material Information (Permitted pv value pv_per = 1,6 MPa·m/s)",
+      "zitat": "Permitted pv value pvper. MPa·m/s 1.6",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.permaglide.com/en/plain-bearings/material-information/ks-p200-p202-p203",
+      "stelle": "KS Permaglide P200/P202/P203 Material Information (Permitted pv value pv_zul = 3,3 MPa·m/s)",
+      "zitat": "P200, P202 and P203 are unleaded, environmentally friendly sliding materials with a very high performance.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.deinhammer.at/gleitlager-info/",
+      "stelle": "Deinhammer Gleitlager-Infos (Abschnitt Werkstoffe und Auswahlkriterien für Gleitlager)",
+      "zitat": "Für die Werkstoffauswahl ist der p·v-Wert (Flächenpressung × Gleitgeschwindigkeit) entscheidend, da er die Reibungswärme im Lager beschreibt.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.igus.de/gleitlager/wiki/p-x-v-wert-und-schmierung",
+      "stelle": "igus Gleitlager-Wiki – pv-Wert – Reibungswärme (Wärmebilanz, Aussetzbetrieb, Wärmeleitzahlen)",
+      "zitat": "Bei Gleitlagern kommt dem Produkt aus spezifischer Belastung p und Gleitgeschwindigkeit v eine besondere Bedeutung zu. Der pv-Wert kann als Maß für die Reibungswärme angesehen werden",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Die im Gleitkontakt umgesetzte Reibungsleistung je Flächeneinheit ist proportional zu μ · p · v. Übersteigt diese Wärmestromdichte das über Welle, Buchse und Gehäuse abführbare Maß, steigt die Gleitflächentemperatur über die Werkstoffgrenze: Schmieröl verkokt oder sein Film bricht ab, Kunststoffe erweichen und kriechen, und metallische Gleitpartner neigen zum Adhäsionsfressen. Metall-Polymer-Verbundlager vereinen einen niedrigen Reibwert der dünnen PTFE- oder POM-Schicht (ca. 0,01–0,5 mm) mit der hohen Wärmeleitfähigkeit des Bronze-/Stahlrückens und erreichen daher im Trockenlauf höhere pv-Grenzwerte als dickwandige Vollkunststofflager.",
+  "ausnahmen": "Ein eingehaltener pv-Wert ersetzt nicht die Einzelprüfung von maximaler Flächenpressung p_zul und maximaler Gleitgeschwindigkeit v_max (bei sehr kleiner Geschwindigkeit begrenzt allein p_zul, bei hoher Geschwindigkeit Ölfilmabriss bzw. Erwärmung). Herstellerangaben weichen je nach Prüfnorm und Schmierannahme ab: So nennt AMTAG für ölgetränkte Sinterbronze AMS-B 1,8 N/mm²·m/s und SGT 1,6 N/mm²·m/s; für PTFE-Verbundlager geben AMTAG (AMV-K) und SGT (KU) bis zu 3,6 MPa·m/s im Trockenlauf an, während KS Permaglide für P10 1,8 MPa·m/s und für P14 1,6 MPa·m/s ausweist. Im Aussetzbetrieb (< 10 min Einschaltzeit), bei Zusatzschmierung oder gut wärmeleitenden Aluminium-/Stahlgehäusen steigt pv_zul deutlich an; bei höherer Umgebungstemperatur sinkt er entsprechend ΔT = T_a − T_u.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_mischreibung_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iglidur_pv_wert_schmierung"
+    }
+  ]
+}

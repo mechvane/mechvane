@@ -659,6 +659,10 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
     two opposite straight edges, a sketch with a construction line between their midpoints; on a circular face
     (cylinder, flange, ring), a sketch with the largest circular edge projected and the hole centre concentric
     to it. params: the hole's (solid.hole), with position on the face and direction into it, plus centre: true."""
+    from .documents import ASSEMBLY
+    if getattr(doc, "kind", None) == ASSEMBLY:  # #281: it would edit the assembly's timeline, not the part
+        raise ValueError("a centred hole edits a part: open the part (or connect to the part's window), not the "
+                         "assembly, so the hole stays a feature of the part file")
     pos, direction = params.get("position"), params.get("direction")
     if not (isinstance(pos, list) and len(pos) == 3 and isinstance(direction, list) and len(direction) == 3):
         raise ValueError("a centred hole needs a clicked face (position and direction)")

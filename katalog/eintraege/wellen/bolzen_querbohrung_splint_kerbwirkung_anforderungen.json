@@ -1,0 +1,130 @@
+{
+  "id": "bolzen_querbohrung_splint_kerbwirkung_anforderungen",
+  "aussage": "Eine Querbohrung (Splintloch) in einem Bolzen schwächt den tragenden Querschnitt und lenkt die Kraftflusslinien stark um, wodurch eine hohe Kerbwirkung entsteht (typische Formzahl α_k für eine Querbohrung in Rundstäben bei Biegung/Torsion 1,8 bis 2,4 laut JUS Spanntechnik; Grenzwert-Konstante A nach DIN 743 laut HS Anhalt 3 bei Zug/Druck/Biegung und 2,023 bei Torsion). Damit keine unzulässige Kerbwirkung oder ein vorzeitiger Dauerbruch entsteht, gelten fünf Anforderungen: (1) Anordnung im biegungsfreien bzw. gering beanspruchten Endbereich außerhalb von Lagerauge, Gabel und maximalem Biegemoment; Splinte dienen ausschließlich der formschlüssigen Axialsicherung und dürfen keine Betriebs-, Quer- oder Biegekräfte übertragen (Ingenieurkurse). (2) Einhaltung des normgerechten Mindest-Endabstands l_e min zwischen Bolzenstirnfläche und Lochmitte (z. B. nach DIN EN ISO 2340 / ISO 2341 Form B; l_e darf niemals kleiner als l_e min sein, damit der Rand nicht ausbricht, AmesWeb). (3) Begrenzung des Bohrungsdurchmessers auf das zur Bolzengröße passende Normmaß d_l (Toleranzfeld H13 nach ISO 2340 / ISO 2341 bzw. ISO 1234 / DIN 94), um die Querschnittsschwächung im Netto-Widerstandsmoment klein zu halten und dennoch ausreichende Splintsteifigkeit zu wahren. (4) Sorgfältiges Entgraten, Kantenbrechen bzw. leichtes Verrunden/Ansenken an Ein- und Austritt der Querbohrung (Kempf Tools / Maschinenbau-Wissen), weil scharfe Kanten, Grate und Bohrriefen die lokale Spannungsüberhöhung stark verschärfen und als Anrisskeime wirken; zudem keine weiteren Kerben (Absätze, Ringnuten, Gewinde) unmittelbar neben der Querbohrung überlagern (JUS Spanntechnik). (5) Liegt die Querbohrung doch im beanspruchten Bereich oder unter dynamischer Wechsellast, ist ein rechnerischer Dauerfestigkeitsnachweis nach DIN 743 (mit Netto-Nennspannung σ_bn = M_b / (π · d³ / 32 − r · d² / 3), Formzahl α_σ,τ = A + B · (2 · r / d) + C · (2 · r / d)², werkstoffabhängiger Kerbwirkungszahl β_k und üblichem Sicherheitsfaktor S = 1,2 bis 2,0) zu führen oder auf ungebohrte Bolzen (z. B. Kopfbolzen mit Gewindezapfen nach DIN 1445) auszuweichen.",
+  "werte": [
+    {
+      "name": "Formel Biege-Nennspannung Rundstab mit Querbohrung (HS Anhalt DIN 743)",
+      "wert": "σ_bn = M_b / (π · d³ / 32 − r · d² / 3)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Formzahl Querbohrung im Rundstab (HS Anhalt DIN 743)",
+      "wert": "α_σ,τ = A + B · (2 · r / d) + C · (2 · r / d)²",
+      "einheit": ""
+    },
+    {
+      "name": "Formzahl α_k Querbohrung in Welle bei Biegung/Torsion (Richtbereich JUS Spanntechnik)",
+      "bereich": [1.8, 2.4],
+      "einheit": ""
+    },
+    {
+      "name": "DIN-743-Konstante A Querbohrung Zug/Druck und Biegung (HS Anhalt)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "DIN-743-Konstante A Querbohrung Torsion (HS Anhalt)",
+      "wert": 2.023,
+      "einheit": ""
+    },
+    {
+      "name": "Üblicher Sicherheitsfaktor gegen Dauerbruch an Kerben (JUS Spanntechnik)",
+      "bereich": [1.2, 2.0],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Automatenstahl",
+      "Einsatzstahl",
+      "Vergütungsstahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Bohren",
+      "Entgraten",
+      "Auslegung"
+    ],
+    "feature": [
+      "Bolzen",
+      "Querbohrung",
+      "Splintloch",
+      "Splint",
+      "Kerbwirkung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch19.html",
+      "stelle": "Kapitel 19.3.1 Bolzen bzw. Vollstift",
+      "zitat": "Eine Spielpassung macht eine Sicherung gegen Herausfallen erforderlich. Für Splinte müssen die Bolzen Querlöcher enthalten, für Sicherungsringe und -scheiben Rillen.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-1/verbindungen-und-verbindungselemente/formschluessige-welle-nabe-verbindungen/sicherungsringe-splinte-und-federstecker.html",
+      "stelle": "Abschnitte Kraftübertragung (biegungsfreie Enden) und Splinte",
+      "zitat": "Um lose, gelenkartige Bolzenverbindungen oder Schraubenverbindungen gegen axiale Verschiebung zu sichern, setzt man vorzugsweise Splinte ein. Das Material, aus dem Splinte hergestellt werden, ist in den meisten Fällen weicher Baustahl, in seltenen Fällen auch Kupfer bzw. Kupferlegierungen oder Aluminiumlegierungen. Jede Art von Kraftübertragung sollte beim Einsatz von Splinten vermieden werden.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://amesweb.info/Fasteners/Pins/Clevis_Pins_Dimensions_Metric.aspx",
+      "stelle": "Notes zu ISO 2340 / ISO 2341 (Mindest-Endabstand le und Empfehlung bei Wechsellast)",
+      "zitat": "In cases where a distance lh, which is not in accordance with l - 2le, is needed, this distance should be stated in the clevis pin designation but in no case may the values for le be smaller than the value given in the calculator.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Kap. 2 Kerbform- und Kerbwirkungszahlen (Folie 24: Formzahlen und Nennspannung für Rundstäbe mit Querbohrung nach DIN 743)",
+      "zitat": "Formzahlen für Rundstäbe mit Querbohrung",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/formzahl/",
+      "stelle": "Abschnitte Typische Werte im Maschinen- und Vorrichtungsbau, Bezug zu Sicherheitsfaktor und Fehlerquellen",
+      "zitat": "Treffen mehrere Kerben nah beieinander auf (z. B. Bohrung direkt neben einem Wellenabsatz), können sich die Spannungsüberhöhungen gegenseitig verstärken – eine einfache Addition der Einzelwerte ist dabei nicht zulässig.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.maschinenbau-wissen.de/skript3/mechanik/festigkeitslehre/119-kerbwirkung",
+      "stelle": "Abschnitt Einfluss der Form einer Kerbe",
+      "zitat": "Eine spitze oder tiefe Kerbe besitzt eine stärkere Wirkung als eine gerundete oder flache Kerbe. Diese Erkenntnis ist für die Konstruktion äußerst interessant. Ein Konstruktions-Tipp heißt hier also ganz klar: Kerben sollten immer verrundet werden!",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.kempf-tools.de/Entgraten/Anwendung/Querbohrung-entgraten/",
+      "stelle": "Abschnitt Querbohrungen entgraten – Gratbildung an durchdringenden Bohrungen",
+      "zitat": "Abhängig vom Durchmesserverhältnis der beiden sich kreuzenden Bohrungen ergibt sich eine wenig oder stark ungleichmäßige Gratausbildung.",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Eine Querbohrung unterbricht den longitudinalen Kraftfluss eines Bolzens, reduziert den tragenden Nettoquerschnitt und erzeugt an den Bohrungsrändern einen mehrachsigen Spannungszustand mit lokaler Spannungsspitze (α_k bis ca. 2,4–3). Indem das Splintloch in den momentenfreien Bolzenüberstand gelegt, im Durchmesser auf das genormte Mindestmaß begrenzt, mit ausreichendem Endabstand l_e min ausgeführt und an den Rändern sauber entgratet/angefast wird, wirkt an der Kerbe im Normalbetrieb praktisch keine Biege- oder Torsionsnennspannung.",
+  "ausnahmen": "Wenn eine Querbohrung aus konstruktiven Gründen im belasteten Schaftbereich sitzt (z. B. als Stiftverbindung unter Drehmoment oder Querkraft) oder der Bolzen wechselnden Querkräften ausgesetzt ist, genügt die bloße Endlagenregel nicht: Dann ist die Kerbwirkung nach DIN 743 mit Stützziffer und Nettoquerschnitt nachzuweisen; für Schienenfahrzeuge oder wechselnde Querbelastungen empfiehlt AmesWeb zudem die nächstgrößere Splintabmessung, während hochdynamisch beanspruchte Lager- und Achsbolzen besser ohne Splintquerbohrung (z. B. mit Gewindezapfen und Mutter oder am biegungsfreien Ende angeordneter Sicherungsscheibe/Sicherungsring) ausgeführt werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenk_axiale_sicherung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "splintgroesse_splintlochdurchmesser_bolzen_iso1234"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2340_bolzen_ohne_kopf_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2341_bolzen_mit_kopf_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kraftfluss_kerbwirkung_kerbfaktoren"
+    }
+  ]
+}

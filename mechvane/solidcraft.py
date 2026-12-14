@@ -141,6 +141,35 @@ def _pid_alive(folder, port) -> bool:
     return True if pid is None else _process_alive(pid)
 
 
+def app_version(address: str, control=None, timeout=3.0, token=None) -> tuple | None:
+    """(major, minor, patch) of the SolidCraft app behind `address`, asked on its control channel
+    (`control.capabilities`, field `version`, docs/control-protocol.md), or None when the app does not say:
+    no token file, an app older than the field, a refused or silent connection. The bridged CLI answers
+    `initialize` with its own version, so `Session.engine_version` is not the app's in connect mode (#246, #281)."""
+    host, port = _split_address(address)
+    if port is None:
+        return None
+    try:
+        if not token:
+            with open(os.path.join(control or control_dir(), f"{port}.token"), encoding="utf-8") as f:
+                token = f.read().strip()
+        with socket.create_connection((host, port), timeout=timeout) as sock:
+            sock.settimeout(timeout)
+            sock.sendall((json.dumps({"id": 1, "method": "control.capabilities", "params": {}, "token": token})
+                          + "\n").encode())
+            buf = b""
+            while b"\n" not in buf:
+                chunk = sock.recv(65536)
+                if not chunk:
+                    break
+                buf += chunk
+        reply = json.loads(buf.split(b"\n", 1)[0])
+        result = reply.get("result") if isinstance(reply, dict) and reply.get("ok") else None
+        return parse_version(result.get("version")) if isinstance(result, dict) else None
+    except Exception:  # extra information only: never let it break connecting
+        return None
+
+
 def _listening(port: int, host="127.0.0.1", timeout=1.0) -> bool:
     try:
         with socket.create_connection((host, port), timeout=timeout):

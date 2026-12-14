@@ -1,0 +1,142 @@
+{
+  "id": "zugfedern_schubspannung_vorspannung_korrekturfaktor",
+  "aussage": "Bei zylindrischen Schraubenzugfedern aus Runddraht setzt sich die Federkraft unter statischer Belastung ab dem Abheben der Windungen (F > F_0) aus der inneren Vorspannkraft F_0 und dem federwegabhängigen Anteil zusammen: F = F_0 + (G · d⁴ · s) / (8 · D³ · n). Die unkorrigierte Nenn-Schubspannung im Federdraht beträgt τ = (8 · D · F) / (π · d³) bzw. über den Federweg τ = τ_0 + (G · d · s) / (π · n · D²); die aus der inneren Vorspannkraft F_0 allein herrührende innere Vorspannschubspannung lautet τ_0 = (8 · D · F_0) / (π · d³). Durch Drahtkrümmung und direkte Querkraft tritt am Federinnendurchmesser eine höhere Randspannung auf, die mit dem Spannungskorrekturfaktor k nach Bergsträsser k = (w + 0,5) / (w − 0,75) (mit Wickelverhältnis w = D / d) bzw. nach Wahl K_W = (4·C − 1) / (4·C − 4) + 0,615 / C zu τ_k = k · τ korrigiert wird. Bei rein statischer oder quasistatischer Beanspruchung wird in der deutschen Auslegungspraxis (DIN EN 13906-2 / Gutekunst) der Festigkeitsnachweis üblicherweise mit der unkorrigierten Schubspannung τ <= τ_zul geführt, wobei für Zugfedern τ_zul = 0,45 · R_m gilt (und zur Vermeidung von Relaxation maximal 80 % des größtmöglichen Federwegs s_n genutzt werden sollten: s_2 = 0,8 · s_n; bei warmgeformten Federn bis 25 mm Stabdurchmesser τ_zul ≈ 400 bis 600 N/mm² ohne innere Vorspannung). Die technologisch erreichbare innere Vorspannung τ_0 hängt vom Werkstoff, Drahtdurchmesser, Herstellverfahren und vor allem vom Wickelverhältnis C = D / d ab und sinkt mit wachsendem Wickelverhältnis (laut RoyMech empfohlener Bereich τ_i von 140 bis 205 N/mm² bei C = 3 über 80 bis 125 N/mm² bei C = 8 bis auf 25 bis 55 N/mm² bei C = 16).",
+  "werte": [
+    {
+      "name": "Formel unkorrigierte Schubspannung einer Zugfeder unter Kraft F",
+      "wert": "τ = (8 · D · F) / (π · d³)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel innere Vorspannschubspannung τ_0 aus der Vorspannkraft F_0",
+      "wert": "τ_0 = (8 · D · F_0) / (π · d³)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Federkraft einer vorgespannten Zugfeder aus Vorspannkraft F_0 und Federweg s",
+      "wert": "F = F_0 + (G · d⁴ · s) / (8 · D³ · n)",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel korrigierte Schubspannung τ_k mit Spannungskorrekturfaktor k nach Bergsträsser",
+      "wert": "τ_k = k · τ mit k = (w + 0,5) / (w − 0,75) und w = D / d",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel zulässige Schubspannung bei statisch/quasistatisch belasteten Zugfedern (Gutekunst)",
+      "wert": "τ_zul = 0,45 · R_m (Federwegausnutzung s_2 = 0,8 · s_n gegen Relaxation)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene maximale Federwegausnutzung von Zugfedern zur Vermeidung von Relaxation (Gutekunst)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Zulässige Schubspannung warmgeformter Zugfedern bis 25 mm Stabdurchmesser ohne Vorspannung (eAssistant)",
+      "bereich": [400, 600],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene innere Vorspannschubspannung τ_i bei Wickelverhältnis C = D/d = 3 (RoyMech)",
+      "bereich": [140, 205],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene innere Vorspannschubspannung τ_i bei Wickelverhältnis C = D/d = 4 (RoyMech)",
+      "bereich": [120, 185],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene innere Vorspannschubspannung τ_i bei Wickelverhältnis C = D/d = 6 (RoyMech)",
+      "bereich": [95, 150],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene innere Vorspannschubspannung τ_i bei Wickelverhältnis C = D/d = 8 (RoyMech)",
+      "bereich": [80, 125],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene innere Vorspannschubspannung τ_i bei Wickelverhältnis C = D/d = 10 (RoyMech)",
+      "bereich": [60, 100],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene innere Vorspannschubspannung τ_i bei Wickelverhältnis C = D/d = 12 (RoyMech)",
+      "bereich": [45, 85],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene innere Vorspannschubspannung τ_i bei Wickelverhältnis C = D/d = 16 (RoyMech)",
+      "bereich": [25, 55],
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Kaltformen",
+      "Winden",
+      "Federauslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Zugfeder",
+      "Schraubenfeder",
+      "Vorspannung",
+      "Schubspannung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://blog.federnshop.com/schubspannung-berechnen/",
+      "stelle": "Abschnitt Schubspannung für Zugfedern (Schubspannung, Korrigierte Schubspannung, Zulässige Spannung)",
+      "zitat": "Bei einer statischer oder quasistatischer Belastung einer Zugfeder wird die vorhandene Schubspannung τ wie folgt berechnet.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Kapitel 1.4.3.2 Berechnung von Zugfedern (S. 17–18)",
+      "zitat": "Entsprechend den Berechnungsgleichungen für Druckfedern jedoch unter Berücksichtigung der Vorspannkraft gelten folgende Zusammenhänge für zylindrische Zugfedern aus Runddraht",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch23.html",
+      "stelle": "Kapitel 23 Zugfeder nach DIN EN 13906-2, Abschnitte 23.3.4 Windungsabstand und Vorspannkraft und 23.3.5 Beanspruchungsart",
+      "zitat": "Die erreichbare innere Vorspannkraft richtet sich in erster Linie nach dem Werkstoff, dem Draht- oder Stabdurchmesser d 1, dem Wickelverhältnis ω und dem Herstellverfahren.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://roymech.org/Useful_Tables/Springs/Springs_helical",
+      "stelle": "Abschnitt Extension Springs – Extension Spring Initial Tension",
+      "zitat": "An Extension spring is sometimes tightly wound such that it is prestressed with an initial stress τ i . This results in the spring having a property of an initial tension which must be exceeded before any deflection can take place.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Kaltgeformte Zugfedern werden mit einem Drall beim Winden gegen die benachbarte Windung gefertigt, wodurch die Windungen unter innerer Vorspannkraft F_0 (Vorspannschubspannung τ_0) aneinanderliegen und erst bei F > F_0 abheben. Dadurch verkürzt sich die Einbaulänge und bereits bei kleinem Hub liegt eine definierte Kraft an. Da eine axiale Zugkraft im Runddraht wie bei Druckfedern primär Torsion sowie eine direkte Querkraft und krümmungsbedingte Innenrandüberhöhung erzeugt, beschreibt k · τ die tatsächliche maximale Schubspannung am Windungsinnendurchmesser; bei statischer Belastung werden lokale Spannungsspitzen durch begrenztes Fließen abgebaut, weshalb meist τ <= τ_zul = 0,45 · R_m geprüft wird.",
+  "ausnahmen": "Warmgeformte Zugfedern lassen sich nicht mit innerer Vorspannung herstellen (F_0 = 0, Luftspalt zwischen den Windungen ca. 0,5 bis 5 mm); auch bei kaltgeformten Messfedern ohne gewünschte Vorspannung kann F_0 durch höhere Anlasstemperatur und längere Anlasszeit weitgehend abgebaut werden. Im Gegensatz zu Druckfedern gibt es für Zugfedern mit angebogenen Ösen keine allgemeingültigen Dauerfestigkeitsdiagramme, weil die Biege- und Kerbspannungen am Ösenübergang maßgebend versagen können; bei unvermeidlicher dynamischer Beanspruchung sollten eingerollte oder eingeschraubte Endstücke eingesetzt werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_spannungskorrekturfaktor_bergstraesser_wahl"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_drahtsorte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_oesenformen"
+    }
+  ]
+}

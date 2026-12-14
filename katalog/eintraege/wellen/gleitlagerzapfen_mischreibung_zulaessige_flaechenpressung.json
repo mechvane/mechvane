@@ -1,0 +1,147 @@
+{
+  "id": "gleitlagerzapfen_mischreibung_zulaessige_flaechenpressung",
+  "aussage": "Bei radialen Gleitlagerzapfen wird die mittlere Flächenpressung p in N/mm² (gleichwertig MPa, 1 N/mm² = 1 MPa) angegeben und auf die projizierte Lagerfläche aus Zapfendurchmesser d und tragender Lagerbreite b bezogen: p = F / (d · b). Im Betriebszustand der Mischreibung (Anfahren, Auslauf, geringe Gleitgeschwindigkeit, oszillierende Bewegung oder Mangelschmierung) treten hydrodynamische Schmierung und direkte Festkörperberührung der Rauheitsspitzen gleichzeitig auf; um übermäßigen Verschleiß, unzulässige Erwärmung (zusätzlich pv-Grenzwert prüfen) und Fressen zu vermeiden, muss p unter der werkstoffabhängigen zulässigen Flächenpressung p_zul bleiben. Richtwerte für p_zul (dynamisch bzw. Mischreibung / Betriebsbelastung sowie statisch zum Vergleich, in N/mm² bzw. MPa) nach AMTAG, SGT, Aladin und RoyMech: Grauguss max. 3,5 N/mm² (bis 0,8 m/s); Blei-Weißmetall (Babbitt) 5,5 bis 8,3 N/mm² und Zinn-Weißmetall (Babbitt) 5,5 bis 10 N/mm² (RoyMech); Sintereisen ölgetränkt (AMS-E) 8 N/mm² dynamisch und 45 N/mm² statisch (AMTAG); Sinterbronze ölgetränkt (AMS-B / AMOS / Standard-Sinterbronze) 10 N/mm² dynamisch im Dauerlauf und 20 N/mm² statisch (AMTAG-Datenblätter, SGT bestätigt max. 10 N/mm² im kontinuierlichen Lauf; AMTAG-Produktbroschüre nennt für AMS-B 18 MPa zulässige Flächenpressung); Kupfer-Blei-Lagerwerkstoff 10 bis 20 N/mm² (überplattiert 10 bis 17 N/mm²) und Bleibronze 20 bis 28 N/mm² (RoyMech); gerollte Massivbronze CuSn8 (AMBz09 / MABRO 090) 40 N/mm² dynamisch bis 2 m/s und bis 120 N/mm² bei sehr langsamer oder oszillierender Bewegung (v < 0,01 m/s) bzw. statisch (AMTAG, Aladin; RoyMech nennt für Zinnbronze 28+ MPa); Gussbronze-/Rotguss-Festschmierstofflager (AMIT) örtlicher maximaler Flächendruck 60 N/mm² (Rg7), 75 N/mm² (CuSn12), 200 N/mm² (CuAl10) und 250 N/mm² (SOB CuZn25Al5, AMTAG); Metall-Polymer-Verbundgleitlager (Stahl/Bronze/PTFE bzw. POM, z. B. AMV-K, Glacier DU/DX) 140 N/mm² dynamisch und 250 N/mm² statisch (AMTAG, RoyMech).",
+  "werte": [
+    {
+      "name": "Formel mittlere Flächenpressung Gleitlagerzapfen (Radialgleitlager)",
+      "wert": "p = F / (d · b)",
+      "einheit": "N/mm² (MPa)"
+    },
+    {
+      "name": "Maximale Flächenpressung Grauguss-Gleitlager (RoyMech, bis 0,8 m/s)",
+      "wert": 3.5,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Flächenpressung Blei-Weißmetall (Lead Based Babbit, RoyMech)",
+      "bereich": [5.5, 8.3],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Flächenpressung Zinn-Weißmetall (Tin Based Babbit, RoyMech)",
+      "bereich": [5.5, 10],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Flächenpressung Sintereisen ölgetränkt AMS-E (dynamisch / statisch, AMTAG)",
+      "bereich": [8, 45],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Flächenpressung Sinterbronze ölgetränkt (dynamisch Dauerlauf SGT & AMTAG / statisch AMTAG)",
+      "bereich": [10, 20],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Flächenpressung Sinterbronze AMS-B laut Produktbroschüre (AMTAG)",
+      "wert": 18,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Flächenpressung Kupfer-Blei-Gleitlager (Copper Lead, RoyMech)",
+      "bereich": [10, 20],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Flächenpressung Bleibronze-Gleitlager (Lead Bronze, RoyMech)",
+      "bereich": [20, 28],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Flächenpressung gerollte Massivbronze CuSn8 (dynamisch bis 2 m/s / sehr langsam bzw. statisch, AMTAG & Aladin)",
+      "bereich": [40, 120],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Örtlicher maximaler Flächendruck Festschmierstofflager AMIT (Rg7 / CuSn12 / CuAl10 / SOB, AMTAG)",
+      "bereich": [60, 250],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Flächenpressung Metall-Polymer-Verbundlager PTFE/POM (dynamisch / statisch, AMTAG & RoyMech)",
+      "bereich": [140, 250],
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Weißmetall",
+      "Grauguss",
+      "Sintereisen",
+      "Sinterbronze",
+      "Bleibronze",
+      "Zinnbronze",
+      "CuSn8",
+      "CuSn12",
+      "Rg7",
+      "Aluminiumbronze",
+      "PTFE-Verbund",
+      "POM-Verbund"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Gleitlagerzapfen",
+      "Gleitlager",
+      "Lagerstelle",
+      "Welle"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.amtag.de/media/files/sintermetall-gleitlager-ams-produktbroschuere_view.pdf",
+      "stelle": "S. 4–7 (Standardqualitäten AMS-B/AMS-E, Betriebsbereiche Mischreibung Abschnitt B-C, Zulässige Belastungen p = F / A_proj)",
+      "zitat": "Gleichzeitiges Auftreten von hydrodynamischer Schmierung und Festkörperberührung. In diesem Bereich ist die Spalt- breite nicht groß genug, um eine vollständige Trennung der beiden Gleitpartner laufend zu gewährleisten.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.amtag.de/media/files/01_datenblaetter_amtag_gleitlager_web.pdf",
+      "stelle": "Technische Datenblätter AMS-E (S. 2–3), AMS-B (S. 4–5), AMOS (S. 6–7), AMV-K/POM/BIMET (S. 8–19), AMBz09 (S. 20–21), AMIT (S. 28–29)",
+      "zitat": "Sintermetall-Gleitlager aus Sinterbronze, ölgetränkt",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://roymech.org/Useful_Tables/Drive/Plain_Bearings.html",
+      "stelle": "Abschnitte Metals and Alloys sowie Vergleichstabelle Bearing Materials (Load carrying Capacity in MPa)",
+      "zitat": "Any bearing not lubricate with thick film lubricatin will be subject to significant wear related to loading and type of motion...",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.sgtbronze.ch/index.php/3-technische-dokumentat-ion/3-3-betriebskenndaten",
+      "stelle": "SGT Technische Dokumentation – Betriebskenndaten (Mischreibung bei Anhalten/Anfahren)",
+      "zitat": "In der Praxis wird jedoch eine Welle immer wieder angehalten und dabei durchläuft das Lager unvermeidlich das Mischreibungsgebiet, in dem ein Verschleiss auftreten kann.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.igus.de/gleitlager/wiki/belastung",
+      "stelle": "igus Gleitlager-Wiki – Berechnung der Flächenpressung bei Radiallagern",
+      "zitat": "Die Belastung eines Gleitlagers wird durch die Flächenpressung (p) in MPA (N/mm2) zum Ausdruck gebracht. Diese Besteht aus dem Verhältnis zwischen der Kraft (F) und der Fläche (A = d1 * b1).",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.aladinag.ch/gleitlager/mabro-090-gleitlager-aus-massivbronze",
+      "stelle": "Datenblatt MABRO 090 – Gerollte Massivbronze (Dynamische Lagerbelastung je Geschwindigkeit)",
+      "zitat": "Die gerollten Massivbronze Gleitlager aus hochwertiger Phosphor-Zinnbronze weisen hervorragende Gleiteigenschaften, hohe Verschleissfetigkeit, gute Korrosionsbeständigkeit und Dauerfestigkeit auf.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Solange ein hydrodynamisches Gleitlager unterhalb der Übergangsdrehzahl läuft (Anlauf, Auslauf, oszillierende Schwenkbewegung oder hohe Last bei kleiner Gleitgeschwindigkeit), trägt kein durchgehender Schmierfilm, sondern die Last wird über Mischreibung teilweise durch direkten Kontakt der Oberflächenrauheiten übertragen. Weiche Lagermetalle wie Weißmetalle passen sich gut an und betten Partikel ein, besitzen aber nur eine geringe zulässige Flächenpressung (ca. 5,5–10 N/mm²), während härtere Bronzen oder Verbundgleitlager mit Festschmierstoffen deutlich höhere Pressungen aufnehmen können, dafür aber gehärtete, fein bearbeitete Gegenlaufzapfen (typisch 300–400 HB bzw. > 55 HRC) und ausreichende Wärmeabfuhr (pv-Nachweis) erfordern.",
+  "ausnahmen": "Die genannten zulässigen Flächenpressungen gelten für reine Lagerpressung ohne unzulässige Kantenpressung durch Wellendurchbiegung oder Fluchtungsfehler (diese erhöht lokale Spitzendrücke erheblich). Bei Sinterbronze weichen Produktbroschüre (18 MPa für AMS-B auf S. 4) und Datenblatt (10 N/mm² dynamisch, 20 N/mm² statisch) je nach Betriebsart ab; SGT gibt für kontinuierlichen Lauf maximal 10 N/mm² an. Für einfache Gelenkbolzen im Gleitsitz ohne eingepresste Lagerbuchse gelten eigene Werte (vgl. bolzen_gelenke_zulaessige_flaechenpressung); im rein hydrodynamischen Dauerbetrieb begrenzt neben der Werkstofffestigkeit vor allem die Schmierfilmtragfähigkeit (Sommerfeldzahl) und Temperaturbilanz die zulässige Pressung.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenke_zulaessige_flaechenpressung"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "id": "wellenlagersitz_rautiefe_ra",
+  "aussage": "Für zylindrische Wälzlagersitze auf Wellen wird der arithmetische Mittenrauwert Ra in Mikrometern (µm) angegeben; als Standardfertigung gilt Schleifen. Nach dem SKF-Wälzlagerkatalog (Table 4) richten sich die Richtwerte für geschliffene Wellensitze nach Wellendurchmesser d und Maßtoleranzklasse (IT): Bis d <= 80 mm gelten Ra = 0,4 µm (IT5), Ra = 0,8 µm (IT6) und Ra = 1,6 µm (IT7); für 80 < d <= 500 mm gelten Ra = 0,8 µm (IT5) sowie Ra = 1,6 µm (IT6 und IT7); für 500 < d <= 1250 mm gelten Ra = 1,6 µm (IT5 und IT6) und Ra = 3,2 µm (IT7, bei Montage mit dem Druckölverfahren jedoch maximal Ra = 1,6 µm). Übereinstimmend nennt NTN Wälzlagerwissen für normale Betriebsbedingungen auf der Welle Ra = 0,8 µm bei kleinen Lagern und Ra = 1,6 µm bei mittleren bis großen Lagern (für feingedrehte Gehäusebohrungen eine Klasse gröber: 1,6 µm bzw. 3,2 µm).",
+  "werte": [
+    {
+      "name": "Mittenrauwert Ra geschliffener Wellenlagersitz (Bereich Standardfälle d <= 500 mm, IT5–IT7)",
+      "bereich": [0.4, 1.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Wellensitz geschliffen d <= 80 mm, IT5 (SKF Table 4)",
+      "wert": 0.4,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Wellensitz geschliffen d <= 80 mm, IT6 (SKF Table 4)",
+      "wert": 0.8,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Wellensitz geschliffen d <= 80 mm, IT7 (SKF Table 4)",
+      "wert": 1.6,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Wellensitz geschliffen 80 < d <= 500 mm, IT5 (SKF Table 4)",
+      "wert": 0.8,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Wellensitz geschliffen 80 < d <= 500 mm, IT6 und IT7 (SKF Table 4)",
+      "wert": 1.6,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Wellensitz geschliffen 500 < d <= 1250 mm, IT5 und IT6 (SKF Table 4)",
+      "wert": 1.6,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Wellensitz geschliffen 500 < d <= 1250 mm, IT7 (SKF Table 4; bei Druckölverfahren max. 1,6 µm)",
+      "wert": 3.2,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Passfläche Welle kleine Lager, normale Betriebsbedingungen (NTN)",
+      "wert": 0.8,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Passfläche Welle mittlere bis große Lager, normale Betriebsbedingungen (NTN)",
+      "wert": 1.6,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Wälzlagerstahl",
+      "Vergütungsstahl"
+    ],
+    "verfahren": [
+      "Schleifen",
+      "Feindrehen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Lagersitz",
+      "Welle",
+      "Wälzlager",
+      "Oberflächenrauheit"
+    ],
+    "groesse": [
+      "d <= 1250 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue (PUB BU/P1 17000/1 EN), Chapter B.6 Bearing interfaces, Table 4 S. 147 (Surface roughness of bearing seats)",
+      "zitat": "Surface roughness of bearing seats",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue (PUB BU/P1 17000/1 EN), Chapter B.6 Bearing interfaces, Table 4 Fußnote 1 S. 147",
+      "zitat": "When using the oil injection method for mounting, Ra should not exceed 1,6 μm.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/gestaltung-lagerung/lagerbefestigung-umgebungskonstruktion/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Genauigkeit von Welle und Gehäuse (Tabelle Oberflächenrauigkeit Passfläche Ra)",
+      "zitat": "Ein weiteres zentrales Kriterium stellt im Hinblick auf die Umgebungskonstruktion die Genauigkeit der Passflächen für Welle und Gehäuse dar. Zudem finden dabei die Oberflächenrauigkeit und die Rechtwinkligkeit der Anlageschultern Berücksichtigung.",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Beim Aufpressen eines Wälzlagerinnenrings auf die Welle werden die Rauheitsspitzen des Lagersitzes teilweise plastisch eingeebnet. Eine zu raue Wellenoberfläche führt daher zu einem spürbaren Übermaßverlust (Verlust an Festsitz und Haltekraft bis hin zum Ringwandern unter Umfangslast) sowie zu ungleichmäßiger Traganteilverteilung; außerdem muss die Rauheit deutlich kleiner als das gewählte IT-Toleranzfeld (typisch IT5–IT7) bleiben, damit Maß- und Formabweichungen zuverlässig prüfbar sind. Deshalb setzen Hersteller geschliffene Wellensitze mit Ra = 0,4 bis 1,6 µm voraus.",
+  "ausnahmen": "Für Anwendungen, bei denen ein geringer Übermaßverlust unkritisch ist (z. B. leichte Loslager-/Punktlastsitze), nennt SKF ausdrücklich die Möglichkeit gröberer Oberflächen als in Table 4 empfohlen. Umgekehrt erfordert die Montage großer Lager mit dem Druckölverfahren auch bei d > 500 mm (IT7) eine Begrenzung auf Ra <= 1,6 µm (statt 3,2 µm), damit der Ölfilm den Ringspalt sicher aufweiten kann. Für feingedrehte Gehäusebohrungen darf Ra jeweils eine Stufe gröber gewählt werden (1,6 µm bei kleinen, 3,2 µm bei mittleren bis großen Lagern). Kegelwellenenden für Spann- oder Abziehhülsen sowie Radialwellendichtring-Gegenlaufflächen unterliegen eigenen Rauheitsvorgaben (bei Wellendichtringen typisch Ra 0,2–0,8 µm mit Drallfreiheit).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_passungen_gleit_press_dicht"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_axiale_festlegung_mutter_sicherungsring_schulter"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passung_h7_k6_waelzlager"
+    }
+  ]
+}

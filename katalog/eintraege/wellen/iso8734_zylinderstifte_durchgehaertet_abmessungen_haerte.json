@@ -1,0 +1,165 @@
+{
+  "id": "iso8734_zylinderstifte_durchgehaertet_abmessungen_haerte",
+  "aussage": "Durchgehärtete Zylinderstifte (Passstifte) nach DIN EN ISO 8734 (Nachfolger der weitgehend austauschbaren DIN 6325) werden in Form A (Typ A, durchgehärtet mit Fase/Kuppe) im Toleranzfeld m6 und mit den genormten Nenndurchmessern d = 1 bis 20 mm (gestaffelt 1; 1,5; 2; 2,5; 3; 4; 5; 6; 8; 10; 12; 14; 16; 20 mm) gefertigt; handelsübliche Nennlängen l reichen je nach Durchmesser von 4 bzw. 5 mm bis 120 mm (z. B. nach MAKE AG: d = 1 mm ab l = 5–12 mm, d = 3 mm ab 6–60 mm, d = 6 mm ab 10–100 mm, d = 10 mm ab 14–120 mm, d = 20 mm ab 40–120 mm; bei Biker Normalien ab l = 4 mm bei d = 1,5 mm). Die Spitzenausführung von Form A kombiniert beidseitig eine Einführfase bzw. Rundkuppe mit den Normmaßen Fasenhöhe c = 0,2 bis 3,5 mm, Kuppenradius r = 1 bis 20 mm (überwiegend r = d), Auslaufmaß l2 = 0,4 bis 4 mm sowie z1 = 0,15 bis 3 mm und z2 = 0,08 bis 2 mm (Einsenkung und Radius am Stiftende nach Wahl des Herstellers zulässig). Als Mindesthärte für durchgehärteten Stahl (Typ A) nach DIN EN ISO 8734 gelten 550 HV 30 (Spanne 550 bis 650 HV 30 bei Ra <= 0,8 µm laut mbo Oßwald), während Hersteller von Werkzeugstahl-Passstiften nach DIN 6325 / ISO 8734 (Biker Normalien, MAKE AG) häufig 60 ± 2 HRC (entsprechend 58 bis 62 HRC bzw. 680 + 100 HV) angeben.",
+  "werte": [
+    {
+      "name": "Nenndurchmesserbereich d nach DIN EN ISO 8734",
+      "bereich": [1, 20],
+      "einheit": "mm"
+    },
+    {
+      "name": "Gängiger Nennlängenbereich l über d = 1..20 mm (MAKE AG / Biker Normalien)",
+      "bereich": [4, 120],
+      "einheit": "mm"
+    },
+    {
+      "name": "Nennlängenbereich l ab d = 1 mm nach MAKE AG (DIN 6325 / ISO 8734)",
+      "bereich": [5, 120],
+      "einheit": "mm"
+    },
+    {
+      "name": "Spitzenausführung Form A: Fasenhöhe c über d = 1..20 mm (Reyher ISO 8734)",
+      "bereich": [0.2, 3.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "Spitzenausführung Form A: Kuppenradius r über d = 1..20 mm (Reyher ISO 8734)",
+      "bereich": [1, 20],
+      "einheit": "mm"
+    },
+    {
+      "name": "Spitzenausführung Form A: Auslaufmaß l2 über d = 1..20 mm (Reyher ISO 8734)",
+      "bereich": [0.4, 4],
+      "einheit": "mm"
+    },
+    {
+      "name": "Spitzenausführung Form A: Schrägenmaß z1 über d = 1..20 mm (Reyher ISO 8734)",
+      "bereich": [0.15, 3],
+      "einheit": "mm"
+    },
+    {
+      "name": "Spitzenausführung Form A: Auslaufmaß z2 über d = 1..20 mm (Reyher ISO 8734)",
+      "bereich": [0.08, 2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindesthärte Stahl Typ A (durchgehärtet) nach DIN EN ISO 8734 (mbo Oßwald)",
+      "wert": 550,
+      "einheit": "HV 30"
+    },
+    {
+      "name": "Härtebereich Stahl Typ A (durchgehärtet) nach DIN EN ISO 8734 (mbo Oßwald)",
+      "bereich": [550, 650],
+      "einheit": "HV 30"
+    },
+    {
+      "name": "Richtwert Härte durchgehärteter Werkzeugstahl-Zylinderstifte (60 ± 2 HRC, Biker Normalien / MAKE AG)",
+      "wert": 60,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindesthärte bei 60 ± 2 HRC Spezifikation (Biker Normalien / MAKE AG)",
+      "wert": 58,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Maximale Oberflächenrauheit Ra des geschliffenen Stiftschafts (mbo Oßwald)",
+      "wert": 0.8,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Werkzeugstahl",
+      "Wälzlagerstahl",
+      "100Cr6",
+      "Martensitischer nichtrostender Stahl"
+    ],
+    "verfahren": [
+      "Durchhärten",
+      "Schleifen",
+      "Einpressen",
+      "Reiben"
+    ],
+    "feature": [
+      "Zylinderstift",
+      "Passstift",
+      "Stiftverbindung",
+      "Bohrung"
+    ],
+    "groesse": [
+      "1 mm",
+      "1,5 mm",
+      "2 mm",
+      "2,5 mm",
+      "3 mm",
+      "4 mm",
+      "5 mm",
+      "6 mm",
+      "8 mm",
+      "10 mm",
+      "12 mm",
+      "14 mm",
+      "16 mm",
+      "20 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Reyher Technische Informationen, Normenumstellung DIN 6325 -> ISO 8734 und Maßblatt ISO 8734 (d = 1..20 mm, l2, r, z1, z2, c)",
+      "zitat": "Neu: Form A m. Fase/Kuppe, durchgehärtet",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/zylinderstift-din-en-iso-8734-a-1-5-x-8-stahl-blank-oberflaechenrauheit-ra-0-8-m",
+      "stelle": "mbo Oßwald Produktdatenblatt Zylinderstift DIN EN ISO 8734 A (Werkstoff, Härte, Toleranz m6, Ra <= 0,8 µm)",
+      "zitat": "Stahl, Typ A: Stift durchgehärtet, Härte 550 HV30 bis 650 HV30",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/iso_8734",
+      "stelle": "ISO 8734 Standard Dimensions overview",
+      "zitat": "This International Standard (ISO 8734) specifies the characteristics of parallel pins (dowel pins) of steel, through hardened or case hardened and martensitic stainless steel with nominal diameters, d, from 1 mm to 20 mm inclusive.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.schrauben-lexikon.de/norm/ISO_8734.asp",
+      "stelle": "Schrauben-Lexikon – Technische Maße ISO 8734 (d = 1..20 mm, l2, r, z1, z2)",
+      "zitat": "austauschbar mit DIN 6325",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.make-ag.ch/images/Produkte/PDF/DE/Make_DIN_6325.pdf",
+      "stelle": "MAKE AG Datenblatt DIN 6325 Zylinderstifte (Längenmatrix d = 1..20 mm, l = 5..120 mm, Werkstoff 100Cr6, Härte)",
+      "zitat": "680 + 100 HV(60±2 HRC) durchgehärtet",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "http://www.biker-normalien.com/fileadmin/user_upload/pdfs/PDF-fuer-Druck/en/Dowel_Pins_DIN_6325__DIN-EN-ISO-8734_.pdf",
+      "stelle": "Biker Normalien Datenblatt Dowel Pins DIN 6325 / DIN-EN-ISO 8734 (Längen 4..120 mm, Härte 60 ± 2 HRC, Toleranz m5)",
+      "zitat": "The dowel pin are made from alloy tool steel with a hardness of HRc 60 ± 2.",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Durchgehärtete Zylinderstifte nach DIN EN ISO 8734 übernehmen hohe Querkräfte und Positionieraufgaben bei wiederholtem Fügen und Lösen, ohne dass sich der Schaft im Presssitz (Toleranzfeld m6 in H7-Bohrung) staucht oder frisst. Die beidseitigen Fasen und Kuppen (c, r, z1, z2, l2) zentrieren den Stift beim Ansetzen in der Reibbohrung und verhindern ein Abschaben der Bohrungswand; die hohe Durchhärtung (mind. 550 HV 30 bzw. 60 ± 2 HRC) und fein geschliffene Oberfläche (Ra <= 0,8 µm) sichern Verschleißfestigkeit und Formstabilität.",
+  "ausnahmen": "Abgrenzungen und Unterschiede zwischen Normausführungen und Quellen: (1) DIN EN ISO 8734 unterscheidet neben der durchgehärteten Form A auch die einsatzgehärtete Form B (mit Fase, Oberflächenhärte höher als Kernhärte, laut Reyher) sowie Ausführungen aus martensitischem nichtrostendem Stahl (geringere Härte als durchgehärteter Werkzeugstahl). (2) Für die Härte durchgehärteter Stahlstifte nennt mbo Oßwald gemäß ISO 8734 Typ A 550 bis 650 HV 30, während Werkzeugstahl-Lieferanten nach DIN 6325 / ISO 8734 (Biker Normalien, MAKE AG) 60 ± 2 HRC (58 bis 62 HRC) bzw. 680 +100 HV angeben. (3) Standardmäßig gilt Toleranzfeld m6; Biker Normalien fertigt für engere Passungen standardmäßig in m5 (MAKE AG weist neben m6 auch h6 aus und führt Zwischendurchmesser 15 und 18 mm). (4) Bei durchgehärteten Stiften mit Sacklochbohrung ist eine Entlüftung (Bohrung oder Abflachung) vorzusehen; für unkritische Positionierungen mit geringer Scherlast genügen ungehärtete Stifte nach DIN EN ISO 2338.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2338_zylinderstifte_ungehaertet_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_stifte_gelenke_mindesthaerte_hrc_hv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passung_h7_m6_zylinderstifte"
+    }
+  ]
+}

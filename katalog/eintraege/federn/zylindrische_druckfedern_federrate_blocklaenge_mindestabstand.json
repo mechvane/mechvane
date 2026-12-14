@@ -3,16 +3,6 @@
   "aussage": "Bei kaltgeformten zylindrischen Schraubendruckfedern aus Runddraht nach DIN EN 13906-1 gilt eine lineare Federkennlinie mit der Federrate R = (G · d^4) / (8 · D^3 · n) = F / s (eine Verdopplung des Drahtdurchmessers d erhöht R um den Faktor 16). Die Federenden werden ab 0,5 mm Drahtdurchmesser in der Regel angelegt und im Winkel von 270° bis 330° geschliffen (Gesamtwindungen n_t = n + 2). Die Blocklänge L_c beträgt bei geschliffenen Enden L_c = n_t · d_max und bei ungeschliffenen Enden L_c = (n_t + 1,5) · d_max und darf geometrisch nicht unterschritten werden. Im Betrieb sollte zudem die kleinste nutzbare Länge L_n = L_c + S_a (L_0 = L_n + s_n) nicht unterschritten werden, weil sonst weder ein linearer Kraftverlauf noch die dynamische Belastbarkeit gewährleistet sind; für die Summe der Mindestabstände zwischen den wirksamen Windungen S_a nennt Gutekunst in seiner Berechnungsübersicht nach DIN EN 13906-1 die Formel S_a = (0,0015 · D^2 / d + 0,1 · d) · n, im Fachbeitrag zur Windungssteigung dagegen mit zusätzlichem Sicherheitsfaktor 1,5: S_a = (0,0015 · D^2 / d + 0,1 · d) · n · 1,5 sowie eine maximale Steigung S_max = 0,7 · D_i.",
   "werte": [
     {
-      "name": "Nennerfaktor in der Federrate-Formel R = G·d^4 / (8·D^3·n)",
-      "wert": 8,
-      "einheit": ""
-    },
-    {
-      "name": "Faktor auf die Federrate bei Verdopplung des Drahtdurchmessers d",
-      "wert": 16,
-      "einheit": ""
-    },
-    {
       "name": "Anzahl der angelegten Endwindungen (n_t = n + 2)",
       "wert": 2,
       "einheit": ""
@@ -28,21 +18,6 @@
       "einheit": "°"
     },
     {
-      "name": "Zuschlagsfaktor auf Drahtdurchmesser für Blocklänge ungeschliffener Federn L_c = (n_t + 1,5)·d_max",
-      "wert": 1.5,
-      "einheit": ""
-    },
-    {
-      "name": "Koeffizient Durchmesserterm im Mindestabstand S_a (0,0015 · D^2 / d)",
-      "wert": 0.0015,
-      "einheit": ""
-    },
-    {
-      "name": "Koeffizient Drahtterm im Mindestabstand S_a (0,1 · d)",
-      "wert": 0.1,
-      "einheit": ""
-    },
-    {
       "name": "Zusatzfaktor auf S_a im Gutekunst-Steigungsbeitrag (Abweichung zur Normformel)",
       "wert": 1.5,
       "einheit": ""
@@ -56,6 +31,31 @@
       "name": "Abzugsfaktor für Steigung ungeschliffener Federn S = (L_0 - 2,5·d) / n",
       "wert": 2.5,
       "einheit": ""
+    },
+    {
+      "name": "Formel Federrate R zylindrische Druckfeder (DIN EN 13906-1)",
+      "wert": "R = (G · d^4) / (8 · D^3 · n) = F / s",
+      "einheit": "N/mm"
+    },
+    {
+      "name": "Formel Blocklänge L_c bei geschliffenen Enden",
+      "wert": "L_c = n_t · d_max",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Blocklänge L_c bei ungeschliffenen Enden",
+      "wert": "L_c = (n_t + 1,5) · d_max",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel kleinste nutzbare Länge L_n",
+      "wert": "L_n = L_c + S_a",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Summe der Mindestabstände S_a (Gutekunst, DIN EN 13906-1)",
+      "wert": "S_a = (0,0015 · D^2 / d + 0,1 · d) · n",
+      "einheit": "mm"
     }
   ],
   "geltungsbereich": {

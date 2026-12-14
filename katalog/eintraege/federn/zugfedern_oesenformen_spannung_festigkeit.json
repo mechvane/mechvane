@@ -1,0 +1,103 @@
+{
+  "id": "zugfedern_oesenformen_spannung_festigkeit",
+  "aussage": "Bei zylindrischen Zugfedern stehen nach DIN EN 13906-2 zur Krafteinleitung angebogene Drahtösen (1/1 ganze deutsche Öse mit Abstand Öseninnenkante–Federkörper L_H = 0,80 bis 1,10 · D_i, 1/1 doppelte deutsche Öse mit L_H = 0,80 bis 1,10 · D_i, 1/2 halbe deutsche Öse mit L_H = 0,55 bis 0,80 · D_i, jeweils auch seitlich oder schräg hochgestellt mit L_H ≈ D_i, Englische Öse mit L_H = 1,10 · D_i sowie Hakenöse / Kontinentalhaken mit L_H > 1,10 · D_i) sowie gesonderte Endstücke (eingerollte Haken, eingerollte Gewindebolzen, eingeschraubte Gewindestopfen und eingeschraubte Schraublaschen) zur Verfügung. Auf Spannung und Festigkeit hat die Ösenform entscheidenden Einfluss: Während im Federkörper primär Torsionsschubspannung wirkt, überlagern sich am Übergangsbogen zur angebogenen Öse durch den Richtungswechsel des Drahtes hohe Biege- und Torsionsspannungen mit Kerbspannungen. Rund 70 bis 80 % aller Ermüdungsbrüche von Zugfedern treten deshalb im Haken- bzw. Ösenbereich auf; enge Biegeradien (z. B. beim 180°-englischen Haken) erhöhen die Kerbwirkung gegenüber seitlich abgebogenen Kontinentalhaken (90°) oder geschlossenen Ösen, weshalb Normen Mindestbiegeradien am Haken von mindestens 1,5 · d und für dynamische Federn ein Wickelverhältnis D / d von mindestens 4 bis 5 empfehlen. Weil an den Biegestellen angebogener Ösen unvorhersehbare Zusatzspannungen auftreten können, lassen sich für Zugfedern mit angebogenen Ösen keine allgemeingültigen Dauerfestigkeitswerte angeben: Sie sollten möglichst nur statisch beansprucht werden, während bei höherer oder dynamischer Beanspruchung auf angebogene Ösen verzichtet und eingerollte oder eingeschraubte Endstücke (ggf. mit konisch verjüngten Federenden und zentrischer Krafteinleitung) sowie ein Lebensdauertest unter realen Einsatzbedingungen eingesetzt werden sollten.",
+  "werte": [
+    {
+      "name": "Ösenhöhe L_H halbe deutsche Öse (1/2 deutsche Öse, bezogen auf D_i, Gutekunst)",
+      "bereich": [0.55, 0.8],
+      "einheit": "x Di"
+    },
+    {
+      "name": "Ösenhöhe L_H ganze und doppelte deutsche Öse (1/1, bezogen auf D_i, Gutekunst)",
+      "bereich": [0.8, 1.1],
+      "einheit": "x Di"
+    },
+    {
+      "name": "Ösenhöhe L_H englische Öse (bezogen auf D_i, Gutekunst)",
+      "wert": 1.1,
+      "einheit": "x Di"
+    },
+    {
+      "name": "Anteil der Ermüdungsbrüche bei Zugfedern im Haken- oder Ösenübergangsbereich (Egli Federn)",
+      "bereich": [70, 80],
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlener Mindestbiegeradius am Haken bezogen auf Drahtdurchmesser d (Egli Federn)",
+      "wert": 1.5,
+      "einheit": "x d"
+    },
+    {
+      "name": "Empfohlenes Mindest-Wickelverhältnis D/d für dynamisch belastete Zugfedern (Egli Federn)",
+      "bereich": [4, 5],
+      "einheit": "-"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Kaltformen",
+      "Winden",
+      "Federauslegung",
+      "Federmontage"
+    ],
+    "feature": [
+      "Zugfeder",
+      "Federöse",
+      "Schraubenfeder"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch23.html",
+      "stelle": "Kapitel 23.5 Auswahl der Federenden (Ösenformen und Anschlusselemente)",
+      "zitat": "Zur Überleitung der Federkraft dienen die unterschiedliche Ösenformen und Anschlusselemente.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://blog.federnshop.com/oesenformen-zugfedern/",
+      "stelle": "Abschnitt Ösenformen Zugfedern (DIN EN 13906-2:2013, L_h-Bereiche und Beanspruchungsempfehlung)",
+      "zitat": "Zugfedern sollten nur statisch beansprucht werden. Ist eine höhere Beanspruchung geplant, sollte man auf angebogene Ösen verzichten und eingerollte bzw. eingeschraubte Endstücke einsetzen.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Kapitel 1.4.3.2 Berechnung von Zugfedern und Tabelle 1.7 (S. 17–18)",
+      "zitat": "Für dynamische Beanspruchungen können keine allgemeingültigen Dauerfestigkeitswerte angegeben werden, da an den Biegestellen der Ösen zusätzliche Spannungen auftreten können, die zum Teil über die zulässigen Spannungen hinausgehen können.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.eglifedern.ch/blog/zugfeder-funktion-auslegung-kauf",
+      "stelle": "Abschnitte Wie lange halten Zugfedern? / Welche Hakentypen und Endbauformen sind möglich? / Wie wird eine Zugfeder ausgelegt?",
+      "zitat": "Der kritische Ort für Ermüdungsbrüche ist bei Zugfedern nicht der Federkörper selbst, sondern der Hakenbereich. Dort überlagern sich Biege- und Torsionsspannungen mit Kerbspannungen durch den Richtungswechsel des Drahtes.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://roymech.org/Useful_Tables/Springs/Springs_helical.html",
+      "stelle": "Abschnitt Helical Extension Springs (Endgestaltung und lokale Spannungskonzentration)",
+      "zitat": "An important design consideration for helical extensions springs is the shape of the ends which transfers the load to the the spring body. These must be designed to transfer the load with minimum local stress concentration values caused by sharp bends.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Durch das Aufbiegen des Federdrahtes aus der Schraubenlinie in die Ösenebene ändert sich die Beanspruchungsart vom reinen Torsionsschub im zylindrischen Körper hin zu einer kombinierten Biege- und Torsionsspannung am Übergangsbogen, verschärft durch die Krümmungskerbe und den plastischen Umformvorgang beim Aufstellen der Öse. Jede Außermittigkeit der Lasteinleitung erzeugt zusätzliche Biegemomente am Ösenansatz, während eingerollte oder eingeschraubte Endstücke sowie konisch verjüngte Endwindungen den Kraftfluss sanfter in den Federkörper einleiten und die kritischen Biegespannungs- und Kerbspitzen deutlich reduzieren; außerdem verhindert die eng anliegende Wicklung kaltgeformter Zugfedern ein Kugelstrahlen der Innenoberfläche zur Dauerfestigkeitssteigerung.",
+  "ausnahmen": "Für ruhende oder quasistatische Lasten (unter ca. 10^4 Lastspielen) genügen standardmäßig angebogene Ösenformen wie die 1/1 deutsche Öse, sofern die zulässigen Biegespannungen im Haken und die Schubspannungen im Körper eingehalten sind. Bei hoher dynamischer Beanspruchung versagen klassische angebogene Ösen deutlich vor dem Federkörper, sodass eingerollte Haken bzw. Gewindebolzen, eingeschraubte Gewindestopfen bzw. Schraublaschen oder alternativ eine Druckfederkonstruktion (z. B. mit Zugstangen/Bügel) vorzuziehen sind.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_oesenformen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_schubspannung_vorspannung_korrekturfaktor"
+    }
+  ]
+}

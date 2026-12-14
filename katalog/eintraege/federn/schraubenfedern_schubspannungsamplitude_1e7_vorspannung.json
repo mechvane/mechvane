@@ -1,0 +1,149 @@
+{
+  "id": "schraubenfedern_schubspannungsamplitude_1e7_vorspannung",
+  "aussage": "Bei kaltgeformten zylindrischen Schraubenfedern aus Federstahl liegt die Grenzlastspielzahl für den Nachweis der Dauerfestigkeit bei N = 10^7 Lastspielen (bei warmgeformten Federn N = 2·10^6, Wöhler-Auswertung mit 90 % Überlebenswahrscheinlichkeit nach Gutekunst / DIN EN 13906-1 und Sekona). Die wirksame Schubspannungsamplitude τ_a = (τ_k2 - τ_k1) / 2 bzw. die in der DIN-EN-13906-1-Auslegung verwendete korrigierte Hubspannung τ_kh = τ_k2 - τ_k1 = 2 · τ_a (mit dem Bergsträsser-/Wahl-Korrekturfaktor k für den Federinnendurchmesser) darf bei N = 10^7 die zulässige Dauerhubfestigkeit τ_kH nicht überschreiten. In der US-Auslegung nach Zimmerli (RoyMech) gelten für Federstahldrähte unter 10 mm Durchmesser unabhängig von Stahlsorte und Zugfestigkeit folgende Richtwerte: Torsionswechselfestigkeit S'_se = 310 MPa (ungestrahlt) bzw. 465 MPa (kugelgestrahlt); im Zimmerli-Schwellversuch beträgt die ertragbare Schubspannungsamplitude S'_sa = 241 MPa (bei Mittelspannung S'_sm = 379 MPa) für ungestrahlte bzw. S'_sa = 398 MPa (bei S'_sm = 534 MPa) für kugelgestrahlte Federn. In der europäischen Normauslegung (DIN EN 13906-1, Gutekunst, Sekona, MITCalc) hängen τ_kH und τ_a zusätzlich von Drahtwerkstoff, Drahtdurchmesser (Zugfestigkeit R_m) und Kugelstrahlen ab (Kugelstrahlen steigert τ_kH laut Sekona um etwa 30 %). Die Vorspannung F_1 der Feder legt die Unterspannung τ_k1 (τ_kU) fest und erhöht die Mittelspannung τ_m = (τ_k2 + τ_k1) / 2: Nach dem Goodman-Kriterium (σ_m/σ_b + σ_a/σ_w = 1/n bzw. analog für Schub im DIN-EN-13906-1-Goodman-Diagramm) sinkt die noch ertragbare Schubspannungsamplitude τ_a bzw. Hubspannung τ_kh mit steigender Vorspannung bzw. Unterspannung τ_k1 stetig bis auf null an der zulässigen Oberspannung τ_kO ab. Zugleich erlaubt Federstahldraht C (EN 10270-1) wegen höherer Zugfestigkeit höhere Unterspannungen τ_kU, während ölschlussvergüteter Ventilfederdraht (EN 10270-2) bei moderater Vorspannung höhere Dauerhubfestigkeiten τ_kH erreicht (Sekona).",
+  "werte": [
+    {
+      "name": "Grenzlastspielzahl Dauerfestigkeit kaltgeformter Schraubenfedern aus Stahl (Gutekunst, Sekona, MITCalc)",
+      "wert": "10^7",
+      "einheit": "Lastwechsel"
+    },
+    {
+      "name": "Überlebenswahrscheinlichkeit der Wöhler-Linien im Goodman-Diagramm (Gutekunst)",
+      "wert": 90,
+      "einheit": "%"
+    },
+    {
+      "name": "Torsionswechselfestigkeit S'_se Federstahldraht < 10 mm ungestrahlt (Zimmerli / RoyMech)",
+      "wert": 310,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Torsionswechselfestigkeit S'_se Federstahldraht < 10 mm kugelgestrahlt (Zimmerli / RoyMech)",
+      "wert": 465,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Ertragbare Schubspannungsamplitude S'_sa bei Mittelspannung S'_sm = 379 MPa, ungestrahlt < 10 mm (Zimmerli / RoyMech)",
+      "wert": 241,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugehörige Mittelspannung S'_sm im Zimmerli-Versuch, ungestrahlt < 10 mm (RoyMech)",
+      "wert": 379,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Ertragbare Schubspannungsamplitude S'_sa bei Mittelspannung S'_sm = 534 MPa, kugelgestrahlt < 10 mm (Zimmerli / RoyMech)",
+      "wert": 398,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Zugehörige Mittelspannung S'_sm im Zimmerli-Versuch, kugelgestrahlt < 10 mm (RoyMech)",
+      "wert": 534,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Steigerung der Dauerhubfestigkeit durch Kugelstrahlen gegenüber ungestrahlten Federn (Sekona)",
+      "wert": 30,
+      "einheit": "%"
+    },
+    {
+      "name": "Formel korrigierte Hubspannung τ_kh aus Oberspannung und Vorspannungs-Unterspannung (Gutekunst)",
+      "wert": "τ_kh = τ_k2 - τ_k1 = 2 · τ_a <= τ_kHzul",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel lineare Goodman-Abhängigkeit von der Mittelspannung (Vorspannungseinfluss)",
+      "wert": "τ_a / τ_W + τ_m / τ_B = 1 / n",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "Ventilfederdraht"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Kaltformen",
+      "Kugelstrahlen",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Schraubenfeder",
+      "Druckfeder",
+      "Dauerfestigkeit",
+      "Schubspannungsamplitude",
+      "Vorspannung",
+      "Goodman-Diagramm"
+    ],
+    "groesse": [
+      "d < 10 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://roymech.org/Useful_Tables/Springs/Springs_fatigue.html",
+      "stelle": "Abschnitt Fatigue Notes – Zimmerli endurance limits (unpeened / peened springs, d < 10 mm)",
+      "zitat": "S'sa = 241 MPa for unpeened springs and 398 MPa for peened springs",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.sekona.de/produkte/druckfedern/",
+      "stelle": "Abschnitte Zulässige Schubspannungen für schwingend belastete Druckfedern sowie Oberfläche und Oberflächenschutz",
+      "zitat": "Die Dauerhubfestigkeit τkH wird als die größte Hubspannung bezeichnet, die unendlich oft von einer Feder ohne Bruch und ohne unzulässige Verformung ertragen werden kann. Die Dauerhubfestigkeit erhalten wir als asymptotischen Wert der Wöhlerkurve bei gegen unendlich wachsender Lastspielzahl. In der Praxis wird eine endliche Grenzlastspielzahl der Wöhlerkurve angenommen, die bei Stahl 107 Lastspiele beträgt.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://blog.federnshop.com/beanspruchung-druckfedern/",
+      "stelle": "Abschnitt Dynamische Beanspruchung (N >= 10^7, τ_k1, τ_k2, τ_kh < τ_khzul, Kugelstrahlen)",
+      "zitat": "N ≥ 107 für kaltgeformte Federn",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://blog.federnshop.com/goodman-diagramm/",
+      "stelle": "Abschnitt Das Dauerfestigkeitsschaubild von Goodman (90 % Überlebenswahrscheinlichkeit, 10^7 Lastwechsel)",
+      "zitat": "Das abgebildete Goodman-Diagramm stellt den möglichen Dauerfestigkeitsbereich des Federwerkstoffes zwischen der Oberspannung ƬkO und der Unterspannung ƬkU für eine Lastspielzahl von 107 Lastwechseln dar.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn 1x1, Kap. 1.4.2.2 Festigkeitsnachweis (S. 14–15)",
+      "zitat": "Halten die Spannungen diesem Vergleich stand, ist die Feder dauerfest bei einer Grenzlastspielzahl von 107.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Goodman_relation",
+      "stelle": "Abschnitt Goodman relation (Abnahme der ertragbaren Spannungsamplitude mit steigender Mittelspannung)",
+      "zitat": "The general trend given by the Goodman relation is one of decreasing fatigue life with increasing mean stress for a given level of alternating stress.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/springs/help/en/springs.htm",
+      "stelle": "Kapitel 17.2 Desired service life (10^7 working cycles) und 17.8 Fatigue strength (Goodman's fatigue diagram)",
+      "zitat": "Determination of the maximum fatigue strength of the spring is based on the ultimate fatigue strength of the chosen material and the given course of loading of the spring using a Goodman's fatigue diagram.",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Schraubenfedern werden im Betrieb einseitig schwellend (nur Druck oder nur Zug) belastet und fast immer mit einer Vorspannkraft F_1 eingebaut, damit die Federführung erhalten bleibt und die Windungen nicht schlagartig abheben. Eine höhere Vorspannung verschiebt den Arbeitspunkt zu größerer Unterspannung τ_k1 und Mittelspannung τ_m; dadurch schrumpft der Abstand zur werkstoff- und festigkeitsabhängigen zulässigen Oberspannung τ_kO bzw. der statischen Torsionsfestigkeit im Goodman-Schaubild, sodass nur noch eine entsprechend kleinere Schubspannungsamplitude τ_a = τ_kh / 2 dauerfest ertragen werden kann. Kugelstrahlen erzeugt Druckeigenspannungen in der hochbeanspruchten Drahtoberfläche und hemmt so die Rissinitiierung am Federinnendurchmesser.",
+  "ausnahmen": "Für Drahtdurchmesser > 10 mm bzw. > 5 mm sinkt die Dauerhubfestigkeit größen- und zugfestigkeitsabhängig ab (Sekona, RoyMech); zudem hängen die konkreten Werkstoffgrenzen in der DIN EN 13906-1 (Bilder 12–22, z. B. EN 10270-1 SH/DH vs. EN 10270-2 Ventilfederdraht vs. EN 10270-3 nichtrostend) von Drahtsorte und Drahtdurchmesser ab (die Einzelkurven der Norm sind nicht frei textuell veröffentlicht). Bei Zugfedern mit angebogenen Ösen gilt das Dauerfestigkeitsschaubild des Federkörpers nicht direkt, da die Ösenübergänge durch Biege- und Kerbspannungen früher versagen. Korrosion, Reibung an Führungsdorn/-hülse, Eigenschwingungen sowie erhöhte Temperaturen (Relaxation) heben die ausgewiesene Dauerfestigkeit bei N = 10^7 auf.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_dauerfestigkeit_schubspannung_goodman"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_spannungskorrekturfaktor_bergstraesser_wahl"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_drahtsorte"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "tellerfedern_kugelstrahlen_dauerfestigkeit_wirkung",
+  "aussage": "Bei dynamisch (schwingend) beanspruchten Tellerfedern erhöht fachgerechtes Kugelstrahlen die zulässige Hubspannung gegenüber den für nicht kugelgestrahlte Tellerfedern geltenden Dauer- und Zeitfestigkeitsschaubildern nach DIN 2092 (heute DIN EN 16983) um etwa 20 % (HEXAGON FED4-Berechnungsdokumentation; für Federn allgemein nennt MITcalc eine Erhöhung der Dauerfestigkeitsgrenze um etwa 15 bis 25 %). Hersteller wie Mubea und Christian Bauer nutzen das Kugelstrahlen (bei Mubea Standardprozess in den Gruppen 1, 2 und 3) zur signifikanten Erhöhung der Lebensdauer hochbeanspruchter Tellerfedern. Die Wirkung beruht darauf, dass durch den Beschuss mit runden Strahlmitteln (Stahlkugeln oder gerundetes Drahtkorn) eine plastische Verformung und Kaltverfestigung der oberflächennahen Randschicht erzeugt wird, die dort Druckeigenspannungen aufbaut und zugleich Oberflächenkerben (Riefen, Kratzer) glättet. Da Ermüdungs- bzw. Schwingungsbrüche bei Tellerfedern an den Zugspannungsmaxima der Federunterseite (Querschnittsstelle II am unteren Innenrand oder Stelle III am unteren Außenrand) entstehen, überlagern sich die eingebrachten Druckeigenspannungen den betrieblichen Zugspannungen, senken die wirksamen Zugspannungen an der Oberfläche ab und verzögern Rissbildung sowie Rissfortschritt.",
+  "werte": [
+    {
+      "name": "Steigerung der zulässigen Hubspannung von Tellerfedern durch Kugelstrahlen gegenüber DIN 2092 (HEXAGON FED4)",
+      "wert": 20,
+      "einheit": "%"
+    },
+    {
+      "name": "Steigerung der Dauerfestigkeitsgrenze von Federn durch Kugelstrahlen allgemein (MITcalc)",
+      "bereich": [15, 25],
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "51CrV4",
+      "50CrV4",
+      "C67S",
+      "Ck 67"
+    ],
+    "verfahren": [
+      "Kugelstrahlen",
+      "Oberflächenverfestigung"
+    ],
+    "feature": [
+      "Tellerfeder",
+      "Tellerfedersäule",
+      "Dauerfestigkeit"
+    ],
+    "groesse": [
+      "Gruppe 1, 2 und 3 nach DIN EN 16983"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.hexagon.de/info139/index_d.htm",
+      "stelle": "Infobrief Nr. 139 (Mai/Juni 2013), Abschnitt FED4: Goodman-Diagramme",
+      "zitat": "Die Dauer- und Zeitfestigkeitsschaubilder nach DIN 2092 sind für nicht-kugelgestrahlte Tellerfedern. Da sich durch Kugelstrahlen die zulässige Hubspannung um ca. 20% erhöht, werden die Goodman-Diagramme entsprechend angepasst.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.christianbauer.com/fileadmin/user_upload/Downloads/Katalog_D_2TheoriePraxis.pdf",
+      "stelle": "Christian Bauer Tellerfedern-Handbuch (Theorie und Praxis), Abschnitt 2.8.4 Kugelstrahlen, S. 2-21",
+      "zitat": "2.8.4 Kugelstrahlen [...] in der Randzone des Werkstücks Druckeigen- [...] höchsten Zugspannungen, die für die Lebensdauer",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://tellerfedern-mubea.de/wp-content/uploads/2023/05/Mubea-Tellerfedern-Handbuch_2023_DE.pdf",
+      "stelle": "Mubea Tellerfedern Handbuch 2023, Abschnitt 5.1.7 Kugelstrahlen (Gruppe 1, 2, 3), S. 51",
+      "zitat": "5.1.7 KUGELSTRAHLEN (GRUPPE 1,2,3) [...] wirtschaftliches Verfahren zum Aufbringen [...] signifikanten Verbesserung der Lebensdauer",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/springs/help/en/springs.htm",
+      "stelle": "Section 1.26 Surface treatment of the spring, Note 3 (Belleville springs)",
+      "zitat": "Shot peening of the spring increases the fatigue limit by approx. 15 to 25%.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://blog.federnshop.com/kugelstrahlen-metallfedern/",
+      "stelle": "Gutekunst Federn Wissen, Abschnitt Kugelstrahlen von Metallfedern",
+      "zitat": "Die Dauerfestigkeit lässt sich steigern, indem in den Randschichten des Federwerkstoffs Druckspannungen erzeugt, die dünnen Randschichten kaltverfestigt und die Oberflächen geglättet werden.",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Schwingungsermüdung beginnt nahezu immer an der Bauteiloberfläche dort, wo die größten zyklischen Zugspannungen wirken. Bei Tellerfedern liegen diese Zugspannungsmaxima an der Tellerunterseite (Stelle II oder III). Durch Kugelstrahlen eingebrachte Druckeigenspannungen wirken als innere Vorspannung gegen diese äußeren Zugspannungen, reduzieren die resultierende Zugspannungsamplitude an der Oberfläche und schließen bzw. hemmen Mikrorisse.",
+  "ausnahmen": "Wichtige Einschränkungen: (1) Bei statisch belasteten Tellerfedern ist vom Kugelstrahlen abzuraten (Christian Bauer; MITcalc Note 3), da oberflächennahe Spannungsspitzen zu erhöhtem Setzen (Relaxation) bzw. Festigkeitsabfall unter Druckbelastung führen. (2) Tellerfedern, die bereits ohne Kugelstrahlen dauerfest ausgelegt sind, erfahren nach Christian Bauer keine Eigenschaftsverbesserung. (3) Durch das Kugelstrahlen ändern sich Oberflächenrauheit und Eigenspannungszustand, sodass Rauheitswerte (Mubea Tabelle 3.1) und Standard-Schwingfestigkeitsschaubilder der DIN EN 16983 / DIN 2092 nicht ohne Korrektur für kugelgestrahlte Tellerfedern gelten; bei hochbelasteten Federn müssen Strahlparameter (Kornform, Strahldauer, Abwurfgeschwindigkeit) präzise abgestimmt werden, da Überstrahlen oder gebrochenes scharfkantiges Strahlkorn die Dauerfestigkeit unter den ungestrahlten Ausgangswert senken (Gutekunst).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "tellerfedern_kennlinie_stapelung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "tellerfedern_fuehrungsspiel_bolzen_huelse"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubendruckfedern_kalt_warmgeformt_festigkeitsnachweis"
+    }
+  ]
+}

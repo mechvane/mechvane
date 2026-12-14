@@ -1,0 +1,48 @@
+{
+  "id": "gleitlager_auslegung",
+  "titel": "Gleitlager: Schmierfilm, Einbau, Spiel, Buchsen und Axiallagerung",
+  "bereich": "gleitlager",
+  "angelegt": "2026-12-14",
+  "herkunft": "vorschlag",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Wie berechnet man die Übergangsdrehzahl vom Mischreibungs- in den hydrodynamischen Betrieb eines Radialgleitlagers über die Sommerfeldzahl und die zulässige Mindestschmierfilmhöhe?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f2",
+      "frage": "Welche Mindestschmierfilmhöhe h_min (in µm) ist beim hydrodynamischen Radialgleitlager in Abhängigkeit von Zapfen- und Lagerrauheit einzuhalten?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f3",
+      "frage": "Welche Wandstärken, Einpressübermaße und Gehäuse-Mindestwandstärken gelten für eingepresste Gleitlagerbuchsen aus Sinterbronze, Verbundwerkstoffen und Vollkunststoff?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f4",
+      "frage": "Wie werden Schmiernuten und Schmiertaschen in Fett- und Öl-geschmierten Gleitlagern angeordnet (Lage außerhalb der Hauptlastzone, Querschnitt, Abstand zum Lagerrand)?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Welche zulässigen Flächenpressungen und pv-Werte gelten für axiale Anlaufscheiben und Bundbuchsen aus Bronze und Verbundgleitwerkstoffen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": [
+    "achsen_wellen_zapfen"
+  ]
+}

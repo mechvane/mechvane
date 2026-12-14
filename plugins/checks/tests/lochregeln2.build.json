@@ -1,0 +1,9 @@
+{
+ "comment": "Block with a deep counterbored hole (cbore Ø3 × 35 mm would warn without the cbore skip, bore Ø2.5 × 3 mm), a plain deep Ø3 × 35 mm hole (cnc_alu warns), and a deep hole with text depth \"30 mm\" (Ø2.5 mm, ratio 12.0 > 10, cnc_alu warns)",
+ "commands": [
+  {"command": "solid.box", "params": {"length": 80, "width": 40, "height": 45, "corner": [-40, -20, 0], "name": "Block"}},
+  {"command": "solid.hole", "params": {"position": [-20, 0, 45], "diameter": 2.5, "depth": 38, "type": "counterbore", "cb_diameter": 3.0, "cb_depth": 35, "name": "DeepCbore"}},
+  {"command": "solid.hole", "params": {"position": [0, 0, 45], "diameter": 3, "depth": 35, "name": "DeepPlain"}},
+  {"command": "solid.hole", "params": {"position": [20, 0, 45], "diameter": 2.5, "depth": "30 mm", "name": "TextDepth"}}
+ ]
+}

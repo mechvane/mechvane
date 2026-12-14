@@ -19,7 +19,8 @@ _TOL = 1e-6
 _FACE_ID = re.compile(r"^F(\d+)(?::(.*))?$")
 _POINT_IN_TEXT = re.compile(
     r"\[\s*(-?\d+(?:\.\d+)?)(?:\s*mm)?\s*,\s*(-?\d+(?:\.\d+)?)(?:\s*mm)?\s*,\s*(-?\d+(?:\.\d+)?)(?:\s*mm)?\s*\]")
-_FITS = re.compile(r"(?:largest (?:size|radius) that fits is|maximum radius along this edge is)\s*(-?\d+(?:\.\d+)?)\s*mm")
+# "...it builds at a radius of 20.06 mm" is how SolidCraft 0.60 names the largest radius of a fillet that breaks through a wall
+_FITS = re.compile(r"(?:largest (?:size|radius) that fits is|maximum radius along this edge is|it builds at a radius of)\s*(-?\d+(?:\.\d+)?)\s*mm")
 _BLENDS = {"solid.fillet": ("Fillet", "radius"), "solid.chamfer": ("Chamfer", "distance")}
 
 

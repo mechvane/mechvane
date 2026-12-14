@@ -1,0 +1,138 @@
+{
+  "id": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_drahtsorte",
+  "aussage": "Bei statisch oder quasistatisch belasteten zylindrischen Schraubenfedern aus patentiert gezogenem, unlegiertem Federstahldraht nach EN 10270-1 (früher DIN 17223) wird die zulässige Torsionsschubspannung τ_zul nicht als fester Tabellenwert, sondern als Bruchteil der durchmesser- und sortenabhängigen Mindestzugfestigkeit R_m angesetzt: Gutekunst nennt für Schraubendruckfedern im Betrieb τ_zul = 0,5 · R_m und bei Belastung bis auf Blocklänge τ_czul = 0,56 · R_m sowie für Schraubenzugfedern τ_zul = 0,45 · R_m (mit Empfehlung, im Betrieb gegen Relaxation nur 80 % des maximalen Federwegs s_n auszunutzen); PYT Parts gibt für Druckfedern nach DIN EN 13906-1 als statischen Richtwert etwa 50 % von R_m bei Blocklänge (mit unkorrigierter Nennspannung τ) an. Die Abhängigkeit von der Drahtsorte wirkt über R_m: EN 10270-1 unterscheidet nach Beanspruchungsart (S = statisch bzw. selten dynamisch, D = dynamisch) und Festigkeitsklasse (L = niedrig, M = mittel, H = hoch) die fünf Sorten SL (ehemals DIN Klasse A), SM (ehemals Klasse B), SH (ehemals Klasse C), DM und DH (ehemals Klasse D). Bei gleichem Drahtdurchmesser steigt R_m – und damit proportional auch τ_zul – von SL über SM/DM auf SH/DH deutlich an (z. B. nach Metalle Schmidt bei 0,95 < d ≤ 1,00 mm: SL 1720–1970 MPa, SM/DM 1980–2220 MPa, SH/DH 2230–2470 MPa; im praktischen Federbau werden meist SH und DH eingesetzt).",
+  "werte": [
+    {
+      "name": "Faktor zulässige Torsionsschubspannung Druckfeder im Betrieb τ_zul / R_m (Gutekunst)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor zulässige Torsionsschubspannung Druckfeder auf Block τ_czul / R_m (Gutekunst)",
+      "wert": 0.56,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert zulässige Schubspannung Druckfeder statisch bei Blocklänge (% von R_m, PYT Parts)",
+      "wert": 50,
+      "einheit": "%"
+    },
+    {
+      "name": "Faktor zulässige Torsionsschubspannung Zugfeder statisch τ_zul / R_m (Gutekunst)",
+      "wert": 0.45,
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene maximale Federweg-Ausnutzung bei Zugfedern gegen Relaxation (% von s_n, Gutekunst)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Zugfestigkeitsbereich R_m EN 10270-1 Sorte SL (ehem. Klasse A) bei 0,95 < d ≤ 1,00 mm",
+      "bereich": [1720, 1970],
+      "einheit": "MPa (= N/mm²)"
+    },
+    {
+      "name": "Zugfestigkeitsbereich R_m EN 10270-1 Sorten SM / DM (ehem. Klasse B) bei 0,95 < d ≤ 1,00 mm",
+      "bereich": [1980, 2220],
+      "einheit": "MPa (= N/mm²)"
+    },
+    {
+      "name": "Zugfestigkeitsbereich R_m EN 10270-1 Sorten SH / DH (ehem. Klasse C/D) bei 0,95 < d ≤ 1,00 mm",
+      "bereich": [2230, 2470],
+      "einheit": "MPa (= N/mm²)"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "EN 10270-1",
+      "SL",
+      "SM",
+      "SH",
+      "DM",
+      "DH"
+    ],
+    "verfahren": [
+      "Kaltumformen",
+      "Patentieren",
+      "Federauslegung"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Zugfeder",
+      "Schraubenfeder",
+      "Torsionsschubspannung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "SL",
+      "SM",
+      "SH",
+      "DM",
+      "DH"
+    ]
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://blog.federnshop.com/zugfestigkeit-federwerkstoffe/",
+      "stelle": "Gutekunst Federn Blog – Zugfestigkeit Federwerkstoffe (zulässige Schubspannung nach Federntyp)",
+      "zitat": "Dabei beträgt die zulässige Schubspannung je nach Federntyp: Druckfedern » Ʈzul = 0,5 · Rm » bzw. bei Belastung auf Block Ʈczul=0,56 · Rm Zugfedern » Ʈzul = 0,45 · Rm",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://blog.federnshop.com/schubspannung-berechnen/",
+      "stelle": "Gutekunst Federn Blog – Schubspannung bei Druck- und Zugfedern berechnen (Zulässige Spannung Druckfeder & Zugfeder)",
+      "zitat": "Die vorhandene maximale Spannung tn beim größten Federweg sn wird der zulässigen Spannung gleichgesetzt. Um jedoch Relaxation zu vermeiden, sollte in der Praxis nur 80 % dieses Federweges ausgenutzt werden.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.3.1 Patentiert gezogener Federstahldraht nach EN 10270-1 (S. 6–7) & Druckfedern (S. 15)",
+      "zitat": "Je nach geforderter Beanspruchung erfolgt die Einteilung in die fünf Drahtsorten SL, SM, SH, DM und DH. Soweit Federn statischen oder gelegentlich dynamischen Beanspruchungen ausgesetzt sind, wird eine Drahtsorte für statische Beanspruchung (S) verwendet.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://pytparts.de/blog/druckfeder-berechnen",
+      "stelle": "PYT Parts – Druckfeder berechnen nach DIN EN 13906-1, Abschnitt Wie hoch darf die Spannung sein?",
+      "zitat": "Bei statischer oder selten wechselnder Belastung gilt als Richtwert für kaltgeformte Federn eine zulässige Spannung von etwa 50 % der Mindestzugfestigkeit des Drahts, gerechnet bei Blocklänge. Für die statische Prüfung genügt nach DIN EN 13906-1 die unkorrigierte Spannung τ; den Faktor k braucht man vor allem bei schwingender Belastung.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://pytparts.de/blog/federwerkstoffe-federstahl-edelstahl",
+      "stelle": "PYT Parts – Federwerkstoffe im Überblick, Abschnitt Patentiert gezogener Federstahldraht nach EN 10270-1",
+      "zitat": "Der mit Abstand verbreitetste Federwerkstoff ist patentiert gezogener, unlegierter Federstahldraht. Er erhält seine Festigkeit durch das Kaltziehen und wird nach dem Winden nur noch angelassen.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.metalleschmidt.de/de/draht/hartgezogener-federstahldraht/",
+      "stelle": "Metalle Schmidt – Hartgezogener Federstahldraht EN 10270-1 (Tabellen Anwendung, ähnliche Güten und Zugfestigkeit Rm für SL, SM, DM, SH, DH)",
+      "zitat": "Zug,- Druck- oder Torsionsfedern, die im Wesentlichen einer geringen statischen Belastung ausgesetzt sind.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.durofer.ch/produkte/draht/federdraht",
+      "stelle": "Durofer – Federdraht (Patentieren, Kaltziehen und Zuordnung SL/SM/SH/DM/DH zu DIN-Sorten A–D)",
+      "zitat": "Dadurch erreicht man ein fein perlitisches Gefüge. Anschliessend wird der Drahtquerschnitt durch Kaltziehen auf das gewünschte Mass reduziert. Die Querschnittverminderung beträgt bis über 80%.",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Weil Hersteller für kaltgeformte Federdrähte in der Regel keine Proportionalitätsgrenze R_p garantieren, knüpfen die Federnormen und Auslegungsrichtlinien die zulässige Torsionsschubspannung direkt an die Mindestzugfestigkeit R_m (Streckgrenzenverhältnis bei Federstählen üblicherweise > 85 %). Da beim Kaltziehen dünnerer Drähte und in höheren Drahtsorten (SH/DH gegenüber SM/SL) eine höhere Festigkeit eingestellt wird, steigt die zulässige Schubspannung τ_zul mit der gewählten Drahtsorte an und sinkt mit zunehmendem Drahtdurchmesser d ab.",
+  "ausnahmen": "Abweichungen und Abgrenzungen zwischen den Quellen: (1) PYT Parts nennt für statisch belastete Druckfedern vereinfacht ca. 50 % von R_m bezogen auf die Blocklänge (unkorrigierte Nennspannung τ nach DIN EN 13906-1), während Gutekunst zwischen τ_zul = 0,5 · R_m im Betrieb und τ_czul = 0,56 · R_m bei Belastung auf Blocklänge unterscheidet (und bei Zugfedern τ_zul = 0,45 · R_m ansetzt, da dort zusätzlich Biege- und Torsionsspannungen an den Ösen sowie Eigenspannungen auftreten). (2) Bei SM und DM sowie bei SH und DH nennt Metalle Schmidt identische statische Zugfestigkeitsspannen R_m (die D-Sorten erfüllen zusätzlich strengere Reinheits- und Biege-/Schwinganforderungen für dynamischen Betrieb, z. B. P/S ≤ 0,020/0,025 % statt 0,035 %). (3) Für häufiger dynamisch beanspruchte Druckfedern reichen die statischen Faktoren nicht aus; maßgebend ist dann die korrigierte Spannung τ_k = k · τ gegen das Goodman-Dauerfestigkeitsschaubild. (4) Schenkelfedern (Drehfedern) werden nicht auf Torsion, sondern auf Biegung beansprucht (σ_zul = 0,7 · R_m). (5) Oberhalb von etwa 80 °C nimmt bei EN 10270-1 die Relaxation deutlich zu.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federdraht_mindestzugfestigkeit_drahtdurchmesser_naeherungsformel"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_dauerfestigkeit_schubspannung_goodman"
+    }
+  ]
+}

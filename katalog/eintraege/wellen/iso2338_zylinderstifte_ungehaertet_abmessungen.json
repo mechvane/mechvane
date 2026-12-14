@@ -1,0 +1,171 @@
+{
+  "id": "iso2338_zylinderstifte_ungehaertet_abmessungen",
+  "aussage": "Ungehärtete Zylinderstifte nach DIN EN ISO 2338 (Nachfolger der zurückgezogenen DIN 7; Werkstoff ungehärteter Stahl bzw. Automatenstahl mit Härte 125 bis 245 HV oder austenitischer nichtrostender Stahl, gängig in Form A mit Durchmessertoleranz m6 für Presssitze und Form B mit h8 sowie Form C mit u8) decken nach Norm den Gesamtdurchmesserbereich d = 0,6 bis 50 mm ab (handelsüblich nach Reyher d = 0,8 bis 30 mm, nach MAKE AG gängige Lagerreihe d = 1 bis 20 mm mit Nennlängen l = 4 bis 90 mm). Wichtige Abweichung zur alten DIN 7: Nach ISO 2338 wird die Nennlänge l einschließlich der Kuppen/Fasen gemessen (früher nach DIN 7 ohne Kuppen) und die maximale Fasenhöhe c_max fällt nach ISO größer aus (z. B. bei d = 6 mm: c_max = 1,2 mm statt 0,9 mm nach DIN 7). Die verfügbaren Nennlängen l sind je Nenndurchmesser d gestaffelt (alle Maße d / c_max ISO / Nennlängenbereich l in mm nach MAKE AG bzw. Fuller/Reyher): d = 0,6 (c ≈ 0,12); d = 0,8 (c_max 0,16); d = 1 (0,2 / l = 4–10); d = 1,2 (0,25 / l = 4–12); d = 1,5 (0,3 / l = 4–16); d = 2 (0,35 / l = 6–20); d = 2,5 (0,4 / l = 6–24); d = 3 (0,5 / l = 8–30); d = 4 (0,63 / l = 8–40); d = 5 (0,8 / l = 10–50); d = 6 (1,2 / l = 12–60); d = 8 (1,6 / l = 14–80); d = 10 (2 / l = 18–90); d = 12 (2,5 / l = 22–90); d = 16 (3 / l = 26–90); d = 20 (3,5 / l = 35–90); d = 25 (4); d = 30 (5); d = 40 (6,3); d = 50 (8). Übliche Längensprünge betragen 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90 mm (bei größeren Durchmessern laut Norm auch darüber).",
+  "werte": [
+    {
+      "name": "Gesamter Nenndurchmesserbereich d nach DIN EN ISO 2338",
+      "bereich": [0.6, 50],
+      "einheit": "mm"
+    },
+    {
+      "name": "Gängiger Handels-Nenndurchmesserbereich d (Reyher)",
+      "bereich": [0.8, 30],
+      "einheit": "mm"
+    },
+    {
+      "name": "Gängiger Lager-Nenndurchmesserbereich d (MAKE AG)",
+      "bereich": [1, 20],
+      "einheit": "mm"
+    },
+    {
+      "name": "Gängiger Nennlängenbereich l inkl. Kuppen für d = 1..20 mm (MAKE AG)",
+      "bereich": [4, 90],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Endfase/Kuppenhöhe c_max über d = 0,6..50 mm nach ISO 2338",
+      "bereich": [0.12, 8],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindesthärte ungehärteter Stahlstifte nach ISO 2338 (125 + 120 HV, MAKE AG)",
+      "wert": 125,
+      "einheit": "HV"
+    },
+    {
+      "name": "d = 2 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [6, 20],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 3 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [8, 30],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 4 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [8, 40],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 5 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [10, 50],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 6 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [12, 60],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 8 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [14, 80],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 10 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [18, 90],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 12 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [22, 90],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 16 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [26, 90],
+      "einheit": "mm"
+    },
+    {
+      "name": "d = 20 mm: gängiger Nennlängenbereich l (MAKE AG)",
+      "bereich": [35, 90],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Automatenstahl",
+      "Stahl",
+      "Edelstahl",
+      "A1",
+      "A4"
+    ],
+    "verfahren": [
+      "Schleifen",
+      "Drehen",
+      "Einpressen",
+      "Montage"
+    ],
+    "feature": [
+      "Zylinderstift",
+      "Stiftverbindung",
+      "Passstift",
+      "Bohrung"
+    ],
+    "groesse": [
+      "0,6 mm",
+      "0,8 mm",
+      "1 mm",
+      "1,2 mm",
+      "1,5 mm",
+      "2 mm",
+      "2,5 mm",
+      "3 mm",
+      "4 mm",
+      "5 mm",
+      "6 mm",
+      "8 mm",
+      "10 mm",
+      "12 mm",
+      "16 mm",
+      "20 mm",
+      "25 mm",
+      "30 mm",
+      "40 mm",
+      "50 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.make-ag.ch/images/Produkte/PDF/DE/Make_DIN_EN_ISO_2338.pdf",
+      "stelle": "MAKE AG Datenblatt DIN EN ISO 2338 Zylinderstifte (Matrix d = 1..20 mm, c, Länge l = 4..90 mm, Härte 125 +120 HV)",
+      "zitat": "DIN EN ISO 2338 Zylinderstifte",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Reyher Technische Informationen, S. TI-10 (Normenumstellung DIN 7 -> ISO 2338) und S. 116 (Maße für Stifte ISO 2338, d = 0,8..30 mm)",
+      "zitat": "Länge I neu nach ISO inkl. Kuppen (bisher nach DIN exkl. Kuppen)",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://fullerfasteners.com/tech/iso-2338-specifications-parallel-pins/",
+      "stelle": "ISO 2338 Specifications – Parallel pins (Diameters 0.6..50 mm, Tolerances m6/h8, Chamfer c)",
+      "zitat": "Parallel pins of unhardened steel and austenitic stainless steel",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/iso_2338",
+      "stelle": "ISO 2338 Standard Dimensions overview",
+      "zitat": "This norm DIN EN ISO 2338 specifies the characteristics of parallel pins of unhardened steel and austenitic stainless steel, with nominal diameters \"d\" from 0,6 mm to 50 mm inclusive.",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Ungehärtete Zylinderstifte nach DIN EN ISO 2338 dienen zum präzisen Positionieren und Fixieren von Bauteilen (häufig mit Toleranzfeld m6 in einer H7-Bohrung für Presssitz bzw. h8 für leicht lösbare Führungen). Die auf den Durchmesser abgestimmte Längenstaffelung stellt sicher, dass das Verhältnis von Einschublänge zu Stiftdurchmesser technisch sinnvoll bleibt und sich Stifte nicht bei zu großer Schlankheit beim Einpressen verbiegen; beidseitige Fasen/Kuppen c erleichtern das Einführen in die Passbohrung.",
+  "ausnahmen": "Abgrenzung und Unterschiede zwischen Quellen: (1) DIN EN ISO 2338 gilt ausschließlich für ungehärtete Zylinderstifte; durchgehärtete Zylinderstifte regelt DIN EN ISO 8734 (ehemals DIN 6325). (2) Bei Ersatz alter DIN-7-Zeichnungen durch ISO 2338 ist die geänderte Längenmessung (inklusive vs. exklusive Kuppen) und die größere ISO-Endfase c_max zu beachten (nach Reyher S. 116 z. B. d = 10 mm: c_max ISO = 2 mm vs. DIN = 1,5 mm). (3) Reyher nennt für alte DIN-7-Stifte noch Zwischendurchmesser 13 und 14 mm (c_max ISO als '-' markiert); schrauben-lexikon.de führt unter 'ISO 2338' teilweise noch alte DIN-7-Fasenwerte an. (4) MAKE AG listet das gängige Lagersortiment bis d = 20 mm und l = 90 mm (und nennt als Werkstoff '100 Cr6 oder ähnlich' mit '125 +120 HV (ungehärtet)', während bei anderen Händlern Automatenstahl oder A1/A4 üblich ist); laut Norm reicht die Reihe bis d = 50 mm.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2340_bolzen_ohne_kopf_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2341_bolzen_mit_kopf_abmessungen"
+    }
+  ]
+}

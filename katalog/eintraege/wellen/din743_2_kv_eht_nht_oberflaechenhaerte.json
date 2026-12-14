@@ -1,0 +1,132 @@
+{
+  "id": "din743_2_kv_eht_nht_oberflaechenhaerte",
+  "aussage": "Damit die Richtwerte des Einflussfaktors der Oberflächenverfestigung K_V nach DIN 743-2 (bzw. Tabelle 2.3.8 der FKM-Richtlinie, vgl. wellen_oberflaechenverfestigung_kv_din743) angewendet werden dürfen, müssen randschichtverfestigte Stahlwellen je Verfahren definierte Mindesthärtetiefen (Einhärtetiefe Eht / CHD bis zur Grenzhärte 550 HV 1 bzw. Nitrierhärtetiefe Nht / NHD bis zur Grenzhärte Kernhärte + 50 HV) und Oberflächenhärten einhalten: (1) Nitrieren: Nitrierhärtetiefe Nht 0,1 bis 0,2 mm laut DIN-743-2-Auszug der MF Sarajevo (abweichend 0,1 bis 0,4 mm laut FKM-Richtlinie Tab. 2.3.8 / winLIFE-Handbuch) bei einer Oberflächenhärte von 700 bis 1000 HV 10; (2) Einsatzhärten: Einsatzhärtetiefe Eht 0,2 bis 0,8 mm bei einer Oberflächenhärte von 670 bis 750 HV (bzw. 670 bis 750 HV 10 nach FKM / winLIFE); (3) Karbonitrieren: Härtetiefe 0,2 bis 0,4 mm bei einer mittleren bzw. Mindest-Oberflächenhärte von 670 HV (670 HV 10 nach FKM / winLIFE); (4) Induktiv- und Flammhärten (thermische Verfahren): Einhärtetiefe 0,9 bis 1,5 mm bei einer Oberflächenhärte von 51 bis 64 HRC. Die Tabellenrichtwerte gelten nur für Wellendurchmesser bis 40 mm (für d > 40 mm ist ohne Versuchsnachweis K_V = 1 zu setzen), und liegen keine eigenen Bauteilversuche vor, sind stets die kleineren (konservativen) K_V-Werte anzusetzen.",
+  "werte": [
+    {
+      "name": "Nitrierhärtetiefe Nht für Richtwerte K_V (Nitrieren, DIN-743-2-Auszug MF Sarajevo)",
+      "bereich": [0.1, 0.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Nitrierhärtetiefe Nht für Richtwerte K_V (Nitrieren, FKM-Richtlinie Tab. 2.3.8 / winLIFE)",
+      "bereich": [0.1, 0.4],
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenhärte für Richtwerte K_V (Nitrieren)",
+      "bereich": [700, 1000],
+      "einheit": "HV10"
+    },
+    {
+      "name": "Einsatzhärtetiefe Eht für Richtwerte K_V (Einsatzhärten)",
+      "bereich": [0.2, 0.8],
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenhärte für Richtwerte K_V (Einsatzhärten)",
+      "bereich": [670, 750],
+      "einheit": "HV10"
+    },
+    {
+      "name": "Härtetiefe für Richtwerte K_V (Karbonitrieren)",
+      "bereich": [0.2, 0.4],
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenhärte (Mittel- bzw. Mindestwert) für Richtwerte K_V (Karbonitrieren)",
+      "wert": 670,
+      "einheit": "HV10"
+    },
+    {
+      "name": "Einhärtetiefe für Richtwerte K_V (Induktiv- und Flammhärten)",
+      "bereich": [0.9, 1.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenhärte für Richtwerte K_V (Induktiv- und Flammhärten)",
+      "bereich": [51, 64],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Grenzhärte zur Bestimmung der Einsatzhärtetiefe CHD / Eht (Leitfaden Härten)",
+      "wert": 550,
+      "einheit": "HV1"
+    },
+    {
+      "name": "Härtezuschlag auf die Kernhärte zur Bestimmung der Nitrierhärtetiefe NHD / Nht (Leitfaden Härten)",
+      "wert": 50,
+      "einheit": "HV"
+    },
+    {
+      "name": "Maximaler Wellendurchmesser für Tabellen-Richtwerte K_V ohne Versuchsnachweis (darüber K_V = 1)",
+      "wert": 40,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Einsatzstahl",
+      "Nitrierstahl",
+      "Vergütungsstahl"
+    ],
+    "verfahren": [
+      "Nitrieren",
+      "Einsatzhärten",
+      "Karbonitrieren",
+      "Induktivhärten",
+      "Flammhärten"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Wellenabsatz",
+      "Oberflächenverfestigung"
+    ],
+    "groesse": [
+      "7..40 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://cdn-cms.f-static.com/uploads/257431/normal_59e49a99a1f1d.pdf",
+      "stelle": "MF Sarajevo Übungsskript Osnove proračuna nosivosti, Tabela 2.9 & Tabela 2.10 (S. 18–19, nach DIN 743-2)",
+      "zitat": "Tabela 2.9: Vrijednosti faktora ojačanja površinskog sloja za hemijsko-termičke postupke",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://stz-verkehr.de/files/ftp/winlife/manual/en/winLIFE_FKM_QUICKCHECK.pdf",
+      "stelle": "Kapitel 3.4.7 Marginalised layer factor (S. 63, Table 2.3.8 taken from FKM-guideline)",
+      "zitat": "Hardening depth 0.2 ….0.8 mm",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.swissmem.ch/fileadmin/user_upload/ZMIS_Microsite/PDF/Haerterei_Gerster_AG/Leitfaden_Haerten.pdf",
+      "stelle": "Leitfaden Härten (Härterei Gerster AG / Swissmem), Definitionen CHD (Eht) und NHD (Nht)",
+      "zitat": "CHD Einsatzhärtungs-Härtetiefe. (case-hardening hardness depth) alt: Eht Senkrechter Abstand von der Oberfläche bis zu der Stelle, die eine",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Kap. 3.3 Einflussfaktor der Oberflächenverfestigung (Folie 44)",
+      "zitat": "Liegen keine Versuchsergebnisse vor, so sind die kleineren Werte zu verwenden.",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Nur wenn die verfestigte Randschicht sowohl eine ausreichende Härtetiefe (Eht bzw. Nht) als auch die verfahrenstypische Oberflächenhärte erreicht, bilden sich die tragenden Druckeigenspannungen und die höhere Randschichtfestigkeit voll aus, auf denen die Tabellenwerte von K_V beruhen. Bei zu geringer Einhärtetiefe oder zu niedriger Oberflächenhärte können Risse bereits bei niedrigeren Lasten an der Oberfläche oder direkt unterhalb der harten Randschicht im Übergang zum weicheren Kernwerkstoff entstehen.",
+  "ausnahmen": "Abweichung zwischen den Quellen bei der Nitrierhärtetiefe: Der Auszug nach DIN 743-2 im Skript der MF Sarajevo nennt 0,1 bis 0,2 mm, während die eng verwandte Tabelle 2.3.8 der FKM-Richtlinie (winLIFE-Handbuch) 0,1 bis 0,4 mm angibt. Bei Wellendurchmessern d > 40 mm darf ohne experimentellen Bauteilnachweis kein K_V > 1 angesetzt werden (K_V = 1); dasselbe gilt, wenn eine Nachbearbeitung (z. B. tiefes Schleifen) die verfestigte Randschicht unter die geforderte Mindesthärtetiefe abträgt oder Zugeigenspannungen erzeugt.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellen_oberflaechenverfestigung_kv_din743"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_dauerfestigkeitsnachweis_din743"
+    }
+  ]
+}

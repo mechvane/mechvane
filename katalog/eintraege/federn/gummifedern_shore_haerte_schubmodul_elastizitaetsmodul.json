@@ -1,0 +1,177 @@
+{
+  "id": "gummifedern_shore_haerte_schubmodul_elastizitaetsmodul",
+  "aussage": "Für die Auslegung von Gummifedern sind die Werkstoffhärte nach Shore A (typischer Auslegungsbereich 30 bis 90 Shore A, gängige Serien-Härtestufen weich/mittel/hart ca. 45, 60 und 70 Shore A bei Toleranz ± 5 Shore A), der Schubmodul G (in N/mm² bzw. MPa) und der Elastizitätsmodul E bzw. rechnerische Druck-Elastizitätsmodul E_r (in N/mm²) maßgeblich. Der Schubmodul G ist die wichtigste formunabhängige Werkstoffgröße der Gummifederberechnung; er steigt mit der Shore-A-Härte an und liegt bei technischen Elastomeren in der Größenordnung von ca. 0,66 bis 2,07 N/mm² für 50 bis 70 Shore A (50 ± 5 Shore A: 0,66–0,90 N/mm²; 60 ± 5 Shore A: 0,90–1,38 N/mm²; 65 Shore A: ca. 1,0 ± 0,2 N/mm²; 70 ± 5 Shore A: 1,38–2,07 N/mm²). Für ungebundene bzw. zugbeanspruchte Elastomere gilt näherungsweise E = 3 · G, was nach der Gent-Beziehung je nach Härte (30 bis 90 Shore A) einem freien Elastizitätsmodul E von ca. 1,14 bis 20,84 N/mm² entspricht (30 Shore A: 1,142 N/mm²; 50 Shore A: 2,456 N/mm²; 60 Shore A: 3,605 N/mm²; 80 Shore A: 9,351 N/mm²; 90 Shore A: 20,844 N/mm²). Bei an Metallplatten anvulkanisierten (gebundenen) Gummifedern unter Druck gilt E = 3 · G jedoch nicht mehr, da die verhinderte Querdehnung den wirksamen Druck-Elastizitätsmodul E_r über den Formfaktor K (bzw. S = A_gebunden / A_frei) stark anhebt.",
+  "werte": [
+    {
+      "name": "Auslegungsbereich Shore-A-Härte von Gummielementen (Schweizer-FN)",
+      "bereich": [30, 90],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Übliche Härtestufen Metallgummi-Federelemente weich bis hart (MEGI)",
+      "bereich": [45, 70],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Übliche Härte-Fertigungstoleranz ± Shore A (MEGI / AASHTO)",
+      "wert": 5,
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Schubmodul G Bereich 50 bis 70 Shore A (Diode / AASHTO)",
+      "bereich": [0.66, 2.07],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 50 ± 5 Shore A (Diode / AASHTO)",
+      "bereich": [0.66, 0.9],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 60 ± 5 Shore A (Diode / AASHTO)",
+      "bereich": [0.9, 1.38],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 65 Shore A Elastomerlager (SPEBA, ± 0,2 N/mm²)",
+      "wert": 1.0,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 70 ± 5 Shore A (Diode / AASHTO)",
+      "bereich": [1.38, 2.07],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E ungebunden Bereich 30 bis 90 Shore A nach Gent (Wikipedia)",
+      "bereich": [1.142, 20.844],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E ungebunden bei 30 Shore A nach Gent (Wikipedia)",
+      "wert": 1.142,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E ungebunden bei 50 Shore A nach Gent (Wikipedia)",
+      "wert": 2.456,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E ungebunden bei 60 Shore A nach Gent (Wikipedia)",
+      "wert": 3.605,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E ungebunden bei 80 Shore A nach Gent (Wikipedia)",
+      "wert": 9.351,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul E ungebunden bei 90 Shore A nach Gent (Wikipedia)",
+      "wert": 20.844,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige statische Schubspannung Gummifedern (Schweizer-FN / STS)",
+      "bereich": [0.2, 0.5],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige statische Druckspannung bei 40 Shore A (Schweizer-FN)",
+      "bereich": [0.4, 0.5],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige statische Druckspannung bei 50–60 Shore A (Schweizer-FN)",
+      "bereich": [0.8, 1.0],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige statische Druckspannung bei 70 Shore A (Schweizer-FN)",
+      "bereich": [1.0, 1.5],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Verhältnis dynamische zu statische Federsteifigkeit bei Schwingungsdämpfern (STS)",
+      "bereich": [1.2, 1.9],
+      "einheit": ""
+    },
+    {
+      "name": "Formel ungebundener Elastizitätsmodul E aus Schubmodul G (Schweizer-FN)",
+      "wert": "3 · G",
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Elastomer",
+      "Naturkautschuk (NR)",
+      "Chloropren-Kautschuk (CR)",
+      "Nitril-Kautschuk (NBR)"
+    ],
+    "verfahren": [
+      "Vulkanisieren",
+      "Federauslegung",
+      "Schwingungsisolierung"
+    ],
+    "feature": [
+      "Gummifeder",
+      "Gummi-Metall-Element",
+      "Elastomerlager",
+      "Schubmodul",
+      "Shore-Härte"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/lagerung/lagerdaten/lagerdaten.php",
+      "stelle": "Schweizer-FN – Lagerdaten / Lagerkennwerte von Gummielementen (Abschnitte Schubmodul, Elastizitätsmodul, Zulässige Spannungen)",
+      "zitat": "Die wichtigste Größe zur rechnerischen Bestimmung von Gummifedern ist der Schubmodul G [1]. Er ist nicht von der Konstruktionsform abhängig, sondern nur vom Werkstoff Gummi.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.sts-schwingungstechnik.de/konstruktionsaspekte/",
+      "stelle": "STS Schwingungstechnik – Konstruktionsaspekte (Schubmodul, Druckmodul mit Formfaktor S, dynamische Steifigkeit, Dauerbeanspruchung)",
+      "zitat": "Da sich der Schubmodul außerdem nicht nennenswert in Abhängigkeit von Belastung und Form ändert, wählt man heute allgemein diese Belastungsart von Gummifedern, falls große Federung verlangt wird.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://diode.sa/shore-a-hardness-rubber-gaskets-pads/",
+      "stelle": "Diode Trading EST – Shore A Hardness of Rubber, Abschnitt Hardness for Bridge and Structural Bearing Pads (Schubmodul-Tabelle AASHTO / EN 1337-3)",
+      "zitat": "Hardness correlates only loosely with shear modulus, so many specifications now state the shear modulus directly and treat hardness as a quality check.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Shore_durometer",
+      "stelle": "Wikipedia – Shore durometer, Abschnitt ASTM D2240 hardness and elastic modulus (Gent's relation und Tabelle Shore A zu Young's modulus)",
+      "zitat": "Using linear elastic indentation hardness, a relation between the ASTM D2240 hardness and the Young's modulus for elastomers has been derived by Gent.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.roth-ing.de/de/med/62662e30-0bc2-11f0-b619-fdb2816a7eef/b4530970-15ee-11e7-789d-da6dd8e01f7b/0/Megi_Katalog_2010.pdf",
+      "stelle": "MEGI Metallgummi Produktinformation, S. 69–70 (Härteabstufungen 45/60/70 Shore A und Toleranzen ±5 Shore A / ±20 % Federrate)",
+      "zitat": "MEGI-Elemente werden im allgemeinen in drei Härteabstufungen (weich, mittel, hart) geliefert. Diese Stufen liegen tendenziell im Bereich der Härten 45, 60, 70 Shore A (Abweichungen sind im Einzelfall möglich).",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://speba.de/images/downloads/SPEBA_Gesamtprospekt.pdf",
+      "stelle": "SPEBA Gesamtprospekt Elastomerlager, S. 9/01-23 und 1/02-33 (65° Shore-A, Schubmodul G = 1,0 N/mm² ± 0,2 N/mm²)",
+      "zitat": "Taktschiebelager werden aus einer Elastomermischung von 65° Shore-A gefertigt, die ölbeständig ist.",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Elastomere sind nahezu inkompressibel (Querkontraktionszahl ν ≈ 0,5) und zeigen ein stark nichtlineares, viskoelastisches Verhalten. Während die Shore-A-Härte in der Praxis als schneller Prüf- und Bestellkennwert dient (Eindringwiderstand eines Prüfstifts), geht direkt in die Schubfedersteifigkeit der Schubmodul G ein, weil er bei üblichen Beanspruchungen nahezu unabhängig von Belastung und Bauteilgeometrie konstant bleibt. Im Gegensatz dazu verformt sich eine an Metallplatten gebundene Gummifeder unter Druck nur durch seitliches Ausbauchen der freien Flächen; je größer der Formfaktor (gebundene zu freie Fläche), desto höher steigt der wirksame rechnerische Elastizitätsmodul E_r weit über den theoretischen Wert E = 3 · G hinaus.",
+  "ausnahmen": "Die Umrechnung von Shore A auf Schubmodul G und Elastizitätsmodul E (z. B. Gent-Formel: 40 Shore A -> E ≈ 1,690 N/mm², 70 Shore A -> E ≈ 5,520 N/mm²; für S < 40 weicht die Gent-Formel von Messwerten ab) liefert nur Anhaltswerte für die Vorauslegung, weil unterschiedliche Elastomermischungen (NR, CR, NBR, EPDM, Füllstoffgehalt) bei gleicher Shore-Härte verschiedene Moduln aufweisen; daher schreiben Normen wie EN 1337-3 bzw. Hersteller wie MEGI direkt den Schubmodul bzw. die Federkennlinie (Federrate-Toleranz ± 20 %) vorrangig vor. Bei hochfrequenten Schwingungen steigt die dynamische Steifigkeit gegenüber der statischen um den Faktor 1,2 bis 1,9 (STS), bei tiefen Temperaturen versteift Gummi zusätzlich. Dauernde statische Zugbeanspruchung ist wegen Riss- und Ablösegefahr zu vermeiden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    }
+  ]
+}

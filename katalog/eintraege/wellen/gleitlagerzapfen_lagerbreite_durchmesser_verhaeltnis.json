@@ -1,0 +1,103 @@
+{
+  "id": "gleitlagerzapfen_lagerbreite_durchmesser_verhaeltnis",
+  "aussage": "Bei radialen Gleitlagerzapfen wird das Verhältnis von Lagerbreite B (bzw. b oder L) zum Zapfendurchmesser d (bzw. D) als relative Lagerbreite bzw. Breiten-Durchmesser-Verhältnis B/d (B/D, L/D) angegeben und im Allgemeinen im Bereich B/D = 0,3 bis 1,0 gewählt (in Ausnahmefällen bis B/D = 1,5; Auslegungsbereich bei MITcalc 0,25 bis 1,5, typisches Entwurfsbeispiel B/D ≈ 0,75). Nach MITcalc erreicht das Lager die höchste Tragfähigkeit bei B/D ≈ 0,4; kleinere Verhältnisse (schmale Lager, z. B. B/d = 0,4 bis 0,5) werden vor allem bei Druckschmierung, höheren Öldurchflüssen zur Wärmeabfuhr und zur Verringerung von Randüberlastung bzw. Kantentragen infolge Wellendurchbiegung eingesetzt (TU Dresden wählt B/d = 0,5 gegen Kantentragen; Texas A&M nennt für das Kurzlagermodell L/D <= 0,50 und betont, dass moderne Hochleistungs-Gleitlager selten L/D > 1 überschreiten). Größere Verhältnisse (Langlager) erhöhen zwar die projizierte Fläche, reagieren aber empfindlich auf Wellendurchbiegung und Schiefstellung. Abweichend von der modernen hydrodynamischen Praxis (B/D <= 1,0) nennt RoyMech für ölgeschmierte Gleitlager pauschal ein Verhältnis L/D > 2 als wünschenswert (entspricht der analytischen Langlager-Grenze L/D > 2 bei Texas A&M, etwa für Schiffswellenlager).",
+  "werte": [
+    {
+      "name": "Übliches Breiten-Durchmesser-Verhältnis B/d bei Gleitlagerzapfen (MITcalc)",
+      "bereich": [0.3, 1.0],
+      "einheit": ""
+    },
+    {
+      "name": "Erweiterter Berechnungsbereich B/D einschließlich Ausnahmefällen (MITcalc)",
+      "bereich": [0.25, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Breiten-Durchmesser-Verhältnis höchster Tragfähigkeit laut MITcalc",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert schmales Gleitlager gegen Kantentragen bzw. Kurzlagergrenze (TU Dresden / TAMU)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Typischer Ausgangswert B/D im Entwurfsbeispiel (MITcalc)",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Langlager-Modellgrenze bzw. abweichende ältere Empfehlung L/D (TAMU / RoyMech)",
+      "wert": 2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Bronze",
+      "Weißmetall",
+      "Sinterbronze",
+      "Verbundgleitlager",
+      "Keramik"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Gleitlagerzapfen",
+      "Gleitlager",
+      "Lagerstelle",
+      "Welle"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "Kap. 2.7 Lagerhreitenverhältnis, relative Lagerbreite sowie B/D-Bereich (0,25–1,5) und Beispiel 1 (B/D ~ 0,75)",
+      "zitat": "Die Tragfähigkeit von Langlagern (außer Gelenklagern (sphere plain bearing)) wird durch Randüberlastung (Wellendurchbiegung) reduziert. Das Lager hat die höchste Tragfähigkeit bei B/D~0,4 Daher wird im Allgemeinen B/D=0,3-1,0 gewählt (ausnahmsweise B/D=1,5) Kleinere Werte werden bei Druckschmierung gewählt, wo ein höherer Öldurchfluss keine Rolle spielt.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://tu-dresden.de/ing/maschinenwesen/imd/bm/ressourcen/dateien/forschung/2018_schlussbericht_GeLager_Kurzfassung.pdf?lang=de",
+      "stelle": "TU Dresden IMD, Schlussbericht IGF 18382 BR (GeLager), S. 6 (Maßnahmen gegen Kantentragen)",
+      "zitat": "Weiterhin wird ein kleines Breiten-Durchmesser-Verhältnis (B/d-Verhältnis) des Gleitlagers von B/d = 0,5 konzipiert, um dem Kantentragen entgegenzuwirken.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://rotorlab.tamu.edu/me626/Notes_pdf/Notes04%20Static%20Load%20JBs%2010.pdf",
+      "stelle": "Texas A&M University ME626 Lecture Notes 04 – Static Load Performance of Journal Bearings (Long vs. Short Bearing Model)",
+      "zitat": "The long bearing model gives accurate results for journal bearings with slenderness ratios (L/D) > 2. Most modern bearings in high performance turbomachinery applications have a small L/D ratio, rarely exceeding one.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://roymech.org/Useful_Tables/Drive/Bearings.html",
+      "stelle": "RoyMech – Bearings Übersichtstabelle, Zeile Plain Lubricated (Notes)",
+      "zitat": "Bearing will always wear at start up and stopping when oil film lubrication (hydrodynamic lubrication) is not working. Length to Dia. ratio greater than 2 desirable.",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Je breiter ein Radialgleitlager gegenüber dem Zapfendurchmesser ausgeführt wird, desto weniger Schmierstoff fließt seitlich aus dem Schmierspalt ab, was den hydrodynamischen Druckaufbau grundsätzlich begünstigt; gleichzeitig wächst jedoch der axiale Hebelarm über die Lagerbreite, sodass bereits geringe Wellendurchbiegungen oder Fluchtungsfehler zu ausgeprägtem Kantentragen mit lokaler Mischreibung und Fressgefahr führen und zudem weniger Öl zur Kühlung durch das Lager strömt. Deshalb beschränkt die moderne Gleitlagerkonstruktion B/d üblicherweise auf 0,3 bis 1,0 (oft 0,4 bis 0,8).",
+  "ausnahmen": "Abweichung zwischen den Quellen: Während MITcalc für allgemeine Radialgleitlager B/D = 0,3 bis 1,0 (ausnahmsweise 1,5) und Texas A&M für moderne Hochleistungslager selten über 1,0 (Kurzlagermodell L/D <= 0,50) angeben, empfiehlt RoyMech pauschal L/D > 2. Sehr breite Lager (B/d > 1,0 bis 2) kommen vor allem bei steifen, langsam laufenden Wellen oder selbsteinstellenden Gelenk-/Sphärischen Lagern (Ausnahme bei MITcalc ausdrücklich genannt) sowie Schiffswellenlagern in Betracht, erfordern sonst aber ballige Zapfen, nachgiebige Einbettung oder präzise Ausrichtung.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_mischreibung_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_werkstoffe_pv_grenzwert_einheit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    }
+  ]
+}

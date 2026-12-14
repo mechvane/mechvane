@@ -1,0 +1,250 @@
+{
+  "id": "achshalter_din15058_abmessungen",
+  "aussage": "Achshalter nach DIN 15058 (Achshalter für Hebezeuge, sechs genormte Größenstufen für Achsdurchmesser d2 über 16 mm bis 250 mm) bestehen aus einem rechteckigen Flachstahl- bzw. Edelstahlstreifen der Breite a, Dicke b und Gesamtlänge c1 mit zwei Durchgangsbohrungen (Durchmesser d1 im Schraubenabstand c2) und greifen zur axialen Sicherung formschlüssig in eine radial umlaufend eingestochene Nut des Bolzens bzw. der Achse (Höhe h über Achskante bzw. Eingriffsmaß). Nach den technischen Unterlagen von mbo Oßwald (alle sechs Baugrößen) und Wegertseder (ersten fünf Baugrößen bis 160 mm) gelten folgende Zuordnungen (Nennmaß a × b × c1 | Achsdurchmesser d2 | Schraubenabstand c2 | Lochdurchmesser d1 | Höhe h | Befestigungsschraube DIN 13): 20 × 5 × 60 mm (d2 über 16 bis 25 mm, c2 = 36 mm, d1 = 9 mm, h = 10 mm, M8 / M8×1); 25 × 6 × 80 mm (d2 über 25 bis 40 mm, c2 = 50 mm, d1 = 11 mm, h = 12 mm, M10 / M10×1); 30 × 8 × 100 mm (d2 über 40 bis 63 mm, c2 = 70 mm, d1 = 13 mm, h = 16 mm, M12 / M12×1,5); 40 × 10 × 140 mm (d2 über 63 bis 100 mm, c2 = 100 mm, d1 = 17 mm, h = 20 mm, M16 / M16×1,5); 50 × 12 × 190 mm (d2 über 100 bis 160 mm, c2 = 140 mm, d1 = 21 mm, h = 25 mm, M20 / M20×1,5); 60 × 16 × 250 mm (d2 über 160 bis 250 mm, c2 = 200 mm, d1 = 25 mm, h = 32 mm, M24 / M24×1,5).",
+  "werte": [
+    {
+      "name": "Größe 20×5×60: Achsdurchmesserbereich d2 (über 16 bis 25 mm)",
+      "bereich": [16, 25],
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 20×5×60: Halterbreite a",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 20×5×60: Halterdicke b",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 20×5×60: Gesamtlänge c1",
+      "wert": 60,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 20×5×60: Schraubenabstand c2",
+      "wert": 36,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 20×5×60: Bohrungsdurchmesser d1 (für M8)",
+      "wert": 9,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 25×6×80: Achsdurchmesserbereich d2 (über 25 bis 40 mm)",
+      "bereich": [25, 40],
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 25×6×80: Halterbreite a",
+      "wert": 25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 25×6×80: Halterdicke b",
+      "wert": 6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 25×6×80: Gesamtlänge c1",
+      "wert": 80,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 25×6×80: Schraubenabstand c2",
+      "wert": 50,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 25×6×80: Bohrungsdurchmesser d1 (für M10)",
+      "wert": 11,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 30×8×100: Achsdurchmesserbereich d2 (über 40 bis 63 mm)",
+      "bereich": [40, 63],
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 30×8×100: Halterbreite a",
+      "wert": 30,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 30×8×100: Halterdicke b",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 30×8×100: Gesamtlänge c1",
+      "wert": 100,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 30×8×100: Schraubenabstand c2",
+      "wert": 70,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 30×8×100: Bohrungsdurchmesser d1 (für M12)",
+      "wert": 13,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 40×10×140: Achsdurchmesserbereich d2 (über 63 bis 100 mm)",
+      "bereich": [63, 100],
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 40×10×140: Halterbreite a",
+      "wert": 40,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 40×10×140: Halterdicke b",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 40×10×140: Gesamtlänge c1",
+      "wert": 140,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 40×10×140: Schraubenabstand c2",
+      "wert": 100,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 40×10×140: Bohrungsdurchmesser d1 (für M16)",
+      "wert": 17,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 50×12×190: Achsdurchmesserbereich d2 (über 100 bis 160 mm)",
+      "bereich": [100, 160],
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 50×12×190: Halterbreite a",
+      "wert": 50,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 50×12×190: Halterdicke b",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 50×12×190: Gesamtlänge c1",
+      "wert": 190,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 50×12×190: Schraubenabstand c2",
+      "wert": 140,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 50×12×190: Bohrungsdurchmesser d1 (für M20)",
+      "wert": 21,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 60×16×250: Achsdurchmesserbereich d2 (über 160 bis 250 mm, mbo Oßwald)",
+      "bereich": [160, 250],
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 60×16×250: Halterbreite a",
+      "wert": 60,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 60×16×250: Halterdicke b",
+      "wert": 16,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 60×16×250: Gesamtlänge c1",
+      "wert": 250,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 60×16×250: Schraubenabstand c2",
+      "wert": 200,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 60×16×250: Bohrungsdurchmesser d1 (für M24)",
+      "wert": 25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Größe 60×16×250: Höhe h (mbo Oßwald)",
+      "wert": 32,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "S235JR",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Stanzen",
+      "Fräsen",
+      "Einstechen",
+      "Montage"
+    ],
+    "feature": [
+      "Achshalter",
+      "Achse",
+      "Bolzen",
+      "Ringnut"
+    ],
+    "groesse": [
+      "20x5x60",
+      "25x6x80",
+      "30x8x100",
+      "40x10x140",
+      "50x12x190",
+      "60x16x250"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.wegertseder.com/Download/techdat/DIN-15058-Achshalter-fuer-Hebezeuge.pdf",
+      "stelle": "Technisches Datenblatt DIN 15058 Achshalter für Hebezeuge (Maßtabelle Größen 20×5 bis 50×12)",
+      "zitat": "DIN 15058 Achshalter für Hebezeuge (entspricht keiner anderen Norm)",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/achshalter-din-15058",
+      "stelle": "Produktübersicht Achshalter DIN 15058 (Größenbereich 20×5×60 bis 60×16×250, Maße d1, c1, c2, b)",
+      "zitat": "Der Achshalter ist ein rechteckiger Blechstreifen, der mit zwei Befestigungsschrauben fixiert wird und in eine umlaufende Nut im Bolzen eingreift.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/achshalter-din-15058-60x16x250-stahl-galv-verzinkt-weiss",
+      "stelle": "Produktdatenblatt Achshalter DIN 15058 60×16×250 (Abmessungen a, b, c1, c2, d1, h, Gewinde M24)",
+      "zitat": "1 die Breite der Nut in der Achse richtet sich nach den Betriebsverhältnissen und dem für den Achshalter verwendeten Halbzeug",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Bei großen Achsen und Bolzen (insbesondere in Hebezeugen, Laufrädern und Schwenkverbindungen über ca. 18 mm Durchmesser) bieten Sicherungsringe häufig nicht genug axiale Anlagefläche oder Montierbarkeit; der zweifach verschraubte Achshalter nach DIN 15058 stützt die Achse über den Eingriff in eine eingestochene Ringnut formschlüssig am Gestell ab und lässt sich durch Lösen der beiden Schrauben zerstörungsfrei demontieren. Die sechs Baugrößen staffeln Querschnitt, Schraubenabstand c2 und Lochdurchmesser d1 abgestimmt auf gängige metrische Befestigungsschrauben von M8 bis M24.",
+  "ausnahmen": "Die Abgrenzung zwischen zwei Stufen lautet bei mbo Oßwald „über X bis Y“ (z. B. über 25 bis 40 mm für 25×6×80), während Wegertseder die Bereiche als „16 - 25“, „25 - 40“ usw. ohne die sechste Größe 60×16×250 (160–250 mm) führt. Unterhalb von ca. 18 mm Bolzendurchmesser werden statt Achshaltern üblicherweise Sicherungsringe nach DIN 471 eingesetzt. Die Breite der Nut in der Achse ist je nach verwendetem Halbzeug und Betriebsverhältnissen abzustimmen; falls zusätzlich Verdrehsicherung gefordert ist, wird eine tangentiale statt einer radial umlaufenden Nut gefräst.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenk_axiale_sicherung"
+    }
+  ]
+}

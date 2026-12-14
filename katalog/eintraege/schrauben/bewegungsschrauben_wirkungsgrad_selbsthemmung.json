@@ -1,0 +1,100 @@
+{
+  "id": "bewegungsschrauben_wirkungsgrad_selbsthemmung",
+  "aussage": "Bei einer Bewegungsschraube (Gewindespindel) berechnet sich der Steigungswinkel α (bzw. φ) aus der Gewindesteigung Ph und dem mittleren Flankendurchmesser d2 über tan(α) = Ph / (π · d2) (bei mehrgängigen Gewinden mit Gangzahl n und Teilung P gilt Ph = n · P). Der wirksame Gewindereibungswinkel ρ' (bzw. ρG) berücksichtigt die Keilwirkung des Flankenwinkels β aus dem Gewindereibwert μG über tan(ρG) = μG / cos(βN) (mit tan(βN) = tan(β) · cos(α) bzw. vereinfacht tan(ρ') = μG / cos(β/2); für Flachgewinde β = 0° gilt tan(ρ') = μG, für ISO-Trapezgewinde β = 30° vereinfacht NEFF auf tan(ρ') = 1,07 · μG statt 1 / cos(15°) ≈ 1,035). Ohne Berücksichtigung zusätzlicher Kopf- oder Lagerreibung beträgt der Gewindewirkungsgrad beim Umwandeln einer Dreh- in eine Längsbewegung (Arbeitshub / Last heben) ηA = tan(α) / tan(α + ρ') und beim Umwandeln einer Längs- in eine Drehbewegung (Rückhub / Last senken) ηR = tan(α − ρ') / tan(α). Selbsthemmung liegt vor, wenn der Gewindereibungswinkel mindestens so groß wie der Steigungswinkel ist (ρ' > α bzw. α ≤ ρ'); dann ist ηR ≤ 0 und ηA < 50 %, sodass eine aufliegende Axialkraft die Spindel nicht selbsttätig rückdreht. Ist α > ρ', ist das Gewinde nicht selbsthemmend (z. B. Kugelgewindetriebe mit Wirkungsgrad > 80 % oder steile mehrgängige Trapezgewinde) und erfordert bei hängender Last eine Bremse oder ein Haltemoment. Für den Gesamtwirkungsgrad des Spindelantriebs sind nach NEFF zusätzlich die Lagerwirkungsgrade einzubeziehen: ηges = ηTGT · ηFestlager · ηLoslager (mit ηFestlager = 0,9 bis 0,95 und ηLoslager = 0,95).",
+  "werte": [
+    {
+      "name": "Flankenwinkel Trapezgewinde (β)",
+      "wert": 30,
+      "einheit": "°"
+    },
+    {
+      "name": "Flankenwinkel metrisches Spitzgewinde (β)",
+      "wert": 60,
+      "einheit": "°"
+    },
+    {
+      "name": "Flankenwinkel-Reibfaktor tan(ρ') / μ für ISO-Trapezgewinde (NEFF)",
+      "wert": 1.07,
+      "einheit": ""
+    },
+    {
+      "name": "Typischer Wirkungsgrad Trapezgewinde (Richtwert HS Anhalt)",
+      "wert": 50,
+      "einheit": "%"
+    },
+    {
+      "name": "Mindest-Wirkungsgrad Kugelgewindespindel (Wälzschraubgetriebe, HS Anhalt)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Wirkungsgrad Festlagerung Spindeltrieb ηFestlager (NEFF)",
+      "bereich": [0.9, 0.95],
+      "einheit": ""
+    },
+    {
+      "name": "Wirkungsgrad Loslagerung Spindeltrieb ηLoslager (NEFF)",
+      "wert": 0.95,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Bronze",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Antriebstechnik"
+    ],
+    "feature": [
+      "Bewegungsschraube",
+      "Trapezgewinde",
+      "Gewindespindel"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.pearson.de/media/muster/ext/9783863267094.pdf",
+      "stelle": "Kapitel 8.6 Bewegungsschrauben und Spindeln / 8.6.1 Kinematik der Bewegungsschraube, S. 128–130, Gl. (8.93)–(8.100)",
+      "zitat": "Damit eine Längs- in eine Drehbewegung umgewandelt werden kann, darf keine Selbsthemmung vorliegen, d. h. der Steigungswinkel α muss stets größer als der Reibungswinkel ρG sein.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/bewegungsschrauben/bewegungsschrauben.php",
+      "stelle": "Abschnitte Steigungswinkel, Gewindereibwinkel und Wirkungsgrad",
+      "zitat": "Der Wirkungsgrad einer Schraubenverbindung berechnet sich aus der Arbeit der Schraube bei einer Umdrehung, zur der Arbeit mit der die Schraube um eine Umdrehung mit dem Gabelschlüssel aufgebracht werden muss.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.neff-gewindetriebe.de/servicecenter/knowledge/trapezgewindetriebe-berechnungsgrundlagen",
+      "stelle": "Abschnitte Erforderliches Antriebsmoment und Antriebsleistung sowie Drehmoment infolge einer Axiallast",
+      "zitat": "Trapezgewinde, deren Steigungswinkel α größer ist als der Reibungswinkel ρ', gelten als nicht selbsthemmend. Das bedeutet, dass eine aufliegende Axiallast ein resultierendes Drehmoment an der Spindel erzeugt.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/05_ME_Schraubenverbindungen_Stud.pdf",
+      "stelle": "Kapitel 5.4 Mechanisches Wirkprinzip von Schraubenverbindungen, Folien 19 und 23–26",
+      "zitat": "Für Bewegungsschrauben bedeutet Reibungsarbeit Verlust.",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "begruendung": "Das Gewinde wirkt kinematisch wie eine um den Flankendurchmesser d2 gewickelte schiefe Ebene mit Neigungswinkel α. Beim Heben verschiebt die Umfangskraft Fu = Fax · tan(α + ρ') die Last gegen Steigung und Flankenreibung, während der Nutzarbeit je Umdrehung Fax · Ph ein Arbeitsaufwand 2 · π · (d2/2) · Fu gegenübersteht, woraus ηA = tan(α) / tan(α + ρ') folgt. Beim Rückhub kehrt sich die Reibungskraft um, sodass die Last genau dann von selbst abläuft (ηR > 0), wenn der Steigungswinkel α größer ist als der aus dem Reibwert μG und dem Flankenwinkel resultierende Reibungswinkel ρ'.",
+  "ausnahmen": "Selbsthemmung im Ruhezustand (berechnet mit dem kleineren Bewegungsreibwert μG bzw. Vorsicht bei kleinstmöglichem Reibwert) kann durch Stöße, Erschütterungen oder Vibrationen im Betrieb aufgehoben werden, weil dabei der Haftreibungswert auf Gleitreibung oder kurzzeitig nahe null abfällt; sicherheitsrelevante Hubeinrichtungen benötigen daher trotz rechnerischer Selbsthemmung eine mechanische Bremse oder Verriegelung. Bei den Formelzeichen weichen die Quellen ab: Pearson nutzt α (Steigungswinkel) und ρG, Schweizer-FN φ und ρ', NEFF α und ρ'; für den Flankenwinkelfaktor rechnet NEFF vereinfacht 1,07 · μ statt μ / cos(βN). Für den Rückhubwirkungsgrad ηR nennt NEFF überschlägig auch η' ≈ 0,7 · η.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din103_trapezgewinde_steigung_flankendurchmesser"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bewegungsschrauben_zulaessige_flaechenpressung"
+    }
+  ]
+}

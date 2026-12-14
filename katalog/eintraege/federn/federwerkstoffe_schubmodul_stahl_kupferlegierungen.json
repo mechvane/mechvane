@@ -1,0 +1,146 @@
+{
+  "id": "federwerkstoffe_schubmodul_stahl_kupferlegierungen",
+  "aussage": "Für die Berechnung der Federrate und Schubspannung bei Raumtemperatur (20 °C) gelten je nach Werkstoffgruppe und Herstellerquelle folgende Richtwerte für den Schubmodul G (Gleitmodul) in N/mm² (= MPa): (1) Patentiert gezogener unlegierter Federstahldraht nach EN 10270-1: 81 500 N/mm² (Gutekunst, Hennlich für SH/DH; Hopp für Sorte SM) bis 82 500 N/mm² (Hopp für Sorten SH/DH). (2) Ölschlussvergüteter Ventilfederdraht nach EN 10270-2 (z. B. VDC/VDCrV/VDSiCr, 67SiCr5, 54SiCr6): 79 000 N/mm² (Hennlich) über 79 500 N/mm² (Hopp, federshop.eu) bis 81 500 N/mm² (Gutekunst 1x1); warmgewalzter Vergütungsstahl EN 10089 (z. B. 51CrV4) und Kaltband EN 10132: 78 000 bis 78 500 N/mm². (3) Nichtrostende Federstähle nach EN 10270-3 bzw. EN 10088-3: 1.4310 (X10CrNi18-8 / X12CrNi18-8) 70 000 N/mm² (Gutekunst, federshop.eu), 71 700 N/mm² (Hennlich) bzw. 73 000 N/mm² (Hopp); 1.4568 (X7CrNiAl17-7) 73 000 N/mm² (Gutekunst, federshop.eu), 77 000 N/mm² (Hennlich) bzw. 78 000 N/mm² (Hopp); 1.4401 (X5CrNiMo17-12-2) 68 000 bis 70 000 N/mm²; 1.4571 (X6CrNiMoTi17-12-2) 68 000 bis 69 000 N/mm². (4) Federdrähte aus Kupferlegierungen (unmagnetisch, korrosionsbeständig, elektrisch leitfähig, nach EN 12166 bzw. EN 1654): Federbronze CuSn6 (2.1020) 39 000 bis 42 000 N/mm² (Gutekunst 1x1: 42 000; Hennlich: 41 500; federshop.eu: 39 000); Messingdraht CuZn36 (EN 12166) 39 000 N/mm² (Gutekunst 1x1) bzw. CuZn37 (2.0321) 35 000 N/mm² (federshop.eu); Neusilber CuNi18Zn20 45 000 N/mm² (Gutekunst 1x1); Kupfer-Beryllium CuBe2 (2.1247) 47 000 N/mm² (Gutekunst 1x1) bis 49 000 N/mm² (federshop.eu); Kupfer-Kobalt-Beryllium CuCo2Be 48 000 N/mm² (Gutekunst 1x1).",
+  "werte": [
+    {
+      "name": "Schubmodul G bei 20 °C – Federstahldraht EN 10270-1 (SM, SH, DH)",
+      "bereich": [81500, 82500],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Ölschlussvergüteter Federstahldraht EN 10270-2 (VDC/VDSiCr)",
+      "bereich": [79000, 81500],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Ventilfederdraht EN 10270-2 (Hopp, federshop.eu)",
+      "wert": 79500,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Warmgewalzter Federstahl EN 10089 / Kaltband EN 10132",
+      "bereich": [78000, 78500],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Rostfreier Federstahl 1.4310 (EN 10270-3)",
+      "bereich": [70000, 73000],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Rostfreier Federstahl 1.4310 (Hennlich)",
+      "wert": 71700,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Rostfreier Federstahl 1.4568 (EN 10270-3)",
+      "bereich": [73000, 78000],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Rostfreier Federstahl 1.4568 (Hennlich)",
+      "wert": 77000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Rostfreier Federstahl 1.4401 / 1.4571 (EN 10270-3)",
+      "bereich": [68000, 69000],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Federbronze CuSn6 (2.1020, EN 12166 / EN 1654)",
+      "bereich": [41500, 42000],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Messingfederdraht CuZn36 (EN 12166, Gutekunst 1x1)",
+      "wert": 39000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Neusilber CuNi18Zn20 (EN 12166, Gutekunst 1x1)",
+      "wert": 45000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Kupfer-Beryllium CuBe2 (EN 12166, Gutekunst 1x1)",
+      "wert": 47000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Schubmodul G bei 20 °C – Kupfer-Kobalt-Beryllium CuCo2Be (EN 12166, Gutekunst 1x1)",
+      "wert": 48000,
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "EN 10270-1",
+      "EN 10270-2",
+      "EN 10270-3",
+      "1.4310",
+      "1.4568",
+      "1.4401",
+      "1.4571",
+      "CuSn6",
+      "CuZn36",
+      "CuZn37",
+      "CuBe2",
+      "CuCo2Be",
+      "CuNi18Zn20"
+    ],
+    "verfahren": [
+      "Kaltumformen",
+      "Federauslegung"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Zugfeder",
+      "Drehstabfeder",
+      "Schubmodul"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Tabelle 1.1: Elastizitäts- und Gleitmoduln verschiedener Werkstoffe (S. 6)",
+      "zitat": "Diese Werkstoffkenngrößen drücken das Verhältnis zwischen Spannung und Dehnung aus und sollten einen möglichst hohen Wert aufweisen (siehe Tabelle 1.1)",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.hopp-federn.de/_Resources/Persistent/f0660e3066e311f18ad9891b3d23fab656b9d8f0/HOPP_Federwerkstoffe_fu%CC%88r_runde_Federstahldraehte.pdf",
+      "stelle": "HOPP Federn – Federwerkstoffe für runde Federstahldrähte (E-Modul, G-Modul in N/mm² für EN 10270-1/2/3)",
+      "zitat": "Federwerkstoffe für runde Federstahldrähte [...] für hohe dynamische Beanspruchung",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.hennlich.at/fileadmin/user_upload/HAT/Produktkategorien/Federn_Maschinenelemente/Federn/Federnkatalog.pdf",
+      "stelle": "Hennlich Federnkatalog – Werkstofftabelle für kaltgeformte Federn (G-Modul N/mm² für Federstähle und CuSn6)",
+      "zitat": "Druck- und Zugfedern aus Qualitätsfederstahl werden aus dem Werkstoff 1.1200 = EN 10270-1 SH/DH (DIN 2076 C/D) gefertigt. Federn aus Edelstahl rostfrei aus dem Werkstoff 1.4310 = EN 10270-3.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://federshop.eu/werkstoffe",
+      "stelle": "Federshop.eu – Spring materials: G modulus (N/mm²) for spring steel, stainless steel and copper alloys",
+      "zitat": "The 19 materials by G modulus (35 000 to 85 000 N/mm²) and maximum temperature (80 to 650 °C).",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Der Schubmodul G geht direkt linear in die Federrate R = G · d⁴ / (8 · D³ · n) von Schraubendruck- und -zugfedern sowie von Drehstabfedern ein. Unlegierte und ölschlussvergütete Federstähle erreichen mit ca. 79 000 bis 82 500 N/mm² die höchste Torsionssteifigkeit; austenitische nichtrostende Federstähle liegen bei ca. 68 000 bis 73 000 N/mm² (ausscheidungshärtendes 1.4568 bis 78 000 N/mm²), und Federdrähte aus Kupferlegierungen erreichen mit 35 000 bis 49 000 N/mm² etwa die Hälfte bis rund 60 % des Schubmoduls von Federstahl, werden jedoch wegen elektrischer Leitfähigkeit, Antimagnetismus, Funkenfreiheit und Seewasserbeständigkeit gewählt.",
+  "ausnahmen": "Abweichungen zwischen den Herstellerquellen (abhängig von Ziehgrad, Wärmebehandlung/Anlassen und Normausgabe): (1) EN 10270-1 SH/DH: 81 500 N/mm² (Gutekunst, Hennlich, federshop.eu) vs. 82 500 N/mm² (Hopp für SH/DH; 81 500 für SM). (2) EN 10270-2 Ventilfederdraht: 81 500 N/mm² (Gutekunst 1x1) vs. 79 500 N/mm² (Hopp, federshop.eu) vs. 79 000 N/mm² (Hennlich für 67SiCr5/54SiCr6). (3) 1.4310: 70 000 N/mm² (Gutekunst, federshop.eu) vs. 71 700 N/mm² (Hennlich) vs. 73 000 N/mm² (Hopp). (4) 1.4568: 73 000 N/mm² (Gutekunst, federshop.eu) vs. 77 000 N/mm² (Hennlich) vs. 78 000 N/mm² (Hopp). (5) 1.4401: 68 000 N/mm² (Gutekunst 1x1) vs. 70 000 N/mm² (federshop.eu); 1.4571: 68 000 N/mm² (Hopp, federshop.eu) vs. 69 000 N/mm² (Hennlich). (6) Kupferlegierungen: CuSn6 42 000 N/mm² (Gutekunst 1x1), 41 500 N/mm² (Hennlich), 39 000 N/mm² (federshop.eu); CuBe2 47 000 N/mm² (Gutekunst 1x1) vs. 49 000 N/mm² (federshop.eu); CuZn36 39 000 N/mm² (Gutekunst 1x1) vs. CuZn37 35 000 N/mm² (federshop.eu). Bei höheren Betriebstemperaturen sinkt G entsprechend der Temperaturkorrektur ab.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand"
+    }
+  ]
+}

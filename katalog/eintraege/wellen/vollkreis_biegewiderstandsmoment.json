@@ -1,0 +1,61 @@
+{
+  "id": "vollkreis_biegewiderstandsmoment",
+  "aussage": "Ein Vollkreisquerschnitt (z. B. Rundstab, Achse oder Vollwelle) mit dem Durchmesser d beziehungsweise dem Radius R = d / 2 besitzt aufgrund seiner Punktsymmetrie für jede durch den Schwerpunkt verlaufende Biegeachse (y- oder z-Achse) das gleiche axiale Widerstandsmoment gegen Biegung (Biegewiderstandsmoment) W_ax = W_y = W_z = I_y / a_max = (π · d⁴ / 64) / (d / 2) = π · d³ / 32 = π · R³ / 4 ≈ 0,0982 · d³ (Näherung für Überschlagsrechnungen ≈ 0,1 · d³). Damit verknüpft es das Biegemoment M_b mit der maximalen Randfaser-Biegespannung σ_max = M_b / W_ax. Da das Widerstandsmoment die Dimension Länge³ besitzt, lautet die SI-Einheit m³; in der technischen Praxis und Tabellenbüchern wird häufig cm³ verwendet, während im Maschinenbau zur direkten Berechnung von Spannungen in N/mm² (= MPa) bei Maßen in mm überwiegend mm³ angesetzt wird (Umrechnung: 1 cm³ = 1000 mm³). Zum Vergleich: Das polare Widerstandsmoment gegen Torsion beträgt beim Vollkreis W_p = W_t = π · d³ / 16 = 2 · W_ax.",
+  "werte": [
+    {
+      "name": "Formel axiales Biegewiderstandsmoment Vollkreis über Durchmesser d (Wy = Wz = Wax)",
+      "wert": "π · d³ / 32",
+      "einheit": "mm³ (bzw. cm³, m³)"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Zapfen",
+      "Vollkreisquerschnitt"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.johannes-strommer.com/formeln/flaechentraegheitsmoment-widerstandsmoment/",
+      "stelle": "Formelsammlung Flächenträgheitsmomente & Widerstandsmomente, Abschnitt Formeln für axiale Flächenträgheitsmomente & Widerstandsmomente (Rundstange (Kreis))",
+      "zitat": "Die Einheit für das Flächenträgheitsmoment I ist cm4 oder mm4, für das Widerstandsmoment cm3 oder mm3. Bei der Berechnung von Spannungen bietet sich die Verwendung einer Einheit in mm an, da Spannungen üblicherweise in N/mm2 angegeben werden. In Tabellenbüchern findet man dagegen meist die Einheit cm3 bzw. cm4.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Widerstandsmoment",
+      "stelle": "Abschnitte Einleitung, Berechnung und Beispiele (Kreis)",
+      "zitat": "Bei der Belastung Biegen wird vom axialen oder Biegewiderstandsmoment Wax gesprochen beim Verwinden (Torsion) wird vom polaren Widerstandsmoment Wp oder Torsionswiderstandsmoment Wt gesprochen.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://studyflix.de/ingenieurwissenschaften/widerstandsmoment-1096",
+      "stelle": "Abschnitt Widerstandsmoment einfach erklärt",
+      "zitat": "Das Widerstandsmoment lässt sich aus dem Flächenträgheitsmoment bestimmen. Es ist ein Maß dafür, welchen Widerstand ein belasteter Balken oder Bauteil der Entstehung von innerer Spannung entgegensetzt.",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Das axiale Widerstandsmoment W_ax = I_ax / a_max teilt das axiale Flächenmoment 2. Grades I_y = I_z = π · d⁴ / 64 durch den maximalen Randfaserabstand zur neutralen Faser a_max = d / 2, wodurch sich W_y = W_z = π · d³ / 32 mit der Dimension Länge⁴ / Länge = Länge³ (m³, cm³, mm³) ergibt. Da das Widerstandsmoment mit der dritten Potenz des Wellendurchmessers wächst, reduziert eine kleine Durchmessererhöhung die maximale Biege-Randspannung σ_max = M_b / W_ax stark.",
+  "ausnahmen": "Die Formel π · d³ / 32 gilt ausschließlich für ungeschwächte Vollkreisquerschnitte bei rein elastischer Biegung um eine Schwerachse; bei Hohlwellen (Kreisringquerschnitt) beträgt das Biegewiderstandsmoment W_ax = π · (D⁴ − d⁴) / (32 · D), bei Passfedernuten, Querbohrungen oder Freistichen ist der reduzierte Restquerschnitt einschließlich Kerbwirkung anzusetzen. Für Torsion ist nicht das axiale, sondern das doppelt so große polare Widerstandsmoment W_p = π · d³ / 16 maßgebend.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "vollkreis_axiales_flaechenmoment_zweiten_grades"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "achsen_wellen_beanspruchung_dimensionierung"
+    }
+  ]
+}

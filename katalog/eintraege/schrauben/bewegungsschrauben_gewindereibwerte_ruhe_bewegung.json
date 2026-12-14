@@ -1,0 +1,167 @@
+{
+  "id": "bewegungsschrauben_gewindereibwerte_ruhe_bewegung",
+  "aussage": "Bei Bewegungsgewinden (z. B. Trapezgewinden nach DIN 103) hängen die Gewindereibwerte deutlich von Betriebszustand (Ruhe/Haftreibung beim Anlauf μG0 vs. Bewegung/Gleitreibung μG), Werkstoffpaarung (Spindel/Mutter), Schmierzustand sowie Einlauf- und Verschleißzustand ab. Nach Roloff/Matek (Pearson-Musterkapitel 8.6) und Schweizer-FN gelten für geschliffene Stahlspindeln (Ra = 0,4 µm) im eingelaufenen Zustand – in Klammern die höheren Werte bei Betriebsbeginn und nach Verschleiß: Bronze oder Rotguss mit Fett in Ruhe μG0 = 0,24 (0,35) und in Bewegung μG = 0,12 (0,15); Bronze oder Rotguss mit Fett/Öl in Ruhe μG0 = 0,19 und in Bewegung μG = 0,08; Polyamid PA6 mit Fett in Ruhe μG0 = 0,19 (0,23) und in Bewegung μG = 0,07 (0,10). Der Spindelhersteller NEFF unterscheidet allgemeiner zwischen trockenem und geschmiertem Lauf: für Metallmuttern gegen Stahlspindeln im Anlauf (μ0) trocken 0,3 und geschmiert ca. 0,1, in Bewegung trocken ca. 0,1 und geschmiert ca. 0,04; für Kunststoffmuttern im Anlauf (μ0) trocken ca. 0,1 und geschmiert ca. 0,04, in Bewegung trocken ca. 0,1 und geschmiert ca. 0,03 (für den Werkstoff PETP gegen Stahl außerdem 0,05–0,08). Für überschlägige Wirkungsgradangaben rechnet NEFF mit dem Referenzwert μ = 0,1 und berücksichtigt den Flankenwinkel des ISO-Trapezgewindes über tan(ρ') = μ · 1,07.",
+  "werte": [
+    {
+      "name": "Gewindereibwert Bronze/Rotguss mit Fett in Ruhe μG0 (eingelaufen, Roloff/Matek)",
+      "wert": 0.24,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Bronze/Rotguss mit Fett in Ruhe μG0 (Betriebsbeginn/Verschleiß, Roloff/Matek)",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Bronze/Rotguss mit Fett in Bewegung μG (eingelaufen, Roloff/Matek)",
+      "wert": 0.12,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Bronze/Rotguss mit Fett in Bewegung μG (Betriebsbeginn/Verschleiß, Roloff/Matek)",
+      "wert": 0.15,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Bronze/Rotguss mit Fett/Öl in Ruhe μG0 (eingelaufen, Roloff/Matek)",
+      "wert": 0.19,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Bronze/Rotguss mit Fett/Öl in Bewegung μG (eingelaufen, Roloff/Matek)",
+      "wert": 0.08,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Polyamid PA6 mit Fett in Ruhe μG0 (eingelaufen, Roloff/Matek)",
+      "wert": 0.19,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Polyamid PA6 mit Fett in Ruhe μG0 (Betriebsbeginn/Verschleiß, Roloff/Matek)",
+      "wert": 0.23,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Polyamid PA6 mit Fett in Bewegung μG (eingelaufen, Roloff/Matek)",
+      "wert": 0.07,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Polyamid PA6 mit Fett in Bewegung μG (Betriebsbeginn/Verschleiß, Roloff/Matek)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Metallmuttern trocken im Anlauf μ0 (NEFF)",
+      "wert": 0.3,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Metallmuttern geschmiert im Anlauf μ0 (NEFF)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Metallmuttern trocken in Bewegung μ (NEFF)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Metallmuttern geschmiert in Bewegung μ (NEFF)",
+      "wert": 0.04,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Kunststoffmuttern trocken im Anlauf μ0 (NEFF)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Kunststoffmuttern geschmiert im Anlauf μ0 (NEFF)",
+      "wert": 0.04,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Kunststoffmuttern trocken in Bewegung μ (NEFF)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Gewindereibwert Kunststoffmuttern geschmiert in Bewegung μ (NEFF)",
+      "wert": 0.03,
+      "einheit": ""
+    },
+    {
+      "name": "Reibwert Kunststoff PETP gegen Stahl (NEFF Werkstoffkennwerte)",
+      "bereich": [0.05, 0.08],
+      "einheit": ""
+    },
+    {
+      "name": "Mittenrauwert Ra geschliffener Stahlspindeln für Lehrbuch-Richtwerte (Roloff/Matek)",
+      "wert": 0.4,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Bronze",
+      "Rotguss",
+      "Polyamid PA6",
+      "PETP",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Antriebstechnik"
+    ],
+    "feature": [
+      "Bewegungsschraube",
+      "Trapezgewinde",
+      "Gewindespindel",
+      "Gewindemutter"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.pearson.de/media/muster/ext/9783863267094.pdf",
+      "stelle": "Kapitel 8.6 Bewegungsschrauben und Spindeln, S. 132, Tabelle Mittlere Reibungszahlen für Bewegungsgewinde",
+      "zitat": "Mittlere Reibungszahlen für Bewegungsgewinde bei geschliffenen Spindeln aus Stahl (Ra = 0,4 µm) im eingelaufenen Zustand (Werte in Klammern bei Betriebsbeginn und nach Verschleiß)",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/bewegungsschrauben/bewegungsschrauben.php",
+      "stelle": "Abschnitt Mittlere Gewindereibwerte für Bewegungsgewinde",
+      "zitat": "Mittlere Gewindereibwerte bei geschliffenen Spindeln aus Stahl im eingelaufenen Zustand (Klammerwerte bei Betriebsbeginn und nach Verschleiß).",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.neff-gewindetriebe.de/servicecenter/knowledge/trapezgewindetriebe-berechnungsgrundlagen",
+      "stelle": "Abschnitte Werkstoffkennwerte und Erforderliches Antriebsmoment (Tabelle μ im Anlauf / μ in Bewegung)",
+      "zitat": "Grundsätzlich ist zu beachten, dass bei Trapezgewindetrieben beim Anfahren ein Losbrechmoment zu überwinden ist.",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Fachliche Erklärung, nicht aus den zitierten Quellen belegt: Im Ruhezustand verdrängt die Flächenpressung zwischen Spindel- und Mutterflanke teilweise den Schmierfilm und fördert Festkörperkontakt bzw. Mikroadhäsion, sodass beim Anfahren ein höheres Losbrechmoment mit der Haftreibungszahl μG0 überwunden werden muss. Erst in der Bewegung baut sich ein stabilerer Schmierfilm auf, wodurch die Gleitreibungszahl μG sinkt; ähnlich senkt ein laufender Einlaufprozess Rauheitsspitzen gegenüber dem Neuzustand. Selbstschmierende bzw. gleitmodifizierte Kunststoffe weisen gegenüber Metallen meist ein kleineres Losbrechmoment auf.",
+  "ausnahmen": "Die Lehrbuchwerte von Roloff/Matek und Schweizer-FN gelten für geschliffene Stahlspindeln (Ra = 0,4 µm) im eingelaufenen Zustand; die höheren Klammerwerte gelten bei Betriebsbeginn und nach Verschleiß. Schweizer-FN gibt die Roloff/Matek-Werte wieder und ist keine unabhängige Zweitquelle. Zwischen Roloff/Matek (z. B. Bronze/Fett μG = 0,12, Bronze/Öl-Fett μG = 0,08, PA6/Fett μG = 0,07) und der vereinfachten Hersteller-Übersicht von NEFF (Metallmuttern geschmiert μ ≈ 0,04, Kunststoffmuttern geschmiert μ ≈ 0,03) bestehen deutliche Spannweiten, da Schmierstoffviskosität, Gleitgeschwindigkeit und Flankenpressung stark streuen; als Auslegungsregel (in den zitierten Quellen nicht ausdrücklich genannt) wird für Selbsthemmungsnachweise der kleinste zu erwartende Reibwert angesetzt, für das Antriebsmoment der größte Anlaufreibwert.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bewegungsschrauben_wirkungsgrad_selbsthemmung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bewegungsschrauben_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din103_trapezgewinde_steigung_flankendurchmesser"
+    }
+  ]
+}

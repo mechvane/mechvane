@@ -16,7 +16,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = "0.55.0"
+VERSION = "0.60.0"
 BASE_URL = f"https://github.com/tangency-labs/solidcraft/releases/download/v{VERSION}/"
 
 if sys.platform == "win32" and os.environ.get("LOCALAPPDATA"):
@@ -26,16 +26,19 @@ else:
 
 # Release assets per (system, machine), SHA256 from the GitHub release.
 ASSETS = {
-    ("linux", "x86_64"): (f"solidcraft-{VERSION}-linux-x86_64.tar.gz",
-                          "dc6202ac9ff1452f89689a60b495284dff9c7448bacb004a487cfbd4576494ab"),
-    ("linux", "aarch64"): (f"solidcraft-{VERSION}-linux-aarch64.tar.gz",
-                           "97b5538d375eae0ed25c57edf15136e9b4a10291a0ba0baacccdaf8dff50fbcb"),
-    ("windows", "x86_64"): (f"solidcraft-{VERSION}-windows-x64-portable.zip",
-                            "af4decd73ac4819dc45ed6c3f8d35eda236384bb93da76a9876c8eb1139887dd"),
-    ("windows", "aarch64"): (f"solidcraft-{VERSION}-windows-arm64-portable.zip",
-                             "77bf1cbfb1bc8203750c95b2f8fc503b0febf61074ccc7d97d0d8a0135d2db6e"),
-    ("darwin", "universal"): (f"solidcraft-cli-{VERSION}-macos-universal.zip",
-                              "4b32f57a7cbee6bf2df16e84821ddcb6169077334414fed16a0bf499f75f07d6"),
+    ("linux", "x86_64"): (f"solidcraft-cli-{VERSION}-linux-x86_64.tar.gz",
+                          "724f3f7ebdb948a1ba5da3bce4d01bb541d654d4cabca5a93c432ad4cf90b607"),
+    ("linux", "aarch64"): (f"solidcraft-cli-{VERSION}-linux-aarch64.tar.gz",
+                           "16e61a6e3b154dfba9459b68fde761734c7d735dcd92e301f93957b484db6f12"),
+    ("windows", "x86_64"): (f"solidcraft-cli-{VERSION}-windows-x64.zip",
+                            "a23fb5f1071d560dc4cc7d3b533ccefe141ea94b90b2877bb87a656467bada56"),
+    ("windows", "aarch64"): (f"solidcraft-cli-{VERSION}-windows-arm64.zip",
+                             "ef07296cf5f1900c841cac9432c6cf2f26a9ae431e5a816cc75c402df0973699"),
+    # No universal CLI zip since SolidCraft 0.60: one archive per architecture.
+    ("darwin", "aarch64"): (f"solidcraft-cli-{VERSION}-macos-aarch64.zip",
+                            "b28204025256f4b4e1253e28299fb700eea52bb964796b825015ccee420793e2"),
+    ("darwin", "x86_64"): (f"solidcraft-cli-{VERSION}-macos-x86_64.zip",
+                           "76abde025e48d1d0bf6f76027e17f1ea7034d56c562ab08ba3fc4aea6b70c7fa"),
 }
 
 MACHINES = {"amd64": "x86_64", "x64": "x86_64", "x86_64": "x86_64", "arm64": "aarch64", "aarch64": "aarch64"}
@@ -43,8 +46,6 @@ MACHINES = {"amd64": "x86_64", "x64": "x86_64", "x86_64": "x86_64", "arm64": "aa
 
 def platform_key() -> tuple[str, str]:
     system = platform.system().lower()
-    if system == "darwin":
-        return ("darwin", "universal")
     return (system, MACHINES.get(platform.machine().lower(), platform.machine().lower()))
 
 
@@ -143,7 +144,5 @@ def install_cli(log=print) -> Path:
     if cli is None:
         raise RuntimeError(f"{asset}: no {exe_name()} in the archive")
     if sys.platform != "win32":
-        for exe in cli.parent.iterdir():
-            if exe.is_file():
-                exe.chmod(exe.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+        cli.chmod(cli.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     return cli

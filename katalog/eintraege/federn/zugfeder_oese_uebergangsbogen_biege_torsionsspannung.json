@@ -1,0 +1,133 @@
+{
+  "id": "zugfeder_oese_uebergangsbogen_biege_torsionsspannung",
+  "aussage": "Bei zylindrischen Zugfedern treten rund 70 bis 80 % aller Ermüdungsbrüche im Ösen- bzw. Übergangsbereich auf, weil die reine Torsionsschubspannung des Federkörpers (τ = M_t / W_t = (F · D_m / 2) / (π / 16 · d³) = 8 · F · D_m / (π · d³)) beim Übergang in die angebogene Öse in hohe überlagerte Biege-, Zug- und Torsionsspannungen mit Krümmungskerbe übergeht. Rechnerisch wird der Nachweis zweistufig geführt (Punkt A am Ösenscheitel in der Ösenebene und Punkt B am Übergangsbogen senkrecht zur Windungsebene, vgl. Shigley/Wahl/Noren Spring sowie Näherungs- und Softwarenachweis nach DIN EN 13906-2 bei HEXAGON FED2+ und MITcalc): (1) Nenn-Biegespannung am Ösenübergang (HEXAGON FED2+): σ_b = M_b / W_b = (F · D_m / 2) / (π / 32 · d³) = 16 · F · D_m / (π · d³) — sie ist damit doppelt so groß wie die Nenn-Torsionsspannung im Federkörper — zuzüglich der direkten Zugspannung σ_z = F / A = F / (π / 4 · d²) (nur bei kleinem Wickelverhältnis D_m / d relevant). Mit dem Krümmungs-Spannungskorrekturfaktor K_A = (4 · C_1² - C_1 - 1) / (4 · C_1 · (C_1 - 1)) und dem Ösen-Krümmungsverhältnis C_1 = 2 · R_1 / d (R_1 = Biegeradius am Ösenscheitel) ergibt sich am Punkt A die maximale Biege- und Zugspannung σ_A = K_A · 16 · F · D_m / (π · d³) + 4 · F / (π · d²). (2) Maximale Torsionsspannung im Übergangsbogen (Punkt B, Übergangsbiegeradius R_2 bzw. r_s): Mit dem Übergangsbogen-Verhältnis C_2 = 2 · R_2 / d und dem Torsions-Spannungskorrekturfaktor K_B = (4 · C_2 - 1) / (4 · C_2 - 4) beträgt die korrigierte Schubspannung τ_B = K_B · 8 · F · D_m / (π · d³). Zur Begrenzung der Spannungsspitzen wird C_2 > 4 empfohlen (Noren Spring; Egli Federn nennt einen Mindestbiegeradius am Haken von 1,5 · d). (3) Bewertung gegen Festigkeitsgrenzen: Nach HEXAGON FED2+ / EN 13906 gilt für den Federkörper τ_zul = 45 % · R_m und für die Biegebeanspruchung am Übergang analog zu Schenkelfedern σ_bzul = 70 % · R_m (sowie für die versuchsweise Vergleichsspannung am Ösenübergang σ_v2loop < R_m); eFunda begrenzt zulässige Zugfeder-Arbeitsspannungen auf drei Viertel vergleichbarer Druckfedern.",
+  "werte": [
+    {
+      "name": "Formel Nenn-Biegespannung σ_b am Ösenübergang (HEXAGON FED2+)",
+      "wert": "σ_b = M_b / W_b = (F · D_m / 2) / (π / 32 · d³) = 16 · F · D_m / (π · d³)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Zugspannungsanteil σ_z in der Öse (HEXAGON FED2+)",
+      "wert": "σ_z = F / A = F / (π / 4 · d²)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Biege-Spannungskorrekturfaktor K_A am Ösenscheitel Punkt A (Noren Spring)",
+      "wert": "K_A = (4 · C_1² - C_1 - 1) / (4 · C_1 · (C_1 - 1)) mit C_1 = 2 · R_1 / d",
+      "einheit": ""
+    },
+    {
+      "name": "Formel maximale Biege- und Zugspannung σ_A am Ösenscheitel Punkt A",
+      "wert": "σ_A = K_A · 16 · F · D_m / (π · d³) + 4 · F / (π · d²)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Torsions-Spannungskorrekturfaktor K_B im Übergangsbogen Punkt B (Noren Spring)",
+      "wert": "K_B = (4 · C_2 - 1) / (4 · C_2 - 4) mit C_2 = 2 · R_2 / d",
+      "einheit": ""
+    },
+    {
+      "name": "Formel maximale Torsionsspannung τ_B im Übergangsbogen Punkt B",
+      "wert": "τ_B = K_B · 8 · F · D_m / (π · d³)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlenes Mindest-Biegeverhältnis C_2 = 2 · R_2 / d im Übergangsbogen (Noren Spring)",
+      "wert": "> 4",
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener Mindestbiegeradius am Haken bzw. Übergang (Egli Federn)",
+      "wert": 1.5,
+      "einheit": "x d"
+    },
+    {
+      "name": "Anteil der Ermüdungsbrüche von Zugfedern im Haken- bzw. Ösenbereich (Egli Federn)",
+      "bereich": [70, 80],
+      "einheit": "%"
+    },
+    {
+      "name": "Zulässige Schubspannung τ_zul für Zugfedern bezogen auf Zugfestigkeit R_m (HEXAGON / EN 13906)",
+      "wert": 45,
+      "einheit": "% Rm"
+    },
+    {
+      "name": "Zulässige Biegespannung σ_bzul analog Schenkelfedern bezogen auf R_m (HEXAGON / EN 13906)",
+      "wert": 70,
+      "einheit": "% Rm"
+    },
+    {
+      "name": "Richtwert zulässige Arbeitsspannung von Zugfedern gegenüber vergleichbaren Druckfedern (eFunda)",
+      "wert": "3/4 der Druckfeder-Arbeitsspannung",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Kaltformen",
+      "Winden",
+      "Federauslegung"
+    ],
+    "feature": [
+      "Zugfeder",
+      "Federöse",
+      "Übergangsbogen",
+      "Schraubenfeder"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.hexagon.de/info179/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 179 (Jan./Feb. 2020, Fritz Ruoss), Abschnitt FED2+: Ösenspannung bei eingezogenen Windungen und kleineren Ösen",
+      "zitat": "Wenn eine Zugfeder bricht, dann bricht sie meistens im Übergang von Federkörper in die Öse, dort wo die Torsionsspannung in eine Biegespannung übergeht.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.norenspring.com/news/spring-end-types/",
+      "stelle": "Abschnitt Why hooks are the weak point (Punkt A Biege- und Punkt B Torsions-Korrekturfaktoren)",
+      "zitat": "Point A, at the top of the hook, sees bending plus direct tension. The stress factor is K_A = (4C₁² − C₁ − 1) / [4C₁(C₁ − 1)], with C₁ = 2R₁/d.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/springs/help/de/springs.htm",
+      "stelle": "Kapitel Kontrolle der Beanspruchung der Aufhängeöse / Spannungskontrolle im Übergangsbogen",
+      "zitat": "Die höchsten Spannungskonzentrationen entstehen bei einer Zugfeder in der Übergangsstelle der Windung in die Aufhängeöse. Die Größe dieser Spannungen ist von dem Halbmesser des Übergangsbogens rs abhängig.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.eglifedern.ch/blog/zugfeder-funktion-auslegung-kauf",
+      "stelle": "Abschnitt Wie lange halten Zugfedern?",
+      "zitat": "Der kritische Ort für Ermüdungsbrüche ist bei Zugfedern nicht der Federkörper selbst, sondern der Hakenbereich. Dort überlagern sich Biege- und Torsionsspannungen mit Kerbspannungen durch den Richtungswechsel des Drahtes.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.efunda.com/designstandards/springs/spring_extension.cfm",
+      "stelle": "Abschnitte End Stress Concentrations und Extension Spring Factor of Safety",
+      "zitat": "The maximum bending stress at point A and the maximum shear stress at point B can be expressed as follows,",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Während die axiale Zugkraft F im schraubenförmigen Federkörper einen Drahtquerschnitt auf Torsion beansprucht (W_t = π · d³ / 16), wirkt sie beim Abbiegen in die zentrische Aufhängeöse am Hebelarm D_m / 2 als Biegemoment (W_b = π · d³ / 32, also halbes Widerstandsmoment und doppelte Nennspannung) am Ösenscheitel (Punkt A) sowie als verstärkte Torsion in der engen Krümmung des Übergangsbogens (Punkt B). Kleine Krümmungsradien R_1 und R_2 erzeugen durch die Krümmungstheorie stark überhöhte Randfaserspannungen (K_A, K_B > 1), die zudem durch plastisches Aufbiegen bei der Ösenfertigung von Eigenspannungen überlagert werden.",
+  "ausnahmen": "Für eingerollte Haken, eingerollte Gewindebolzen, eingeschraubte Gewindestopfen oder Schraublaschen sowie speziell doppelt gelagerte Ösen gilt der Biege-/Torsionsnachweis angebogener Drahtösen nicht (in FED2+ z. B. durch SigmaLoop = 0 abgebildet). Durch eingezogene Endwindungen (verkleinerter Ösendurchmesser D_m,Öse < D_m) reduziert sich der Hebelarm und damit sowohl σ_b als auch τ_B proportional. Da angebogene Ösen unvorhersehbare Umformeigenspannungen aufweisen, sind allgemeingültige Dauerfestigkeitswerte für solche Zugfedern nach EN 13906-2 nicht gesichert, sodass bei dynamischer Beanspruchung eingerollte oder eingeschraubte Endstücke mit Lebensdauertest vorzuziehen sind.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_oesenformen_spannung_festigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_schubspannung_vorspannung_korrekturfaktor"
+    }
+  ]
+}

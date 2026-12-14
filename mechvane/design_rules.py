@@ -6,6 +6,7 @@ import math
 import os
 import re
 import warnings
+from pathlib import Path
 
 from . import geometry as g, hole_tables
 try:
@@ -13,30 +14,13 @@ try:
 except ImportError:
     katalog = None
 
-PROFILES = {
-    "fdm_0.4": {
-        "name": "FDM 3D-Druck (0.4 mm Düse)",
-        "min_wall_thickness": 1.2,        # mm (3 perimeters @ 0.4mm nozzle)
-        "hole_edge_distance_factor": 1.5, # >= 1.5 * d from edge to hole center
-        "thread_depth_factor": 1.5,       # >= 1.5 * d thread engagement depth
-        "min_hole_diameter": 2.0,         # mm
-        "max_overhang_angle": 45.0,       # degrees from vertical
-        "build_direction": [0, 0, 1],     # unit vector (+Z)
-        "check_horizontal_holes": True,   # threshold loaded from katalog
-        "check_heat_set_inserts": True,
-    },
-    "cnc_alu": {
-        "name": "CNC Fräsen (Aluminium)",
-        "min_wall_thickness": 1.0,        # mm
-        "hole_edge_distance_factor": 1.5, # >= 1.5 * d from edge to hole center
-        "thread_depth_factor": 1.5,       # >= 1.5 * d thread engagement depth
-        "min_hole_diameter": 1.0,         # mm
-        "max_overhang_angle": None,       # no overhang constraint
-        "check_pocket_corner_radius": True,  # threshold loaded from katalog
-        "check_hole_depth_ratio": True,      # threshold loaded from katalog
-        "check_undercuts": True,
-    },
-}
+# The profiles live in data/design_profiles.json, shared with the Rust plugin (plugins/checks), which embeds the
+# same file: one source for the thresholds. Values: min_wall_thickness, min_hole_diameter and
+# hole_edge_distance_factor in mm (factor x d), thread_depth_factor x d, max_overhang_angle in degrees from
+# vertical (null: no constraint), build_direction a unit vector; the check_* switches load their threshold from
+# the knowledge catalog (katalog/).
+with open(Path(__file__).with_name("data") / "design_profiles.json", encoding="utf-8") as _f:
+    PROFILES = json.load(_f)
 
 BUILD_DIRECTIONS = {
     "+Z": [0, 0, 1],

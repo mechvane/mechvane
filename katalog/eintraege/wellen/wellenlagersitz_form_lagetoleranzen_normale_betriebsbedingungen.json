@@ -1,0 +1,137 @@
+{
+  "id": "wellenlagersitz_form_lagetoleranzen_normale_betriebsbedingungen",
+  "aussage": "Für Wälzlagersitze auf zylindrischen Wellen unter normalen Betriebsbedingungen (Lager mit Normaltoleranzen PN/P0 bei moderaten Drehzahlen und Laufgenauigkeiten) geben Wälzlagerhersteller enge Form- und Lagetoleranzen vor, damit die Wälzlagerringe beim Fügen nicht verformt oder schiefgestellt werden: (1) Nach NTN Wälzlagerwissen gilt auf der Welle bei einer Maßgenauigkeit von IT6 (bzw. IT5) für Rundheit (max.) und Zylindrizität die Grundtoleranz IT3 und für die Rechtwinkligkeit der Anlageschulter ebenfalls IT3 (im Gehäuse: Maßgenauigkeit IT7 bzw. IT5, Rundheit/Zylindrizität IT4, Rechtwinkligkeit IT3). (2) Nach dem SKF-Wälzlagerkatalog (Chapter B.6, Table 2) beträgt bei Lagern mit Normaltoleranzen (Maßtoleranz Welle IT6) die Gesamtrundlauftoleranz t1 des Wellensitzes (die Rundheits- und Zylindrizitätsabweichungen begrenzt) IT5/2 – also die halbe IT5-Grundtoleranz, weil der Gesamtrundlauf als Radiendifferenz, die ISO-Grundtoleranz aber auf den Durchmesser bezogen ist – und die Gesamtplanlauftoleranz t2 der Anlageschulter IT5 (Beispiel SKF für Welle Ø 150 mm: IT5 = 18 µm, Gesamtrundlauf IT5/2 = 9 µm, Planlauf der Schulter = 18 µm). (3) Nach Schaeffler (wiedergegeben bei Findling) wird bei Lagern der Toleranzklasse PN (P0) zusätzlich nach der Lastart auf der Welle unterschieden: Bei Umfangslast gelten für Rundheitstoleranz t1 und Parallelitätstoleranz t2 jeweils IT4 · 0,5 (halbe IT4-Grundtoleranz) und für die Planlauftoleranz der Anlageschulter t3 IT4; bei Punktlast gelten t1 = IT5 · 0,5, t2 = IT5 · 0,5 und t3 = IT5. Nach SKF Table 3 entsprechen diese Grundtoleranzen für typische Wellendurchmesser 10 < d <= 80 mm Werten von IT3 = 3 bis 5 µm, IT4 = 5 bis 8 µm und IT5 = 8 bis 13 µm.",
+  "werte": [
+    {
+      "name": "Rundheit (max.) und Zylindrizität Wellensitz, normale Betriebsbedingungen (NTN)",
+      "wert": "IT3",
+      "einheit": ""
+    },
+    {
+      "name": "Rechtwinkligkeit der Anlageschulter Wellensitz, normale Betriebsbedingungen (NTN)",
+      "wert": "IT3",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtrundlauftoleranz t1 Wellensitz, Normaltoleranz-Lager (SKF Table 2)",
+      "wert": "IT5/2",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtplanlauftoleranz t2 der Anlageschulter, Normaltoleranz-Lager (SKF Table 2)",
+      "wert": "IT5",
+      "einheit": ""
+    },
+    {
+      "name": "Rundheits- und Parallelitätstoleranz t1/t2 Wellensitz bei Umfangslast, Lagerklasse PN/P0 (Schaeffler/Findling)",
+      "wert": "IT4 * 0,5",
+      "einheit": ""
+    },
+    {
+      "name": "Planlauftoleranz t3 der Anlageschulter bei Umfangslast, Lagerklasse PN/P0 (Schaeffler/Findling)",
+      "wert": "IT4",
+      "einheit": ""
+    },
+    {
+      "name": "Rundheits- und Parallelitätstoleranz t1/t2 Wellensitz bei Punktlast, Lagerklasse PN/P0 (Schaeffler/Findling)",
+      "wert": "IT5 * 0,5",
+      "einheit": ""
+    },
+    {
+      "name": "Planlauftoleranz t3 der Anlageschulter bei Punktlast, Lagerklasse PN/P0 (Schaeffler/Findling)",
+      "wert": "IT5",
+      "einheit": ""
+    },
+    {
+      "name": "ISO-Grundtoleranz IT3 für Wellendurchmesser 10 < d <= 80 mm (SKF Table 3)",
+      "bereich": [3, 5],
+      "einheit": "µm"
+    },
+    {
+      "name": "ISO-Grundtoleranz IT4 für Wellendurchmesser 10 < d <= 80 mm (SKF Table 3)",
+      "bereich": [5, 8],
+      "einheit": "µm"
+    },
+    {
+      "name": "ISO-Grundtoleranz IT5 für Wellendurchmesser 10 < d <= 80 mm (SKF Table 3)",
+      "bereich": [8, 13],
+      "einheit": "µm"
+    },
+    {
+      "name": "Gesamtrundlauftoleranz IT5/2 bei Wellensitz Ø 150 mm (SKF Beispiel)",
+      "wert": 9,
+      "einheit": "µm"
+    },
+    {
+      "name": "Gesamtplanlauftoleranz der Anlageschulter IT5 bei Wellensitz Ø 150 mm (SKF Beispiel)",
+      "wert": 18,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Einsatzstahl",
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Rundschleifen",
+      "Schleifen",
+      "Feindrehen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Lagersitz",
+      "Welle",
+      "Anlageschulter",
+      "Wälzlager",
+      "Form- und Lagetoleranz"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://waelzlagerwissen.de/gestaltung-lagerung/lagerbefestigung-umgebungskonstruktion/",
+      "stelle": "NTN Wälzlagerwissen, Abschnitt Genauigkeit von Welle und Gehäuse (Tabelle für normale Betriebsbedingungen)",
+      "zitat": "In der Tabelle findet ihr nützliche Vorgaben hinsichtlich der Wellen- und Gehäuseabmaße. Diese Tabelle gilt für normale Betriebsbedingungen. (IT = Grundtoleranzen).",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue (PUB BU/P1 17000/1 EN), Chapter B.6 Bearing interfaces, S. 144–145 (Table 2 & Table 3)",
+      "zitat": "The total radial run-out should be within [...] total axial run-out of the abutment should",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.findling.com/wissenswertes/glossar/glossar-detailseite/toleranzen-der-lagersitze",
+      "stelle": "Findling Wälzlager Glossar, Tabelle Form- und Lagetoleranzen der Lagersitzflächen (nach Schaeffler Technologies 2014, S. 170 f.)",
+      "zitat": "Nachfolgend werden Anhaltswerte für die Form- und Lagetoleranzen, sowie die Rauheit der Lagersitze aufgelistet. Die Richtwerte stammen vom Hersteller Schaeffler, können jedoch auch als allgemeine Richtwerte herstellerunabhängig eingesetzt werden.",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Wälzlagerringe sind dünnwandig und elastisch und passen sich der geometrischen Form des Wellensitzes beim Aufpressen an. Unrundheiten oder Konizitäten (Zylindrizitätsfehler) übertragen sich direkt auf die Laufbahn des Innenrings und führen zu ungleichmäßiger Lastverteilung, Lagerspielverlust oder Laufunruhe. Eine nicht rechtwinklige Anlageschulter (Planlauffehler) verkantet den Innenring beim axialen Verspannen mit Nutmutter oder Wellenabsatz, was Kantenspannungen, Erwärmung und vorzeitige Ermüdung verursacht.",
+  "ausnahmen": "Abweichungen zwischen den Herstellern: NTN gibt pauschal IT3 für Rundheit, Zylindrizität und Rechtwinkligkeit an; SKF fasst die Sitzabweichung als Gesamtrundlauf IT5/2 und den Schulterplanlauf als IT5; Schaeffler/Findling unterscheidet zwischen Umfangslast (IT4·0,5 bzw. IT4) und Punktlast (IT5·0,5 bzw. IT5). Bei Lagern höherer Genauigkeitsklassen (P6, P5, P4) sowie bei hohen Drehzahlen sind entsprechend engere Toleranzklassen erforderlich (z. B. nach SKF Table 2 bei P6: Gesamtrundlauf IT4/2 und Planlauf IT4; bei P5: IT3/2 und IT3; nach Schaeffler/Findling bei P5/Umfangslast: IT2·0,5 und IT2). Für Sitze auf Spann- oder Abziehhülsen sowie auf Hohlwellen gelten gesonderte Empfehlungen des Lagerherstellers.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellenlagersitz_rautiefe_ra"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_wellenpassung_umfangslast"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_axiale_festlegung_mutter_sicherungsring_schulter"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "grundtoleranzen_it7_it6_iso286"
+    }
+  ]
+}

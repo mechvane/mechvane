@@ -1,0 +1,167 @@
+{
+  "id": "federstahlband_kaltgewalzt_warmgewalzt_zugfestigkeit",
+  "aussage": "Kaltgewalzte Federstahlbänder (DIN EN 10132-4 für wärmebehandelbare Bänder sowie DIN EN 10151 für kaltverfestigte nichtrostende Bänder) erreichen im einsatzfertigen Zustand höhere Spitzenzugfestigkeiten als warmgewalzte vergütbare Federstähle (DIN EN 10089), unterscheiden sich aber deutlich nach Lieferzustand und Erzeugnisdicke: (1) Kaltgewalzte Federstahlbänder nach DIN EN 10132-4 werden zum leichten Stanzen/Biegen meist weichgeglüht und leicht nachgewalzt (+A / +LC / +AC) mit R_m <= 600 bis 750 N/mm² geliefert (Durofer: C55S max. 600, C60S max. 620, C67S/C75S max. 640, C100S max. 690, 51CrV4 max. 700, 56Si7 max. 740, 125Cr2/102Cr6 max. 750 N/mm²; Gutekunst Formfedern für C75S+LC: 490–640 N/mm²; Waelzholz +AC: 580–660 MPa) und erreichen im gehärteten und angelassenen Zustand (+QT / H+A) Zugfestigkeiten von 1000 bis 2200 N/mm² (Durofer H+A: C55S 1100–1700, C67S/C75S 1200–1900, C100S 1200–2100, 56Si7 1200–1700, 51CrV4 1200–1800 N/mm²; BFS: C55S 1000–1700 MPa, C67S/C75S 1200–1900 MPa, C100S 1200–2200 MPa; Gutekunst Formfedern C75S+QT 1600–1800 N/mm² ab Lager bzw. 1400–1600 N/mm² nach Wärmebehandlung). Nichtrostendes kaltgewalztes Federstahlband 1.4310 (X10CrNi18-8, DIN EN 10151) erhält seine Festigkeit durch Kaltwalzen und erreicht 1100 bis 1900 N/mm² (Gutekunst Formfedern; BFS 900 bis max. 2300 MPa). (2) Warmgewalzte vergütbare Federstähle nach DIN EN 10089 (für dickere Querschnitte wie Blatt-, Schrauben- und schwere Tellerfedern) erreichen im vergüteten Zustand (+QT) typischerweise 1300 bis 1850 N/mm² bei sehr hohen Streckgrenzen >= 1150 bis 1400 N/mm² (38Si7 / 1.5023: 1300 bis 1600 N/mm², R_e >= 1150 N/mm² laut Wikipedia und H2ABC; 56Si7 / 1.5026: 1450 bis 1750 MPa bzw. N/mm², R_e = 1300 MPa laut Swiss Steel; 61SiCr7 / 1.7108: 1550 bis 1850 MPa bzw. N/mm², R_e >= 1400 MPa laut Swiss Steel und H2ABC). Bei größeren Stab- und Flachabmessungen sinkt die Festigkeit durchmischungs- und durchhärtungsbedingt ab (z. B. 51CrV4+QT nach Saarstahl-Datenblatt für Vergütungsstahl: 1100–1300 N/mm² bis d <= 16 mm bzw. t <= 8 mm bis herab zu 800–950 N/mm² bei d = 160–250 mm).",
+  "werte": [
+    {
+      "name": "Zugfestigkeit R_m kaltgewalzte Federstahlbänder DIN EN 10132-4 weichgeglüht/leicht nachgewalzt (+LC, C55S bis 125Cr2, Durofer)",
+      "bereich": [600, 750],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m Federbandstahl C75S+LC ungehärtet (Gutekunst Formfedern)",
+      "bereich": [490, 640],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m kaltgewalzte Federstahlbänder DIN EN 10132-4 gehärtet/angelassen (+QT / H+A, C55S bis C100S, BFS / Durofer)",
+      "bereich": [1000, 2200],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m Federbandstahl C67S / C75S gehärtet (+QT / H+A, Durofer & BFS)",
+      "bereich": [1200, 1900],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m Federbandstahl C100S gehärtet (Durofer 1200–2100 / BFS 1200–2200)",
+      "bereich": [1200, 2200],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m Federbandstahl 51CrV4 gehärtet nach EN 10132-4 (Durofer)",
+      "bereich": [1200, 1800],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m kaltgewalztes rostfreies Federstahlband 1.4310 nach EN 10151 (Gutekunst Formfedern 1100–1900 / BFS 900–2300)",
+      "bereich": [900, 2300],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m warmgewalzte vergütbare Federstähle EN 10089 vergütet (+QT, 38Si7 bis 61SiCr7)",
+      "bereich": [1300, 1850],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m warmgewalzter Federstahl 38Si7 (1.5023, EN 10089, vergütet)",
+      "bereich": [1300, 1600],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m warmgewalzter Federstahl 56Si7 (1.5026, EN 10089, vergütet, Swiss Steel)",
+      "bereich": [1450, 1750],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m warmgewalzter Federstahl 61SiCr7 (1.7108, EN 10089, vergütet, Swiss Steel)",
+      "bereich": [1550, 1850],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zugfestigkeit R_m 51CrV4+QT über Abmessungsbereich d <= 250 mm (Saarstahl-Datenblatt)",
+      "bereich": [800, 1300],
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "C55S",
+      "C67S",
+      "C75S",
+      "C100S",
+      "1.4310",
+      "38Si7",
+      "56Si7",
+      "61SiCr7",
+      "51CrV4",
+      "EN 10132-4",
+      "EN 10089",
+      "EN 10151"
+    ],
+    "verfahren": [
+      "Kaltwalzen",
+      "Warmwalzen",
+      "Vergüten"
+    ],
+    "feature": [
+      "Federstahlband",
+      "Flachfeder",
+      "Blattfeder",
+      "Tellerfeder",
+      "Schraubenfeder"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.durofer.ch/produkte/band/bandstahl",
+      "stelle": "Durofer – Bandstahl, Tabellen Federstähle nach DIN EN 10132-4 geglüht (Zustand LC) und gehärtet (Zustand H+A)",
+      "zitat": "Kaltgewalzte Stahlbänder glänzen durch beste Oberflächenoptik. Unser kontinuierlicher Produktionsprozess und moderne H2-Glühtechnologie ermöglichen die Herstellung hochwertiger Stahlbänder mit engen Dickentoleranzen.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "http://bfs24.de/wp-content/uploads/2017/07/BFS-Lieferprogramm.pdf",
+      "stelle": "BFS Lieferprogramm, Tabellen Edelstahl Rostfrei Federbandstahl (EN 10151) und Federbandstahl gehärtet (EN 10132-4)",
+      "zitat": "C75S 1.1248 EN 10132-4 1200 - max. 1900 MPa AISI 1075 SAE",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://info.formfedern.com/federbandstahl-c75-und-1-4310/",
+      "stelle": "Gutekunst Formfedern – Eigenschaften Federbandstahl C75S (DIN EN 10132-4) und 1.4310 (DIN EN 10151)",
+      "zitat": "Beim Federbandstahl C75S (DIN EN 10132-4) wird die Zugfestigkeit durch eine abschließende Wärmebehandlung erzielt, bei dem rostfreien Federbandstahl 1.4310 / X10CrNi18-8 (DIN EN 10151) durch den Kaltwalzvorgang.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.waelzholz.com/stahlwerkstoffe/bandstahl/federstahl",
+      "stelle": "C.D. Wälzholz – Federstähle DIN EN 10132-2021 (+AC / +AC-EW Werte)",
+      "zitat": "Die Streckgrenze als wichtigen Parameter können wir mit unserer Erfahrung in der Kombination von chemischer Zusammensetzung, Kaltwalzen und Wärmebehandlung äußerst exakt einstellen.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://swisssteel-group.com/content-media/documents/Data-Sheets/Engineering-Steel/1.5026_de.pdf",
+      "stelle": "Deutsche Edelstahlwerke / Swiss Steel – Werkstoffdatenblatt 1.5026 (56Si7, EN 10089), Mechanische Eigenschaften im vergüteten Zustand",
+      "zitat": "Der Federstahl 56Si7 wird hauptsächlich für Bauteile des Automobil- und Fahrzeugbaus mit Dämpfungseigenschaften, wie z. B. Fahrzeugfedern oder Stabilisatoren verwendet.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://swisssteel-group.com/content-media/documents/Data-Sheets/Engineering-Steel/1.7108_de.pdf",
+      "stelle": "Deutsche Edelstahlwerke / Swiss Steel – Werkstoffdatenblatt 1.7108 (61SiCr7, EN 10089), Mechanische Eigenschaften im vergüteten Zustand",
+      "zitat": "Der Federstahl 61SiCr7 wird hauptsächlich für Bauteile des Automobil- und Fahrzeugbaus mit Dämpfungseigenschaften, wie z. B. Fahrzeugfedern oder Stabilisatoren verwendet.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Federstahl",
+      "stelle": "Wikipedia – Federstahl (38Si7 und Streckgrenzenverhältnis > 85 %)",
+      "zitat": "Beispielsweise hat der Federstahl 38Si7 eine Elastizitätsgrenze (Streckgrenze) von mindestens 1150 N/mm² (bei einer Zugfestigkeit von 1300 bis 1600 N/mm²), verglichen mit 235 N/mm² bei dem Baustahl S235JR (Zugfestigkeit 360 N/mm²).",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.h2abc.com/material/detail.php?mid=azhlNWIxNTk0OQ==",
+      "stelle": "H2ABC Materialdatenblatt 38Si7 (1.5023, EN 10089, Zustand +QT)",
+      "zitat": "Hot rolled steels for quenched and tempered springs; technical delivery conditions",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.saarstahl.com/app/uploads/2024/03/20160318100831-51CrV4-50CrV4-.pdf",
+      "stelle": "Saarstahl – Werkstoff-Datenblatt 51CrV4 (50CrV4, 1.8159), Mechanische Eigenschaften im vergüteten Zustand +QT (d < 16 bis 250 mm)",
+      "zitat": "CrV-legierter Vergütungsstahl mit einer Festigkeit von 900 - 1200 N/mm² für Teile im allgemeinen Maschinen- und Fahrzeugbau, wie z.B. Getriebeteile, Ritzel, Wellen, Zahnräder usw.",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Kaltgewalzte Federstahlbänder sind dünne Flacherzeugnisse (typisch unter 3 bis 6 mm), die entweder über einen hohen Kohlenstoffgehalt (bis ca. 1,0 % bei C100S) gleichmäßig und verzugsarm gehärtet und angelassen werden oder als austenitischer Stahl (1.4310) durch hohe Kaltwalzgrade stark kaltverfestigen; dadurch erreichen sie Zugfestigkeiten bis über 2100–2300 N/mm². Warmgewalzte vergütbare Federstähle nach EN 10089 decken dagegen größere Stabdurchmesser und Blattquerschnitte ab, bei denen Legierungselemente wie Si, Cr und V für ausreichende Einhärtbarkeit und hohe Streckgrenzen (1150–1400 N/mm²) sorgen, die erreichbare Zugfestigkeit aber mit zunehmendem Querschnitt und zur Sicherstellung der Zähigkeit niedriger liegt (ca. 1300–1850 N/mm², bei dickeren Vergütungsquerschnitten auch darunter).",
+  "ausnahmen": "Abweichungen zwischen den Quellen und Einfluss der Lieferform: (1) Für C55S gehärtet nennt Durofer 1100–1700 N/mm², BFS 1000–max. 1700 MPa; für C100S gehärtet nennt Durofer 1200–2100 N/mm², BFS 1200–max. 2200 MPa; für C75S+QT nennt Gutekunst Formfedern 1600–1800 N/mm² ab Lager und 1400–1600 N/mm² nach Eigenwärmebehandlung von C75S+LC. (2) Für nichtrostendes Band 1.4310 nennt Gutekunst Formfedern 1100–1900 N/mm², BFS 900–max. 2300 MPa. (3) Bei 51CrV4 hängt die Zugfestigkeit stark von Produktnorm und Dicke ab: als kaltgewalztes Band (EN 10132-4) 1200–1800 N/mm², als dickeres Stab-/Flachmaterial nach Vergütungsstahldatenblatt (Saarstahl, EN 10083) 800–1300 N/mm². (4) Bei dünnen Kaltbändern sinkt die Biegbarkeit (zulässiger Biegeradius steigt stark an) mit steigender Zugfestigkeit, sodass stark umgeformte Federn im ungehärteten Zustand (+LC/+A) geformt und erst danach vergütet werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "tellerfedern_kennlinie_stapelung"
+    }
+  ]
+}

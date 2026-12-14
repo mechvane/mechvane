@@ -1,0 +1,158 @@
+{
+  "id": "bewegungsschrauben_zulaessige_flaechenpressung",
+  "aussage": "Bei Bewegungsschrauben (z. B. Trapezgewindetrieben) ist die mittlere Flächenpressung an den tragenden Gewindeflanken p = (F · P) / (l_1 · d_2 · π · H_1) <= p_zul (mit Axialkraft F, Teilung P, tragender Mutterngewindelänge l_1, Flankendurchmesser d_2 und Flankenüberdeckung H_1; bei Berücksichtigung des Traganteils x = 0,75 entsprechend höher) gegen Fressen und übermäßigen Verschleiß zu begrenzen. Die zulässige Flächenpressung p_zul hängt von der Werkstoffpaarung (Spindel/Mutter) und der Betriebsart (Dauer-, Aussetzer- oder seltener Betrieb) sowie bei Kunststoffen von der Gleitgeschwindigkeit v ab. Nach Lehrbuch- und Formelsammlungs-Richtwerten gelten für geschmierte Metallpaarungen [Dauerbetrieb / Aussetzerbetrieb / seltener Betrieb] in N/mm² (MPa): Stahl / Stahl (ungehärtet, nur kurzzeitig bzw. langsam wegen Fressgefahr) 8 / 12 / 16 N/mm²; Stahl / Grauguss 5 / 8 / 10 N/mm²; Stahl / Bronze (CuZn-/CuSn-Legierungen) 10 / 15 / 20 N/mm²; Stahl gehärtet / Bronze 15 / 22 / 30 N/mm². Für Stahl / Kunststoff gelten geschwindigkeitsabhängig bei v = 30 m/min nur 2 / 3 / 4 N/mm² und bei langsamerer Bewegung v = 10 m/min entsprechend 5 / 8 / 10 N/mm². Hersteller von Trapezgewindetrieben (z. B. NEFF) empfehlen für motorische Bewegungsantriebe allgemein maximal p_zul = 5 N/mm² für hohe Lebensdauer und nennen als Werkstoffgrenzen p < 15 N/mm² (G-CuSn7ZnPb, G-CuSn12ZnPb, 9 SMn 28K) bzw. 10 N/mm² (PETP) in Verbindung mit zulässigen p·v-Grenzwerten (300 N/mm²·m/min für Rg 7, 400 für G-Bz 12, 200 für GG 22/25 und 100 für PETP).",
+  "werte": [
+    {
+      "name": "p_zul Stahl / Stahl (Dauerbetrieb)",
+      "wert": 8,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / Stahl (Aussetzerbetrieb)",
+      "wert": 12,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / Stahl (seltener Betrieb)",
+      "wert": 16,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / Grauguss (Dauerbetrieb)",
+      "wert": 5,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / Grauguss (Aussetzerbetrieb)",
+      "wert": 8,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / Grauguss (seltener Betrieb)",
+      "wert": 10,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / CuZn- und CuSn-Legierung bzw. Bronze (Dauerbetrieb)",
+      "wert": 10,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / CuZn- und CuSn-Legierung bzw. Bronze (Aussetzerbetrieb)",
+      "wert": 15,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / CuZn- und CuSn-Legierung bzw. Bronze (seltener Betrieb)",
+      "wert": 20,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl gehärtet / CuZn- und CuSn-Legierung bzw. Bronze (Dauerbetrieb)",
+      "wert": 15,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl gehärtet / CuZn- und CuSn-Legierung bzw. Bronze (Aussetzerbetrieb)",
+      "wert": 22,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl gehärtet / CuZn- und CuSn-Legierung bzw. Bronze (seltener Betrieb)",
+      "wert": 30,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / Kunststoff bei Gleitgeschwindigkeit v = 30 m/min (Dauer- / Aussetz- / seltener Betrieb)",
+      "bereich": [2, 4],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Stahl / Kunststoff bei Gleitgeschwindigkeit v = 10 m/min (Dauer- / Aussetz- / seltener Betrieb)",
+      "bereich": [5, 10],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Empfohlene maximale Flächenpressung p_zul für Bewegungsantriebe (NEFF)",
+      "wert": 5,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässiger pv-Wert G-CuSn7ZnPb (Rg 7, NEFF)",
+      "wert": 300,
+      "einheit": "N/mm²·m/min"
+    },
+    {
+      "name": "Zulässiger pv-Wert G-CuSn12 (G-Bz 12, NEFF)",
+      "wert": 400,
+      "einheit": "N/mm²·m/min"
+    },
+    {
+      "name": "Zulässiger pv-Wert Grauguss GG 22 / GG 25 (NEFF)",
+      "wert": 200,
+      "einheit": "N/mm²·m/min"
+    },
+    {
+      "name": "Zulässiger pv-Wert Kunststoff PETP (NEFF)",
+      "wert": 100,
+      "einheit": "N/mm²·m/min"
+    },
+    {
+      "name": "Traganteil der Gewindegänge x (Schweizer-FN)",
+      "wert": 0.75,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Stahl gehärtet",
+      "Grauguss",
+      "Bronze",
+      "Rotguss",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Antriebstechnik"
+    ],
+    "feature": [
+      "Bewegungsschraube",
+      "Trapezgewinde",
+      "Gewindemutter"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.pearson.de/media/muster/ext/9783863267094.pdf",
+      "stelle": "Kapitel 8.6 Bewegungsschrauben und Spindeln, S. 133, Gl. (8.107) und Tabelle Zulässige Flächenpressungen",
+      "zitat": "Flächenpressung an den Gewindeflanken",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/bewegungsschrauben/bewegungsschrauben.php",
+      "stelle": "Abschnitt Gewindebeanspruchung: Flächenpressung im Gewinde und Richtwerte für zul. Flächenpressung",
+      "zitat": "Die auf die Spindel wirkende Druck-und Zugkraft beansprucht die Gewindegänge auf Pressung. Die unten aufgeführten zulässigen Flächenpressungen sind einzuhalten.",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.neff-gewindetriebe.de/servicecenter/knowledge/trapezgewindetriebe-berechnungsgrundlagen",
+      "stelle": "Abschnitte Werkstoffkennwerte, Tragfähigkeit von Trapezgewindetrieben und pv-Werte",
+      "zitat": "Die zulässige Flächenpressung ist in erster Linie abhängig von der Gleitgeschwindigkeit des Gewindetriebes. Bei Bewegungsantrieben sollte die Flächenpressung den Wert von 5 N/mm2 nicht überschreiten.",
+      "abgerufen": "2026-12-05"
+    }
+  ],
+  "begruendung": "Gleitende Gewindeflanken unter Axialkraft erzeugen Reibungswärme und abrasiven bzw. adhäsiven Verschleiß. Höhere Einschaltdauern und Gleitgeschwindigkeiten lassen weniger Zeit zur Wärmeabfuhr und Schmierfilmregeneration, weshalb p_zul im Dauerbetrieb gegenüber Aussetzer- und seltenem Betrieb deutlich abzumindern und über das Produkt p·v zu begrenzen ist.",
+  "ausnahmen": "Die Tabellenrichtwerte setzen ausreichende Schmierung und übliche Gleitgeschwindigkeiten voraus; bei Stahl/Stahl besteht im Dauerbetrieb akute Fressgefahr (Kaltverschweißen), weshalb diese Paarung nur für langsame oder kurzzeitige Handverstellungen geeignet ist. Herstellerkataloge geben für rein statische Belastung (ohne Bewegung) teilweise höhere Werte an (z. B. Mädler bis 25 N/mm² für Stahl C35 ohne Sicherheitsfaktor, dynamisch maximal 10 N/mm²; PA6.6+MoS2 bis 35 N/mm² spezifisch bei 23 °C).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din103_trapezgewinde_steigung_flankendurchmesser"
+    }
+  ]
+}

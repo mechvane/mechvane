@@ -1,0 +1,137 @@
+{
+  "id": "bolzen_stifte_gelenke_mindesthaerte_hrc_hv",
+  "aussage": "Für Bolzen und Stifte in bewegten oder hochbelasteten Gelenken gilt als Grundregel (eAssistant), dass der Bolzen bzw. Stift härter als das umgebende Bauteil ausgeführt, wärmebehandelt (Vergütungs- oder Einsatzstahl) und geschliffen wird, um Fressen und vorzeitigen Verschleiß zu vermeiden. Je nach Gelenkausführung und Herstellervorgabe liegen die üblichen Mindesthärten bzw. Oberflächenhärten bei 50 bis 60 HRC bzw. 550 bis 650 HV 30: (1) Für Bolzen und Wellen als Gegenlauffläche von Gelenklagern (insbesondere als Loslager mit axialer Verschiebbarkeit im Innenring) fordert SKF eine Mindesthärte von 50 HRC (Oberflächenrauheit Rz <= 10 µm), FLURO bei Gelenklagern eine Oberflächenhärte von HRC > 56 (Rz <= 10 µm) bzw. bei zylindrischen Gleitbuchsen HRc >= 55 (Rz <= 1 µm; bei geringerer Härte greift der Abminderungsfaktor f7 = 1 - (55 - HRC) · 0,04) und THK bei Spielpassung unter schwerer Belastung gegen Verrutschen im Innenring mindestens 58 HRC (Ra <= 0,8 µm). (2) Bei Gabelköpfen mit gehärteter Querbohrung als Gelenk-Gegenpartner werden 60 ± 2 HRC bei mindestens 0,3 mm Einhärtetiefe eingesetzt (mbo Oßwald). (3) Für durchgehärtete Zylinderstifte (Passstifte) nach DIN EN ISO 8734 Typ A bzw. DIN 6325 sind 550 bis 650 HV 30 (mbo Oßwald) bzw. 60 ± 2 HRC (Biker Normalien) üblich.",
+  "werte": [
+    {
+      "name": "Mindesthärte Gelenkbolzen / Welle bei Gelenklagern als Loslager (SKF)",
+      "wert": 50,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindest-Oberflächenhärte Gegenlauf-Bolzen bei zylindrischen Gleitbuchsen (FLURO)",
+      "wert": 55,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindest-Oberflächenhärte Gegenlauf-Bolzen bei Gelenklagern (FLURO, HRC > 56)",
+      "wert": 56,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindesthärte Gelenkbolzen bei Spielpassung und schwerer Belastung (THK)",
+      "wert": 58,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Richtwert Härte gehärteter Gabelkopf-Querbohrung und durchgehärteter Zylinderstifte ISO 8734 / DIN 6325 (± 2 HRC)",
+      "wert": 60,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Härtebereich durchgehärteter Zylinderstifte DIN EN ISO 8734 Typ A (mbo Oßwald)",
+      "bereich": [550, 650],
+      "einheit": "HV 30"
+    },
+    {
+      "name": "Mindest-Einhärtetiefe bei gehärteter Gabelkopf-Querbohrung (mbo Oßwald)",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximal zulässige Oberflächenrauheit Rz am Gelenkbolzen für Gelenklager (SKF / FLURO)",
+      "wert": 10,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximal zulässige Oberflächenrauheit Rz am Gegenlauf-Bolzen für Gleitbuchsen (FLURO)",
+      "wert": 1,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximal zulässige Oberflächenrauheit Ra am Gelenkbolzen bei schwerer Belastung (THK)",
+      "wert": 0.8,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Einsatzstahl",
+      "Vergütungsstahl",
+      "Werkzeugstahl",
+      "Automatenstahl gehärtet"
+    ],
+    "verfahren": [
+      "Einsatzhärten",
+      "Durchhärten",
+      "Schleifen"
+    ],
+    "feature": [
+      "Bolzen",
+      "Gelenkbolzen",
+      "Zylinderstift",
+      "Gelenklager",
+      "Gabelkopf"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/SKF/4407I_G.pdf",
+      "stelle": "SKF Gelenklager und Gelenkköpfe, Kap. 2 Empfehlungen – 5. Verschiebbarkeit von Loslagern und Rauheit der Lagersitzflächen (S. 36)",
+      "zitat": "Die Mindesthärte sollte bei 50 HRC",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://fluro.de/04_service-support/downloads/hochleistung/hochleistung_englisch_2015.pdf",
+      "stelle": "FLURO High Performance Catalogue, Selection as floating bearing (S. 17) und Sliding bushings GB...ZW (S. 64)",
+      "zitat": "HRc ≥ 55 and a roughness of Rz ≤ 1.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://tech.thk.com/de/products/pdf/de_a21_012.pdf",
+      "stelle": "THK Konstruktionshinweise Gelenklager, Abschnitt Ausführung Bolzen (S. A21-12)",
+      "zitat": "Um dieses Abrutschen zu vermeiden, muss der Bolzen eine Härte von min. 58 HRC haben, und die Oberflächenrauhigkeit darf max. Ra0,8 betragen.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/zylinderstift-din-en-iso-8734-a-1-5-x-8-stahl-blank-oberflaechenrauheit-ra-0-8-m",
+      "stelle": "Produktdatenblatt Zylinderstift DIN EN ISO 8734 A (Abschnitt Werkstoff / Härte)",
+      "zitat": "Stahl, Typ A: Stift durchgehärtet, Härte 550 HV30 bis 650 HV30",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/gabelkopf-mit-gehaerteter-querbohrung-aehnlich-din-71752-din-iso-8140-cetop-rp102p-g-16x32-m16fg-stahl-galv-verzinkt-weiss",
+      "stelle": "Produktdatenblatt Gabelkopf mit gehärteter Querbohrung ähnlich DIN 71752 (Abschnitt Werkstoff / Härte)",
+      "zitat": "Automatenstahl 1.0715 (11SMn30) / 1.0718 (11SMnPb30), Härte 60±2 HRC, Einhärtetiefe: min. 0,3 mm",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "http://www.biker-normalien.com/fileadmin/user_upload/pdfs/PDF-fuer-Druck/en/Dowel_Pins_DIN_6325__DIN-EN-ISO-8734_.pdf",
+      "stelle": "Biker Normalien Datenblatt Dowel Pins DIN 6325 / DIN-EN-ISO 8734",
+      "zitat": "The dowel pin are made from alloy tool steel with a hardness of HRc 60 ± 2.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch19.html",
+      "stelle": "eAssistant HTML-Handbuch, Kap. 19.4 Werkstoffauswahl für Bolzen und Stifte",
+      "zitat": "Für die Bolzen wählt man meist einen härteren Werkstoff als für die Bauteile, um Fressgefahr und Verschleiß zu vermeiden. Normbolzen werden aus Automatenstahl hergestellt. Hochbelastete Gelenkbolzen werden aus Vergütungs- und Einsatzstahl hergestellt, wärmebehandelt und geschliffen.",
+      "abgerufen": "2026-12-12"
+    }
+  ],
+  "begruendung": "In geschwenkten, oszillierenden oder axial verschieblichen Bolzen- und Stiftgelenken herrscht Misch- bis Grenzreibung unter hoher Flächenpressung. Eine harte, feingeschliffene Bolzenoberfläche (50 bis 60 HRC bzw. 550 bis 650 HV) verhindert plastisches Einlaufen, Kaltverschweißen (Fressen) und das Aufreiben weicherer Gegenflächen bzw. wartungsfreier PTFE-Gleitschichten; zudem muss ein durchgehärteter oder randschichtgehärteter Stift beim Einpressen und unter Querkraft härter sein als das umgebende Bauteil.",
+  "ausnahmen": "Ungehärtete Normbolzen (z. B. nach ISO 2340 / ISO 2341 aus Automaten- oder unlegiertem Baustahl) und ungehärtete Zylinderstifte (ISO 2338) sind bei rein statischen Verbindungen, sehr niedrigen Flächenpressungen, untergeordneter Schalt- oder Spielzahl sowie in wartungsfreien Polymer-Gelenken zulässig, solange kein Einlaufen auftritt. Bei Unterschreitung von 55 HRC an zylindrischen Gleitbuchsen lässt FLURO eine rechnerische Abminderung der Lebensdauer über den Härtefaktor f7 = 1 - (55 - HRC) · 0,04 zu. Bei dünnen Randschichten ist die Härtemessung nach Vickers (HV) mit begrenzter Prüfkraft der Rockwell-Prüfung (HRC) vorzuziehen, um ein Durchdrücken der Härteschicht zu vermeiden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenke_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2338_zylinderstifte_ungehaertet_abmessungen"
+    }
+  ]
+}

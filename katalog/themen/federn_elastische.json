@@ -1,0 +1,315 @@
+{
+  "id": "federn_elastische",
+  "titel": "Elastische Federn im Maschinenbau: Auslegung, Werkstoffe und Nachweise",
+  "bereich": "federn",
+  "angelegt": "2026-12-06",
+  "herkunft": "gliederung",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Wie berechnet man die Federrate einer zylindrischen Schraubendruckfeder aus Runddraht aus Schubmodul, Drahtdurchmesser, mittlerem Windungsdurchmesser und Anzahl der federnden Windungen?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand"
+      ]
+    },
+    {
+      "id": "f2",
+      "frage": "Welche Kennwerte (Schubmodul, Elastizitätsmodul, drahtdurchmesserabhängige Mindestzugfestigkeit) bestimmen Steifigkeit und zulässige Beanspruchung einer Metallfeder, und in welcher Einheit werden sie angegeben?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "federwerkstoffe_schubmodul_zulaessige_spannung"
+      ]
+    },
+    {
+      "id": "f3",
+      "frage": "Welcher Schubmodul in N/mm² ist für gängige Federstähle und für Federdrähte aus Kupferlegierungen anzusetzen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "federwerkstoffe_schubmodul_stahl_kupferlegierungen"
+      ]
+    },
+    {
+      "id": "f4",
+      "frage": "Wie lautet die Näherungsformel für die Mindestzugfestigkeit eines runden Federdrahts in Abhängigkeit vom Drahtdurchmesser, und welche Konstanten gehen darin ein?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "federdraht_mindestzugfestigkeit_drahtdurchmesser_naeherungsformel"
+      ]
+    },
+    {
+      "id": "f5",
+      "frage": "Welche zulässige Torsionsschubspannung darf man bei statisch belasteten Schraubenfedern aus patentiert gezogenem Federstahldraht ansetzen, und wie hängt sie von der Drahtsorte ab?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "schraubenfedern_statisch_zulaessige_torsionsschubspannung_drahtsorte"
+      ]
+    },
+    {
+      "id": "f6",
+      "frage": "Wie wird der Spannungskorrekturfaktor für die Torsionsschubspannung bei Schraubenfedern aus dem Verhältnis von Windungsdurchmesser zu Drahtdurchmesser bestimmt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "schraubenfedern_spannungskorrekturfaktor_bergstraesser_wahl"
+      ]
+    },
+    {
+      "id": "f7",
+      "frage": "Wie führt man den Dauerfestigkeitsnachweis einer kaltgeformten Druckfeder über die Torsionsschubspannung nach dem Goodman-Verfahren, und welche Spannung ist dabei unkorrigiert, welche korrigiert anzusetzen?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "druckfedern_dauerfestigkeit_schubspannung_goodman"
+      ]
+    },
+    {
+      "id": "f8",
+      "frage": "Ab welchem Verhältnis von freier Länge zu Mittelwindungsdurchmesser ist bei Druckfedern mit Knicken zu rechnen, und wie gehen Lagerungsart der Federenden und Knicklänge in die Berechnung des Knickfederwegs ein?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "druckfedern_knickung_knickfederweg"
+      ]
+    },
+    {
+      "id": "f9",
+      "frage": "Wie groß ist die Blocklänge einer Druckfeder zu bemessen, und welcher Mindestabstand zwischen den Windungen ist im Betrieb einzuhalten?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand"
+      ]
+    },
+    {
+      "id": "f10",
+      "frage": "Wie berechnet man die Kraft-Weg-Kennlinie einer Tellerfeder, und wie wirkt sich das Stapeln in Reihe oder parallel auf Federkraft und Federweg aus?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "tellerfedern_kennlinie_stapelung"
+      ]
+    },
+    {
+      "id": "f11",
+      "frage": "Welcher Reibungsfaktor für die Randreibung ist bei der Abschätzung der Kraft eines Tellerfederpakets anzusetzen, und wie verändert er die Paketkraft?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "tellerfederpaket_randreibung_reibungsfaktor"
+      ]
+    },
+    {
+      "id": "f12",
+      "frage": "Welches Radialspiel zwischen Führungsbolzen bzw. Führungshülse und Tellerfeder ist nach gängiger Norm vorzusehen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "tellerfedern_fuehrungsspiel_bolzen_huelse"
+      ]
+    },
+    {
+      "id": "f13",
+      "frage": "Welche Dauerfestigkeitswerte (Spannungsamplitude bei Grenzlastspielzahl) gelten für nicht kugelgestrahlte Tellerfedern, und wie unterscheiden sie sich von kugelgestrahlten?",
+      "art": "wert",
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "Frei zugängliche Quellen (Mubea-Handbuch, Gutekunst Federn 1x1, Reliable Pressings, MITcalc, Schnorr) nennen Grenzlastspielzahl N = 2·10^6 (99 % Überlebenswahrscheinlichkeit) sowie relativ 15–25 % höhere Dauerfestigkeit durch Kugelstrahlen (MITcalc), liefern aber keine textuell ablesbaren Spannungsamplituden für nicht kugelgestrahlte Tellerfedern; die Dauerfestigkeitsschaubilder liegen nur kostenpflichtig (DIN EN 16983 / DIN 2093) bzw. als Bild-Diagramme vor (spirol.com zudem HTTP 403)."
+    },
+    {
+      "id": "f14",
+      "frage": "Wie berechnet man die Biegespannung im Federdraht einer zylindrischen Drehfeder (Schenkelfeder) und daraus die Drehfederrate?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "drehfedern_schenkelfedern_federrate_vorspannung"
+      ]
+    },
+    {
+      "id": "f15",
+      "frage": "Welcher Spannungsbeiwert q ist bei zylindrischen Drehfedern für die Biegespannung anzusetzen, und wie hängt er vom Verhältnis Windungsdurchmesser zu Drahtdurchmesser ab?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "drehfedern_spannungsbeiwert_q_biegespannung"
+      ]
+    },
+    {
+      "id": "f16",
+      "frage": "Wie berechnet man die Federrate und die maximale Torsionsspannung einer Drehstabfeder mit Kreisquerschnitt aus Schubmodul, Durchmesser und wirksamer Länge?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "drehstabfeder_kreisquerschnitt_federrate_torsionsspannung"
+      ]
+    },
+    {
+      "id": "f17",
+      "frage": "Wie ermittelt man die innere Schubspannung einer Zugfeder unter statischer Belastung, und welche Korrekturfaktoren und Vorspannung sind dabei zu berücksichtigen?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "zugfedern_schubspannung_vorspannung_korrekturfaktor"
+      ]
+    },
+    {
+      "id": "f18",
+      "frage": "Welche Ösenformen kommen bei Zugfedern zur Krafteinleitung in Frage, und welchen Einfluss hat die Ösenform auf Spannung und Festigkeit?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "zugfedern_oesenformen_spannung_festigkeit"
+      ]
+    },
+    {
+      "id": "f19",
+      "frage": "Wie geht man bei der Auslegung einer Druckfeder oder Zugfeder aus Vorgaben zu Federkraft, Federweg und Bauraum vor, bis man Draht, Windungszahl und Länge festlegt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "druck_zugfeder_auslegungsgang_kraft_weg_bauraum"
+      ]
+    },
+    {
+      "id": "f20",
+      "frage": "Welche Zugfestigkeit besitzen kaltgewalzte Federstahlbänder nach gängiger Norm im Vergleich zu warmgewalzten vergütbaren Federstählen, jeweils in N/mm²?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "federstahlband_kaltgewalzt_warmgewalzt_zugfestigkeit"
+      ]
+    },
+    {
+      "id": "f21",
+      "frage": "Welche Zugfestigkeitswerte gelten für Federdrähte aus Kupferlegierungen, und in welchem Bereich liegen sie je nach Legierung in N/mm²?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "federdraht_kupferlegierungen_zugfestigkeit"
+      ]
+    },
+    {
+      "id": "f22",
+      "frage": "Welche Kennwerte (Shore-Härte, Schubmodul, Elastizitätsmodul) sind für die Auslegung von Gummifedern maßgeblich, und welche Größenordnungen gelten dafür in N/mm²?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gummifedern_shore_haerte_schubmodul_elastizitaetsmodul"
+      ]
+    },
+    {
+      "id": "f23",
+      "frage": "Wie hängt die Steifigkeit einer Gummifeder von ihrer Formgebung und dem Belastungsfall (Druck, Schub, Zug) ab, und welcher Formfaktor wird dafür verwendet?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "gummifedern_steifigkeit_formfaktor_druck_schub_zug"
+      ]
+    },
+    {
+      "id": "f24",
+      "frage": "Welche zulässige Verformung oder Dehnung ist bei Gummifedern unter Dauerbelastung und bei Temperatureinfluss einzuhalten, angegeben in Prozent?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gummifedern_zulaessige_verformung_dehnung_dauerbelastung_temperatur"
+      ]
+    },
+    {
+      "id": "f25",
+      "frage": "Welche Schubspannungsamplitude ist bei Schraubenfedern mit einer Grenzlastspielzahl von 10^7 ertragbar, und wie hängt sie von der Vorspannung der Feder ab?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "schraubenfedern_schubspannungsamplitude_1e7_vorspannung"
+      ]
+    },
+    {
+      "id": "f26",
+      "frage": "Worin unterscheidet sich der Festigkeitsnachweis kalt- und warmgeformter Schraubendruckfedern, und welche Konsequenzen hat das für die Wahl der Dauerfestigkeitswerte?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "schraubendruckfedern_kalt_warmgeformt_festigkeitsnachweis"
+      ]
+    },
+    {
+      "id": "f27",
+      "frage": "Welche zulässige Torsionsschubspannung darf man bei statisch belasteten Schraubenfedern aus nichtrostendem Federstahldraht (EN 10270-3) und ölschlussvergütetem Draht (EN 10270-2) ansetzen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "schraubenfedern_statisch_zulaessige_torsionsschubspannung_en10270_2_3"
+      ]
+    },
+    {
+      "id": "f28",
+      "frage": "Wie stark steigert Kugelstrahlen die Dauerfestigkeit von Tellerfedern gegenüber nicht kugelgestrahlten Ausführungen, und worauf beruht die Wirkung?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "tellerfedern_kugelstrahlen_dauerfestigkeit_wirkung"
+      ]
+    },
+    {
+      "id": "f29",
+      "frage": "Wie wird die maximale Biege- und Torsionsspannung im Übergangsbogen einer angebogenen Zugfederöse rechnerisch nachgewiesen?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "zugfeder_oese_uebergangsbogen_biege_torsionsspannung"
+      ]
+    },
+    {
+      "id": "f30",
+      "frage": "Welcher Versteifungsfaktor zwischen dynamischer und statischer Federrate sowie welche Kriechwerte bei Dauerlast gelten für Gummifedern verschiedener Elastomere?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "gummifedern_versteifungsfaktor_dynamisch_statisch_kriechen"
+      ]
+    },
+    {
+      "id": "f31",
+      "frage": "Welcher Relaxations- bzw. Setzverlust (prozentualer Kraftverlust) tritt bei Schraubendruckfedern unter statischer Dauerlast und erhöhter Temperatur auf, und ab welcher Temperatur sind wärmefeste Federwerkstoffe nötig?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f32",
+      "frage": "Welche Zeitfestigkeitsfaktoren (Verhältnis der zulässigen Hubspannung bei N = 10^6 bzw. 10^5 zur Dauerhubfestigkeit) gelten für kalt- und warmgeformte Schraubendruckfedern nach DIN EN 13906-1 und neueren Berechnungsrichtlinien?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f33",
+      "frage": "Welchen Einfluss haben das Vorsetzen und das Festwalzen auf Eigenspannungen, Setzverhalten und Lebensdauer von Tellerfedern?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f34",
+      "frage": "Welchen Einfluss haben eingezogene Endwindungen (verkleinerter Ösendurchmesser) auf die Biege- und Torsionsspannung sowie auf die Einbaulänge und Federrate von Zugfedern?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f35",
+      "frage": "Welcher mechanische Verlustfaktor (tan delta) gilt für Gummifedern verschiedener Elastomere (NR, CR, NBR, IIR, EPDM, VMQ, PUR), und ab welcher Schwingamplitude begrenzt die Eigenerwärmung die Auslegung?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

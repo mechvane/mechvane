@@ -1,0 +1,206 @@
+{
+  "id": "kunststoff_kohlegraphit_gleitlager_pv_trockenlauf",
+  "aussage": "Bei reinen (massiven) thermoplastischen Kunststoff-Gleitlagern sowie Kohlegraphit-Lagern begrenzt im Trockenlauf vor allem die Reibungserwärmung den maximal zulässigen pv-Wert (pv = p · v, mit p = F / (d · b) in MPa bzw. N/mm² und v in m/s), da weder ein tragender Flüssigkeitsfilm noch ein hochwärmeleitender Metallrücken wie bei Verbundlagern vorhanden ist. Zudem ist der pv-Richtwert keine reine Werkstoffkonstante, sondern sinkt mit zunehmender Gleitgeschwindigkeit v und hängt stark von Wärmeabfuhr, Umgebungstemperatur und Einschaltdauer ab. Typische Richtwerte für den maximalen pv-Wert im Trockenlauf (gegen Stahlwelle, je nach Quelle in MPa · m/s bzw. N/mm² · m/s sowie umgerechnet aus psi · fpm): (1) Reines POM-C: 0,15 MPa·m/s bei v = 0,1 m/s bzw. 0,10 MPa·m/s bei v = 1,0 m/s (L-Tech Tabelle 4; Stagnoli nennt 0,15 MPa·m/s als kritische Obergrenze für ungeschmiertes POM und PA6; US-Richtwerte Alro/QBC: 2.700 bis 3.000 psi·fpm für Acetal; POM-H + PTFE-Faser Delrin AF: 8.300 psi·fpm). (2) Reines PA 6 / PA 6 G: PA 6 extrudiert 0,11 MPa·m/s (v = 0,1 m/s) bzw. 0,07 MPa·m/s (v = 1,0 m/s), Guss-PA 6 G 0,13 bzw. 0,08 MPa·m/s (L-Tech Tabelle 4; Alro/QBC: 2.700 bis 3.000 psi·fpm für ungeschmiertes PA6), während ölmodifiziertes PA 6 G (Oilamid) 0,23 bzw. 0,15 MPa·m/s (L-Tech) und festschmierstoffgefülltes Nylon (Nylatron NSM) bis 15.000 psi·fpm (Alro) erreichen. (3) PTFE rein vs. PTFE-Compound: Ungefülltes PTFE liegt wegen starker Kriechneigung nur bei 0,05 MPa·m/s bei v = 0,1 m/s (L-Tech; QBC: 1.000 psi·fpm, Alro: 2.200 psi·fpm bei 100 fpm); PTFE-Compounds erreichen 0,40 MPa·m/s für PTFE + Kohle bei v = 0,1 m/s (L-Tech), 8.000 psi·fpm für Fluorosint 207 mit 4:1-Sicherheit (Alro), 10.000 psi·fpm für gefülltes PTFE (QBC) bzw. 11.000 bis 15.000 psi·fpm für PTFE mit 25 % Glasfaser, 40 % Bronze oder 10 % Graphit/Kohle (Alro). (4) PEEK rein vs. PEEK-Compound: Ungefülltes PEEK erreicht 0,34 MPa·m/s (v = 0,1 m/s) bzw. 0,22 MPa·m/s (v = 1,0 m/s, L-Tech; Alro: 8.500 psi·fpm für Ketron PEEK 1000); gleitmodifizierte PEEK-Compounds erreichen 0,66 MPa·m/s (v = 0,1 m/s) bzw. 0,42 MPa·m/s (v = 1,0 m/s, PEEK-GL bei L-Tech) und 0,701 MPa·m/s bzw. 20.000 psi·ft/min mit 4:1-Sicherheitsfaktor (Ketron PEEK HPV bei Quadrant/Alro; PEEK CA30: 17.000 psi·fpm; hochgefülltes Spritzguss-Compound iglidur P als Referenzwert: max. 0,39 MPa·m/s trocken bei +20 °C). (5) Kohlegraphit-Lager (Kunstkohle): Für den dauerhaften Trockenlauf (Basis Verschleiß 0,25 µm/h) nennt Morgan max. pv = 0,11 N/mm²·m/s (p <= 1,4 N/mm², v <= 1,25 m/s; Kurzzeitbetrieb 3–6 Monate: 0,178 N/mm²·m/s) sowie für Metall-Kohle 0,145 N/mm²·m/s im Dauerlauf (Kurzzeit 0,216 N/mm²·m/s, p bis 2,8 N/mm²) und für Elektrographit bei erhöhter Temperatur bis 0,055 N/mm²·m/s. SGL Carbon (SIGRAFINE) gibt im Trockenlauf p <= 0,3 N/mm² bis v <= 1 m/s bzw. p <= 1,5 N/mm² bis v <= 0,1 m/s an; QBC nennt 15.000 psi·fpm als Obergrenze für Kohlegraphit mit Hinweis auf deutliche Abminderung im Dauerbetrieb.",
+  "werte": [
+    {
+      "name": "Maximaler pv-Richtwert POM-C im Trockenlauf (v = 0,1 bis 1,0 m/s, L-Tech)",
+      "bereich": [0.1, 0.15],
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Richtwert PA 6 (extrudiert) im Trockenlauf (v = 0,1 bis 1,0 m/s, L-Tech)",
+      "bereich": [0.07, 0.11],
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Richtwert PA 6 G (Guss) im Trockenlauf (v = 0,1 bis 1,0 m/s, L-Tech)",
+      "bereich": [0.08, 0.13],
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Richtwert PA 6 G mit Ölzusatz (Oilamid) im Trockenlauf (v = 0,1 bis 1,0 m/s, L-Tech)",
+      "bereich": [0.15, 0.23],
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Richtwert ungefülltes PTFE im Trockenlauf bei v = 0,1 m/s (L-Tech)",
+      "wert": 0.05,
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Richtwert PTFE-Kohle-Compound im Trockenlauf bei v = 0,1 m/s (L-Tech)",
+      "wert": 0.4,
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Richtwert ungefülltes PEEK im Trockenlauf (v = 0,1 bis 1,0 m/s, L-Tech)",
+      "bereich": [0.22, 0.34],
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Richtwert gleitmodifiziertes PEEK-GL im Trockenlauf (v = 0,1 bis 1,0 m/s, L-Tech)",
+      "bereich": [0.42, 0.66],
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Limiting PV Ketron PEEK HPV (PTFE/Graphit/CF-Compound, 4:1 Sicherheit, QTM 55007)",
+      "wert": 0.701,
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert iglidur P Vollkunststoff-Gleitlager im Trockenlauf bei +20 °C (igus)",
+      "wert": 0.39,
+      "einheit": "MPa · m/s"
+    },
+    {
+      "name": "Limiting PV Acetal (POM) bzw. Nylon (PA 6) trocken nach US-Tabelle (QBC)",
+      "wert": 3000,
+      "einheit": "psi · fpm"
+    },
+    {
+      "name": "Limiting PV ungefülltes PTFE trocken (QBC)",
+      "wert": 1000,
+      "einheit": "psi · fpm"
+    },
+    {
+      "name": "Limiting PV gefülltes PTFE (PTFE-Compounds) trocken (Alro Fluorosint / QBC)",
+      "bereich": [8000, 10000],
+      "einheit": "psi · fpm"
+    },
+    {
+      "name": "Limiting PV Ketron PEEK HPV trocken mit 4:1-Sicherheitsfaktor (Quadrant)",
+      "wert": 20000,
+      "einheit": "psi · fpm"
+    },
+    {
+      "name": "Maximaler pv-Wert Kohlegraphit im Dauer-Trockenlauf (Morgan, Verschleiß 0,25 µm/h)",
+      "wert": 0.11,
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Kohlegraphit im Kurzzeit-Trockenlauf 3 bis 6 Monate (Morgan)",
+      "wert": 0.178,
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Metall-Kohle im Trockenlauf (Dauer- / Kurzzeitbetrieb, Morgan)",
+      "bereich": [0.145, 0.216],
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Elektrographit bei erhöhter Temperatur im Trockenlauf (Morgan)",
+      "wert": 0.055,
+      "einheit": "N/mm² · m/s"
+    },
+    {
+      "name": "Zulässige Grenzwerte p und v Kohlegraphit Dauer-Trockenlauf (Morgan: p <= 1,4 N/mm², v <= 1,25 m/s)",
+      "bereich": [1.25, 1.4],
+      "einheit": "m/s bzw. N/mm²"
+    },
+    {
+      "name": "Zulässige Flächenpressung SIGRAFINE Kohlegraphit im Trockenlauf (v <= 1 bzw. <= 0,1 m/s, SGL Carbon)",
+      "bereich": [0.3, 1.5],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Limiting PV Kohlegraphit trocken vor Dauerbetriebs-Abminderung (QBC)",
+      "wert": 15000,
+      "einheit": "psi · fpm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "POM",
+      "POM-C",
+      "PA 6",
+      "PA 6 G",
+      "PTFE",
+      "PTFE-Compound",
+      "PEEK",
+      "Kohlegraphit",
+      "Metall-Kohle",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Gleitlagerung",
+      "Trockenlauf"
+    ],
+    "feature": [
+      "Gleitlager",
+      "Lagerbuchse",
+      "pv-Wert"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://l-te.ch/wp-content/uploads/2024/04/technische-unterlagen-konstruktionshilfe.pdf",
+      "stelle": "L-Tech Konstruktionshilfe – Kapitel Gleitlager aus Kunststoff, Tabelle 4: Werkstoffrichtwerte (S. 54)",
+      "zitat": "Für dynamisch belastete Lager wird üblicherweise der pv-Wert (Produkt aus Flächenpressung und mittleren Gleitgeschwindigkeit) als Kenngröße gewählt.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://irp.cdn-website.com/69e6d873/files/uploaded/KetronPeek-HPV-DS-1.pdf",
+      "stelle": "Quadrant EPP Datenblatt Ketron HPV PEEK (QTM 55007, 4:1 safety factor)",
+      "zitat": "Limiting Pressure Velocity 0.701 MPa-m/sec 20000 psi-ft/min 4:1 safety factor; QTM 55007",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.alro.com/resources/webresources/alrocom/plasticsreferancecatalog/pdfs/FULL-Plastics-Guide.pdf",
+      "stelle": "Alro Plastics Guide – Limiting PV charts & tables (Acetal S. 2-8, Nylon S. 3-7/3-18, PEEK S. 9-22, PTFE S. 9-57)",
+      "zitat": "Rotational Wear is measured as a Limiting PV value. The Limiting PV value is the amount of pressure and velocity a material can experience before melting.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.stagnoligears.com/de/motorgetriebe/pom-vs-pa6/",
+      "stelle": "Stagnoli Gears – Tribologischer Vergleich POM vs. PA6",
+      "zitat": "Bei Anwendungen mit einem Pv-Wert von mehr als 0,15 MPa * m/s ohne Schmierung könnten sowohl POM als auch PA6 nicht ausreichen.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.igus.ch/gleitlager/werkstoffe/universeller-einsatz/iglidur-p-werkstoffdaten",
+      "stelle": "igus Werkstoffdaten iglidur P (pv-Wert im Trockenlauf gegen Stahlwelle)",
+      "zitat": "pv-Wert, max. (trocken): 0,39 [MPa · m/s]",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.morganperformancecarbon.com/media/dzzluovf/white-paper-morgan-carbon-bearings.pdf",
+      "stelle": "Morgan Performance Carbon White Paper – Section 3.1 Dry operation (3.1.1.1 Carbon-graphite, 3.1.1.2 Metal-carbon, 4.2.1 Electro-graphite)",
+      "zitat": "For long period running maximum PV 0,145. For short period running maximum PV 0,216.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.sglcarbon.com/pdf/SGL-Broschuere-Spezialgraphite-fuer-die-Automobilindustrie-DE.pdf",
+      "stelle": "SGL Carbon SIGRAFINE Spezialgraphite – Berechnungsrichtlinien Trockenlauf und Mischreibung (S. 20)",
+      "zitat": "Unsere SIGRAFINE Werkstoffe eignen sich sowohl für den Nass- und Trockenlauf als auch für Mischreibung.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.qbcbearings.com/TechInfo/PDF/TechT42_44.pdf",
+      "stelle": "QBC Bearings Technical Section – Section 3.3 Table 3-2 (T-42)",
+      "zitat": "A PV limit of 15000 ordinarily can be used for dry operation of carbon bearings. This should be reduced for continuous running with a steady load over a long period of time to avoid excessive wear.",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Im Trockenlauf wird die gesamte Reibungsleistung μ · p · v als Wärme an der Gleitfläche freigesetzt und muss über Welle und Gehäuse abgeführt werden. Da reine Kunststoffe (Wärmeleitfähigkeit ca. 0,2–0,3 W/(m·K)) deutlich schlechter Wärme leiten als Metall-Polymer-Verbundlager, liegen ihre zulässigen pv-Werte (ca. 0,05 bis 0,7 MPa·m/s) weit unter denen dünnwandiger Verbundbuchsen (1,6 bis 4,3 MPa·m/s). Ungefülltes PTFE zeigt trotz niedrigem Reibwert wegen Kriechneigung und geringer Druckfestigkeit den niedrigsten pv-Wert (0,05 MPa·m/s); Füllstoffe (Kohle, Graphit, Glasfaser, Bronze) erhöhen Steifigkeit, Wärmeleitung und Verschleißfestigkeit und vervielfachen den pv-Grenzwert bei PTFE- und PEEK-Compounds. Kohlegraphit besitzt zwar eine hohe Temperaturbeständigkeit und Formstabilität ohne Kriechen, wird aber bei ungeschmiertem Dauerlauf thermisch-tribologisch (Verschleißziel ca. 0,25 µm/h bei Morgan) auf etwa 0,11 bis 0,30 N/mm²·m/s begrenzt.",
+  "ausnahmen": "Die ausgewiesenen pv-Grenzwerte gelten je nach Prüfmethode unter unterschiedlichen Sicherheitsfaktoren (QTM 55007 enthält bei Alro und Quadrant einen 4:1-Sicherheitsfaktor, L-Tech bezieht sich auf Trockenlauf/Einbauschmierung bei v = 0,1 bzw. 1,0 m/s, Morgan auf 0,25 µm/h Verschleiß im Dauerbetrieb) und weichen daher zahlenmäßig voneinander ab: Für Kohlegraphit im Dauer-Trockenlauf gibt Morgan konservativ 0,11 N/mm²·m/s an, SGL Carbon erlaubt bis p <= 0,3 N/mm² bei v <= 1 m/s (entsprechend 0,30 N/mm²·m/s), während der QBC-Richtwert von 15.000 psi·fpm (~0,53 MPa·m/s) ausdrücklich für Dauerlast abzumindern ist. Bei Einmalschmierung beim Einbau, Aussetzbetrieb mit kurzen Einschaltzeiten, harter feinstgeschliffener Gegenlauffläche (bei Kohlegraphit typisch > 50 HRC, Rz = 0,5–0,8 µm) oder Übergang zu Nass-/Medienlauf steigen die zulässigen pv-Werte erheblich.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_werkstoffe_pv_grenzwert_einheit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iglidur_pv_wert_schmierung"
+    }
+  ]
+}

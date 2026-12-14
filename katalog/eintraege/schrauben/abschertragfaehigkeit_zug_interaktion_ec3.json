@@ -1,0 +1,120 @@
+{
+  "id": "abschertragfaehigkeit_zug_interaktion_ec3",
+  "aussage": "Im Stahlbau nach Eurocode 3 (EN 1993-1-8:2005, Abschnitt 3.6.1, Tabelle 3.4) berechnet sich der Bemessungswert der Abschertragfähigkeit einer Schraube je Scherfuge zu F_v,Rd = (α_v · f_ub · A) / γ_M2 mit der Schraubenzugfestigkeit f_ub und dem empfohlenen Teilsicherheitsbeiwert γ_M2 = 1,25 (sofern der Nationale Anhang keinen abweichenden Wert vorgibt). Liegt die Scherfuge im gewindelosen Schaft, ist als maßgebende Fläche der Schaftquerschnitt A = A_g = π · d² / 4 mit α_v = 0,6 für alle Festigkeitsklassen anzusetzen. Liegt die Scherfuge im Gewindeteil, gilt der Spannungsquerschnitt A = A_s mit α_v = 0,6 für die Festigkeitsklassen 4.6, 5.6 und 8.8 sowie α_v = 0,5 für die Festigkeitsklassen 4.8, 5.8, 6.8 und 10.9. Die zugehörige Bemessungs-Zugtragfähigkeit beträgt F_t,Rd = (k_2 · f_ub · A_s) / γ_M2 mit k_2 = 0,9 für Regelschrauben und k_2 = 0,63 für Senkschrauben. Bei gleichzeitiger Beanspruchung aus einwirkender Abscherkraft F_v,Ed und einwirkender Zugkraft F_t,Ed (Grenzzustand der Tragfähigkeit) muss zusätzlich zu den Einzelnachweisen F_v,Ed <= F_v,Rd (bzw. F_b,Rd) und F_t,Ed <= F_t,Rd (bzw. B_p,Rd) die lineare Zug-Abscher-Interaktion F_v,Ed / F_v,Rd + F_t,Ed / (1,4 · F_t,Rd) <= 1,0 eingehalten werden.",
+  "werte": [
+    {
+      "name": "Abscherbeiwert alpha_v (Schaft in der Scherfuge, alle Festigkeitsklassen)",
+      "wert": 0.6,
+      "einheit": ""
+    },
+    {
+      "name": "Abscherbeiwert alpha_v (Gewinde in der Scherfuge, Festigkeitsklassen 4.6, 5.6, 8.8)",
+      "wert": 0.6,
+      "einheit": ""
+    },
+    {
+      "name": "Abscherbeiwert alpha_v (Gewinde in der Scherfuge, Festigkeitsklassen 4.8, 5.8, 6.8, 10.9)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Zugbeiwert k2 (Regelschrauben außer Senkschrauben)",
+      "wert": 0.9,
+      "einheit": ""
+    },
+    {
+      "name": "Zugbeiwert k2 (Senkschrauben)",
+      "wert": 0.63,
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener Teilsicherheitsbeiwert gamma_M2 für Schraubenverbindungen (EN 1993-1-8)",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Interaktionsfaktor im Nenner des Zugterms (Ft,Ed / (1,4 · Ft,Rd))",
+      "wert": 1.4,
+      "einheit": ""
+    },
+    {
+      "name": "Zulässiger Grenzwert der linearen Zug-Abscher-Interaktion",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Abminderungsfaktor bei geschnittenen Gewinden außerhalb EN 1090",
+      "wert": 0.85,
+      "einheit": ""
+    },
+    {
+      "name": "Grenz-Anschlusslänge L_j / d für Abminderung langer Anschlüsse mit beta_Lf",
+      "wert": 15,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Stahlbau",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Schraubverbindung",
+      "Bohrung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "4.6",
+      "4.8",
+      "5.6",
+      "5.8",
+      "6.8",
+      "8.8",
+      "10.9"
+    ]
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/bolt-design-properties",
+      "stelle": "Abschnitte Shear strength of bolts, Tensile strength of bolts, Combined shear and tension und Notes (EN 1993-1-8 Table 3.4, § 3.6.1, § 3.8)",
+      "zitat": "The shear resistance of the bolt per shear plane Fv,Rd is provided in EN1993-1-8 Table 3.4:",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube_ec3/schraubenverbindung_ec3.php",
+      "stelle": "Abschnitte Abscherung von Schrauben, Zugtragfähigkeit sowie Abscherung und Zug – Interaktionsnachweis",
+      "zitat": "Interaktionsnachweis bei Scherkraft und Zugkraft gleichzeitig wirkend.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://calc.dlubal.com/de/formeln/steel-bolt-shear-resistance-fvr-rd--en-1993-1-8-2005",
+      "stelle": "Formelkatalog EN 1993-1-8:2005, Abschnitt 3.6.1, Tabelle 3.4 (Abschertragfähigkeit einer Schraube je Scherfuge Fv,Rd)",
+      "zitat": "Schraubenverbindungen auf Abscheren nach EN 1993-1-8, Tabelle 3.4.",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Beim Abscheren von Stahlschrauben bestimmt die Scherfugenlage (ungeschwächter Schaft A_g vs. gewindegeschwächter Spannungsquerschnitt A_s) den tragenden Querschnitt, während α_v das Verhältnis von Schub- zu Zugfestigkeit sowie die Duktilität der Festigkeitsklasse abbildet (0,5 statt 0,6 bei den spröderen bzw. kaltverfestigten Klassen 4.8, 5.8, 6.8 und 10.9 im Gewindebereich). Die lineare Interaktionsbeziehung mit Faktor 1,4 im Zugterm erlaubt bei reiner Vollauslastung auf Zug noch einen kleinen Queranteil bzw. begrenzt kombinierte Zug-Schub-Spannungen konservativ unter Einbeziehung der Einzelnachweisgrenzen F_v,Ed <= F_v,Rd und F_t,Ed <= F_t,Rd.",
+  "ausnahmen": "Die angegebene Formel F_v,Rd gilt je Scherfuge nur für normale Rundlöcher nach EN 1090-2 (Tabelle 11). Überschreitet bei Scher-Lochleibungsverbindungen die Gesamtdicke von Futterblechen t_p > d / 3, ist F_v,Rd mit dem Futterblech-Abminderungsfaktor β_p zu reduzieren (EN 1993-1-8, § 3.6.1(12)); bei langen Anschlüssen mit Abstand L_j > 15 · d zwischen den Endschrauben in Kraftrichtung ist F_v,Rd aller Schrauben mit β_Lf abzumindern (§ 3.8(1)). Bei geschnittenen Gewinden, die nicht EN 1090 entsprechen, sind die Tragfähigkeiten mit 0,85 abzumindern (§ 3.6.1(3)). Planmäßig vorgespannte gleitfeste Verbindungen der Kategorie C (8.8 und 10.9) werden im Zug-Schub-Fall zusätzlich über den abgeminderten Gleitwiderstand F_s,Rd nachgewiesen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "lochleibungstragfaehigkeit_alpha_b_k1_ec3_ec9"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitwiderstand_schlupfkraft_ec3"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passschrauben_scherverbindungen_lochspiel"
+    }
+  ]
+}

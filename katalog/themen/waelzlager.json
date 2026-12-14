@@ -1,0 +1,239 @@
+{
+  "id": "waelzlager",
+  "titel": "Auslegung, Gestaltung und Berechnung von Wälzlagern und Wälzführungen",
+  "bereich": "lager",
+  "angelegt": "2026-12-06",
+  "herkunft": "gliederung",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Welche Belastungsarten nehmen Wälzlager je nach Bauform auf, und wie beeinflusst das die Lagerwahl?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f2",
+      "frage": "Welche Hauptabmessungen (Bohrung, Außendurchmesser, Breite, Kantenabstand) haben die Rillenkugellager der Reihen 6000 bis 6005 nach DIN 625-1?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "din625_rillenkugellager_hauptabmessungen"
+      ]
+    },
+    {
+      "id": "f3",
+      "frage": "Welche dynamische Tragzahl C ist für Wälzlager maßgebend, und in welcher Einheit wird sie angegeben?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f4",
+      "frage": "Welche statische Tragzahl C0 ist für Stillstand oder sehr langsame Drehung maßgebend, und in welcher Einheit wird sie angegeben?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Welche Ermüdungsgrenzbelastung Cu kennzeichnet ein Wälzlager, und in welcher Einheit wird sie angegeben?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f6",
+      "frage": "Welche Radialfaktoren X und Axialfaktoren Y gehen in die dynamische äquivalente Lagerbelastung ein, und wovon hängen sie ab?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f7",
+      "frage": "Welche Faktoren X0 und Y0 gehen in die statische äquivalente Lagerbelastung ein, und wovon hängen sie ab?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f8",
+      "frage": "Wie ist der Drehzahlfaktor fn für die Lebensdauerberechnung zu bestimmen, und von welcher Größe hängt er ab?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f9",
+      "frage": "Welcher Lebensdauerfaktor fL wird zur Umrechnung zwischen geforderter Lebensdauer und Tragzahl verwendet, und wie wird er bestimmt?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f10",
+      "frage": "Welcher Härteeinflussfaktor fH ist anzusetzen, wenn Lagerringe oder Wellenlaufbahnen unter der Sollhärte liegen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f11",
+      "frage": "Welche Richtwerte für die anzustrebende nominelle Lebensdauer L10h gelten je nach Anwendung von Wälzlagerungen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f12",
+      "frage": "Welche Toleranzfelder für Gehäusebohrungen nach DIN 5425 gelten bei Punktlast am Außenring?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f13",
+      "frage": "Welche Anschlussmaße (Schulter- und Anlagedurchmesser sowie Radien) sind für Wälzlagersitze in DIN 5418 vorgegeben?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f14",
+      "frage": "Wie wird das Viskositätsverhältnis κ aus Betriebsviskosität und Bezugsviskosität gebildet, und welche Bereiche kennzeichnen Mischreibung?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f15",
+      "frage": "Welcher Verunreinigungsbeiwert ec nach DIN ISO 281 ist je nach Sauberkeitsgrad des Schmierstoffs anzusetzen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f16",
+      "frage": "Welcher Lebensdauerbeiwert aISO nach DIN ISO 281 hängt von Viskositätsverhältnis und Verunreinigung ab, und wie wird er bestimmt?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f17",
+      "frage": "Welche zulässige Verkippung des Außenrings gegenüber dem Innenring darf ein Wälzlager ohne Lebensdauerverlust haben?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f18",
+      "frage": "Welche Belastungsverhältnisse (Last im Verhältnis zur Tragzahl) gelten bei linearen Wälzführungen als Richtwert?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f19",
+      "frage": "Welche Lagerluftklasse ist zu wählen, wenn ein Lager mit Presspassung montiert wird und im Betrieb erwärmt wird?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_lagerluft_presspassung_temperatur"
+      ]
+    },
+    {
+      "id": "f20",
+      "frage": "Welche Gehäusebohrungstoleranz ist für axial verschiebbare Loslager mit stehendem Außenring vorzusehen?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_gehaeusepassung_loslager"
+      ]
+    },
+    {
+      "id": "f21",
+      "frage": "Welcher maximale Übergangsradius ist an der Schulter von Welle oder Gehäuse zulässig, wenn das Lager an der Schulter anliegt?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_schulter_uebergangsradius"
+      ]
+    },
+    {
+      "id": "f22",
+      "frage": "Welche Wellentoleranz ist bei Wälzlagern unter Radialbelastung je nach Wellendurchmesser und Belastungshöhe zu wählen?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_wellenpassung_umfangslast"
+      ]
+    },
+    {
+      "id": "f23",
+      "frage": "Welche Passung ist für Lagerringe unter Umfangslast erforderlich, damit sie nicht wandern?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "skf_lagersitze_6000_schulter_radius"
+      ]
+    },
+    {
+      "id": "f24",
+      "frage": "Wie werden Festlager axial sowohl auf der Welle als auch im Gehäuse festgelegt, wenn eine Übermaßpassung allein nicht ausreicht?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_axiale_festlegung_mutter_sicherungsring_schulter"
+      ]
+    },
+    {
+      "id": "f25",
+      "frage": "Welche Fase ist an der Öffnung eines additiv gefertigten Lagersitzes anzubringen?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_einfuehrfase_3ddruck"
+      ]
+    },
+    {
+      "id": "f26",
+      "frage": "Welche Größen bestimmen bei fettgeschmierten Wälzlagern die Fettfüllmenge und das Nachschmierintervall?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_fettschmierung_fuellmenge_nachschmierung_drehzahl"
+      ]
+    },
+    {
+      "id": "f27",
+      "frage": "Wie bildet man die dynamische äquivalente Lagerbelastung P aus Radial- und Axialkraft?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f28",
+      "frage": "Wie berechnet man die nominelle Lebensdauer L10h aus Tragzahl, äquivalenter Belastung und Drehzahl?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f29",
+      "frage": "Wie wird die modifizierte Lebensdauer aus der nominellen Lebensdauer mit aISO und weiteren Beiwerten gebildet?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f30",
+      "frage": "Wie prüft man die statische Sicherheit eines Wälzlagers gegen die statische Tragzahl C0?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

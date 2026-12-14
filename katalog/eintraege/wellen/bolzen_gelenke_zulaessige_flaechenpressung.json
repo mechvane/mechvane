@@ -1,0 +1,115 @@
+{
+  "id": "bolzen_gelenke_zulaessige_flaechenpressung",
+  "aussage": "Bei Bolzenverbindungen mit gleitenden Flächen (Gelenke und Drehpunkte bei niedrigen Gleitgeschwindigkeiten, Einbaufall Gleitsitz mit glattem Bolzen) ist für die Auslegung die mittlere Flächenpressung p = F / (d · t) über die projizierte Fläche maßgebend (im Gegensatz zu nicht gleitenden Verbindungen, bei denen meist die Biegung dominiert). Typische zulässige mittlere Flächenpressungen p_zul (in N/mm²) liegen bei ruhender / schwellender / wechselnder Belastung je nach Werkstoff des schwächeren Partners (Auge/Lasche) und Quelle bei: S235, E295 und Stahlguss 30 / 24 / 12 N/mm² (schweizer-fn.de) bzw. 30 / 25 / 10 N/mm² (neue-physik.de); Grauguss bzw. Gusseisen sowie CuSn-/CuZn-Legierungen (Bronze, Messing) 40 / 32 / 16 N/mm² (schweizer-fn.de) bzw. 40 / 30 / 15 N/mm² (neue-physik.de); AlCuMg- und AlSi-Legierungen 20 / 16 / 8 N/mm² (schweizer-fn.de) bzw. AlCuMg-Legierung 20 / 15 / 10 N/mm² (neue-physik.de). Die zulässige Flächenpressung p_zul ist kein reiner Werkstoffkennwert, sondern hängt ab von: (1) der Werkstoffpaarung und Festigkeit/Härte des schwächeren Fügepartners (Bolzen werden i. d. R. aus härterem, wärmebehandeltem und geschliffenem Stahl als die Lasche gewählt, um Fressen und Verschleiß zu vermeiden), (2) der Belastungsart (ruhend, schwellend, wechselnd; JUS Spanntechnik empfiehlt bei schwellender/wechselnder Last allgemein 50–70 % des ruhenden Werts) und der Lastwechselzahl, (3) dem Einbaufall (Gleitsitz deutlich niedriger als Presssitz oder gekerbter Sitz), sowie (4) Oberflächenhärte, Oberflächenrauheit, Schmierung/Relativbewegung und Betriebstemperatur.",
+  "werte": [
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz S235 / E295 / Stahlguss (ruhend)",
+      "wert": 30,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz S235 / E295 / Stahlguss (schwellend, schweizer-fn.de / neue-physik.de)",
+      "bereich": [24, 25],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz S235 / E295 / Stahlguss (wechselnd, neue-physik.de / schweizer-fn.de)",
+      "bereich": [10, 12],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz Grauguss / CuSn- / CuZn-Legierungen (ruhend)",
+      "wert": 40,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz Grauguss / CuSn- / CuZn-Legierungen (schwellend, neue-physik.de / schweizer-fn.de)",
+      "bereich": [30, 32],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz Grauguss / CuSn- / CuZn-Legierungen (wechselnd, neue-physik.de / schweizer-fn.de)",
+      "bereich": [15, 16],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz AlCuMg- / AlSi-Legierungen (ruhend)",
+      "wert": 20,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz AlCuMg- / AlSi-Legierungen (schwellend, neue-physik.de / schweizer-fn.de)",
+      "bereich": [15, 16],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Bolzen Gleitsitz AlCuMg- / AlSi-Legierungen (wechselnd, schweizer-fn.de / neue-physik.de)",
+      "bereich": [8, 10],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Abminderung zulässiger Pressung bei schwellender/wechselnder Last (Richtwert JUS Spanntechnik)",
+      "bereich": [50, 70],
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "S235",
+      "E295",
+      "Stahlguss",
+      "Grauguss",
+      "CuSn-Legierung",
+      "CuZn-Legierung",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Auslegung"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzenverbindung",
+      "Gelenk",
+      "Lagerauge"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Abschnitt Bolzenverbindungen – Tabelle Zulässige Beanspruchung für glatte Bolzen bei Gleitsitz (N/mm²)",
+      "zitat": "Zulässige Beanspruchung für glatte Bolzen bei Gleitsitz (N/mm²)",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.neue-physik.de/326.9_Flaechenpressung.php",
+      "stelle": "Tabelle Zulässige Flächenpressung bei Stift- und Bolzenverbindungen (Stahl) – Einbaufall 3: Gleitsitz mit glattem Bolzen",
+      "zitat": "Einbaufall 3: Gleitsitz mit glattem Bolzen",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/flaechenpressung-berechnen-2/",
+      "stelle": "Abschnitte Zulässige Flächenpressung und Einflussfaktoren auf die zulässige Pressung",
+      "zitat": "Die zulässige Pressung ist kein fester Materialkennwert, sondern wird aus Werkstoffversuchen, der Belastungsart (ruhend, schwellend, wechselnd) und Erfahrungswerten abgeleitet.",
+      "abgerufen": "2026-12-06"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch19.html",
+      "stelle": "Kapitel 19.2.4 Querbelastete Bolzenverbindung und 19.4 Werkstoffauswahl",
+      "zitat": "Bei einer Bolzenverbindung werden die Bolzen auf Biegung, Schub und Flächenpressung beansprucht. Bei nicht gleitenden Flächen ist die Biegung maßgebend, bei gleitenden Flächen die Flächenpressung.",
+      "abgerufen": "2026-12-06"
+    }
+  ],
+  "begruendung": "Bei bewegten Bolzengelenken tritt wegen der Spielpassung und Schwenkbewegung unter Last ein Linien- bzw. Teilflächenkontakt im Mischreibungsgebiet auf. Gegenüber einem festen Presssitz (z. B. S235 ruhend 100 N/mm²) müssen die zulässigen Flächenpressungen im Gleitsitz deutlich niedriger begrenzt werden (30 N/mm² ruhend, 10–12 N/mm² wechselnd), um Fressen, übermäßigen Verschleiß, Schmierfilmverdrängung und Ausschlagen des Lagerauges zu verhindern; wechselnde Lasten erhöhen die Ermüdungs- und Einlaufbeanspruchung zusätzlich gegenüber ruhender oder schwellender Last.",
+  "ausnahmen": "Die Tabellenwerte von schweizer-fn.de und neue-physik.de weichen bei schwellender und wechselnder Last um 1–2 N/mm² voneinander ab (z. B. S235 schwellend 24 vs. 25 N/mm², wechselnd 12 vs. 10 N/mm²); im Zweifel ist der niedrigere Wert konservativ anzusetzen. Die Werte gelten für einfache glatte Gelenkbolzen bei niedrigen Gleitgeschwindigkeiten; bei eingepressten Gleitlagerbuchsen (Sinterbronze, CuSn8 gerollt, PTFE-Verbund oder Kunststoff) gelten die jeweiligen Buchsen- und pv-Grenzwerte, bei festsitzenden Bolzen (Presssitz) wesentlich höhere Lochleibungswerte (z. B. S235 ruhend 100 N/mm² laut neue-physik.de) und bei Schiefstellung droht örtlich weit höhere Kantenpressung.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "sicherungsscheibe_din6799_sicherungsring_din471_auswahl_axialkraft",
+  "aussage": "Die Wahl zwischen einer Sicherungsscheibe nach DIN 6799 (Bauform RA) und einem Sicherungsring nach DIN 471 (Regelausführung A, schwere Ausführung AS; für Bohrungen DIN 472 J/JS) richtet sich nach Montagerichtung, Wellendurchmesser, axialer Belastung, Kerbwirkung und Drehzahl: (1) Montage & Bauraum: DIN-6799-Sicherungsscheiben besitzen keine Zangenlöcher und werden radial von der Seite in die Einstichnut aufgesteckt (mit Ringspender und Greifer gut automatisierbar); sie benötigen kein freies Wellenende und eignen sich für durchgehende Wellen, Bolzen und Konstruktionen mit kleiner radialer Bauhöhe bei kleinen Durchmessern von d_1 = 1,0 bis 38,0 mm (Nennmaß d_2 = 0,8 bis 24,0 mm; Wegertseder nennt bis ca. 38 mm, Seeger-Orbis RA 1,2 bis RA 24,0 für d_1 = 1,4 bis 38,0 mm). Sicherungsringe nach DIN 471 werden dagegen mittels Sicherungsringzange (DIN 5254 ZGA) axial über ein freies Wellenende aufgespreizt und decken d_1 = 3 bis 1000 mm ab (Wegertseder-Shop bis 107 mm; schwere Ausführung AS 12 bis 100 mm). (2) Nutgeometrie & Drehzahl: DIN 6799 greift mit nur drei Lappen in eine deutlich tiefere Nut ein (z. B. bei Welle d_1 = 20 mm: RA 15,0 mit d_2 = 15,0 mm, Nuttiefe t = 2,5 mm gegenüber DIN 471 A 20 mit d_2 = 19,0 mm, t = 0,5 mm), schwächt den Wellenquerschnitt also stärker und verträgt geringere Fliehkräfte (Ablösedrehzahl n_abl nach Seeger-Orbis 6.000 bis 47.000 1/min bei RA 24,0 bis RA 1,2 gegenüber 29.000 1/min bei A 20 und 360.000 1/min bei A 3). (3) Aufnehmbare Axialkräfte nach Seeger-Orbis (maßgebend ist jeweils das kleinere von Nuttragfähigkeit F_N bei R_e = 200 N/mm² bzw. Ringtragfähigkeit F_R bei scharfkantiger Anlage / F_Rg bei Kantenabstand g; Werte ohne Sicherheit gegen Fließen bzw. Dauerbruch, mindestens 3-fache Sicherheit gegen statischen Bruch, Empfehlung S >= 1,25): DIN 6799 (RA 1,2 bis RA 24,0, d_1 = 1,5 bis 30,0 mm) erreicht F_N = 0,04 bis 13,00 kN, F_R = 0,12 bis 15,00 kN und F_Rg = 0,06 bis 4,00 kN; DIN 471 Regelausführung erreicht bereits bei A 4 bis A 100 (d_1 = 4 bis 100 mm) F_N = 0,2 bis 90,0 kN, F_R = 0,50 bis 206,00 kN und F_Rg = 0,30 bis 29,00 kN (Großringe A 470 bis A 500 über 1843 kN), und die schwere Ausführung AS 12 bis AS 100 steigert F_R auf 11,30 bis 368,00 kN (F_N = 1,53 bis 90,00 kN, F_Rg = 4,5 bis 51,6 kN). Bei gleichem Wellendurchmesser (z. B. d_1 = 20 mm) ist die Ringtragfähigkeit F_R von DIN 471 A 20 (16,80 kN) mehr als doppelt so hoch wie bei DIN 6799 RA 15,0 (7,80 kN; A 30: F_R = 31,20 kN gegenüber RA 24,0: 15,00 kN), während AS 20 mit F_R = 26,60 kN noch darüber liegt.",
+  "werte": [
+    {
+      "name": "Wellendurchmesserbereich DIN 6799 Sicherungsscheiben (Seeger RA 1,2–24,0 / Wegertseder)",
+      "bereich": [1.4, 38],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich DIN 471 Sicherungsringe Regelausführung (Seeger-Orbis / Wegertseder)",
+      "bereich": [3, 1000],
+      "einheit": "mm"
+    },
+    {
+      "name": "Nuttragfähigkeit F_N DIN 6799 (RA 1,2 bei d_1 = 1,5 mm bis RA 24,0 bei d_1 = 30,0 mm, Seeger)",
+      "bereich": [0.04, 13.0],
+      "einheit": "kN"
+    },
+    {
+      "name": "Ringtragfähigkeit F_R DIN 6799 bei scharfkantiger Anlage (RA 1,2 bis RA 24,0, Seeger)",
+      "bereich": [0.12, 15.0],
+      "einheit": "kN"
+    },
+    {
+      "name": "Ringtragfähigkeit F_Rg DIN 6799 bei Kantenabstand g (RA 1,2 bis RA 24,0, Seeger)",
+      "bereich": [0.06, 4.0],
+      "einheit": "kN"
+    },
+    {
+      "name": "Nuttragfähigkeit F_N DIN 471 Regelausführung (A 4 bis A 100, Seeger)",
+      "bereich": [0.2, 90.0],
+      "einheit": "kN"
+    },
+    {
+      "name": "Ringtragfähigkeit F_R DIN 471 Regelausführung bei scharfkantiger Anlage (A 4 bis A 100, Seeger)",
+      "bereich": [0.5, 206.0],
+      "einheit": "kN"
+    },
+    {
+      "name": "Ringtragfähigkeit F_Rg DIN 471 Regelausführung bei Kantenabstand g (A 4 bis A 100, Seeger)",
+      "bereich": [0.3, 29.0],
+      "einheit": "kN"
+    },
+    {
+      "name": "Vergleich d_1 = 20 mm: DIN 6799 RA 15,0 (F_N = 7,00 kN / F_R = 7,80 kN / F_Rg = 3,30 kN)",
+      "bereich": [3.3, 7.8],
+      "einheit": "kN"
+    },
+    {
+      "name": "Vergleich d_1 = 20 mm: DIN 471 A 20 (F_N = 5,3 kN / F_R = 16,80 kN / F_Rg = 3,75 kN)",
+      "bereich": [3.75, 16.8],
+      "einheit": "kN"
+    },
+    {
+      "name": "Vergleich d_1 = 20 mm: DIN 471 schwere Ausführung AS 20 (F_N = 5,50 kN / F_R = 26,60 kN / F_Rg = 5,8 kN)",
+      "bereich": [5.5, 26.6],
+      "einheit": "kN"
+    },
+    {
+      "name": "Ringtragfähigkeit F_R DIN 471 schwere Ausführung AS 12 bis AS 100 (Seeger)",
+      "bereich": [11.3, 368.0],
+      "einheit": "kN"
+    },
+    {
+      "name": "Empfohlene Mindestsicherheit S gegen Fließen / Dauerbruch bei Tragfähigkeitsrechnung (Seeger)",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Ablösedrehzahl n_abl DIN 6799 (RA 24,0 bis RA 1,2, Seeger, x1000 1/min)",
+      "bereich": [6, 47],
+      "einheit": "x1000 1/min"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Stahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Montage",
+      "Auslegung",
+      "Einstechen"
+    ],
+    "feature": [
+      "Sicherungsscheibe",
+      "Sicherungsring",
+      "Bolzen",
+      "Welle",
+      "Sicherungsringnut"
+    ],
+    "groesse": [
+      "d1 = 1,4..1000 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/zertifikate/SEEGER-KATALOGUE-light-2022_11.pdf",
+      "stelle": "Produktübersicht (S. 4, 8), Maßliste 18 AS 12–100 (S. 52–53), Maßliste 32 RA 1,2–24,0 (S. 68–69), Kap. 7.1 Tragfähigkeit (S. 119–122)",
+      "zitat": "Seeger-Sicherungsscheiben [...] RA 1,2 – RA 24,0 / DIN 6799",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/pdf_datenblaetter/datenblatt_seeger-ringe_471.pdf",
+      "stelle": "Maßlisten A 3 – A 56 und A 57 – A 152 / DIN 471 (F_N, F_R, F_Rg, n_abl)",
+      "zitat": "Seeger-Ringe für Wellen [...] A 3 – A 56 / DIN 471",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.wegertseder.com/DIN-6799-Sicherungsscheiben-fuer-Wellen",
+      "stelle": "Produktbeschreibung DIN 6799 Sicherungsscheiben für Wellen (radiale Montage ohne Zangenlöcher, bis ca. 38 mm)",
+      "zitat": "Zur Montage werden sie einfach auf die Nut der Welle gesteckt. Eine Zange ist zur Verarbeitung nicht nötig, weshalb sie auch nicht, anders als DIN 471, über zwei Zangenlöcher verfügen.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.wegertseder.com/DIN-471-Sicherungsringe-fuer-Wellen-Regelausfuehrung",
+      "stelle": "Produktbeschreibung DIN 471 Sicherungsringe für Wellen (axiale Lagesicherung mit Sicherungsringzange)",
+      "zitat": "Der Sicherungsring gemäß DIN 471 ist als flacher Ring gestanzt und anschließend geschliffen. Zwei Lochungen ermöglichen die Montage oder Demontage mittels einer Sicherungsringzange.",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Ein geschlossener Sicherungsring nach DIN 471 umschließt die Welle nahezu vollkreisförmig in einer flachen, präzisen Nut und überträgt axiale Lasten über den gesamten Nutumfang auf eine große Stützfläche bei geringer Kerbwirkung. Eine radial aufsteckbare Sicherungsscheibe nach DIN 6799 benötigt dagegen einen offenen Schlitz, wodurch sie den Nutgrund nur an drei inneren Lappen berührt und für ausreichenden radialen Überstand deutlich tiefer eingestochen werden muss; deshalb wählt man DIN 6799 vor allem für kleine, gering bis mäßig axial belastete Bolzen/Wellen oder ohne freies Wellenende sowie für automatisierte Radialmontage, während DIN 471 (und bei großen Kräften die schwere Ausführung AS) für den allgemeinen Maschinenbau mit größeren Axialkräften, Wälzlagern und höheren Drehzahlen vorgesehen ist.",
+  "ausnahmen": "Die in den Maßlisten angegebenen Nuttragfähigkeiten F_N gelten für einen Bezugs-Wellenwerkstoff mit Streckgrenze R_e = 200 N/mm² und Bundlängenverhältnis n/t >= 3 sowie bei DIN 6799 für einen bestimmten Bezugswellendurchmesser d_1' (bei abweichender Streckgrenze, kleinerem n/t oder anderem d_1 ist umzurechnen). Bei abgerundeten oder gefasten Gegenbauteilen (z. B. Wälzlager-Innenringe) sinkt die Ringtragfähigkeit stark von F_R auf F_Rg ab (z. B. bei A 20 von 16,80 kN auf 3,75 kN); hier schafft eine Stützscheibe nach DIN 988 Abhilfe. Bei hohen Axialkräften kann außerdem eine zu weit aufgespreizte DIN-6799-Scheibe bei der Montage bleibend geschwächt werden; für hohe Drehzahlen oder geschlitzte/keilgenutete Wellen kommen alternativ K- oder V-Ringe bzw. Sprengringe infrage.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din6799_sicherungsscheiben_wellen_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din471_sicherungsringe_wellen_nutabmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenk_axiale_sicherung"
+    }
+  ]
+}

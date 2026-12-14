@@ -1,0 +1,103 @@
+{
+  "id": "bolzen_gelenk_axiale_sicherung",
+  "aussage": "In Gelenkverbindungen werden Bolzen üblicherweise mit Spielpassung montiert und müssen daher konstruktiv gegen axiales Wandern und Herausfallen gesichert werden. Bewährte konstruktive Maßnahmen sind (vorrangig formschlüssig): (1) Einseitiger Bolzenkopf (DIN EN ISO 2341) kombiniert mit gegenseits angeordnetem Sicherungselement oder beidseitige Sicherung am kopflosen Bolzen (DIN EN ISO 2340); kopflose Bolzen werden bevorzugt als Gelenkbolzen eingesetzt, Kopfbolzen mit Gewindezapfen und Sechskantmutter als festsitzende Lager- und Achsbolzen. (2) Splint nach DIN EN ISO 1234 oder Federstecker nach DIN 11024 durch eine Querbohrung am Bolzenende: Die Schenkel eines Splints aus weichem Stahl werden nach dem Durchstecken aufgespreizt (Richtlänge rund 2× Bolzendurchmesser); bei wichtigen Verbindungen ist ein Splint nur einmal zu verwenden, und Splinte/Federstecker dürfen keine Betriebskräfte übertragen. Für häufig gelöste Gelenke werden Federstecker eingesetzt. (3) Sicherungsringe (DIN 471) oder Sicherungsscheiben (DIN 6799) in eingestochenen Ringnuten: Sie bestehen aus Federstahl und bilden eine axial belastbare Schulter; wegen der hohen Kerbwirkung der Nut sind sie ausschließlich an den biegungsfreien Enden des Bolzens anzuordnen. Bei großen Fasen oder Abrundungen der Gegenbauteile verhindern Stützscheiben nach DIN 988 ein Umstülpen des Sicherungsrings, während Passscheiben das axiale Spiel einstellen. Sprengringe ohne Ösen verformen sich bei der Montage leicht und eignen sich nur für geringe axiale Belastungen; nutfreie Greif- oder Spannringe können axiales Spiel bis zur Spielfreiheit ausgleichen. (4) Achshalter nach DIN 15058 für größere Bolzenverbindungen (typisch Bolzendurchmesser > 18 mm bis 250 mm, darunter meist Sicherungsringe): Ein mit zwei Befestigungsschrauben am Bauteil verschraubter rechteckiger Blechstreifen greift formschlüssig in eine radial umlaufend eingestochene Nut des Bolzens; soll der Bolzen zusätzlich gegen Verdrehen gesichert werden, wird eine tangentiale Nut in den Bolzen gefräst.",
+  "werte": [
+    {
+      "name": "Splint-Richtlänge als Vielfaches des Bolzendurchmessers (ingenieurkurse.de)",
+      "wert": 2,
+      "einheit": "x Bolzendurchmesser"
+    },
+    {
+      "name": "Bolzendurchmesser-Untergrenze für Einsatz von Achshaltern nach DIN 15058 (Wikipedia)",
+      "wert": 18,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximaler Bolzendurchmesser nach DIN 15058 in sechs Stufen (Wikipedia)",
+      "wert": 250,
+      "einheit": "mm"
+    },
+    {
+      "name": "Achs- bzw. Bolzendurchmesserbereich DIN 15058 Standardgrößen (Wegertseder)",
+      "bereich": [16, 160],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Automatenstahl",
+      "Einsatzstahl",
+      "Vergütungsstahl",
+      "Federstahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Drehen",
+      "Einstechen",
+      "Bohren",
+      "Montage"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzenverbindung",
+      "Gelenk",
+      "Sicherungsring",
+      "Splint",
+      "Achshalter"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch19.html",
+      "stelle": "Kapitel 19.3.1 Bolzen bzw. Vollstift",
+      "zitat": "Eine Spielpassung macht eine Sicherung gegen Herausfallen erforderlich. Für Splinte müssen die Bolzen Querlöcher enthalten, für Sicherungsringe und -scheiben Rillen.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-1/verbindungen-und-verbindungselemente/formschluessige-verbindungen/bolzen-und-stifte/eigenschaften-einer-bolzenverbindung.html",
+      "stelle": "Abschnitt Bolzenarten und Zusatzelemente",
+      "zitat": "Die Fixierung und Sicherung gegen Herausfallen des Bolzen kann mit Hilfe von Splinten, Sicherungsscheiben, Sicherungsringen oder Sprengringen erfolgen. Verfügt der Bolzen über einen Kopf und einen Gewindezapfen, so kann er auch mit Hilfe einer Sechskantmutter fixiert werden.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-1/verbindungen-und-verbindungselemente/formschluessige-welle-nabe-verbindungen/sicherungsringe-splinte-und-federstecker.html",
+      "stelle": "Abschnitte Sicherungsringe, Splinte und Federstecker",
+      "zitat": "Wegen der oben erwähnten hohen Kerbwirkung der Nuten empfiehlt es sich, die Ringe ausschließlich an den biegungsfreien Enden von Bolzen, Achsen oder Wellen anzuordnen.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Achshalter",
+      "stelle": "Artikel Achshalter (DIN 15058)",
+      "zitat": "Der Achshalter besteht aus einem mit zwei Befestigungsschrauben verschraubten rechteckigen Blechstreifen, der in eine in den Bolzen umlaufend (radial) eingestochene Nut eingreift. Wenn der Bolzen auch gegen Verdrehen gesichert werden soll, so wird in ihn eine tangentiale Nut gefräst.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.wegertseder.com/Download/techdat/DIN-15058-Achshalter-fuer-Hebezeuge.pdf",
+      "stelle": "Technisches Datenblatt DIN 15058 Achshalter für Hebezeuge (Achs-Ø 16 bis 160 mm)",
+      "zitat": "DIN 15058 Achshalter für Hebezeuge",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Durch Schwenkbewegungen, Reibung, Schiefstellung und Vibrationen entstehen an Gelenkbolzen mit Spielpassung kleine axiale Schubkomponenten, die einen ungesicherten Bolzen schrittweise aus dem Lagerauge treiben würden. Formschlüssige Sicherungselemente (Bolzenkopf, Splint, Federstecker, Sicherungsring, Sicherungsscheibe oder verschraubter Achshalter) blockieren diese axiale Bewegung mechanisch; die Platzierung von Nuten und Querbohrungen außerhalb der hoch belasteten Biegezonen verhindert vorzeitiges Kerbversagen.",
+  "ausnahmen": "Splinte und Federstecker dürfen keine axialen oder radialen Betriebskräfte übertragen und sind bei wichtigen Verbindungen nur einmal zu verwenden. Sicherungsringe nach DIN 471 benötigen bei großen Fasen der Gabel oder Lasche eine Stützscheibe nach DIN 988 gegen Umstülpen und bei hoher axialer Belastung ggf. eine radiale Überdeckung; unterhalb von 18 mm Bolzendurchmesser werden üblicherweise Sicherungsringe statt Achshaltern (DIN 15058) eingesetzt. Bei dynamischen Stoß- oder Reversierbelastungen mit Klappergefahr muss das axiale Spiel über Passscheiben (DIN 988) oder spielfreie Klemmlösungen begrenzt werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenke_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_flaechenpressung_projektionsflaeche"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    }
+  ]
+}

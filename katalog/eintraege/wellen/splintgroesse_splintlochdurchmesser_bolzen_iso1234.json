@@ -1,0 +1,181 @@
+{
+  "id": "splintgroesse_splintlochdurchmesser_bolzen_iso1234",
+  "aussage": "Bei Splinten nach DIN EN ISO 1234 (entspricht bzw. ersetzt DIN 94) entspricht die Splint-Nenngröße (Nenndurchmesser in mm) unmittelbar dem vorzusehenden Splintlochdurchmesser; der tatsächliche Drahtdurchmesser des Splints ist geringfügig kleiner gefertigt (z. B. 0,8–0,9 mm bei Nenngröße 1 mm oder 3,5–3,7 mm bei Nenngröße 4 mm laut Fasten.it DIN 94), damit sich der Splint leicht einstecken lässt. Nach den technischen Zuordnungstabellen von Reyher und Wegertseder (DIN 94 / ISO 1234) gelten für (Bolzen-Ø in mm -> Splint-Nenngröße = Splintloch-Ø in mm): 3–4 -> 1; 4–5 -> 1,2; 5–6 -> 1,6; 6–8 -> 2; 8–9 -> 2,5; 9–12 -> 3,2; 12–17 -> 4; 17–23 -> 5; 18–23 -> 5,5 (Zwischengröße laut Reyher nicht genormt); 23–29 -> 6,3; 29–44 -> 8; 44–69 -> 10; 69–110 (Reyher) bzw. 69–100 (Wegertseder) -> 13; 110–160 -> 16. Für genormte Gelenkbolzen nach DIN EN ISO 2340 Form B (ohne Kopf) und DIN EN ISO 2341 Form B (mit Kopf) ist der Splintlochdurchmesser dl im Toleranzfeld H13 direkt je Bolzendurchmesser d festgelegt: d = 3 mm -> dl = 0,8 mm; d = 4 mm -> 1 mm; d = 5 mm -> 1,2 mm; d = 6 mm -> 1,6 mm; d = 8 mm -> 2 mm; d = 10 / 12 mm -> 3,2 mm; d = 14 / 16 mm -> 4 mm; d = 18 / 20 / 22 mm -> 5 mm; d = 24 / 27 mm -> 6,3 mm; d = 30 / 33 / 36 / 40 mm -> 8 mm; d = 45 / 50 / 55 / 60 mm -> 10 mm; d = 70 / 80 / 90 / 100 mm -> 13 mm.",
+  "werte": [
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 3–4 mm (DIN 94 / ISO 1234)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splintloch-Ø dl (H13) für Normbolzen d = 3 mm (ISO 2340 / ISO 2341 Form B)",
+      "wert": 0.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 4–5 mm (DIN 94 / ISO 1234; Normbolzen d = 4 mm)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 4–5 mm bzw. Normbolzen d = 5 mm",
+      "wert": 1.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 5–6 mm bzw. Normbolzen d = 6 mm",
+      "wert": 1.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 6–8 mm bzw. Normbolzen d = 8 mm",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 8–9 mm (DIN 94 / ISO 1234)",
+      "wert": 2.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 9–12 mm bzw. Normbolzen d = 10–12 mm",
+      "wert": 3.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 12–17 mm bzw. Normbolzen d = 14–16 mm",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 17–23 mm bzw. Normbolzen d = 18–22 mm",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 18–23 mm (Richtwert nicht genormt, Reyher/Wegertseder)",
+      "wert": 5.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 23–29 mm bzw. Normbolzen d = 24–27 mm",
+      "wert": 6.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 29–44 mm bzw. Normbolzen d = 30–40 mm",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 44–69 mm bzw. Normbolzen d = 45–60 mm",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 69–110 mm (Reyher) bzw. 69–100 mm (Wegertseder) und Normbolzen d = 70–100 mm",
+      "wert": 13,
+      "einheit": "mm"
+    },
+    {
+      "name": "Splint-Nenngröße = Splintloch-Ø für Bolzen Ø 110–160 mm (DIN 94 / ISO 1234)",
+      "wert": 16,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "A2",
+      "A4",
+      "Messing",
+      "Kupfer"
+    ],
+    "verfahren": [
+      "Bohren",
+      "Montage",
+      "Auslegung"
+    ],
+    "feature": [
+      "Splint",
+      "Splintloch",
+      "Bolzen",
+      "Bolzenverbindung",
+      "Gelenk"
+    ],
+    "groesse": [
+      "1 mm",
+      "1,2 mm",
+      "1,6 mm",
+      "2 mm",
+      "2,5 mm",
+      "3,2 mm",
+      "4 mm",
+      "5 mm",
+      "6,3 mm",
+      "8 mm",
+      "10 mm",
+      "13 mm",
+      "16 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Seiten TI-121 bis TI-122 (ISO 1234 entspricht DIN 94 Splinte; ISO 2341 entspricht DIN 1444 B Bolzen mit Kopf Form B)",
+      "zitat": "Bolzen Ø mit Toleranzfeld h11",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.wegertseder.com/Download/techdat/DIN-94-Splinte.pdf",
+      "stelle": "Technisches Datenblatt DIN 94 Splinte (austauschbar mit ISO 1234), Maßtabelle 1 bis 16 mm",
+      "zitat": "Alle Angaben ohne Gewähr, Irrtümer und Druckfehler vorbehalten.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/din_en_22340",
+      "stelle": "Maßtabelle DIN EN 22340 / ISO 2340 (Bolzen ohne Kopf Form B, d = 3..100 mm, d1)",
+      "zitat": "This norm specifies the characteristics of products without (type A) and with split pin holes (type B) with metric dimensions and nominal diameters from 3 mm up to and including 100 mm with reference to International Standards",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/din_en_22341",
+      "stelle": "Maßtabelle DIN EN 22341 / ISO 2341 (Bolzen mit Kopf Form B, d = 3..100 mm, d1)",
+      "zitat": "DIN EN 22341 Standard Dimensions for Clevis pins with head",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/din_94",
+      "stelle": "Maßtabelle DIN 94 Split Pins (d nom = 0,6..20 mm, d min/max)",
+      "zitat": "DIN 94 Standard Dimensions for Split pins",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://amesweb.info/Fasteners/Pins/Clevis_Pins_Dimensions_Metric.aspx",
+      "stelle": "Notes zu ISO 2340 / ISO 2341 (Lochtoleranz dl H13 und Empfehlung bei Wechsellast)",
+      "zitat": "For railway applications and in cases where split pins in clevis pins are subjected to alternating transverse forces, it is recommended to use the next larger split pin size to that given by the calculator.",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Das Verhältnis zwischen Bolzendurchmesser und Splintlochdurchmesser folgt einem Kompromiss zwischen ausreichender Abscherfestigkeit bzw. Steifigkeit des Splints gegen axiales Wandern des Bolzens einerseits und möglichst geringer Querschnittsschwächung des Bolzens durch die Querbohrung andererseits (typisch dl ≈ 0,18 · d bis 0,32 · d). Indem die Splint-Nenngröße exakt dem Nennmaß des Splintlochs (Toleranzfeld H13 beim Bolzen) entspricht und der Splint selbst leicht untermaßig gefertigt wird, ist eindeutige Zuordnung ohne Klemmen bei der Montage gewährleistet.",
+  "ausnahmen": "Abweichungen zwischen den Quellen: (1) Für d = 3 mm legen Normbolzen nach ISO 2340 / ISO 2341 ein Splintloch dl = 0,8 mm (H13) fest, während die allgemeinen Zuordnungsreihen von Reyher und Wegertseder zu DIN 94 / ISO 1234 erst bei Nenngröße 1 mm (für Bolzen 3–4 mm) beginnen; Fasten.it DIN 94 führt 0,8 mm (und 0,6 mm bzw. 20 mm) regulär auf. (2) Für Splintgröße 13 mm nennt Reyher den Bolzenbereich 69–110 mm, Wegertseder 69–100 mm; die Zwischengröße 5,5 mm ist laut Reyher nicht genormt. (3) Bei wechselnden Querbelastungen oder im Schienenfahrzeugbau empfiehlt AmesWeb ausdrücklich die nächstgrößere Splintabmessung. (4) Splinte dürfen keine hohen Betriebskräfte aufnehmen und sind nach dem Aufspreizen beim Ausbau durch Neuteile zu ersetzen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenk_axiale_sicherung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2340_bolzen_ohne_kopf_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2341_bolzen_mit_kopf_abmessungen"
+    }
+  ]
+}

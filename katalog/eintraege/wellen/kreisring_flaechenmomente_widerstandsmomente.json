@@ -1,0 +1,100 @@
+{
+  "id": "kreisring_flaechenmomente_widerstandsmomente",
+  "aussage": "Ein Kreisringquerschnitt (z. B. Hohlwelle oder Rundrohr) mit dem Außendurchmesser D (= 2 · R) und dem Innendurchmesser d (= 2 · r) besitzt aufgrund seiner Rotationssymmetrie um jede Schwerachse einheitliche axiale Flächenmomente 2. Grades I_y = I_z = π · (D⁴ − d⁴) / 64 = π · (R⁴ − r⁴) / 4 (mit Deviationsmoment I_yz = 0) sowie das doppelt so große polare Flächenmoment 2. Grades I_p = I_t = π · (D⁴ − d⁴) / 32 = π · (R⁴ − r⁴) / 2. Durch Division mit dem maximalen Randfaserabstand D / 2 (= R) ergeben sich das axiale Biegewiderstandsmoment W_y = W_z = W_ax = π · (D⁴ − d⁴) / (32 · D) für σ_b = M_b / W_y und das doppelt so große polare Torsionswiderstandsmoment W_p = W_t = π · (D⁴ − d⁴) / (16 · D) für τ_t,max = M_t / W_p. Die SI-Basiseinheiten lauten m⁴ für Flächenmomente 2. Grades (Dimension L⁴) und m³ für Widerstandsmomente (Dimension L³); im Maschinenbau werden bei Durchmessern in mm und Spannungen in N/mm² meist mm⁴ bzw. mm³ verwendet, während Tabellenwerke häufig cm⁴ bzw. cm³ angeben (1 cm⁴ = 10 000 mm⁴, 1 cm³ = 1000 mm³).",
+  "werte": [
+    {
+      "name": "Formel axiales Flächenmoment 2. Grades Kreisring über Durchmesser (Iy = Iz)",
+      "wert": "π · (D⁴ − d⁴) / 64",
+      "einheit": "mm⁴ (bzw. cm⁴, m⁴)"
+    },
+    {
+      "name": "Formel axiales Flächenmoment 2. Grades Kreisring über Radien (Iy = Iz)",
+      "wert": "π · (R⁴ − r⁴) / 4",
+      "einheit": "mm⁴ (bzw. cm⁴, m⁴)"
+    },
+    {
+      "name": "Formel polares Flächenmoment 2. Grades Kreisring (Ip = It)",
+      "wert": "π · (D⁴ − d⁴) / 32",
+      "einheit": "mm⁴ (bzw. cm⁴, m⁴)"
+    },
+    {
+      "name": "Formel axiales Biegewiderstandsmoment Kreisring (Wy = Wz = Wax)",
+      "wert": "π · (D⁴ − d⁴) / (32 · D)",
+      "einheit": "mm³ (bzw. cm³, m³)"
+    },
+    {
+      "name": "Formel polares Torsionswiderstandsmoment Kreisring (Wp = Wt)",
+      "wert": "π · (D⁴ − d⁴) / (16 · D)",
+      "einheit": "mm³ (bzw. cm³, m³)"
+    },
+    {
+      "name": "Deviationsmoment Iyz des Kreisringquerschnitts bezogen auf Schwerachsen",
+      "wert": 0,
+      "einheit": "mm⁴"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Hohlwelle",
+      "Kreisringquerschnitt",
+      "Welle",
+      "Achse"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.johannes-strommer.com/formeln/flaechentraegheitsmoment-widerstandsmoment/",
+      "stelle": "Formelsammlung Flächenträgheitsmomente & Widerstandsmomente, Abschnitte Flächenträgheitsmomente & Widerstandsmomente (Rundrohr (Kreisring)) und Torsionswiderstandsmomente",
+      "zitat": "Die Einheit für das Flächenträgheitsmoment I ist cm4 oder mm4, für das Widerstandsmoment cm3 oder mm3. Bei der Berechnung von Spannungen bietet sich die Verwendung einer Einheit in mm an, da Spannungen üblicherweise in N/mm2 angegeben werden.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Widerstandsmoment",
+      "stelle": "Abschnitte Einleitung und Beispiele (Kreisring)",
+      "zitat": "Für einen Kreisring mit Außendurchmesser D und Innendurchmesser d ist das Widerstandsmoment",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Fl%C3%A4chentr%C3%A4gheitsmoment",
+      "stelle": "Abschnitte Einheiten und Beispiele (3: Kreisring)",
+      "zitat": "Flächenträgheitsmomente haben die Dimension der vierten Potenz einer Länge (L4). Ihre Werte werden daher in der SI-Einheit m4 angegeben. SI-Präfixe werden in Form von mm4 oder cm4 genutzt, um handliche Zahlenangaben zu erhalten.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.ingtutor.de/flaechentraegheitsmoment-tabelle/",
+      "stelle": "Tabelle der Flächenträgheitsmomente (Flächenträgheitsmoment Hohlwelle (Hohlprofil)) und FAQ Einheit",
+      "zitat": "Das Flächenträgheitsmoment hat die Einheit \\( m^4 \\) („Meter hoch vier“). Im Maschinenbau wird häufig \\( mm^4 \\) und bei den Bauingenieuren und Architekten \\( cm^4 \\) verwendet.",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Weil die außenliegenden Querschnittsfasern bei Biegung und Torsion mit der vierten Potenz des Abstands zum Schwerpunkt in die Flächenmomente 2. Grades eingehen (I_Kreisring = I_Vollkreis(D) − I_Vollkreis(d)), verliert eine Hohlwelle durch die zentrale Bohrung nur wenig Steifigkeit und Festigkeit, spart aber deutlich Masse: Bei d / D = 0,5 sinken Flächen- und Widerstandsmoment lediglich um (0,5)⁴ = 6,25 %, während die Querschnittsfläche um 25 % abnimmt. Bei Kreis- und Kreisringquerschnitten tritt unter Torsion keine Querschnittsverwölbung auf, weshalb das Torsionsträgheitsmoment I_t gleich dem polaren Flächenmoment I_p ist und W_p = 2 · W_y gilt.",
+  "ausnahmen": "Die geschlossenen Formeln gelten für ungeschwächte, konzentrische Kreisringquerschnitte im linear-elastischen Bereich; exzentrische Bohrungen erfordern den Steiner-Anteil bzw. numerische Berechnung. Bei sehr dünnwandigen Rohren (Wandstärke t ≪ mittlerer Durchmesser d_m) wird häufig die Näherung I_y = I_z ≈ π · d_m³ · t / 8 (IngTutor) verwendet, bei der örtliche Beulstabilität gesondert zu prüfen ist. Bei Querschnittsschwächungen (Passfedernuten, Querbohrungen, Freistiche) sind Nettoquerschnitt und Kerbwirkung zu berücksichtigen; außerdem gilt bei Biegung nicht W_p, sondern das halb so große axiale Widerstandsmoment W_y.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "achsen_wellen_beanspruchung_dimensionierung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "vollkreis_axiales_flaechenmoment_zweiten_grades"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "vollkreis_biegewiderstandsmoment"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "vollkreis_polares_torsionswiderstandsmoment"
+    }
+  ]
+}

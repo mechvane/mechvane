@@ -1,0 +1,9 @@
+{
+ "comment": "Block with a deep thin hole (ratio 13.3, cnc_alu warns), a side hole across the build direction (8 mm, fdm_0.4 warns) and a vertical hole that breaks neither rule",
+ "commands": [
+  {"command": "solid.box", "params": {"length": 50, "width": 40, "height": 45, "corner": [-25, -20, 0], "name": "Block"}},
+  {"command": "solid.hole", "params": {"position": [0, 0, 45], "diameter": 3, "depth": 40, "name": "Deep"}},
+  {"command": "solid.hole", "params": {"position": [-25, 0, 20], "direction": [1, 0, 0], "diameter": 8, "depth": 10, "name": "Side"}},
+  {"command": "solid.hole", "params": {"position": [15, 10, 45], "diameter": 8, "depth": 20, "name": "Vertical"}}
+ ]
+}

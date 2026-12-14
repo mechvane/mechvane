@@ -1,0 +1,173 @@
+{
+  "id": "gleitlagerzapfen_mischreibung_mindesthaerte_hb_hrc",
+  "aussage": "Im Mischreibungsbetrieb (Anfahren, Auslauf, oszillierende Bewegung, hohe Last bei niedriger Gleitgeschwindigkeit oder Mangelschmierung) muss der Wellenzapfen deutlich härter sein als der Lagerwerkstoff, damit sich der Verschleiß auf das leichter austauschbare Lager konzentriert und Fremdpartikel nicht in den Zapfen gedrückt werden. Je nach Lagerwerkstoff und Hersteller gelten folgende Mindest-Zapfenhärten in HB (Brinell) bzw. HRC (Rockwell C): (1) Zinn- und Blei-Weißmetall (Babbitt): <= 150 HB bzw. ungehärtete Welle zulässig (RoyMech). (2) Cadmium-Basiswerkstoffe: <= 230 HB (RoyMech). (3) Aluminium-Zinn-Lagerlegierungen: 200 HB (20 % Sn) bzw. 200 bis 300 HB (6 % Sn, RoyMech). (4) Kupfer-Blei-Werkstoffe: 200 bis 250 HB (überplattiert 300 HB, RoyMech). (5) Massivbronze gegossen (CuSn7Zn4Pb7): mindestens > 165 HB, für lange Lebensdauer > 350 HB empfohlen (THN); Bleibronze mindestens 300 HB, Zinnbronze 300 bis 400 HB, überplattiertes Silber 300 bis 400 HB (RoyMech); bei hochbelasteter Massivbronze bzw. Sondermessing mit Festschmierstoffen (Eigenhärte 190 bis 220 HB) fordert GLT Bearings eine Härtedifferenz zwischen Welle und Lager von mindestens 100 HB (möglichst gehärtet und geschliffen). (6) Gerollte Massivbronze (CuSn8): mindestens > 200 HB, empfohlen > 350 HB (THN). (7) Ölgetränkte Sinterbronze, Sintereisen und MoS2-Sinterwerkstoffe: mindestens >= 220 HB (THN; AMTAG nennt für Sinterbronze mind. 800 N/mm² und für Sintereisen mind. 1200 N/mm² Wellenzugfestigkeit). (8) Metall-Polymer-Verbundlager (Stahl/Bronze/PTFE bzw. POM) sowie Messing mit Festschmierstoff-Einsätzen: mindestens > 200 HB (THN, GLT Bearings COM-KU/S und COM-KU/X; für POM-Verbund und Festschmierstoffe empfiehlt THN > 350 HB, für Faserverbundlager > 165 HB bzw. > 350 HB empfohlen). (9) Hochbelastete PTFE-Gleitbuchsen und Gelenklager-Gegenlaufzapfen: FLURO fordert für zylindrische Gleitbuchsen (GB...ZW) eine Zapfen-Mindesthärte von >= 55 HRC (darunter Abminderungsfaktor f7) und für Gelenklager > 56 HRC; SKF nennt für Gelenklager-Loslagerzapfen mindestens 50 HRC.",
+  "werte": [
+    {
+      "name": "Mindest-Zapfenhärte bei Zinn- und Blei-Weißmetall (Babbitt, RoyMech: 150 HB oder darunter)",
+      "wert": 150,
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei Cadmium-Basiswerkstoffen (RoyMech: 230 HB oder darunter)",
+      "wert": 230,
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei Aluminium-Zinn-Legierung 20% Sn (RoyMech)",
+      "wert": 200,
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei Aluminium-Zinn-Legierung 6% Sn (RoyMech)",
+      "bereich": [200, 300],
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei Kupfer-Blei-Lagerwerkstoff (RoyMech; überplattiert 300 HB)",
+      "bereich": [200, 250],
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei Bleibronze und überplattiertem Kupfer-Blei (RoyMech)",
+      "wert": 300,
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei Zinnbronze und überplattiertem Silber (RoyMech)",
+      "bereich": [300, 400],
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei Massivbronze CuSn7Zn4Pb7 und Faserverbund (THN Mindestwert > 165 HB / empfohlen > 350 HB)",
+      "bereich": [165, 350],
+      "einheit": "HB"
+    },
+    {
+      "name": "Erforderliche Härtedifferenz Welle minus Lager bei Massivbronze / Sondermessing 190–220 HB (GLT Bearings)",
+      "wert": 100,
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei gerollter Bronze CuSn8 und Festschmierstoff-Messing (THN Mindestwert > 200 HB / empfohlen > 350 HB)",
+      "bereich": [200, 350],
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei Sinterbronze, Sintereisen und MoS2-Sinterlagern (THN)",
+      "wert": 220,
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte bei PTFE- und POM-Verbundgleitlagern (THN, GLT Bearings COM-KU/S und COM-KU/X; POM empfohlen > 350 HB)",
+      "wert": 200,
+      "einheit": "HB"
+    },
+    {
+      "name": "Mindest-Zapfenhärte für Gelenklagerzapfen als Loslager (SKF)",
+      "wert": 50,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindest-Zapfenhärte für zylindrische PTFE-Gleitbuchsen GB...ZW (FLURO)",
+      "wert": 55,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindest-Zapfenhärte für Gelenklagerzapfen bei wartungsfreiem Gegenlauf (FLURO: HRC > 56)",
+      "wert": 56,
+      "einheit": "HRC"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Weißmetall",
+      "Kupfer-Blei",
+      "Bleibronze",
+      "Zinnbronze",
+      "CuSn8",
+      "CuSn7Zn4Pb7",
+      "Sinterbronze",
+      "Sintereisen",
+      "Aluminium-Zinn",
+      "PTFE-Verbund",
+      "POM-Verbund",
+      "Faserverbund"
+    ],
+    "verfahren": [
+      "Gleitlagerung",
+      "Härten",
+      "Schleifen"
+    ],
+    "feature": [
+      "Gleitlagerzapfen",
+      "Gleitlager",
+      "Lagerstelle",
+      "Welle"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://roymech.org/Useful_Tables/Drive/Plain_Bearings.html",
+      "stelle": "Tabelle Bearing Materials – Spalte Min. Shaft Hardness [Brinell No] sowie Abschnitt 6) Silver",
+      "zitat": "shafts  (300 Brinell) are necessary with silver bearings and bearing loads of above 28.0 MPa may be carried",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://prod.thn-cdn.com/brochures/fr/2025/THN-FR-FR-Coussinets-V1.0-2025.pdf",
+      "stelle": "THN Katalog Coussinets V1.0-2025, Datenblätter S. 8, 12, 16, 20, 24, 28, 32 und Übersichtstabelle S. 38–39 (Dureté de l’arbre HB)",
+      "zitat": "Dureté de l’arbre                      HB > 220          HB > 220          HB > 220",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.glt-bearings.com/de/produkte/com-ku-s/",
+      "stelle": "Datenblatt COM-KU/S (Verbundgleitlager Stahl/Bronze/PTFE) – Abschnitt Wellenwerkstoff",
+      "zitat": "Stahl > 200 HB geschliffen, Rautiefe Rz ≤ 4",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.glt-bearings.com/de/produkte/bro-mas/",
+      "stelle": "Datenblatt BRO-MAS (Massivbronze-Gleitlager, Eigenhärte 190–220 HB) – Abschnitt Wellenwerkstoff",
+      "zitat": "Die Härtedifferenz zum Lager soll mind. 100 HB betragen, möglichst gehärtet und",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://fluro.de/04_service-support/downloads/hochleistung/hochleistung_englisch_2015.pdf",
+      "stelle": "FLURO High Performance Catalogue, Sliding bushings GB...ZW (S. 64) und Selection as floating bearing (S. 17)",
+      "zitat": "HRc ≥ 55 and a roughness of Rz ≤ 1.",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/SKF/4407I_G.pdf",
+      "stelle": "SKF Gelenklager und Gelenkköpfe, Kap. 2 Empfehlungen – 5. Verschiebbarkeit von Loslagern (S. 36)",
+      "zitat": "Die Mindesthärte sollte bei 50 HRC",
+      "abgerufen": "2026-12-13"
+    },
+    {
+      "url": "https://www.amtag.de/media/files/sintermetall-gleitlager-ams-produktbroschuere_view.pdf",
+      "stelle": "AMTAG Produktbroschüre Sintermetall-Gleitlager AMS, Abschnitt Welle (S. 12)",
+      "zitat": "Welle aus Stahl mit mindestens 800 N/mm² und",
+      "abgerufen": "2026-12-13"
+    }
+  ],
+  "begruendung": "Solange ein Gleitlager in der Mischreibung arbeitet (Anlauf, Auslauf, oszillierende Bewegung oder Grenzreibung), berühren sich die Rauheitsspitzen von Zapfen und Lagerschale direkt. Weiche Lagerwerkstoffe wie Weißmetall betten harte Partikel ein und passen sich gut an, sodass bereits ungehärtete Stahlwellen (<= 150 HB) genügen; härtere Bronzen sowie dünnwandige PTFE-/POM-Verbundschichten können hingegen weiche Stahlzapfen einlaufen lassen oder durch eingebettete Partikel abrasiv zerstören, weshalb je nach Werkstoff > 165 bis 400 HB bzw. bei hochbelasteten Trockenlauf-Buchsen und Gelenklagerzapfen randschicht- oder durchgehärtete Wellen von 50 bis 56 HRC erforderlich sind.",
+  "ausnahmen": "Die in HB angegebenen Herstellerwerte (> 165 bis > 220 HB bei THN und GLT COM-KU/S) sind Mindestwerte für moderate Mischreibung und saubere Betriebsbedingungen; für höhere Belastungen, Schmutz, oszillierende Bewegung oder maximale Lebensdauer empfehlen THN (> 350 HB), RoyMech (300–400 HB bei Zinnbronze) sowie FLURO und SKF (50–56 HRC) deutlich härtere, geschliffene Gegenlaufflächen. Bei Unterschreitung von 55 HRC an GB-Gleitbuchsen erlaubt FLURO eine Abminderung über den Härtefaktor f7 = 1 - (55 - HRC) · 0,04. AMTAG gibt für Sinterbronze statt der Brinellhärte eine Mindestzugfestigkeit der Stahlwelle von 800 N/mm² (bei Ra <= 0,6 µm) bzw. für Sintereisen von 1200 N/mm² (bei Ra <= 0,3 µm) an. Bei korrosiver Umgebung kann hartverchromter oder gehärteter nichtrostender Stahl nötig sein, wobei bei zu geringer Oberflächenrauheit (Superfinish) unter Umständen der PTFE-Transfer auf die Gegenlauffläche behindert wird.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_mischreibung_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_werkstoffe_pv_grenzwert_einheit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_stifte_gelenke_mindesthaerte_hrc_hv"
+    }
+  ]
+}

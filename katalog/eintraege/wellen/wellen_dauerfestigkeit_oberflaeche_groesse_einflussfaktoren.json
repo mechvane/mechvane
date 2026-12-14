@@ -1,0 +1,145 @@
+{
+  "id": "wellen_dauerfestigkeit_oberflaeche_groesse_einflussfaktoren",
+  "aussage": "In den Dauerfestigkeitsnachweis einer Welle nach DIN 743 (vgl. welle_dauerfestigkeitsnachweis_din743) gehen für Bauteilgröße und Oberflächenrauheit vier Einflussfaktoren ein: (1) Der technologische Größeneinflussfaktor K_1(d_eff) berücksichtigt unabhängig von der Beanspruchungsart, dass die erreichbare Werkstofffestigkeit (Streckgrenze σ_S, Zugfestigkeit σ_B und Wechselfestigkeit) mit dem für die Wärmebehandlung maßgebenden Durchmesser d_eff (meist Halbzeug-/Rohteildurchmesser D_max) abnimmt. Für d_eff <= d_B gilt K_1 = 1; für d_B < d_eff <= d_max gilt K_1(d_eff) = 1 - A · lg(d_eff / d_B), und für d_max < d_eff <= 500 mm bleibt K_1 auf einem werkstoffgruppenabhängigen Plateauwert konstant (DIN-743-Kennlinienzeilen 1–5 nach HS Anhalt: Zeile 1 d_B = 100 mm / d_max = 300 mm / A = 0,23 / Plateau 0,89; Zeile 2 d_B = 32 mm / d_max = 300 mm / A = 0,26 / Plateau 0,75; Zeile 3 d_B = 16 mm / d_max = 300 mm / A = 0,26 / Plateau 0,67; Zeile 4 d_B = 16 mm / d_max = 300 mm / A = 0,34 / Plateau 0,57; Zeile 5 d_B = 16 mm / d_max = 150 mm / A = 0,41 / Plateau 0,6; bei direkt am Bauteil z. B. per Härtemessung bestimmter Festigkeit ist K_1 = 1). (2) Der geometrische Größeneinflussfaktor K_2(d) erfasst den Einfluss des Spannungsgradienten über dem Querschnitt: Bei Zug/Druck gilt K_2(d) = 1 für alle Durchmesser d; bei Biegung und Torsion gilt für 7,5 mm <= d < 150 mm die Beziehung K_2(d) = 1 - 0,2 · lg(d / 7,5 mm) / lg(20) (bei Hohlwellen d = d_aussen) und für d >= 150 mm der Grenzwert K_2(d) = 0,8 (bzw. σ_zdW / σ_bW laut Spezialfall Hohlwelle). (3) Bei Abweichung der Bauteilabmessungen von Probenabmessungen mit experimentell ermittelter Kerbwirkungszahl gilt ergänzend K_3(d) = 1 - 0,2 · lg(α_σ,τ) · lg(d / 7,5 mm) / lg(20) für 7,5 mm <= d < 150 mm bzw. K_3(d) = 1 - 0,2 · lg(α_σ,τ) für d >= 150 mm. (4) Der Einflussfaktor der Oberflächenrauheit K_F berücksichtigt Riefen und Rautiefe R_z als Mikrokerben: Für Zug/Druck und Biegung gilt K_Fσ = 1 - 0,22 · lg(R_z / µm) · (lg(σ_B(d_eff) / (20 N/mm²)) - 1) mit σ_B(d_eff) = K_1(d_eff) · σ_B(d_B), für Torsion K_Fτ = 0,575 · K_Fσ + 0,425. Als Richtwerte nennt die DIN-743-Literatur R_z = 200 µm bei Walzhaut und die Bezugsrautiefe R_zB = 20 µm bei Passfeder- und Reibschlussverbindungen; treten einzelne Furchen mit Spitzenwerten R_z,max > 2 · R_z auf, ist R_z,max statt R_z einzusetzen. Für d > 40 mm entfällt ohne gesonderten Nachweis zudem der Einflussfaktor der Oberflächenverfestigung (K_V = 1 nach schweizer-fn.de).",
+  "werte": [
+    {
+      "name": "Formel technologischer Größeneinflussfaktor K_1(d_eff) für d_B < d_eff <= d_max",
+      "wert": "K_1(d_eff) = 1 - A · lg(d_eff / d_B)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel geometrischer Größeneinflussfaktor K_2(d) Biegung/Torsion (7,5 mm <= d < 150 mm)",
+      "wert": "K_2(d) = 1 - 0,2 · lg(d / 7,5 mm) / lg(20)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel geometrischer Größeneinflussfaktor K_3(d) Biegung/Torsion (7,5 mm <= d < 150 mm)",
+      "wert": "K_3(d) = 1 - 0,2 · lg(α_σ,τ) · lg(d / 7,5 mm) / lg(20)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Einflussfaktor Oberflächenrauheit Normalspannung K_Fσ",
+      "wert": "K_Fσ = 1 - 0,22 · lg(R_z / µm) · (lg(σ_B(d_eff) / (20 N/mm²)) - 1)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Einflussfaktor Oberflächenrauheit Torsion K_Fτ",
+      "wert": "K_Fτ = 0,575 · K_Fσ + 0,425",
+      "einheit": ""
+    },
+    {
+      "name": "Bezugsdurchmesser d_B für K_1 = 1 (DIN-743-Kennlinienzeilen 1–5)",
+      "bereich": [16, 100],
+      "einheit": "mm"
+    },
+    {
+      "name": "Obergrenze Durchmesser d_max für K_1-Abfall (DIN-743-Kennlinienzeilen 1–5)",
+      "bereich": [150, 300],
+      "einheit": "mm"
+    },
+    {
+      "name": "Gültigkeitsobergrenze Durchmesser d_eff für K_1-Plateauwerte",
+      "wert": 500,
+      "einheit": "mm"
+    },
+    {
+      "name": "Steigungsparameter A für K_1(d_eff) (Kennlinienzeilen 1–5)",
+      "bereich": [0.23, 0.41],
+      "einheit": ""
+    },
+    {
+      "name": "Plateauwert K_1(d_eff) für d_max < d_eff <= 500 mm (Kennlinienzeilen 1–5)",
+      "bereich": [0.57, 0.89],
+      "einheit": ""
+    },
+    {
+      "name": "Geometrischer Größeneinflussfaktor K_2(d) bei Zug/Druck (alle d)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Übergangsbereich Durchmesser d für K_2(d) und K_3(d) (Biegung/Torsion)",
+      "bereich": [7.5, 150],
+      "einheit": "mm"
+    },
+    {
+      "name": "Untergrenze K_2(d) bei Biegung und Torsion für d >= 150 mm",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert mittlere Rautiefe R_z bei Walzhaut",
+      "wert": 200,
+      "einheit": "µm"
+    },
+    {
+      "name": "Bezugsrautiefe R_zB bei Passfeder- und Reibschlussverbindungen",
+      "wert": 20,
+      "einheit": "µm"
+    },
+    {
+      "name": "Einflussfaktor Oberflächenverfestigung K_V bei Wellendurchmesser > 40 mm",
+      "wert": 1,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Vergütungsstahl",
+      "Einsatzstahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis",
+      "Drehen",
+      "Schleifen"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Wellenabsatz",
+      "Oberflächenrauheit"
+    ],
+    "groesse": [
+      "7,5..500 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Kap. 3.1 Größeneinflussfaktoren (Folien 35–40) und Kap. 3.2 Einflussfaktor der Oberflächenrauheit (Folien 40–41)",
+      "zitat": "Wenn Bauteilabmessungen von Probenabmessungen abweichen, verändert sich die Kerbwirkung auch dann, wenn sämtliche Abmessungen der Kerbe im gleichen Maßstab verändert wurden.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/wellen_achsen/wellen_achsen_start.php",
+      "stelle": "Abschnitte Einflussfaktoren auf die Dauerfestigkeit, Einflussfaktor Oberflächenrauigkeit und Einflussfaktor für Oberflächenverfestigung Kv",
+      "zitat": "Der Einflussfaktor Kf der Oberflächenrauheit, berücksichtigt den zusätzlichen Einfluss der Rauheit auf die örtlichen Spannungen und damit auf die Dauerfestigkeit des Bauteils.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Gr%C3%B6%C3%9Feneinfluss",
+      "stelle": "Einleitung und Unterteilung des Größeneinflusses",
+      "zitat": "Der Größeneinfluss beschreibt Zusammenhänge zur Übertragbarkeit von Werkstoffkennwerten, die unter genormten Bedingungen ermittelt wurden, auf Verhältnisse, die von den Versuchsbedingungen abweichen.",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Labor-Wechselfestigkeiten werden an kleinen, glatt polierten Werkstoffproben ermittelt. Mit wachsendem Rohteildurchmesser nimmt die Durchhärtung bzw. Vergütungswirkung zum Kern hin ab (technologischer Größeneinfluss K_1), während bei Biegung und Torsion gleichzeitig der Spannungsgradient über dem Querschnitt flacher wird und ein größeres Werkstoffvolumen hoch beansprucht ist (geometrischer Größeneinfluss K_2 bzw. K_3). Riefen aus der spanenden Fertigung oder Zunder/Walzhaut wirken zusätzlich als Mikrokerben in der höchstbeanspruchten Randfaser und senken über K_Fσ und K_Fτ die ertragbare Schwingfestigkeit – bei hochfesten Stählen stärker als bei weichen Stählen, weshalb σ_B(d_eff) in K_Fσ eingeht.",
+  "ausnahmen": "Wird die tatsächliche Bauteilfestigkeit direkt durch Messung am Bauteil (z. B. Härtemessung) bestimmt, entfällt die technologische Abminderung (K_1(d_eff) = 1). Für Durchmesser unterhalb d_B (16 / 32 / 100 mm) ist K_1 = 1 und für d < 7,5 mm beträgt K_2 = 1. Bei Rautiefen R_z < 1 µm (polierte Oberfläche) führt die logarithmische Formel auf K_F >= 1 (in der Praxis auf 1 begrenzt), während bei einzelnen Bearbeitungsfurchen R_z,max > 2 · R_z der Spitzenwert statt der gemittelten Rautiefe R_z einzusetzen ist. Für K_Fσ = 1 bei extrem rauen Oberflächen oder Korrosion gelten die Gleichungen nach DIN 743 nicht mehr; bei Einsatz geschliffener oder polierter Oberflächen in Kombination mit Kerben wirkt K_F über K_σ = (β_σ / K_2(d) + 1 / K_Fσ - 1) / K_V gemeinsam mit der Kerbwirkungszahl β.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_dauerfestigkeitsnachweis_din743"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_passungen_gleit_press_dicht"
+    }
+  ]
+}

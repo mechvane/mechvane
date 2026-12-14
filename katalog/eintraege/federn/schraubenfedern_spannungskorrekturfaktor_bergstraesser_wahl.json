@@ -1,0 +1,98 @@
+{
+  "id": "schraubenfedern_spannungskorrekturfaktor_bergstraesser_wahl",
+  "aussage": "Bei zylindrischen Schraubenfedern aus Runddraht ist die Torsionsschubspannung über den Drahtquerschnitt ungleichmäßig verteilt: Durch die Drahtkrümmung (kürzerer Schubverformungsweg an der Innenseite der Windung) und die direkte Querkraft tritt die maximale Schubspannung am Federinnendurchmesser auf. Zur Bestimmung dieser korrigierten Schubspannung τ_k = k · τ aus der unkorrigierten Nennspannung τ = (8 · D · F) / (π · d³) dient der Spannungskorrekturfaktor k, der allein vom Wickelverhältnis w = D / d (Verhältnis von mittlerem Windungsdurchmesser D bzw. D_m zu Drahtdurchmesser d, englisch spring index C = D / d) abhängt. In der europäischen Normung (DIN EN 13906-1) und deutschen Federpraxis wird der Korrekturfaktor nach Bergsträsser verwendet: k = (w + 0,5) / (w − 0,75) = (D/d + 0,5) / (D/d − 0,75). International verbreitet ist zudem die Gleichung nach Wahl: K_W = (4·C − 1) / (4·C − 4) + 0,615 / C (mit C = w = D / d), während der reine Querkraft-Schubfaktor ohne Krümmungseinfluss K_d = (C + 0,5) / C beträgt. Im üblichen Wickelverhältnisbereich (etwa w = 3 bis 12 bzw. bis 15) liefern die Ansätze nach Bergsträsser, Wahl und Göhner nahezu identische Kurven; bei statischer Belastung wird meist mit unkorrigiertem τ gerechnet, bei dynamischer Belastung zwingend mit τ_k = k · τ.",
+  "werte": [
+    {
+      "name": "Üblicher Bereich des Wickelverhältnisses C = D/d bei Schraubenfedern (RoyMech)",
+      "bereich": [3, 12],
+      "einheit": ""
+    },
+    {
+      "name": "Wickelverhältnis-Grenze w > 15 (Verzicht auf angeschliffene Enden, HS Anhalt)",
+      "wert": 15,
+      "einheit": ""
+    },
+    {
+      "name": "Formel Spannungskorrekturfaktor k nach Bergsträsser",
+      "wert": "k = (w + 0,5) / (w − 0,75) = (D/d + 0,5) / (D/d − 0,75)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Spannungskorrekturfaktor K_W nach Wahl",
+      "wert": "K_W = (4·C − 1) / (4·C − 4) + 0,615 / C",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Querkraft-Schubfaktor K_d ohne Krümmungseinfluss",
+      "wert": "K_d = (C + 0,5) / C",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "Kupferlegierung"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Schraubenfeder",
+      "Druckfeder",
+      "Zugfeder",
+      "Spannungskorrekturfaktor",
+      "Wickelverhältnis"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/08_ME_Federn_Stud.pdf",
+      "stelle": "Kapitel 8.8.3 Torsionsbeanspruchte Federn – Schraubenfeder (Folien 73–74)",
+      "zitat": "Die Krümmung ist an der Innenseite höher als an der Außenseite, was zu einer höheren Schubspannung führt.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://blog.federnshop.com/beanspruchung-druckfedern/",
+      "stelle": "Gutekunst Federn Blog – Beanspruchungsarten Druckfedern (Korrigierte Schubspannung und Bergsträsser-Faktor)",
+      "zitat": "Mit dem Spannungskorrekturfaktor k, der vom Wickelverhältnis (Verhältnis von mittlerem Durchmesser zur Drahtstärke) der Feder abhängt, kann die höchste Spannung annähernd ermittelt werden.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://pytparts.de/blog/druckfeder-berechnen",
+      "stelle": "Abschnitt Schritt 3: Schubspannung prüfen",
+      "zitat": "An der Innenseite der Windung ist die Spannung durch die Krümmung höher. Diese Überhöhung berücksichtigt der Spannungskorrekturfaktor k, zum Beispiel nach Bergsträsser:",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://roymech.org/Useful_Tables/Springs/Springs_helical",
+      "stelle": "Abschnitte Nomenclature (Kd, KW) und Spring Index",
+      "zitat": "The spring index (C) for helical springs in a measure of coil curvature ..",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00036080/ilm1-2016000247.pdf",
+      "stelle": "Abschnitt 4.3.4.6 Formzahlen und Wirkzahlen (S. 50–51, Vergleich Göhner, Bergsträsser, Wahl)",
+      "zitat": "Der Spannungsbeiwert k wurde durch theoretische Untersuchungen verschiedener Autoren wie Göhner [Göh30], Bergsträsser [Ber33] und Wahl [Wah70] mathematisch beschrieben.",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "In einer gewickelten Schraubenfeder entsteht beim axialen Zusammendrücken oder Ziehen im Drahtquerschnitt nicht nur ein Torsionsmoment T = F · D / 2, sondern zusätzlich eine direkte Querkraft F; gleichzeitig sind die Fasern an der Windungsinnenseite kürzer als an der Außenseite, wodurch der Schubwinkel und die Schubspannung innen stark ansteigen. Mit sinkendem Wickelverhältnis w = D / d (eng gewickelte Federn) wächst k steil an (z. B. k ≈ 1,38 bei w = 4 gegenüber k ≈ 1,11 bei w = 12). Die korrigierte Maximalspannung τ_k = k · τ bestimmt bei schwingender Beanspruchung den Anrissbeginn auf der Drahtinnenseite.",
+  "ausnahmen": "Die Gleichungen nach Bergsträsser und Wahl gelten für zylindrische Schraubenfedern mit rundem Drahtquerschnitt und kleinem Steigungswinkel; für andere Drahtquerschnitte liefern die zitierten Quellen keine Beiwerte. Das Wickelverhältnis w soll nach DIN EN 13906-1 zwischen 4 und 20 liegen (pytparts): Unter 4 lässt sich der Draht kaum noch wickeln und die Spannungsüberhöhung wird groß, über 20 wird die Feder instabil und schwer maßhaltig zu fertigen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_dauerfestigkeit_schubspannung_goodman"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zylindrische_druckfedern_federrate_blocklaenge_mindestabstand"
+    }
+  ]
+}

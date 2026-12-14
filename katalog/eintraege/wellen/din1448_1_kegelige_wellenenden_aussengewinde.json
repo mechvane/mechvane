@@ -1,0 +1,198 @@
+{
+  "id": "din1448_1_kegelige_wellenenden_aussengewinde",
+  "aussage": "Kegelige Wellenenden mit Außengewinde nach DIN 1448-1 besitzen ein einheitliches Kegelverhältnis von 1:10 (Verjüngung C = (d - d_2) / l_2 = 1/10, also 1 mm Durchmesserabnahme je 10 mm Kegellänge; eingeschlossener Kegelwinkel α = 2 · arctan(1/20) ≈ 5,72° bzw. 5° 43′) und dienen in Kombination mit einer Passfeder nach DIN 6885-1 und einer Ansatzmutter zur kraft- und formschlüssigen Befestigung von Kupplungen, Riemenscheiben oder Zahnrädern. Die Kegelgröße wird durch den großen Kegeldurchmesser d (bzw. d_1), die Gesamtlänge l (bzw. l_1) des Wellenendes, die tragende Kegellänge l_2 (bzw. l_3) und den daraus folgenden kleinen Kegeldurchmesser d_2 = d - l_2 / 10 am verjüngten Kegelende beschrieben. Das vorgelagerte Außengewinde am Wellenende ist als metrisches ISO-Feingewinde (Nenndurchmesser × Steigung) zur Aufnahme der Ansatzmutter ausgeführt; daneben ist stirnseitig eine Gewinde-Zentrierbohrung (DIN 332) vorgesehen. In den frei zugänglichen Motorenkatalogen der Antriebstechnik (VEM und EMOD übereinstimmend) gelten für den dokumentierten Bereich d = 38 bis 90 mm folgende Paarungen (großer Kegeldurchmesser d × Gesamtlänge l | Kegellänge l_2 | kleiner Kegeldurchmesser d_2 | Außengewinde): 38 × 80 mm | l_2 = 58 mm | M24 × 2 (VEM); 42 × 110 mm | l_2 = 82 mm | M24 × 2 (VEM); 48 × 110 mm | l_2 = 82 mm | d_2 = 39,8 mm | M30 × 2 (VEM, EMOD); 55 × 110 mm | l_2 = 82 mm | d_2 = 46,8 mm | M36 × 3 (VEM, EMOD); 60 × 140 mm | l_2 = 105 mm | d_2 = 49,5 mm | M42 × 3 (VEM, EMOD); 65 × 140 mm | l_2 = 105 mm | d_2 = 54,5 mm | M42 × 3 (VEM, EMOD); 70 × 140 mm | l_2 = 105 mm | d_2 = 59,5 mm | M48 × 3 (VEM, EMOD); 75 × 140 mm | l_2 = 105 mm | d_2 = 64,5 mm | M48 × 3 (EMOD); 80 × 170 mm | l_2 = 130 mm | d_2 = 67 mm | M56 × 4 (VEM, EMOD); 90 × 170 mm | l_2 = 130 mm | M64 × 4 (VEM).",
+  "werte": [
+    {
+      "name": "Kegelverhältnis kegeliges Wellenende nach DIN 1448-1",
+      "wert": "1:10",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenende d = 38 mm: Gesamtlänge l (VEM)",
+      "wert": 80,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 38 mm: Kegellänge l2 (VEM)",
+      "wert": 58,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 38 mm: Außengewinde (VEM)",
+      "wert": "M24 x 2",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenende d = 42 mm: Kegellänge l2 (VEM)",
+      "wert": 82,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 42 mm: Außengewinde (VEM)",
+      "wert": "M24 x 2",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenende d = 48 mm: Gesamtlänge l (VEM / EMOD)",
+      "wert": 110,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 48 mm: kleiner Kegeldurchmesser d2 (EMOD)",
+      "wert": 39.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 48 mm: Außengewinde (VEM / EMOD)",
+      "wert": "M30 x 2",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenende d = 55 mm: kleiner Kegeldurchmesser d2 (EMOD)",
+      "wert": 46.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 55 mm: Außengewinde (VEM / EMOD)",
+      "wert": "M36 x 3",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenende d = 60 mm: Gesamtlänge l (VEM / EMOD)",
+      "wert": 140,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 60 mm: Kegellänge l2 (VEM / EMOD)",
+      "wert": 105,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 60 mm: kleiner Kegeldurchmesser d2 (EMOD)",
+      "wert": 49.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 60 mm: Außengewinde (VEM / EMOD)",
+      "wert": "M42 x 3",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenende d = 65 mm: kleiner Kegeldurchmesser d2 (EMOD)",
+      "wert": 54.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 70 mm: kleiner Kegeldurchmesser d2 (EMOD)",
+      "wert": 59.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 70 mm: Außengewinde (VEM / EMOD)",
+      "wert": "M48 x 3",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenende d = 75 mm: kleiner Kegeldurchmesser d2 (EMOD)",
+      "wert": 64.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 80 mm: Gesamtlänge l (VEM / EMOD)",
+      "wert": 170,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 80 mm: Kegellänge l2 (VEM / EMOD)",
+      "wert": 130,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 80 mm: kleiner Kegeldurchmesser d2 (EMOD)",
+      "wert": 67,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende d = 80 mm: Außengewinde (VEM / EMOD)",
+      "wert": "M56 x 4",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenende d = 90 mm: Außengewinde (VEM)",
+      "wert": "M64 x 4",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Schleifen",
+      "Auslegung"
+    ],
+    "feature": [
+      "Wellenende",
+      "Welle",
+      "Kegel",
+      "Außengewinde",
+      "Passfedernut"
+    ],
+    "groesse": [
+      "38 mm",
+      "42 mm",
+      "48 mm",
+      "55 mm",
+      "60 mm",
+      "65 mm",
+      "70 mm",
+      "75 mm",
+      "80 mm",
+      "90 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.vem-group.com/files/downloads/kataloge/niederspannung/VEM-Hauptkatalog_KAP6_de.pdf",
+      "stelle": "Kapitel 6 Einbaumotoren / Schleifringläufermotoren SPEH 132–315, Bauform IM B3K/B35K (Kegliges Wellenende nach DIN 1448, Kegel 1:10, mit Ansatzmutter, S. 6/43–6/52)",
+      "zitat": "Kegliges Wellenende nach DIN 1448, Kegel 1:10, mit Ansatzmutter",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.emod-motoren.de/de/pdf/4682/Schleifringlaeufermotoren.pdf",
+      "stelle": "Allgemeine technische Erläuterungen S. 13–14 sowie Maßtabellen kegelige Welle AS/BS (d, d2, d4/d5 XE, l, l2, DB, u)",
+      "zitat": "Kegelige Wellenenden mit Steigung 1:10 nach DIN 1448 bzw.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/kegelpressverbindung/kegelpressverbindung.php",
+      "stelle": "Abschnitt Kegel / Kegelverhältnis (C = (d1 - d2) / lk, Kegelwinkel alpha)",
+      "zitat": "Das Kegelverhältnis definiert die Kegelverjüngung bezogen auf die Länge.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.technisches-zeichnen.net/technisches-zeichnen/grundkurs-03/drehteil-welle.php",
+      "stelle": "Abschnitt Wellenende bemaßen – Kegeliges Wellenende (Abgrenzung DIN 1448 / DIN 1449)",
+      "zitat": "Unter den kegeligen Wellenenden unterscheidet man in kegelige Wellenenden mit Außengewinde, deren Maße in der DIN 1448 definiert sind und kegelige Wellenenden mit Innengewinde, die in der DIN 1449 beschrieben sind.",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Das Kegelverhältnis 1:10 ermöglicht eine spielfreie, gut zentrierende und zugleich ohne übermäßige Lösekräfte demontierbare Welle-Nabe-Verbindung, bei der die Nabe über die Ansatzmutter auf dem Feingewindezapfen axial auf den Kegel gezogen und gesichert wird. Die feine Gewindesteigung (2 bis 4 mm bei d = 38–90 mm) erhöht die Selbsthemmung der Mutter und erzeugt bei begrenztem Anziehdrehmoment eine hohe axiale Aufpresskraft.",
+  "ausnahmen": "Frei zugängliche Kataloge der Antriebstechnik (VEM und EMOD) belegen die Standard-Wellenenden im Baugrößenbereich d = 38 bis 90 mm (d_1 = 38–75 mm); kleinere Durchmesser unter 38 mm, die kurze Wellenendenreihe sowie sehr große Durchmesser (bis 630 mm mit kegelmantelparalleler Passfedernut) sind nur in der kostenpflichtigen Norm DIN 1448-1 vollständig tabelliert. Für kegelige Wellenenden mit Innengewinde (Befestigungsschraube statt Ansatzmutter) gilt stattdessen DIN 1449 (ebenfalls Kegel 1:10).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din748_1_zylindrische_wellenenden"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_toleranzfelder_din6885"
+    }
+  ]
+}

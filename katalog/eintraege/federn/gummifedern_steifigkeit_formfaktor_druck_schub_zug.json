@@ -1,0 +1,142 @@
+{
+  "id": "gummifedern_steifigkeit_formfaktor_druck_schub_zug",
+  "aussage": "Die Steifigkeit (Federrate) einer Gummifeder hängt grundlegend vom Belastungsfall (Schub, Druck, Zug) und bei Druckbelastung zusätzlich stark von der Bauteilformgebung ab: (1) Bei Schubbeanspruchung bleibt der Schubmodul G im üblichen Verformungsbereich nahezu konstant und formunabhängig; für flache Sandwich-Elemente gilt linear K_s = A · G / t (mit belasteter Fläche A und Gummidicke t), solange das Verhältnis Dicke zu Länge t / L <= 0,25 bleibt (darüber überlagert sich merkliche Biegung, und ab über 75 % Schubverformung oder einem Formfaktor S < 0,1 treten Zuganteile auf). Bei einem Formfaktor S = 0,25 ist Gummi auf Schub etwa 6- bis 8-mal weicher als auf Druck, weshalb Schublager bevorzugt für große Federwege und tiefe Eigenfrequenzen eingesetzt werden. (2) Bei Druckbeanspruchung verhindert die Anvulkanisation an starre Metallplatten die freie Querdehnung des nahezu inkompressiblen Elastomers, sodass das Gummi an den freien Seiten ausbaucht und eine progressive Federkennlinie entsteht. Dieser Geometrieeinfluss wird über den Formfaktor S = A_L / A_B (nach Göbel/Schweizer-FN Formkennwert K_f = A_g / A_o, Verhältnis der belasteten/gebundenen Druckfläche A_L bzw. A_g zur gesamten freien Ausbauchungsfläche A_B bzw. A_o) erfasst: Für einen Rechteckblock der Länge L, Breite W und Dicke t gilt S = (L · W) / (2 · t · (L + W)), für eine Kreisscheibe S = d / (4 · t). Mit steigendem Formfaktor nimmt der wirksame Druck-Elastizitätsmodul E_c (bzw. rechnerische E-Modul E_r) quadratisch zu – nach Gent–Lindley gilt E_c = E_0 · (1 + 2 · f · S²) bzw. E_a = E · (1 + β · S²) mit β = 2 für quadratische/kreisförmige Blöcke (für lange dünne Streifen unter 1D-Dehnung E_c = 1,33 · E_0 · (1 + f · S²); bei sehr großem S begrenzt die Volumenkompressibilität über den Kompressionsmodul B bzw. E_b gemäß 1 / E_apparent = 1 / E_c + 1 / B). Daraus folgt die Druckfederrate K_c = A · E_c / t; durch Unterteilen in N Lagen mit Zwischenblechen bleibt K_s unverändert, während K_c wegen des größeren schichtweisen Formfaktors stark wächst. (3) Bei Zugbeanspruchung tritt keine Querdehnungsbehinderung durch Ausbauchen auf (K_t = A · E_t / t mit dem ungebundenen Modul E_0 ≈ 3 · G); dauernde statische Zugkräfte sind bei Gummifedern jedoch konstruktiv zu vermeiden, da Kerben und Randschälspannungen an den Haftflächen schnell zu Rissen und Ablösung führen. (4) Unter dynamischer Schwingbeanspruchung versteifen Gummifedern gegenüber dem statischen Wert um den Faktor 1,2 bis 1,9 (STS), und bei Druckbelastung ist die Verformung üblicherweise auf 20 bis 25 % zu begrenzen.",
+  "werte": [
+    {
+      "name": "Formel Schubfederrate Gummifeder (Sheridan)",
+      "wert": "A · G / t",
+      "einheit": "N/m"
+    },
+    {
+      "name": "Formel Druckfederrate Gummifeder (Sheridan)",
+      "wert": "A · E_c / t",
+      "einheit": "N/m"
+    },
+    {
+      "name": "Formel Zugfederrate Gummifeder (Sheridan)",
+      "wert": "A · E_t / t",
+      "einheit": "N/m"
+    },
+    {
+      "name": "Formel Formfaktor S bzw. Formkennwert Kf allgemein (Sheridan / Schweizer-FN)",
+      "wert": "A_L / A_B",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Formfaktor Rechteckblock L x W x t (Sheridan)",
+      "wert": "(L · W) / (2 · t · (L + W))",
+      "einheit": ""
+    },
+    {
+      "name": "Formel wirksamer Druck-E-Modul nach Gent-Lindley (Sheridan)",
+      "wert": "E_0 · (1 + 2 · f · S²)",
+      "einheit": "kPa"
+    },
+    {
+      "name": "Formel wirksamer Druck-E-Modul langer Streifen 1D-Dehnung (Sheridan)",
+      "wert": "1,33 · E_0 · (1 + f · S²)",
+      "einheit": "kPa"
+    },
+    {
+      "name": "Formel scheinbarer Druck-E-Modul mit Volumenkompressibilität (SV-JME)",
+      "wert": "1 / (1 / (E · (1 + β · S²)) + 1 / B)",
+      "einheit": "Pa"
+    },
+    {
+      "name": "Grenzverhältnis Dicke zu Länge t/L für reinen Schub ohne Biegekorrektur (Sheridan)",
+      "wert": 0.25,
+      "einheit": ""
+    },
+    {
+      "name": "Grenzschubverformung ab der Zuganteil im Gummi auftritt (Sheridan)",
+      "wert": 75,
+      "einheit": "%"
+    },
+    {
+      "name": "Unterer Grenz-Formfaktor ab dem Zuganteil beim Schub auftritt (Sheridan)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Steifigkeitsverhältnis Druck zu Schub bei Formfaktor 0,25 (STS)",
+      "bereich": [6, 8],
+      "einheit": ""
+    },
+    {
+      "name": "Verhältnis dynamische zu statische Steifigkeit von Schwingungsdämpfern (STS)",
+      "bereich": [1.2, 1.9],
+      "einheit": ""
+    },
+    {
+      "name": "Maximal zulässige Druckverformung an Metall befestigter Gummielemente (STS)",
+      "bereich": [20, 25],
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Elastomer",
+      "Naturkautschuk (NR)",
+      "Chloropren-Kautschuk (CR)",
+      "Nitril-Kautschuk (NBR)",
+      "Polyurethan (PUR)"
+    ],
+    "verfahren": [
+      "Vulkanisieren",
+      "Federauslegung",
+      "Schwingungsisolierung"
+    ],
+    "feature": [
+      "Gummifeder",
+      "Gummi-Metall-Element",
+      "Elastomerlager",
+      "Formfaktor",
+      "Federsteifigkeit"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/lagerung/lagerdaten/lagerdaten.php",
+      "stelle": "Abschnitte Schubmodul, Elastizitätsmodul (Formkennwert Kf = Ag / Ao, Formfaktor K, Er) und Zulässige Spannungen",
+      "zitat": "Durch das Anvulkanisieren vom Gummi an die Stahlplatte verändert sich die Querdehnungszahl (Poissonsche Konstante) und unterliegt einer Abhängigkeit zwischen der gebundenen Fläche Ag (vulkanisierte Fläche) und der feien Fläche Ao (Außenfläche in Axialrichtung).",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.sts-schwingungstechnik.de/konstruktionsaspekte/",
+      "stelle": "Konstruktionsaspekte (Formfaktor S, Druck vs. Schub bei S = 0,25, dyn./stat. Verhältnis 1,2–1,9, max. Deformation 20–25 %, Zugvermeidung)",
+      "zitat": "Von größter Wichtigkeit für den Elastizitätsmodul ist das Verhältnis zwischen belasteter und freier Oberfläche. Dieser sogenannte Formfaktor (nachstehend mit S bezeichnet), ist bei einer Gummifeder von großem Einfluß auf den Elastizitätsmodul.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Sheridan-1992.pdf",
+      "stelle": "Kapitel 8.1–8.2, S. 224–232 (Gl. 8.2, 8.5, 8.7–8.9, 8.11: Ks, Kc, Kt, S = AL/AB, Ec = E0(1 + 2fS²), Laminatlager)",
+      "zitat": "The shape factor S is a component geometry function that describes geometric effects on the compression modulus. It is defined as the ratio of the area of one loaded surface to the total surface area that is free to bulge:",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.sv-jme.eu/wp-content/uploads/ns_articles/files/ojs/1510/public/1510-9746-1-PB.pdf",
+      "stelle": "Abstract und Abschnitt 0 Introduction, Gl. (1)–(3) (Gent-Lindley mit Volumenkompressibilität B, β = 2, Horton et al.)",
+      "zitat": "Axially loaded rubber blocks with a circular cross-section, whose ends are bonded to rigid plates, were studied.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://gallaghercorp.com/polyurethane-shape-factor/",
+      "stelle": "Abschnitt Polyurethane Shape Factor (Vergleich Druck gegen Schub und Zug bei gleicher Querschnittsfläche)",
+      "zitat": "The compression-deflection relationship is modified by the shape of the part. The shape has only a minor effect in tension and shear.",
+      "abgerufen": "2026-12-12"
+    }
+  ],
+  "begruendung": "Elastomere weisen eine Querkontraktionszahl nahe 0,5 auf und sind damit nahezu volumenkonstant (inkompressibel). Unter Schub gleiten die gebundenen Platten parallel zueinander, ohne dass ein hydrostatischer Innendruck durch Querdehnungsbehinderung entsteht; die Schubsteifigkeit bleibt daher formunabhängig und skaliert linear mit A · G / t. Unter Druck hingegen verhindert die Haftung an den Metallplatten die radiale Dehnung an den Stirnflächen, sodass nur die freien Seitenflächen ausbauchen können: Je dünner das Element im Verhältnis zur gedrückten Fläche (hoher Formfaktor S = A_L / A_B), desto stärker steigt der hydrostatische Staudruck im Inneren und damit der wirksame Druckmodul E_c quadratisch mit S² an.",
+  "ausnahmen": "Abweichungen und Modellgrenzen: (1) Die Nomenklatur unterscheidet sich zwischen deutsch- und englischsprachiger Literatur: Schweizer-FN (nach Göbel) trennt zwischen dem geometrischen Formkennwert K_f = A_g / A_o und dem daraus abgelesenen Formfaktor K (E_r = K · G), während STS, Sheridan und SV-JME direkt das Flächenverhältnis A_belastet / A_frei als Formfaktor S (engl. Shape Factor) bezeichnen. (2) Gleichung E_c = E_0 · (1 + 2 · f · S²) gilt für kleine Dehnungen (bei STS Kurven für 10 % Stauchung) und wird bei mit Ruß gefüllten Mischungen über den Kompressibilitätsfaktor f < 1 (Sheridan Tab. 8.1: f = 0,93 bis 0,52 je nach Härte/G) bzw. bei sehr hohen Formfaktoren durch den Volumenkompressionsmodul B gedämpft; bei gleichzeitigem Druck und hohem S steigt auch die effektive Schubsteifigkeit. (3) Bei Querkontraktionszahlen merklich unter 0,5 zeigen die verschiedenen analytischen Gleichungen (Gent-Lindley vs. Horton) laut SV-JME deutliche Abweichungen gegenüber FEM-Modellen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_shore_haerte_schubmodul_elastizitaetsmodul"
+    }
+  ]
+}

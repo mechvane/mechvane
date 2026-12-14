@@ -1,0 +1,92 @@
+{
+  "id": "zylinderstift_sackloch_entlueftung_abflachung_bohrung",
+  "aussage": "Beim Einpressen von Zylinderstiften (Passstiften, z. B. Toleranzfeld m6 nach DIN EN ISO 2338 oder DIN EN ISO 8734 in einer geriebenen H7-Aufnahmebohrung) in eine Sacklochbohrung (Grundbohrung) dichtet der Stift die Bohrung ab. Ohne Entlüftung wird die im Bohrungsgrund eingeschlossene Luft komprimiert, was das vollständige Einpressen auf Solltiefe behindert, zu einem Zurückfedern des Stifts führen und bei dünnwandigen oder spröden Bauteilen unzulässige Sprengdrücke erzeugen kann. Erforderlich ist deshalb mindestens eine der folgenden Entlüftungsmaßnahmen: (1) Einsatz von Zylinderstiften mit tangentialer Abflachung (seitlicher Planfläche entlang der Mantelfläche), durch die die verdrängte Luft beim Einpressen aus der Bohrung entweichen kann — genormt als Zylinderstifte mit Innengewinde nach DIN EN ISO 8735 (früher DIN 7979, z. B. Form D gehärtet auf HRC 60 ± 2, Schafttoleranz m6), die zusätzlich über ein stirnseitiges Auszugs-Innengewinde mit Schutzsenkung (Demontage per Abzieher oder Gleithammer, da ein Herausschlagen von der Gegenseite im Sackloch unmöglich ist) sowie einen Zentrieransatz verfügen; (2) Einbringen einer kleinen Entlüftungsbohrung (Durchgangs- oder Querbohrung vom Sacklochgrund ins Freie bzw. in einen Hohlraum), falls glatte Zylinderstifte ohne Abflachung (ISO 2338 / ISO 8734) im Sackloch eingepresst werden müssen; (3) bei Verbindungen ohne H7-Passbohrung alternativ Verwendung von Zylinderkerbstiften (EN ISO 8740 ff.), durch deren Längsrillen die eingeschlossene Luft in Grundlöchern ebenfalls entweichen kann.",
+  "werte": [
+    {
+      "name": "Schaft-Toleranzfeld Zylinderstift mit Innengewinde und tangentialer Abflachung (DIN 7979 / ISO 8735)",
+      "wert": "m6",
+      "einheit": ""
+    },
+    {
+      "name": "Standard-Aufnahmebohrungstoleranzfeld für Übergangspassung mit DIN 7979 / ISO 8735 (m6)",
+      "wert": "H7",
+      "einheit": ""
+    },
+    {
+      "name": "Härte von gehärteten Zylinderstiften nach DIN 7979 Form D (Stahl, Hanser / Elesa)",
+      "wert": "60 ± 2",
+      "einheit": "HRC"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Gusseisen",
+      "Aluminiumlegierung"
+    ],
+    "verfahren": [
+      "Bohren",
+      "Reiben",
+      "Einpressen",
+      "Montage"
+    ],
+    "feature": [
+      "Zylinderstift",
+      "Passstift",
+      "Sackloch",
+      "Passbohrung",
+      "Entlüftungsbohrung",
+      "Stiftverbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://normtorial.com/de/passfedern-und-stifte/iso-8734-din-6325/",
+      "stelle": "Abschnitt ISO 8734 Zylinderstift in einer geriebenen H7-Bohrung & FAQ Sackloch",
+      "zitat": "Geben Sie der Luft einen Ausweg, mit einer kleinen Entlüftungsbohrung oder einer Abflachung am Stift, oder verwenden Sie einen Stift mit Innengewinde nach ISO 8735, der sich mit einer Schraube herausziehen lässt.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.hanser.ch/de-ch/produkte/3.2-Befestigen-Positionieren-Nivellieren-mit-Halteseilen-Schraub-Klemm-und-Auflageelementen/Positionierelemente-Pendelelemente-Bohrbuchsen/DIN-7979-Zylinderstifte-Stahl-mit-Innengewinde",
+      "stelle": "Produktbeschreibung und Ausführung DIN 7979 Zylinderstifte Stahl mit Innengewinde",
+      "zitat": "Sie werden in Verbindung mit Sacklöchern eingesetzt. Dabei erleichtert der Zentrieransatz das Einpressen. Durch die tangentiale Abflachung kann die verdrängte Luft aus der Bohrung entweichen.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.elesa.com/siteassets/PDF/PDF_DE/DIN%207979.pdf",
+      "stelle": "Technisches Datenblatt DIN 7979 (Form D, Abschnitt Information)",
+      "zitat": "Durch die tangentiale Abflachung kann die verdrängte Luft aus der Bohrung entweichen.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://medtechmediaeurope.com/News/Archiv/11296/Zylinderstifte-Positionierbuchsen-und-Raendelschrauben-mit-Sechskant",
+      "stelle": "Mitteilung Otto Ganter GmbH & Co. KG zu DIN 7979 / ISO 8735",
+      "zitat": "Zylinderstifte mit Innengewinde DIN 7979 werden vor allem in Verbindung mit Sackbohrungen eingesetzt, wo das Austreiben mittels Durchschlags nicht möglich ist. Demontiert werden die Stifte mithilfe eines Abziehers oder Gleithammers, der im Innengewinde angreift. Eine seitliche Abflachung lässt die verdrängte Luft aus der Grundbohrung entweichen.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Zylinderstift",
+      "stelle": "Artikel Stift (Maschinenbau), Abschnitt Kerbstift",
+      "zitat": "Bei der Verwendung in Grundlöchern kann durch die Rillen von Zylinderkerbstiften die eingeschlossene Luft entweichen.",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Durch das geringe Übermaß bzw. enge Spiel der Passung H7/m6 dichtet ein ungenuteter zylindrischer Stift die Bohrungswand beim Einpressen wie ein Kolben ab. Da eingeschlossene Luft und Montageöl/Schmierstoff im geschlossenen Sackloch nicht durch die Bohrungswand entweichen können, baut sich beim Fügen ein hoher Gegendruck auf, der die Einpresskraft stark erhöht, das Erreichen der Endlage verhindert oder zum Zurückwandern bzw. Reißen der Bohrungswand führt. Eine tangentiale Abflachung am Stift oder eine Entlüftungsbohrung im Werkstück schafft einen definierten Druckausgleichskanal.",
+  "ausnahmen": "Wird der Stift im Sackloch nur mit Spielpassung eingesetzt (z. B. ISO 2338 Form B mit Toleranzfeld h8 in einer H7-Bohrung als Steckstift), kann die Luft über das radiale Spiel entweichen, sodass eine separate Entlüftung meist entbehrlich ist. Bei geschlitzten Spannstiften (ISO 8752 / ISO 13337) dient bereits der Längsschlitz bzw. Innenhohlraum der Entlüftung. Wird bei einem Sackloch keine Entlüftungsbohrung gesetzt und dennoch ein glatter Zylinderstift ohne Innengewinde eingepresst, ist der Stift später kaum zerstörungsfrei demontierbar.",
+  "haerte": "fehler",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2338_zylinderstifte_bohrung_passung_festsitz"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso8734_zylinderstifte_durchgehaertet_abmessungen_haerte"
+    }
+  ]
+}

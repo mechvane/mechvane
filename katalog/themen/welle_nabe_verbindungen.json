@@ -1,0 +1,202 @@
+{
+  "id": "welle_nabe_verbindungen",
+  "titel": "Verbinden von Wellen und Naben: Form-, Kraft- und Stoffschluss",
+  "bereich": "wellen",
+  "angelegt": "2026-12-06",
+  "herkunft": "gliederung",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Welche Belastungsarten (Torsionsmoment, Biegung, Axialkraft, Stöße) muss eine Welle-Nabe-Verbindung übertragen, und wie werden sie für den Festigkeitsnachweis zusammengefasst?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "welle_nabe_belastungsarten_festigkeitsnachweis"
+      ]
+    },
+    {
+      "id": "f2",
+      "frage": "Welche zulässige Flächenpressung in N/mm² wird für Passfederverbindungen bei ruhender und bei schwingender Belastung abhängig vom Nabenwerkstoff angesetzt?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f3",
+      "frage": "Wie wird die tragende Länge einer Passfeder aus dem übertragbaren Moment, dem Wellendurchmesser und der Nuttiefe ermittelt und auf Flächenpressung nachgewiesen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f4",
+      "frage": "Welche Nutbreiten und Nuttiefen (Wellen- und Nabennut) gehören zu einem Passfederquerschnitt in Abhängigkeit vom Wellendurchmesser, und in welcher Norm sind sie festgelegt?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Welches Verhältnis von Passfederlänge zu Wellendurchmesser sollte nicht überschritten werden, und welche Gründe gibt es dafür?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f6",
+      "frage": "Welche Kerbwirkungszahl ist für die Passfedernut bei Biegung und bei Torsion anzusetzen, und wovon hängt sie ab?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f7",
+      "frage": "Welche Maße (Innendurchmesser, Außendurchmesser, Flankenbreite, Zähnezahl) sind für Keilwellenprofile nach DIN ISO 14 festgelegt?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f8",
+      "frage": "Wie wird eine Keilwellenverbindung auf Flächenpressung ausgelegt, und welcher Faktor berücksichtigt, dass nicht alle Keile gleichmäßig tragen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f9",
+      "frage": "Nach welchem Merkmal (Außen-, Innenzentrierung oder Flankenzentrierung) wird eine Keilwelle zentriert, und welche Konsequenz hat die Wahl für Fertigung und Lastverteilung?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f10",
+      "frage": "Welche Kennwerte (Modul, Eingriffswinkel, Zähnezahl, Zentrierart) kennzeichnen eine Zahnwellenverbindung nach DIN 5480?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f11",
+      "frage": "Wie wird die Tragfähigkeit einer Zahnwellenverbindung aus Flankenpressung, Tragfaktor und Zahnhöhe nachgewiesen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f12",
+      "frage": "Welche Abmessungen (Nenndurchmesser, Exzentrizität, Mittenwinkel, Eckenzahl) bestimmen ein Polygonprofil nach DIN 32711?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f13",
+      "frage": "Warum sind Polygonprofile praktisch spielfrei, und welche Fertigungstoleranzen müssen eingehalten werden, damit die Verbindung trotzdem montierbar bleibt?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f14",
+      "frage": "Welcher Haftbeiwert (Reibwert) ist für Stahl-Stahl-Pressverbindungen in Abhängigkeit vom Fügeverfahren (Längs-, Schrumpf- oder Hydraulikfügen) anzusetzen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f15",
+      "frage": "Welche Querkontraktionszahl und welcher Längenausdehnungskoeffizient in 1/K gelten für Stahl und Gusseisen bei der Auslegung von Schrumpfverbindungen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f16",
+      "frage": "Welche maximale Fügetemperatur darf eine Nabe beim Warmschrumpfen erreichen, und welche Werkstoffgrenzen (z. B. Anlasstemperatur) begrenzen sie?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f17",
+      "frage": "Wie berechnet sich das übertragbare Torsionsmoment einer Pressverbindung aus Fugendruck, Haftbeiwert und Fugengeometrie, und wie gehen Durchmesserverhältnisse von Nabe und Welle ein?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f18",
+      "frage": "Wie wird die Hilfsgröße K für eine Vollwelle aus Stahl im Pressverband aus dem Nabendurchmesser und den Elastizitätskennwerten berechnet?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f19",
+      "frage": "Wie wirken Oberflächenrauheit und Einebnung beim Fügen auf das wirksame Übermaß, und wie wird dies bei der Auslegung berücksichtigt?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f20",
+      "frage": "Welche Kegelmaße (Kegelverhältnis, Kegelwinkel, Toleranzen) sind für Kegelverbindungen nach DIN EN ISO 1119 genormt?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f21",
+      "frage": "Wie wird das übertragbare Moment einer Kegelverbindung aus Axialkraft, Kegelwinkel und Reibwert berechnet?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f22",
+      "frage": "Welche Anzugsmomente, Spannkräfte und Pressungen sind bei Kegel-Spannsystemen zu beachten, und wo finden sich die Herstellerangaben dazu?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f23",
+      "frage": "Welche stoffschlüssigen Verbindungen zwischen Welle und Nabe (Schweißen, Löten, Kleben) sind üblich, und welche konstruktiven Regeln gelten für sie?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f24",
+      "frage": "Welcher Nahtfaktor oder welche zulässige Schweißnahtspannung in N/mm² ist für Kehlnähte an Welle-Nabe-Verbindungen anzusetzen, und welche Norm regelt die Nahtgüte?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f25",
+      "frage": "Wie werden die Schubspannungen in einer Kehlnaht unter Torsion aus Moment, Nahtlänge und Nahtdicke ermittelt und nachgewiesen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f26",
+      "frage": "Wie wird an einer Welle mit Nabenverbindung die Vergleichsspannung nach der Gestaltänderungsenergiehypothese gebildet und gegen die Dauerfestigkeit mit einer Sicherheit nachgewiesen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f27",
+      "frage": "Nach welchen Kriterien (Drehmoment, Stoßbelastung, Montage, Zentrierung, Wartung) wählt man zwischen Passfeder, Keilwelle und Klemmverbindung?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

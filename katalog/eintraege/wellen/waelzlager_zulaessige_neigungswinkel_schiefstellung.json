@@ -1,0 +1,168 @@
+{
+  "id": "waelzlager_zulaessige_neigungswinkel_schiefstellung",
+  "aussage": "Die zulässigen Neigungswinkel bzw. Schiefstellungen zwischen Innen- und Außenring an Lagerstellen hängen stark von der Wälzlagerbauart, der inneren Lagerluft und der Belastung ab. Starre Lager mit engem Kugel- oder Linienkontakt vertragen nur sehr geringe Winkelfehler: Für einreihige Rillenkugellager gelten Richtwerte von etwa 2 bis 10 Winkelminuten (0,03° bis 0,17° laut Kugellager24; ca. 0,1° bis 0,3° laut SKA; tan β_max ≈ 10·10⁻⁴ nach Schweizer-FN bzw. 1/1 000 bis 1/300 laut NTN/Wälzlagerwissen). Einreihige Schrägkugellager erlauben laut Wälzlagerwissen etwa 1/1 000, während gepaarte Schrägkugellager praktisch keine Schiefstellung zulassen und exakt ausgerichtet werden müssen. Rollenlager mit Linienkontakt reagieren noch empfindlicher auf Kantenpressung: Für Zylinderrollenlager liegen die Richtwerte bei etwa 3 bis 4 Winkelminuten (Kugellager24) bzw. tan β_max ≈ 2·10⁻⁴ (Schweizer-FN), laut Wälzlagerwissen bei 1/1 000 (Reihen 10, 2, 3, 4), 1/2 000 (Reihen 22, 23 sowie zweireihig) und bis 1/500 (Ultage); einreihige Kegelrollenlager vertragen 1/2 000 bzw. 1/600 (Ultage) und Nadellager 1/2 000, während Axiallager und Präzisionslager generell keine Schiefstellungen zulassen. Treten größere Wellendurchbiegungen oder Fluchtungsfehler auf, sind winkeleinstellbare Lager vorzusehen: Pendelkugellager gleichen bis ca. 3° (1/15 bei normaler Last) aus, Pendelrollenlager etwa 1,5° bis 3° (SKA: bis 2,5°; Wälzlagerwissen: 1/115 bei normaler oder höherer Last bis 1/30 bei leichteren Lasten) sowie Axial-Pendelrollenlager und Gehäuselager 1/60 bis 1/30.",
+  "werte": [
+    {
+      "name": "Zulässige Schiefstellung Rillenkugellager (Winkelminuten, Kugellager24)",
+      "bereich": [2, 10],
+      "einheit": "′"
+    },
+    {
+      "name": "Zulässige Schiefstellung Rillenkugellager (Grad, Kugellager24)",
+      "bereich": [0.03, 0.17],
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Schiefstellung Rillenkugellager (Grad, SKA)",
+      "bereich": [0.1, 0.3],
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Rillenkugellager (Neigungsverhältnis, Wälzlagerwissen)",
+      "wert": "1/1 000 bis 1/300",
+      "einheit": ""
+    },
+    {
+      "name": "Maximale Neigung Radial-Rillenkugellager tan β_max (Schweizer-FN, Faktor zu 10^-4)",
+      "wert": 10,
+      "einheit": "10⁻⁴"
+    },
+    {
+      "name": "Zulässige Schiefstellung Zylinderrollenlager (Winkelminuten, Kugellager24)",
+      "bereich": [3, 4],
+      "einheit": "′"
+    },
+    {
+      "name": "Maximale Neigung Radial-Zylinderrollenlager tan β_max (Schweizer-FN, Faktor zu 10^-4)",
+      "wert": 2,
+      "einheit": "10⁻⁴"
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Zylinderrollenlager Reihen 10, 2, 3, 4 (Wälzlagerwissen)",
+      "wert": "1/1 000",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Zylinderrollenlager Reihen 22, 23 und zweireihig (Wälzlagerwissen)",
+      "wert": "1/2 000",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Zylinderrollenlager Ultage (Wälzlagerwissen)",
+      "wert": "1/500",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Kegelrollenlager einreihig Standard (Wälzlagerwissen)",
+      "wert": "1/2 000",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Kegelrollenlager einreihig Ultage (Wälzlagerwissen)",
+      "wert": "1/600",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Schrägkugellager einreihig (Wälzlagerwissen)",
+      "wert": "1/1 000",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Nadellager (Wälzlagerwissen)",
+      "wert": "1/2 000",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Schiefstellung Pendelkugellager maximal (Kugellager24)",
+      "wert": 3,
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Pendelkugellager normale Last (Wälzlagerwissen)",
+      "wert": "1/15",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Schiefstellung Pendelrollenlager (Grad, Kugellager24)",
+      "bereich": [1.5, 3],
+      "einheit": "°"
+    },
+    {
+      "name": "Maximaler Ausgleichsbereich Pendelrollenlager (Grad, SKA)",
+      "wert": 2.5,
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Pendelrollenlager normale bis leichte Last (Wälzlagerwissen)",
+      "bereich": ["1/115", "1/30"],
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Lagerschiefstellung Axial-Pendelrollenlager und Gehäuselager (Wälzlagerwissen)",
+      "bereich": ["1/60", "1/30"],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Lagerauslegung",
+      "Wellenkonstruktion",
+      "Montage"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Lagersitz",
+      "Rillenkugellager",
+      "Zylinderrollenlager",
+      "Kegelrollenlager",
+      "Pendelkugellager",
+      "Pendelrollenlager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://waelzlagerwissen.de/gestaltung-lagerung/lagerbefestigung-umgebungskonstruktion/",
+      "stelle": "Abschnitt Schiefstellung und Fluchtungsfehler / Tabelle Zulässige Lagerschiefstellung",
+      "zitat": "Die Biegung der Welle, Abweichungen in der Endbearbeitung von Welle und Gehäuse ebenso wie kleinste Einbaufehler führen zu einer gewissen Schiefstellung zwischen dem Innen- und Außenring eines Wälzlagers.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://kugellager24.ch/kaufberatung-vergleich/schraegkugellager/",
+      "stelle": "Abschnitt Wie viel Schiefstellung verträgt ein Kugellager?",
+      "zitat": "In der Praxis fluchten Welle und Gehäuse nie ganz genau: Lange Wellen biegen sich unter Last durch, Gehäuse sind nicht exakt ausgerichtet, Fundamente setzen sich.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.ska.swiss/produkte/produktdetails/schiefstellung",
+      "stelle": "Abschnitt Zulässige Werte und Einflussgrössen",
+      "zitat": "Rillenkugellager erlauben je nach Reihe und Belastungsverhältnis zwischen etwa 0,1° und 0,3°, während Zylinderrollenlager meist nur wenige Winkelminuten ausgleichen können.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/wellen_achsen/wellen_achsen_start.php",
+      "stelle": "Abschnitt Zulässige Durchbiegung und Verdrehung für Wellen und Achsen – max. Neigung",
+      "zitat": "Zulässige Durchbiegung und Verdrehung für Wellen und Achsen",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Durch Wellendurchbiegung unter Last, Fluchtungsfehler des Gehäuses sowie Einbau- und Formabweichungen neigt sich der Wellenabschnitt in der Lagerstelle gegenüber dem Gehäuse. Bei nicht winkeleinstellbaren Lagern mit enger Rillenschmiegung oder Linienkontakt konzentriert sich die Last schon bei wenigen Winkelminuten am Rand der Laufbahn (Kantenpressung), was Lagerluft, Schmierfilm, Reibung, Geräusch und Erwärmung verschlechtert und die Ermüdungslebensdauer drastisch senkt. Winkeleinstellbare Lager (Pendelkugel-, Pendelrollen- oder Gehäuselager mit kugeliger Außenringlaufbahn bzw. kugeligem Sitz) erlauben dagegen ein reibungsarmes Mitgehen im Gradbereich.",
+  "ausnahmen": "Die Richtwerte der vier Quellen weichen leicht voneinander ab, weil der zulässige Neigungswinkel von Baureihe, innerem Betriebsspiel (Lagerluftklasse), Belastungshöhe und Profilierung der Rollenenden abhängt: Für Rillenkugellager nennt Kugellager24 ca. 2–10′ (0,03–0,17°), SKA ca. 0,1–0,3°, Schweizer-FN tan β_max ≈ 10·10⁻⁴ (≈ 3,4′) und NTN/Wälzlagerwissen 1/1 000 bis 1/300 (≈ 3,4–11,5′). Für Zylinderrollenlager nennt Schweizer-FN tan β_max ≈ 2·10⁻⁴ (≈ 0,7′), Kugellager24 3–4′ und Wälzlagerwissen je nach Reihe 1/2 000 bis 1/500. Maßgebend bleiben stets die Katalog- und Lebensdauerangaben des Lagerherstellers; bei dynamisch umlaufender Schiefstellung und hoher Last sinken die zulässigen Werte deutlich.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "achsen_wellen_beanspruchung_dimensionierung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_schulter_uebergangsradius"
+    }
+  ]
+}

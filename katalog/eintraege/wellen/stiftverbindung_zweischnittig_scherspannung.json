@@ -1,0 +1,87 @@
+{
+  "id": "stiftverbindung_zweischnittig_scherspannung",
+  "aussage": "Bei einem zweischnittig auf Abscheren beanspruchten Stift (Schnittigkeit n = 2, z. B. Querstift in einer Welle-Nabe-Verbindung oder Stift/Bolzen in einer Gabel-Laschen-Verbindung) verteilt sich die wirkende Querkraft F auf zwei wirksame Abscherflächen A des Stiftquerschnitts. Die mittlere Scherspannung (Abscherspannung) berechnet sich aus dem Quotienten von Querkraft F und doppeltem Stiftquerschnitt 2 · A zu τ = F / (n · A) = F / (2 · A). Für einen vollen Kreisquerschnitt mit Stiftdurchmesser d und einzelner Querschnittsfläche A = (π · d²) / 4 ergibt sich eingesetzt τ = (2 · F) / (π · d²); bei einem zweischnittigen Querstift unter Torsionsmoment M_t mit der Umfangskraft F_u = (2 · M_t) / D_i am Wellendurchmesser D_i folgt daraus τ_s = F_u / (2 · A_s) = (4 · M_t) / (π · D_i · d²). Wird anstelle der mittleren Scherspannung die maximale Schubspannung infolge der parabolischen Schubspannungsverteilung im Vollkreisquerschnitt angesetzt, gilt τ_max = (4 / 3) · τ_m (in der Lehrunterlage der HS Anhalt für zweischnittige Bolzenverbindungen als τ_s = (4 / 3) · F / (2 · A_s) ≤ τ_s,zul angegeben).",
+  "werte": [
+    {
+      "name": "Schnittigkeit n bei zweischnittiger Stiftverbindung (Anzahl wirksamer Abscherflächen)",
+      "wert": 2,
+      "einheit": ""
+    },
+    {
+      "name": "Formel mittlere Scherspannung τ zweischnittiger Stift",
+      "wert": "τ = F / (n · A) = F / (2 · A)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel maximale Schubspannung τ_max Vollkreisquerschnitt (parabolische Verteilung)",
+      "wert": "τ_max = (4 / 3) · τ_m",
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Messing"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis",
+      "Stiftverbindung"
+    ],
+    "feature": [
+      "Stift",
+      "Zylinderstift",
+      "Kegelstift",
+      "Querstift",
+      "Bolzen"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://de.wikipedia.org/wiki/Abscherung_(Statik)",
+      "stelle": "Artikel Abscherung (Statik), Abschnitt Schnittigkeit und Formel τ = F / (n · A)",
+      "zitat": "Bei Beanspruchung auf Abscherung unterscheidet man die Schnittigkeit der Verbindungen, d. h. wie viele Flächen abgeschert werden:",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+      "stelle": "Kapitel 1 Querstift-Verbindung (Folie 5, 8) und Kapitel 2 Bolzenverbindungen – Wirkende Spannungen (Folie 11)",
+      "zitat": "Mindestabscherkräfte in kN für zweischnittige Stiftverbindungen (Schlecht S.463)",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Kapitel Formschlüssige Verbindungen – Versagensursache Abscheren Querstift (Folien 34, 61–63)",
+      "zitat": "Die mittlere Schubspannung im Scherquerschnitt des Querstifts beträgt:",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/formeln-mechanik/schubspannungen/",
+      "stelle": "Abschnitt Berechnung der Schubspannung zufolge Querkraft (mittlere und maximale Schubspannung im Kreisquerschnitt)",
+      "zitat": "In der Regel wird mit der mittleren Abscherspannung τa.m gerechnet.",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Bei einer zweischnittigen Verbindung (z. B. Welle in einer Nabe mit durchgestecktem Querstift oder Mittelstange in einer Gabel) wird der Stift entlang zweier paralleler Trennebenen beansprucht. Im Gleichgewicht teilt sich die gesamte Querkraft F auf beide Scherquerschnitte auf, sodass jede Einzelfläche A im Mittel nur F/2 trägt und die mittlere Scherspannung gegenüber einer einschnittigen Verbindung halbiert wird. Über dem Kreisquerschnitt ist die Querkraft-Schubspannung allerdings parabolisch verteilt und erreicht in der neutralen Faser den Faktor 4/3 des Mittelwerts.",
+  "ausnahmen": "Die einfache Formel τ = F / (2 · A) setzt einen vollen Kreisquerschnitt, gleichmäßige Lastverteilung auf beide Scherebenen und kurze Einspannung ohne wesentliche Biegung voraus. Bei geschlitzten oder spiralgewickelten Spannstiften (ISO 8752, ISO 13337, ISO 8750) und Kerbstiften ist nicht der Vollkreisquerschnitt maßgebend, sondern die genormte zweischnittige Mindest-Abscherkraft aus dem Scherversuch. Bei größerer Einspannlänge oder Spielpassung treten zusätzlich Biegemomente auf (Vergleichsspannung nach GEH prüfen), und stets ist zusätzlich die Lochleibungs-Flächenpressung in den Fügepartnern nachzuweisen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "spannstifte_zweischnittige_mindestscherkraft"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kerbstifte_zweischnittige_mindestscherkraft"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_flaechenpressung_projektionsflaeche"
+    }
+  ]
+}

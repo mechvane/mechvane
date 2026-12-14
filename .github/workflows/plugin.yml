@@ -1,11 +1,11 @@
-# Builds the edge-distance plugin (U2, #220) for wasm32, checks the package with the SolidCraft target version
+# Builds the checks plugin (U2, #220) for wasm32, checks the package with the SolidCraft target version
 # and runs the equality gate against the reference baselines and design_rules.check. Runs in the public repo only.
 name: Plugin
 
 "on":
   push:
     branches: [main]
-    paths: ["plugins/**", "mechvane/design_rules.py", "mechvane/geometry.py", "katalog/eintraege/**",
+    paths: ["plugins/**", "mechvane/design_rules.py", "mechvane/geometry.py", "mechvane/data/design_profiles.json", "katalog/eintraege/**",
             "tests/reference/**"]
   workflow_dispatch:
 
@@ -13,11 +13,11 @@ permissions:
   contents: read
 
 env:
-  SOLIDCRAFT_VERSION: "0.55.0"
+  SOLIDCRAFT_VERSION: "0.60.0"
 
 jobs:
-  edge-distance:
-    name: edge-distance (${{ matrix.os }})
+  checks:
+    name: checks (${{ matrix.os }})
     if: github.repository == 'mechvane/mechvane'
     runs-on: ${{ matrix.os }}
     strategy:
@@ -25,11 +25,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            asset: solidcraft-0.55.0-linux-x86_64.tar.gz
-            sha256: dc6202ac9ff1452f89689a60b495284dff9c7448bacb004a487cfbd4576494ab
+            asset: solidcraft-cli-0.60.0-linux-x86_64.tar.gz
+            sha256: 724f3f7ebdb948a1ba5da3bce4d01bb541d654d4cabca5a93c432ad4cf90b607
           - os: windows-latest
-            asset: solidcraft-0.55.0-windows-x64-portable.zip
-            sha256: af4decd73ac4819dc45ed6c3f8d35eda236384bb93da76a9876c8eb1139887dd
+            asset: solidcraft-cli-0.60.0-windows-x64.zip
+            sha256: a23fb5f1071d560dc4cc7d3b533ccefe141ea94b90b2877bb87a656467bada56
     defaults:
       run:
         shell: bash
@@ -49,7 +49,7 @@ jobs:
           tool: wasm-tools
 
       - name: Build the plugin
-        run: plugins/edge-distance/build.sh
+        run: plugins/checks/build.sh
 
       - name: SolidCraft ${{ env.SOLIDCRAFT_VERSION }}
         run: |
@@ -64,7 +64,7 @@ jobs:
         run: pip install -e .
 
       - name: Package check
-        run: '"$SOLIDCRAFT_CLI" plugin check plugins/edge-distance/mechvane-edge-distance'
+        run: '"$SOLIDCRAFT_CLI" plugin check plugins/checks/mechvane-checks'
 
       - name: Equality gate
-        run: python plugins/edge-distance/gate.py
+        run: python plugins/checks/gate.py

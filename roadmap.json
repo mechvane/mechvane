@@ -134,9 +134,9 @@
           "milestone": "v0.1"
         },
         {
-          "status": "next",
-          "title": "Moves to SolidCraft 0.55",
-          "text": "Mechvane follows SolidCraft to 0.55, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.",
+          "status": "done",
+          "title": "Moves to SolidCraft 0.60",
+          "text": "Mechvane follows SolidCraft to 0.60, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.",
           "milestone": "v0.2"
         },
         {
@@ -306,6 +306,11 @@
           "status": "planned",
           "title": "Fit check across joints",
           "text": "Hole and shaft fits checked against each other and against the kind of joint."
+        },
+        {
+          "status": "planned",
+          "title": "Tolerance stack-up",
+          "text": "Worst-case, statistical and Monte Carlo stack-ups for a closing dimension such as a gap, with the biggest contributors ranked and the reject rate against your spec. Dimensions and fits come from your joints."
         },
         {
           "status": "planned",

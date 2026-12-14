@@ -2885,6 +2885,83 @@ def concentric_hole_checks(ws):
        conc_c1 == "c1" and stub_old_cli.projected and stub_old_cli.restored,
        f"a={conc_c1!r}, projected={stub_old_cli.projected}, restored={stub_old_cli.restored}")
 
+    # #281: a centred hole is refused in an assembly (it would edit the assembly's timeline, not the part)
+    class _AsmDoc(_StubDoc):
+        kind = "assembly"
+    asm_err = None
+    try:
+        centred_hole_commands(_AsmDoc(stub_old_cli), {"centre": True, "position": [4, 2, 10], "direction": [0, 0, -1],
+                                                      "diameter": 6, "depth": 5})
+    except ValueError as e:
+        asm_err = str(e)
+    ok("design intent (#281): a centred hole in an assembly is refused and names the part",
+       asm_err is not None and "open the part" in asm_err, str(asm_err))
+
+    # #281: version warning when the app and the CLI differ in major/minor; the app's version comes from the
+    # control channel (control.capabilities), not from the CLI that answers initialize
+    import socket as _sk, tempfile as _tf, threading as _th
+    from mechvane import documents as _docs
+    from mechvane import solidcraft as _scr
+    ok("version warning (#281): none for the same minor, none when the app's version is unknown",
+       _docs._version_warning(_StubSession((0, 60, 0), []), (0, 60, 2)) is None
+       and _docs._version_warning(_StubSession((0, 60, 0), []), None) is None)
+    w = _docs._version_warning(_StubSession((0, 60, 0), []), (0, 57, 0))
+    ok("version warning (#281): names the app and CLI versions when the minor differs",
+       bool(w) and "0.57.0" in w and "0.60.0" in w, str(w))
+
+    def _fake_control(version, token_ok=True):
+        srv = _sk.socket(); srv.bind(("127.0.0.1", 0)); srv.listen(1)
+        seen = {}
+        def serve():
+            c, _ = srv.accept()
+            with c:
+                line = b""
+                while b"\n" not in line:
+                    chunk = c.recv(4096)
+                    if not chunk:
+                        break
+                    line += chunk
+                req = json.loads(line)
+                seen["req"] = req
+                caps = {"param_check": ["off"]} if version == "" else {"param_check": ["off"], "version": version}
+                res = ({"id": req["id"], "ok": True, "result": caps}
+                       if version is not None else {"id": req["id"], "ok": False, "error": "unknown method"})
+                c.sendall((json.dumps(res) + "\n").encode())
+            srv.close()
+        th = _th.Thread(target=serve, daemon=True); th.start()
+        return srv.getsockname()[1], seen, th
+
+    with _tf.TemporaryDirectory() as cdir:
+        port, seen, th = _fake_control("0.57.0")
+        Path(cdir, f"{port}.token").write_text("abc123\n")
+        v = _scr.app_version(f"127.0.0.1:{port}", control=cdir)
+        th.join(2)
+        ok("app_version (#281): asks control.capabilities with the token and parses the version",
+           v == (0, 57, 0) and seen.get("req", {}).get("method") == "control.capabilities"
+           and seen["req"].get("token") == "abc123", (v, seen))
+        port2, _, th2 = _fake_control(None)
+        Path(cdir, f"{port2}.token").write_text("abc123\n")
+        ok("app_version (#281): an app that does not know the method gives None",
+           _scr.app_version(f"127.0.0.1:{port2}", control=cdir) is None)
+        th2.join(2)
+        ok("app_version (#281): no token file gives None",
+           _scr.app_version("127.0.0.1:1", control=cdir) is None)
+        Path(cdir, "1.token").write_text("abc123\n")  # a token but nothing listens on port 1
+        ok("app_version (#281): no listener gives None", _scr.app_version("127.0.0.1:1", control=cdir, timeout=1) is None)
+        port3, _, th3 = _fake_control("")  # an app that answers ok but without a version string
+        Path(cdir, f"{port3}.token").write_text("abc123\n")
+        ok("app_version (#281): a reply without a version gives None",
+           _scr.app_version(f"127.0.0.1:{port3}", control=cdir) is None)
+        th3.join(2)
+
+    class _WinStub(_docs.WindowDocument):
+        def __init__(self):  # no session: only info() is under test
+            self.name, self.kind = "window", "part"
+    wd = _WinStub(); wd.version_warning = w
+    wd2 = _WinStub(); wd2.version_warning = None
+    ok("version warning (#281): connect_window's info carries the warning only when there is one",
+       wd.info().get("warning") == w and "warning" not in wd2.info())
+
     # Reverse mismatch: session reports 0.52 while sketch.project returns created.curves: ["a1", "a2"]
     stub_new_cli = _StubSession((0, 52, 0), ["a1", "a2"])
     cmds_a1 = centred_hole_commands(_StubDoc(stub_new_cli), {
@@ -3962,6 +4039,77 @@ def katalog_installed_layout_checks():
            str(mod.DEFAULT_CATALOG_DIR))
 
 
+def buch_checks():
+    """#280: private book search over a synthetic page cache (no book text in the repo)."""
+    import json as _json, os as _os, re, tempfile as _tf
+    from mechvane import buch
+    stem = "testbuch-maschinenelemente-1aufl"
+    old = _os.environ.pop(buch.BOOK_DIR_ENV, None)
+    try:
+        ok("book (#280): without MECHVANE_BOOK_DIR the search says so and finds nothing",
+           "error" in buch.search("Einschraubtiefe") and buch.search("Einschraubtiefe")["hits"] == [])
+        with _tf.TemporaryDirectory() as d:
+            _os.environ[buch.BOOK_DIR_ENV] = d
+            ok("book (#280): folder without index asks for `index`", "index" in buch.search("Kehlnaht")["error"])
+            filler = "Text ohne Bezug zur Frage.\n" * 5
+            pages = ["Vorwort ohne Kopfzeile\n" + filler]
+            for n in range(10, 22):  # printed 10..21 on PDF pages 2..13
+                head = f"{n}          8 Schraubenverbindungen" if n % 2 == 0 else f"8.1 Gestaltung          {n}"
+                pages.append(head + "\n" + filler)
+            pages[3] = "Kapitelanfang ohne Kopfzeile\nDie Mindesteinschraubtiefe in Aluminium beträgt 2,0 · d.\n" + filler
+            pages[5] = pages[5] + "Die Einschraub-\r\ntiefe für Stahl beträgt 1,0 · d bei M8.\r\n"
+            pages[7] = "45          Tabelle mit falscher Zahl in der Kopfzeile\n" + filler + "Kehlnahtdicke mindestens 3 mm.\n"
+            pages.append("Sachwortverzeichnis          22\nEinschraubtiefe 12, Aluminium 12, Kehlnaht 16, beträgt 2,0\n")
+            (Path(d) / f"{stem}.pages.json").write_text(_json.dumps(pages), encoding="utf-8")
+            (Path(d) / "tabellenbuch-metall.pages.json").write_text(_json.dumps(["Einschraubtiefe Aluminium"]), encoding="utf-8")
+            (Path(d) / "anderes-buch.pages.json").write_text(_json.dumps(["Einschraubtiefe Aluminium"]), encoding="utf-8")
+            ok("book (#280): without buecher.json nothing is indexed", buch.build_index(Path(d), log=lambda *_: None) == [])
+            (Path(d) / "buecher.json").write_text(_json.dumps({
+                stem: {"werk": "Testbuch Maschinenelemente", "auflage": "1. Auflage"},
+                "tabellenbuch-metall": {"werk": "Tabellenbuch Metall", "auflage": "49"}}), encoding="utf-8")
+            built = buch.build_index(Path(d), log=lambda *_: None)
+            ok("book (#280): only works listed in buecher.json are indexed, a Tabellenbuch never",
+               [b.name for b in built] == [f"{stem}.fts.sqlite"], built)
+            r = buch.search("Einschraubtiefe Aluminium beträgt 2,0")
+            top = r["hits"][0] if r["hits"] else {}
+            ok("book (#280): a word inside a compound, a word with umlaut and a decimal comma are found, best page first",
+               top.get("pdf_seite") == 4 and "2,0" in top.get("ausschnitt", ""), r)
+            ok("book (#280): a chapter opener without running head gets its printed page from its neighbours",
+               top.get("seite") == 12, top)
+            idx = [h for h in r["hits"] if h["kopf"] == "Sachwortverzeichnis"]
+            ok("book (#280): the index page (numbered, all terms) comes after the content pages",
+               idx and idx[0]["seite"] == 22 and r["hits"][-1]["kopf"] == "Sachwortverzeichnis", [(h["kopf"], h["seite"]) for h in r["hits"]])
+            ok("book (#280): hits name their book for book_page", top.get("buch") == stem and buch.page(seite=12, book=stem).get("pdf_seite") == 4)
+            r2 = buch.search("Einschraubtiefe Stahl M8")
+            ok("book (#280): a word hyphenated at a CRLF line end is joined; short tokens such as M8 rank",
+               r2["hits"] and r2["hits"][0]["pdf_seite"] == 6, r2)
+            r3 = buch.search("Kehlnaht Dicke")
+            ok("book (#280): page numbers: a stray value between good ones drops out, a chapter opener before an offset"
+               " shift belongs to the next chapter, the end takes the offset before",
+               buch._consistent_numbers([None, 10, 50, 12, None, 15, 16, None]) ==
+               [(None, False), (10, False), (11, True), (12, False), (14, True), (15, False), (16, False), (17, True)],
+               buch._consistent_numbers([None, 10, 50, 12, None, 15, 16, None]))
+            ok("book (#280): broken buecher.json counts as no cleared book",
+               (Path(d) / "buecher.json").write_text("[1", encoding="utf-8") and buch.books(Path(d)) == {})
+            (Path(d) / "buecher.json").write_text(_json.dumps({stem: {"werk": "Testbuch Maschinenelemente", "auflage": None}}),
+                                                  encoding="utf-8")
+            ok("book (#280): a table value in the head line is not taken as page number (45 between 14 and 16)",
+               r3["hits"] and r3["hits"][0]["pdf_seite"] == 8 and r3["hits"][0]["seite"] == 16, r3)
+            p = buch.page(seite=16)
+            ok("book (#280): page by printed number", p.get("pdf_seite") == 8 and "Kehlnahtdicke" in p.get("text", ""), p)
+            ok("book (#280): empty and stop-word queries are refused", "error" in buch.search("") and "error" in buch.search("in der"))
+            import subprocess as _sp
+            tracked = _sp.run(["git", "-C", str(Path(__file__).resolve().parents[2]), "ls-files"], capture_output=True, text=True).stdout
+            ok("book (#280): no page cache, index or book list is tracked in git",
+               not re.search(r"\.pages\.json$|\.fts\.sqlite$|(^|/)buecher\.json$", tracked, re.M))
+            ok("book (#280): hits carry work and edition, at most 10",
+               len(buch.search("Text", limit=50)["hits"]) <= 10 and top.get("werk") and top.get("auflage"))
+    finally:
+        _os.environ.pop(buch.BOOK_DIR_ENV, None)
+        if old is not None:
+            _os.environ[buch.BOOK_DIR_ENV] = old
+
+
 def themen_checks():
     """ADR 0005 (#267): topic dossiers, derived maturity, gap reports, weekly cap, next questions, MCP tools."""
     import copy, datetime as dt, re, subprocess as sp, tomllib, warnings
@@ -4079,8 +4227,8 @@ def themen_checks():
         g = ["git", "-C", td, "-c", "user.name=t", "-c", "user.email=t@t"]
         sp.run(["git", "init", "-q", td], check=True)
         (Path(td) / "katalog" / "themen").mkdir(parents=True)
-        for name in ("a", "b"):
-            (Path(td) / "katalog" / "themen" / f"{name}.json").write_text("{}")
+        for name in ("a", "b", "readd"):
+            (Path(td) / "katalog" / "themen" / f"{name}.json").write_text('{"herkunft": "vorschlag"}')
         for name in ("buch", "weg"):  # wave imports (#269); "ρ" checks the UTF-8 decoding of git show (Neon PR #273)
             (Path(td) / "katalog" / "themen" / f"{name}.json").write_text('{"herkunft": "gliederung", "titel": "ρ"}', encoding="utf-8")
         (Path(td) / "katalog" / "themen" / "alt.json").write_text("{}")
@@ -4089,22 +4237,37 @@ def themen_checks():
         sp.run(g + ["commit", "-qm", "old"], check=True, env=old)  # before this quota week: not counted
         sp.run(g + ["add", "."], check=True)
         sp.run(g + ["commit", "-qm", "x"], check=True)
+        # later edits to gliederung must not free a cap slot (#278): in a later commit, via delete+re-add, or in the checkout
+        (Path(td) / "katalog" / "themen" / "b.json").write_text('{"herkunft": "gliederung"}')
+        sp.run(g + ["rm", "-q", "katalog/themen/readd.json"], check=True)
+        sp.run(g + ["add", "katalog/themen/b.json"], check=True)
+        sp.run(g + ["commit", "-qm", "relabel"], check=True)
+        (Path(td) / "katalog" / "themen" / "readd.json").write_text('{"herkunft": "gliederung"}')
+        sp.run(g + ["add", "katalog/themen/readd.json"], check=True)
+        sp.run(g + ["commit", "-qm", "readd"], check=True)
+        (Path(td) / "katalog" / "themen" / "a.json").write_text('{"herkunft": "gliederung"}')
         (Path(td) / "katalog" / "themen" / "c.json").write_text("{}")
         (Path(td) / "katalog" / "themen" / "d.json").write_text("{}")
+        (Path(td) / "katalog" / "themen" / "unlesbar.json").write_text("{}")
         (Path(td) / "katalog" / "themen" / "buch2.json").write_text('{"herkunft": "gliederung"}')  # untracked wave import
-        # the checkout differs from HEAD: buch is a normal topic there, weg is deleted (unreadable: counts)
+        # the checkout differs from HEAD: buch/weg still count by their adding commit (gliederung); unlesbar is staged & deleted (counts)
         (Path(td) / "katalog" / "themen" / "buch.json").write_text('{"herkunft": "nutzer"}')
         (Path(td) / "katalog" / "themen" / "weg.json").unlink()
-        sp.run(g + ["add", "katalog/themen/d.json"], check=True)  # staged, not committed (Neon PR #270)
+        sp.run(g + ["add", "katalog/themen/d.json", "katalog/themen/unlesbar.json"], check=True)  # staged, not committed (Neon PR #270)
+        (Path(td) / "katalog" / "themen" / "unlesbar.json").unlink()
         cap = themen.deckel(Path(td))
         cap_ref = themen.deckel(Path(td), ref="HEAD")
         with tempfile.TemporaryDirectory() as plain:
             outside = themen.deckel(Path(plain))
     ok("themen: the cap counts dossiers added this week (not an old commit), committed, staged or untracked, not the textbook-outline "
        "imports (herkunft gliederung); with a ref only its history; outside git there is no cap",
-       cap["neu"] == ["a", "b", "buch", "c", "d", "weg"] and cap["frei"] == 0 and cap_ref["neu"] == ["a", "b"]
+       cap["neu"] == ["a", "b", "c", "d", "readd", "unlesbar"] and cap["frei"] == 0 and cap_ref["neu"] == ["a", "b", "readd"]
        and outside["frei"] is None,
        (cap, cap_ref, outside))
+    ok("themen: changing a committed dossier's herkunft to gliederung later (in a commit, via delete+re-add, or in the checkout) "
+       "does not free a slot in the cap (#278)",
+       {"a", "b", "readd"} <= set(cap["neu"]) and {"a", "b", "readd"} <= set(cap_ref["neu"]),
+       (cap, cap_ref))
 
     # next questions: demand first, then maturity, one question per dossier per round
     a = {**copy.deepcopy(base), "id": "aa", "angelegt": "2026-12-01", "leitfragen": [
@@ -4169,7 +4332,7 @@ def themen_checks():
     ok("themen: pruefen refuses a public dossier linking a private entry, and a fourth new dossier of the week unless the user allowed it",
        any("unknown entries" in x for x in pub) and len(capped) == 1 and "weekly cap" in capped[0] and allowed == [], (pub, capped, allowed))
     ok("themen: pruefen refuses the in-memory marker _privat in a dossier file", any("_privat" in x for x in marker), marker)
-    # the queue picks from origin/main, not from the (unpulled) checkout (PR after #271)
+    # the queue picks from origin/main, not from the (unpulled) checkout (PR after #271, #278)
     import subprocess as _sp
     with tempfile.TemporaryDirectory() as td:
         r = Path(td) / "repo"
@@ -4177,34 +4340,58 @@ def themen_checks():
         (r / "katalog" / "eintraege" / "x").mkdir(parents=True)
         dd = {"id": "ref_test", "titel": "Ref-Test", "bereich": "x", "angelegt": "2026-12-04", "herkunft": "nutzer",
               "verdrahtet_in": [], "siehe_auch": [],
-              "leitfragen": [{"id": "f1", "frage": "Eine offene Frage zum Ref-Test", "art": "wert", "status": "offen", "eintraege": []}]}
+              "leitfragen": [{"id": "f0", "frage": "Kennwert im Ref-Test für den Reifegrad", "art": "wert", "status": "beantwortet", "eintraege": ["e_ref"]},
+                             {"id": "f1", "frage": "Eine offene Frage zum Ref-Test", "art": "regel", "status": "offen", "eintraege": []}]}
+        dd2 = {"id": "ref_other", "titel": "Ref-Test 2", "bereich": "x", "angelegt": "2026-12-05", "herkunft": "nutzer",
+               "verdrahtet_in": [], "siehe_auch": [],
+               "leitfragen": [{"id": "f0", "frage": "Kennwert im zweiten Ref-Test", "art": "wert", "status": "beantwortet", "eintraege": ["e_other"]},
+                              {"id": "f2", "frage": "Eine offene Frage zum zweiten Ref-Test", "art": "regel", "status": "offen", "eintraege": []}]}
         (r / "katalog" / "themen" / "ref_test.json").write_text(json.dumps(dd), encoding="utf-8")
-        (r / "katalog" / "eintraege" / "x" / "leer.txt").write_text("", encoding="utf-8")
+        (r / "katalog" / "themen" / "ref_other.json").write_text(json.dumps(dd2), encoding="utf-8")
+        (r / "katalog" / "eintraege" / "x" / "e_ref.json").write_text(json.dumps(entry("e_ref", ["https://a.org/1"])), encoding="utf-8")
+        (r / "katalog" / "eintraege" / "x" / "e_other.json").write_text(json.dumps(entry("e_other", ["https://a.org/2"])), encoding="utf-8")
         g = ["git", "-C", str(r), "-c", "user.name=t", "-c", "user.email=t@t"]
         _sp.run(g[:3] + ["init", "-q"], check=True)
         _sp.run(g + ["add", "-A"], check=True)
         _sp.run(g + ["commit", "-qm", "x"], check=True)
         (r / "katalog" / "themen" / "ref_test.json").write_text("kaputt", encoding="utf-8")  # the checkout differs
+        # second-source entry only in the checkout: would raise ref_test from kennwerte to zweitquelle and change the order (#278)
+        e_checkout = entry("e_checkout", ["https://b.org/2"], bez=[{"typ": "leitet_ab", "ziel": "e_ref"}])
+        (r / "katalog" / "eintraege" / "x" / "e_checkout.json").write_text(json.dumps(e_checkout), encoding="utf-8")
         snap = Path(td) / "snap"
         good = themen._snapshot(r, "HEAD", snap)
-        picks = themen.naechste(3, themen.load(snap / "katalog" / "themen", include_private=False), [], [])
+        snap_dossiers = themen.load(snap / "katalog" / "themen", include_private=False)
+        picks = themen.naechste(3, snap_dossiers, katalog.load(snap / "katalog" / "eintraege", validate_entries=False, include_private=False), [])
+        checkout_picks = themen.naechste(3, snap_dossiers, katalog.load(r / "katalog" / "eintraege", validate_entries=False, include_private=False), [])
         bad = themen._snapshot(r, "gibt_es_nicht", Path(td) / "snap2")
         bad = bad or themen._snapshot(r, "--output=x", Path(td) / "snap3") or themen._snapshot(r, "", Path(td) / "snap4")
-        (r / "katalog" / "eintraege" / "x" / "e.json").write_text("{}", encoding="utf-8")  # only in the checkout
         import contextlib, io as _io
-        old_root, buf = themen.REPO_ROOT, _io.StringIO()
+        old_root, old_cat_dir, old_luecken = themen.REPO_ROOT, katalog.DEFAULT_CATALOG_DIR, os.environ.get(themen.LUECKEN_ENV)
+        buf = _io.StringIO()
         try:
             themen.REPO_ROOT = r
+            katalog.DEFAULT_CATALOG_DIR = r / "katalog" / "eintraege"
+            os.environ[themen.LUECKEN_ENV] = str(Path(td) / "leer_luecken")
             with contextlib.redirect_stdout(buf):
                 rc_cli = themen.main(["naechste", "--json", "--ref", "HEAD"])
             with contextlib.redirect_stderr(_io.StringIO()):
                 rc_bad = [themen.main(["naechste", "--ref=" + x]) for x in ("gibt_es_nicht", "", "--output=x")]
         finally:
-            themen.REPO_ROOT = old_root
-        cli = [p["leitfrage"] for p in json.loads(buf.getvalue())] if rc_cli == 0 else None
+            themen.REPO_ROOT, katalog.DEFAULT_CATALOG_DIR = old_root, old_cat_dir
+            if old_luecken is None:
+                os.environ.pop(themen.LUECKEN_ENV, None)
+            else:
+                os.environ[themen.LUECKEN_ENV] = old_luecken
+        cli_picks = json.loads(buf.getvalue()) if rc_cli == 0 else None
     ok("themen: naechste --ref reads dossiers from the git ref, not from the checkout; an unknown ref is refused",
-       good and [p["leitfrage"] for p in picks] == ["f1"] and not bad and cli == ["f1"] and rc_bad == [2, 2, 2],
-       (good, picks, bad, cli, rc_bad))
+       good and [p["leitfrage"] for p in picks] == ["f1", "f2"] and not bad
+       and cli_picks is not None and [p["leitfrage"] for p in cli_picks] == ["f1", "f2"] and rc_bad == [2, 2, 2],
+       (good, picks, bad, cli_picks, rc_bad))
+    ok("themen: naechste --ref reads entries (and thus maturity and order) from the git ref, ignoring an entry only in the checkout (#278)",
+       [(p["dossier"], p["reifegrad"]) for p in checkout_picks] == [("ref_other", "kennwerte"), ("ref_test", "zweitquelle")]
+       and cli_picks is not None
+       and [(p["dossier"], p["reifegrad"]) for p in cli_picks] == [("ref_test", "kennwerte"), ("ref_other", "kennwerte")],
+       (checkout_picks, cli_picks))
     if _private_tool("gate.py"):
         real = katalog.load(validate_entries=False, include_private=False)[0]
         area = next(root.glob(f"katalog/eintraege/*/{real['id']}.json")).parent
@@ -6022,6 +6209,11 @@ def install_checks(tmp):
     ref = Path(__file__).resolve().parents[1] / "reference" / "flansch.build.json"
     ok("install: packaged flange example equals the reference build", ref.read_bytes()
        == (Path(install.__file__).parent / "data" / "flange.build.json").read_bytes())
+    ok("install: all platforms use the standalone CLI archive with 64-hex SHA256",
+       len(install.ASSETS) == 6 and all(
+           asset.startswith(f"solidcraft-cli-{install.VERSION}-")
+           and len(sha) == 64 and all(c in "0123456789abcdef" for c in sha)
+           for asset, sha in install.ASSETS.values()), str(install.ASSETS))
     root = Path(tmp) / "install"
     old = (install.CACHE, install.BASE_URL, dict(install.ASSETS), os.environ.pop("SOLIDCRAFT_CLI", None))
     try:
@@ -6032,9 +6224,13 @@ def install_checks(tmp):
         buf = io.BytesIO()
         with tarfile.open(fileobj=buf, mode="w:gz") as t:
             data = b"#!/bin/sh\necho solidcraft-cli 0.0.0\n"
-            info = tarfile.TarInfo(f"solidcraft-x/bin/{exe}")
+            info = tarfile.TarInfo(f"solidcraft-cli-x/{exe}")
             info.size, info.mode = len(data), 0o644
             t.addfile(info, io.BytesIO(data))
+            lic = b"MIT License\n"
+            linfo = tarfile.TarInfo("solidcraft-cli-x/LICENSE-MIT")
+            linfo.size, linfo.mode = len(lic), 0o644
+            t.addfile(linfo, io.BytesIO(lic))
         archive = src / "fake.tar.gz"
         archive.write_bytes(buf.getvalue())
         install.BASE_URL = src.as_uri() + "/"
@@ -6049,12 +6245,23 @@ def install_checks(tmp):
            bad_sha and not any(install.CACHE.glob("fake.tar.gz*")) and install.cached_cli() is None)
         install.ASSETS[key] = ("fake.tar.gz", hashlib.sha256(archive.read_bytes()).hexdigest())
         cli_path = install.install_cli(log=lambda _: None)
+        lic_path = cli_path.parent / "LICENSE-MIT"
         ok("install: archive unpacked, CLI found and executable", cli_path == install.cached_cli()
-           and cli_path.name == exe and (os.name == "nt" or os.access(cli_path, os.X_OK)), str(cli_path))
+           and cli_path.name == exe and (os.name == "nt" or os.access(cli_path, os.X_OK))
+           and lic_path.is_file() and (os.name == "nt" or not os.access(lic_path, os.X_OK)), str(cli_path))
         ok("install: cached CLI comes before PATH", install.find_cli() == str(cli_path))
         os.environ["SOLIDCRAFT_CLI"] = "/opt/sc/solidcraft-cli"
         ok("install: $SOLIDCRAFT_CLI comes first", install.find_cli() == "/opt/sc/solidcraft-cli")
         del os.environ["SOLIDCRAFT_CLI"]
+        zip_archive = src / "fake.zip"
+        with zipfile.ZipFile(zip_archive, "w") as z:
+            z.writestr(f"solidcraft-cli-x/{exe}", "#!/bin/sh\necho solidcraft-cli 0.0.0\n")
+            z.writestr("solidcraft-cli-x/LICENSE-MIT", "MIT License\n")
+        install.CACHE = root / "cache_zip"
+        install.ASSETS[key] = ("fake.zip", hashlib.sha256(zip_archive.read_bytes()).hexdigest())
+        zip_cli = install.install_cli(log=lambda _: None)
+        ok("install: zip CLI archive unpacked and found", zip_cli == install.cached_cli()
+           and zip_cli.name == exe and (os.name == "nt" or os.access(zip_cli, os.X_OK)), str(zip_cli))
         refused = 0
         evil = root / "evil.zip"
         with zipfile.ZipFile(evil, "w") as z:
@@ -7437,6 +7644,11 @@ def sc_locate_checks(ws):
        == ("F2:start", "F4:blend:F2:side:l1|F2:side:l4")
        and sc_locate.edge_faces("F3:side#1|F3:side#2~2", {"F3:side#1", "F3:side#2"}) == ("F3:side#1", "F3:side#2")
        and sc_locate.edge_faces("F1:+x|F9:gone", {"F1:+x"}) is None)
+    ok("sc_locate: SolidCraft 0.60 names the largest radius as 'it builds at a radius of X mm'",
+       sc_locate._FITS.search("breaks through a wall into the hollow behind it; it builds at a radius of 20.061092 mm").group(1)
+       == "20.061092")
+    ok("sketch_rule: a projected work plane typed construction_plane (SolidCraft 0.60) counts as a use",
+       sketch_rule.references([{"kind": "project", "source": {"feature": 2, "type": "construction_plane"}}], {2: "WPP"}) == {"WPP"})
     cs = sc_locate._critical_size
     ok("sc_locate: a chamfer reaches a point at alpha + beta, a fillet a point on a face at its distance and "
        "a point on the bisector of a square corner at a·(2 + √2)",
@@ -8259,6 +8471,36 @@ def orchester_figures_checks():
         {"at": "2026-11-15T00:01:00+00:00", "pots": [{"pot": "B", "window": "Five Hour Limit Remaining", "rest_pct": 1.0,
                                                     "reset": "2026-11-30T00:00:00Z"}]},  # 5-hour window ignored
     ]
+    hist70 = hist + [
+        reading("2026-11-15T01:00:00+00:00", [("C", 100.0, "1970-01-01T00:00:00Z")]),   # unused pot: epoch placeholder
+        reading("2026-11-15T02:00:00+00:00", [("C", 90.0, "2026-11-22T02:00:00Z")]),   # first use: a real date, no reset
+    ]
+    r70 = sc.rest_at_reset(hist70)
+    ok("orchester figures K1 (#294): the 1970 reset of an unused pot is skipped, its jump to a real date is no weekly reset",
+       r70 == [{"pot": "B", "reset": "2026-11-14T23:09+00:00", "rest_pct": 3.0, "read_at": "2026-11-14T22:00+00:00"}], r70)
+    real_sh = sc.sh
+    try:
+        states = {}
+        # only the exact query answers, in systemctl's KEY=value form
+        sc.sh = lambda cmd, **kw: (states.get(cmd[-1], "")
+                                   if cmd[:-1] == ["systemctl", "show", "-p", "ActiveState,SubState,InvocationID"] else "")
+        st = lambda a, sub="running", inv="x1": f"ActiveState={a}\nSubState={sub}\nInvocationID={inv}\n"
+        states.update({"q.service": st("activating", "start"), "s.service": st("active", "exited"),
+                       "r.service": st("reloading"), "e.service": st("deactivating", "stop"),
+                       "a.service": st("activating", "auto-restart"), "o.service": st("activating", "start", "own42"),
+                       "d.service": st("inactive", "dead"), "f.service": st("failed", "failed")})
+        old_inv = os.environ.get("INVOCATION_ID")
+        os.environ["INVOCATION_ID"] = "own42"
+        try:
+            got = [sc.unit_running(u) for u in ("q.service", "s.service", "r.service", "e.service", "a.service",
+                                                 "o.service", "d.service", "f.service", "x.service")]
+        finally:
+            if old_inv is None: os.environ.pop("INVOCATION_ID", None)
+            else: os.environ["INVOCATION_ID"] = old_inv
+    finally:
+        sc.sh = real_sh
+    ok("status page timers: a running oneshot unit (activating) counts as running; a Restart= wait, the collector's own run, inactive/failed/unknown do not",
+       got == [True, True, True, True, False, False, False, False, False], got)
     r = sc.rest_at_reset(hist)
     ok("orchester figures K1: rest at the weekly reset per pot; a drifting reset of an unused pot is no new week, the open week and 5-hour windows are not listed",
        r == [{"pot": "B", "reset": "2026-11-14T23:09+00:00", "rest_pct": 3.0, "read_at": "2026-11-14T22:00+00:00"}], r)
@@ -8399,6 +8641,135 @@ def agent_clone_checks(tmp):
     ok("agent_clone new: a base that does not exist fails (the queue skips the issue)", r3.returncode != 0, r3.stderr)
 
 
+def queue_sandbox_checks(tmp):
+    """#291: host git in an agent clone only while its .git is unchanged (clone_fp / clone_intact in gemini_queue.sh),
+    the queue's git configuration from the environment keeps a planted core.fsmonitor from running, and
+    tools/sandboxed.sh runs a check on a worktree in a throwaway clone with the uncommitted changes, then removes it."""
+    import re, shutil, subprocess as sp
+    tools = Path(__file__).resolve().parents[2] / "tools"
+    text = (tools / "gemini_queue.sh").read_text()
+    fns = "\n".join(re.search(rf"^{name}\(\) \{{.*?^\}}$", text, re.S | re.M).group(0) for name in ("clone_fp", "clone_intact", "inside_clone"))
+    block = re.search(r"^export GIT_CONFIG_COUNT=.*?(?=^#|^\S+=)", text, re.S | re.M).group(0)
+    genv = dict(re.findall(r"(GIT_CONFIG_\w+)=(\S+)", block))
+    if "export GIT_NO_REPLACE_OBJECTS=1" in text:
+        genv["GIT_NO_REPLACE_OBJECTS"] = "1"
+    plain_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_CONFIG_") and k != "GIT_NO_REPLACE_OBJECTS"}
+    root = Path(tmp) / "queue_sandbox"
+    root.mkdir()
+    g = lambda d, *a, env=None: sp.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                                       capture_output=True, text=True, env=env)
+
+    def clone(name):
+        c = root / name
+        sp.run(["git", "init", "-q", "-b", "main", str(c)], check=True)
+        (c / "a.txt").write_text("a\n")
+        g(c, "add", "."); g(c, "commit", "-qm", "a")
+        return c
+
+    def verdict(c, change):
+        sh = f"{fns}\nfp=$(clone_fp {c}); {change}\nclone_intact {c} \"$fp\""
+        return sp.run(["bash", "-c", sh], capture_output=True, text=True).stdout.strip()
+
+    c = clone("plain")
+    ok("queue clone guard (#291): an untouched clone and a new commit pass", verdict(c, f"echo b > {c}/b.txt; git -C {c} add .;"
+       f" git -C {c} -c user.name=t -c user.email=t@t commit -qm b") == "")
+    c = clone("commondir")
+    v1 = verdict(c, f"echo /elsewhere > {c}/.git/commondir")
+    c = clone("hook")
+    v2 = verdict(c, f"printf '#!/bin/sh\\ntouch x\\n' > {c}/.git/hooks/post-checkout")
+    c = clone("config")
+    v3 = verdict(c, f"git -C {c} config core.fsmonitor 'touch x'")
+    c = clone("nested")
+    v4 = verdict(c, f"mkdir -p {c}/sub && git init -q {c}/sub")
+    ok("queue clone guard: commondir, a new hook, a changed config and a nested repository are refused",
+       "commondir" in v1 and "verändert" in v2 and "verändert" in v3 and "verschachtelt" in v4, (v1, v2, v3, v4))
+
+    # rename .git past the read-only config inside the sandbox and lay down a new .git with its own fsmonitor
+    c = clone("swap")
+    marker = root / "fsmonitor-ran"
+    swap = f"mv {c}/.git {c}/.git-old && git init -q {c} && git -C {c} config core.fsmonitor 'touch {marker}';"
+    v5 = verdict(c, swap)
+    marker.unlink(missing_ok=True)
+    g(c, "status", "--porcelain", env={**os.environ, **genv})
+    hardened = not marker.exists()
+    g(c, "status", "--porcelain", env=plain_env)
+    ok("queue clone guard: a swapped .git (rename, new .git with core.fsmonitor) is refused, and the queue's git "
+       "configuration keeps the planted fsmonitor from running (it runs without it: the attack is real)",
+       "verändert" in v5 and hardened and marker.exists() and genv.get("GIT_CONFIG_COUNT") == "6", (v5, hardened, genv))
+
+    # Opus review of #293: an invalid .git/HEAD plus a bare repository on the top level of the work tree (HEAD, objects,
+    # refs, config with a clean filter); .git keeps its inode, config and hooks
+    c = clone("bare")
+    marker2 = root / "filter-ran"
+    bare = (f"echo garbage > {c}/.git/HEAD && mkdir -p {c}/objects {c}/refs/heads && echo 'ref: refs/heads/main' > {c}/HEAD &&"
+            f" printf '[core]\\n\\trepositoryformatversion = 0\\n\\tbare = false\\n\\tworktree = {c}\\n"
+            f"[filter \\\"x\\\"]\\n\\tclean = touch {marker2}; cat\\n' > {c}/config && echo '* filter=x' > {c}/.gitattributes"
+            f" && echo z > {c}/z.txt;")
+    v6 = verdict(c, bare)
+    g(c, "add", "-A", env={**os.environ, **genv})
+    hardened = not marker2.exists()
+    g(c, "add", "-A", env=plain_env)
+    ok("queue clone guard: an invalid .git/HEAD with a bare repository on the top level is refused, and the queue's git "
+       "configuration (safe.bareRepository=explicit) keeps its clean filter from running (it runs without it)",
+       "HEAD invalid" in v6 and hardened and marker2.exists(), (v6, hardened, marker2.exists()))
+    c = clone("replace")
+    v7 = verdict(c, f"git -C {c} replace HEAD HEAD 2>/dev/null; mkdir -p {c}/.git/refs/replace && "
+                    f"git -C {c} rev-parse HEAD > {c}/.git/refs/replace/$(git -C {c} rev-parse HEAD);")
+    v8 = verdict(clone("fifo"), f"rm -f {root}/fifo/.git/index && mkfifo {root}/fifo/.git/index;")
+    ok("queue clone guard: replace refs (they hide changes from checks and review) and a FIFO as index are refused",
+       "replace" in v7 and "index not a plain file" in v8, (v7, v8))
+
+    # files the host reads (check_sources on research and catalog entries): no symlink, nothing outside the clone
+    c = clone("links")
+    (c / "docs" / "research").mkdir(parents=True)
+    (c / "docs" / "research" / "ok.md").write_text("x\n")
+    (c / "docs" / "research" / "link.md").symlink_to("/etc/hostname")
+    (c / "linked").symlink_to(root)
+    res = {f: sp.run(["bash", "-c", f'{fns}\ninside_clone {c} "$1"', "_", f]).returncode == 0
+           for f in ("docs/research/ok.md", "docs/research/link.md", "linked/plain/a.txt", "docs/research/o?.md")}
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("gate_291", tools / "gate.py")
+    gt = importlib.util.module_from_spec(spec); spec.loader.exec_module(gt)
+    bad = gt.outside_paths(c, ["docs/research/ok.md", "docs/research/link.md", "linked/plain/a.txt", "gone.md"])
+    ok("queue and gate read no symlink and no path through a linked directory (a token would land in a comment)",
+       res == {"docs/research/ok.md": True, "docs/research/link.md": False, "linked/plain/a.txt": False,
+               "docs/research/o?.md": False}
+       and bad == ["docs/research/link.md", "linked/plain/a.txt"], (res, bad))
+
+    # sandboxed.sh on a worktree: throwaway clone with HEAD and the uncommitted tracked changes, removed afterwards
+    repo = clone("repo")
+    wt = root / "wt"
+    g(repo, "worktree", "add", "-q", "--detach", str(wt))
+    g(wt, "commit", "-q", "--allow-empty", "-m", "unreachable merge")
+    (wt / "a.txt").write_text("changed\n")
+    (wt / "new.txt").write_text("new\n"); g(wt, "add", "new.txt")
+    # a sandbox path that does not exist: inside the queue's own sandboxed check run agy-sandbox is not visible
+    env = {**os.environ, "AGY_SANDBOX": "off", "SANDBOX": "/nonexistent/agy-sandbox"}
+    r = sp.run([str(tools / "sandboxed.sh"), str(wt), "sh", "-c",
+                "pwd; git log -1 --format=%s; cat a.txt new.txt; exit 7"], capture_output=True, text=True, env=env)
+    lines = r.stdout.split("\n")
+    ok("sandboxed.sh: a worktree runs in a throwaway clone (its HEAD even off any branch, uncommitted changes included), "
+       "exit code passes, the clone is gone afterwards",
+       r.returncode == 7 and lines[0].startswith("/tmp/mv-sbx.") and lines[1] == "unreachable merge"
+       and lines[2:4] == ["changed", "new"] and not Path(lines[0]).exists(), (r.returncode, r.stdout, r.stderr))
+    r = sp.run([str(tools / "sandboxed.sh"), str(root / "plain"), "pwd"], capture_output=True, text=True, env=env)
+    ok("sandboxed.sh: an agent clone runs in place", r.returncode == 0 and r.stdout.strip() == str(root / "plain"), r.stderr)
+    # the real sandbox where bubblewrap can start (not inside another sandbox, as in the queue's own check run)
+    if shutil.which("bwrap") and sp.run(["bwrap", "--ro-bind", "/", "/", "true"], capture_output=True).returncode == 0 \
+            and Path("/root/repos/claude-config/skills/orchester/scripts/agy-sandbox").exists():
+        env.pop("AGY_SANDBOX"); env.pop("SANDBOX")
+        r = sp.run([str(tools / "sandboxed.sh"), str(root / "plain"), "sh", "-c",
+                    "grep CapEff /proc/self/status; test -e /root/.secrets && echo secrets; test -e /root/.gemini && echo gemini;"
+                    " python3 -c 'import errno, socket\ntry: socket.create_connection((\"1.1.1.1\", 53), 3); print(\"NETWORK-OPEN\")\n"
+                    "except OSError as e: print(\"NETUNREACH\" if e.errno == errno.ENETUNREACH else e)';"
+                    " touch .git/commondir 2>&1 || true"],
+                   capture_output=True, text=True, env=env)
+        ok("sandboxed.sh in bubblewrap: no capabilities, no /root/.secrets, no agy login, no network, .git read-only",
+           r.returncode == 0 and "CapEff:\t0000000000000000" in r.stdout and "secrets" not in r.stdout
+           and "gemini" not in r.stdout and "NETUNREACH" in r.stdout
+           and "Read-only" in r.stdout and not (root / "plain" / ".git" / "commondir").exists(), (r.stdout, r.stderr))
+
+
 def review_score_checks(tmp):
     """tools/review_score.py (#105 phase 3): findings of both reviewers, marks, hit rate and recommendation match."""
     import importlib.util
@@ -8459,6 +8830,116 @@ Empfehlung: nacharbeiten, weil zwei Fehler.
     ok("review_score (#255): Carbon scored on its own (model gemini-4-carbon, recommendation read), Argon's and Neon's marks unchanged",
        r5 == 0 and summ3["carbon"]["model"] == "gemini-4-carbon" and summ3["carbon"]["treffer"] == 1.0
        and summ3["carbon"]["empfehlung_passt"] == 1.0 and summ3["argon"] == summ["argon"] and summ3["neon"] == summ2["neon"], summ3)
+    wf_text = """### Befunde
+
+**Hoch**
+1. `tools/a.py:12` – die Queue wird nie erkannt
+   - Unterpunkt gehört zum Befund
+- `tools/b.sh` – niedrig: Kommentar veraltet
+
+Empfehlung: nacharbeiten
+"""
+    (rs.REVIEWS / "10-20261206T000000Z-workflow.md").write_text(wf_text)
+    wf = rs.findings(10, "workflow")[0]
+    r6 = rs.main(["score", "10", "workflow", "1=ja", "2=nein", "--outcome", "returned"])
+    summ4 = rs.summarize(rs.read_scores())
+    kz = {"modelle": [{"model": "gemini-4-neon"}]}
+    import importlib.util as _ilu
+    _sp = _ilu.spec_from_file_location("status_collect_rs", Path(__file__).resolve().parents[2] / "tools" / "status_collect.py")
+    _scm = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_scm)
+    _scm.apply_review_treffer(kz, summ4)
+    ok("review_score (#301): workflow reviews of neon_pr_review.sh scored on their own: top-level items with file, line and severity, own model slug that leaves Neon's hit rate alone",
+       [(f["file"], f["line"], f["severity"]) for f in wf] == [("tools/a.py", 12, "hoch"), ("tools/b.sh", None, "niedrig")]
+       and r6 == 0 and summ4["workflow"]["treffer"] == 0.5 and summ4["workflow"]["empfehlung_passt"] == 1.0
+       and summ4["neon"] == summ2["neon"] and kz["modelle"][0].get("treffer") == summ2["neon"]["treffer"], (wf, summ4.get("workflow"), kz))
+    scoped = rs.workflow_findings("""Zusammenfassung:
+- vier Gruppen geprüft
+
+### Befunde
+- `tools/c.py:7-9` – mittel: Bereich
+- Keine weiteren Befunde
+
+Empfehlung: mergen
+""")
+    ok("review_score (#301, Neon review of #302): with a findings heading only items under it count, a line range keeps its first line, 'Keine ... Befunde' is none",
+       [(f["file"], f["line"], f["severity"]) for f in scoped] == [("tools/c.py", 7, "mittel")]
+       and rs.workflow_findings("Keine Befunde.\n\nEmpfehlung: mergen\n") == [], scoped)
+
+    # #309 (A15): summary --since, split by source (queue/PR/--workflow) and gate class (A false alarms), Hydrogen/Carbon fallbacks
+    import contextlib, io
+    rs.EVENTS = Path(tmp) / "events.jsonl"
+    (rs.REVIEWS / "11-20261207T020000Z-neon.md").write_text(argon)
+    (rs.REVIEWS / "12-20261207T030000Z-neon.md").write_text(argon)
+    (rs.REVIEWS / "12-20261207T100000Z-opus.md").write_text(argon)
+    (rs.REVIEWS / "13-20261208T090000Z-neon.md").write_text(argon)
+    (rs.REVIEWS / "14-20261208T100000Z-workflow.md").write_text(wf_text)
+    (rs.REVIEWS / "15-20261208T020000Z-hydrogen.md").write_text(argon)
+    rs.main(["score", "11", "neon", "1=nein", "2=nein", "--outcome", "merged"])
+    rs.main(["score", "12", "neon", "1=ja", "2=ja", "3=nein", "4=offen", "--outcome", "returned"])
+    rs.main(["score", "12", "opus", "1=ja", "2=ja"])
+    rs.main(["score", "13", "neon", "1=ja", "--outcome", "merged"])
+    rs.main(["score", "14", "workflow", "1=ja", "2=nein", "--outcome", "returned"])
+    rs.main(["score", "15", "hydrogen", "1=ja", "2=nein", "--outcome", "returned"])
+    # Comment-only row without a timestamp in `source`: falls back to `at` for --since filtering
+    with rs.SCORES.open("a") as fh:
+        fh.write(json.dumps({"at": "2026-11-15T10:00:00+00:00", "kind": "finding", "issue": 19,
+                             "reviewer": "neon", "finding": 1, "verdict": "nein", "source": "issue comment"}) + "\n")
+    rs.EVENTS.write_text("\n".join(json.dumps(e) for e in [
+        # Pre-2026-12-07 events: earlier class C on #11 and old Hydrogen fallback must not distort >= 2026-12-07
+        {"at": "2026-12-05T02:05:00+00:00", "kind": "gate", "issue": 11, "cls": "C", "verdict": "green"},
+        {"at": "2026-12-05T02:00:00+00:00", "kind": "queue", "step": "argon", "issue": 8, "reviewer": "hydrogen"},
+        # On/after 2026-12-07
+        {"at": "2026-12-07T02:00:00+00:00", "kind": "queue", "step": "argon", "issue": 11, "reviewer": "neon"},
+        {"at": "2026-12-07T02:05:00+00:00", "kind": "gate", "issue": 11, "cls": "A", "verdict": "merged"},
+        {"at": "2026-12-07T03:00:00+00:00", "kind": "queue", "step": "argon", "issue": 12, "reviewer": "neon"},
+        {"at": "2026-12-07T03:05:00+00:00", "kind": "gate", "issue": 12, "cls": "C", "verdict": "green"},
+        {"at": "2026-12-08T02:00:00+00:00", "kind": "queue", "step": "argon", "issue": 15, "reviewer": "hydrogen"},
+        {"at": "2026-12-08T02:05:00+00:00", "kind": "gate", "issue": 15, "cls": "A", "verdict": "green"},
+        {"at": "2026-12-08T03:00:00+00:00", "kind": "queue", "step": "argon", "issue": 16, "reviewer": "carbon"},
+        {"at": "2026-12-08T04:00:00+00:00", "kind": "queue", "step": "argon", "issue": 17, "reviewer": "none", "skipped": "1"},  # #337: no review
+    ]) + "\n")
+    rows_all = rs.read_scores()
+    ev_all = rs.read_events()
+    s_since = rs.summarize(rows_all, since="2026-12-07")
+    bd = rs.breakdown(rows_all, ev_all, since="2026-12-07")
+    ok("review_score (#309): --since excludes older reviews by source timestamp (and at fallback) while keeping Argon columns",
+       s_since["argon"]["findings"] == 0 and s_since["groq"]["findings"] == 0
+       and s_since["neon"]["findings"] == 7 and s_since["neon"]["issues"] == 3
+       and s_since["workflow"]["findings"] == 2 and s_since["workflow"]["issues"] == 1
+       and s_since["opus"]["findings"] == 2 and s_since["hydrogen"]["findings"] == 2, s_since)
+    ok("review_score (#309): breakdown splits Neon by source (queue/PR/--workflow) and gate class (class A false alarms), excluding Opus and fallbacks",
+       bd["by_source"]["queue"] == {"findings": 6, "ja": 2, "nein": 3, "offen": 1, "treffer": 0.4, "issues": 2}
+       and bd["by_source"]["pr"] == {"findings": 1, "ja": 1, "nein": 0, "offen": 0, "treffer": 1.0, "issues": 1}
+       and bd["by_source"]["workflow"] == {"findings": 2, "ja": 1, "nein": 1, "offen": 0, "treffer": 0.5, "issues": 1}
+       and bd["by_class"]["A"] == {"findings": 2, "ja": 0, "nein": 2, "offen": 0, "treffer": 0.0, "issues": 1}
+       and bd["by_class"]["C"] == {"findings": 4, "ja": 2, "nein": 1, "offen": 1, "treffer": round(2 / 3, 3), "issues": 1}
+       and bd["by_class"]["ohne"] == {"findings": 3, "ja": 2, "nein": 1, "offen": 0, "treffer": round(2 / 3, 3), "issues": 2}
+       and sum(v["findings"] for v in bd["by_source"].values()) == bd["neon"]["findings"]
+       and sum(v["findings"] for v in bd["by_class"].values()) == bd["neon"]["findings"], bd)
+    ok("review_score (#309): Hydrogen and Carbon fallbacks counted separately since --since (queue runs and scored findings)",
+       bd["fallbacks"]["queue_reviews"] == 4  # the skipped class-A run (#337) is not counted
+       and bd["fallbacks"]["hydrogen"]["runs"] == 1 and bd["fallbacks"]["hydrogen"]["run_issues"] == [15]
+       and bd["fallbacks"]["hydrogen"]["findings"] == 2 and bd["fallbacks"]["hydrogen"]["treffer"] == 0.5
+       and bd["fallbacks"]["carbon"]["runs"] == 1 and bd["fallbacks"]["carbon"]["run_issues"] == [16]
+       and bd["fallbacks"]["carbon"]["findings"] == 0, bd["fallbacks"])
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc_sum = rs.main(["summary", "--since", "2026-12-07"])
+    out_sum = buf.getvalue()
+    bad_since = False
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            rs.main(["summary", "--since", "kein-datum"])
+    except SystemExit as e:
+        bad_since = e.code == 2
+    ok("review_score (#309): CLI summary --since prints period, source, class A false alarms and fallbacks, and rejects invalid dates",
+       rc_sum == 0 and bad_since and "Zeitraum: ab 2026-12-07" in out_sum
+       and "argon: 0 Befunde" in out_sum
+       and "Queue-Einzelreview: 6 Befunde in 2 Issues" in out_sum
+       and "--workflow: 2 Befunde in 1 Issues" in out_sum
+       and "Gesamt: 9 Befunde (8 bewertet) in 4 Issues" in out_sum
+       and "Klasse A: 2 Befunde in 1 Issues, ja 0, nein 2 (Fehlalarme)" in out_sum
+       and "Hydrogen 1, Carbon 1 (von 4 Queue-Reviews)" in out_sum, out_sum)
 
 
 def argon_review_checks(tmp):
@@ -8490,7 +8971,8 @@ def argon_review_checks(tmp):
     ok("argon_review: the prompt tells the reviewer the diff is shortened", "is shortened" in prompt and "big.json" in prompt)
     ok("argon_review: an unshortened prompt has no shortening note", "shortened" not in ar.build_prompt("A", "B", "C", small))
     ok("argon_review: the prompt says the check output is an excerpt with every FAIL line",
-       "excerpt" in ar.build_prompt("A", "B", "C", small) and "every FAIL line" in ar.build_prompt("A", "B", "C", small))
+       "excerpt" in ar.build_prompt("A", "B", "C", small) and "every FAIL line" in ar.build_prompt("A", "B", "C", small)
+       and "new ok lines" in ar.build_prompt("A", "B", "C", small))
 
     # check_summary: what the queue hands the reviewer instead of the last 15 lines (Neon reviews 2026-12-04)
     spec = importlib.util.spec_from_file_location("check_summary", Path(__file__).resolve().parents[2] / "tools" / "check_summary.py")
@@ -8516,6 +8998,112 @@ def argon_review_checks(tmp):
     multi = cs.summarize("FAIL x: {'a': 1,\n 'b': 2}\nok   y\n1 failure(s)", 1, tail=0)
     ok("check_summary: a multi-line FAIL detail keeps its following lines", "FAIL x: {'a': 1,\n     'b': 2}" in multi, multi)
     ok("check_summary: --tail 0 shows no tail lines", cs.summarize("ok   a\nok   b", 0, tail=0).rstrip().endswith("-- last 0 lines --"))
+
+    # #277: new ok lines vs main baseline (tests without #<nr> in their label) stay visible and bounded
+    base_run = "\n".join([f"ok   filler {i}" for i in range(100)] + ["FAIL broken on main: old bug", "1 failure(s)"])
+    branch_run = "\n".join([f"ok   filler {i}" for i in range(100)] + [
+        "ok   broken on main",
+        "ok   new check without issue tag",
+        "ok   tagged check (#277): ok",
+        "0 failure(s)",
+    ])
+    sb = cs.summarize(branch_run, 0, "277", tail=1, baseline=base_run)
+    new_sec = sb.split("-- new ok lines vs main", 1)[1].split("-- last", 1)[0] if "-- new ok lines vs main" in sb else ""
+    ok("check_summary (#277): new ok lines without #nr and fixed main FAILs appear against baseline; #nr lines are not duplicated",
+       "new ok lines vs main" in sb.splitlines()[0]
+       and "-- new ok lines vs main: 3 (1 also under #277) --" in sb
+       and "ok   new check without issue tag" in new_sec
+       and "ok   broken on main" in new_sec
+       and "tagged check (#277)" not in new_sec
+       and sb.count("ok   tagged check (#277): ok") == 1
+       and "filler 50" not in sb, sb)
+    many_new = "\n".join(["ok   keep"] + [f"ok   added {i}" for i in range(60)] + ["0 failure(s)"])
+    sc = cs.summarize(many_new, 0, "277", tail=1, baseline="ok   keep\n0 failure(s)")
+    sc_sec = sc.split("-- new ok lines vs main", 1)[1].split("-- last", 1)[0].strip().splitlines()
+    ok("check_summary (#277): new ok lines are capped at MAX_NEW (40) with overflow count",
+       "-- new ok lines vs main: 60 --" in sc and "ok   added 0" in sc and "ok   added 39" in sc
+       and "ok   added 40" not in sc and "... 20 more" in sc and len(sc_sec) <= cs.MAX_NEW + 2, (len(sc_sec), sc_sec[:3], sc_sec[-3:]))
+    over_issue = "\n".join(["ok   keep"] + [f"ok   tagged {i} (#277)" for i in range(45)] + ["0 failure(s)"])
+    so = cs.summarize(over_issue, 0, "277", tail=1, baseline="ok   keep\n0 failure(s)")
+    so_new = so.split("-- new ok lines vs main", 1)[1].split("-- last", 1)[0] if "-- new ok lines vs main" in so else ""
+    ok("check_summary (#277): #nr ok lines truncated past MAX_ISSUE stay visible under new ok lines",
+       f"-- new ok lines vs main: 45 ({cs.MAX_ISSUE} also under #277) --" in so
+       and "ok   tagged 0 (#277)" not in so_new and "ok   tagged 40 (#277)" in so_new and "ok   tagged 44 (#277)" in so_new, so)
+    base_file = Path(tmp) / "ref_baseline.txt"
+    base_file.write_text("bracket      ok   v0: volume = 1.0000 (expected 1.0000)\n", encoding="utf-8")
+    cli_base = sp.run(
+        [sys.executable, str(Path(__file__).resolve().parents[2] / "tools" / "check_summary.py"),
+         "--rc", "0", "--tail", "1", "--baseline", str(base_file)],
+        input="bracket      ok   v0: volume = 1.0000 (expected 1.0000)\nnewpart      ok   v1: volume = 2.0000 (expected 2.0000)\n",
+        capture_output=True, text=True,
+    )
+    ok("check_summary (#277): CLI --baseline shows new reference/check.py ok lines",
+       cli_base.returncode == 0 and "-- new ok lines vs main: 1 --" in cli_base.stdout
+       and "newpart      ok   v1: volume = 2.0000" in cli_base.stdout
+       and "bracket      ok   v0" not in cli_base.stdout.split("-- last")[0], cli_base.stdout + cli_base.stderr)
+    queue_sh = Path(__file__).resolve().parents[2] / "tools" / "gemini_queue.sh"
+    if queue_sh.is_file():
+        import re as _re
+        qtext = queue_sh.read_text(encoding="utf-8")
+        m_fn = _re.search(r"^main_check_base\(\) \{.*?^\}$", qtext, _re.S | _re.M)
+        broot = Path(tmp) / "main_check_base_test"
+        brepo, bwt_root, bcount = broot / "repo", broot / "wt", broot / "runs.log"
+        bwt_root.mkdir(parents=True)
+        sp.run(["git", "init", "-q", "-b", "main", str(brepo)], check=True)
+        g = lambda *a: sp.run(["git", "-C", str(brepo), "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                              capture_output=True, text=True, check=True)
+        (brepo / "tools").mkdir()
+        sbx = brepo / "tools" / "sandboxed.sh"
+        sbx.write_text(f"#!/bin/bash\nset -e\nd=$1; shift\necho run >> {bcount}\ncd \"$d\" && exec \"$@\"\n", encoding="utf-8")
+        sbx.chmod(0o755)
+        (brepo / "tests" / "mechvane").mkdir(parents=True)
+        (brepo / "tests" / "reference").mkdir(parents=True)
+        (brepo / "tests" / "mechvane" / "check.py").write_text("print('ok   existing check\\n0 failure(s)')\n", encoding="utf-8")
+        (brepo / "tests" / "reference" / "check.py").write_text("print('flansch      ok   default: volume = 1')\n", encoding="utf-8")
+        g("add", "."); g("commit", "-qm", "good")
+        good_sha = g("rev-parse", "HEAD").stdout.strip()
+        (brepo / "tests" / "mechvane" / "check.py").write_text("raise RuntimeError('boom')\n", encoding="utf-8")
+        g("add", "."); g("commit", "-qm", "crash")
+        bad_sha = g("rev-parse", "HEAD").stdout.strip()
+        (brepo / "tests" / "mechvane" / "check.py").write_text("import sys; sys.exit(124)\n", encoding="utf-8")
+        g("add", "."); g("commit", "-qm", "timeout")
+        to_sha = g("rev-parse", "HEAD").stdout.strip()
+        (brepo / "tests" / "mechvane" / "check.py").write_text(
+            "print('ok   a\\n1 failure(s)')\nraise RuntimeError('crash after a quoted summary line')\n", encoding="utf-8")
+        g("add", "."); g("commit", "-qm", "midcrash")
+        mid_sha = g("rev-parse", "HEAD").stdout.strip()
+        sh_prefix = f"REPO={brepo}\nWT_ROOT={bwt_root}\n{m_fn.group(0)}\n" if m_fn else ""
+        r1 = sp.run(["bash", "-c", sh_prefix + f"main_check_base check {good_sha}"], capture_output=True, text=True)
+        r2 = sp.run(["bash", "-c", sh_prefix + f"main_check_base check {good_sha}"], capture_output=True, text=True)
+        r_ref = sp.run(["bash", "-c", sh_prefix + f"main_check_base ref {good_sha}"], capture_output=True, text=True)
+        r_bad = sp.run(["bash", "-c", sh_prefix + f"main_check_base check {bad_sha}"], capture_output=True, text=True)
+        r_bad2 = sp.run(["bash", "-c", sh_prefix + f"main_check_base check {bad_sha}"], capture_output=True, text=True)
+        r_bad_ref = sp.run(["bash", "-c", sh_prefix + f"main_check_base ref {bad_sha}"], capture_output=True, text=True)
+        r_to = sp.run(["bash", "-c", sh_prefix + f"main_check_base check {to_sha}"], capture_output=True, text=True)
+        r_to2 = sp.run(["bash", "-c", sh_prefix + f"main_check_base check {to_sha}"], capture_output=True, text=True)
+        r_mid = sp.run(["bash", "-c", sh_prefix + f"main_check_base check {mid_sha}"], capture_output=True, text=True)
+        mid_cached = (bwt_root / f"check-base-check-{mid_sha[:12]}.txt").exists()
+        runs = len(bcount.read_text().splitlines()) if bcount.exists() else 0
+        c1, cref = Path(r1.stdout.strip()), Path(r_ref.stdout.strip())
+        bad_fail = bwt_root / f"check-base-check-{bad_sha[:12]}.fail"
+        to_fail = bwt_root / f"check-base-check-{to_sha[:12]}.fail"
+        leftovers = list(bwt_root.glob("base-main-*"))
+        ok("check_summary (#277): queue main_check_base caches per SHA, marks failed/timed-out SHAs without retrying and removes temp worktrees",
+           bool(m_fn) and r1.returncode == 0 and r2.returncode == 0 and r1.stdout == r2.stdout
+           and c1.is_file() and "ok   existing check" in c1.read_text(encoding="utf-8")
+           and r_ref.returncode == 0 and cref.is_file() and "flansch      ok   default" in cref.read_text(encoding="utf-8")
+           and r_bad.returncode != 0 and r_bad2.returncode != 0
+           and not (bwt_root / f"check-base-check-{bad_sha[:12]}.txt").exists() and bad_fail.is_file()
+           and r_bad_ref.returncode == 0
+           and r_to.returncode != 0 and r_to2.returncode != 0
+           and to_fail.is_file() and "rc=124" in to_fail.read_text(encoding="utf-8")
+           and r_mid.returncode != 0 and not mid_cached
+           and runs == 6 and not leftovers,
+           (r1.returncode, r2.returncode, r_ref.returncode, r_bad.returncode, r_bad2.returncode, r_bad_ref.returncode,
+            r_to.returncode, r_to2.returncode, runs, leftovers, r1.stderr))
+        m_run_min = _re.search(r"^RUN_MIN=(\d+)", qtext, _re.M)
+        ok("check_summary (#277): queue RUN_MIN accounts for the main baseline checks (>= 255 min)",
+           bool(m_run_min) and int(m_run_min.group(1)) >= 255, m_run_min.group(0) if m_run_min else None)
 
     # stub agy: reads the stream-json message from standard input, as agy does
     stub = Path(tmp) / "agy_stub.py"
@@ -8622,6 +9210,95 @@ def upstream_watch_checks():
     ok("upstream_watch: the short message counts new commands, those without Mechvane code and closed issues",
        "2 neue Befehle (1 ohne Mechvane-Code)" in msg and "#1" in msg and "v0.42.0-rc.1" in msg, msg)
     ok("upstream_watch: nothing new gives a plain message", uw.ntfy_text([], {}, {}, []) == "Nichts Neues bei SolidCraft.")
+
+    # #308 (A18): release notes start at "What's new" without download boilerplate, even when boilerplate > 1800 chars.
+    pad = "Windows/macOS/Linux installer details. " * 70  # > 2700 chars of boilerplate
+    body_details = (
+        "SolidCraft is open-source parametric 3D CAD in Rust.\n\n"
+        "**What's new** in SolidCraft 0.57.0 is listed below, and the roadmap lists limitations.\n\n"
+        "<details>\n<summary>Download and installation, compatibility and migration</summary>\n\n"
+        f"**Which file?**\n- **Windows:** {pad}\n</details>\n\n"
+        "## What's new\n- Added `inspect.thickness` and `inspect.overhang`.\n"
+        "<details><summary>All 12 commits</summary>- Fix plugin.install crash</details>\n"
+    )
+    body_unwrapped = (
+        "SolidCraft is open-source parametric 3D CAD in Rust.\n\n"
+        "**What's new** in SolidCraft 0.53.0 is listed below.\n\n"
+        f"**Which file?**\n- **Windows:** {pad}\n\n"
+        "## What's Changed\n* Faster STEP import (#999)\n"
+    )
+    body_plain = "Fixes a crash on startup."
+    extracted_details = uw.extract_release_notes(body_details)
+    extracted_unwrapped = uw.extract_release_notes(body_unwrapped)
+    ok("upstream_watch: release notes strip <details> download boilerplate and keep content from What's new",
+       extracted_details.startswith("## What's new")
+       and "inspect.thickness" in extracted_details
+       and "All 12 commits" in extracted_details
+       and "Which file?" not in extracted_details
+       and "Download and installation" not in extracted_details,
+       extracted_details[:300])
+    ok("upstream_watch: release notes strip unwrapped download boilerplate before What's Changed",
+       extracted_unwrapped.startswith("## What's Changed")
+       and "Faster STEP import" in extracted_unwrapped
+       and "Which file?" not in extracted_unwrapped,
+       extracted_unwrapped[:300])
+    ok("upstream_watch: plain release notes without boilerplate stay intact",
+       uw.extract_release_notes(body_plain) == body_plain, uw.extract_release_notes(body_plain))
+    body_bottom_details = (
+        "## What's new\n- Added `inspect.overhang`.\n\n"
+        "<details><summary>Download and installation</summary>- Windows: x.exe</details>\n"
+    )
+    extracted_bottom = uw.extract_release_notes(body_bottom_details)
+    ok("upstream_watch: trailing download <details> is stripped after What's new",
+       extracted_bottom == "## What's new\n- Added `inspect.overhang`.", extracted_bottom)
+    body_which_new = f"Intro.\n\n**Which file?**\n- Windows: {pad}\n\n## New\n- Feature Z\n"
+    ok("upstream_watch: unwrapped boilerplate before ## New is stripped",
+       uw.extract_release_notes(body_which_new) == "## New\n- Feature Z", uw.extract_release_notes(body_which_new))
+
+    # #308 (A18): coverage includes both mechvane/ and plugins/ (Rust, Python, plugin.json).
+    repo_cov = uw.mentioned_in_mechvane(["solid.fillet", "plugin.run", "inspect.classify_points", "no.such.command.anywhere"])
+    ok("upstream_watch: default coverage scans both mechvane/ and plugins/",
+       repo_cov["solid.fillet"] is True and repo_cov["plugin.run"] is True
+       and repo_cov["inspect.classify_points"] is True and repo_cov["no.such.command.anywhere"] is False,
+       str(repo_cov))
+    plugin_cov = uw.mentioned_in_mechvane(
+        ["inspect.classify_points", "no.such.command.anywhere"],
+        files=[Path(__file__).resolve().parents[2] / "plugins" / "checks" / "src" / "common.rs"],
+    )
+    ok("upstream_watch: Rust plugin source counts as covered",
+       plugin_cov["inspect.classify_points"] is True and plugin_cov["no.such.command.anywhere"] is False,
+       str(plugin_cov))
+
+    # #308 (A18): all 50 changed commands appear in the report with ✔/✘ (no [:40] truncation) and clean notes.
+    old_50 = uw.snapshot_from_list(
+        [{"id": f"cmd.{i:02d}", "enabled": True, "params": "a"} for i in range(48)]
+        + [{"id": "solid.fillet", "enabled": True, "params": "a"},
+           {"id": "plugin.run", "enabled": True, "params": "a"},
+           {"id": "document.inspect", "enabled": True, "params": "a"},
+           {"id": "removed.unused", "enabled": True, "params": "a"}]
+    )
+    new_50 = uw.snapshot_from_list(
+        [{"id": f"cmd.{i:02d}", "enabled": True, "params": "a, b"} for i in range(48)]
+        + [{"id": "solid.fillet", "enabled": True, "params": "a, b"},
+           {"id": "plugin.run", "enabled": True, "params": "a, b"}]
+    )
+    d50 = uw.diff_commands(old_50, new_50)
+    cov50 = uw.mentioned_in_mechvane(uw.diff_command_ids(d50))
+    rels50 = [{"tag_name": "v0.57.0", "published_at": "2026-12-06T12:00:00Z", "body": body_details}]
+    rep50 = uw.render_report("2026-12-07", "0.55.0", rels50, {"0.55.0 → 0.57.0 (neueste stabile)": d50}, cov50, [],
+                             notes_limit=1800)
+    ok("upstream_watch: report lists all 50 changed commands with ✔/✘ for mechvane/ and plugins/ and notes from What's new",
+       len(d50["changed"]) == 50
+       and all(f"`cmd.{i:02d}` (parameters)" in rep50 for i in range(48))
+       and "- ✔ `solid.fillet` (parameters)" in rep50
+       and "- ✔ `plugin.run` (parameters)" in rep50
+       and "- ✘ `cmd.47` (parameters)" in rep50
+       and "- ✔ `document.inspect`" in rep50
+       and "- ✘ `removed.unused`" in rep50
+       and "## What's new" in rep50
+       and "inspect.thickness" in rep50
+       and "Which file?" not in rep50,
+       rep50[-500:])
 
 
 def command_matrix_checks():
@@ -8774,6 +9451,8 @@ def gate_class_checks():
     gt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gt)
     cls = lambda *paths: gt.classify([(10, 0, p) for p in paths])[0]
+    ok("gate (#294): tools/agy_quota.py (runs unattended outside the sandbox) and .agents/* (agy reads it like .claude/*) are class C",
+       cls("tools/agy_quota.py") == "C" and cls(".agents/skills.json") == "C")
     ok("gate: research, catalog entries, gallery and changelog snippets are class A",
        cls("docs/research/x.md", "katalog/eintraege/a/b.json", "changelog.d/1.md", "docs/galerie/a.png") == "A")
     ok("gate: tests are no longer class A (the branch's own check.py runs in the review)",
@@ -8824,6 +9503,36 @@ def katalog_to_solidcraft_fallback_checks(ws):
        and c_metal["family"] == "metal" and c_metal["designation"] == "CuSn8 Test" and abs(d_metal - 7.85) < 0.01
        and c_mg["family"] == "metal" and abs(d_mg - 1.81) < 0.01 and c_zn["family"] == "metal" and c_ni["family"] == "metal",
        f"valid={valid} poly=({c_poly['family']}, {c_poly['designation']}) metal=({c_metal['family']}, {c_metal['designation']}) mg={c_mg['family']} zn={c_zn['family']} ni={c_ni['family']}")
+    mg_thixo = dict(steel, id="az91d_thixomolding",
+                    werte=[{"name": "Dichte", "wert": 1.81, "einheit": "g/cm³"},
+                           {"name": "Elastizitaetsmodul", "wert": 45, "einheit": "GPa"}],
+                    geltungsbereich=dict(steel["geltungsbereich"], werkstoff=["AZ91D", "Magnesium"],
+                                         verfahren=["Thixomolding", "Spritzguss"]))
+    am60_thixo = dict(steel, id="am60b_thixomolding",
+                      werte=[{"name": "Dichte", "wert": 1.79, "einheit": "g/cm³"}],
+                      geltungsbereich=dict(steel["geltungsbereich"], werkstoff=["AM60B"],
+                                           verfahren=["Thixomolding (Spritzguss)"]))
+    mg_pure = dict(steel, id="mg_spritzguss",
+                   werte=[{"name": "Dichte", "wert": 1.74, "einheit": "g/cm³"}],
+                   geltungsbereich=dict(steel["geltungsbereich"], werkstoff=["Magnesium"],
+                                        verfahren=["Thixomolding", "Spritzguss"]))
+    pure_poly = dict(pla, id="peek_fallback_test",
+                     werte=[{"name": "Dichte", "wert": 1.32, "einheit": "g/cm³"}],
+                     geltungsbereich=dict(pla["geltungsbereich"], werkstoff=["PEEK", "Polyetheretherketon"],
+                                          verfahren=["Spritzguss"]))
+    welded_poly = dict(pla, id="pe_hd_fallback_test",
+                       werte=[{"name": "Dichte", "wert": 0.95, "einheit": "g/cm³"}],
+                       geltungsbereich=dict(pla["geltungsbereich"], werkstoff=["PE-HD", "Polyethylen"],
+                                            verfahren=["Schweissen", "Spritzguss"]))
+    f_mg_thixo = kts.infer_family(mg_thixo)
+    f_am60_thixo = kts.infer_family(am60_thixo)
+    f_mg_pure = kts.infer_family(mg_pure)
+    f_pure_poly = kts.infer_family(pure_poly)
+    f_welded_poly = kts.infer_family(welded_poly)
+    ok("katalog_to_solidcraft (#276): Mg/AZ91/AM60 with Thixomolding+polymer hint infer as metal while pure polymers stay polymer",
+       f_mg_thixo == "metal" and f_am60_thixo == "metal" and f_mg_pure == "metal"
+       and f_pure_poly == "polymer" and f_welded_poly == "polymer",
+       f"mg_thixo={f_mg_thixo} am60_thixo={f_am60_thixo} mg_pure={f_mg_pure} pure_poly={f_pure_poly} welded_poly={f_welded_poly}")
 
 
 def gate_werkstoff_checks(tmp):
@@ -8935,11 +9644,12 @@ def gate_werkstoff_checks(tmp):
     subprocess.run(["git", "push", "-q", "origin", "test259/99902"], cwd=repo, check=True)
     subprocess.run(["git", "checkout", "-q", "main"], cwd=repo, check=True)
 
-    old_repo, old_dauer, old_src = gt.REPO, gt.is_dauerauftrag, gt.entries_sources_ok
+    old_repo, old_dauer, old_src, old_search = gt.REPO, gt.is_dauerauftrag, gt.entries_sources_ok, gt.search_checks
     old_argv, old_lock = sys.argv[:], os.environ.get("MECHVANE_HEAVY_LOCK")
     gt.REPO = repo
     gt.is_dauerauftrag = lambda nr: True
     gt.entries_sources_ok = lambda *a, **kw: (True, "ok", False)
+    gt.search_checks = lambda wt: (True, "stub")  # the minimal repo of this test has no search code (#336 has its own test)
     os.environ["MECHVANE_HEAVY_LOCK"] = "test"
     res_901 = res_902 = {}
     rc_901 = rc_902 = None
@@ -8957,7 +9667,7 @@ def gate_werkstoff_checks(tmp):
             else:
                 rc_902, res_902 = rc, data
     finally:
-        gt.REPO, gt.is_dauerauftrag, gt.entries_sources_ok = old_repo, old_dauer, old_src
+        gt.REPO, gt.is_dauerauftrag, gt.entries_sources_ok, gt.search_checks = old_repo, old_dauer, old_src, old_search
         sys.argv = old_argv
         if old_lock is None:
             os.environ.pop("MECHVANE_HEAVY_LOCK", None)
@@ -9056,7 +9766,7 @@ def audit_checks(tmp):
     ok("audit input: queue runs with an error code counted once, rc 0 is no error",
        "#8 rc 124" in text and "#9 rc" not in text, text)
     ok("audit input p5_queue (#257): rescues, pre-#255 Argon readings, reviewers (argon/neon/hydrogen/carbon) and Gemini pot",
-       "Orchestrator-Rettungen nach rotem Hydrogen-Tor: 2, zweites Tor grün: 1" in text
+       "Rettungen nach rotem Hydrogen-Tor: 2, zweites Tor grün: 1" in text
        and "Argon vorher/nachher (erster, letzter Lauf, nur Ereignisse vor #255): 60→59, 60→59" in text
        and "'argon': 1" in text and "'neon': 1" in text and "'hydrogen': 1" in text and "'carbon': 1" in text
        and "Gemini-Topf vorher/nachher (letzter Lauf): 76→74" in text, text)
@@ -9083,6 +9793,148 @@ def audit_checks(tmp):
        and "'hydrogen': 1" in p5_lines and "'carbon': 1" in p5_lines
        and "Gemini-Topf vorher/nachher (letzter Lauf): 80→77" in p5_lines
        and "nicht erhoben (offline)" in p5_lines, p5_lines)
+
+    # #339 (A21): plugins/ & katalog/ split, v0.2 label & issue count, review_score --since, period first-yield,
+    # dauerauftrag filter, ROADMAP/uebergabe excerpt, agy reset, and no writes outside build/audit/
+    v2 = Path(tmp) / "audit_v02"
+    for rel in ("tools", "docs/strategie", "build/status", "mechvane", "katalog", "plugins/checks"):
+        (v2 / rel).mkdir(parents=True)
+    _sh.copy(REPO / "tools" / "review_score.py", v2 / "tools" / "review_score.py")
+    g2 = lambda *a: subprocess.run(["git", "-C", str(v2), *a], capture_output=True, text=True, check=True)
+    g2("init", "-q", "-b", "main"); g2("config", "user.email", "t@t"); g2("config", "user.name", "t")
+    (v2 / "mechvane" / "core.py").write_text("a\n" * 4)
+    (v2 / "katalog" / "e.json").write_text("k\n" * 20)
+    (v2 / "plugins" / "checks" / "lib.rs").write_text("r\n" * 12)
+    (v2 / "CLAUDE.md").write_text("line\n" * 5)
+    (v2 / "ROADMAP.md").write_text(
+        "**Schnitt von v0.2:** Plugin in SolidCraft, U0 bis U4.\n\n"
+        "Bis v0.2 fehlt noch:\n"
+        "- [x] **U2 Plugin-Gerüst** (#220)\n"
+        "- [ ] **U3 Prüfungen als Plugin** (#221)\n\n"
+        "Bis v0.1 fehlt noch:\n"
+        "- [x] **U1** (#181)\n", encoding="utf-8")
+    (v2 / "docs" / "uebergabe.md").write_text(
+        "# Übergabe\n\nStand 2026-12-13 (aktuell).\n\n## Termine\n\n"
+        "| Datum | Vorhaben | Bedingung |\n|---|---|---|\n| So 2026-12-27 | Audit | < 25 % |\n\n"
+        "## 2026-12-10: Neu im Zeitraum\n\n- Katalogsuche gemergt\n\n"
+        "## 2026-12-01: Alt vor S\n\n- alter Eintrag\n\n"
+        "## 1. Stand\n\n- v0.1 veröffentlicht\n", encoding="utf-8")
+    (v2 / "docs" / "strategie" / "2026-12-07-audit.md").write_text("# Audit\n\n## Vorschläge\n\n- **A21:** audit_input (#339)\n")
+    g2("add", "-A"); g2("commit", "-qm", "v02")
+    (v2 / "build" / "status" / "status.json").write_text(json.dumps({
+        "generated": "2026-12-13T09:00:00+00:00",
+        "v01_version": "v0.2",
+        "v01": [{"done": True, "title": "U2"}, {"done": False, "title": "U3"}],
+        "issues": [
+            {"nr": 173, "labels": ["gemini", "dauerauftrag"], "closed": None},
+            {"nr": 320, "labels": ["gemini", "neon"], "closed": "2026-12-10T10:00:00Z"},
+            {"nr": 321, "labels": ["gemini"], "closed": "2026-12-11T10:00:00Z"},
+            {"nr": 322, "labels": ["gemini", "neon"], "closed": None},
+        ],
+        "rest_beim_reset": [
+            {"pot": "Claude and GPT models", "reset": "2026-11-23T08:00+00:00", "rest_pct": 98.0},
+            {"pot": "Gemini Models", "reset": "2026-12-12T08:00+00:00", "rest_pct": 21.0},
+            {"pot": "Gemini Models", "reset": "2026-12-20T08:00+00:00", "rest_pct": 53.0},
+        ],
+        "agy": {
+            "at": "2026-12-13T09:00:00+00:00",
+            "pots": [
+                {"pot": "Gemini Models", "window": "Weekly Limit Remaining", "rest_pct": 53.0, "reset": "2026-12-19T08:00:00Z"},
+                {"pot": "Claude and GPT models", "window": "Weekly Limit Remaining", "rest_pct": 100.0, "reset": "1970-01-01T00:00:00Z"},
+            ],
+        },
+    }), encoding="utf-8")
+    (v2 / "build" / "status" / "events.jsonl").write_text("\n".join(json.dumps(e) for e in [
+        {"at": "2026-12-05T01:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 319, "model": "gemini-4-hydrogen-high", "rc": "0"},
+        {"at": "2026-12-08T01:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 173, "model": "gemini-4-hydrogen-high", "rc": "0"},
+        {"at": "2026-12-08T01:10:00+00:00", "kind": "gate", "issue": 173, "cls": "A", "verdict": "merged"},
+        {"at": "2026-12-09T01:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 173, "model": "gemini-4-hydrogen-high", "rc": "0"},
+        {"at": "2026-12-09T01:10:00+00:00", "kind": "gate", "issue": 173, "cls": "A", "verdict": "merged"},
+        {"at": "2026-12-10T01:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 173, "model": "gemini-4-hydrogen-high", "rc": "0"},
+        {"at": "2026-12-10T01:10:00+00:00", "kind": "gate", "issue": 173, "cls": "A", "verdict": "red"},
+        {"at": "2026-12-09T02:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 320, "model": "gemini-4-neon-high", "rc": "0"},
+        {"at": "2026-12-09T02:10:00+00:00", "kind": "gate", "issue": 320, "cls": "C", "verdict": "green"},
+        {"at": "2026-12-09T03:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 321, "model": "gemini-4-hydrogen-high", "rc": "0"},
+        {"at": "2026-12-09T03:10:00+00:00", "kind": "gate", "issue": 321, "cls": "C", "verdict": "red"},
+        {"at": "2026-12-10T03:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 321, "model": "gemini-4-neon-high", "rc": "0"},
+        {"at": "2026-12-10T03:10:00+00:00", "kind": "gate", "issue": 321, "cls": "C", "verdict": "green"},
+        {"at": "2026-12-11T02:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 322, "model": "gemini-4-neon-high", "rc": "0"},
+    ]) + "\n", encoding="utf-8")
+    (v2 / "build" / "status" / "review_scores.jsonl").write_text("\n".join(json.dumps(e) for e in [
+        {"at": "2026-12-01T09:00:00+00:00", "kind": "finding", "issue": 300, "reviewer": "neon", "finding": 1, "verdict": "nein", "source": "300-20261201T080000Z-neon.md"},
+        {"at": "2026-12-09T09:00:00+00:00", "kind": "finding", "issue": 320, "reviewer": "neon", "finding": 1, "verdict": "ja", "source": "320-20261209T020500Z-neon.md"},
+        {"at": "2026-12-09T09:00:00+00:00", "kind": "finding", "issue": 320, "reviewer": "neon", "finding": 2, "verdict": "nein", "source": "320-20261209T020500Z-neon.md"},
+    ]) + "\n", encoding="utf-8")
+    snap = lambda d: {str(p.relative_to(d)): (p.stat().st_mtime_ns, p.stat().st_size) for p in d.rglob("*") if p.is_file()}
+    before_v2 = snap(v2)
+    r2 = subprocess.run([sys.executable, "-B", str(REPO / "tools" / "audit_input.py"), "--root", str(v2), "--offline",
+                         "--today", "2026-12-13"], capture_output=True, text=True)
+    after_v2 = snap(v2)
+    out_v2 = v2 / "build" / "audit" / "2026-12-13" / "eingabe.md"
+    t2 = out_v2.read_text(encoding="utf-8") if out_v2.is_file() else r2.stderr
+    changed_v2 = {k for k in set(before_v2) | set(after_v2) if before_v2.get(k) != after_v2.get(k)}
+    ok("audit input (#339): writes only inside build/audit/, keeps eleven parts and <= 400 lines",
+       r2.returncode == 0 and changed_v2 == {"build/audit/2026-12-13/eingabe.md"}
+       and len([l for l in t2.splitlines() if l.startswith("## ")]) == 11 and len(t2.splitlines()) <= 400,
+       (r2.returncode, changed_v2, r2.stderr[-200:]))
+    ok("audit input (#339): v0.2 label, plugins/ and katalog/ split from Fachlogik",
+       "- v0.2-Liste (ROADMAP): 1 von 2 erledigt; offen: U3" in t2 and "v0.1-Liste" not in t2
+       and "- Fachlogik: +4" in t2 and "- Katalog: +20" in t2 and "- Plugins: +12" in t2, t2)
+    ok("audit input (#339): review_score summary --since S filters pre-S findings",
+       "Zeitraum: ab 2026-12-07" in t2 and "neon: 2 Befunde in 1 Issues, ja 1, nein 1, offen 0, Trefferquote 50%" in t2, t2)
+    ok("audit input (#339): dauerauftrag filter on gate & period first-time yield per model",
+       "selbst gemergt: [173] (2 Läufe: #173 ×2)" in t2
+       and "mehrfach durchs Tor (Rückläufer): [321]" in t2
+       and "Daueraufträge (aus Rückläufern gefiltert): #173 ×3 (1 rot)" in t2
+       and "Erstausbeute seit 2026-12-07 (ohne Daueraufträge): gemini-4-neon 100 % (2/2, 1 offen), gemini-4-hydrogen 0 % (0/1)" in t2
+       and "Daueraufträge im Zeitraum (aus Erstausbeute gefiltert): 3 Aufträge (#173 ×3)" in t2, t2)
+    ok("audit input (#339): ROADMAP and uebergabe excerpts (with CLAUDE.md line count) omit pre-S entries and v0.1 list",
+       "### ROADMAP-Auszug" in t2 and "U3 Prüfungen als Plugin" in t2 and "Bis v0.1 fehlt noch" not in t2
+       and "### Übergabe-Auszug" in t2 and "CLAUDE.md 5 Zeilen" in t2 and "So 2026-12-27" in t2
+       and "Katalogsuche gemergt" in t2 and "alter Eintrag" not in t2 and "v0.1 veröffentlicht" in t2, t2)
+    ok("audit input (#339): agy resets in period, unused 1970 pot reported, future reset excluded",
+       "- agy-Reset Gemini Models: 21 % (2026-12-12T08:00); aktuell 53 % (nächster Reset 2026-12-19T08:00)" in t2
+       and "- agy-Reset Claude and GPT models: kein Reset seit 2026-12-07 (aktuell 100 % (unbenutzt, kein Reset gestartet); letzter Reset 98 % am 2026-11-23)" in t2
+       and "2026-12-20" not in t2, t2)
+
+    # #339 offline fallback without status.json (events.jsonl + agy_quota_history.jsonl only) and v0.2 issue count
+    fb = Path(tmp) / "audit_fb"
+    (fb / "build" / "status").mkdir(parents=True)
+    (fb / "build" / "status" / "events.jsonl").write_text("\n".join(json.dumps(e) for e in [
+        {"at": "2026-12-08T01:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 173, "model": "gemini-4-hydrogen-high", "rc": "0"},
+        {"at": "2026-12-08T01:10:00+00:00", "kind": "gate", "issue": 173, "cls": "A", "verdict": "merged"},
+        {"at": "2026-12-09T01:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 173, "model": "gemini-4-hydrogen-high", "rc": "0"},
+        {"at": "2026-12-09T01:10:00+00:00", "kind": "gate", "issue": 173, "cls": "A", "verdict": "merged"},
+        {"at": "2026-12-09T02:00:00+00:00", "kind": "queue", "step": "agy_done", "issue": 330, "model": "gemini-4-neon-high", "rc": "0"},
+        {"at": "2026-12-09T02:10:00+00:00", "kind": "gate", "issue": 330, "cls": "A", "verdict": "merged"},
+    ]) + "\n", encoding="utf-8")
+    (fb / "build" / "status" / "agy_quota_history.jsonl").write_text("\n".join(json.dumps(e) for e in [
+        {"at": "2026-12-12T07:00:00+00:00", "pots": [
+            {"pot": "Gemini Models", "window": "Weekly Limit Remaining", "rest_pct": 19.0, "reset": "2026-12-12T08:00:00Z"},
+            {"pot": "Claude and GPT models", "window": "Weekly Limit Remaining", "rest_pct": 100.0, "reset": "1970-01-01T00:00:00Z"},
+        ]},
+        {"at": "2026-12-12T09:00:00+00:00", "pots": [
+            {"pot": "Gemini Models", "window": "Weekly Limit Remaining", "rest_pct": 100.0, "reset": "2026-12-19T08:00:00Z"},
+            {"pot": "Claude and GPT models", "window": "Weekly Limit Remaining", "rest_pct": 100.0, "reset": "1970-01-01T00:00:00Z"},
+        ]},
+    ]) + "\n", encoding="utf-8")
+    fb_p4 = "\n".join(ai.p4_gate(fb, dt.date(2026, 12, 7), offline=True))
+    fb_p5 = "\n".join(ai.p5_queue(fb, dt.date(2026, 12, 7), offline=True))
+    fb_agy = "\n".join(ai.agy_summary(fb, dt.date(2026, 12, 7), dt.date(2026, 12, 13)))
+    iss_lines = "\n".join(ai.format_issues(
+        closed=[{"number": 330, "title": "done", "labels": [{"name": "v0.2"}], "createdAt": "2026-12-08T00:00:00Z"}],
+        new=[{"number": 339, "title": "audit", "labels": [{"name": "v0.2"}], "createdAt": "2026-12-13T00:00:00Z"}],
+        open_=[
+            {"number": 221, "title": "U3", "labels": [{"name": "v0.2"}], "createdAt": "2026-11-27T00:00:00Z"},
+            {"number": 339, "title": "audit", "labels": [{"name": "v0.2"}], "createdAt": "2026-12-13T00:00:00Z"},
+            {"number": 47, "title": "old", "labels": [{"name": "später"}], "createdAt": "2026-11-03T00:00:00Z"},
+        ],
+    ))
+    ok("audit input (#339): events-only fallback detects standing order, computes first-yield & agy reset from history, formats v0.2 issue count",
+       "mehrfach durchs Tor (Rückläufer): keine" in fb_p4 and "Daueraufträge (aus Rückläufern gefiltert): #173 ×2" in fb_p4
+       and "gemini-4-neon 100 % (1/1)" in fb_p5 and "ohne status.json" in fb_p5
+       and "- agy-Reset Gemini Models: 19 % (2026-12-12T08:00)" in fb_agy and "unbenutzt, kein Reset gestartet" in fb_agy
+       and "offen gesamt: 3, davon v0.1: 0, v0.2: 2 (#221, #339)" in iss_lines, (fb_p4, fb_p5, fb_agy, iss_lines))
 
     # audit_run.sh decides without a model: before the first date, 13 days, quota guard (dry run sends nothing)
     _sh.copy(REPO / "tools" / "audit_run.sh", root / "tools")
@@ -9251,6 +10103,69 @@ def cleanup_branches_checks(tmp):
        and any(b.endswith("gemini/2") for b in after_delete) and any(b.endswith("gemini/3") for b in after_delete)
        and len(tips) == 1 and "gemini/1" in tips[0].read_text(), f"{listed.stdout!r} {listed.stderr[-200:]!r} {deleted.stdout!r} {after_delete}")
 
+    # #310: orch/* and dated standing-order branches gemini/<nr>-YYYYMMDD
+    root2 = Path(tmp) / "cleanup_branches_groups"
+    (root2 / "bin").mkdir(parents=True)
+    stub2 = root2 / "bin" / "gh"
+    stub2.write_text("#!/bin/sh\nprintf '1\\n2\\n4\\n'\n")  # issues 1, 2, 4 closed; 3 open (standing order)
+    stub2.chmod(stub2.stat().st_mode | stat.S_IEXEC)
+    git("init", "-q", "--bare", "-b", "main", str(root2 / "origin.git"))
+    work2 = root2 / "work"
+    git("clone", "-q", str(root2 / "origin.git"), str(work2))
+    (work2 / "tools").mkdir()
+    (work2 / "tools" / "cleanup_branches.sh").write_text(script.read_text())
+    (work2 / "a.txt").write_text("a")
+    git("add", ".", cwd=work2); git("commit", "-qm", "base", cwd=work2); git("push", "-q", "origin", "HEAD:main", cwd=work2)
+    cases = [
+        ("orch/1", True, None),                 # closed + merged -> listed & deleted
+        ("orch/2", False, None),                # closed + unmerged recent -> kept
+        ("orch/3", True, None),                 # open + merged -> kept
+        ("orch/4", False, "2020-01-01T00:00:00Z"),  # closed + unmerged stale -> listed only
+        ("orch/wip", True, None),               # non-numeric -> ignored
+        ("gemini/1-20261121", True, None),      # closed + merged dated -> listed & deleted
+        ("gemini/2-20261121", False, None),     # closed + unmerged dated -> kept
+        ("gemini/3-20261121", True, None),      # open standing order + merged dated -> listed only, never deleted
+        ("gemini/3-20261122", False, None),     # open standing order + unmerged dated -> kept
+        ("gemini/1-wip", True, None),           # invalid date suffix -> ignored
+    ]
+    for br, is_merged, commit_date in cases:
+        git("checkout", "-q", "-b", br, "main", cwd=work2)
+        if not is_merged:
+            (work2 / f"{br.replace('/', '_')}.txt").write_text(br)
+            git("add", ".", cwd=work2)
+            cenv = {**os.environ, "GIT_AUTHOR_DATE": commit_date, "GIT_COMMITTER_DATE": commit_date} if commit_date else None
+            sp.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", br],
+                   cwd=work2, env=cenv, capture_output=True, text=True)
+        git("push", "-q", "origin", br, cwd=work2)
+    git("checkout", "-q", "main", cwd=work2)
+    env2 = {**os.environ, "PATH": f"{root2 / 'bin'}:{os.environ['PATH']}", "TMP_ROOT": str(root2 / "empty")}
+    run2 = lambda *args: sp.run(["bash", "tools/cleanup_branches.sh", *args], cwd=work2, env=env2, capture_output=True, text=True)
+    remote_heads = lambda: {l.strip().split("refs/heads/")[-1]
+                            for l in sp.run(["git", "ls-remote", "--heads", str(root2 / "origin.git")],
+                                            capture_output=True, text=True).stdout.splitlines()}
+    before2 = remote_heads()
+    listed2 = run2()
+    after_list2 = remote_heads()
+    deleted2 = run2("--delete")
+    after_del2 = remote_heads()
+    tips2 = list((work2 / "build" / "status").glob("deleted_branches_*.txt"))
+    tips2_text = tips2[0].read_text() if tips2 else ""
+    out2 = listed2.stdout
+    sec_merged = out2.split("Closed issue, not in main", 1)[0]
+    sec_stale = out2.split("Closed issue, not in main", 1)[1].split("Dated standing-order", 1)[0] if ("Closed issue, not in main" in out2 and "Dated standing-order" in out2) else ""
+    sec_open_dated = out2.split("Dated standing-order", 1)[1].split("Kept", 1)[0] if ("Dated standing-order" in out2 and "Kept" in out2) else ""
+    lines_of = lambda s: {l.strip() for l in s.splitlines() if l.startswith("  ")}
+    ok("cleanup_branches: lists orch/* and gemini/<nr>-YYYYMMDD; --delete removes only closed, merged branches and records tips (#310)",
+       listed2.returncode == 0 and deleted2.returncode == 0
+       and after_list2 == before2
+       and lines_of(sec_merged) == {"orch/1", "gemini/1-20261121"}
+       and lines_of(sec_stale) == {"orch/4"}
+       and lines_of(sec_open_dated) == {"gemini/3-20261121"}
+       and "Kept (open issue, or recent): 4" in out2
+       and after_del2 == before2 - {"orch/1", "gemini/1-20261121"}
+       and len(tips2) == 1 and "orch/1" in tips2_text and "gemini/1-20261121" in tips2_text and "gemini/3-20261121" not in tips2_text,
+       f"rc=({listed2.returncode},{deleted2.returncode}) out={out2!r} err={listed2.stderr[-200:]!r} del={deleted2.stdout!r} left={sorted(after_del2)}")
+
 
 def check_parameters_tool_checks(ws):
     """#108: the MCP tool check_parameters tries values and puts the design back; a bolt circle moves the cylinders
@@ -9283,14 +10198,68 @@ def check_parameters_tool_checks(ws):
     server.ws = orig_server_ws
 
 
+def audit_neon_checks(tmp):
+    """tools/audit_neon.py (#335): Neon as the second voice of the audit. Stubs for the sandbox and the quota; no agy call."""
+    import subprocess as sp
+    root = Path(tmp) / "audit_neon"
+    root.mkdir()
+    repo = Path(__file__).resolve().parents[2]
+    inp = root / "eingabe.md"
+    inp.write_text("# Eingabe\nZahl: 42\n")
+    def quota(pct):
+        q = root / f"q{pct}.sh"
+        q.write_text(f"#!/bin/sh\nprintf 'Gemini Models\\tWeekly Limit Remaining\\t{pct}%%\\tx\\nGemini Models\\tFive Hour Limit Remaining\\t90%%\\tx\\n'\n")
+        q.chmod(0o755)
+        return str(q)
+    def sandbox(result, tag="sb"):
+        sb = root / f"{tag}.sh"
+        # prints the stream-json result; stdin proves the prompt arrived, the first argument must be an own empty clone, not the repo
+        sb.write_text(f"#!/bin/sh\ncat >{root}/{tag}.stdin\necho \"$1\" >{root}/{tag}.arg\nprintf '%s\\n' '" + json.dumps({"event": "result", "result": result}) + "'\n")
+        sb.chmod(0o755)
+        return str(sb)
+    def run(pct, result, name):
+        out = root / f"{name}.md"
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("AUDIT_NEON", "NEON_MODEL"))}
+        env.update({"AGY_QUOTA": quota(pct), "SANDBOX": sandbox(result, name), "AGY": "agy-stub"})
+        r = sp.run([sys.executable, str(repo / "tools" / "audit_neon.py"), "--day", "2026-12-27", "--input", str(inp), "--out", str(out),
+                    "--last", "2026-12-13"], capture_output=True, text=True, env=env)
+        return r.returncode, r.stdout.strip(), out
+    good = run(80, {"status": "SUCCESS", "response": "# Audit 2026-12-27\n\n## Urteil\nOK"}, "good")
+    low = run(20, {"status": "SUCCESS", "response": "# Audit"}, "low")
+    bad = run(80, {"status": "ERROR", "error": "quota exhausted"}, "bad")
+    unk_q = root / "unknown.sh"
+    unk_q.write_text("#!/bin/sh\nexit 1\n"); unk_q.chmod(0o755)
+    unk_out = root / "unknown.md"
+    unk = sp.run([sys.executable, str(repo / "tools" / "audit_neon.py"), "--day", "2026-12-27", "--input", str(inp), "--out", str(unk_out)],
+                 capture_output=True, text=True, env={**os.environ, "AGY_QUOTA": str(unk_q), "SANDBOX": sandbox({"status": "SUCCESS", "response": "x"})})
+    written = good[2].read_text() if good[2].exists() else ""
+    stdin_seen = (root / "good.stdin").read_text() if (root / "good.stdin").exists() else ""
+    arg_seen = (root / "good.arg").read_text().strip() if (root / "good.arg").exists() else ""
+    ok("audit_neon (#335): a successful run writes the report with the note on top; the prompt carries the input package and the date",
+       good[0] == 0 and written.startswith("> **Zweitstimme zum Audit vom 2026-12-27**") and "# Audit 2026-12-27" in written
+       and "Zahl: 42" in stdin_seen and "Letztes Audit: 2026-12-13" in stdin_seen and "KEINE Werkzeuge" in stdin_seen
+       and "audit-neon-" in arg_seen and str(repo) not in arg_seen, (good, written[:120], arg_seen))
+    ok("audit_neon (#335): a low Gemini pot or a failed run exits 1 with a one-line reason and writes nothing",
+       low[0] == 1 and "Topf 20 %" in low[1] and not low[2].exists() and not (root / "low.arg").exists() and bad[0] == 1 and "quota exhausted" in bad[1] and not bad[2].exists()
+       and unk.returncode == 1 and "unbekannt" in unk.stdout and not unk_out.exists(), (low, bad, unk.stdout))
+    run_sh = (repo / "tools" / "audit_run.sh").read_text()
+    export_sh = (repo / "tools" / "export_public.sh").read_text()
+    ok("audit_neon (#335): audit_run.sh sends the Opus message before the Neon step, then Neon commits on its own and reports success or "
+       "'Audit ohne Neon'; the dry run names the Neon step; AUDIT_NO_NEON skips it; the tool stays out of the public export",
+       run_sh.index('notify "Mechvane: Audit $day"') < run_sh.index("tools/audit_neon.py --day") and "Audit ohne Neon" in run_sh
+       and "Neon als Zweitstimme" in run_sh and "AUDIT_NO_NEON" in run_sh and "then Neon as second voice" in run_sh
+       and "PIPESTATUS[0]" in run_sh and "  tools/audit_neon.py\n" in export_sh)
+
+
 def queue_guard_checks(tmp):
     """tools/gemini_queue.sh guards for the stand-in review: cg_rest takes the lower of the weekly and five-hour value of the
     agy pot, claude_use reads the subscription use from the statusline file (stale or finished week = unknown);
     tools/gate.py recommends_merge reads only the reviewer's own section."""
-    import importlib.util, re, subprocess as sp, time
+    import importlib.util, re, shutil, subprocess as sp, time
     queue = Path(__file__).resolve().parents[2] / "tools" / "gemini_queue.sh"
     text = queue.read_text()
-    fns = "\n".join(re.search(rf"^{name}\(\) \{{.*?^\}}$", text, re.S | re.M).group(0) for name in ("cg_rest", "claude_use", "gemini_rest", "gemini_read"))
+    fns = f"REPO={queue.parents[1]}\n" + "\n".join(re.search(rf"^{name}\(\) \{{.*?^\}}$", text, re.S | re.M).group(0)
+                                                for name in ("cg_rest", "claude_use", "gemini_rest", "gemini_read", "agy_result"))
     root = Path(tmp) / "queue_guard"
     (root / "home" / ".claude").mkdir(parents=True)
     quota = root / "quota.sh"
@@ -9314,6 +10283,98 @@ def queue_guard_checks(tmp):
                      capture_output=True, text=True, env={**os.environ, "AGY_QUOTA": "/bin/false"}).stdout.strip()
     ok("queue guards (#274): gemini_read gives the lower value for the thresholds and the weekly one for the cost (35|80); no reading gives two empty values",
        rd == "35|80" and nothing == "|", (rd, nothing))
+    # #289: agy usage --json is read first (tools/agy_quota.py); the text stub above covers the /quota fallback
+    jq = root / "quota_json.sh"
+    jq.write_text("#!/bin/sh\n[ \"$1\" = usage ] || exit 1\ncat <<'J'\n" + json.dumps({"command": {"data": {"groups": [
+        {"name": "Gemini Models", "buckets": [{"name": "Weekly Limit Remaining", "remaining_fraction": 0.62, "reset_time": "x"},
+                                              {"name": "Five Hour Limit Remaining", "remaining_fraction": 0.904, "reset_time": "y"}]},
+        {"name": "Claude and GPT models", "buckets": [{"name": "Weekly Limit Remaining", "remaining_fraction": 1,
+                                                       "reset_time": "1970-01-01T00:00:00Z"}]}]}}}) + "\nJ\n")
+    jq.chmod(0o755)
+    rj = sp.run(["bash", "-c", fns + "\ngemini_read; cg_rest"], capture_output=True, text=True,
+                env={**os.environ, "AGY_QUOTA": str(jq)}).stdout.split()
+    # #337: a standing order's branch of new catalog entries needs no model review; a changed or deleted entry, a symlink, a
+    # script or a branch without a new entry keeps it (the gate's own dauer_violations decides)
+    qa = root / "class_a"
+    qa.mkdir()
+    def qgit(*args):
+        return sp.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", "-C", str(qa / "r"), *args], capture_output=True, text=True)
+    (qa / "r").mkdir()
+    qgit("init", "-q", ".")
+    entries_dir = qa / "r" / "katalog" / "eintraege" / "blech"
+    entries_dir.mkdir(parents=True)
+    (entries_dir / "a.json").write_text("{}")
+    qgit("add", "-A"); qgit("commit", "-qm", "base"); qgit("update-ref", "refs/remotes/origin/main", "HEAD")
+    qfn = re.search(r"^class_a_only\(\) \{.*?^\}$", text, re.S | re.M).group(0)
+    def class_a():
+        return sp.run(["bash", "-c", f"REPO={queue.parents[1]}\n{qfn}\nclass_a_only {qa / 'r'}"], capture_output=True, text=True).stdout.strip()
+    def case(setup):
+        qgit("reset", "-q", "--hard", "origin/main"); setup(); qgit("add", "-A"); qgit("commit", "-qm", "case")
+        return class_a()
+    def new_entry(): (entries_dir / "b.json").write_text("{}")
+    def changed_entry(): (entries_dir / "a.json").write_text('{"x": 2}'); (entries_dir / "b.json").write_text("{}")
+    def deleted_entry(): (entries_dir / "a.json").unlink(); (entries_dir / "b.json").write_text("{}")
+    def script(): (entries_dir / "b.json").write_text("{}"); (qa / "r" / "x.sh").write_text("echo\n")
+    def symlink(): (entries_dir / "b.json").symlink_to("a.json")
+    def no_entry(): (qa / "r" / "katalog" / "backlog.md").write_text("x\n")
+    def flat_entry(): (qa / "r" / "katalog" / "eintraege" / "c.json").write_text("{}")
+    def upper_case(): (qa / "r" / "Katalog" / "eintraege" / "blech").mkdir(parents=True); (qa / "r" / "Katalog" / "eintraege" / "blech" / "b.json").write_text("{}")
+    def dossier(): (qa / "r" / "katalog" / "themen").mkdir(parents=True); (qa / "r" / "katalog" / "themen" / "t1.json").write_text("{}"); (entries_dir / "b.json").write_text("{}")
+    def material(): (qa / "r" / "katalog" / "eintraege" / "werkstoffe").mkdir(parents=True); (qa / "r" / "katalog" / "eintraege" / "werkstoffe" / "w.json").write_text("{}")
+    res = [case(f) for f in (new_entry, changed_entry, deleted_entry, script, symlink, no_entry, flat_entry, upper_case, dossier, material)]
+    ok("queue (#337): class_a_only is 1 only for new entries under an area folder; a changed or deleted entry, a script, a symlink, "
+       "no entry, an entry outside an area folder or a path in other letter case (gate.is_data), a dossier or a material entry keeps the review", res == ["1", "", "", "", "", "", "", "", "", ""], res)
+    # the skip through the whole review part of the queue (Gemini chain, stand-ins, score files, the argon event), stubs for the
+    # outside world: a class-A standing order starts no model and logs skipped=1; the others review as before
+    c_start = text.index("  # Gemini review: diff plus")
+    c_end = text.index('  gh issue comment "$nr" -R "$GH_REPO" --body "**Agenten-Lauf**')
+    def skip_run(dauer, class_a_out, env_skip="0", side=""):
+        stub = root / "stubrepo2"
+        (stub / "tools").mkdir(parents=True, exist_ok=True)
+        shutil.copy(queue.parent / "agy_quota.py", stub / "tools" / "agy_quota.py")
+        (stub / "tools" / "argon_review.py").write_text("print('Neon sagt\\nEmpfehlung: mergen')\n")
+        q = root / "q_skip.sh"
+        q.write_text("#!/bin/sh\nprintf 'Gemini Models\\tWeekly\\t80%%\\tx\\n'\n"); q.chmod(0o755)
+        script = (fns + "\nNEON=n; REVIEW_HYDROGEN=h; REVIEW_CARBON=c; NEON_MIN_REVIEW=10; GEMINI_ID=(); SBX_ARGS=(); events=\n"
+                  + f"wt={root}; REPO={stub}; WT_ROOT={root}; nr=7; model=m; issue=i; report=r; checks=c; dauer={dauer}; side={side}; REVIEW_CLASS_A={env_skip}\n"
+                  + f"class_a_only() {{ echo '{class_a_out}'; }}\nev() {{ events+=\"$* \"; }}\n" + text[c_start:c_end]
+                  + '\nprintf "%s|%s|%s|%s|%s" "$skip_review" "$reviewer" "$standin" "$gem_review" "$events"')
+        return sp.run(["bash", "-c", script], capture_output=True, text=True, env={**os.environ, "AGY_QUOTA": str(q)}).stdout
+    a_dauer, c_dauer, normal, forced = skip_run("1", "1"), skip_run("1", ""), skip_run("", "1"), skip_run("1", "1", "1")
+    side_run = skip_run("1", "1", "0", side="x")
+    ok("queue (#337): a class-A standing order skips every model review (no reviewer, no stand-in, event skipped=1); a standing order of "
+       "another class, a normal issue and REVIEW_CLASS_A=1 review as before",
+       a_dauer.startswith("1|||") and "(übersprungen: Klasse-A-Dauerauftrag" in a_dauer
+       and "reviewed=0" in a_dauer and "skipped=1" in a_dauer
+       and all(r.startswith("|neon||") and "skipped=0" in r and "reviewed=1" in r for r in (c_dauer, normal, forced, side_run)),
+       (a_dauer, c_dauer, normal, forced))
+    ok("queue guards (#289): the pots come from agy usage --json (lower 62, weekly 62; Claude/GPT 100)", rj == ["62", "62", "100"], rj)
+    # #289: agy_result writes the answer text of a JSON run into the log and prints the conversation id; other output is kept raw
+    out_json, log = root / "run.json", root / "run.log"
+    out_json.write_text(json.dumps({"conversation_id": "c-1", "response": "done\n## Bericht\nok", "status": "SUCCESS"}))
+    log.write_text("stderr line\n")
+    cid = sp.run(["bash", "-c", fns + f"\nagy_result {out_json} {log}"], capture_output=True, text=True).stdout.strip()
+    raw_json, raw_log = root / "raw.json", root / "raw.log"
+    raw_json.write_text("plain text from a stub")
+    cid2 = sp.run(["bash", "-c", fns + f"\nagy_result {raw_json} {raw_log}"], capture_output=True, text=True).stdout.strip()
+    # review of #290: JSON that is not an object stays raw; stderr without a final newline does not swallow the first line
+    odd_json, odd_log = root / "odd.json", root / "odd.log"
+    odd_json.write_text("null")
+    odd_log.write_text("warn without newline")
+    cid3 = sp.run(["bash", "-c", fns + f"\nagy_result {odd_json} {odd_log}"], capture_output=True, text=True).stdout.strip()
+    sys.path.insert(0, str(queue.parent))
+    import agy_quota
+    shapes = [agy_quota.from_json(t) for t in ("null", "[]", '{"command": {"data": {"groups": null}}}',
+                                               '{"command": {"data": {"groups": [{"name": "G", "buckets": null}, 3]}}}')]
+    ok("queue (#289): agy_result keeps the report text in the log and returns the conversation id; non-JSON output stays as it was",
+       cid == "c-1" and log.read_text() == "stderr line\ndone\n## Bericht\nok\n" and cid2 == ""
+       and raw_log.read_text() == "plain text from a stub\n" and cid3 == "" and odd_log.read_text() == "warn without newline\nnull\n"
+       and shapes == [[], [], [], []], (cid, log.read_text(), cid2, cid3, odd_log.read_text(), shapes))
+    empty = agy_quota.from_json('{"command": {"data": {"groups": [{"name": "Gemini Models", "buckets": ['
+                                '{"name": "Weekly Limit Remaining", "reset_time": "x"}, '
+                                '{"name": "Five Hour Limit Remaining", "remaining_fraction": 0.6, "reset_time": "y"}]}]}}}')
+    ok("queue (review of #290): a bucket without remaining_fraction (agy omits 0) counts as empty, not as missing",
+       empty == [("Gemini Models", "Weekly Limit Remaining", 0, "x"), ("Gemini Models", "Five Hour Limit Remaining", 60, "y")], empty)
     fresh, stale, over = use(60, 96, 33, 86400), use(7 * 3600, 96, 33, 86400), use(60, 96, 33, -10)
     missing = sp.run(["bash", "-c", fns + "\nclaude_use"], capture_output=True, text=True, env={**os.environ, "HOME": str(root / "none")}).stdout.strip()
     ok("queue guards: cg_rest is the lower of weekly and five-hour (7, not 100); claude_use reads week and five-hour use, and is "
@@ -9327,6 +10388,7 @@ def queue_guard_checks(tmp):
     chain = text[start:end]
     stub_repo = root / "stubrepo"
     (stub_repo / "tools").mkdir(parents=True)
+    shutil.copy(queue.parent / "agy_quota.py", stub_repo / "tools" / "agy_quota.py")  # gemini_rest reads the pot through it (#289)
     (stub_repo / "tools" / "argon_review.py").write_text(
         "import os, sys\nlabel = sys.argv[sys.argv.index('--label') + 1]\n"
         "print(f'{label}-Review nicht möglich: quota' if os.environ.get('FAIL_' + label.upper()) else f'{label} sagt\\nEmpfehlung: mergen')\n")
@@ -9368,7 +10430,7 @@ def queue_guard_checks(tmp):
     none = [rescue_calls([(903, "hyd", v)]) for v in ("green", "merged", "flaky", "conflict", "")]
     ok("queue rescue (#163): a red Hydrogen gate starts exactly one orchestrator run from the same start (then its gate), a second red of the "
        "same issue the same night does not, another issue does",
-       red.startswith("ev:step=rescue_start run:901:abc123 gate:901 ev:step=rescue |") and "Rettung mit dem Orchestrator: green" in red
+       red.startswith("ev:step=rescue_start run:901:abc123 gate:901 ev:step=rescue |") and "Rettung mit orch: green" in red
        and again.count("run:901") == 1 and two.count("run:") == 2, f"{red!r} {again!r} {two!r}")
     ok("queue rescue (#163): no second attempt after green, merged, flaky, conflict or no verdict, none for a run of Neon, "
        "none with the general pot below the threshold, none when the night has no time left, none with ORCH_RESCUE=0",
@@ -9378,6 +10440,7 @@ def queue_guard_checks(tmp):
        and rescue_calls([(907, "hyd", "red")], rescue_env="0").startswith("|"), f"{none!r}")
     ok("queue rescue (#163): a side run does not work through the waiting list of the gate (the main run has the clock; found in the review)",
        '[ -n "$side" ] && backlog=""' in text and text.index('[ -n "$side" ] && backlog=""') < text.index("for nr in $backlog; do"))
+    gate_src = (Path(__file__).resolve().parents[2] / "tools" / "gate.py").read_text()
     spec = importlib.util.spec_from_file_location("gate_g", Path(__file__).resolve().parents[2] / "tools" / "gate.py")
     gt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gt)
@@ -9399,6 +10462,31 @@ def queue_guard_checks(tmp):
     hyd_ok = "### Hydrogen-Review\nEmpfehlung: mergen\n"
     ok("gate (#255): a Carbon or Hydrogen review counts like a Neon one (older Argon headings stay readable, see above)",
        gt.recommends_merge(carbon_ok) and not gt.recommends_merge(carbon_back) and gt.recommends_merge(hyd_ok))
+    # #336: the light search run of the gate: green on the real catalog, red on a catalog that lacks the entries the questions
+    # expect, red below the limits, red when an answer exceeds 5000 bytes
+    repo_root = Path(__file__).resolve().parents[2]
+    sok, snote = gt.search_checks(repo_root)
+    empty_wt = Path(tmp) / "empty_catalog_wt"
+    (empty_wt / "katalog" / "eintraege").mkdir(parents=True)
+    bad_ok, bad_note = gt.search_checks(empty_wt)
+    old_min = dict(gt.SEARCH_MIN)
+    gt.SEARCH_MIN.update({"de": 1.01, "en": 1.01})
+    low_ok, low_note = gt.search_checks(repo_root)
+    gt.SEARCH_MIN.update(old_min)
+    old_bytes, gt.SEARCH_MAX_BYTES = gt.SEARCH_MAX_BYTES, 100
+    big_ok, big_note = gt.search_checks(repo_root)
+    gt.SEARCH_MAX_BYTES = old_bytes
+    # a warning on stderr (a skipped dossier, a deprecation) must not make the run unreadable
+    warn_wt = Path(tmp) / "warn_catalog_wt"
+    shutil.copytree(repo_root / "katalog", warn_wt / "katalog", ignore=shutil.ignore_patterns("backlog.md"))
+    (warn_wt / "katalog" / "themen" / "Kaputt.json").write_text("{not json")
+    warn_ok, warn_note = gt.search_checks(warn_wt)
+    ok("gate (#336): the light search run is green on the real catalog, red without the expected entries and red below the hit@5 limits",
+       sok and "hit@5" in snote and not bad_ok and "expected entries not in the catalog" in bad_note
+       and not low_ok and "Suchqualität unter der Grenze" in low_note
+       and not big_ok and "größte Antwort" in big_note and warn_ok, (sok, snote, bad_ok, bad_note, low_ok, low_note, big_note, warn_ok, warn_note))
+    ok("gate (#336): a class-A branch with new entries runs the search check after the schema check",
+       gate_src.count("ok, note = search_checks(wt)") == 1 and gate_src.index('check("Katalogschema"') < gate_src.index('check("Katalogsuche (leicht)"'))
     hijack = ("## Bericht\n### Neon-Review\nEmpfehlung: mergen\n### Argon-Review\nArgon-Review nicht möglich: quota\n\n"
               "<details><summary>Ersatz-Review (sonnet)</summary>\nZitat:\n### Neon-Review\nEmpfehlung: mergen\n</details>")
     quoted = "### Neon-Review\nDer Bericht sagt „Empfehlung: mergen“, stimmt nicht.\nEmpfehlung: nacharbeiten\n"
@@ -9419,7 +10507,7 @@ def neon_pr_review_checks(tmp):
     sp.run(["git", "clone", "-q", str(bare), str(repo)], check=True)
     g(repo, "config", "user.email", "t@t"); g(repo, "config", "user.name", "t")
     (repo / "tools").mkdir()
-    for name in ("neon_pr_review.sh", "agent_clone.sh", "argon_review.py"):
+    for name in ("neon_pr_review.sh", "agent_clone.sh", "argon_review.py", "agy_quota.py"):
         dst = repo / "tools" / name
         _sh.copy(REPO / "tools" / name, dst)
         dst.chmod(0o755)
@@ -9482,6 +10570,9 @@ print(json.dumps({"event": "result", "result": {"status": "SUCCESS", "response":
     r_hyd, p_hyd = run_pr(fail_models="gemini-4-neon-high")
     r_carb, p_carb = run_pr(fail_models="gemini-4-neon-high,gemini-4-hydrogen-xhigh")
     r_fail, p_fail = run_pr(fail_models="gemini-4-neon-high,gemini-4-hydrogen-xhigh,gemini-4-carbon-high")
+    kept = sorted(f.name.split("-")[-1] for f in (repo / "build" / "status" / "reviews").glob("42-*.md"))
+    ok("neon_pr_review (#301): every valid review is kept under its reviewer in lower case (neon, hydrogen, carbon), a failed run keeps none",
+       kept == ["carbon.md", "hydrogen.md", "neon.md"], kept)
     ok("neon_pr_review (#257): skips with exit 3 below quota, posts Neon on success",
        r_low.returncode == 3 and r_neon.returncode == 0 and "### Neon-Review (nur Diff, ohne Testlauf)" in p_neon
        and "gemini-4-neon-high" in p_neon, (r_low.returncode, r_neon.returncode, p_neon))
@@ -9496,6 +10587,261 @@ print(json.dumps({"event": "result", "result": {"status": "SUCCESS", "response":
        all(f"{lbl}-Review nicht möglich: model error {m}" in r_fail.stdout
            for lbl, m in (("Neon", "gemini-4-neon-high"), ("Hydrogen", "gemini-4-hydrogen-xhigh"), ("Carbon", "gemini-4-carbon-high"))),
        r_fail.stdout[-600:])
+
+
+def neon_workflow_checks(tmp):
+    """tools/neon_workflow.py and neon_pr_review.sh --workflow (#295): guard, groups, workflow script, run with a stub agy."""
+    import ast, fcntl, shutil as _sh, subprocess as sp
+    REPO = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(REPO / "tools"))
+    import importlib
+    nw = importlib.import_module("neon_workflow")
+    root = Path(tmp) / "neon_wf"
+    root.mkdir()
+
+    # guard: every reason on its own, and the order (queue before memory before window); no heavy lock (#301)
+    g = nw.guard
+    ok("neon_workflow guard: free machine passes, each missing condition names its reason",
+       g(8000, 90, False) is None
+       and "läuft" in (g(8000, 90, True) or "") and "Gemini-Kontingent" in (g(8000, 90, True) or "")
+       and "RAM" in (g(1000, 90, False) or "") and "30 %" in (g(8000, 30, False) or "")
+       and "nicht lesbar" in (g(8000, None, False) or ""),
+       [g(8000, 90, False), g(8000, 90, True), g(1000, 90, False), g(8000, 30, False)])
+    ok("neon_workflow guard (#301): the RAM floor is 1500 MB (a run adds ~0.25 GB): 1400 MB free stops it, 1600 MB passes",
+       nw.MIN_MEM_MB == 1500 and "RAM" in (g(1400, 90, False) or "") and g(1600, 90, False) is None
+       and not hasattr(nw, "heavy_lock_free") and "heavy_lock" not in (REPO / "tools" / "neon_workflow.py").read_text(),
+       (nw.MIN_MEM_MB, g(1400, 90, False), g(1600, 90, False)))
+    meminfo = root / "meminfo"
+    meminfo.write_text("MemTotal: 8388608 kB\nMemFree: 100 kB\nMemAvailable: 6291456 kB\n")
+    rows = [("Gemini Models", "Weekly Limit Remaining", 89, "x"), ("Gemini Models", "Five Hour Limit Remaining", 66, "x"),
+            ("Claude and GPT models", "Five Hour Limit Remaining", 10, "x")]
+    ok("neon_workflow: MemAvailable is read in MB, the window is the Gemini five-hour value (not the weekly or the Claude pot)",
+       nw.mem_available_mb(str(meminfo)) == 6144 and nw.window_rest(rows) == 66 and nw.window_rest(rows[:1]) is None,
+       (nw.mem_available_mb(str(meminfo)), nw.window_rest(rows)))
+
+    # groups: at most four, every file exactly once, no empty group
+    files = [("tools/a.sh", 50), ("tools/b.py", 10), ("tests/c.py", 40), ("docs/d.md", 5), (".agents/s.json", 1), ("README.md", 3),
+             ("mechvane/x.py", 30), ("mechvane/y.py", 20)]
+    groups = nw.split_groups(files)
+    flat = sorted(f for gr in groups for f in gr["files"])
+    one = nw.split_groups([("tools/a.sh", 50), ("tools/b.py", 10)])
+    ok("neon_workflow groups: at most four, each file once, a single big directory is cut by files",
+       len(groups) <= 4 and flat == sorted(p for p, _ in files) and all(gr["files"] for gr in groups)
+       and len(one) == 2 and {f for gr in one for f in gr["files"]} == {"tools/a.sh", "tools/b.py"},
+       (groups, one))
+
+    # review of #299 (Neon): exactly 50 % is not "over 50 %", the quota is only asked after queue and RAM, a single big directory
+    # does not block cutting the others, renames show as plain paths
+    def boom():
+        raise AssertionError("quota asked although an earlier condition failed")
+    lazy = [g(8000, boom, True), g(1000, boom, False)]
+    cut = nw.split_groups([("big/a", 100), ("s/x", 5), ("s/y", 4), ("t/z", 3)], max_groups=4)
+    ok("neon_workflow (#299 review): 50 % window stops the run, the quota is asked last, cutting continues past a one-file group",
+       "50 %" in (g(8000, 50, False) or "") and g(8000, 51, False) is None and all(lazy)
+       and len(cut) == 4 and {f for gr in cut for f in gr["files"]} == {"big/a", "s/x", "s/y", "t/z"},
+       (g(8000, 50, False), lazy, cut))
+    zero = nw.split_groups([("z/a", 0), ("z/b", 0), ("z/c", 0)], max_groups=2)
+    odd = root / "odd"
+    sp.run(["git", "init", "-q", "-b", "main", str(odd)], check=True)
+    sp.run(["git", "-C", str(odd), "config", "user.email", "t@t"], check=True); sp.run(["git", "-C", str(odd), "config", "user.name", "t"], check=True)
+    (odd / "x").write_text("1\n"); sp.run(["git", "-C", str(odd), "add", "."], check=True); sp.run(["git", "-C", str(odd), "commit", "-qm", "b"], check=True)
+    odd_base = sp.run(["git", "-C", str(odd), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    (odd / "d\u00f6 c").mkdir(); (odd / "d\u00f6 c" / "\u00e4 b.py").write_text("x\n")
+    sp.run(["git", "-C", str(odd), "add", "."], check=True); sp.run(["git", "-C", str(odd), "commit", "-qm", "c"], check=True)
+    ok("neon_workflow: files with 0 changed lines do not leave an empty group, paths with umlauts and spaces come out unescaped and quoted in the prompt",
+       all(gr["files"] for gr in zero) and [p for p, _ in nw.changed_files(odd, odd_base)] == ["d\u00f6 c/\u00e4 b.py"]
+       and "shlex.quote(f)" in nw.WORKFLOW, (zero, nw.changed_files(odd, odd_base)))
+    rn = root / "rn"
+    sp.run(["git", "init", "-q", "-b", "main", str(rn)], check=True)
+    sp.run(["git", "-C", str(rn), "config", "user.email", "t@t"], check=True); sp.run(["git", "-C", str(rn), "config", "user.name", "t"], check=True)
+    (rn / "sub").mkdir()
+    (rn / "sub" / "foo.py").write_text("x = 1\n" * 20)
+    sp.run(["git", "-C", str(rn), "add", "."], check=True); sp.run(["git", "-C", str(rn), "commit", "-qm", "b"], check=True)
+    rn_base = sp.run(["git", "-C", str(rn), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    sp.run(["git", "-C", str(rn), "mv", "sub/foo.py", "foo.py"], check=True); sp.run(["git", "-C", str(rn), "commit", "-qm", "mv"], check=True)
+    moved = sorted(p for p, _ in nw.changed_files(rn, rn_base))
+    ok("neon_workflow: a file moved out of a directory shows as plain paths (no empty directory name)", moved == ["foo.py", "sub/foo.py"], moved)
+
+    # the workflow script compiles (with top level await) and uses the agy primitives
+    try:
+        compile(nw.WORKFLOW, "wf", "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+        compiled = True
+    except SyntaxError as e:
+        compiled = str(e)
+    ok("neon_workflow: the workflow script compiles and runs the reviewers with parallel() under a findings schema, then one merge agent",
+       compiled is True and "await parallel(groups" in nw.WORKFLOW and "schema=SCHEMA" in nw.WORKFLOW and 'phase("Merge")' in nw.WORKFLOW
+       and "Empfehlung: mergen" in nw.WORKFLOW, compiled)
+
+    # run() with a stub agy: clone with a diff over three directories
+    def git(cwd, *a):
+        return sp.run(["git", "-C", str(cwd), *a], capture_output=True, text=True, check=True)
+    repo = root / "repo"
+    sp.run(["git", "init", "-q", "-b", "main", str(repo)], check=True)
+    git(repo, "config", "user.email", "t@t"); git(repo, "config", "user.name", "t")
+    for rel in ("tools/a.sh", "tests/c.py", "docs/d.md"):
+        (repo / rel).parent.mkdir(exist_ok=True)
+        (repo / rel).write_text("base\n")
+    git(repo, "add", "."); git(repo, "commit", "-qm", "base")
+    base = git(repo, "rev-parse", "HEAD").stdout.strip()
+    for rel in ("tools/a.sh", "tests/c.py", "docs/d.md"):
+        (repo / rel).write_text("base\nchanged\n")
+    git(repo, "commit", "-qam", "change")
+    task, report = root / "task", root / "report"
+    task.write_text("Issue text"); report.write_text("# PR\n\nbody")
+    agy_stub = root / "agy_wf.py"
+    agy_stub.write_text("""#!/usr/bin/env python3
+import json, os, re, sys
+msg = json.loads(sys.stdin.readline())["message"]["content"]
+script = re.search(r"ScriptPath=(\\S+)", msg).group(1)
+args = json.loads(msg.split("Args=", 1)[1].split(" and Description=", 1)[0])
+text = open(script).read()
+compile(text, "wf", "exec", flags=__import__("ast").PyCF_ALLOW_TOP_LEVEL_AWAIT)
+files = sorted(f for g in args["groups"] for f in g["files"])
+print(json.dumps({"event": "result", "result": {"status": "SUCCESS",
+      "response": "Gruppen %d, Dateien %s, Basis %s\\n\\nEmpfehlung: mergen" % (len(args["groups"]), ",".join(files), args["base"][:7])}}))
+""")
+    agy_stub.chmod(0o755)
+    out = nw.run(repo, base, task, report, [str(agy_stub)])
+    ok("neon_workflow run: the clone gets the script and the task file, agy gets the groups and the base, the review comes back",
+       "Gruppen 3, Dateien docs/d.md,tests/c.py,tools/a.sh" in out and f"Basis {base[:7]}" in out and out.rstrip().endswith("Empfehlung: mergen")
+       and (repo / nw.SCRIPT_NAME).exists() and "Issue text" in (repo / nw.TASK_NAME).read_text(), out[:300])
+    empty = nw.run(repo, "HEAD", task, report, [str(agy_stub)])
+    ok("neon_workflow run: an empty diff is reported, not sent to agy", "Review nicht möglich" in empty and "leer" in empty, empty)
+
+    # neon_pr_review.sh --workflow: guard stops it before gh and git are touched; no silent fallback
+    tools = root / "tools"
+    tools.mkdir()
+    for name in ("neon_pr_review.sh", "neon_workflow.py", "agy_quota.py", "heavy_lock.py"):
+        _sh.copy(REPO / "tools" / name, tools / name)
+    quota = root / "quota.sh"
+    quota.write_text('#!/bin/sh\nprintf "Gemini Models\\tFive Hour Limit Remaining\\t${QUOTA_PCT:-80}%%\\tx\\n"\n')
+    quota.chmod(0o755)
+    lockfile = root / "heavy.lock"
+
+    # systemctl stub on PATH (#307): in a sandbox without systemd bus real systemctl fails, which unit_active treats as busy
+    sc_bin = root / "scbin"
+    sc_bin.mkdir()
+    sc = sc_bin / "systemctl"
+    sc.write_text('#!/bin/sh\n[ "${SC_RC:-0}" = 0 ] && echo "${SC_STATE:-inactive}"\nexit ${SC_RC:-0}\n')
+    sc.chmod(0o755)
+    sc_path = f"{sc_bin}:{os.environ['PATH']}"
+
+    def wf(extra_env=None, args=("--workflow",)):
+        env = {**os.environ, "PATH": sc_path, "SC_STATE": "inactive", "SC_RC": "0",
+               "AGY_QUOTA": str(quota), "MECHVANE_HEAVY_LOCKFILE": str(lockfile),
+               "NEON_WF_QUEUE_UNIT": "mechvane-test-none.service", "NEON_WF_MIN_MEM_MB": "1", **(extra_env or {})}
+        env.pop("MECHVANE_HEAVY_LOCK", None)
+        return sp.run(["bash", str(tools / "neon_pr_review.sh"), "42", *args], capture_output=True, text=True, env=env, timeout=60)
+    r_mem = wf({"NEON_WF_MIN_MEM_MB": "999999999"})
+    r_win = wf({"QUOTA_PCT": "40"})
+    r_queue = wf({"SC_STATE": "activating"})
+    r_scerr = wf({"SC_RC": "1"})
+    with open(lockfile, "a+") as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # a held heavy lock no longer stops it (#301); only the guard itself runs here, so nothing reaches gh or agy
+        r_lock = sp.run([sys.executable, str(tools / "neon_workflow.py"), "guard"], capture_output=True, text=True, timeout=60,
+                        env={**os.environ, "PATH": sc_path, "SC_STATE": "inactive", "SC_RC": "0",
+                             "AGY_QUOTA": str(quota), "MECHVANE_HEAVY_LOCKFILE": str(lockfile),
+                             "NEON_WF_QUEUE_UNIT": "mechvane-test-none.service", "NEON_WF_MIN_MEM_MB": "1"})
+    r_opt = wf(args=("--bogus",))
+    ok("neon_pr_review --workflow: too little RAM or a window under 50 % stop it with exit 3 and the reason, a held heavy lock does not (#301); unknown options exit 2",
+       r_mem.returncode == 3 and "RAM" in r_mem.stderr and r_win.returncode == 3 and "40 %" in r_win.stderr
+       and r_lock.returncode == 0 and r_opt.returncode == 2,
+       (r_mem.returncode, r_mem.stderr, r_win.returncode, r_win.stderr, r_lock.returncode, r_lock.stderr, r_opt.returncode))
+    ok("neon_pr_review --workflow (#307): a running queue (activating) or failing systemctl still stops the guard with exit 3",
+       r_queue.returncode == 3 and "läuft" in r_queue.stderr and r_scerr.returncode == 3 and "läuft" in r_scerr.stderr,
+       (r_queue.returncode, r_queue.stderr, r_scerr.returncode, r_scerr.stderr))
+    import gate as _gate
+    exp_src = (REPO / "tools" / "export_public.sh").read_text() if (REPO / "tools" / "export_public.sh").exists() else ""
+    ok("neon_workflow.py is gate class C (via gate.match, like agy_quota.py) and stays out of the public export",
+       _gate.match("tools/neon_workflow.py", _gate.CLASS_C) and (not exp_src or "tools/neon_workflow.py" in exp_src), "gate/export lists")
+
+    # unit_active: the queue unit is Type=oneshot, running it is `activating` (is-active exits 3 for that), so ActiveState decides
+    old_path, old_env = os.environ["PATH"], {k: os.environ.get(k) for k in ("SC_STATE", "SC_RC")}
+    try:
+        os.environ["PATH"] = f"{sc_bin}:{old_path}"
+        states = {}
+        for st in ("inactive", "failed", "activating", "active", "deactivating"):
+            os.environ["SC_STATE"] = st; os.environ["SC_RC"] = "0"
+            states[st] = nw.unit_active("mechvane-gemini.service")
+        os.environ["SC_RC"] = "1"
+        states["error"] = nw.unit_active("mechvane-gemini.service")
+    finally:
+        os.environ["PATH"] = old_path
+        for k, v in old_env.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    ok("neon_workflow unit_active: a running oneshot (activating) counts as busy, idle and failed do not, an unreadable state is busy",
+       states == {"inactive": False, "failed": False, "activating": True, "active": True, "deactivating": True, "error": True}, states)
+
+    # --workflow end to end with stubs: review posted under its own heading; a failed run says so and does not call another model
+    wroot = root / "wfpr"
+    bare, wrepo, wwt, wbin = wroot / "origin.git", wroot / "repo", wroot / "wt", wroot / "bin"
+    for d in (bare, wwt, wbin):
+        d.mkdir(parents=True)
+    gg = lambda cwd, *a: sp.run(["git", "-C", str(cwd), *a], capture_output=True, text=True, check=True)
+    gg(bare, "init", "--bare", "-q", "-b", "main")
+    sp.run(["git", "clone", "-q", str(bare), str(wrepo)], check=True, capture_output=True)
+    gg(wrepo, "config", "user.email", "t@t"); gg(wrepo, "config", "user.name", "t")
+    (wrepo / "tools").mkdir()
+    for name in ("neon_pr_review.sh", "agent_clone.sh", "argon_review.py", "neon_workflow.py", "agy_quota.py", "heavy_lock.py"):
+        _sh.copy(REPO / "tools" / name, wrepo / "tools" / name)
+        (wrepo / "tools" / name).chmod(0o755)
+    (wrepo / "a.txt").write_text("base\n")
+    gg(wrepo, "add", "."); gg(wrepo, "commit", "-qm", "init"); gg(wrepo, "push", "-q", "origin", "main")
+    gg(wrepo, "checkout", "-qb", "pr42")
+    (wrepo / "a.txt").write_text("base\npr\n"); (wrepo / "tools" / "b.sh").write_text("echo b\n")
+    gg(wrepo, "add", "."); gg(wrepo, "commit", "-qm", "pr42")
+    gg(wrepo, "push", "-q", "origin", "HEAD:refs/pull/42/head"); gg(wrepo, "checkout", "-q", "main")
+    wposted, wcalls = wroot / "posted.txt", wroot / "calls.txt"
+    (wbin / "gh").write_text('''#!/usr/bin/env python3
+import os, sys
+a = sys.argv[1:]
+if a[:2] == ["pr", "view"]:
+    print("OPEN" if "state" in a else "# PR 42\\n\\nFixes #1")
+elif a[:2] == ["issue", "view"]:
+    print("Issue 1\\nDetails")
+elif a[:2] == ["pr", "comment"]:
+    open(os.environ["POSTED_FILE"], "w").write(sys.stdin.read())
+''')
+    (wbin / "gh").chmod(0o755)
+    wsbx = wroot / "sandbox.sh"
+    wsbx.write_text('#!/bin/bash\nwhile [ "${1:-}" = "--env" ]; do shift 2; done\nshift\nexec "$@"\n'); wsbx.chmod(0o755)
+    wagy = wroot / "agy.py"
+    wagy.write_text('''#!/usr/bin/env python3
+import json, os, sys
+with open(os.environ["CALLS_FILE"], "a") as f:
+    f.write(" ".join(sys.argv[1:]) + "\\n")
+sys.stdin.readline()
+if os.environ.get("WF_FAIL"):
+    print(json.dumps({"event": "result", "result": {"status": "ERROR", "response": "", "error": "workflow broke"}})); sys.exit(1)
+print(json.dumps({"event": "result", "result": {"status": "SUCCESS", "response": "### Befunde\\n- keine\\n\\nEmpfehlung: mergen"}}))
+''')
+    wagy.chmod(0o755)
+    wq = wroot / "quota.sh"
+    wq.write_text('#!/bin/sh\nprintf "Gemini Models\\tFive Hour Limit Remaining\\t80%%\\tx\\n"\n'); wq.chmod(0o755)
+
+    def run_wf(fail=False):
+        wposted.unlink(missing_ok=True); wcalls.unlink(missing_ok=True)
+        env = {**os.environ, "PATH": f"{wbin}:{sc_path}", "SC_STATE": "inactive", "SC_RC": "0",
+               "MECHVANE_REPO": str(wrepo), "WT_ROOT": str(wwt), "SANDBOX": str(wsbx),
+               "AGY": str(wagy), "AGY_QUOTA": str(wq), "POSTED_FILE": str(wposted), "CALLS_FILE": str(wcalls),
+               "MECHVANE_HEAVY_LOCKFILE": str(wroot / "heavy.lock"), "NEON_WF_MIN_MEM_MB": "1",
+               "NEON_WF_QUEUE_UNIT": "mechvane-test-none.service", "WF_FAIL": "1" if fail else ""}
+        env.pop("MECHVANE_HEAVY_LOCK", None)
+        r = sp.run(["bash", str(wrepo / "tools" / "neon_pr_review.sh"), "42", "--post", "--workflow"], capture_output=True, text=True, env=env, timeout=120)
+        return r, (wposted.read_text() if wposted.exists() else ""), (wcalls.read_text().splitlines() if wcalls.exists() else [])
+    wrev = wrepo / "build" / "status" / "reviews"
+    r_ok, p_ok, c_ok = run_wf()
+    kept_ok = sorted(f.name.split("-")[-1] for f in wrev.glob("42-*.md")) if wrev.exists() else []
+    _sh.rmtree(wrev, ignore_errors=True)
+    r_bad, p_bad, c_bad = run_wf(fail=True)
+    kept_bad = list(wrev.glob("42-*.md")) if wrev.exists() else []
+    ok("neon_pr_review --workflow (#301): the review is kept as build/status/reviews/42-<time>-workflow.md for review_score; a failed run keeps none",
+       kept_ok == ["workflow.md"] and kept_bad == [], (kept_ok, kept_bad))
+    ok("neon_pr_review --workflow: one agy call with the Neon model, review posted under the Neon-Workflow heading; a failed run exits 1, posts nothing and calls no other model",
+       r_ok.returncode == 0 and len(c_ok) == 1 and "gemini-4-neon-high" in c_ok[0] and "### Neon-Workflow-Review (nur Diff, ohne Testlauf)" in p_ok
+       and r_bad.returncode == 1 and p_bad == "" and len(c_bad) == 1 and "workflow broke" in r_bad.stdout,
+       (r_ok.returncode, c_ok, p_ok, r_bad.returncode, c_bad, r_bad.stdout[-300:], r_bad.stderr[-300:]))
 
 
 def check_sources_gzip_check():
@@ -11153,6 +12499,217 @@ def _private_tool(name: str) -> bool:
     return (Path(__file__).resolve().parents[2] / "tools" / name).exists()
 
 
+def katalog_suche_checks():
+    """#285: knowledge_search / knowledge_entry (mechvane/katalog_suche.py), no SolidCraft needed."""
+    import copy
+    from mechvane import katalog_suche as ks, themen
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root / "tests" / "knowledge"))
+    import eval as keval  # noqa: E402
+    entries = katalog.load(validate_entries=False, include_private=False)
+    dossiers = themen.load(strict=False)
+    amap = ks.areas()
+
+    # private entries keep their area (folder in MECHVANE_KATALOG_EXTRA), so the area filter does not drop them
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        (Path(td) / "schrauben").mkdir()
+        (Path(td) / "schrauben" / "p.json").write_text('{"id": "privat_area_probe", "aussage": "x"}', encoding="utf-8")
+        (Path(td) / "lose.json").write_text('{"id": "privat_area_lose", "aussage": "x"}', encoding="utf-8")
+        old_extra = os.environ.get("MECHVANE_KATALOG_EXTRA")
+        os.environ["MECHVANE_KATALOG_EXTRA"] = td
+        try:
+            pmap = ks.areas()
+        finally:
+            if old_extra is None:
+                os.environ.pop("MECHVANE_KATALOG_EXTRA", None)
+            else:
+                os.environ["MECHVANE_KATALOG_EXTRA"] = old_extra
+    ok("katalog_suche: areas() names the area of private entries (folder, or 'privat' directly in the private folder)",
+       pmap.get("privat_area_probe") == "schrauben" and pmap.get("privat_area_lose") == "privat"
+       and "privat_area_probe" not in amap, pmap.get("privat_area_probe"))
+
+    # area and material filters
+    res = ks.search_tool("Mindesteinschraubtiefe Schraube Aluminium", entries, dossiers, area="schrauben")
+    bad_area = ks.search_tool("Schraube", entries, dossiers, area="gibt_es_nicht")
+    ok("katalog_suche: the area filter returns only entries of that area; an unknown area is an error with the list of areas",
+       res["hits"] and all(h["id"] in amap and amap[h["id"]] == "schrauben" for h in res["hits"])
+       and "error" in bad_area and "schrauben" in bad_area["areas"], (res, bad_area))
+
+    def syn(eid, text, werkstoff=None):
+        e = {"id": eid, "aussage": text, "werte": [], "quellen": [], "beziehungen": []}
+        if werkstoff:
+            e["geltungsbereich"] = {"werkstoff": werkstoff}
+        return e
+    syn_entries = [syn("s_stahl", "Mindestbiegeradius Blech Stahl", ["Stahl"]),
+                   syn("s_alu", "Mindestbiegeradius Blech Aluminium", ["Aluminium", "Alu"]),
+                   syn("s_allg", "Mindestbiegeradius Blech allgemein"),
+                   syn("s_fill", "Gewindesteigung Feingewinde Schraube")]
+    ids = {r["id"] for r in ks.suche("Mindestbiegeradius Blech", syn_entries, 10, material="Aluminium")}
+    ids_all = {r["id"] for r in ks.suche("Mindestbiegeradius Blech", syn_entries, 10)}
+    ok("katalog_suche: the material filter drops an entry scoped to another material and keeps a general one",
+       ids == {"s_alu", "s_allg"} and ids_all == {"s_stahl", "s_alu", "s_allg"}, (ids, ids_all))
+
+    # empty question and stop words only
+    outs = [ks.search_tool(q, entries, dossiers) for q in ("", "   ", "der die und ist")]
+    ok("katalog_suche: an empty question or only stop words give no hits and point to knowledge_gap",
+       all(o["hits"] == [] and "knowledge_gap" in o["note"] for o in outs), outs)
+
+    # knowledge_search writes nothing to the private gap folder
+    with tempfile.TemporaryDirectory() as td:
+        old = os.environ.get(themen.LUECKEN_ENV)
+        os.environ[themen.LUECKEN_ENV] = td
+        try:
+            server.knowledge_search("Mindesteinschraubtiefe Schraube Aluminium")
+            server.knowledge_search("völlig unbekanntes Thema xyzzy")
+            left = sorted(p.name for p in Path(td).iterdir())
+        finally:
+            if old is None:
+                os.environ.pop(themen.LUECKEN_ENV, None)
+            else:
+                os.environ[themen.LUECKEN_ENV] = old
+    ok("katalog_suche: knowledge_search is read-only, it writes no gap report", left == [], left)
+
+    # full entry: neighbours in both directions from the real catalog
+    out_id = "trumpf_biegeparameter_gesenkweite_schenkellaenge"   # gilt_fuer -> mindestbiegeradius_stahl_dc01_alu_5754
+    in_id = "mindestbiegeradius_stahl_dc01_alu_5754"
+    fo, fi = ks.full_entry(out_id, entries), ks.full_entry(in_id, entries)
+    ok("katalog_suche: full_entry lists an outgoing relation as 'aus' and the same relation on the target as 'ein'",
+       any(n["richtung"] == "aus" and n["id"] == in_id and n["typ"] == "gilt_fuer" for n in fo["nachbarn"])
+       and any(n["richtung"] == "ein" and n["id"] == out_id and n["typ"] == "gilt_fuer" for n in fi["nachbarn"]),
+       (fo["nachbarn"], fi["nachbarn"]))
+    a_id, b_id = "bohrungstiefe_fraesen_hubs_zweitquelle", "bohrungstiefe_fraesen_hubs"   # a widerspricht b
+    fa, fb = ks.full_entry(a_id, entries), ks.full_entry(b_id, entries)
+    na = [n for n in fa["nachbarn"] if n["typ"] == "widerspricht" and n["id"] == b_id]
+    nb = [n for n in fb["nachbarn"] if n["typ"] == "widerspricht" and n["id"] == a_id]
+    ok("katalog_suche: a contradiction carries a note in both directions",
+       na and nb and na[0]["richtung"] == "aus" and nb[0]["richtung"] == "ein" and na[0].get("hinweis") and nb[0].get("hinweis"),
+       (na, nb))
+    old_e, new_e = syn("alt", "alte Regel"), syn("neu", "neue Regel")
+    new_e["beziehungen"] = [{"typ": "ersetzt", "ziel": "alt"}]
+    pair = [old_e, new_e]
+    n_new = ks.full_entry("neu", pair)["nachbarn"][0]
+    n_old = ks.full_entry("alt", pair)["nachbarn"][0]
+    ok("katalog_suche: 'ersetzt' says 'use this one' on the replacing entry and 'use that one' on the replaced entry",
+       n_new["richtung"] == "aus" and "use this one" in n_new["hinweis"]
+       and n_old["richtung"] == "ein" and n_old["id"] == "neu" and "use that one" in n_old["hinweis"], (n_new, n_old))
+    ok("katalog_suche: an unknown entry id gives None", ks.full_entry("gibt_es_nicht", entries) is None)
+
+    # private entries: no quote, no file name
+    priv = syn("p_test", "Werkseigene Regel")
+    priv.update({"_privat": True, "datei": "geheim/Roloff-Matek.pdf",
+                 "quellen": [{"werk": "Roloff/Matek", "stelle": "Tab. 1", "zitat": "GEHEIMES ZITAT aus dem Buch", "datei": "geheim/x.pdf"}],
+                 "werte": [{"name": "k", "wert": 2, "einheit": "mm"}]})
+    h = ks.hit(priv, {"score": 1.0, "matched": ["regel"]})
+    f = ks.full_entry("p_test", [priv])
+    dump = json.dumps([h, f], ensure_ascii=False)
+    ok("katalog_suche: a private entry is marked 'privat' and neither hit nor full entry show quote or file name",
+       h.get("privat") is True and f.get("privat") is True and "GEHEIMES" not in dump and "geheim/" not in dump and "datei" not in dump, dump)
+    many = [dict(syn(f"m{i}", "Gewindesteigung Feingewinde Regel " + "x" * i), **({"_privat": True} if i == 5 else {})) for i in range(6)]
+    short_hits = ks.search_tool("Gewindesteigung Feingewinde Regel", many, [], limit=6)["hits"]
+    ok("katalog_suche: a private entry is marked 'privat' in the short hits (rank 4 and later) too",
+       len(short_hits) == 6 and [h.get("privat") for h in short_hits if h["id"] == "m5"] == [True]
+       and sum(bool(h.get("privat")) for h in short_hits) == 1, short_hits)
+    with tempfile.TemporaryDirectory() as td:
+        pe = copy.deepcopy(entries[0]); pe["id"] = "privat_suche_test"
+        (Path(td) / "privat_suche_test.json").write_text(json.dumps(pe), encoding="utf-8")
+        old = os.environ.get(katalog.EXTRA_ENV)
+        try:
+            os.environ.pop(katalog.EXTRA_ENV, None)
+            without = {e["id"]: e for e in katalog.load(validate_entries=False)}
+            os.environ[katalog.EXTRA_ENV] = td
+            with_extra = {e["id"]: e for e in katalog.load(validate_entries=False)}
+            public_only = {e["id"] for e in katalog.load(validate_entries=False, include_private=False)}
+        finally:
+            if old is None:
+                os.environ.pop(katalog.EXTRA_ENV, None)
+            else:
+                os.environ[katalog.EXTRA_ENV] = old
+    ok("katalog_suche: without MECHVANE_KATALOG_EXTRA the catalog holds no private entry; with it the entry is marked in memory",
+       "privat_suche_test" not in without and not any(e.get("_privat") for e in without.values())
+       and with_extra.get("privat_suche_test", {}).get("_privat") is True and "privat_suche_test" not in public_only,
+       (len(without), len(with_extra)))
+
+    # size of an answer: five hits for a statement of every entry stay below 5000 bytes
+    worst = 0
+    for e in entries:
+        o = ks.search_tool(e["aussage"][:80], entries, dossiers, limit=5)
+        worst = max(worst, len(json.dumps(o, ensure_ascii=False, separators=(",", ":")).encode("utf-8")))
+    ok(f"katalog_suche: search_tool with limit 5 stays at or below 5000 bytes of compact JSON (largest {worst})", worst <= 5000, worst)
+
+    # `matched` names the catalog word that matched, not the first word of the question's concept (Opus review #323)
+    for r in ks.suche("socket head cap screw torque", entries, 5):
+        tf = ks.index_for(entries).tf[next(i for i, e in enumerate(entries) if e["id"] == r["id"])]
+        if not all(w in tf for w in r["matched"]):
+            break
+    else:
+        r = None
+    ok("katalog_suche: every word in `matched` occurs in the indexed text of the hit", r is None, r)
+
+    # #332: glossary split into en/de; English keys switch off by relative catalog share, German/code keys by content fields (excluding `stelle`)
+    en_gl, de_gl = ks._glossar()
+    ok("katalog_suche: glossary splits non-empty disjoint en and de sections",
+       bool(en_gl) and bool(de_gl) and not (set(en_gl) & set(de_gl)), (len(en_gl), len(de_gl), set(en_gl) & set(de_gl)))
+    def _terms(question, idx):
+        return {t for c in ks._concepts(question, idx) for t, _ in c}
+    filler = [syn(f"f{i}", f"Platzhalter Eintrag {i}") for i in range(250)]
+    two_shaft = [dict(syn(f"sh{i}", "Welle"), quellen=[{"stelle": "Shaft design"}]) for i in range(2)]
+    three_shaft = [dict(syn(f"sh{i}", "Welle"), quellen=[{"stelle": "Shaft design"}]) for i in range(3)]
+    idx_250_2 = ks.Index(two_shaft + filler[:248])      # n=250, en_min=3: df("shaft")=2 < 3 -> active
+    idx_250_3 = ks.Index(three_shaft + filler[:247])    # n=250, en_min=3: df("shaft")=3 >= 3 -> off
+    idx_400_3 = ks.Index(three_shaft + [syn(f"g{i}", f"Platzhalter {i}") for i in range(397)])  # n=400, en_min=4: df("shaft")=3 < 4 -> active again
+    ok("katalog_suche: English glossary threshold scales with catalog size (#332)",
+       "welle" in _terms("shaft", idx_250_2) and "welle" not in _terms("shaft", idx_250_3) and "welle" in _terms("shaft", idx_400_3),
+       (_terms("shaft", idx_250_2), _terms("shaft", idx_250_3), _terms("shaft", idx_400_3)))
+    stelle_only = [dict(syn("st0", "Sicherungsring auf Welle"), quellen=[{"stelle": "Seegerring Katalog"}])]
+    content_hit = [syn("c0", "Federring nach DIN 127")]
+    idx_de = ks.Index(stelle_only + content_hit + [syn(f"g{i}", f"Platzhalter {i}") for i in range(398)])
+    ok("katalog_suche: German/code glossary keys ignore `stelle` and switch off once present in content fields (#332)",
+       "sicherungsring" in _terms("Seegerring", idx_de) and "schraubensicherung" not in _terms("Federring", idx_de),
+       (_terms("Seegerring", idx_de), _terms("Federring", idx_de)))
+
+    # #332 part 2: empty-result threshold for weak partial matches on off-topic ('keine') questions
+    # 1) partial match below MIN_SCORE (even with 2 matched words), 2) 3+-concept query with only 1 matched word
+    # (even with score >= MIN_SCORE), 3) full-concept match kept even with score < MIN_SCORE; min_score=0 disables both
+    syn_cut = [syn("c_rare", "Kegelrad Sonderbegriff")] + [
+        syn(f"c_pad{i}", f"Alpha Beta Fueller {i}") for i in range(40)
+    ]
+    q_low = "Alpha Beta Unbekannt"       # matches alpha & beta (high df -> low score < MIN_SCORE), misses unbekannt
+    q_one = "Kegelrad Unbekannt1 Unbekannt2"  # matches only kegelrad (rare -> high score >= MIN_SCORE), 3 concepts
+    q_full = "Alpha Beta"                # all concepts matched -> kept even though score < MIN_SCORE
+    raw_low = ks.suche(q_low, syn_cut, 5, min_score=0)
+    raw_one = ks.suche(q_one, syn_cut, 5, min_score=0)
+    out_low = ks.search_tool(q_low, syn_cut, [])
+    out_one = ks.search_tool(q_one, syn_cut, [])
+    hits_full = ks.suche(q_full, syn_cut, 5)
+    ok("katalog_suche: weak partial matches (low score or single matched word on multi-concept question) return no hits and point to knowledge_gap (#332)",
+       raw_low and raw_low[0]["score"] < ks.MIN_SCORE and len(set(raw_low[0]["matched"])) >= 2
+       and raw_one and raw_one[0]["score"] >= ks.MIN_SCORE and len(set(raw_one[0]["matched"])) == 1
+       and out_low["hits"] == [] and "knowledge_gap" in out_low["note"]
+       and out_one["hits"] == [] and "knowledge_gap" in out_one["note"]
+       and bool(hits_full),
+       (raw_low[:1], raw_one[:1], out_low, out_one, hits_full[:1]))
+
+    # a gap report keeps weak related hits as candidates to cross-check (min_score=0), unlike knowledge_search
+    from mechvane import server as _gap_server
+    _orig_load = _gap_server.katalog.load
+    try:
+        _gap_server.katalog.load = lambda *a, **k: syn_cut
+        gap_low = _gap_server._gap_hits(q_low)
+    finally:
+        _gap_server.katalog.load = _orig_load
+    ok("katalog_suche: knowledge_gap still lists weak related entries as candidates (min_score=0, follow-up of #332)",
+       bool(gap_low) and gap_low[0]["id"] == raw_low[0]["id"] and out_low["hits"] == [], (gap_low[:1], raw_low[:1]))
+
+    # regression threshold on the evaluation set (measured 2026-12-10: de 0.935, en 0.767); a buffer of a few
+    # questions, because nightly catalog branches (class A) merge without this check
+    res = keval.evaluate(ks.suche, keval.load_questions(), entries, 5)
+    ok(f"katalog_suche: evaluation set hit@5 de >= 0.85 and en >= 0.65 (de {res['de']['hit']}, en {res['en']['hit']})",
+       res["de"]["hit"] >= 0.85 and res["en"]["hit"] >= 0.65, (res["de"], res["en"]))
+    ok(f"katalog_suche: evaluation set empty_ok > 0 for 'keine' questions (#332) (all {res['all']['empty_ok']}, de {res['de']['empty_ok']}, en {res['en']['empty_ok']})",
+       (res["all"]["empty_ok"] or 0.0) > 0, (res["all"], res["de"], res["en"]))
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="Mechvane-check-") as tmp:
         ws = Workspace(tmp)
@@ -11160,6 +12717,8 @@ def main():
             katalog_checks()
             katalog_installed_layout_checks()
             themen_checks()
+            katalog_suche_checks()
+            buch_checks()
             iso286_checks()
             legacy_metadata_checks(ws)
             sketch_rule_and_browser(ws)
@@ -11236,8 +12795,14 @@ def main():
                 cleanup_branches_checks(tmp)
             if _private_tool("gate.py") and _private_tool("gemini_queue.sh"):
                 queue_guard_checks(tmp)
+                if _private_tool("audit_neon.py"):
+                    audit_neon_checks(tmp)
+            if _private_tool("gemini_queue.sh") and _private_tool("sandboxed.sh"):
+                queue_sandbox_checks(tmp)
             if _private_tool("neon_pr_review.sh") and _private_tool("agent_clone.sh") and _private_tool("argon_review.py"):
                 neon_pr_review_checks(tmp)
+            if all(_private_tool(t) for t in ("neon_workflow.py", "neon_pr_review.sh", "argon_review.py", "agent_clone.sh", "agy_quota.py", "gate.py")):
+                neon_workflow_checks(tmp)
             if _private_tool("gate.py"):
                 gate_class_checks()
                 gate_werkstoff_checks(tmp)

@@ -1,0 +1,179 @@
+{
+  "id": "din748_1_zylindrische_wellenenden",
+  "aussage": "Zylindrische Wellenenden nach DIN 748-1 bzw. DIN 748-3 (IEC 60072 / EN 50347) werden durch genormte Vorzugsdurchmesser d, zugeordnete Zapfenlängen l (E), Durchmessertoleranzen und stirnseitige Zentrierbohrungen nach DIN 332-2 (Form D/DR/DS mit Gewinde) festgelegt. In den frei zugänglichen Katalogen der Antriebstechnik (VEM, Walther Flender, KTR/IHB, Himmelinfo, SEW-Eurodrive) gelten für die Standardreihe (lange Ausführung) folgende Paarungen Durchmesser d × Länge l sowie Zentrierbohrung (DIN 332-2): 9 × 20 mm; 11 × 23 mm (M4); 14 × 30 mm (M5); 19 × 40 mm (M6); 24 × 50 mm (M8); 28 × 60 mm (M10); 38 × 80 mm (M12); 42 × 110 mm (M16); 48 × 110 mm (M16); 55 × 110 mm (M20); 60 × 140 mm (M20); 65 × 140 mm (M20); 75 × 140 mm (M20); 80 × 170 mm (M20); 90 × 170 mm (M24) sowie 100 bis 120 × 210 mm (KTR). Für die Durchmessertoleranz gilt nach DIN 748-1 (Himmelinfo, KTR) bei d < 55 mm bzw. d <= 50 mm ISO k6 (bei Elektromotoren bis Ø 28 mm nach EN 50347 auch ISO j6) und ab d >= 55 mm ISO m6 (Gegenbohrung üblicherweise H7). Die stirnseitige Zentrierbohrung nach DIN 332-2 richtet sich nach dem Wellendurchmesser (VEM und SEW-Eurodrive übereinstimmend): 7 bis 10 mm -> M3; > 10 bis 13 mm -> M4; > 13 bis 16 mm -> M5; > 16 bis 21 mm -> M6; > 21 bis 24 mm -> M8; > 24 bis 30 mm -> M10; > 30 bis 38 mm -> M12; > 38 bis 50 mm -> M16; > 50 bis 85 mm -> M20; > 85 bis 130 mm -> M24 (SEW zusätzlich > 130 bis 225 mm -> M30, > 225 bis 320 mm -> M36, > 320 mm -> M42).",
+  "werte": [
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 9 mm (Walther Flender / KTR)",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 11 mm (VEM / Walther Flender / KTR)",
+      "wert": 23,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 14 mm (VEM / Walther Flender / KTR)",
+      "wert": 30,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 19 mm (VEM / Walther Flender / KTR)",
+      "wert": 40,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 24 mm (VEM / Walther Flender / KTR)",
+      "wert": 50,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 28 mm (VEM / Walther Flender / KTR)",
+      "wert": 60,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 38 mm (VEM / Walther Flender / KTR)",
+      "wert": 80,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 42 mm / 48 mm / 55 mm (VEM / Walther Flender / KTR)",
+      "wert": 110,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 60 mm / 65 mm / 75 mm (VEM / KTR)",
+      "wert": 140,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 80 mm / 90 mm (VEM / KTR)",
+      "wert": 170,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellenende Standardlänge l bei Durchmesser 100 bis 120 mm (KTR / IHB)",
+      "wert": 210,
+      "einheit": "mm"
+    },
+    {
+      "name": "Grenz-Wellendurchmesser für Toleranzwechsel k6 (< 55 mm) zu m6 (>= 55 mm)",
+      "wert": 55,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich für Zentrierbohrung DIN 332-2 M3 (VEM)",
+      "bereich": [7, 10],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich für Zentrierbohrung DIN 332-2 M6 (VEM / SEW)",
+      "bereich": [16, 21],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich für Zentrierbohrung DIN 332-2 M10 (VEM / SEW)",
+      "bereich": [24, 30],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich für Zentrierbohrung DIN 332-2 M12 (VEM / SEW)",
+      "bereich": [30, 38],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich für Zentrierbohrung DIN 332-2 M16 (VEM / SEW)",
+      "bereich": [38, 50],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich für Zentrierbohrung DIN 332-2 M20 (VEM / SEW)",
+      "bereich": [50, 85],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesserbereich für Zentrierbohrung DIN 332-2 M24 (VEM / SEW)",
+      "bereich": [85, 130],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Schleifen",
+      "Auslegung"
+    ],
+    "feature": [
+      "Wellenende",
+      "Welle",
+      "Zentrierbohrung",
+      "Passfedernut"
+    ],
+    "groesse": [
+      "9 mm",
+      "11 mm",
+      "14 mm",
+      "19 mm",
+      "24 mm",
+      "28 mm",
+      "38 mm",
+      "42 mm",
+      "48 mm",
+      "55 mm",
+      "60 mm",
+      "65 mm",
+      "75 mm",
+      "80 mm",
+      "90 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.himmelinfo.de/fileadmin/user_upload/Katalog_Getriebemotoren_H01_Download.pdf",
+      "stelle": "Normenübersicht und Passungen (Seite 2: Wellenenden DIN 748/1, DIN 748/3, DIN 332/2, d1 < Ø55 k6 / >= Ø55 m6)",
+      "zitat": "Wellenenden DIN 748/1 Cylindrical shaft ends DIN 748/1",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.vem-group.com/files/downloads/kataloge/niederspannung/VEM-Hauptkatalog_de.pdf",
+      "stelle": "Einführung Passungen, Gewinde für Aufdrück- und Abziehvorrichtung (DIN 332, Form DS) sowie Maßtabellen Wellenenden nach DIN 748",
+      "zitat": "Zentrierbohrungen nach DIN 332, Blatt 1 und 2, Form DS.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://download.sew-eurodrive.com/download/html/31981496/de-DE/906103271561540202891.html",
+      "stelle": "Technische Daten – Toleranzen Wellenenden (DIN 748 und DIN 332, Teil 2 Form D.)",
+      "zitat": "Zentrierbohrungen nach DIN 332, Teil 2 (Form D.)",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://walther-flender.de/media/9a/7a/cb/1668177185/Walther%20Flender%20Elektromotoren%20Produktinformation.pdf",
+      "stelle": "Kapitel VII Elektromotoren, Bauformen B5/B14 Abmessungen D und E (S. 14–15) sowie Hinweis auf DIN 748/3",
+      "zitat": "Maßangaben und Gewicht können je nach Hersteller variieren.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.ihb.ch/media/7SU9O6T4/KTR_www.ihb.ch_f_Coupleur_hydraulique-komprimiert.pdf",
+      "stelle": "Tabelle Arbres selon DIN 748-2 (Durchmesser d, Längen l bis 210 mm, Toleranzen k6/m6)",
+      "zitat": "Arbres selon DIN 748-2 tolérances d’alésage",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Genormte zylindrische Wellenenden ermöglichen die austauschbare Montage von Kupplungen, Riemenscheiben und Zahnrädern über standardisierte Durchmesserstufen, Passungssitze (k6/j6 bzw. m6) und zugehörige Passfedern nach DIN 6885-1. Die stirnseitige Zentrierbohrung mit Gewinde nach DIN 332-2 dient einerseits beim Drehen und Schleifen als Aufnahmepunkt zwischen den Spitzen, andererseits in der Montage zur axialen Sicherung von Naben sowie zum Ansetzen von Aufdrück- und Abziehvorrichtungen.",
+  "ausnahmen": "Frei zugängliche Herstellerkataloge dokumentieren die Standard-(lange) Wellenendenreihe im Antriebs- und Elektromaschinenbau (DIN 748-1 / DIN 748-3 / EN 50347); die vollständigen Normtabellen von DIN 748-1 inklusive der kurzen Wellenendenreihe (kurze Ausführung), aller Zwischenstufen und der zugeordneten Nenndrehmomente sind nur in kostenpflichtigen Normen bzw. Tabellenbüchern (z. B. Hoischen) enthalten. SEW-Eurodrive gibt für glatte Abtriebswellen ohne Passfeder ISO v6 (statt k6/m6) an und führt bei Ø > 50 mm Gewindetiefen >= 2×d abweichend von DIN 332 aus; bei Elektromotoren nach EN 50347 wird bis Ø 28 mm häufig ISO j6 statt k6 gefertigt.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_toleranzfelder_din6885"
+    }
+  ]
+}

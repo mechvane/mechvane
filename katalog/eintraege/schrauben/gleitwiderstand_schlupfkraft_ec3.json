@@ -1,0 +1,132 @@
+{
+  "id": "gleitwiderstand_schlupfkraft_ec3",
+  "aussage": "Bei planmäßig vorgespannten, gleitfesten Schraubenverbindungen im Stahlbau nach Eurocode 3 (EN 1993-1-8, Abschnitt 3.9; ausschließlich Festigkeitsklassen 8.8 und 10.9 nach EN 14399 / EN 1090-2) berechnet sich der Bemessungswert des Gleitwiderstands (Schlupfkraft) je Schraube aus dem Lochbeiwert k_s, der Anzahl der Reibfugen n, der Reibungszahl (Gleitreibbeiwert) μ der Kontaktflächen, der planmäßigen Vorspannkraft F_p,C und dem Teilsicherheitsbeiwert γ_M3: Im Grenzzustand der Tragfähigkeit (Kategorie C) gilt bei reiner Querkraft F_s,Rd = (k_s · n · μ · F_p,C) / γ_M3 und bei gleichzeitiger äußerer Bemessungszugkraft F_t,Ed (einschließlich eventueller Abstützkräfte) vermindert F_s,Rd = (k_s · n · μ · (F_p,C - 0,8 · F_t,Ed)) / γ_M3 mit dem empfohlenen Teilsicherheitsbeiwert γ_M3 = 1,25; im Grenzzustand der Gebrauchstauglichkeit (Kategorie B) gilt analog F_s,Rd,ser = (k_s · n · μ · (F_p,C - 0,8 · F_t,Ed,ser)) / γ_M3,ser mit γ_M3,ser = 1,1. Die planmäßige Vorspannkraft beträgt F_p,C = 0,7 · f_ub · A_s (mit Schraubenzugfestigkeit f_ub und Spannungsquerschnitt A_s). Der Lochformbeiwert k_s beträgt 1,0 für normale runde Löcher, 0,85 für übergroße Löcher oder kurze Langlöcher quer zur Kraftrichtung, 0,76 für kurze Langlöcher parallel zur Kraftrichtung, 0,7 für lange Langlöcher quer zur Kraftrichtung und 0,63 für lange Langlöcher parallel zur Kraftrichtung. Die Reibungszahl μ richtet sich nach der Gleitflächenklasse gemäß EN 1090-2: Klasse A (kugel- oder sandgestrahlt, ohne losen Rost und nicht narbig) μ = 0,5; Klasse B (gestrahlt mit Alkali-Zink-Silikat-Beschichtung 50–80 μm bzw. spritzmetallisiert bis 80 μm) μ = 0,4; Klasse C (drahtgebürstet oder flammgestrahlt) μ = 0,3 bzw. nach EN 1090-2:2018 bei feuerverzinkten und angeblasenen (sweep-gestrahlten) Oberflächen μ = 0,35; Klasse D (unbehandelte walzraue Oberflächen) μ = 0,2.",
+  "werte": [
+    {
+      "name": "Vorspannkraft-Beiwert Fp,C (0,7 · fub · As)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Abminderungsfaktor gleichzeitige Zugkraft (0,8 · Ft,Ed)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Teilsicherheitsbeiwert gamma_M3 (Kategorie C, Tragfähigkeit)",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Teilsicherheitsbeiwert gamma_M3,ser (Kategorie B, Gebrauchstauglichkeit)",
+      "wert": 1.1,
+      "einheit": ""
+    },
+    {
+      "name": "Lochbeiwert ks (normale runde Löcher)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Lochbeiwert ks (übergroße Löcher oder kurze Langlöcher quer zur Kraftrichtung)",
+      "wert": 0.85,
+      "einheit": ""
+    },
+    {
+      "name": "Lochbeiwert ks (kurze Langlöcher parallel zur Kraftrichtung)",
+      "wert": 0.76,
+      "einheit": ""
+    },
+    {
+      "name": "Lochbeiwert ks (lange Langlöcher quer zur Kraftrichtung)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Lochbeiwert ks (lange Langlöcher parallel zur Kraftrichtung)",
+      "wert": 0.63,
+      "einheit": ""
+    },
+    {
+      "name": "Reibungszahl mu Gleitflächenklasse A (gestrahlt, ohne losen Rost)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Reibungszahl mu Gleitflächenklasse B (gestrahlt mit Alkali-Zink-Silikat / spritzmetallisiert)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Reibungszahl mu Gleitflächenklasse C (feuerverzinkt und angeblasen, EN 1090-2:2018)",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
+      "name": "Reibungszahl mu Gleitflächenklasse C (drahtgebürstet oder flammgestrahlt)",
+      "wert": 0.3,
+      "einheit": ""
+    },
+    {
+      "name": "Reibungszahl mu Gleitflächenklasse D (Walzzustand, unbehandelt)",
+      "wert": 0.2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "Stahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Stahlbau",
+      "Schraubmontage"
+    ],
+    "feature": [
+      "Schraubverbindung",
+      "Bohrung",
+      "Langloch"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "8.8",
+      "10.9"
+    ]
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.uni-due.de/imperia/md/content/iml/siroco-d_7.1.pdf",
+      "stelle": "Kapitel 3 (S. 7–9, Gl. 4 und 8, Table 1, Table 2) und Kapitel 5.1 (S. 19, Gl. 9)",
+      "zitat": "Category C is appropriate when slip below ULS might reduce the ultimate resistance of the element or structure.",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube_ec3/schraubenverbindung_ec3.php",
+      "stelle": "Abschnitte Kategorien von Schraubenverbindungen, Gleitfeste Verbindungen, Beiwert ks und Reibwerte μ",
+      "zitat": "Gleitwiderstand für Schrauben der Festigkeitsklasse 8.8 und 10.9 im Stahlbau, bei Querkraftbelastung.",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://calc.dlubal.com/de/formeln/steel-bolt-slip-resistance-fs-rd--en-1993-1-8-2005",
+      "stelle": "Formelkatalog EN 1993-1-8:2005 Gl. 3.6 (Gleitwiderstand Fs,Rd und Fp,C)",
+      "zitat": "Gleitwiderstand je Schraube und Reibfläche nach EN 1993-1-8 Gl. 3.6: Fs,Rd = ks · μ · Fp,C / γM3.",
+      "abgerufen": "2026-12-05"
+    }
+  ],
+  "begruendung": "Gleitfeste Verbindungen übertragen Querkräfte bis zum Erreichen der Schlupfgrenze ausschließlich über Haftreibung in den n vorgespannten Trennfugen. Eine äußere Zugkraft F_t,Ed entlastet die Kontaktfläche teilweise (Faktor 0,8), während größeres Lochspiel oder ungünstig liegende Langlöcher über k_s < 1,0 die Verformungs- bzw. Pressungsverteilung berücksichtigen.",
+  "ausnahmen": "Vorgespannt werden dürfen nach EN 1993-1-8 nur Garnituren der Festigkeitsklassen 8.8 und 10.9 nach EN 14399 mit kontrolliertem Anziehverfahren nach EN 1090-2. Bei Kategorie B sind im Grenzzustand der Tragfähigkeit zusätzlich Abscheren (Fv,Rd) und Lochleibung (Fb,Rd) nachzuweisen; bei Kategorie C außerdem Fv,Rd, Fb,Rd sowie der Nettoquerschnittsnachweis (Nnet,Rd). Nationale Anhänge (z. B. DIN EN 1993-1-8/NA) können abweichende Teilsicherheitsbeiwerte oder zusätzliche Vorgaben zur Vorspannkraft (z. B. Berücksichtigung von γ_M7 = 1,1) enthalten.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "lochleibungstragfaehigkeit_alpha_b_k1_ec3_ec9"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passschrauben_scherverbindungen_lochspiel"
+    }
+  ]
+}

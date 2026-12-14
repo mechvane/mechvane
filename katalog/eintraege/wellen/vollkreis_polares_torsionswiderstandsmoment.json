@@ -1,0 +1,75 @@
+{
+  "id": "vollkreis_polares_torsionswiderstandsmoment",
+  "aussage": "Ein Vollkreisquerschnitt (z. B. Rundstab, Vollwelle oder Zapfen) mit dem Durchmesser d beziehungsweise dem Radius R = d / 2 besitzt bezüglich seines Mittelpunkts das polare Widerstandsmoment gegen Torsion (Torsionswiderstandsmoment) W_p = W_t = I_p / a_max = (π · d⁴ / 32) / (d / 2) = π · d³ / 16 = π · R³ / 2 ≈ 0,1963 · d³. Es verknüpft das Torsionsmoment M_t mit der maximalen Schubspannung am Rand des Querschnitts: τ_t,max = M_t / W_p. Da das Widerstandsmoment die Dimension Länge³ besitzt, lautet die SI-Einheit m³; in der Konstruktionspraxis wird im Maschinenbau bei Durchmessern in mm und Spannungen in N/mm² (= MPa) meist mm³ verwendet, während in Tabellenwerken häufig cm³ angegeben wird (1 cm³ = 1000 mm³). Im Vergleich zum axialen Biegewiderstandsmoment des Vollkreises (W_ax = π · d³ / 32) ist das polare Widerstandsmoment doppelt so groß: W_p = 2 · W_ax.",
+  "werte": [
+    {
+      "name": "Formel polares Torsionswiderstandsmoment Vollkreis über Durchmesser d (Wp = Wt)",
+      "wert": "π · d³ / 16",
+      "einheit": "mm³ (bzw. cm³, m³)"
+    },
+    {
+      "name": "Formel polares Torsionswiderstandsmoment Vollkreis über Radius R (Wp = Wt)",
+      "wert": "π · R³ / 2",
+      "einheit": "mm³ (bzw. cm³, m³)"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Welle",
+      "Zapfen",
+      "Vollkreisquerschnitt"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/torsion-berechnen/",
+      "stelle": "Ratgeber Torsion berechnen, Abschnitt 2. Polares Widerstandsmoment Wp und 3. Torsionsträgheitsmoment It",
+      "zitat": "Die folgenden Formeln gelten für den in der Praxis häufigsten Fall – den kreisrunden Vollquerschnitt.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Widerstandsmoment",
+      "stelle": "Abschnitte Einleitung, Berechnung und Beispiele (Kreis)",
+      "zitat": "Die Einheit des Widerstandsmoments ist m3.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.maschinenbau-wissen.de/skript3/mechanik/festigkeitslehre/131-widerstandsmoment",
+      "stelle": "Abschnitt Unterschied zwischen axialem und polarem Widerstandsmoment (polares Widerstandsmoment)",
+      "zitat": "Das Maß für einen Widerstand gegen eine Torsion heißt das polare Widerstandsmoment oder auch das Torsionswiderstandsmoment. Es wird verwendet, um die mechanischen Spannungen (Schubspannungen) bei einer Torsionsbelastung zu berechnen.",
+      "abgerufen": "2026-12-08"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/formeln/flaechentraegheitsmoment-widerstandsmoment/",
+      "stelle": "Formelsammlung Flächenträgheitsmomente & Widerstandsmomente, Abschnitt Torsionswiderstandsmomente (Rundstange (Kreis))",
+      "zitat": "Nur bei kreisförmigen Querschnitten sind polares Flächenträgheitsmoment Ip und Torsionsträgheitsmoment It gleich groß, siehe auch Formeln im nächsten Kapitel:",
+      "abgerufen": "2026-12-08"
+    }
+  ],
+  "begruendung": "Nur bei kreis- und kreisringförmigen Querschnitten bleibt der Querschnitt bei Torsion verwölbungsfrei, sodass das Torsionsträgheitsmoment I_t mit dem polaren Flächenträgheitsmoment I_p = π · d⁴ / 32 zusammenfällt. Division durch den größten Randabstand zum Mittelpunkt a_max = d / 2 ergibt W_p = W_t = π · d³ / 16 mit der Dimension Länge⁴ / Länge = Länge³ (m³, cm³, mm³). Wegen der dritten Potenz des Durchmessers steigt die Torsionsbelastbarkeit überproportional mit dem Wellendurchmesser.",
+  "ausnahmen": "Die Formel W_p = π · d³ / 16 gilt ausschließlich für ungeschwächte Vollkreisquerschnitte bei rein elastischer Torsion; bei Hohlwellen (Kreisringquerschnitt) beträgt W_p = π · (D⁴ − d⁴) / (16 · D), bei Querschnittsschwächungen (Passfedernut, Querbohrung, Freistich) ist der geschwächte Querschnitt bzw. die Kerbwirkung zu berücksichtigen. Für nicht-kreisförmige Querschnitte (Rechteck, offene Profile) ist wegen der Querschnittsverwölbung das Torsionswiderstandsmoment W_t nach St.-Venant nicht gleich dem polaren Widerstandsmoment I_p / a_max. Bei Biegung gilt nicht W_p, sondern das halb so große axiale Widerstandsmoment W_ax = π · d³ / 32.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "vollkreis_axiales_flaechenmoment_zweiten_grades"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "vollkreis_biegewiderstandsmoment"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "achsen_wellen_beanspruchung_dimensionierung"
+    }
+  ]
+}

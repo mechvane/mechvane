@@ -1,0 +1,350 @@
+{
+  "id": "mechvane-checks",
+  "name": "Mechvane: Design checks",
+  "version": "0.1.0",
+  "description": "Mechvane design rules as Inspect entries, with their catalog sources: wall thickness, edge distance, holes, countersink, printability, pocket corners, undercuts. The entry all-rules runs them all.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "mechvane-checks.wasm",
+    "commands": [
+      "document.inspect",
+      "model.faces",
+      "model.edges",
+      "timeline.inspect",
+      "inspect.classify_points"
+    ],
+    "entries": [
+      {
+        "name": "hole-edge-distance",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "factor": {
+              "type": "number",
+              "title": "Edge distance factor (× d), overrides the profile's",
+              "minimum": 0.5,
+              "maximum": 5
+            },
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "fdm_0.4"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            },
+            "debug": {
+              "type": "boolean",
+              "title": "Return intermediate values",
+              "default": false
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "min-wall-thickness",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "fdm_0.4"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "horizontal-hole",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "fdm_0.4"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "hole-depth-ratio",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "fdm_0.4"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "countersink-clearance",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "printability",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "fdm_0.4"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "pocket-corner-radius",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "cnc_alu"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "undercut",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "cnc_alu"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "all-rules",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "factor": {
+              "type": "number",
+              "title": "Edge distance factor (× d), overrides the profile's",
+              "minimum": 0.5,
+              "maximum": 5
+            },
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "fdm_0.4"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            },
+            "debug": {
+              "type": "boolean",
+              "title": "Return intermediate values",
+              "default": false
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 16,
+      "deadline_ms": 10000
+    }
+  }
+}

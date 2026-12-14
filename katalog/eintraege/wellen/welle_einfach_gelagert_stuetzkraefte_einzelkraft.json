@@ -1,0 +1,81 @@
+{
+  "id": "welle_einfach_gelagert_stuetzkraefte_einzelkraft",
+  "aussage": "Eine einfach gelagerte Welle mit gleichbleibendem Querschnitt wird statisch als beidseitig frei aufliegender Einfeldträger mit einem Festlager A und einem Loslager B (Stützweite bzw. Lagerabstand l) modelliert. Zur Berechnung der Stützkräfte (Auflagerkräfte F_A und F_B) wird die Welle gedanklich freigeschnitten und es werden die drei ebenen Gleichgewichtsbedingungen aufgestellt: ∑F_x = 0 (Längskräfte), ∑F_y = 0 (Querkräfte) und ∑M = 0 (Momente um einen gewählten Bezugspunkt). Greift eine senkrechte Einzelkraft F im Abstand a von Lager A und im Abstand b = l − a von Lager B an, entfallen axiale Lagerreaktionen (F_Ax = 0). Das Momentengleichgewicht um Lager A (∑M_A = F_B · l − F · a = 0) eliminiert F_A wegen des Hebelarms null und ergibt direkt die Stützkraft am Loslager B zu F_B = F · a / l. Aus dem Momentengleichgewicht um Lager B bzw. aus dem Kräftegleichgewicht in Querrichtung (F_A + F_B − F = 0) folgt die Stützkraft am Festlager A zu F_A = F · b / l = F · (1 − a / l), wobei zur Kontrolle stets F_A + F_B = F gilt. Weil das System statisch bestimmt ist, hängen die Stützkräfte F_A und F_B allein von Kraft und Hebelarmen ab und nicht vom konstanten Querschnitt oder der Biegesteifigkeit E · I (diese bestimmen erst Durchbiegung und Lagerneigung). Greift die Einzelkraft schräg unter dem Winkel α an, wird sie in F_x = F · cos(α) und F_y = F · sin(α) zerlegt, wobei das Festlager zusätzlich A_x = F_x aufnimmt.",
+  "werte": [
+    {
+      "name": "Gleichgewichtsbedingungen für ebene Stützkräfte (statisch bestimmtes System)",
+      "wert": "∑F_x = 0; ∑F_y = 0; ∑M = 0",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Stützkraft Lager A (Einfeldträger, senkrechte Einzelkraft F im Abstand b = l − a von B)",
+      "wert": "F_A = F · b / l = F · (1 − a / l)",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Stützkraft Lager B (Einfeldträger, senkrechte Einzelkraft F im Abstand a von A)",
+      "wert": "F_B = F · a / l",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Gleichgewichtskontrolle für senkrechte Einzelkraft (ohne Eigengewicht)",
+      "wert": "F_A + F_B = F",
+      "einheit": "N"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Lagersitz"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.johannes-strommer.com/formeln/auflagerreaktionen-durchbiegung-winkel/",
+      "stelle": "Tabelle mit Formeln für statisch bestimmte Träger, Abschnitt Festlager – Einzellast – Loslager (= Einfeldträger)",
+      "zitat": "Festlager – Einzellast – Loslager (= Einfeldträger)",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/mechanik/auflagerreaktionen/",
+      "stelle": "Abschnitte Auflagerreaktionen ermitteln – notwendige Schritte und Formeln: Gleichgewichtsbedingungen für ebene Probleme",
+      "zitat": "Um die unbekannten Auflagerreaktionen berechnen zu können, braucht man die beiden Kräftegleichgewichtsbedingungen in x- bzw. y-Richtung und das Momentengleichgewicht.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Einfeldtr%C3%A4ger",
+      "stelle": "Artikel Einfeldträger, Einleitung und Abschnitt Gleichgewichtsbedingungen",
+      "zitat": "Der Einfeldträger oder auch Träger auf zwei Stützen ist das einfachste statische Element.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/berechnung/festigkeit/biegung/aufliegend2/biegung_aufl2.php",
+      "stelle": "Berechnungsprogramm Biegebalken (beidseitig frei aufliegender Balken bzw. Welle mit konstantem Querschnitt)",
+      "zitat": "Berechnung beidseitig frei aufliegender Balken bzw. Welle.",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "begruendung": "Legt man den Momentenbezugspunkt direkt in ein Lager (z. B. Lager A), verschwindet das Moment der dort angreifenden Stützkraft (Hebelarm null), sodass die verbleibende Stützkraft am gegenüberliegenden Lager direkt aus dem Momentengleichgewicht folgt. Die Stützkräfte verhalten sich nach dem Hebelgesetz umgekehrt proportional zu den Abständen a und b vom Lastangriffspunkt; bei statisch bestimmter Zweipunktlagerung (ein Fest-, ein Loslager) beeinflussen Querschnittsgröße und Werkstoffsteifigkeit nur die elastische Verformung, nicht die Lagerreaktionen.",
+  "ausnahmen": "Die angegebenen Gleichungen gelten für reibungsfreie, momentenfreie Zweipunktlagerungen (Fest-Los-Lagerung) mit Lastangriff zwischen den Lagern und ohne Eigengewicht der Welle. Bei überhängenden Wellenenden (fliegende Lagerung mit Kraft außerhalb der Stützweite) ändert sich laut Strommer das Vorzeichen der äußeren Stützkraft (F_A = F · (l / a − 1) entgegen F, F_B = F · l / a). Bei statisch unbestimmten Lagerungen (z. B. drei oder mehr Lagerstellen oder eingespannte Enden) reichen die Gleichgewichtsbedingungen nicht mehr aus; es sind Verformungsbedingungen (z. B. Satz von Castigliano/Menabrea) heranzuziehen. Wirken Kräfte räumlich in mehreren Richtungen (z. B. Radial- und Tangentialkräfte an Zahnrädern), müssen die Stützkräfte getrennt in zwei orthogonalen Ebenen (xy und xz) ermittelt und anschließend vektoriell zur resultierenden radialen Lagerkraft F_res = √(F_y² + F_z²) addiert werden.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "achsen_wellen_beanspruchung_dimensionierung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellen_achsen_zulaessige_durchbiegung_richtwerte"
+    }
+  ]
+}

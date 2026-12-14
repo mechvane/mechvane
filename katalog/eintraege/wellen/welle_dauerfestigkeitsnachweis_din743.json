@@ -1,0 +1,132 @@
+{
+  "id": "welle_dauerfestigkeitsnachweis_din743",
+  "aussage": "Der Dauerfestigkeitsnachweis einer Welle nach DIN 743 (Tragfähigkeitsberechnung von Wellen und Achsen aus nicht geschweißten Stählen, zulässiger Temperaturbereich −40 °C bis 150 °C in korrosionsfreien Medien, ohne dominierenden Querkraftschub und ohne Knicken, Grenzlastspielzahl N_G = 10^7) wird für jede kritische Kerbstelle (Wellenabsatz, Nut, Welle-Nabe-Verbindung) mit Nennspannungen (σ_zd = F / A, σ_b = M_b / W_b, τ_t = M_t / W_t) geführt, aufgeteilt in Mittelspannungen (σ_zdm, σ_bm, τ_tm) und phasengleich angesetzte Ausschlagspannungen (σ_zda, σ_ba, τ_ta). Zunächst werden aus den Probenwechselfestigkeiten σ_zdW(d_B), σ_bW(d_B) und τ_tW(d_B) über den technologischen Größeneinflussfaktor K_1(d_eff) sowie die Gesamteinflussfaktoren K_σ = (β_σ / K_2(d) + 1 / K_Fσ − 1) / K_V und K_τ = (β_τ / K_2(d) + 1 / K_Fτ − 1) / K_V (mit geometrischem Größeneinfluss K_2(d), Kerbwirkungszahl β_σ/β_τ, Oberflächenrauheit K_Fσ/K_Fτ und Oberflächenverfestigung K_V) die Bauteilwechselfestigkeiten σ_zd,bWK = (K_1(d_eff) / K_σ) · σ_zd,bW(d_B) und τ_tWK = (K_1(d_eff) / K_τ) · τ_tW(d_B) berechnet. Der Einfluss vorhandener Mittelspannungen wird über die Vergleichsmittelspannung nach GEH σ_mv = sqrt((σ_zdm + σ_bm)^2 + 3 · τ_tm^2) und τ_mv = σ_mv / sqrt(3) (bei Druckmittelspannung σ_zdm + σ_bm < 0 mit modifizierter, vorzeichenerhaltender GEH) sowie die Faktoren der Mittelspannungsempfindlichkeit ψ_zd,bσK = σ_zd,bWK / (2 · K_1(d_eff) · σ_B(d_B) − σ_zd,bWK) und ψ_τK = τ_tWK / (2 · K_1(d_eff) · σ_B(d_B) − τ_tWK) erfasst. Für die ertragbare Spannungsamplitude der Bauteil-Dauerfestigkeit (Gestaltfestigkeit σ_zd,bADK, τ_tADK) unterscheidet DIN 743 zwei Beanspruchungsfälle: Fall 1 (konstante Mittelspannung σ_mv = const, τ_mv = const, z. B. drehmomentbegrenzter Antrieb): σ_zd,bADK = σ_zd,bWK − ψ_zd,bσK · σ_mv und τ_tADK = τ_tWK − ψ_τK · τ_mv (sofern σ_mv ≤ (σ_zd,bFK − σ_zd,bWK) / (1 − ψ_zd,bσK) bzw. τ_mv ≤ (τ_tFK − τ_tWK) / (1 − ψ_τK), sonst ψ = 1); Fall 2 (konstantes Spannungsverhältnis σ_mv / σ_zd,ba = const bzw. τ_mv / τ_ta = const bei proportionaler Laststeigerung; im Zweifelsfall als kritischerer Fall empfohlen): σ_zd,bADK = σ_zd,bWK / (1 + ψ_zd,bσK · σ_mv / σ_zd,ba) und τ_tADK = τ_tWK / (1 + ψ_τK · τ_mv / τ_ta) (mit entsprechender Obergrenzenprüfung gegen ψ = 1). Die kombinierte Sicherheit gegen Dauerbruch beträgt S_D = 1 / sqrt((σ_zda / σ_zdADK + σ_ba / σ_bADK)^2 + (τ_ta / τ_tADK)^2) und muss die Mindestsicherheit S_min = 1,2 einhalten.",
+  "werte": [
+    {
+      "name": "Mindestsicherheit gegen Dauerbruch nach DIN 743 (S_min)",
+      "wert": 1.2,
+      "einheit": ""
+    },
+    {
+      "name": "Zulässiger Temperaturbereich nach DIN 743",
+      "bereich": [-40, 150],
+      "einheit": "°C"
+    },
+    {
+      "name": "Grenzlastspielzahl der Festigkeitswerte gegen Dauerbruch (N_G)",
+      "wert": "10^7",
+      "einheit": "Lastwechsel"
+    },
+    {
+      "name": "Formel Gesamteinflussfaktor Zug/Druck bzw. Biegung K_σ",
+      "wert": "K_σ = (β_σ / K_2(d) + 1 / K_Fσ − 1) / K_V",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Gesamteinflussfaktor Torsion K_τ",
+      "wert": "K_τ = (β_τ / K_2(d) + 1 / K_Fτ − 1) / K_V",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Bauteilwechselfestigkeit Zug/Druck bzw. Biegung σ_zd,bWK",
+      "wert": "σ_zd,bWK = (K_1(d_eff) / K_σ) · σ_zd,bW(d_B)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Bauteilwechselfestigkeit Torsion τ_tWK",
+      "wert": "τ_tWK = (K_1(d_eff) / K_τ) · τ_tW(d_B)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Vergleichsmittelspannung σ_mv nach GEH",
+      "wert": "σ_mv = sqrt((σ_zdm + σ_bm)^2 + 3 · τ_tm^2)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Faktor der Mittelspannungsempfindlichkeit Normalspannung ψ_zd,bσK",
+      "wert": "ψ_zd,bσK = σ_zd,bWK / (2 · K_1(d_eff) · σ_B(d_B) − σ_zd,bWK)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Faktor der Mittelspannungsempfindlichkeit Torsion ψ_τK",
+      "wert": "ψ_τK = τ_tWK / (2 · K_1(d_eff) · σ_B(d_B) − τ_tWK)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Gestaltfestigkeit Fall 1 (konstante Mittelspannung) Normalspannung",
+      "wert": "σ_zd,bADK = σ_zd,bWK − ψ_zd,bσK · σ_mv",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Gestaltfestigkeit Fall 1 (konstante Mittelspannung) Torsion",
+      "wert": "τ_tADK = τ_tWK − ψ_τK · τ_mv",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Gestaltfestigkeit Fall 2 (konstantes Spannungsverhältnis) Normalspannung",
+      "wert": "σ_zd,bADK = σ_zd,bWK / (1 + ψ_zd,bσK · σ_mv / σ_zd,ba)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Gestaltfestigkeit Fall 2 (konstantes Spannungsverhältnis) Torsion",
+      "wert": "τ_tADK = τ_tWK / (1 + ψ_τK · τ_mv / τ_ta)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Sicherheit gegen Dauerbruch S_D nach DIN 743",
+      "wert": "S_D = 1 / sqrt((σ_zda / σ_zdADK + σ_ba / σ_bADK)^2 + (τ_ta / τ_tADK)^2)",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Vergütungsstahl",
+      "Einsatzstahl",
+      "Nitrierstahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Wellenabsatz",
+      "Rundnut",
+      "Passfedernut"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Kap. 1.1 Anwendungsbereich (Folien 3–4), Kap. 5 Nachweis des Vermeidens von Dauerbrüchen (Folien 50–67) und Kap. 6 Zusammenfassung (Folien 71–73)",
+      "zitat": "Im Zweifelsfall sollte immer der Nachweis unter Verwendung von Fall 2 (kritischer Fall) durchgeführt werden.",
+      "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.baymp.de/docu/n743.pdf",
+      "stelle": "Anleitung ZN743 / BayMP zur Tragfähigkeitsberechnung von Wellen und Achsen nach DIN 743 (S. 1–4)",
+      "zitat": "Genaue Berechnungen erfordern in jedem Fall das Vorliegen und Studieren der DIN 743-1 (Grundlagen), 743-2 (Formzahlen und Kerbwirkungszahlen) und DIN 743-3 (Werkstoff-Festigkeitswerte).",
+      "abgerufen": "2026-12-10"
+    }
+  ],
+  "begruendung": "Schwingende Betriebsbelastungen an rotierenden Wellen (insbesondere Umlaufbiegung kombiniert mit schwellender oder wechselnder Torsion und Axialkräften) können weit unterhalb der statischen Streckgrenze zum Ermüdungsanriss an Kerben führen. Das Nennspannungskonzept der DIN 743 überführt Proben-Wechselfestigkeiten mithilfe von Größen-, Kerb-, Oberflächen- und Verfestigungsfaktoren in reale Bauteilwechselfestigkeiten und berücksichtigt sowohl schädliche statische Zug-/Torsionsmittelspannungen als auch die unterschiedliche Laststeigerungscharakteristik (Fall 1 vs. Fall 2) bis zum kombinierten Sicherheitsnachweis gegen Dauerbruch.",
+  "ausnahmen": "DIN 743 gilt nicht für geschweißte Wellen, Temperaturen außerhalb von −40 °C bis 150 °C, korrosive Umgebungsmedien, Bauteile mit dominierendem Querkraftschub oder Knickgefahr sowie für zeitfest ausgelegte Wellen unterhalb von N_G = 10^7 Lastwechseln ohne gesonderten Zeitfestigkeitsnachweis. Bei Druckmittelspannungen (σ_zdm + σ_bm < 0) und bei Überschreiten der Grenzmittelspannung (Knick in der Ober-/Unterspannungslinie im Haigh-/Smith-Diagramm) greifen die gesonderten Fallunterscheidungen (ψ = 1 bzw. Druckfließgrenze σ_dFK). Der Dauerfestigkeitsnachweis ersetzt weder den statischen Nachweis gegen bleibende Verformung (S_F ≥ 1,2) noch den Verformungsnachweis. Hinweis zur Berechnung: BayMP / ZN743 implementiert ausschließlich Wellenabsätze und Rundnuten sowie Fall 1 (konstante Mittelspannung), während im Zweifelsfall nach Lehrunterlagen der DIN 743 Fall 2 anzusetzen ist.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_festigkeitsnachweis_vergleichsspannung_fliessen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "achsen_wellen_beanspruchung_dimensionierung"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "vollkreis_axiales_flaechenmoment_zweiten_grades",
+  "aussage": "Ein Vollkreisquerschnitt (z. B. Rundstab, Achse oder Vollwelle) mit dem Durchmesser d beziehungsweise dem Radius R = d / 2 besitzt aufgrund seiner Punktsymmetrie für jede durch den Schwerpunkt verlaufende Querachse (y- oder z-Achse) das gleiche axiale Flächenträgheitsmoment (Flächenmoment 2. Grades) Iy = Iz = π · d⁴ / 64 = π · R⁴ / 4 = Ip / 2 (mit Deviationsmoment Iyz = 0). Da in das Flächenmoment 2. Grades die Fläche A und das Abstandsquadrat z² (Iy = ∫ z² dA) eingehen, hat es die Dimension Länge⁴: Die SI-Basiseinheit ist m⁴; in der technischen Praxis werden im Maschinenbau überwiegend mm⁴ (passend zu Abmessungen in mm und Spannungen in N/mm²) und in der Profil-/Bautechnik häufig cm⁴ verwendet.",
+  "werte": [
+    {
+      "name": "Formel axiales Flächenmoment 2. Grades Vollkreis über Durchmesser d (Iy = Iz)",
+      "wert": "π · d⁴ / 64",
+      "einheit": "mm⁴ (bzw. cm⁴, m⁴)"
+    },
+    {
+      "name": "Formel axiales Flächenmoment 2. Grades Vollkreis über Radius R (Iy = Iz)",
+      "wert": "π · R⁴ / 4",
+      "einheit": "mm⁴ (bzw. cm⁴, m⁴)"
+    },
+    {
+      "name": "Deviationsmoment Iyz des Vollkreisquerschnitts bezogen auf Schwerachsen",
+      "wert": 0,
+      "einheit": "mm⁴"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Zapfen",
+      "Vollkreisquerschnitt"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.ingtutor.de/flaechentraegheitsmoment-tabelle/",
+      "stelle": "Tabelle der Flächenträgheitsmomente (Flächenträgheitsmoment Kreis) und FAQ Welche Einheit hat das Flächenträgheitsmoment?",
+      "zitat": "Das Flächenträgheitsmoment hat die Einheit m^4 („Meter hoch vier“). Im Maschinenbau wird häufig mm^4 und bei den Bauingenieuren und Architekten cm^4 verwendet.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Fl%C3%A4chentr%C3%A4gheitsmoment",
+      "stelle": "Abschnitte Einheiten und Beispiele (Kreis)",
+      "zitat": "Flächenträgheitsmomente haben die Dimension der vierten Potenz einer Länge (L4). Ihre Werte werden daher in der SI-Einheit m4 angegeben. SI-Präfixe werden in Form von mm4 oder cm4 genutzt, um handliche Zahlenangaben zu erhalten.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.umwelt-campus.de/fileadmin/Umwelt-Campus/User/TPreussler/Download/Festigkeitslehre/Foliensaetze/03_Flaechenmomente.pdf",
+      "stelle": "Kapitel 3.4 Flächenträgheitsmoment, Folie 14–15 (Beispiel: Kreis)",
+      "zitat": "Flächenträgheitsmomente (Momente 2. Ordnung) sind ein Maß für den Widerstand eines Querschnitts gegen Verformung infolge von Momenten. Sie werden in den Einheiten [m4, cm4 bzw. mm4] angegeben.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/formeln/flaechentraegheitsmoment/",
+      "stelle": "Abschnitt Einführung",
+      "zitat": "Die übliche Einheit für das Flächenträgheitsmoment I ist cm4 oder mm4, es kann stets nur positive Werte annehmen. Eine alternative Bezeichnung dafür ist Flächenmoment 2. Grades.",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Die Integration über Polarkoordinaten liefert zunächst das polare Flächenträgheitsmoment Ip = ∫ r² dA = π · R⁴ / 2 = π · d⁴ / 32. Wegen der Rotationssymmetrie des Vollkreises gilt Ix = Iy bzw. Iy = Iz und mit Ip = Iy + Iz folgt unmittelbar das axiale Flächenträgheitsmoment Iy = Iz = Ip / 2 = π · R⁴ / 4 = π · d⁴ / 64. Da d in der vierten Potenz eingeht, wächst die Biegesteifigkeit E · I einer Vollwelle mit der vierten Potenz des Durchmessers; die Dimension L⁴ führt unmittelbar auf die Einheiten m⁴, cm⁴ oder mm⁴.",
+  "ausnahmen": "Die Formel π · d⁴ / 64 gilt ausschließlich für ungeschwächte Vollkreisquerschnitte um eine Schwerachse; bei Passfedernuten, Querbohrungen, Freistichen oder Hohlwellen (Kreisringquerschnitt π · (D⁴ − d⁴) / 64) ist das wirksame Flächenträgheitsmoment geringer bzw. der geschwächte Querschnitt anzusetzen. Für Torsion ist nicht das axiale, sondern das polare Flächenträgheitsmoment Ip = π · d⁴ / 32 maßgebend. Bei verschobenen Bezugsachsen (Abstand Δz vom Schwerpunkt) kommt der Steiner-Anteil A · Δz² hinzu.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "achsen_wellen_beanspruchung_dimensionierung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "biegung_gegen_zug_steifigkeit_profile_rippen"
+    }
+  ]
+}

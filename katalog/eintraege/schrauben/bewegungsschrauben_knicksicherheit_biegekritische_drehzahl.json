@@ -1,0 +1,182 @@
+{
+  "id": "bewegungsschrauben_knicksicherheit_biegekritische_drehzahl",
+  "aussage": "Druckbeanspruchte Bewegungsschrauben (Gewindespindeln) versagen bei Überschreiten einer kritischen Drucklast durch seitliches Ausknicken, noch bevor die Werkstoffdruckfestigkeit erreicht ist. Für den Knicknachweis wird zunächst aus dem Kerndurchmesser d3 (Trägheitsradius i = d3 / 4) und der freien Knicklänge lk der Schlankheitsgrad λ = 4 · lk / d3 berechnet; bei λ < 20 kann der Knicknachweis entfallen (Pearson). Die Abgrenzung zwischen elastischer Knickung nach Euler und unelastischer Knickung nach Tetmajer erfolgt über den werkstoffabhängigen Grenzschlankheitsgrad λ0 = π · √(E / σdp) mit der Proportionalitätsgrenze σdp = 0,8 · Rp0,2 (Schweizer-FN), konkret λ0 = 105 für S235 bzw. λ0 = 89 für E295 und E335 (Pearson). Für λ >= λ0 gilt die Eulersche Knickspannung σK = E · π² / λ² bzw. der erforderliche Kerndurchmesser d3 >= (64 · F · S · lk² / (π³ · E))^(1/4) und die kritische Knickkraft Fkr = π² · E · I / lkr² (für Stahl mit E = 2,06 · 10⁵ N/mm² bei HSB: Fkr = 1,017 · 10⁵ · dK⁴ / lkr² [N]). Für λ < λ0 gilt im unelastischen Bereich die empirische Tetmajer-Gerade (σK = 310 − 1,14 · λ [N/mm²] für S235; σK = 335 − 0,62 · λ [N/mm²] für E295/E335; Pearson) oder alternativ konservativer die Engesser-Gleichung (Schweizer-FN). Die vorhandene Knicksicherheit S = σK / σvorh >= Serf muss bei elastischer Knickung Serf ≈ 3 bis 6 (Auslegungsüberschlag Schweizer-FN auch 6 bis 8) und bei unelastischer Knickung Serf ≈ 2 bis 4 betragen; Hersteller von Trapez- und Kugelgewindespindeln begrenzen die Betriebskraft zudem über einen Sicherheitsfaktor von 0,5 auf die theoretische Knicklast (NTN-SNR) bzw. auf maximal 80 % der zulässigen Axialkraft Fzul = Fk · fk / Sf (NEFF, ZIMM). Die wirksame Knicklänge lkr bzw. der Lagerfaktor fk hängt vom Lagerungsfall ab (I fest–frei: lkr = 2 · l, fk = 0,25; II los–los: lkr = l, fk = 1; III fest–los: lkr = 0,7 · l, fk = 2,05 [NEFF] bzw. 2 [NTN-SNR]; IV fest–fest: lkr = 0,5 · l, fk = 4). Bei rotierender Spindel ist zusätzlich die biegekritische Drehzahl nkr als erste Biegeeigenfrequenz zu prüfen, bei der Eigengewichtsdurchbiegung und Unwucht zu Resonanzschwingungen („Peitschen“) führen: nkr = (60 · λ² / (2 · π · lk²)) · √(E · I · g / (γ · A)), vereinfacht für Stahlspindeln proportional zu d / lk² (z. B. Steinmeyer nk = k · (dN / ls²) · 10⁷ mit k = 3,9 / 11,5 / 17,7 / 25,5; NTN-SNR bereits inkl. α = 0,8 als nkzyl = f · (d2 / lk²) · 10⁷ mit f = 3,4 / 9,7 / 15,1 / 21,9 für fest–frei / los–los / fest–los / fest–fest; HSB nkr = 1,08 · 10⁸ · fkr · d / lkr² mit d = (dA + dK)/2 und fkr = 0,356 / 1 / 1,56 / 2,27; NEFF mit fkr = 0,43 / 1,21 / 1,89 / 2,74). Übereinstimmend begrenzen die Hersteller die maximal zulässige Betriebsdrehzahl auf höchstens 80 % der biegekritischen Drehzahl (nzul = 0,8 · nkr).",
+  "werte": [
+    {
+      "name": "Mindest-Schlankheitsgrad λ für Knicknachweis (Pearson)",
+      "wert": 20,
+      "einheit": ""
+    },
+    {
+      "name": "Grenz-Schlankheitsgrad λ0 für S235 (Pearson)",
+      "wert": 105,
+      "einheit": ""
+    },
+    {
+      "name": "Grenz-Schlankheitsgrad λ0 für E295 und E335 (Pearson)",
+      "wert": 89,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor Proportionalitätsgrenze σdp / Rp0,2 (Schweizer-FN)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Erforderliche Knicksicherheit Serf elastische Knickung nach Euler (Pearson / Schweizer-FN / ZIMM)",
+      "bereich": [3, 6],
+      "einheit": ""
+    },
+    {
+      "name": "Erforderliche Knicksicherheit Serf unelastische Knickung nach Tetmajer (Pearson / Schweizer-FN)",
+      "bereich": [2, 4],
+      "einheit": ""
+    },
+    {
+      "name": "Knicksicherheit bei Auslegungsrechnung nach Euler (Schweizer-FN)",
+      "bereich": [6, 8],
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsfaktor auf theoretische Knickkraft bei Kugelgewindespindeln (NTN-SNR / Steinmeyer)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Maximal zulässige Betriebskraft bezogen auf zulässige Axialkraft (NEFF / ZIMM)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Korrekturfaktor Knickkraft fk Lagerfall I fest-frei (NEFF / NTN-SNR)",
+      "wert": 0.25,
+      "einheit": ""
+    },
+    {
+      "name": "Korrekturfaktor Knickkraft fk Lagerfall II los-los (NEFF / NTN-SNR)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Korrekturfaktor Knickkraft fk Lagerfall III fest-los (NEFF)",
+      "wert": 2.05,
+      "einheit": ""
+    },
+    {
+      "name": "Korrekturfaktor Knickkraft fk Lagerfall IV fest-fest (NEFF / NTN-SNR)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Maximal zulässige Betriebsdrehzahl bezogen auf biegekritische Drehzahl (NEFF / NTN-SNR / HSB / Steinmeyer / ZIMM)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Sicherheitsfaktor α auf kritische Drehzahl nzul = α · nkr (NTN-SNR / HSB)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Lagerungskoeffizient kritische Drehzahl fest-frei (NTN-SNR / Steinmeyer)",
+      "bereich": [3.4, 3.9],
+      "einheit": ""
+    },
+    {
+      "name": "Lagerungskoeffizient kritische Drehzahl los-los (NTN-SNR / Steinmeyer)",
+      "bereich": [9.7, 11.5],
+      "einheit": ""
+    },
+    {
+      "name": "Lagerungskoeffizient kritische Drehzahl fest-los (NTN-SNR / Steinmeyer)",
+      "bereich": [15.1, 17.7],
+      "einheit": ""
+    },
+    {
+      "name": "Lagerungskoeffizient kritische Drehzahl fest-fest (NTN-SNR / Steinmeyer)",
+      "bereich": [21.9, 25.5],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "S235",
+      "E295",
+      "E335",
+      "Vergütungsstahl",
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Antriebstechnik"
+    ],
+    "feature": [
+      "Bewegungsschraube",
+      "Trapezgewinde",
+      "Kugelgewindetrieb",
+      "Gewindespindel"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.pearson.de/media/muster/ext/9783863267094.pdf",
+      "stelle": "Kapitel 8.6.2 Auslegung und Berechnung von Spindel und Mutter, S. 131–132, Gl. (8.102), (8.106), (8.108)–(8.111)",
+      "zitat": "Bei elastischer Knickung sollte sich die erforderliche Knicksicherheit im Bereich von Serf ≈ 3 … 6 bewegen. Bei unelastischer Knickung liegt der Bereich bei Serf ≈ 4 … 2 mit abnehmendem Schlankheitsgrad. Bei Schlankheitsgraden λ < 20 kann der Nachweis der Knicksicherheit entfallen.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/bewegungsschrauben/bewegungsschrauben.php",
+      "stelle": "Abschnitte Knickung nach Euler - elastische Knickung, Knickung nach Tetmajer - unelastische Knickung und Knicksicherheit",
+      "zitat": "Mit dem Schlankheitsgrad ist zu prüfen, welche Knickungsart vorliegt, elastische nach Euler oder unelastische nach Tetmajer.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.neff-gewindetriebe.de/servicecenter/knowledge/trapezgewindetriebe-berechnungsgrundlagen",
+      "stelle": "Abschnitte Lagerungsarten, Kritische Knickkraft von Trapezgewindetrieben und Kritische Drehzahl von Trapezgewindetrieben",
+      "zitat": "Drehzahlen nahe der kritischen Drehzahl erhöhen zudem in erheblichem Maße die Gefahr des seitlichen Ausknickens. Die kritische Drehzahl muss somit auch im Zusammenhang mit der kritischen Knickkraft gesehen werden.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.ntn-snr.com/sites/default/files/2019-01/doc.i_bs_cat4_da_web.pdf",
+      "stelle": "Kapitel Kritische Drehzahl von Gewindespindeln (S. 35) und Zulässige axiale Spindelbelastung / Knickung (S. 36)",
+      "zitat": "Die zulässige axiale Spindelbelastung ist abhängig von der Länge, Durchmesser und Einbauart der Kugelgewindespindel. Die axiale Spindelbelastung sollte maximal 50% der theoretisch zulässigen Belastung betragen.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.hsb-automation.de/fileadmin/user_upload/Dokumente/HSBkgt/katalogblatt-kgt-technik-drehzahl.pdf",
+      "stelle": "Katalogblatt Kugelgewindetriebe Berechnungen, Seite TK2 (Biegekritische Drehzahl und Kritische Knickkraft)",
+      "zitat": "Als biegekritische Drehzahl wird diejenige Drehzahl bezeichnet, bei der die Kräfte der rotierenden Unwucht die Spindel in Resonanzschwingungen versetzt.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.steinmeyer.com/de/technik/drehzahlgrenzen/kritische-drehzahl/",
+      "stelle": "Technik-Kapitel Drehzahlgrenzen – Kritische Drehzahl",
+      "zitat": "Ähnlich wie die Knicklast ist die biegekritische Drehzahl von der Lagerung der Spindelwelle abhängig, wobei Festlager als biegesteif angenommen werden, während Loslager als nicht biegesteif gelten.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://de.zimm.com/wiki/was-ist-die-kritische-knicklast-und-drehzahl-und-wie-werden-sie-berechnet/",
+      "stelle": "Wiki-Beitrag Kritische Knicklast und Drehzahl, Abschnitte 1 und 2",
+      "zitat": "Die Betriebskraft darf höchstens etwa 80 % der zulässigen Axialkraft betragen, und die Knicksicherheit (Verhältnis von kritischer Knicklast zu Betriebslast) sollte typischerweise zwischen 3 und 6 liegen.",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Unter axialer Druckkraft führt selbst geringe geometrische Imperfektion oder Querauslenkung bei schlanken Spindeln zu einem Biegemoment, das ab der kritischen Knicklast die innere Biegesteifigkeit E · I übersteigt und zum plötzlichen Stabilitätsverlust führt; im Bereich gedrungener bis mittlerer Schlankheitsgrade (λ < λ0) überschreitet die Druckspannung bereits die Proportionalitätsgrenze σdp, sodass der konstante E-Modul nicht mehr gilt und Tetmajer bzw. Engesser herangezogen werden. Bei rotierenden Spindeln regt die durch Eigengewichtsdurchbiegung und Restunwucht entstehende Fliehkraft die erste Biegeeigenfrequenz ω1 ~ √(E · I / (ρ · A)) / l² an, sodass der Abstand zur Resonanzdrehzahl nkr quadratisch mit der freien Länge abnimmt und durch den Sicherheitsabstand nzul <= 0,8 · nkr ein Aufschaukeln vermieden wird.",
+  "ausnahmen": "Bei reiner Zugbeanspruchung besteht keine Knickgefahr; bei stehender Spindel mit angetriebener Mutter spielt die biegekritische Spindeldrehzahl eine untergeordnete Rolle (Steinmeyer). Bei Kugelgewindetrieben ist neben der biegekritischen Drehzahl zwingend der DN-Wert der Mutter (d0 · n <= DN_zul, z. B. 90 000 bis 120 000 mm/min bei NTN-SNR) als zweite Drehzahlgrenze zu prüfen. Zwischen den Herstellern unterscheiden sich die Bezugsdurchmesser und Einbindekonstanten in den vereinfachten Formeln: NTN-SNR bezieht f auf den Kerndurchmesser d2 und integriert α = 0,8 bereits in f (3,4 bis 21,9), Steinmeyer bezieht k (3,9 bis 25,5) auf den Nenndurchmesser dN für die theoretische nk (und faktorisiert 0,8 separat), HSB mittelt (dA + dK)/2 mit lkr statt freier Länge, und NEFF bezieht fkr (0,43 bis 2,74) separat zur freien Länge. Auch bei der Knickkraft rechnen NEFF (fk = 2,05 für fest–los) und NTN-SNR (N = 2 für fest–los, da 1 / 0,7² ≈ 2,04) leicht unterschiedlich gerundet.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din103_trapezgewinde_steigung_flankendurchmesser"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bewegungsschrauben_wirkungsgrad_selbsthemmung"
+    }
+  ]
+}

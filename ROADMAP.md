@@ -32,7 +32,7 @@ Mechvane builds on SolidCraft, an open parametric CAD kernel and app where every
 - **Import STEP as a reference body** (Available): Bring in STEP files from suppliers or other tools as solid bodies, using SolidCraft's STEP reader: place bought parts in an assembly, measure them and run the checks on them. In the workspace (File → Import STEP…) or through your agent.
 - **Moves to SolidCraft 0.41** (Available): Mechvane switches to SolidCraft 0.41 (with the new solid kernel since 0.40), so offset, shell and loft cases that fail today work in your parts.
 - **Moves to SolidCraft 0.43** (Available): Mechvane follows SolidCraft to 0.43, with view tabs, new sketch and solid commands and file verification available to you and your agent.
-- **Moves to SolidCraft 0.55** (Done, in the next release): Mechvane follows SolidCraft to 0.55, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.
+- **Moves to SolidCraft 0.60** (Available): Mechvane follows SolidCraft to 0.60, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.
 - **Keeps pace with SolidCraft** (Available): A weekly check lists new SolidCraft releases, new commands and fixed upstream issues, and shows which of them Mechvane already offers.
 - **Open files from other CAD systems** (Planned): Parts and assemblies from Inventor, SolidWorks, CATIA, NX, Creo, Solid Edge, Fusion and FreeCAD, rebuilt as SolidCraft features with their history, sketches and parameters, so your earlier work comes along fully editable, nothing left behind. Inventor comes first. Features that cannot be rebuilt directly stay as placeholders until your agent or a later version rebuilds them.
 
@@ -77,6 +77,7 @@ Loaded only when a document needs them. Delivered as SolidCraft plugins or as co
 - **Skeleton modelling** (Planned): Take sketches, faces or coordinate systems from a skeleton part into other parts, linked and kept up to date, while parts stay separate files.
 - **Geometry projected across parts** (Planned): A part built to fit another one keeps the link and follows when the other part changes.
 - **Fit check across joints** (Planned): Hole and shaft fits checked against each other and against the kind of joint.
+- **Tolerance stack-up** (Planned): Worst-case, statistical and Monte Carlo stack-ups for a closing dimension such as a gap, with the biggest contributors ranked and the reject rate against your spec. Dimensions and fits come from your joints.
 - **Clearance and collision check** (Planned): Find parts that overlap, at rest and along the range of each joint.
 - **Exploded view and parts list** (In progress): Exploded views from joint axes and bolted connections with an animated preview, and a parts list to export.
 - **Sheet metal additions** (Planned): Rules and helpers on top of SolidCraft's sheet metal. The 3D part and its flat pattern side by side, both live while you edit. Turn a solid into sheet metal by picking bend and rip edges, on top of SolidCraft's conversion.

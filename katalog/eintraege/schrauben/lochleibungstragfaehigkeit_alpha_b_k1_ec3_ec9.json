@@ -1,0 +1,165 @@
+{
+  "id": "lochleibungstragfaehigkeit_alpha_b_k1_ec3_ec9",
+  "aussage": "Im Stahlbau nach Eurocode 3 (EN 1993-1-8:2005, Tabelle 3.4) sowie analog im Aluminiumbau nach Eurocode 9 (EN 1999-1-1) berechnet sich der Bemessungswert der Lochleibungstragfähigkeit einer Schraube zu F_b,Rd = (k_1 · α_b · f_u · d · t) / γ_M2 mit dem empfohlenen Teilsicherheitsbeiwert γ_M2 = 1,25 (f_u: Zugfestigkeit des verbundenen Blechs bzw. Aluminiumteils, d: Schraubennenndurchmesser, t: Bauteildicke). Der Beiwert α_b in Kraftrichtung ergibt sich als Minimum α_b = min(α_d; f_ub / f_u; 1,0) mit der Schraubenzugfestigkeit f_ub, wobei für Randschrauben (Endschrauben) in Kraftrichtung α_d = e_1 / (3 · d_0) und für Innenschrauben α_d = p_1 / (3 · d_0) - 0,25 gilt (e_1: Endabstand, p_1: Lochabstand in Kraftrichtung, d_0: Lochdurchmesser). Der Beiwert k_1 quer zur Kraftrichtung beträgt nach EN 1993-1-8:2005 für Randschrauben k_1 = min(2,8 · e_2 / d_0 - 1,7; 1,4 · p_2 / d_0 - 1,7; 2,5) und für Innenschrauben k_1 = min(1,4 · p_2 / d_0 - 1,7; 2,5) (e_2: Randabstand, p_2: Querteilung). Die oberen Grenzen α_b = 1,0 (sofern f_ub >= f_u) und k_1 = 2,5 werden bei normalem Lochspiel erreicht, wenn für Randschrauben e_1 >= 3,0 · d_0 und e_2 >= 1,5 · d_0 sowie für Innenschrauben p_1 >= 3,75 · d_0 und p_2 >= 3,0 · d_0 eingehalten sind. Bei nicht normalen Löchern nach EN 1993-1-8:2005 ist F_b,Rd für übergroße Löcher mit 0,8 und für Langlöcher quer zur Kraftrichtung mit 0,6 abzumindern. In der zweiten Generation des Eurocode 3 (BS EN 1993-1-8:2024) entfällt k_1 in der Lochleibungsformel; stattdessen gilt F_b,Rd = (k_m · α_b · f_u · d · t) / γ_M2 mit k_m = 1,0 bis Stahlsorte S460 (darüber 0,9) und α_b = min(e_1 / d_0; 3 · f_ub / f_u; 3) bzw. α_b = min(p_1 / d_0 - 0,5; 3 · f_ub / f_u; 3).",
+  "werte": [
+    {
+      "name": "Empfohlener Teilsicherheitsbeiwert gamma_M2 (EC3 / EC9)",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Obergrenze Beiwert alpha_b (EC3:2005 / EC9)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Obergrenze Beiwert k1 (EC3:2005 / EC9)",
+      "wert": 2.5,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Endabstand e1/d0 für volles alpha_b = 1,0 (EC3:2005)",
+      "wert": 3.0,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Randabstand e2/d0 für volles k1 = 2,5 (EC3:2005)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Lochabstand p1/d0 für volles alpha_b = 1,0 (EC3:2005)",
+      "wert": 3.75,
+      "einheit": ""
+    },
+    {
+      "name": "Abminderungsfaktor Fb,Rd bei übergroßen Löchern (EC3:2005)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Abminderungsfaktor Fb,Rd bei Langlöchern quer zur Kraftrichtung (EC3:2005)",
+      "wert": 0.6,
+      "einheit": ""
+    },
+    {
+      "name": "Werkstoffbeiwert km bis Stahlsorte S460 (EC3 Gen2 2024)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Werkstoffbeiwert km über Stahlsorte S460 (EC3 Gen2 2024)",
+      "wert": 0.9,
+      "einheit": ""
+    },
+    {
+      "name": "Obergrenze Beiwert alpha_b (EC3 Gen2 2024)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Formel Lochleibungstragfähigkeit F_b,Rd (EC3:2005 / EC9)",
+      "wert": "F_b,Rd = (k_1 · α_b · f_u · d · t) / γ_M2",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Beiwert alpha_b in Kraftrichtung (EC3:2005 / EC9)",
+      "wert": "α_b = min(α_d; f_ub / f_u; 1,0)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Beiwert alpha_d Randschrauben (EC3:2005)",
+      "wert": "α_d = e_1 / (3 · d_0)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Beiwert alpha_d Innenschrauben (EC3:2005)",
+      "wert": "α_d = p_1 / (3 · d_0) - 0,25",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Beiwert k1 Randschrauben (EC3:2005)",
+      "wert": "k_1 = min(2,8 · e_2 / d_0 - 1,7; 1,4 · p_2 / d_0 - 1,7; 2,5)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Beiwert k1 Innenschrauben (EC3:2005)",
+      "wert": "k_1 = min(1,4 · p_2 / d_0 - 1,7; 2,5)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Lochleibungstragfähigkeit F_b,Rd (EC3 Gen2 2024)",
+      "wert": "F_b,Rd = (k_m · α_b · f_u · d · t) / γ_M2",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Beiwert alpha_b Randschrauben (EC3 Gen2 2024)",
+      "wert": "α_b = min(e_1 / d_0; 3 · f_ub / f_u; 3)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Beiwert alpha_b Innenschrauben (EC3 Gen2 2024)",
+      "wert": "α_b = min(p_1 / d_0 - 0,5; 3 · f_ub / f_u; 3)",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "Stahl",
+      "Aluminium",
+      "EN AW-6082 T6"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Stahlbau",
+      "Aluminiumbau"
+    ],
+    "feature": [
+      "Schraubverbindung",
+      "Bohrung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": [
+      "4.6",
+      "5.6",
+      "8.8",
+      "10.9"
+    ]
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/bolt-design-properties",
+      "stelle": "Abschnitt Notes & Details: Bearing strength of bolts (EN 1993-1-8 Table 3.4)",
+      "zitat": "The bearing resistance of the bolt Fb,Rd should be verified against the applied shear load Fv,Ed in accordance with EN1993-1-8 Table 3.4:",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.newsteelconstruction.com/wp/wp-content/uploads/2024/12/NSCJan2025tech.pdf",
+      "stelle": "Seiten 1–2 (Current EN rules und Generation 2 rules for bearing resistance)",
+      "zitat": "According to EN 1993-1-8:2005 the resistance of a bolt in bearing is given by:",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://shop.h-of.de/media/pdf/a3/g0/27/BBT-Statik-2022.pdf",
+      "stelle": "Abschnitt 1.1 Normen (DIN EN 1993 / DIN EN 1999) und Lochleibungsnachweise an EN AW 6082 T6",
+      "zitat": "Bemessung und Konstruktion von Aluminiumtragwerken",
+      "abgerufen": "2026-12-05"
+    }
+  ],
+  "begruendung": "Bei querbelasteten Scher-/Lochleibungsverbindungen bilden α_b und k_1 das Zusammenspiel von Lochleibungsstauchung direkt vor dem Schraubenschaft (Obergrenze 2,5 · f_u bzw. Begrenzung über f_ub/f_u) und einem vorzeitigen Ausreißen oder Spalten zum Blechrand hin (lineare Abminderung bei kleinen Rand- und Lochabständen e_1, p_1, e_2, p_2 bezogen auf d_0) ab.",
+  "ausnahmen": "Die angegebenen Gleichungen gelten für normale Rundlöcher bei Einhaltung der normativen Mindestabstände. Bei Senkschrauben ist die wirksame Blechdicke um die halbe Senktiefe zu vermindern; für Langlöcher im Aluminiumbau nach EN 1999-1-1 gelten gesonderte Abminderungen für α_b. In EN 1993-1-8:2024 (Generation 2) ersetzt ein zusätzlicher Nettoquerschnittsnachweis quer zum Rand (mit e_2) den bisherigen Faktor k_1.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passschrauben_scherverbindungen_lochspiel"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "randabstand_bohrung_kante"
+    }
+  ]
+}

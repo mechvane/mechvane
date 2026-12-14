@@ -354,21 +354,35 @@ def neue_dossiers(repo: Path = REPO_ROOT, since: Optional[dt.datetime] = None, r
     if any(r.returncode != 0 for r in runs):
         return None
     files = {l.strip() for l in "\n".join(r.stdout for r in runs).splitlines() if l.strip().endswith(".json")}
-    return sorted(Path(f).stem for f in files if not _aus_gliederung(repo, f, ref))
+    return sorted(Path(f).stem for f in files if not _aus_gliederung(repo, f, ref, since))
 
 
-def _aus_gliederung(repo: Path, rel_path: str, ref: Optional[str]) -> bool:
+def _aus_gliederung(repo: Path, rel_path: str, ref: Optional[str], since: Optional[dt.datetime] = None) -> bool:
     """A dossier drawn from a textbook outline (herkunft "gliederung", #269) is imported in waves the user approves; it does
-    not use up the weekly cap for new topics (user 2026-12-04). Unreadable or deleted files count (conservative)."""
+    not use up the weekly cap for new topics (user 2026-12-04). Reads herkunft from the adding commit(s) so a later edit
+    cannot free a slot in the cap (#278); untracked/staged files are read from the working tree. Unreadable files count."""
     try:
+        log_cmd = ["git", "-C", str(repo), "log"] + ([ref] if ref else [])
+        if since is not None:
+            log_cmd.append(f"--since={since.isoformat()}")
+        log_cmd += ["--diff-filter=A", "--format=%H", "--", rel_path]
+        log = subprocess.run(log_cmd, capture_output=True, text=True, encoding="utf-8", timeout=30)
+        if log.returncode != 0:
+            return False
+        commits = [h.strip() for h in log.stdout.splitlines() if h.strip()]
+        if commits:
+            for commit in commits:
+                r = subprocess.run(["git", "-C", str(repo), "show", f"{commit}:{rel_path}"], capture_output=True, text=True,
+                                   encoding="utf-8", timeout=30)
+                if r.returncode != 0:
+                    return False
+                data = json.loads(r.stdout)
+                if not (isinstance(data, dict) and data.get("herkunft") == "gliederung"):
+                    return False
+            return True
         if ref:
-            r = subprocess.run(["git", "-C", str(repo), "show", f"{ref}:{rel_path}"], capture_output=True, text=True,
-                               encoding="utf-8", timeout=30)
-            if r.returncode != 0:
-                return False
-            data = json.loads(r.stdout)
-        else:
-            data = json.loads((Path(repo) / rel_path).read_text(encoding="utf-8"))
+            return False
+        data = json.loads((Path(repo) / rel_path).read_text(encoding="utf-8"))
     except (OSError, ValueError, subprocess.SubprocessError):
         return False
     return isinstance(data, dict) and data.get("herkunft") == "gliederung"

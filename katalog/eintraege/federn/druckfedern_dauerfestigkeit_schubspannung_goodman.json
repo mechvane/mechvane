@@ -23,21 +23,6 @@
       "einheit": "Lastwechsel"
     },
     {
-      "name": "Nenner- bzw. Zählerfaktor in Schubspannungsformel τ = 8·D·F / (π·d^3)",
-      "wert": 8,
-      "einheit": ""
-    },
-    {
-      "name": "Zählerkonstante Spannungskorrekturfaktor k nach Bergsträsser ((D/d + 0,5)/(D/d - 0,75))",
-      "wert": 0.5,
-      "einheit": ""
-    },
-    {
-      "name": "Nennerkonstante Spannungskorrekturfaktor k nach Bergsträsser ((D/d + 0,5)/(D/d - 0,75))",
-      "wert": 0.75,
-      "einheit": ""
-    },
-    {
       "name": "Zulässige statische Schubspannung Druckfeder bezogen auf Mindestzugfestigkeit R_m (τ_zul)",
       "wert": 0.5,
       "einheit": ""
@@ -51,6 +36,26 @@
       "name": "Überlebenswahrscheinlichkeit der Wöhler-Linien als Grundlage für Goodman-Diagramme",
       "wert": 90,
       "einheit": "%"
+    },
+    {
+      "name": "Formel unkorrigierte Schubspannung τ Druckfeder",
+      "wert": "τ = (8 · D · F) / (π · d^3) = (G · d · s) / (π · n · D^2)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Spannungskorrekturfaktor k nach Bergsträsser",
+      "wert": "k = (D/d + 0,5) / (D/d - 0,75)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel korrigierte Schubspannung τ_k",
+      "wert": "τ_k = k · τ",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Hubspannung τ_kH",
+      "wert": "τ_kH = τ_k2 - τ_k1",
+      "einheit": "N/mm²"
     }
   ],
   "geltungsbereich": {

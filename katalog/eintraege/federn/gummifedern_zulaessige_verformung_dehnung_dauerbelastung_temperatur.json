@@ -1,0 +1,151 @@
+{
+  "id": "gummifedern_zulaessige_verformung_dehnung_dauerbelastung_temperatur",
+  "aussage": "Bei Gummifedern (Elastomerfedern und Gummi-Metall-Elementen) muss die zulässige prozentuale Verformung unter Dauerbelastung deutlich unterhalb der hohen Bruchdehnung von Elastomeren (teils über 550 %) begrenzt werden, um progressives Versteifen, unzulässiges Setzen (Kriechen/Druckverformungsrest), Haftungsrisse und innere Eigenerwärmung zu vermeiden: (1) Für an Metall anvulkanisierte Gummielemente unter Druckdauerbelastung gilt nach STS als Richtwert eine maximale Stauchung (Deformation) von 20 bis 25 % der Gummihöhe; oberhalb von 30 % setzt nach Mecanocaucho und Sheridan eine ausgeprägt progressive Versteifung ein, weshalb Druck- und Zugbeanspruchungen zur linearen Vorauslegung auf unter 30 % begrenzt werden (direkte Zugbelastung ist wegen Schälspannungen an den Haftflächen möglichst ganz zu vermeiden). (2) Unter Schubbelastung verhalten sich Elastomere bis etwa 75 bis 100 % Scherdehnung näherungsweise linear (ab > 75 % treten Zuganteile auf); als praktischer Auslegungsrichtwert für statische Schubverformung nennt Sheridan 20 %, während dynamische Schwingungsisolatoren auf maximal 30 bis 40 % dynamische Verformung begrenzt werden, um Ermüdung und Erwärmung gering zu halten. (3) Für gegossene bzw. zylindrische Polyurethan-Elastomerfedern (PUR nach DIN ISO 10069-1) geben RRG und HUG Technik / EFFBE eine dauerdynamisch zulässige Stauchung von maximal 35 % bei 70 bis 80 Shore A, 30 % bei 92 Shore A (Setzneigung 5 bis 8 % der Ursprungshöhe, Druckverformungsrest nach DIN 53517 < 30 % nach 24 h bei 70 °C) und 25 % bei 90 Shore A an. (4) Temperatureinfluss: Naturkautschuk (NR) darf dauernd höchstens etwa +75 °C (Katalogbereich −40 bis +80 °C) ausgesetzt werden; unterhalb von −30 bis −40 °C versteift Kautschuk bis zum spröden Glasübergang, und oberhalb von +80 °C beschleunigt sich die thermische Alterung (CR/NBR −30 bis +100 °C, PUR im Dauerbetrieb −20 bis +80 °C). Zugleich steigt das Kriechen unter Dauerlast stark mit der Temperatur an und ist bei 60 °C je nach Elastomer-Mischung zwei- bis neunmal größer als bei 25 °C (Mecanocaucho).",
+  "werte": [
+    {
+      "name": "Zulässige Druckverformung an Metall befestigter Gummielemente unter Dauerbeanspruchung (STS)",
+      "bereich": [20, 25],
+      "einheit": "%"
+    },
+    {
+      "name": "Obergrenze linearer Druck- und Zugverformung von Elastomeren (Sheridan / Mecanocaucho)",
+      "wert": 30,
+      "einheit": "%"
+    },
+    {
+      "name": "Richtwert statische Schubverformung eines Elastomer-Schwingungsisolators (Sheridan)",
+      "wert": 20,
+      "einheit": "%"
+    },
+    {
+      "name": "Maximal zulässige dynamische Verformung von Elastomer-Schwingungsdämpfern (Sheridan)",
+      "bereich": [30, 40],
+      "einheit": "%"
+    },
+    {
+      "name": "Übergangsbereich linearer Schubverformung von Elastomeren (Sheridan; ab > 75 % Zuganteil)",
+      "bereich": [75, 100],
+      "einheit": "%"
+    },
+    {
+      "name": "Maximal zulässige dauerdynamische Verformung PUR-Elastomerfedern 70–80 Shore A nach DIN ISO 10069-1 (RRG)",
+      "wert": 35,
+      "einheit": "%"
+    },
+    {
+      "name": "Maximal zulässige dauerdynamische Verformung PUR-Elastomerfedern 90 Shore A nach DIN ISO 10069-1 (RRG)",
+      "wert": 25,
+      "einheit": "%"
+    },
+    {
+      "name": "Setzneigung PUR-Elastomerfedern 92 Shore A bezogen auf Ursprungshöhe (HUG Technik / EFFBE)",
+      "bereich": [5, 8],
+      "einheit": "%"
+    },
+    {
+      "name": "Maximaler Druckverformungsrest PUR-Elastomerfedern 92 Shore A bei 24 h / 70 °C nach DIN 53517 (HUG Technik / EFFBE)",
+      "wert": 30,
+      "einheit": "%"
+    },
+    {
+      "name": "Höchste dauernd zulässige Einsatztemperatur für Kautschuk (STS)",
+      "wert": 75,
+      "einheit": "°C"
+    },
+    {
+      "name": "Zulässiger Einsatztemperaturbereich Naturkautschuk NR (HUG Technik)",
+      "bereich": [-40, 80],
+      "einheit": "°C"
+    },
+    {
+      "name": "Zulässiger Einsatztemperaturbereich Chloropren-Kautschuk CR und Nitrilkautschuk NBR (HUG Technik)",
+      "bereich": [-30, 100],
+      "einheit": "°C"
+    },
+    {
+      "name": "Zulässiger Einsatztemperaturbereich PUR-Elastomerfedern im Dauerbetrieb (RRG / HUG Technik)",
+      "bereich": [-20, 80],
+      "einheit": "°C"
+    },
+    {
+      "name": "Temperaturschwelle beschleunigter Alterung von Elastomerfedern (HUG Technik)",
+      "wert": 80,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Elastomer",
+      "Naturkautschuk (NR)",
+      "Chloropren-Kautschuk (CR)",
+      "Nitril-Kautschuk (NBR)",
+      "Polyurethan (PUR)"
+    ],
+    "verfahren": [
+      "Vulkanisieren",
+      "Federauslegung",
+      "Schwingungsisolierung"
+    ],
+    "feature": [
+      "Gummifeder",
+      "Elastomerfeder",
+      "Gummi-Metall-Element",
+      "Druckverformungsrest"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.sts-schwingungstechnik.de/konstruktionsaspekte/",
+      "stelle": "STS Schwingungstechnik – Konstruktionsaspekte (Dauerbeanspruchung Druck 20–25 %, Druckverformungsrest)",
+      "zitat": "Bei Druckbeanspruchung rechnet man gewöhnlich mit 1 MPa für an Metall befestigte Gummielemente, jedoch mit der Einschränkung, dass die Deformation nicht größer als 20-25% sein darf.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.sts-schwingungstechnik.de/gummi-als-baustoff/",
+      "stelle": "STS Schwingungstechnik – Gummi als Baustoff (Abschnitt D: Temperaturbeständigkeit Kautschuk)",
+      "zitat": "Die höchste Temperatur, der Kautschuk dauernd ausgesetzt werden darf, beträgt etwa +75°C.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Sheridan-1992.pdf",
+      "stelle": "Kapitel 8.1, 8.3 und 8.4 Practical Design Guidelines, S. 226, 240, 250 (75–100 % shear, 30 % compression/tension, 20 % static shear, 30–40 % dynamic strain)",
+      "zitat": "Typical vibration isolators limit dynamic strains to 30 to 40% maximum to minimize fatigue wear and heat build-up.",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.mecanocaucho.com/de/inhalt/rubber-to-metal-mounts-design-de",
+      "stelle": "AMC Mecanocaucho – Fakten zu Gummi-Metall Schwingungsdämpfern (Kriechen bei 60 °C vs. 25 °C, Druckbelastung > 30 %)",
+      "zitat": "Bei 60ºC (140ºF) ist das Kriechen des Elastomers je nach Mischung zwei- bis neunmal größer als bei 25ºC (80ºF).",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://rrg.de/wp-content/uploads/2022/04/05-137B_RRG-Elastomerfedern-pur.pdf",
+      "stelle": "RRG Elastomerfedern aus Polyurethan nach DIN ISO 10069-1 (70/80 Shore A max. 35 %, 90 Shore A max. 25 %, −20 bis +80 °C)",
+      "zitat": "Belastung Dauerdynamisch bis max. 35% Verformung",
+      "abgerufen": "2026-12-12"
+    },
+    {
+      "url": "https://www.hug-technik.com/elastomerfeder.html",
+      "stelle": "HUG Technik – Elastomerfedern (EFFBE PUR 92 Shore A, CR Typ 295, Einsatztemperaturen NR/CR/NBR und Alterung über +80 °C)",
+      "zitat": "Die Lebensdauer hängt von der dynamischen Beanspruchung ab: Dauerschwingungen mit großen Amplituden ermüden das Elastomer schneller als statische Lasten, Temperaturen über +80 °C beschleunigen die Alterung.",
+      "abgerufen": "2026-12-12"
+    }
+  ],
+  "begruendung": "Elastomere speichern Verformungsenergie durch Strecken und Abgleiten von Polymerketten (Entropieelastizität) und zeigen ein viskoelastisches Verhalten mit Hysterese. Überschreitet die Stauchung etwa 25 bis 30 %, steigen durch Querdehnungsbehinderung die inneren Druck- und Schälspannungen an den Haftflächen progressiv an; unter zyklischer Dauerlast und hoher Amplitude erwärmt die innere Dämpfungsarbeit (Hysterese) das schlecht wärmeleitende Elastomer von innen heraus und beschleunigt zusammen mit höheren Umgebungstemperaturen sowohl das Kriechen (Faktor 2 bis 9 bei 60 °C gegenüber 25 °C) als auch die thermische Alterung und Verhärtung.",
+  "ausnahmen": "Die zulässige Verformung unterscheidet sich deutlich je nach Elastomerwerkstoff, Shore-Härte, Bauform und Beanspruchungsart: Während Gummi-Metall-Elemente aus NR im Dauerbetrieb auf 20–25 % Druckverformung begrenzt werden, lassen gegossene PUR-Elastomerfedern nach DIN ISO 10069-1 (RRG/EFFBE) bei 70–80 Shore A dauerdynamisch bis 35 %, bei 90 Shore A dagegen nur bis 25 % Stauchung zu. Für andere Elastomere (z. B. EPDM, FKM, Silikon) liefern die hier zitierten Quellen keine Werte; sie sind gesondert zu belegen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_shore_haerte_schubmodul_elastizitaetsmodul"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_steifigkeit_formfaktor_druck_schub_zug"
+    }
+  ]
+}

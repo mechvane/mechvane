@@ -1,0 +1,106 @@
+{
+  "id": "din988_passscheibe_stuetzscheibe_einsatz_funktion",
+  "aussage": "DIN 988 unterscheidet zwei Bauformen von Ringscheiben für Wellen (Innendurchmesser D12) und Bohrungen (Außendurchmesser d12), die jeweils eine eigene Aufgabe erfüllen: (1) Passscheiben (Form PS) sind dünne, fein gestufte Ausgleichsscheiben (übliches Spektrum 0,10 bis 2,00 mm, stufenweise kombinierbar in Schritten von 0,1 mm; teils auch 0,15 und 0,25 mm) aus Kaltbandstahl (z. B. DIN EN 10139 DC 01C490) oder Edelstahl A2. Sie werden eingesetzt, um Axialspiel infolge von Fertigungs- und Montagetoleranzen starr auszugleichen und Maschinenteile (z. B. Zahnräder, Lager, Buchsen) zwischen einem Absatz und einem Sicherungsring nach DIN 471/472 exakt axial zu positionieren; dabei erfordern sie ebene Anlageflächen und dürfen nicht durch Fasen oder Kantenrundungen verformt werden. (2) Stützscheiben (Form SS) sind deutlich dickere, aus Federstahl (DIN EN 10132, Härte 44 bis 49 HRC bzw. 440 bis 500 HV; Dicken je nach Nenngröße 1,00 bis 3,50 mm, über 2,5 mm bzw. in größeren Abmessungen mit geschliffenen Seitenflächen) gefertigte Scheiben. Sie werden direkt vor Sicherungsringen eingesetzt, wenn das anliegende Bauteil große Kantenrundungen, Fasen oder Kantenabstände aufweist (z. B. an Wälzlagern) oder hohe Axialkräfte bei zu großen Hebelarmen g sonst nicht aufgenommen werden können: Die Stützscheibe überbrückt die Fase und schafft eine stabile, scharfkantige Anlagefläche, die ein Verformen oder Umstülpen des Sicherungsrings verhindert. Bei gleichzeitigem Toleranzausgleich und großer Fasen-/Kantenlast werden beide kombiniert: Stützscheibe direkt am Sicherungsring, Passscheibe(n) zwischen Bauteil und Stützscheibe.",
+  "werte": [
+    {
+      "name": "Dickenstufung Passscheiben DIN 988 PS (kombinierbar für Spielausgleich)",
+      "wert": 0.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Übliches Dickespektrum Passscheiben DIN 988 PS (Beneri)",
+      "bereich": [0.1, 2.0],
+      "einheit": "mm"
+    },
+    {
+      "name": "Dickenspektrum Stützscheiben DIN 988 SS (Beneri / Seeger-Orbis)",
+      "bereich": [1.0, 3.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestdicke Stützscheiben DIN 988 SS mit geschliffenen Seitenflächen (Beneri)",
+      "wert": 2.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Härte Stützscheiben DIN 988 SS aus Federstahl DIN EN 10132 (Beneri / Seeger-Orbis)",
+      "bereich": [44, 49],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Vickershärte Stützscheiben DIN 988 SS aus Federstahl DIN EN 10132 (Beneri)",
+      "bereich": [440, 500],
+      "einheit": "HV"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Federstahl",
+      "Edelstahl A2"
+    ],
+    "verfahren": [
+      "Montage",
+      "Wellenkonstruktion"
+    ],
+    "feature": [
+      "Passscheibe",
+      "Stützscheibe",
+      "Sicherungsring",
+      "Wälzlager",
+      "Welle",
+      "Bohrung"
+    ],
+    "groesse": [
+      "d1 = 3..170 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.beneri.com/de/prodotto/din-988-ss",
+      "stelle": "Produktdatenblatt DIN 988 SS Stützscheiben (Beschreibung, Werkstoff DIN EN 10132, Härte HV 440–500 / HRC 44–49, Dicken 1,00–3,50 mm, geschliffene Seitenflächen > 2,5 mm)",
+      "zitat": "Stützscheiben DIN 988 SS werden in der Regel auf Wellen bei Anwendungen mit Fasen oder abgerundeten Bauteilen verwendet, um eine scharfkantige Anlage für die Sicherungsringe zu erzielen.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.beneri.com/de/prodotto/din-988-ps",
+      "stelle": "Produktdatenblatt DIN 988 PS Passscheiben (Beschreibung und Maßliste Dicken 0,10–2,00 mm)",
+      "zitat": "Passscheiben DIN 988 PS werden empfohlen, um das Axialspiel aufgrund von Fertigungstoleranzen zu verringern.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://normquelle.de/blogs/ratgeber/passscheiben-din-988-tabelle",
+      "stelle": "Abschnitte Passscheibe und Stützscheibe, Passscheiben in Kombination mit Sicherungsringen und Passscheiben oder Tellerfedern?",
+      "zitat": "DIN 988 beschreibt zwei Bauteile: die Passscheibe zum Ausgleichen von Spiel und die etwas dickere Stützscheibe, die zum Beispiel einen Sicherungsring abstützt.",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/zertifikate/SEEGER-KATALOGUE-light-2022_11.pdf",
+      "stelle": "Gruppe 6 Paß- und Stützscheiben DIN 988 (S. 94–97: PS 0,1 mm Dickenstufung, SS Federstahl HRC 44–49) und Kap. 7 Bild 9 (S. 124: Hebelarm g)",
+      "zitat": "Seeger-Stützscheibe zwischen Seeger-Ring und Maschinenteil",
+      "abgerufen": "2026-12-09"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Passscheibe",
+      "stelle": "Artikel Passscheibe (Einsatz zum Toleranz- und Spaltausgleich nach DIN 988)",
+      "zitat": "Passscheiben dienen zum Anpassen oder Ausfüllen von Spalten zwischen runden Teilen, die auf Grund der zugelassenen Toleranzen der Einzelteilabmessungen mehr oder weniger groß sein können.",
+      "abgerufen": "2026-12-09"
+    }
+  ],
+  "begruendung": "Dünne Passscheiben (ab 0,1 mm) besitzen nur geringe Biegesteifigkeit und eine geringere Werkstofffestigkeit als vergütete Stützscheiben; liegen sie unmittelbar an einer großen Lagerfase oder einem Sicherungsring unter hoher Axiallast an, verformen sie sich in die Fase hinein, oder der Sicherungsring hebt sich durch den großen Hebelarm g aus der Nut. Die dicke, gehärtete Stützscheibe (44–49 HRC) bildet dagegen eine biegesteife, scharfkantige Stützschulter, sodass der Sicherungsring vollflächig abgestützt wird und dünnere Passscheiben bei Bedarf zwischen Bauteil und Stützscheibe eingeklemmt bleiben können.",
+  "ausnahmen": "Sowohl Passscheiben als auch Stützscheiben nach DIN 988 wirken rein starr; soll Axialspiel im Betrieb federnd aufgenommen werden (z. B. zum Ausgleich von Wärmedehnung oder Verschleiß), sind stattdessen Tellerfedern nach DIN EN 16983 (DIN 2093) einzusetzen. Beim Stapeln von Passscheiben sollten möglichst wenige, dickere Einzelscheiben gewählt werden, damit Fügespalte und Verzug das Gesamtmaß nicht verfälschen. An Wälzlagern ist der Außendurchmesser d2 so zu prüfen, dass die Scheibe ausschließlich am Innenring (bzw. bei Bohrungseinbau am Außenring) anliegt und nicht an Dichtungen oder Käfigen schleift.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din988_passscheiben_stuetzscheiben_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    }
+  ]
+}

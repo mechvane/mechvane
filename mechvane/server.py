@@ -11,7 +11,7 @@ import struct
 
 from mcp.server.fastmcp import FastMCP, Image
 
-from . import bom, bolted, design_rules, step_import, modeling, geometry as g, iso286, katalog, links, query, sc_errors, sketch_rule, standard_parts, state_delta, themen, tree
+from . import bom, bolted, buch, design_rules, step_import, modeling, geometry as g, iso286, katalog, katalog_suche, links, query, sc_errors, sketch_rule, standard_parts, state_delta, themen, tree
 from .documents import ASSEMBLY, PART, Workspace, check_windows_writable, reload_windows
 
 mcp = FastMCP(
@@ -112,10 +112,37 @@ def iso_fit(nominal: float, fit: str) -> dict:
 
 
 @mcp.tool()
+def knowledge_search(question: str, area: str | None = None, material: str | None = None, process: str | None = None,
+                     limit: int = 5) -> dict:
+    """Search the engineering knowledge catalog (rules and values with sources: screws, threads, fits, bearings, shafts,
+    springs, seals, bonding, sheet metal, CNC, 3D printing, injection moulding, materials). Read-only. Ask in German or
+    English, with the technical terms and sizes you know ("M8 8.8 tightening torque", "Einschraubtiefe Aluminium").
+    `area`: one folder of the catalog (e.g. "schrauben", "passungen"); `material`/`process` drop entries scoped to other
+    materials or processes. Each hit gives the statement, values with units, scope, check status and one source; `nur_regel`
+    marks a rule without values. Use knowledge_entry for the whole entry and its neighbours. No hits: call knowledge_gap."""
+    return katalog_suche.search_tool(question, katalog.load(include_private=True, validate_entries=False),
+                                     themen.load(strict=False), area, material, process, limit)
+
+
+@mcp.tool()
+def knowledge_entry(id: str) -> dict:
+    """One entry of the knowledge catalog in full (statement, reasoning, exceptions, all values, scope, sources with short
+    quotes) and its direct neighbours in both directions: `gilt_fuer`, `leitet_ab`, `widerspricht` (compare before use),
+    `ersetzt` (use the replacing entry). Cite the source, not the catalog."""
+    entries = katalog.load(include_private=True, validate_entries=False)
+    out = katalog_suche.full_entry(id, entries, katalog_suche.areas().get(id))
+    if out is None:
+        hits = katalog_suche.suche(id.replace("_", " "), entries, 5, min_coverage=0, min_score=0)
+        return {"error": f"no entry {id!r}", "similar": [h["id"] for h in hits]}
+    return out
+
+
+@mcp.tool()
 def knowledge_gap(question: str, wanted_values: list[str] | None = None, material: str | None = None,
                   process: str | None = None, context: str = "", topic: str | None = None) -> dict:
-    """Report that the knowledge catalog has no answer to an engineering question (ADR 0005). Call it when a catalog
-    search found nothing that settles the question, before answering from general knowledge.
+    """Report that the knowledge catalog has no answer to an engineering question (ADR 0005). Search with
+    knowledge_search first; call this when it found nothing that settles the question, before answering from general
+    knowledge.
     `wanted_values`: quantities you need, e.g. ["zulässige Dehnung %", "Federrate N/mm"]. `context`: what you were doing;
     it stays in the private local gap file and is never published. `topic`: id of an existing dossier this belongs to,
     or a new snake_case id you propose. Returns matching catalog entries and dossiers (check them first: reuse a dossier
@@ -129,13 +156,21 @@ def knowledge_gap(question: str, wanted_values: list[str] | None = None, materia
     gb = {k: [v] for k, v in (("werkstoff", material), ("verfahren", process)) if v}
     rec = themen.melden(question, [{"name": w} for w in (wanted_values or [])], gb, context, topic, status)
     out = {"gap": rec["id"], "status": rec["status"],
-           "catalog": themen.katalog_treffer(question, katalog.load(include_private=True, validate_entries=False)),
+           "catalog": [{"id": h["id"], "aussage": h["aussage"][:200], "treffer": h["score"]} for h in
+                       _gap_hits(question)],
            "dossiers": themen.kandidaten(question, dossiers), "cap": cap}
     if status == "wartet":
         out["note"] = f"weekly cap of {cap['deckel']} new dossiers reached: the gap waits; work on an existing dossier or tell the user"
     elif topic and topic in known:
         out["note"] = f"linked to dossier {topic}; see knowledge_topic for its open questions"
     return out
+
+
+def _gap_hits(question: str) -> list:
+    entries = katalog.load(include_private=True, validate_entries=False)
+    by_id = {e["id"]: e for e in entries}
+    return [{"id": r["id"], "aussage": by_id[r["id"]]["aussage"], "score": r["score"]}
+            for r in katalog_suche.suche(question, entries, 5, min_score=0)]
 
 
 @mcp.tool()
@@ -156,6 +191,25 @@ def knowledge_topic(topic: str | None = None) -> dict:
                             "eintraege": [{"id": x, "aussage": by_id[x]["aussage"][:200]} for x in q["eintraege"] if x in by_id]}
                            for q in d["leitfragen"]],
             "verdrahtet_in": d["verdrahtet_in"], "siehe_auch": d["siehe_auch"]}
+
+
+@mcp.tool()
+def book_search(query: str, limit: int = 5) -> dict:
+    """Search the user's own engineering books (private, only when MECHVANE_BOOK_DIR is set up with a cleared work).
+    Returns pages best first with printed page number, running head (chapter) and a short passage.
+    The books are German: search with German technical terms, short and specific (e.g. "Kehlnaht Mindestdicke",
+    "Passfeder Nut Toleranz", "Spannmoment M8 8.8"). The book has its own words: when the hits miss, try its synonym
+    (Einschraublänge for Einschraubtiefe, Spannmoment for Anziehdrehmoment, Knicksicherheit for Knickung); tables are
+    named "TB <chapter>-<n>". Read a whole page with book_page.
+    Cite as work, edition and page. A value from a book may guide a design; for the public catalog it needs a free source."""
+    return buch.search(query, limit)
+
+
+@mcp.tool()
+def book_page(page: int | None = None, pdf_page: int | None = None, book: str | None = None) -> dict:
+    """Text of one page of the user's private book (see book_search), by printed page number or by PDF page. `book`: the
+    `buch` id of a search hit when more than one book is set up (default the first)."""
+    return buch.page(seite=page, pdf=pdf_page, book=book)
 
 
 @mcp.tool()

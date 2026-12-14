@@ -1,0 +1,148 @@
+{
+  "id": "din1445_bolzen_mit_kopf_gewindezapfen",
+  "aussage": "Bolzen nach DIN 1445 sind keine Bolzen ohne Kopf (diese regelt DIN EN ISO 2340 bzw. früher DIN 1443/DIN 1433), sondern Bolzen mit flachem Zylinderkopf und metrischem Gewindezapfen (Gewindebolzen), die einseitig durch den Kopf und gegenseits über eine Mutter statt über ein Splintloch gesichert werden. Kennzeichnende Abmessungen sind der Schaftdurchmesser d1 (Toleranzfeld h11, Gesamtbereich 8 bis 100 mm; Vorzugs- bzw. Hauptbereich nach fasten.it 8 bis 30 mm, mbo Oßwald 8 bis 90 mm), das metrische Außengewinde d2 (M6 bis M64) mit Mindestgewindelänge b min (11 bis 84 mm), der Kopfdurchmesser d3 (h14, 14 bis 120 mm), die Kopfhöhe k (js14, 3 bis 13 mm), der Unterkopfradius r (0,6 bis 1 mm), das Maß s (11 bis 110 mm), der Zapfenansatz z2 ≈ (1 bis 3 mm) sowie die Gesamtlänge bzw. Nennlänge l2 (js15, handelsüblicher Bereich 16 bis 200 mm) neben der Klemmlänge l1. Übereinstimmend nach fasten.it und mbo Oßwald gelten für (d1 h11 / d2 / b min / d3 h14 / k js14 in mm): 8 / M6 / 11 / 14 / 3; 10 / M8 / 14 / 18 / 4; 12 / M10 / 17 / 20 / 4; 14 / M12 / 20 / 22 / 4; 16 / M12 / 20 / 25 / 4,5; 18 / M12 / 20 / 28 / 5; 20 / M16 / 25 / 30 / 5; 22 / M16 / 25 / 33 / 5,5; 24 / M20 / 29 / 36 / 6; 27 / M20 / 29 / 40 / 6; 30 / M24 / 36 / 44 / 8; 33 / M24 / 36 / 47 / 8; 36 / M27 / 39 / 50 / 8; 40 / M30 / 42 / 55 / 8; 45 / M33 / 45 / 60 / 9; 50 / M36 / 49 / 66 / 9; 55 / M39 / 52 / 72 / 11; 60 / M42 / 58 / 78 / 12; 70 / M45 / 61 / 90 / 13; 80 / M52 / 68 / 100 / 13; 90 / M56 / 78 / 110 / 13; sowie bei fasten.it zusätzlich 100 / M64 / 84 / 120 / 13.",
+  "werte": [
+    {
+      "name": "Schaftdurchmesserbereich d1 (h11) nach DIN 1445 (fasten.it)",
+      "bereich": [8, 100],
+      "einheit": "mm"
+    },
+    {
+      "name": "Haupt-Nenndurchmesserbereich d1 nach DIN 1445 (fasten.it)",
+      "bereich": [8, 30],
+      "einheit": "mm"
+    },
+    {
+      "name": "Kopfdurchmesserbereich d3 (h14) nach DIN 1445",
+      "bereich": [14, 120],
+      "einheit": "mm"
+    },
+    {
+      "name": "Kopfhöhenbereich k (js14) nach DIN 1445",
+      "bereich": [3, 13],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestgewindelänge b min nach DIN 1445 (für d1 = 8..100 mm)",
+      "bereich": [11, 84],
+      "einheit": "mm"
+    },
+    {
+      "name": "Handelsüblicher Nennlängenbereich l2 (js15) nach DIN 1445 (mbo Oßwald)",
+      "bereich": [16, 200],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Gewinde d2 / b min / d3 / k",
+      "wert": "M8 / b min = 14 mm / d3 = 18 mm / k = 4 mm",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 12 mm: Gewinde d2 / b min / d3 / k",
+      "wert": "M10 / b min = 17 mm / d3 = 20 mm / k = 4 mm",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 16 mm: Gewinde d2 / b min / d3 / k",
+      "wert": "M12 / b min = 20 mm / d3 = 25 mm / k = 4,5 mm",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 20 mm: Gewinde d2 / b min / d3 / k",
+      "wert": "M16 / b min = 25 mm / d3 = 30 mm / k = 5 mm",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 24 mm: Gewinde d2 / b min / d3 / k",
+      "wert": "M20 / b min = 29 mm / d3 = 36 mm / k = 6 mm",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 30 mm: Gewinde d2 / b min / d3 / k",
+      "wert": "M24 / b min = 36 mm / d3 = 44 mm / k = 8 mm",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Automatenstahl",
+      "Stahl",
+      "Vergütungsstahl",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Montage"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzenverbindung",
+      "Gewindezapfen",
+      "Gelenk"
+    ],
+    "groesse": [
+      "8 mm",
+      "10 mm",
+      "12 mm",
+      "14 mm",
+      "16 mm",
+      "18 mm",
+      "20 mm",
+      "22 mm",
+      "24 mm",
+      "27 mm",
+      "30 mm",
+      "33 mm",
+      "36 mm",
+      "40 mm",
+      "45 mm",
+      "50 mm",
+      "55 mm",
+      "60 mm",
+      "70 mm",
+      "80 mm",
+      "90 mm",
+      "100 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.mbo-osswald.de/konfiguratoren/bolzen-din-1445",
+      "stelle": "Maßtabelle Bolzen DIN 1445 (d1 h11 = 8..90 mm, b min, d2, d3 h14, k js14, r, s, z2, Längen l2 js15 = 16..200 mm)",
+      "zitat": "Bolzen mit Kopf und Gewindezapfen (Gewindebolzen) DIN 1445",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/din_1445",
+      "stelle": "Maßtabelle DIN 1445 (d1 = 8..100 mm, b min, d2, d3 h14, k js14, r, s nom, z)",
+      "zitat": "Clevis pins with head and threaded portion with a metric thread and constant pin lengths with nominal diameters d1 of 8 mm to 30 mm.",
+      "abgerufen": "2026-12-07"
+    },
+    {
+      "url": "https://vossloh.info/bolzen/",
+      "stelle": "Produktübersicht Bolzen (Abgrenzung Bolzen mit Gewindezapfen DIN 1445 vs. Bolzen ohne Kopf DIN 1433 / DIN 1443 / ISO 2340)",
+      "zitat": "Bolzen mit Gewindezapfen / Gewindebolzen DIN 1438, DIN 1445",
+      "abgerufen": "2026-12-07"
+    }
+  ],
+  "begruendung": "Durch den im Durchmesser gegenüber dem Schaft d1 abgesetzten Gewindezapfen d2 bildet der Übergang zwischen Schaft und Zapfen eine definierte Schulter (bzw. das Bauteil verspannt bis an die Nennlänge/Klemmlänge), sodass sich der Bolzen als festsitzender Lager- oder Achsbolzen spielfrei mit einer Mutter verschrauben lässt, ohne dass eine Splint-Querbohrung den Zapfen schwächt.",
+  "ausnahmen": "DIN 1445 ersetzt keine Bolzen ohne Kopf (dafür gelten DIN EN ISO 2340 bzw. früher DIN 1443 und DIN 1433), sondern entspricht geometrisch einem Kopfbolzen analog DIN EN ISO 2341 / DIN 1444 mit Gewindezapfen statt Splintloch. Bei großen Durchmesserstufen oberhalb d1 = 30 mm bis 100 mm weist der Text auf fasten.it nur auf den Hauptbereich 8 bis 30 mm hin, während die Maßtabelle auf derselben Seite und mbo Oßwald die vollständige Reihe bis 90 bzw. 100 mm führen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_gelenk_axiale_sicherung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2341_bolzen_mit_kopf_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2340_bolzen_ohne_kopf_abmessungen"
+    }
+  ]
+}

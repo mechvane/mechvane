@@ -1,0 +1,167 @@
+{
+  "id": "schweissverbindungen",
+  "titel": "Schweißverbindungen im Maschinenbau und Stahlbau",
+  "bereich": "konstruktion",
+  "angelegt": "2026-12-06",
+  "herkunft": "gliederung",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Welche Streckgrenze Re und Zugfestigkeit Rm in N/mm² gelten nach DIN EN 1993-1-1 für warmgewalzten Baustahl, abhängig von Stahlsorte und Erzeugnisdicke?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f2",
+      "frage": "Welche Nennwerte der Streckgrenze Re und Zugfestigkeit Rm in N/mm² gelten für Gusswerkstoffe nach DIN EN 1993-1-8 mit Nationalem Anhang?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f3",
+      "frage": "Welcher Korrelationsbeiwert βw gilt für Kehlnähte nach DIN EN 1993-1-8 in Abhängigkeit von der Stahlsorte?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f4",
+      "frage": "Welche maximalen Verhältnisse c/t gelten nach DIN EN 1993-1-1 für ein- und beidseitig gelagerte Plattenstreifen unter Druck, damit sie voll mittragen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Welche zulässigen Abstände in mm zwischen Schweißpunkten gelten im Stahlbau nach DIN EN 1993-1-3, abhängig von der Blechdicke?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f6",
+      "frage": "Welchen Knicklinien sind Druckstabquerschnitte nach DIN EN 1993-1-1 zuzuordnen, und welche Imperfektionsbeiwerte α hat jede Knicklinie?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f7",
+      "frage": "Welcher Dickenbeiwert gilt für geschweißte Bauteile im Maschinenbau nach DVS 1612 in Abhängigkeit von der Bauteildicke?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f8",
+      "frage": "Welche zulässigen Dauerfestigkeitswerte als Oberspannung in N/mm² gelten für Schweißverbindungen im Maschinenbau nach DVS 1612 bei Bauteildicken von 2 mm bis 10 mm und mehr als 2 Millionen Lastwechseln?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f9",
+      "frage": "Welche Festigkeitskennwerte K in N/mm² gelten im Druckbehälterbau nach AD 2000 bei erhöhten Temperaturen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f10",
+      "frage": "Welche Sicherheitsbeiwerte gelten für Druckbehälter nach AD 2000-Merkblatt B0 für Streckgrenze und Zeitstandfestigkeit?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f11",
+      "frage": "Welche Berechnungsbeiwerte C gelten für ebene Platten und Böden nach AD 2000-Merkblatt B5, abhängig von Lagerung und Befestigung?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f12",
+      "frage": "Welche Allgemeintoleranzen in mm und Grad gelten für Längen-, Winkel- und Formmaße von Schweißkonstruktionen nach DIN EN ISO 13920?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f13",
+      "frage": "Welche Bewertungsgruppen (B, C, D) gelten nach DIN EN ISO 5817 für Unregelmäßigkeiten wie Poren, Einbrand und Kantenversatz bei Stahlschweißverbindungen, und welche Grenzmaße in mm ergeben sich daraus?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f14",
+      "frage": "Wie werden Schweißnähte nach DIN EN ISO 2553 symbolisch dargestellt, und welche Angaben wie Nahtdicke und Nahtlänge gehören in die Zeichnung?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f15",
+      "frage": "Welche Konstruktionsregeln bestimmen Nahtart, Nahtdicke, Bauteilabstand und Nahtanordnung, damit der Kraftfluss stetig verläuft und der Verzug gering bleibt?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+      ]
+    },
+    {
+      "id": "f16",
+      "frage": "Welche Maßnahmen begrenzen den Verzug geschweißter Bauteile, etwa durch Wärmeeinbringung, Nahtfolge und symmetrische Anordnung?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f17",
+      "frage": "Welche Bauform ist im Bauformenkatalog der DVS 1612 welcher Kerbfallgruppe zuzuordnen, und nach welchen Merkmalen wird dabei unterschieden?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f18",
+      "frage": "Welche Berechnungstemperatur ist für Druckbehälter nach AD 2000-Merkblatt B0 anzusetzen, abhängig von Betriebs- und Auslegungsbedingungen?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f19",
+      "frage": "Wie wird die Tragfähigkeit einer Kehlnaht nach DIN EN 1993-1-8 mit dem Korrelationsbeiwert βw nachgewiesen, und welche Schnittgrößen und Nahtspannungen gehen dabei ein?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f20",
+      "frage": "Wie wird der Dauerfestigkeitsnachweis einer Schweißverbindung nach DVS 1612 geführt, mit Nennspannung, Dickenbeiwert und Sicherheitsbeiwert?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f21",
+      "frage": "Wie wird die erforderliche Wanddicke eines zylindrischen Druckbehälters nach AD 2000 bestimmt, mit Festigkeitskennwert, Sicherheitsbeiwert und Schweißnahtfaktor?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f22",
+      "frage": "Wie wird der Knicknachweis eines geschweißten Druckstabs nach DIN EN 1993-1-1 geführt, mit Abminderungsfaktor χ aus der Knicklinie und dem Schlankheitsgrad?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

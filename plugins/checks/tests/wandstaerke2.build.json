@@ -1,0 +1,10 @@
+{
+ "comment": "Block centered on z = 0 (height 12 mm) with two pairs of parallel blind holes from opposite sides spaced 0.5 mm apart laterally: one non-overlapping pair (z in [1, 6] and [-6, -1], both with negative t_range before the sign flip, skipped) and one overlapping pair (z in [-1, 6] and [-6, 1], overlap 2 mm, triggers wall thickness between holes)",
+ "commands": [
+  {"command": "solid.box", "params": {"length": 60, "width": 30, "height": 12, "corner": [-30, -15, -6], "name": "Block"}},
+  {"command": "solid.hole", "params": {"position": [-20, 0, 6], "direction": [0, 0, -1], "diameter": 4, "depth": 5, "name": "OppNoOvTop"}},
+  {"command": "solid.hole", "params": {"position": [-15.5, 0, -6], "direction": [0, 0, 1], "diameter": 4, "depth": 5, "name": "OppNoOvBot"}},
+  {"command": "solid.hole", "params": {"position": [15.5, 0, 6], "direction": [0, 0, -1], "diameter": 4, "depth": 7, "name": "OppOvTop"}},
+  {"command": "solid.hole", "params": {"position": [20, 0, -6], "direction": [0, 0, 1], "diameter": 4, "depth": 7, "name": "OppOvBot"}}
+ ]
+}

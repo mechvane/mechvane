@@ -1,0 +1,139 @@
+{
+  "id": "welle_kritische_drehzahl_rayleigh_naeherung",
+  "aussage": "Die erste biegekritische Drehzahl n_k einer rotierenden Welle wird näherungsweise nach dem Rayleigh-Verfahren (Rayleigh–Ritz-Energiemethode) aus den Massen bzw. Gewichtskräften und den zugehörigen statischen Durchbiegungen unter Eigengewicht bestimmt. Für eine in n Massenabschnitte bzw. Scheiben mit Gewichtskräften w_i = m_i · g und statischen Durchbiegungen y_i unterteilte Welle folgt die erste Eigenkreisfrequenz aus dem Gleichsetzen maximaler kinetischer und potenzieller Energie zu ω_1 ≈ sqrt(g · Σ(w_i · y_i) / Σ(w_i · y_i²)) bzw. ω_1 ≈ sqrt(g · Σ(m_i · y_i) / Σ(m_i · y_i²)) (mit g = 9,81 m/s²). Daraus ergibt sich die kritische Drehzahl in 1/min zu n_k = ω_1 · 60 / (2 · π) = (30 / π) · ω_1 und die Eigenfrequenz zu f_k = ω_1 / (2 · π). Für eine massenlose Welle mit einer einzelnen konzentrierten Masse und statischer Durchbiegung y an der Massenstelle vereinfacht sich die Näherung zu ω_1 ≈ sqrt(g / y). Äußere Betriebskräfte wie Zahn- oder Riemenkräfte werden bei der Biegedurchbiegung für die Eigenfrequenz nicht angesetzt (schweizer-fn.de); bei mehreren Lasten auf einfachen Wellen lassen sich in der Überschlagsrechnung die Durchbiegungen aus Einzel- und Eigengewichtslast aufsummieren (Schuppelius: zwischen zwei Lagern F · L³ / (48 · E · I) und 5 · q · L⁴ / (384 · E · I), fliegend F · L³ / (3 · E · I) und q · L⁴ / (8 · E · I)). Als ergänzende untere Schranke für Mehrmassensysteme addiert die Dunkerley-Formel die reziproken Quadrate der Teil-Drehzahlen: 1 / N² = 1 / N_A² + 1 / N_B² + ... + 1 / N_n² (mit N = 94,251 · sqrt(E · I / (m · L³)) in 1/min für eine gleichförmige Welle zwischen zwei Lagern). Zur Resonanzvermeidung soll die Betriebsdrehzahl mindestens 15 % Abstand zur kritischen Drehzahl halten (Wikipedia); MITCalc empfiehlt für unterkritischen Betrieb n < 0,8 · n_k und für überkritischen Betrieb n > 1,25 · n_k (bei schnellem Durchfahren der Resonanz beim An- und Auslauf).",
+  "werte": [
+    {
+      "name": "Formel Erste Eigenkreisfrequenz nach Rayleigh-Ritz (Mehrmassensystem)",
+      "wert": "ω_1 ≈ sqrt(g · Σ(w_i · y_i) / Σ(w_i · y_i²))",
+      "einheit": "rad/s"
+    },
+    {
+      "name": "Formel Erste Eigenkreisfrequenz nach Rayleigh (Einzelmasse)",
+      "wert": "ω_1 ≈ sqrt(g / y)",
+      "einheit": "rad/s"
+    },
+    {
+      "name": "Formel Kritische Drehzahl aus Eigenkreisfrequenz",
+      "wert": "n_k = ω_1 · 60 / (2 · π)",
+      "einheit": "1/min"
+    },
+    {
+      "name": "Formel Dunkerley-Überlagerung (Mehrmassensystem)",
+      "wert": "1 / N² = 1 / N_A² + 1 / N_B² + ... + 1 / N_n²",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Kritische Drehzahl gleichförmige Welle zwischen zwei Lagern (Dunkerley)",
+      "wert": "N = 94,251 · sqrt(E · I / (m · L³))",
+      "einheit": "1/min"
+    },
+    {
+      "name": "Erdbeschleunigung g",
+      "wert": 9.81,
+      "einheit": "m/s²"
+    },
+    {
+      "name": "Mindestabstand der Betriebsdrehzahl zu kritischen Drehzahlen (Wikipedia)",
+      "wert": 15,
+      "einheit": "%"
+    },
+    {
+      "name": "Faktor Obergrenze unterkritischer Betrieb (n < Faktor · n_k, MITCalc)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor Untergrenze überkritischer Betrieb (n > Faktor · n_k, MITCalc)",
+      "wert": 1.25,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Metall"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Berechnung"
+    ],
+    "feature": [
+      "Welle",
+      "Kritische Drehzahl",
+      "Biegekritische Drehzahl",
+      "Durchbiegung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Critical_speed",
+      "stelle": "Abschnitt Critical-speed equation (Rayleigh–Ritz-Formel für segmentierte Welle)",
+      "zitat": "There are two main methods used to calculate critical speed—the Rayleigh–Ritz method and Dunkerley's method. Both calculate an approximation of the first natural frequency of vibration, which is assumed to be nearly equal to the critical speed of rotation.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Kritische_Drehzahl",
+      "stelle": "Abschnitt Kritische Drehzahl (Biege- vs. torsionskritisch, unter-/überkritischer Betrieb, 15 % Abstand)",
+      "zitat": "Hohe Steifigkeit und kurze Wellen erzielen möglicherweise eine kritische Drehzahl oberhalb der Betriebsdrehzahl, man spricht dann von unterkritischem Betrieb.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dunkerley%27s_method",
+      "stelle": "Abschnitt Dunkerley's formula (approximation)",
+      "zitat": "Dunkerley's method[1][2] is used in mechanical engineering to determine the critical speed of a shaft-rotor system. Other methods include the Rayleigh–Ritz method.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/shafts/help/de/shaft.htm",
+      "stelle": "Abschnitt 7.15 Kritische Drehzahl (Rayleigh-Methode, Faktoren 0,8 und 1,25)",
+      "zitat": "Für die Berechnung der kritischen Drehzahl ist wichtig, alle umlaufenden mit der Welle [5] fest verbundenen Massen einzubeziehen. Die kritische Drehzahl wird mit der Rayleigh-Methode berechnet (Biegungsschwingungen).",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://daniel-schuppelius.de/toolbox/kritische-drehzahl-welle-berechnen/",
+      "stelle": "Abschnitt Gut zu wissen (Rayleigh mit einem Abschnitt, Durchbiegungsformeln, Überlagerung)",
+      "zitat": "Durchbiegung in der Mitte zwischen zwei Lagern: F · L³ / (48 · E · I) für die Einzellast und 5 · q · L⁴ / (384 · E · I) für das Eigengewicht.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/wellen_achsen/wellen_achsen_start.php",
+      "stelle": "Abschnitt Kritische Drehzahl – Biegeeigenfrequenz einer massenlosen Welle mit Einzelmasse",
+      "zitat": "Die auf die Welle wirkenden zusätzlichen Belastungen (Zahnkräfte, Querkräfte usw.) sind bei der Biegesteifigkeit der Welle nicht zu berücksichtigen.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://roymech.org/Useful_Tables/Drive/Shaft_Critical_Speed.html",
+      "stelle": "Abschnitte Introduction und Combined loading (Dunkerley's method)",
+      "zitat": "This is known as Dunkerley's method an is based on the theory of superposition....",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/06_ME_Wellen_und_Achsen_Stud.pdf",
+      "stelle": "Kap. 6.8 Kritische Drehzahl (Folien 128–138, Gesamtsystem-Steifigkeit und mehrstufige Eigenschwingungsformen)",
+      "zitat": "Die Eigenfrequenz bzw. die kritische Drehzahl ergibt sich aus dem Wurzelverhältnis von Steifigkeit zu Masse und ist somit unabhängig von äußeren Belastungen",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Jede reale Welle besitzt eine Restunwucht, deren Fliehkraft beim Annähern der Drehzahl an eine Biegeeigenfrequenz zu Resonanz mit stark anwachsenden Schwingungsamplituden, erhöhtem Lagerverschleiß und im Extremfall zum Wellenbruch führt. Die Rayleigh-Methode ersetzt die Lösung des vollständigen Eigenwertproblems durch einen Energieansatz über die leicht berechenbare statische Biegelinie aus den Gewichtskräften der Welle und aller fest montierten Scheiben, Zahnräder, Riemenscheiben und Kupplungen; zusammen mit der konservativen Dunkerley-Überlagerung lässt sich die erste biegekritische Drehzahl für Vorauslegung und Plausibilitätsprüfung eng eingrenzen.",
+  "ausnahmen": "Abweichungen und Anwendungsgrenzen: (1) Das Rayleigh-Verfahren nähert die wahre Schwingungsform über eine angenommene Biegelinie (statische Durchbiegung) an, wodurch das System tendenziell steifer wirkt und der Rayleigh-Quotient eine obere Schranke liefert (Schuppelius weist dagegen für die stark vereinfachte Einmassen-Summationsformel mit addierten Durchbiegungen darauf hin, dass sie die Frequenz eher etwas zu niedrig schätzt); die Dunkerley-Formel liefert eine untere Schranke. (2) Für die Bewertung der Betriebssicherheit nennt Wikipedia allgemein mindestens 15 % Abstand zur kritischen Drehzahl, während MITCalc 20 % nach unten (< 0,8 · n_k) bzw. 25 % nach oben (> 1,25 · n_k) ansetzt. (3) Bei stark nachgiebigen Lagern oder Gehäusen, ausgeprägten Kreiseleffekten fliegend gelagerter Scheiben (eAssistant / HS Anhalt), Schubverformung kurzer dicker Wellen oder bei Torsionsschwingungen (torsionskritische Drehzahl) genügt die einfache Biege-Rayleigh-Näherung nicht; bei Schwingsieben oder Rüttlern wird Resonanz dagegen gezielt genutzt.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellen_achsen_zulaessige_durchbiegung_richtwerte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_querschnittsaenderung_verformung_kenngroessen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "achsen_wellen_beanspruchung_dimensionierung"
+    }
+  ]
+}

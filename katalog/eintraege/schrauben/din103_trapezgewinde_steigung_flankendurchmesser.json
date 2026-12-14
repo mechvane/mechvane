@@ -1,0 +1,240 @@
+{
+  "id": "din103_trapezgewinde_steigung_flankendurchmesser",
+  "aussage": "Metrische ISO-Trapezgewinde nach DIN 103 besitzen ein gleichschenkliges Trapezprofil mit einem Flankenwinkel von 30°. Für jede Gewindeabmessung aus Nenndurchmesser d und Steigung P (bei mehrgängigen Gewinden Teilung P und Gesamtleitsteigung Ph = n · P) ergibt sich der Nenn-Flankendurchmesser allgemein zu d2 = D2 = d - 0,5 · P und die Flankenüberdeckung zu H1 = 0,5 · P (Spitzenspiel ac: 0,15 mm bei P = 1 mm; 0,25 mm bei P = 2–5 mm; 0,5 mm bei P = 6–12 mm; 1,0 mm bei P = 14–44 mm). Je Nenndurchmesser gibt es neben der gängigen Regelsteigung (Reihe 1) feinere und gröbere Steigungsreihen; gebräuchliche Regelgrößen sind u. a. Tr 8x1,5 (P = 1,5 mm; d2 = 7,25 mm), Tr 10x2 (P = 2 mm; d2 = 9 mm), Tr 12x3 (P = 3 mm; d2 = 10,5 mm), Tr 14x3 (P = 3 mm; d2 = 12,5 mm), Tr 16x4 (P = 4 mm; d2 = 14 mm), Tr 18x4 (P = 4 mm; d2 = 16 mm), Tr 20x4 (P = 4 mm; d2 = 18 mm), Tr 22x5 (P = 5 mm; d2 = 19,5 mm), Tr 24x5 (P = 5 mm; d2 = 21,5 mm), Tr 28x5 (P = 5 mm; d2 = 25,5 mm), Tr 30x6 (P = 6 mm; d2 = 27 mm), Tr 32x6 (P = 6 mm; d2 = 29 mm), Tr 36x6 (P = 6 mm; d2 = 33 mm), Tr 40x7 (P = 7 mm; d2 = 36,5 mm), Tr 44x7 (P = 7 mm; d2 = 40,5 mm), Tr 48x8 (P = 8 mm; d2 = 44 mm), Tr 52x8 (P = 8 mm; d2 = 48 mm), Tr 60x9 (P = 9 mm; d2 = 55,5 mm), Tr 70x10 (P = 10 mm; d2 = 65 mm), Tr 80x10 (P = 10 mm; d2 = 75 mm), Tr 90x12 (P = 12 mm; d2 = 84 mm) und Tr 100x12 (P = 12 mm; d2 = 94 mm). Daneben existieren feine und grobe Steigungen je Nenndurchmesser (z. B. Tr 10x1,5 mit d2 = 9,25 mm; Tr 12x2 mit d2 = 11 mm; Tr 16x2 mit d2 = 15 mm; Tr 20x2 mit d2 = 19 mm; Tr 24x3 mit d2 = 22,5 mm; Tr 24x8 mit d2 = 20 mm; Tr 30x3 mit d2 = 28,5 mm; Tr 30x10 mit d2 = 25 mm; Tr 40x3 mit d2 = 38,5 mm; Tr 40x10 mit d2 = 35 mm).",
+  "werte": [
+    {
+      "name": "Flankenwinkel metrisches ISO-Trapezgewinde",
+      "wert": 30,
+      "einheit": "°"
+    },
+    {
+      "name": "Tr 8x1,5 Flankendurchmesser d2 = D2 (P = 1,5 mm)",
+      "wert": 7.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 10x1,5 (Feingewinde) Flankendurchmesser d2 = D2 (P = 1,5 mm)",
+      "wert": 9.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 10x2 Regelsteigung P",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 10x2 Flankendurchmesser d2 = D2",
+      "wert": 9,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 12x3 Regelsteigung P",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 12x3 Flankendurchmesser d2 = D2",
+      "wert": 10.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 14x3 Flankendurchmesser d2 = D2 (P = 3 mm)",
+      "wert": 12.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 16x4 Regelsteigung P",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 16x4 Flankendurchmesser d2 = D2",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 18x4 Flankendurchmesser d2 = D2 (P = 4 mm)",
+      "wert": 16,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 20x4 Regelsteigung P",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 20x4 Flankendurchmesser d2 = D2",
+      "wert": 18,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 22x5 Flankendurchmesser d2 = D2 (P = 5 mm)",
+      "wert": 19.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 24x5 Regelsteigung P",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 24x5 Flankendurchmesser d2 = D2",
+      "wert": 21.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 28x5 Flankendurchmesser d2 = D2 (P = 5 mm)",
+      "wert": 25.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 30x6 Regelsteigung P",
+      "wert": 6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 30x6 Flankendurchmesser d2 = D2",
+      "wert": 27,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 32x6 Flankendurchmesser d2 = D2 (P = 6 mm)",
+      "wert": 29,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 36x6 Flankendurchmesser d2 = D2 (P = 6 mm)",
+      "wert": 33,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 40x7 Regelsteigung P",
+      "wert": 7,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 40x7 Flankendurchmesser d2 = D2",
+      "wert": 36.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 48x8 Regelsteigung P",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 48x8 Flankendurchmesser d2 = D2",
+      "wert": 44,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 60x9 Regelsteigung P",
+      "wert": 9,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 60x9 Flankendurchmesser d2 = D2",
+      "wert": 55.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 70x10 Regelsteigung P",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 70x10 Flankendurchmesser d2 = D2",
+      "wert": 65,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 80x10 Flankendurchmesser d2 = D2 (P = 10 mm)",
+      "wert": 75,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 90x12 Regelsteigung P",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 90x12 Flankendurchmesser d2 = D2",
+      "wert": 84,
+      "einheit": "mm"
+    },
+    {
+      "name": "Tr 100x12 Flankendurchmesser d2 = D2 (P = 12 mm)",
+      "wert": 94,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Bronze",
+      "Grauguss",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Gewindewirbeln",
+      "Gewinderollen",
+      "Drehen",
+      "Auslegung"
+    ],
+    "feature": [
+      "Trapezgewinde",
+      "Bewegungsschraube",
+      "Gewindespindel"
+    ],
+    "groesse": [
+      "Tr8",
+      "Tr10",
+      "Tr12",
+      "Tr14",
+      "Tr16",
+      "Tr18",
+      "Tr20",
+      "Tr22",
+      "Tr24",
+      "Tr28",
+      "Tr30",
+      "Tr32",
+      "Tr36",
+      "Tr40",
+      "Tr48",
+      "Tr60",
+      "Tr70",
+      "Tr80",
+      "Tr90",
+      "Tr100"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://de.zimm.com/wp-content/uploads/2018/10/konstruktionshinweise-gewindetechnik_1.pdf",
+      "stelle": "Seite 10, Tabelle 14 (Technologie der Trapezgewindetriebe nach DIN 103)",
+      "zitat": "Flanken-Ø des Gewindes d2 = D2 = d - 0,5 x P",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.bornemann-gewindetechnik.de/de/produkte/trapezgewinde/daten/",
+      "stelle": "Tabelle Metrisches Trapezgewinde nach DIN 103 – Nennmaße (Tr8 bis Tr140)",
+      "zitat": "In der folgenden Tabelle finden Sie die erforderlichen Abmessungen zur Auslegung Ihrer Trapezgewindekomponenten.",
+      "abgerufen": "2026-12-05"
+    },
+    {
+      "url": "https://www.gewinde-normen.de/trapez-regelgewinde.html",
+      "stelle": "Abschnitt Trapez-Regelgewinde nach DIN 103",
+      "zitat": "Das Trapez-Regelgewinde nach DIN 103 besitzt die Form eines gleichschenkligen Trapezes, wobei die Gewindegänge breiter als bei Gewinden mit dreieckigem Profil ausgeführt sind.",
+      "abgerufen": "2026-12-05"
+    }
+  ],
+  "begruendung": "Das symmetrische 30°-Trapezprofil verbindet breite, abscherfeste Gewindezähne mit geringerer Keilwirkung als 60°-Spitzgewinde (Reibungsfaktor 1 / cos(15°) ≈ 1,035 statt 1,155). Der Flankendurchmesser d2 = d - 0,5 · P definiert die mittlere Reib- und Traglinie der Flanken und ist maßgebend für Steigungswinkel, Wirkungsgrad und Flächenpressung.",
+  "ausnahmen": "Einige Hersteller führen standardmäßig im Katalog abweichende Vorzugsgrößen (z. B. Mädler ab Tr 10x3 neben Tr 10x2). Bei mehrgängigen Trapezgewinden wird die Gewindesteigung Ph = n · P von der Teilung P unterschieden; der Flankendurchmesser d2 = d - 0,5 · P richtet sich nach der Profilteilung P, während der Steigungswinkel aus Ph / (π · d2) bestimmt wird.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": []
+}

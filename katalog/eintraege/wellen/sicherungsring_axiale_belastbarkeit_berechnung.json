@@ -1,0 +1,127 @@
+{
+  "id": "sicherungsring_axiale_belastbarkeit_berechnung",
+  "aussage": "Die axiale Belastbarkeit eines Sicherungsrings in der Nut (z. B. nach DIN 471 / DIN 472) wird durch getrennten Nachweis der Nuttragfähigkeit (plastisches Nachgeben bzw. Abscheren der Nutwand) und der Ringtragfähigkeit (Umstülpen/Herausspringen aus der Nut bzw. Abscheren des Rings) berechnet; maßgebend ist stets der kleinere der beiden Werte (F_zul = min(F_N, F_R) bzw. min(P_R, P_G)). (1) Nachweis nach Seeger-Orbis (bestätigt durch Gandini): Die Nuttragfähigkeit F_N (in N) berechnet sich als F_N = (R_e · A_N) / (q · S) mit der Streckgrenze R_e des genuteten Werkstoffs, der ringförmigen Nutfläche A_N = (π / 4) · (d_1² - d_2²), der Beanspruchungszahl q (Bezugswert q = 1,2 bei Bundlängenverhältnis n/t = 3) und der Sicherheit S (Katalogwerte gelten für R_e = 200 N/mm², q = 1,2, S = 1; Umrechnung bei abweichender Streckgrenze F_N' = F_N · (R_e' / 200) sowie bei abweichender Nuttiefe F_N' = F_N · (t' / t) und Abminderungsfaktor p bei n/t <= 3). Die Ringtragfähigkeit gegen Umstülpen/Herausspringen beträgt bei scharfkantiger Anlage F_R = (ψ · K) / (h · S) (mit Hebelarm h = 0,3 + 0,002 · d_1 für d_1 < 150 mm bzw. h = 0,6 für d_1 >= 150 mm) und bei Anlage mit Kantenabstand g (Fase oder Rundung am Gegenbauteil) F_Rg = (ψ · K) / ((g + 0,05) · S) (Umrechnung bei anderem Kantenabstand g': F_Rg' = F_Rg · (g / g'), jedoch höchstens F_R), jeweils mit zulässigem Umstülpwinkel ψ und Ringsteifigkeit K = (π · E · s³ / 6) · ln(1 + 2 · b_m / y) (Bezugswert Federstahl E = 210 kN/mm²; Umrechnung F_R' = F_R · (E' / 210)). Tabellenwerte enthalten keine Sicherheit gegen Fließen oder Dauerbruch (mindestens 3-fache Sicherheit gegen statischen Bruch); Seeger-Orbis empfiehlt S >= 1,25. (2) Nachweis nach Smalley (Sicherungsringe konstanten Querschnitts): Es werden Ringabscherung P_R = (D · T · S_s · π) / K (Durchmesser D, Ringdicke T, Ringscherfestigkeit S_s, empfohlener Sicherheitsfaktor K = 3) und beginnende Nutverformung bis zum Herausrollen P_G = (D · d · S_y · π) / K (Nuttiefe d, Werkstoffstreckgrenze S_y, empfohlener Sicherheitsfaktor K = 2) verglichen.",
+  "werte": [
+    {
+      "name": "Formel Nuttragfähigkeit F_N (Seeger-Orbis)",
+      "wert": "F_N = (R_e · A_N) / (q · S) mit A_N = (π / 4) · (d_1² - d_2²)",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Ringtragfähigkeit F_R bei scharfkantiger Anlage (Seeger-Orbis)",
+      "wert": "F_R = (ψ · K) / (h · S) mit K = (π · E · s³ / 6) · ln(1 + 2 · b_m / y)",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Ringtragfähigkeit F_Rg bei Kantenabstand g (Seeger-Orbis)",
+      "wert": "F_Rg = (ψ · K) / ((g + 0,05) · S)",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Ringabscherung P_R (Smalley)",
+      "wert": "P_R = (D · T · S_s · π) / K",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Nutverformung P_G (Smalley)",
+      "wert": "P_G = (D · d · S_y · π) / K",
+      "einheit": "N"
+    },
+    {
+      "name": "Bezugs-Streckgrenze R_e des Nutwerkstoffs in Seeger-Maßlisten",
+      "wert": 200,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Bezugs-Elastizitätsmodul E des Ringwerkstoffs Federstahl (Seeger-Orbis)",
+      "wert": 210,
+      "einheit": "kN/mm²"
+    },
+    {
+      "name": "Empfohlene Mindestsicherheit S gegen Fließen bei Nuttragfähigkeit (Seeger-Orbis)",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener Sicherheitsfaktor K gegen Ringabscherung (Smalley)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener Sicherheitsfaktor K gegen beginnende Nutverformung (Smalley)",
+      "wert": 2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Stahl",
+      "Edelstahl",
+      "Aluminium",
+      "Gusseisen",
+      "Bronze"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Einstechen"
+    ],
+    "feature": [
+      "Sicherungsring",
+      "Sicherungsringnut",
+      "Welle",
+      "Bohrung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/zertifikate/SEEGER-KATALOGUE-light-2022_11.pdf",
+      "stelle": "Kap. 7.1 Die Tragfähigkeit der Seeger-Ring-Verbindung (S. 119–125: F_N, F_R, F_Rg, K, Umrechnungen, S >= 1,25)",
+      "zitat": "7.1 Tragfähigkeit der Seeger-Ring-Verbindung",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.gandini.it/catalog/anelli-arresto-en/manual/calculation-of-seeger-ring-assemblies",
+      "stelle": "Technical Manual – Calculation of Seeger-Ring assemblies, Section 1.1 The load bearing capacity of a Seeger ring assembly",
+      "zitat": "The load bearing capacity figures contain no safety factor against yield under static stresses and against fatigue fracture in the event of swelling stresses. At least a triple safety factor is provided against fracture under static stresses.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.ien.eu/uploads/tx_etim/38592_smalley.pdf",
+      "stelle": "Smalley Metric/Inch Engineering Catalog, Ring Design – Load Capacity (S. 115: Formeln P_R und P_G mit Rechenbeispiel)",
+      "zitat": "Understanding the load capacity of a Spirolox Retaining Ring assembly requires calculations for both ring shear and groove deformation, with the design limitation being the lesser of the two.",
+      "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.smalley.com/engineering-support/ring-design",
+      "stelle": "Smalley Engineering Support – Ring Design Introduction, Abschnitt Load Capacity (Ring Shear & Groove Deformation)",
+      "zitat": "Groove deformation is the most common design limitation of retaining rings. As permanent groove deformation occurs, the ring begins to twist which enlarges the diameter. Ultimately, the ring becomes dished and extrudes (rolls) out of the groove.",
+      "abgerufen": "2026-12-11"
+    }
+  ],
+  "begruendung": "Ein axial belasteter Sicherungsring kann auf zwei physikalisch unterschiedliche Arten versagen: Entweder gibt die Nutwand im Wellen- oder Gehäusewerkstoff unter der Linien-/Flächenlast plastisch nach (bzw. der Wellenstumpf schert ab), wodurch der Ring sich verwindet, ausdehnt (bzw. beim Bohrungsring einschnürt) und aus der Nut herausgedrückt wird, oder der Sicherungsring selbst stülpt unter dem Biegemoment aus axialer Kraft und Hebelarm h (bzw. Kantenabstand g) tellerfederartig um bzw. schert ab. Je weicher der Nutwerkstoff und je größer der Kantenabstand g des anliegenden Bauteils ist, desto früher versagt die Nut oder stülpt der Ring um; erst bei hochfesten/gehärteten Nutwerkstoffen und scharfkantiger Anlage wird die reine Scher- bzw. Ringtragfähigkeit maßgebend.",
+  "ausnahmen": "Die Seeger-Orbis- und Smalley-Formeln gelten für statische, konzentrische Belastung und einwandfrei im Nutgrund sitzende Ringe. Bei dynamischen, stoßartigen oder exzentrischen Lasten sowie bei radial montierbaren Sicherungsscheiben (DIN 6799, nur drei Anlagelappen) und überdeckten Runddrahtsprengringen (DIN 9925/9926, im überdeckten Einbau allein über F_N mit q = 1,2 nachgewiesen) gelten angepasste bzw. reduzierte Tragfähigkeitswerte und zusätzliche dynamische Sicherheitsfaktoren. Bei zu großem Kantenabstand g (z. B. Wälzlagerfase) ist eine Stützscheibe nach DIN 988 zwischenzulegen, um scharfkantige Anlage (F_R statt F_Rg) wiederherzustellen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsscheibe_din6799_sicherungsring_din471_auswahl_axialkraft"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din471_sicherungsringe_wellen_nutabmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din472_sicherungsringe_bohrungen_nutabmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsring_welle_din471_randabstand"
+    }
+  ]
+}
