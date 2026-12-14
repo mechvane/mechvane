@@ -56,7 +56,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/sc" && cd "$RUNNER_TEMP/sc"
           curl -fsSLO "https://github.com/tangency-labs/solidcraft/releases/download/v${SOLIDCRAFT_VERSION}/${{ matrix.asset }}"
           echo "${{ matrix.sha256 }}  ${{ matrix.asset }}" | sha256sum -c -
-          case "${{ matrix.asset }}" in *.zip) unzip -q "${{ matrix.asset }}" ;; *) tar xzf "${{ matrix.asset }}" ;; esac
+          case "${{ matrix.asset }}" in *.zip) 7z x -y -bso0 "${{ matrix.asset }}" ;; *) tar xzf "${{ matrix.asset }}" ;; esac
           cli=$(find "$RUNNER_TEMP/sc" -type f \( -name solidcraft-cli -o -name solidcraft-cli.exe \) | head -1)
           echo "SOLIDCRAFT_CLI=$cli" >> "$GITHUB_ENV"
 
