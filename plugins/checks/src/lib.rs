@@ -16,11 +16,13 @@ mod countersink_clearance;
 mod edge_distance;
 mod hole_distances;
 mod hole_depth_ratio;
+mod heat_set_insert;
 mod horizontal_hole;
 mod min_wall_thickness;
 mod panel;
 mod pocket_corner_radius;
 mod printability;
+mod thread_depth;
 mod undercut;
 
 struct Plugin;
@@ -51,6 +53,8 @@ fn all_rules(design: &common::Design, params: &Value) -> Result<Value, PluginErr
     out.insert(min_wall_thickness::RULE.into(), min_wall_thickness::check(&design, &profile));
     out.insert(horizontal_hole::RULE.into(), horizontal_hole::check(&design, &profile));
     out.insert(hole_depth_ratio::RULE.into(), hole_depth_ratio::check(&design, &profile));
+    out.insert(thread_depth::RULE.into(), thread_depth::check(&design, &profile));
+    out.insert(heat_set_insert::RULE.into(), heat_set_insert::check(&design, &profile));
     out.insert(countersink_clearance::RULE.into(), countersink_clearance::check(&design));
     out.insert(printability::RULE.into(), printability::check(&design, &profile));
     out.insert(pocket_corner_radius::RULE.into(), pocket_corner_radius::check(&design, &profile));
@@ -73,6 +77,8 @@ impl Guest for Plugin {
             "pocket-corner-radius" => json!({pocket_corner_radius::RULE: pocket_corner_radius::check(&common::load_design()?, &profile_or(&params, "cnc_alu")?)}),
             "undercut" => json!({undercut::RULE: undercut::check(&common::load_design()?, &profile_or(&params, "cnc_alu")?)}),
             "hole-depth-ratio" => json!({hole_depth_ratio::RULE: hole_depth_ratio::check(&common::load_design()?, &profile_of(&params)?)}),
+            "thread-depth" => json!({thread_depth::RULE: thread_depth::check(&common::load_design()?, &profile_of(&params)?)}),
+            "heat-set-insert" => json!({heat_set_insert::RULE: heat_set_insert::check(&common::load_design()?, &profile_of(&params)?)}),
             "all-rules" => {
                 let design = common::load_design()?;
                 let out = all_rules(&design, &params)?;

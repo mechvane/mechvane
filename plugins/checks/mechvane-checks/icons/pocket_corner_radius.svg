@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Pocket corner radius</title>
+  <path d="M6 8L58 8L58 56L6 56Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M26 20L42 20A8 8 0 0 1 50 28L50 36A8 8 0 0 1 42 44L26 44A8 8 0 0 1 18 36L18 28A8 8 0 0 1 26 20Z" fill="#8e9faf" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42 20A8 8 0 0 1 50 28" fill="none" stroke="#236ead" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

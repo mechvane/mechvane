@@ -2,7 +2,7 @@
   "id": "mechvane-checks",
   "name": "Mechvane: Design checks",
   "version": "0.1.0",
-  "description": "Mechvane design rules as Inspect entries, with their catalog sources: wall thickness, edge distance, holes, countersink, printability, pocket corners, undercuts. The entry all-rules runs them all.",
+  "description": "Mechvane design rules as Inspect entries, with their catalog sources: wall thickness, edge distance, holes, countersink, thread depth, heat-set inserts, printability, pocket corners, undercuts. The entry all-rules runs them all.",
   "capabilities": [
     "commands@0.2",
     "ui@0.1"
@@ -14,6 +14,7 @@
       "model.faces",
       "model.edges",
       "timeline.inspect",
+      "model.threads",
       "inspect.classify_points",
       "select.set",
       "view.fit"
@@ -57,7 +58,8 @@
               "title": "Return intermediate values",
               "default": false
             }
-          }
+          },
+          "x-solidcraft-icon": "icons/hole_edge_distance.svg"
         },
         "slots": [
           {
@@ -93,7 +95,8 @@
                 "-Y"
               ]
             }
-          }
+          },
+          "x-solidcraft-icon": "icons/min_wall_thickness.svg"
         },
         "slots": [
           {
@@ -129,7 +132,8 @@
                 "-Y"
               ]
             }
-          }
+          },
+          "x-solidcraft-icon": "icons/horizontal_hole.svg"
         },
         "slots": [
           {
@@ -165,7 +169,82 @@
                 "-Y"
               ]
             }
+          },
+          "x-solidcraft-icon": "icons/hole_depth_ratio.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
           }
+        ]
+      },
+      {
+        "name": "thread-depth",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "fdm_0.4"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            }
+          },
+          "x-solidcraft-icon": "icons/thread_depth.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect"
+          }
+        ]
+      },
+      {
+        "name": "heat-set-insert",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Profile",
+              "enum": [
+                "fdm_0.4",
+                "cnc_alu"
+              ],
+              "default": "fdm_0.4"
+            },
+            "build_direction": {
+              "type": "string",
+              "title": "Build direction (overrides the profile's)",
+              "enum": [
+                "+Z",
+                "-Z",
+                "+X",
+                "-X",
+                "+Y",
+                "-Y"
+              ]
+            }
+          },
+          "x-solidcraft-icon": "icons/heat_set_insert.svg"
         },
         "slots": [
           {
@@ -179,7 +258,8 @@
         "effect": "read",
         "input_schema": {
           "type": "object",
-          "properties": {}
+          "properties": {},
+          "x-solidcraft-icon": "icons/countersink_clearance.svg"
         },
         "slots": [
           {
@@ -215,7 +295,8 @@
                 "-Y"
               ]
             }
-          }
+          },
+          "x-solidcraft-icon": "icons/printability.svg"
         },
         "slots": [
           {
@@ -251,7 +332,8 @@
                 "-Y"
               ]
             }
-          }
+          },
+          "x-solidcraft-icon": "icons/pocket_corner_radius.svg"
         },
         "slots": [
           {
@@ -287,7 +369,8 @@
                 "-Y"
               ]
             }
-          }
+          },
+          "x-solidcraft-icon": "icons/undercut.svg"
         },
         "slots": [
           {
@@ -334,7 +417,8 @@
               "title": "Return intermediate values",
               "default": false
             }
-          }
+          },
+          "x-solidcraft-icon": "icons/all_rules.svg"
         },
         "slots": [
           {
@@ -430,6 +514,37 @@
         }
       ],
       "workspaces": []
-    }
-  }
+    },
+    "ribbon_groups": [
+      {
+        "label": "Holes",
+        "icon": "icons/group_holes.svg",
+        "entries": [
+          "hole-edge-distance",
+          "hole-depth-ratio",
+          "horizontal-hole",
+          "countersink-clearance",
+          "thread-depth",
+          "heat-set-insert"
+        ]
+      },
+      {
+        "label": "Walls",
+        "icon": "icons/group_walls.svg",
+        "entries": [
+          "min-wall-thickness",
+          "pocket-corner-radius"
+        ]
+      },
+      {
+        "label": "Make",
+        "icon": "icons/group_manufacturing.svg",
+        "entries": [
+          "printability",
+          "undercut"
+        ]
+      }
+    ]
+  },
+  "min_host_version": "0.66.0"
 }

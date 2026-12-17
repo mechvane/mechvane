@@ -9972,6 +9972,40 @@ def gate_class_checks():
        (red_x, green_c, green_not_c, red_empty))
 
 
+def plugin_icon_checks():
+    """#362: the checks plugin's icons follow SolidCraft's icon rules and the manifest uses each of them, with groups."""
+    import importlib.util as _iu
+    pc = Path(__file__).resolve().parents[2] / "plugins" / "checks"
+    spec = _iu.spec_from_file_location("make_icons_362", pc / "make_icons.py")
+    mi = _iu.module_from_spec(spec)
+    spec.loader.exec_module(mi)
+    files = sorted((pc / "mechvane-checks" / "icons").glob("*.svg"))
+    problems = [f"{f.name}: {e}" for f in files for e in mi.validate(f)]
+    ok("plugin icons (#362): every SVG passes SolidCraft's icon rules (viewBox, subset, palette colours, size)",
+       bool(files) and not problems and len(files) <= 64, "; ".join(problems[:3]))
+    ok("plugin icons (#362): the committed SVGs are what make_icons.py generates",
+       all((pc / "mechvane-checks" / "icons" / f"{n}.svg").is_file()
+           and (pc / "mechvane-checks" / "icons" / f"{n}.svg").read_text(encoding="utf-8")
+           == mi.svg(n.replace("_", " ").capitalize(), body) for n, body in mi.ICONS.items()),
+       "run python3 plugins/checks/make_icons.py")
+    man = json.loads((pc / "mechvane-checks" / "plugin.json").read_text(encoding="utf-8"))
+    rt = man["runtime"]
+    ents = {e["name"]: e for e in rt["entries"]}
+    used = {e["input_schema"].get("x-solidcraft-icon") for e in ents.values() if e["input_schema"].get("x-solidcraft-icon")}
+    groups = rt.get("ribbon_groups", [])
+    used |= {g["icon"] for g in groups}
+    on_disk = {f"icons/{f.name}" for f in files}
+    ok("plugin icons (#362): every icon named in the manifest exists and every file is used",
+       used == on_disk, f"unused {sorted(on_disk - used)}, missing {sorted(used - on_disk)}")
+    ribbon = {n for n, e in ents.items() if any(sl.get("kind") == "ribbon" for sl in e.get("slots", []))}
+    grouped = [n for g in groups for n in g["entries"]]
+    ok("plugin icons (#362): ribbon groups name existing ribbon entries once; every ribbon entry has an icon",
+       len(grouped) == len(set(grouped)) and set(grouped) <= ribbon
+       and all(ents[n]["input_schema"].get("x-solidcraft-icon") for n in ribbon)
+       and not ents["select-finding"]["input_schema"].get("x-solidcraft-icon"),
+       f"grouped {grouped}")
+
+
 def katalog_to_solidcraft_fallback_checks(ws):
     """#259: entries not yet in LOOKS use a per-family fallback look (incl. Mg/Zn/Ni) and produce valid physical cards."""
     import importlib.util
@@ -10512,13 +10546,15 @@ def acceptance_checks(tmp):
         acc.DIR, acc.VALUES = old
     rows = {r["key"]: r for r in res["pruefungen"]}
     ok("acceptance: a value by hand keeps its date, the others say so; a provisional value shows apart from a measured one; "
-       "only the four acceptance tests are listed",
+       "the four of v0.1 decide v0.1, the four of v0.2 (#338) are listed apart",
        rows["installation"]["wert"] == "12 Minuten" and rows["installation"]["gemessen"] == "2026-11-06"
        and rows["installation"]["status"] == "gemessen"
        and rows["konstruieren"]["status"] == "vorwert" and "Vorwert" in rows["konstruieren"]["wert"]
        and rows["verschraubung"]["wert"] == "nicht gemessen" and rows["verschraubung"]["status"] == "offen"
-       and "abdeckung" not in rows and len(res["pruefungen"]) == 4
-       and [r["art"] for r in res["pruefungen"]].count("abnahme") == 4, rows)
+       and "abdeckung" not in rows and len(res["pruefungen"]) == 8
+       and rows["v02_gleichheit"]["status"] == "offen" and rows["v02_ribbon"]["art"] == "v02"
+       and [r["art"] for r in res["pruefungen"]].count("abnahme") == 4
+       and [r["art"] for r in res["pruefungen"]].count("v02") == 4, rows)
 
 
 def step_signature_checks(ws):
@@ -10700,6 +10736,76 @@ def check_parameters_tool_checks(ws):
        and huge["measure"]["body_count"] == 0 and huge["cylinders"] == [] and base["measure"]["body_count"] == 1
        and "nonexistent" in refused and "bcd" in refused,
        f"{exprs()} {vol(base)} {vol(wide)} {vol(moved)} {huge['measure']['body_count']} {refused[:120]!r}")
+    ws.close(doc.name)
+    server.ws = orig_server_ws
+
+
+def run_script_checks(ws):
+    """#364: the MCP tool run_script (SolidCraft 0.67 code mode) with the wrapper of run: a script builds like run,
+    dry_run takes everything back, a wrong expectation or a failing command leaves the document as it was with a
+    readable error, files and windows are refused."""
+    orig_server_ws, server.ws = server.ws, ws
+    doc = ws.new(PART, "scripted")
+    box = lambda n, x: ('solid.box({name:"%s", length:10, width:10, height:10, corner:[%d,0,0]}' % (n, x))
+    tl = lambda: names(doc.session)
+    vol = lambda: doc.session.tool("measure", {}).get("total", {}).get("volume_mm3")
+    r = server.run_script(doc.name, box("B1", 0) + ', {expect:{bodies:1, volume_mm3:1000}});')
+    ok("run_script: builds a body, delta and no feature_errors like run (#364)",
+       r["results"]["ok"] and vol() == 1000.0 and not r.get("feature_errors") and "delta" in r,
+       f"{r} {tl()}")
+    before = (tl(), vol())
+    d = server.run_script(doc.name, box("B2", 50) + ");", dry_run=True)
+    ok("run_script dry_run: measured and taken back, the document and its timeline are unchanged",
+       d["results"]["dry_run"] and d["results"]["rolled_back"] and (tl(), vol()) == before
+       and d["results"]["steps"][0]["delta"]["total"]["bodies"] == 2, f"{d} {tl()}")
+    errs = {}
+    for label, src in (("expect", box("B3", 80) + ", {expect:{bodies:9}});"),
+                       ("command", 'solid.box({name:"B4", nonsense:1});'),
+                       ("throw", 'throw new Error("boom");'),
+                       ("invalid", 'solid.fillet({name:"F", radius:50, edges:[[5,0,10]]});')):
+        try:
+            server.run_script(doc.name, src)
+            errs[label] = ""
+        except Exception as e:  # noqa: BLE001
+            errs[label] = str(e)
+    ok("run_script errors: a missed expectation, a bad command and a throw each give a readable message and leave "
+       "the document as before",
+       "expected" in errs["expect"].lower() and "9" in errs["expect"] and "nonsense" in errs["command"]
+       and "boom" in errs["throw"] and errs["invalid"].strip() and "fillet" in errs["invalid"].lower() and all("rolled back" in m for m in errs.values()) and (tl(), vol()) == before,
+       f"{errs} {tl()}")
+    refused = {}
+    for label, src in (("file", 'file.save({path:"/tmp/x.sc"});'), ("window", 'window.close({});'),
+                       ("dynamic", 'const f = file; f["sav" + "e"]({path: "/tmp/x364.sc"});')):
+        try:
+            server.run_script(doc.name, src)
+            refused[label] = ""
+        except Exception as e:  # noqa: BLE001
+            refused[label] = str(e)
+    ok("run_script: scripts with file.*, window.* or app.* commands are refused before they run, a dynamic call "
+       "to a file command by SolidCraft's dry run",
+       all("may not use" in refused[k] for k in ("file", "window"))
+       and "file.save" in refused["dynamic"] and not Path("/tmp/x364.sc").exists()
+       and (tl(), vol()) == before, f"{refused}")
+    plain = modeling._script_error(RuntimeError("limit reached: 42"))
+    ok("run_script: an error text without JSON still gives a readable error (no crash on a trailing digit)",
+       isinstance(plain, RuntimeError) and "limit reached: 42" in str(plain) and "rolled back" in str(plain), str(plain))
+    import types
+    class _WinWs:
+        def get(self, name, *a):
+            return types.SimpleNamespace(window=True, name=name, session=None)
+    window_msgs = []
+    try:
+        server.ws = _WinWs()
+        for dry in (False, True):
+            try:
+                server.run_script("fenster", box("B9", 0) + ");", dry_run=dry)
+                window_msgs.append("")
+            except ValueError as e:
+                window_msgs.append(str(e))
+    finally:
+        server.ws = ws
+    ok("run_script: a design in the open SolidCraft window is refused, also as dry run (the user's design stays as it is)",
+       all("open SolidCraft window" in m for m in window_msgs) and len(window_msgs) == 2, window_msgs)
     ws.close(doc.name)
     server.ws = orig_server_ws
 
@@ -13542,11 +13648,13 @@ def main():
             if _private_tool("gate.py"):
                 gate_class_checks()
                 gate_werkstoff_checks(tmp)
+            plugin_icon_checks()
             katalog_to_solidcraft_fallback_checks(ws)
             check_sources_gzip_check()
             check_sources_unit_tests()
             py311_syntax_checks()
             check_parameters_tool_checks(ws)
+            run_script_checks(ws)
             step_signature_checks(ws)
             add_joint_as_built_checks(ws)
             bolted_subfolder_checks(tmp)

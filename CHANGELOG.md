@@ -7,6 +7,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-17
+
+### Added
+
+- The **Mechvane checks plugin** now covers all ten design rules: thread depth (`thread-depth`) and heat-set inserts (`heat-set-insert`) join the other eight, each with its own icon in the Holes group and in `all-rules`. The plugin and the Python rules give the same findings on the reference parts and on a new threaded-holes test part.
+- **`run_script` tool** (needs SolidCraft 0.67): run a TypeScript program in SolidCraft's code mode on a document, with the same reply as `run` (delta, warnings, failed-feature report, explained errors). Steps can state what the model must measure (`expect`), the run stops at the first wrong step and leaves the document as it was, and `dry_run` measures and takes everything back. Files and windows are off limits inside a script.
+
+### Changed
+
+- The `mechvane-checks` plugin has its own icons for every check and groups the ribbon buttons (Holes, Walls, Make) behind one button each with a drop-down; `all-rules` stays a button of its own. Needs SolidCraft 0.66 (`ribbon_groups`).
+- Built and tested with **SolidCraft 0.67.0** (was 0.66.0); `mechvane setup` fetches it and the plugin workflow builds against it. SolidCraft 0.67 adds code mode (`run_script`, a TypeScript program per call); Mechvane tests pass unchanged on it.
+
 ## [0.1.3] - 2026-12-17
 
 ### Added

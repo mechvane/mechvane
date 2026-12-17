@@ -1,0 +1,16 @@
+{
+ "comment": "Block with tapped and blind holes for thread_depth (M6 thread 6 mm deep fails, M6 thread 12 mm deep passes, Ø5 blind hole matches the M6 tap drill and fails, Ø7.5 blind hole warns, the bore of a counterbore passes, a clearance hole is skipped) and marked inserts for heat_set_insert (too small Ø3.5 M3, M4 insert too shallow, a hole whose size comes from the pilot Ø, a deep enough insert passes)",
+ "commands": [
+  {"command": "solid.box", "params": {"length": 160, "width": 60, "height": 40, "corner": [-80, -30, 0], "name": "Block"}},
+  {"command": "solid.hole", "params": {"position": [-70, 0, 40], "diameter": 5, "depth": 6, "thread": "M6", "thread_depth": 6, "name": "TapShort"}},
+  {"command": "solid.hole", "params": {"position": [-55, 0, 40], "diameter": 5, "depth": 14, "thread": "M6", "thread_depth": 12, "name": "TapDeep"}},
+  {"command": "solid.hole", "params": {"position": [-40, 0, 40], "diameter": 5, "depth": 6, "name": "BlindTapDrill"}},
+  {"command": "solid.hole", "params": {"position": [-25, 0, 40], "diameter": 7.5, "depth": 5, "name": "BlindOdd"}},
+  {"command": "solid.hole", "params": {"position": [-10, 0, 40], "diameter": 3.5, "depth": 10, "name": "Insert_M3_small"}},
+  {"command": "solid.hole", "params": {"position": [5, 0, 40], "diameter": 5.6, "depth": 5, "name": "ruthex_M4_shallow"}},
+  {"command": "solid.hole", "params": {"position": [20, 0, 40], "diameter": 6.4, "depth": 5, "name": "Einschmelz"}},
+  {"command": "solid.hole", "params": {"position": [35, 0, 40], "diameter": 4.0, "depth": 8, "name": "insert-M3-ok"}},
+  {"command": "solid.hole", "params": {"position": [50, 0, 40], "diameter": 5.5, "depth": 8, "clearance": "M5", "name": "ClearM5"}},
+  {"command": "solid.hole", "params": {"position": [65, 0, 40], "diameter": 5, "depth": 20, "type": "counterbore", "cb_diameter": 9, "cb_depth": 4, "name": "Cbore"}}
+ ]
+}

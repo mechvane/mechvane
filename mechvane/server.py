@@ -20,7 +20,7 @@ mcp = FastMCP(
         "Inventor-style CAD on SolidCraft. Parts and assemblies are separate .solidcraft files, each open "
         "document has its own SolidCraft session. Build parts with run(document, commands) using SolidCraft "
         "command ids (as the solidcraft MCP batch tool takes them), which in parts also returns a state "
-        "delta and warnings after each step; or generate parametric standard parts "
+        "delta and warnings after each step (run_script runs a whole build as one TypeScript with checks and dry_run); or generate parametric standard parts "
         "with standard_part (see list_standard_parts); a sketch used by one feature is kept directly before "
         "it. Keep the design intent: when a request names a relation (in the middle of a face, 10 mm from an "
         "edge, flush, concentric, equal, symmetric), build it as sketch constraints on projected edges "
@@ -439,6 +439,39 @@ def run(document: str, commands: list[dict], verbose: bool = False) -> dict:
                 reload_windows(target)
                 if Path(target).resolve() == Path(doc.path).resolve():
                     doc.mtime = doc.disk_mtime()
+
+
+_SCRIPT_REFUSED = re.compile(r"\b(file|window|app)\s*(\.|\[)")
+
+
+@mcp.tool()
+def run_script(document: str, source: str, dry_run: bool = False, verbose: bool = False) -> dict:
+    """Run a TypeScript script in SolidCraft's code mode (0.67+) on a document: every command is a typed
+    function (`solid.box({...})`), `expect({bodies, volume_mm3, tol})`, `check(ok, "what")` and a step's
+    second argument `{expect: {...}}` verify the model as it goes, and the run stops at the first wrong
+    step and takes everything back (a step that breaks a feature stops the script, so no feature_errors). Same
+    reply as `run` otherwise (delta, warnings); every run starts with a dry run, so commands that reach files,
+    documents or settings (file.*, doc.*, library.*, parts.insert …) are refused; an error names the
+    line, the failing step and what was expected (no "Where: …" place). Raw joint commands (joint.create …) are as
+    little checked as in `run`: use add_joint and edit_joint.
+    dry_run=true runs and measures, returns each step's delta and restores the document: nothing changes.
+    No files or windows in a script (use save_document, export_gltf); not on a design in an open window.
+    For types ask command `engine.script_types` with {commands: ["solid"]} through run. Keep the design
+    intent: relations as sketch constraints and parameters, not computed numbers: a loop's numbers stay fixed
+    after the run. Not available on 32-bit Windows and FreeBSD."""
+    doc = ws.get(document)
+    if getattr(doc, "window", False):
+        raise ValueError(f"refused on {doc.name!r}, the design in the open SolidCraft window: scripts could change "
+                         "the user's design; use run with single commands")
+    if _SCRIPT_REFUSED.search(source):
+        raise ValueError("a script may not use file.*, window.* or app.* commands (save_document and the export "
+                         "tools write files)")
+    # a dry run first: SolidCraft refuses file commands there however the script reaches them (what the text
+    # check above misses), and a script that fails does so before it changes anything
+    dry = modeling.dry_run_script(doc, source, verbose)
+    if dry_run:
+        return dry
+    return modeling.run_commands(doc, [], verbose, script=source)
 
 
 @mcp.tool()

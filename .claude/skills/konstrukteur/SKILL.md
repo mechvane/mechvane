@@ -62,6 +62,8 @@ Vor der Modellerstellung müssen folgende Randbedingungen feststehen:
    - **Stufe 1 (Basis):** Parameter + Skizze + Extrude des Grundkörpers.
    - **Stufe 2 (Formelemente):** Außenradien, Fasen, Taschen. Außenkanten vor Schalenfeatures (`solid.shell`) verrunden.
    - **Stufe 3 (Bohrungen & Verbindungen):** `solid.hole` oder `solid.cylinder` mit `operation: "cut"`.
+   - **Viele gleichartige Schritte oder Erwartungen am Schritt:** `run_script` (TypeScript, ein Aufruf, Stopp am ersten falschen
+     Schritt). Zuerst mit `dry_run=true` probieren. Beziehungen bleiben Skizzen-Constraints und Parameter, die Zahlen einer Schleife sind danach fest.
 3. **Verifizieren (`measure` & `browser`):**
    - `measure(document="lasche")` aufrufen: Stimmen `volume_mm3`, `bbox` und `center_of_mass` mit der Berechnung überein?
    - `browser(document="lasche")` prüfen: Liegen Skizzen sauber unter ihren verbrauchenden Features?

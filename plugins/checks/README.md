@@ -1,6 +1,6 @@
 # Plugin `mechvane-checks` (U2 #220, U3 #221)
 
-Gerüst für alle Mechvane-Regeln als Plugin (U3, #221; Zuschnitt im Plan-Kommentar von #221). Heute portiert: `hole_edge_distance`, `horizontal_hole`, `hole_depth_ratio` (Schritt 2a), `countersink_clearance`, `printability`, `pocket_corner_radius`, `undercut` (Schritt 2b), `min_wall_thickness` (Schritt 2c). Es fehlen `thread_depth` und `heat_set_insert` (brauchen `model.threads`, SolidCraft-Ticket 6174). Aufbau: `src/common.rs` (Vektoren, Zylindergruppen, Lochklassifikation), ein Modul je Regel (`edge_distance.rs`, `horizontal_hole.rs`, `hole_depth_ratio.rs`, `countersink_clearance.rs`, `printability.rs`, `pocket_corner_radius.rs`, `undercut.rs`, `min_wall_thickness.rs`, gemeinsame Abstände in `hole_distances.rs`), `src/lib.rs` mit einem Entry je Regel und dem Entry `all-rules` (Parameter `profile` `fdm_0.4`/`cnc_alu`, `build_direction`; führt alle portierten Regeln aus, Ergebnis je Regelname wie `design_rules.check`). Eine neue Regel: Modul anlegen, Entry in `lib.rs` und `plugin.json`, in `all_rules` aufnehmen, im Tor vergleichen.
+Gerüst für alle Mechvane-Regeln als Plugin (U3, #221; Zuschnitt im Plan-Kommentar von #221). Heute portiert: `hole_edge_distance`, `horizontal_hole`, `hole_depth_ratio` (Schritt 2a), `countersink_clearance`, `printability`, `pocket_corner_radius`, `undercut` (Schritt 2b), `min_wall_thickness` (Schritt 2c), `thread_depth` und `heat_set_insert` (Schritt 2d): damit sind alle zehn Regeln von `design_rules.check` portiert. Aufbau: `src/common.rs` (Vektoren, Zylindergruppen, Lochklassifikation), ein Modul je Regel (`edge_distance.rs`, `horizontal_hole.rs`, `hole_depth_ratio.rs`, `countersink_clearance.rs`, `printability.rs`, `pocket_corner_radius.rs`, `undercut.rs`, `min_wall_thickness.rs`, `thread_depth.rs`, `heat_set_insert.rs`, gemeinsame Abstände in `hole_distances.rs`), `src/lib.rs` mit einem Entry je Regel und dem Entry `all-rules` (Parameter `profile` `fdm_0.4`/`cnc_alu`, `build_direction`; führt alle portierten Regeln aus, Ergebnis je Regelname wie `design_rules.check`). Eine neue Regel: Modul anlegen, Entry in `lib.rs` und `plugin.json`, in `all_rules` aufnehmen, im Tor vergleichen.
 
 Ursprung (U2): Die Mechvane-Regel `hole_edge_distance` (Randabstand von Bohrungen und Langlochenden) als Befehls-Plugin für
 SolidCraft 0.50 (`commands@0.2`, Entry `hole-edge-distance`, Wirkung `read`). Port von `mechvane/design_rules.py`
@@ -36,10 +36,10 @@ Eintrag neu bauen.
   geometrische Rückfall. Das ist in 0.50 häufig nötig, weil Zylinderflächen keine Normale tragen: Löcher in der
   Grundskizze eines einfachen Extrudes ordnet sonst nur der Rückfall ein, und der hält sie für Zapfen (Befund des
   Opus-Reviews in PR #241; Gegentests `tests/skizzenloch`, `tests/scheibe`, rot ohne Probe, grün mit).
-- **Ohne Gewinde:** `model.threads` ist in SolidCraft 0.50 nicht als `read_only` markiert (`cmd/inspect.rs`, auch in
+- **Ohne Gewinde (nur unter 0.50 bis 0.60):** `model.threads` ist in SolidCraft 0.50 nicht als `read_only` markiert (`cmd/inspect.rs`, auch in
   der Nightly vom 2026-11-27) und wird einer `read`-Entry verweigert. Innengewinde helfen deshalb nicht bei der
   Einordnung; der Code dafür bleibt.
-- Sacklöcher und Gewindezuordnung gehören zu anderen Regeln und fehlen.
+- Sacklöcher und Gewindezuordnung sind mit Schritt 2d (`thread_depth`, `heat_set_insert`) enthalten.
 - **Kopien von Verrundungen (#229):** Muster- und Spiegelkopien einer Kehlnaht verlieren in SolidCraft den `:blend(...)`-Namen. `classify` erkennt sie wie `geometry._is_copied_blend_group` am Radius der kopierten Verrundung (aus deren Flächen oder Definition). Ein parametrischer Radius ohne Fläche, den Python mit `expr.evaluate` auflöst, gilt im Plugin als unbekannt (der Befehl ist für `read`-Entries gesperrt); die Gruppe bleibt dann, was die übrigen Regeln aus ihr machen.
 
 Wörtlich portiert, aber von den Referenzteilen nicht abgedeckt: Senkungsausnahme (`:cbore:`), offene Rundung ohne
@@ -67,7 +67,7 @@ Gemessen am 2026-11-28 (Linux, 0.50.0): Laufzeit 90–150 ms je Teil; das Gehäu
   `read`-Entry (nicht `read_only` markiert bis 0.60, und die Verweigerung beendet den Lauf). Das Plugin versteht Zahlen und
   „<Zahl> mm“, sonst gilt die geometrische Länge wie bei einem gescheiterten Aufruf in Python. Weicht ab, wenn eine
   Sacklochtiefe als Parameterausdruck kürzer ist als die gemessene Länge.
-- **`model.threads`:** weiter nicht lesbar (SolidCraft-Ticket 6174). Betrifft `thread_depth` und `heat_set_insert` (Schritt 2b) und, wie
+- **`model.threads`:** unter 0.50 bis 0.60 nicht lesbar (SolidCraft-Ticket 6174), seit 0.62 schon (Schritt 2d; das Plugin verlangt mindestens 0.66). Betrifft ältere Hosts und, wie
   schon seit U2, die Lochklassifikation: Ein Gewindeloch mit uneindeutiger Zylindergruppe kann in Rust anders eingeordnet werden als in
   Python, was auch `horizontal_hole` und `hole_depth_ratio` betrifft.
 - **Gespeichertes Profil:** Ohne Parameter `profile` nimmt das Plugin `fdm_0.4`; Python nimmt zuerst das im Teil gespeicherte Profil
@@ -85,6 +85,14 @@ Gemessen am 2026-11-28 (Linux, 0.50.0): Laufzeit 90–150 ms je Teil; das Gehäu
 
 `min_wall_thickness` (Entry `min-wall-thickness`): Wand je Loch zum Rand, Steg zwischen Löchern (koaxiale Paare und Paare ohne Überlappung im Achsbereich entfallen) und kleinste Körpermaße. Die Abstandsrechnung teilt sich `hole_distances.rs` mit `hole_edge_distance`. Angleichung an Python: Ein Loch mit Senkung (`:cbore:`) überspringt nur seinen Randabstandsbefund, die Wandrechnung läuft weiter. Testteil `tests/wandstaerke.build.json` (dünner Steg, Gegenbohrung, loses Blech, Bosse mit Bohrung); das Tor vergleicht gegen Python und die Referenzwerte unter `tests/reference/design_rules/`.
 
+## Schritt 2d: Gewinde und Einsätze (#221)
+
+- `thread_depth` (Entry `thread-depth`, beide Profile): Einschraubtiefe `thread_depth_factor × d` für Gewindelöcher (Bezeichnung aus dem angepassten Gewinde, sonst aus dem Feature-Feld `thread`, sonst über die Kernlochtabelle, ISO-Tabelle als Konstante wie in Python) und eine Warnung für Sacklöcher ohne Gewinde. `heat_set_insert` (Entry `heat-set-insert`, nur `fdm_0.4`): Vorlochdurchmesser und Mindesttiefe der Ruthex-Einsätze für Löcher, die als Einsatz markiert sind (Feature-Felder, Name wie `insert`/`ruthex`, Profilliste); die Größen liest das Plugin wie Python aus dem Katalogeintrag `gewindeeinsaetze_3ddruck_ruthex`. Quelle über `common::profile_source` (Eintrag `einschraubtiefe_werkstoffgruppen` bzw. `gewindeeinsaetze_3ddruck_ruthex`).
+- `common.rs`: `Hole` trägt jetzt `is_blind` (Endfläche des Features, Senkungs- und Gegenbohrungsboden zählen nicht) und `thread` (Gewindezuordnung wie in `_extract_holes`, Überlappung zuerst); `truthy` ist Pythons Wahrheitswert für JSON.
+- **`model.threads`:** Seit SolidCraft 0.62 ist der Befehl `read_only` und für eine `read`-Entry erlaubt (unter 0.50 bis 0.60 verweigert, Ticket 6174). Das Plugin fragt ihn jetzt ab (`runtime.commands`), die Zuordnung der Gewinde zu den Löchern und die Einordnung von Gewindelöchern gleichen damit Python (das Tor bestätigt es am Gegentest `gewinde`: ein Gewinde mit `thread_depth` 12 mm im 14 mm tiefen Loch gibt 12 mm). Ein Host unter 0.62 würde den Befehl verweigern und damit den ganzen Lauf beenden (SolidCraft hält nach einer Verweigerung einen Fehlerzustand); `min_host_version` 0.66.0 schließt das aus. Getestet ist nur die gepinnte Version 0.67.0. Die ISO-Kernlochtabelle steht als Konstante in `thread_depth.rs` (später als gemeinsame Datei, #221: keine zweite Wahrheit).
+- **Grenzen:** Das Material (im Teil gespeichert per `save_rules` oder den Körpern zugewiesen) bestimmt in Python den Faktor aus `hole_tables.MATERIAL_ENGAGEMENT_DEPTHS` und hängt „in <Werkstoff>“ an die Meldung; das Plugin nimmt immer den Faktor des Profils (wie ohne Material). Das gespeicherte Profil gilt weiter nicht (siehe Schritt 2a). Tiefenausdrücke jenseits von „<Zahl> mm“ wie bei den anderen Regeln.
+- Tor: Gegentest `tests/gewinde.build.json` (zwei Gewindelöcher, Kernloch, zwei Sacklöcher ohne Gewinde, drei Einsatzlöcher mit zu kleinem Vorloch und zu geringer Tiefe, Durchgangsloch und Gegenbohrung als Ausnahmen); die Referenzteile lösen beide Regeln nicht aus, `MUST` schreibt die Zahlen vor (7 Befunde `thread_depth` in beiden Profilen, 3 `heat_set_insert` in fdm, 0 in cnc).
+
 ## Befund-Panel (#345)
 
 `all-rules` füllt als Nebenwirkung ein angedocktes Panel „Mechvane findings“ (`ui@0.1`, Welt `panel-plugin`, `ui_version: 1`, Tabelle mit
@@ -96,7 +104,7 @@ das Plugin pro Klick neu startet und es kein `ui.get-data` gibt.
 
 - **Ausgabe für Agenten unverändert:** `all-rules` gibt dasselbe JSON zurück (einzige Ausnahme: `source` bei `cnc_alu` und `min_wall_thickness`, siehe unten); die `ui.*`-Aufrufe sind best effort (Fehler werden ignoriert, ein
   Lauf ohne Fenster funktioniert wie bisher). Das Tor (`gate.py`) vergleicht weiter gegen `design_rules.check`.
-- **WIT:** `wit/plugin.wit` stammt vom Tag v0.66.0 (gegenüber dem früheren 0.50-WIT neu: `screen@0.1` und `control.usage`, beides additiv und vom Plugin nicht benutzt; die Recherche vom
+- **WIT:** `wit/plugin.wit` stammt vom Tag v0.66.0 und bleibt bewusst darauf: v0.67.0 fügt nur `ui-v2` und weitere Worlds hinzu, nichts Benutztes ändert sich; `plugin.check` und `gate.py` laufen gegen 0.67 grün (gegenüber dem früheren 0.50-WIT neu: `screen@0.1` und `control.usage`, beides additiv und vom Plugin nicht benutzt; die Recherche vom
   2026-12-14 hielt 0.63 bis 0.66 irrtümlich für bytegleich, es gilt bis 0.65).
 - **Quelle je Profil:** `design_profiles.json` kann je Profil und Regel eine andere Quelle desselben Katalogeintrags wählen (`source_select`:
   `url`, `titel_contains`). Für `cnc_alu` zeigt `min_wall_thickness` damit Protolabs-Zitat und den CNC-Satz der Aussage statt des FDM-Textes;
@@ -107,3 +115,19 @@ das Plugin pro Klick neu startet und es kein `ui.get-data` gibt.
   Zitat sind auf 300 Zeichen gekürzt; sonst überschreitet ein großes Teil die 1-MiB-Grenze je Panel und das Panel bliebe leer. Das JSON hat alles.
   Ein Klick auf eine veraltete Zeile (Teil seit der Prüfung geändert) wählt nichts, wenn Name und Index der Fläche nicht mehr zusammenpassen, und meldet „run it again“.
   Rust-Tests (`cargo test`, auf dem Host) decken Zahlentext, Kürzen, Zeile-zu-Auswahl und Bounding Box ab; die Körperwahl bei gleichen Namen, die Panelgröße nahe 1 MiB und der Klick im Fenster für Mehrkörperteile sind nicht getestet.
+
+## Icons und Gruppen (#362)
+
+Jeder Ribbon-Eintrag trägt ein eigenes Icon (`x-solidcraft-icon` am `input_schema`), die Prüfungen sind in drei Gruppen
+hinter je einem Knopf mit Auswahlmenü zusammengefasst (`runtime.ribbon_groups`, SolidCraft 0.66):
+**Holes** (hole-edge-distance, hole-depth-ratio, horizontal-hole, countersink-clearance), **Walls**
+(min-wall-thickness, pocket-corner-radius), **Make** (printability, undercut). `all-rules` bleibt ein eigener Knopf,
+`select-finding` hat keinen (`host_ui: false`).
+
+- Die SVGs in `mechvane-checks/icons/` erzeugt `make_icons.py` (`python3 plugins/checks/make_icons.py`; `--check` prüft nur).
+  Format nach `docs/plugins.md` von SolidCraft: `viewBox 0 0 64 64`, absolute Pfade `M L C Q A Z`, nur Farben der Icon-Palette
+  (`#34465b` Umriss, `#e2e8ef`/`#b8c3cf`/`#8e9faf` passive Flächen, `#328bd3`/`#236ead`/`#b9ddf8` Akzent), kein Text, keine
+  Transformationen. Stil wie die Modell-Icons von SolidCraft: grauer Körper, das Gemessene in Blau.
+- `build.sh` packt `icons/*.svg` ins ZIP. `gate.py` ruft `plugin.check` und wertet jedes Problem (SolidCraft meldet ein
+  abgelehntes Icon nur als `warning`, der Eintrag fällt still auf das Steckersymbol zurück) als Fehler.
+- Icons gehören nicht zum Approval-Hash: eine Änderung erfordert keine neue Freigabe.

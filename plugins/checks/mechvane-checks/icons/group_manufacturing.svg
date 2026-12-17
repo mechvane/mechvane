@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Group manufacturing</title>
+  <path d="M52.00 32.00L51.80 34.82L57.28 38.07L54.98 44.17L48.72 42.98L46.14 46.14L44.01 47.99L45.58 54.17L39.65 56.85L36.06 51.58L32.00 52.00L29.18 51.80L25.93 57.28L19.83 54.98L21.02 48.72L17.86 46.14L16.01 44.01L9.83 45.58L7.15 39.65L12.42 36.06L12.00 32.00L12.20 29.18L6.72 25.93L9.02 19.83L15.28 21.02L17.86 17.86L19.99 16.01L18.42 9.83L24.35 7.15L27.94 12.42L32.00 12.00L34.82 12.20L38.07 6.72L44.17 9.02L42.98 15.28L46.14 17.86L47.99 19.99L54.17 18.42L56.85 24.35L51.58 27.94Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24 32A8 8 0 1 0 40 32A8 8 0 1 0 24 32Z" fill="#ffffff" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24 32A8 8 0 1 0 40 32A8 8 0 1 0 24 32Z" fill="none" stroke="#236ead" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

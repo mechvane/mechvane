@@ -141,6 +141,12 @@
         },
         {
           "status": "done",
+          "title": "Moves to SolidCraft 0.67",
+          "text": "Mechvane follows SolidCraft to 0.67, which adds a code mode: your agent can run a whole build as one script that checks itself and rolls back on a wrong step, through the new run_script tool.",
+          "milestone": "v0.2"
+        },
+        {
+          "status": "done",
           "title": "Keeps pace with SolidCraft",
           "text": "A weekly check lists new SolidCraft releases, new commands and fixed upstream issues, and shows which of them Mechvane already offers.",
           "milestone": "v0.1"

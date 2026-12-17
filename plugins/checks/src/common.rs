@@ -303,12 +303,79 @@ pub struct Hole {
     pub closed_side: Option<V>,
     /// the timeline entry of the feature that made it (`{}` when unknown)
     pub feature: Value,
+    /// `_extract_holes` "is_blind": the feature left an end cap face (the floor of a counterbore or countersink does not count)
+    pub is_blind: bool,
+    /// the internal thread (`model.threads` entry) matched to the hole
+    pub thread: Option<Value>,
 }
 
 impl Hole {
     pub fn diameter(&self) -> f64 { 2.0 * self.radius }
     /// A counterbore is a recess for the bolt head, not a hole of its own.
     pub fn has_cbore(&self) -> bool { self.faces.iter().any(|f| f.contains(":cbore:")) }
+}
+
+/// The thread match of `_extract_holes`: internal threads on the hole's axis with an axial overlap; each thread goes to at most
+/// one hole, the highest overlap first (then the thread nearest the hole's centre).
+fn match_threads(holes: &mut [Hole], threads: &[Value]) {
+    let mut cands: Vec<(f64, f64, usize, usize)> = Vec::new();
+    for (hi, h) in holes.iter().enumerate() {
+        let c_proj = dot(h.center, h.axis);
+        let (h_min, h_max) = (c_proj - h.length / 2.0, c_proj + h.length / 2.0);
+        for (ti, th) in threads.iter().enumerate() {
+            if th["internal"].as_bool() != Some(true) { continue }
+            let th_axis = v(&th["axis"]);
+            if th_axis.is_some_and(|a| !parallel(a, h.axis, 1e-3)) { continue }
+            let Some(ap) = v(&th["axis_point"]) else { continue };
+            if dist_to_line(ap, h.center, h.axis) >= 0.05 { continue }
+            let t_axis = th_axis.map(unit).unwrap_or(h.axis);
+            let at = |k: &str| add(ap, scale(t_axis, th[k].as_f64().unwrap_or(0.0)));
+            let (a, b) = (dot(at("start"), h.axis), dot(at("end"), h.axis));
+            let (t_min, t_max) = (a.min(b), a.max(b));
+            let overlap = h_max.min(t_max) - h_min.max(t_min);
+            let axial = ((t_min + t_max) / 2.0 - c_proj).abs();
+            if overlap > -0.05 { cands.push((overlap, -axial, hi, ti)) }
+        }
+    }
+    // sorted(candidates, reverse=True): descending by overlap, then -axial, then the indices
+    cands.sort_by(|a, b| b.partial_cmp(a).unwrap_or(std::cmp::Ordering::Equal));
+    let (mut used_h, mut used_t) = (vec![false; holes.len()], vec![false; threads.len()]);
+    for (_, _, hi, ti) in cands {
+        if !used_h[hi] && !used_t[ti] {
+            holes[hi].thread = Some(threads[ti].clone());
+            used_h[hi] = true;
+            used_t[ti] = true;
+        }
+    }
+}
+
+/// Python truthiness of a JSON value (`if x:`).
+pub fn truthy(x: &Value) -> bool {
+    match x {
+        Value::Null => false,
+        Value::Bool(b) => *b,
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
+        Value::String(s) => !s.is_empty(),
+        Value::Array(a) => !a.is_empty(),
+        Value::Object(o) => !o.is_empty(),
+    }
+}
+
+/// The blind-hole test of `_extract_holes`: a hole feature with a `depth` (and no `to`) is blind when it has an end cap face
+/// (not the floor of a counterbore or countersink); any other feature is blind when it has a non-cylindrical face.
+fn blind_hole(faces: &[Value], fid: Option<i64>, feature: &Value) -> bool {
+    let Some(id) = fid else { return false };
+    let prefix = format!("F{id}:");
+    let mut caps = faces.iter().filter(|f| f["name"].as_str().is_some_and(|n| n.starts_with(&prefix)) && !truthy(&f["cylinder"]));
+    if feature["type"].as_str() == Some("HoleFeature") {
+        let defn = &feature["definition"];
+        if defn.get("depth").is_some() && defn.get("to").is_none() {
+            return caps.any(|f| { let n = f["name"].as_str().unwrap_or(""); !n.contains(":cbore:") && !n.contains(":csink:") });
+        }
+        false
+    } else {
+        caps.next().is_some()
+    }
 }
 
 pub struct Extracted {
@@ -352,7 +419,9 @@ pub fn extract_holes(body: &Value, timeline: &Map<String, Value>, threads: &[Val
         let center = add(c.origin, scale(axis, weighted_t));
         let rep = |p: Option<V>| p.map(|p| json!(p)).unwrap_or(json!(center));
         let closed_side = if hole { group_closed_side(grp) } else { None };
-        let feature = group_feature(grp).and_then(|id| timeline.get(&id.to_string()).cloned()).unwrap_or_else(|| json!({}));
+        let fid = group_feature(grp);
+        let feature = fid.and_then(|id| timeline.get(&id.to_string()).cloned()).unwrap_or_else(|| json!({}));
+        let is_blind = hole && blind_hole(&faces, fid, &feature);
         let round = Hole {
             faces: grp.iter().map(|f| f.name.clone()).collect(),
             point: if hole { rep(c.point) } else { rep(c.point.or(c.centroid)) },
@@ -363,10 +432,13 @@ pub fn extract_holes(body: &Value, timeline: &Map<String, Value>, threads: &[Val
             length: group_length(grp),
             closed_side,
             feature,
+            is_blind,
+            thread: None,
         };
         debug.push(json!({"faces": round.faces, "hole": hole, "closed_side": closed_side, "center": center}));
         if !hole { ext.push(round) } else if closed_side.is_some() { open_rounds.push(round) } else { holes.push(round) }
     }
+    match_threads(&mut holes, threads);
     Ok(Extracted { faces, edges, holes, open_rounds, ext, debug })
 }
 
@@ -375,11 +447,13 @@ pub struct Design {
     pub bodies: Vec<(Value, Extracted)>,
 }
 
-/// document.inspect plus, per body, `extract_holes`. `model.threads` is refused to a read entry in SolidCraft (not marked
-/// read-only up to 0.60, SolidCraft ticket 6174), so internal threads take no part in the classification.
+/// document.inspect plus, per body, `extract_holes`. `model.threads` is refused to a read entry up to SolidCraft 0.60 (not marked
+/// read-only, ticket 6174) and allowed from 0.62; the manifest requires 0.66, so it is available. A refusal would end the run
+/// (the host keeps an error state), it does not leave an empty list.
 pub fn load_design() -> Result<Design, PluginError> {
     let doc = run("document.inspect", json!({"measure": true}))?;
-    let threads: Vec<Value> = Vec::new();
+    // model.threads is read-only since SolidCraft 0.62 (min_host_version is 0.66)
+    let threads: Vec<Value> = run("model.threads", json!({})).ok().and_then(|t| t["threads"].as_array().cloned()).unwrap_or_default();
     // feature id -> timeline entry, with its definition for the feature types whose operation matters
     let mut timeline = Map::new();
     for f in doc["timeline"].as_array().cloned().unwrap_or_default() {

@@ -59,6 +59,7 @@ Neue SolidCraft-Version: `VERSION` und `ASSETS` in `install.py` nachziehen (Summ
 | `list_standard_parts(norm)` | Verfügbare Normteile und Größen bzw. Maßtabelle einer Norm |
 | `part_end(document, before)` | Bauteilende-Marker versetzen: `before="<Feature>"` rollt vor dieses Feature zurück (Features dahinter werden unterdrückt), `before=None` rollt wieder ans Ende der Historie. Liefert Markerposition, Features dahinter sowie aktuellen Hüllquader und Volumen für isolierte Messungen oder Reparaturen |
 | `run(document, commands, verbose)` | SolidCraft-Befehle als Batch (alles oder nichts). In Bauteilen danach die Skizzenregel; schlägt die Skizzenregel fehl, wird der Befehlsbatch per Checkpoint automatisch zurückgerollt. Liefert bei Bauteilen ein kompaktes `delta` (Hüllquader, Schwerpunkt, Volumen, Körperzahl und Warnungen bei wirkungslosen Schritten, Mehrkörperbildung oder großen Sprüngen; steht das Bauteilende nicht am Ende, wird ein Hinweis mit den unterdrückten Features mitgeliefert). Antwort ohne leere Felder und Zeiten, außer mit `verbose`. Schlägt ein Schritt fehl, steht in der Fehlermeldung nach der Erklärung eine Zeile `Where: …` mit der Stelle: die gemeinte Kante oder Fläche mit Feature-Namen, was im Weg ist (z. B. „Chamfer C1 (5.5 mm) on the edge of Plate between +z and -y at [30, 0, 10] has Hole1 (bore) 5 mm away at [8, 5, 10]. Largest size that fits: 4.913 mm.“), bei Bohrungen die nächste Fläche, bei Fehlgriffen die nächste Kante mit Mittelpunkt (`sc_locate.py`). Lässt eine Änderung ein späteres Feature scheitern, gelingt der Batch; die Antwort nennt es in `feature_errors` (`feature`, `error`, `message`, `hint`, `where`, `location`) und warnt, bei weiteren Schritten erinnert eine Warnung an noch fehlerhafte Features |
+| `run_script(document, source, dry_run, verbose)` | SolidCraft-Code-Modus (ab 0.67): ein TypeScript-Programm als ein Aufruf, geprüfte Schritte (`expect`, `check`, `{expect}` je Befehl), Stopp am ersten falschen Schritt, danach dieselbe Nachbearbeitung wie bei `run` (Skizzenregel, Delta, `feature_errors`, Skriptfehler nennen Zeile, fehlgeschlagenen Schritt und Erwartung, ohne „Where“). Jeder Lauf beginnt mit einem Probelauf (`dry_run`), der Dateibefehle auf jedem Weg verweigert. `dry_run=true` führt aus, misst und stellt das Dokument unverändert wieder her (keine Spuren in Mechvane). Verweigert: Skripte mit `file.*`, `window.*`, `app.*` und Designs im offenen Fenster. Typen: `run` mit `engine.script_types` und `{commands: ["solid"]}`. Nicht auf 32-Bit-Windows und FreeBSD |
 | `browser(document, groups)` | Modellbrowser nach Inventor-Art, als Text und JSON; `groups` zeigt dieselben Einträge zusätzlich in Ordnern (siehe unten) |
 | `delete_feature(document, feature, keep_sketch)` | Feature löschen, die eigene Skizze geht mit |
 | `insert_part(assembly, part_path, name, translate, rotate, grounded)` | Bauteil oder Unterbaugruppe verknüpft einfügen (optional Drehung vor dem Fixieren; erstes Teil der Baugruppe wird automatisch fixiert (`grounded=True`), wenn `grounded` nicht angegeben ist; Folgekomponenten bleiben standardmäßig frei) |
@@ -94,6 +95,26 @@ Neue SolidCraft-Version: `VERSION` und `ASSETS` in `install.py` nachziehen (Summ
 | `edit_in_place(assembly, occurrence, point)` | Bauteildatei hinter einer Occurrence (auch in mehrstufigen Unterbaugruppen wie `Sub2:1/Sub1B:1/PartP:1`) im Workspace öffnen; liefert Dokumentname, 4×4-Transformation und inverse Matrix; optional direkte Umrechnung von `point` |
 | `finish_edit(part, update)` | Geändertes Bauteil speichern und in allen verknüpfenden Baugruppen (einschließlich ungeöffneter Zwischenbaugruppen) `update_links(repair=false)` ausführen und auf Disk speichern; nicht geöffnete Dokumente danach wieder schließen; liefert Berichte mit Gelenkwarnungen (`moved`) |
 | `to_part_coords(assembly, occurrence, point)` | 3D-Punkt `[x, y, z]` aus Baugruppenkoordinaten in die lokalen Bauteilkoordinaten einer Occurrence umrechnen (saubere Validierung von 3D-Koordinaten) |
+
+## Skripte statt Einzelbefehle (`run_script`, #364)
+
+Wann ein Skript: viele gleichartige Schritte (Lochkreis, Muster, Schleife), Erwartungen am Schritt (Volumen, Körperzahl) oder
+ein Probelauf mit `dry_run`. Wann `run`: wenige Schritte, die der Agent nach jedem Ergebnis neu überlegt. Messung am Beispiel Platte mit vier
+Bohrungen: `run` und `run_script` liefern dieselbe Zeitleiste und dasselbe Volumen (31095,22 mm³), 0,09 s gegen 0,11 s (vor dem Probelauf; jeder echte Lauf läuft jetzt zweimal, etwa doppelte Zeit), ein Aufruf in beiden Fällen.
+Konstruktionsabsicht: Beziehungen bleiben Skizzen-Constraints und Parameter. Die Zahlen einer Schleife sind nach dem Lauf fest; im
+Beispiel stehen deshalb Ausdrücke (`"L - inset"`) statt gerechneter Koordinaten, so folgen Platte und Senkbohrungen den Parametern:
+
+```ts
+parameters.add({name: "L", expression: "80 mm"});
+parameters.add({name: "W", expression: "50 mm"});
+parameters.add({name: "inset", expression: "10 mm"});
+solid.box({name: "Plate", length: "L", width: "W", height: 8, corner: [0, 0, 0]}, {expect: {bodies: 1}});
+for (const [i, [ax, ay]] of [[0, 0], [1, 0], [0, 1], [1, 1]].entries()) {
+  solid.hole({name: "H" + i, diameter: 6, cs_diameter: 12, cs_angle: 90,
+              position: [ax ? "L - inset" : "inset", ay ? "W - inset" : "inset", 8]});
+}
+expect({bodies: 1});
+```
 
 ## Skizzenregel
 

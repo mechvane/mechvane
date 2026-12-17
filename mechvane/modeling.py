@@ -26,10 +26,12 @@ def _restore(session, cp, forget=True):
         pass
 
 
-def run_commands(doc, commands: list[dict], verbose: bool = False) -> dict:
+def run_commands(doc, commands: list[dict], verbose: bool = False, script: str | None = None) -> dict:
     """Run SolidCraft commands ([{command, params}]) in a document, all or nothing. In a part, owned
     sketches are then moved directly before their feature and a state delta is returned. A failed
-    command leaves the document as it was and raises RuntimeError with an explanation when known."""
+    command leaves the document as it was and raises RuntimeError with an explanation when known.
+    With `script` (TypeScript for SolidCraft's code mode, `commands` ignored) the script runs instead of the
+    batch, in the same wrapper: a failed script rolls back by itself."""
     cp = None
     snap_before = None
     failing_before = set()
@@ -47,8 +49,12 @@ def run_commands(doc, commands: list[dict], verbose: bool = False) -> dict:
         except Exception:
             snap_before = None
     try:
-        result = doc.session.batch(commands)
+        result = _run_script(doc.session, script) if script is not None else doc.session.batch(commands)
     except Exception as e:
+        if script is not None:
+            if cp is not None:
+                _restore(doc.session, cp)
+            raise _script_error(e) from e
         kept = _kept_feature_error_reply(e) if doc.kind == PART and not getattr(doc, "window", False) else None
         if kept is not None:
             result = kept
@@ -58,8 +64,13 @@ def run_commands(doc, commands: list[dict], verbose: bool = False) -> dict:
                 _restore(doc.session, cp)
             sc_errors.reraise(e, location)
 
-    out = {"results": result.get("results", result) if isinstance(result, dict) else result}
-    if not verbose:
+    if script is not None:
+        out = {"results": result}
+        if not verbose:
+            out["results"] = compact(result)
+    else:
+        out = {"results": result.get("results", result) if isinstance(result, dict) else result}
+    if script is None and not verbose:
         out["results"] = compact(out["results"])
     if doc.kind == PART and not getattr(doc, "window", False):
         # not in the user's window: enforce moves every sketch of the design, also the ones the user placed (#181)
@@ -108,6 +119,50 @@ def run_commands(doc, commands: list[dict], verbose: bool = False) -> dict:
     if cp is not None:
         _restore(doc.session, cp)
     return out
+
+
+def _run_script(session, source: str, dry_run: bool = False):
+    args = {"source": source}
+    if dry_run:
+        args["dry_run"] = True
+    r = session.tool("run_script", args)
+    if isinstance(r, dict) and r.get("ok") is False:
+        raise RuntimeError(json.dumps(dict(r, steps=[])))
+    return r
+
+
+def _script_error(e) -> Exception:
+    """A failed script as one readable error: message, line, the failing step and what was expected."""
+    text = str(e)
+    start = text.find("{")
+    try:
+        reply = json.JSONDecoder().raw_decode(text[start:])[0] if start != -1 else None
+    except ValueError:
+        reply = None
+    if not isinstance(reply, dict):
+        return RuntimeError(f"{text}\nThe design is as before the script (rolled back).")
+    err = reply.get("error") or {}
+    lines = [err.get("message") or "script failed"]
+    if err.get("source_line"):
+        lines.append(f"  {err['source_line'].strip()}")
+    step = reply.get("failed_step") or {}
+    if step.get("expectation"):
+        lines.append(f"Expected {json.dumps(step['expectation'].get('expected'))}, measured "
+                     f"{json.dumps(step['expectation'].get('measured'))}")
+    if step.get("problems"):
+        lines.append(f"Problems: {json.dumps(step['problems'])[:600]}")
+    lines.append("The design is as before the script (rolled back).")
+    return RuntimeError("\n".join(lines))
+
+
+def dry_run_script(doc, source: str, verbose: bool = False) -> dict:
+    """Run a script, measure, and take everything back: nothing in the document or in Mechvane changes.
+    SolidCraft's dry run refuses every command with side effects on disk (file.*), however the script reaches it."""
+    try:
+        r = _run_script(doc.session, source, dry_run=True)
+    except Exception as e:
+        raise _script_error(e) from e
+    return {"results": r if verbose else compact(r)}
 
 
 _REPLAYABLE = ("solid.", "sketch.", "parameters.", "construct.", "timeline.")

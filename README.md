@@ -50,7 +50,7 @@ MCP server. SolidCraft stays unchanged as a dependency; Mechvane adds its own la
 ## Quick start
 
 Requirements: Python ≥ 3.11. Everything else comes with `mechvane setup`: it downloads the
-pinned `solidcraft-cli` (v0.66.0) from the
+pinned `solidcraft-cli` (v0.67.0) from the
 [SolidCraft release](https://github.com/tangency-labs/solidcraft/releases) for your platform
 (Linux x86_64/aarch64, Windows x64/arm64, macOS) and checks its SHA256. No build needed;
 rendering works headless too.
@@ -99,7 +99,7 @@ python3 tests/reference/check.py     # reference parts with expected values
 ```
 
 Then ask, for example: "Build an 80×40×8 plate with four M5 clearance holes, bolt it to a
-bracket and check the design." The agent uses `new_part`, `run`, `bolted_connection`,
+bracket and check the design." The agent uses `new_part`, `run` (or `run_script` for a whole build as one checked script), `bolted_connection`,
 `add_joint` and `check_design`. When a part changes, `update_links` finds joints that
 jumped to a different face and repairs them.
 Step by step for Windows and Linux: [docs/installation.md](https://github.com/mechvane/mechvane/blob/main/docs/installation.md) (German).

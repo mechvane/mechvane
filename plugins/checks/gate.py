@@ -25,13 +25,13 @@ from mechvane.solidcraft import Session  # noqa: E402
 
 PARTS = ("flansch", "gehaeuse", "rippenplatte", "fehlerplatte")
 # counter-tests without a baseline, only compared with design_rules.check (plugins/checks/tests/)
-EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2")
+EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2", "gewinde")
 PROFILES = ("fdm_0.4", "cnc_alu")
 # extra runs with an explicit build_direction: (part, profile, build_direction)
 DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), ("flaechenregeln", "cnc_alu", "+X"))
-# the rules the plugin has ported so far; each is compared finding by finding with design_rules.check
+# the rules the plugin has ported so far (all ten of design_rules.check); each is compared finding by finding with design_rules.check
 RULES = ("min_wall_thickness", "hole_edge_distance", "horizontal_hole", "hole_depth_ratio", "countersink_clearance", "printability",
-         "pocket_corner_radius", "undercut")
+         "pocket_corner_radius", "undercut", "thread_depth", "heat_set_insert")
 # findings a counter-test must give, so that an empty list on both sides cannot pass: (part, profile, rule) -> count
 MUST = {("lochregeln", "fdm_0.4", "horizontal_hole"): 1, ("lochregeln", "cnc_alu", "hole_depth_ratio"): 1,
         ("lochregeln", "fdm_0.4", "hole_depth_ratio"): 0, ("lochregeln", "cnc_alu", "horizontal_hole"): 0,
@@ -49,6 +49,11 @@ MUST = {("lochregeln", "fdm_0.4", "horizontal_hole"): 1, ("lochregeln", "cnc_alu
         ("lochregeln2", "cnc_alu", "hole_depth_ratio"): 2, ("lochregeln2", "fdm_0.4", "hole_depth_ratio"): 0,
         # wandstaerke2: 4 ok edge-wall findings; the non-overlapping opposite blind holes are skipped, the overlapping opposite pair warns once
         ("wandstaerke2", "fdm_0.4", "min_wall_thickness"): 5, ("wandstaerke2", "cnc_alu", "min_wall_thickness"): 5,
+        # gewinde: thread_depth has seven findings (two failing: TapShort and the Ø5 hole by tap drill; two ok: TapDeep and the bore of the
+        # counterbored hole; three warnings: BlindOdd and the insert holes F7 and F8 as blind holes); heat_set_insert (fdm only) fails three times: pilot
+        # hole too small, two blind holes too shallow; cnc_alu has no insert check
+        ("gewinde", "fdm_0.4", "thread_depth"): 7, ("gewinde", "cnc_alu", "thread_depth"): 7,
+        ("gewinde", "fdm_0.4", "heat_set_insert"): 3, ("gewinde", "cnc_alu", "heat_set_insert"): 0,
         # build_direction +X: on lochregeln the vertical Ø8 hole becomes horizontal and the side hole's base overhangs; on flaechenregeln pocket corners and undercuts change
         ("lochregeln", "fdm_0.4", "horizontal_hole", "+X"): 1, ("lochregeln", "fdm_0.4", "printability", "+X"): 1,
         ("lochregeln", "fdm_0.4", "hole_depth_ratio", "+X"): 0, ("lochregeln", "cnc_alu", "horizontal_hole", "+X"): 0,
@@ -149,6 +154,15 @@ def main(parts):
         tmp = str(Path(tmp_short).resolve())
         folder = Path(tmp) / "mechvane-checks"
         shutil.copytree(pkg_src, folder, ignore=shutil.ignore_patterns("*.zip", "tests"))
+        # the package itself: SolidCraft's own check of manifest, icons and groups (#362); a refused icon is only a
+        # "warning" for the host (the entry works with the generic icon), here it fails the gate
+        with Session(allow_paths=[tmp]) as s:
+            chk = s.cmd("plugin.check", {"path": str(folder)})
+        pk_bad = [p for p in chk.get("problems", [])] + ([] if chk.get("ok") else [{"problem": "plugin.check not ok"}])
+        for p in pk_bad:
+            print("plugin.check:", p.get("field", ""), p.get("problem", ""))
+        print("plugin.check: %s (%d problem(s))" % ("ok" if not pk_bad else "FAIL", len(pk_bad)))
+        bad += len(pk_bad)
         for part in parts:
             build = HERE / "tests" / f"{part}.build.json" if part in EXTRA else ROOT / f"tests/reference/{part}.build.json"
             commands = json.loads(build.read_text(encoding="utf-8"))["commands"]
