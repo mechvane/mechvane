@@ -1,0 +1,264 @@
+{
+  "id": "sicherungsring_din471_din6799_abloesedrehzahl",
+  "aussage": "Bei rotierenden Wellen wirkt die Fliehkraft radial nach außen auf das Sicherungselement und hebt es oberhalb der sogenannten Ablösedrehzahl n_abl vom Nutgrund ab: Nach Seeger-Orbis (Gesamtkatalog Abschnitt 7.2) ist die Ablösedrehzahl n_abl die Drehzahl, bei der sich der Ring aufgrund der Fliehkräfte zu öffnen und von seinem Sitz in der Nut zu lösen beginnt; ein vollständiges Abspringen ist erst nach einer weiteren Drehzahlsteigerung um 50 % zu erwarten. Für Sicherungsringe aus Federstahl nach DIN 471 (Regelausführung) berechnet sich n_abl = (37200000 · b / (d2 + b)²) · √((d2 - d3) / (d3 + b)) in 1/min und fällt mit steigendem Durchmesser deutlich ab (Maßliste 10 / Datenblatt DIN 471, Angaben in x1000 1/min): von 360 (360.000 1/min) bei A 3, 211 bei A 4, 114 bei A 6, 96 bei A 8, 84 bei A 10, 75 bei A 12, 50 bei A 15, 32 bei A 20, 25 bei A 25 und 19 bei A 30 über 16 bei A 35, 14 bei A 40, 11 bei A 50 und 8 bei A 60 bis auf 7 bei A 70, 6 bei A 80, 5 bei A 90 und 4 (4.000 1/min) bei A 100. Für radial montierbare Sicherungsscheiben nach DIN 6799 (Seeger RA 1,2 – RA 24,0 aus Federstahl, Maßliste 32) gelten niedrigere Ablösedrehzahlen (Angaben in x1000 1/min): 47 bei RA 1,2 (Welle d1 = 1,4..2,0 mm), 42 bei RA 1,5 (2,0..2,5 mm), 40 bei RA 1,9 (2,5..3,0 mm), 38 bei RA 2,3 (3,0..4,0 mm), 35 bei RA 3,2 (4,0..5,0 mm), 32 bei RA 4,0 (5,0..7,0 mm), 28 bei RA 5,0 (6,0..8,0 mm), 25 bei RA 6,0 (7,0..9,0 mm), 22 bei RA 7,0 (8,0..11,0 mm), 20 bei RA 8,0 (9,0..12,0 mm), 17 bei RA 9,0 (10,0..14,0 mm), 15 bei RA 10,0 (11,0..15,0 mm), 13 bei RA 12,0 (13,0..18,0 mm), 11 bei RA 15,0 (16,0..24,0 mm), 8 bei RA 19,0 (20,0..31,0 mm) und 6 (6.000 1/min) bei RA 24,0 (25,0..38,0 mm). Alle Tabellenwerte gelten für Ringe aus Federstahl; bei Ringen aus Bronze sind die Zahlenwerte mit dem Faktor 0,7 zu multiplizieren.",
+  "werte": [
+    {
+      "name": "Formel Ablösedrehzahl n_abl für Wellenringe nach DIN 471 (Seeger-Orbis 7.2)",
+      "wert": "n_abl = (37200000 · b / (d2 + b)²) · √((d2 - d3) / (d3 + b))",
+      "einheit": "1/min"
+    },
+    {
+      "name": "Weitere Drehzahlsteigerung über n_abl bis zum Abspringen (Seeger-Orbis 7.2)",
+      "wert": 50,
+      "einheit": "%"
+    },
+    {
+      "name": "Korrekturfaktor der Tabellen-Ablösedrehzahl bei Ringen aus Bronze statt Stahl (Seeger-Orbis 7.2)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "DIN 471 A 3 (d1 = 3 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 360,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 4 (d1 = 4 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 211,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 6 (d1 = 6 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 114,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 8 (d1 = 8 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 96,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 10 (d1 = 10 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 84,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 12 (d1 = 12 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 75,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 15 (d1 = 15 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 50,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 20 (d1 = 20 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 32,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 25 (d1 = 25 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 25,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 30 (d1 = 30 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 19,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 35 (d1 = 35 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 16,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 40 (d1 = 40 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 14,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 50 (d1 = 50 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 11,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 60 (d1 = 60 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 8,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 70 (d1 = 70 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 7,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 80 (d1 = 80 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 6,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 90 (d1 = 90 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 5,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 471 A 100 (d1 = 100 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 4,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 1,2 (Welle d1 = 1,4..2,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 47,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 1,5 (Welle d1 = 2,0..2,5 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 42,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 1,9 (Welle d1 = 2,5..3,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 40,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 2,3 (Welle d1 = 3,0..4,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 38,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 3,2 (Welle d1 = 4,0..5,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 35,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 4,0 (Welle d1 = 5,0..7,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 32,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 5,0 (Welle d1 = 6,0..8,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 28,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 6,0 (Welle d1 = 7,0..9,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 25,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 7,0 (Welle d1 = 8,0..11,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 22,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 8,0 (Welle d1 = 9,0..12,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 20,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 9,0 (Welle d1 = 10,0..14,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 17,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 10,0 (Welle d1 = 11,0..15,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 15,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 12,0 (Welle d1 = 13,0..18,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 13,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 15,0 (Welle d1 = 16,0..24,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 11,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 19,0 (Welle d1 = 20,0..31,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 8,
+      "einheit": "x1000 1/min"
+    },
+    {
+      "name": "DIN 6799 RA 24,0 (Welle d1 = 25,0..38,0 mm): Ablösedrehzahl n_abl (Stahl)",
+      "wert": 6,
+      "einheit": "x1000 1/min"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Bronze"
+    ],
+    "verfahren": [
+      "Wellenmontage",
+      "Drehen",
+      "Einstechen"
+    ],
+    "feature": [
+      "Sicherungsring",
+      "Sicherungsscheibe",
+      "Sicherungsringnut",
+      "Welle"
+    ],
+    "groesse": [
+      "DIN 471: d1 = 3..1000 mm",
+      "DIN 6799: d2 = 1,2..24,0 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/zertifikate/SEEGER-KATALOGUE-light-2022_11.pdf",
+      "stelle": "Seeger-Orbis Gesamtkatalog, Maßliste 32 (RA 1,2 – RA 24,0 / DIN 6799, S. 69), Abschnitt 7.2 Ablösedrehzahl nabl (S. 126) und Abschnitt 8.3 (S. 130)",
+      "zitat": "Die Ablösedrehzahl ist die Drehzahl, bei [...] von seinem Sitz in der Nut zu lösen be- [...] Ein Abspringen ist erst nach einer [...] weiteren Drehzahlsteigerung um 50% [...] Die in den Maßlisten aller [...] bei Ringen aus Bronze sind [...] die Zahlen mit 0,7 zu multiplizieren. [...] RA 1,2 – RA 24,0 / DIN 6799",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/pdf_datenblaetter/datenblatt_seeger-ringe_471.pdf",
+      "stelle": "Seeger-Orbis Datenblatt A 3 – A 56 und A 57 – A 152 / DIN 471, Spalte nabl. x1000 (1/min)",
+      "zitat": "A 3 – A 56 / DIN 471 [...] Nut · Groove · Gorge Ergänzende Daten · Supplementary data · Données complémentaires",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.seeger-orbis.de/fileadmin/assets/00_produkte/01_sicherungsringe/00_uebersicht/Datenblatt_AU.pdf",
+      "stelle": "Seeger-Orbis Datenblatt AU 30 – AU 60 (Seeger-Ringe für hohe Drehzahlen, gewuchtet)",
+      "zitat": "Ablösedrehzahl abhängig der Verbausituation. Die Ablösedrehzahl nimmt mit steigendem d m ab.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://nordmacher.de/blogs/befestigungstechnik-verbindungstechnik-ratgeber/sicherungsring-din-471-472-welle-bohrung-auswahl",
+      "stelle": "Nordmacher Ratgeber – Sicherungsringe DIN 471 / 472 & DIN 6799, Abschnitt Aktuelle Normausgaben",
+      "zitat": "DIN 471 und DIN 6799 enthalten zusätzlich einen Abschnitt zur Ablösedrehzahl, vereinfacht gesagt der Drehzahl, ab der sich der Ring durch die Fliehkraft vom Nutgrund abheben kann.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://hexfastener.com/blogs/resources/din-471-external-retaining-rings",
+      "stelle": "HexFastener Engineering Guide – DIN 471 External Retaining Rings",
+      "zitat": "Once the shaft turns, centrifugal force tends to open the ring again. The detaching speed nabl is the speed at which it starts lifting from the groove bottom. For the same spring-steel A 20 ring, SEEGER lists 32,000 min⁻¹. This is a detaching threshold under the catalog conditions, not a recommended operating speed. The usable operating speed depends on the actual groove, installation expansion and ring material.",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Axial betrachtet ist die Sicherungsring-Verbindung formschlüssig, radial hält der elastische Ring jedoch nur kraftschlüssig durch seine Vorspannung (d3 < d2) im Nutgrund. Mit steigender Drehzahl wächst die radial nach außen wirkende Fliehkraft, weitet den Ring auf und lässt ihn bei Erreichen der Ablösedrehzahl n_abl vom Nutgrund abheben; bei einer weiteren Drehzahlsteigerung um 50 % droht das Abspringen aus der Nut.",
+  "ausnahmen": "Die tabellierten n_abl-Werte gelten unter den Katalogbedingungen für Ringe aus Federstahl; bei Bronze-Ringen sind die Werte mit 0,7 zu multiplizieren, während die tatsächlich zulässige Betriebsdrehzahl von der realen Nutausführung, der Montageaufweitung und dem Ringwerkstoff abhängt (HexFastener). Mit zunehmendem Durchmesser sinkt die Ablösedrehzahl stark (bei DIN 471 A 150 nur noch 2.000 1/min, bei A 1000 nur 200 1/min). Liegt die Betriebsdrehzahl oberhalb der Ablösedrehzahl, sind z. B. gewuchtete Hochdrehzahlringe (Seeger AU 30 erreicht 32.300 1/min statt 19.000 1/min bei A 30) oder ein überdeckter Einbau mit formschlüssiger radialer Halterung durch eine Ausdrehung im angrenzenden Maschinenteil vorzusehen (Seeger 7.2 / 8.3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din471_sicherungsringe_wellen_nutabmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din6799_sicherungsscheiben_wellen_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "sicherungsscheibe_din6799_sicherungsring_din471_auswahl_axialkraft"
+    }
+  ]
+}

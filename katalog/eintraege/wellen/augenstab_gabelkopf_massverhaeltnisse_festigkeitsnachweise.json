@@ -1,0 +1,159 @@
+{
+  "id": "augenstab_gabelkopf_massverhaeltnisse_festigkeitsnachweise",
+  "aussage": "Für den Augenstab und Gabelkopf einer zweischnittigen, querbelasteten Bolzenverbindung gelten geometrische Maßverhältnisse für eine ausgewogene Beanspruchung sowie kombinierte Festigkeitsnachweise für Auge, Gabelschenkel und Bolzen: (1) Maßverhältnisse nach Lehrunterlagen der HS Anhalt: Augendurchmesser zu Bolzendurchmesser D/d ≈ 2,5 bis 3,0 für Stahl oder Stahlguss bzw. 3,0 bis 3,5 für Gusswerkstoffe; Stangenbreite zu Bolzendurchmesser t_S/d ≈ 1,5 bis 1,7 und Verhältnis Stangen- zu Gabelbreite t_S/t_G ≈ 2,0 bis 3,5 (bzw. unter Berücksichtigung der Gleitverhältnisse nicht gleitend t_S/d = 1,0 und t_G/d = 0,5, gleitend t_S/d = 1,6 und t_G/d = 0,6). (2) Richtwerte für die Grenzabmessungen eines Augenstabs nach Schweizer-FN (Stahlbau/Leichtbau, mit Mittellaschendicke t_m und Sicherheitsfaktor S_M = 1,1 nach DIN 18800 T1): Lochdurchmesser d = 2,5 · t_m, Scheitelhöhe a = 1,1 · d und Wangenbreite c = 0,75 · d. (3) Randabstandsverhältnis nach MechaniCalc (Air Force Method): Bei e/D < 1,5 (Abstand Bohrungsmitte zur freien Stirnkante zu Lochdurchmesser) sind Scheitelabscheren und Scheitelspaltung maßgebend, bei e/D >= 1,5 Lochleibung bzw. Nettoquerschnitt. (4) Festigkeitsnachweise: (a) Zug im Nettoquerschnitt des Auges bzw. der Wangen: A_t = (w - D_h) · t, vereinfacht P_tu = S_tu · A_t bzw. nach Air Force Method mit Kerbfaktor K_n: P_nu,L = K_n · min(S_tu, 1,304 · S_ty) · (w - D) · t; bei Spielpassung nach HS Anhalt Überlagerung aus Zug und Lochrand-Biegung im Wangenquerschnitt σ = F / (2 · c · t_S) + (F · (d_L + c) / 8) / (c² · t_S / 6) <= σ_zul. (b) Abscheren am Augenende entlang zweier Scherebenen nach MechaniCalc: A_s = 2 · L_sp · t (konservativ L_sp = a = R - 0,5 · D_h bzw. unter 40°-Scherwinkel abzüglich Stirnrundungsabzug Z), P_su = S_su · A_s; am zweischnittigen Vollkreisbolzen nach HS Anhalt τ_s = (4/3) · F / (2 · A_s) <= τ_s,zul. (c) Lochleibungspressung p = F / A_proj <= p_zul mit A_proj = d · t_S (Stange) bzw. 2 · d · t_G (Gabelschenkel); nach MechaniCalc näherungsweise P_bru = S_bru · D_p · t mit S_bru ≈ 1,5 · S_tu.",
+  "werte": [
+    {
+      "name": "Augendurchmesser-Verhältnis D/d für Stahl oder Stahlguss (HS Anhalt)",
+      "bereich": [2.5, 3.0],
+      "einheit": ""
+    },
+    {
+      "name": "Augendurchmesser-Verhältnis D/d für Gusswerkstoffe (HS Anhalt)",
+      "bereich": [3.0, 3.5],
+      "einheit": ""
+    },
+    {
+      "name": "Verhältnis Stangenbreite zu Bolzendurchmesser t_S/d allgemein (HS Anhalt)",
+      "bereich": [1.5, 1.7],
+      "einheit": ""
+    },
+    {
+      "name": "Verhältnis Stangenbreite zu Gabelbreite t_S/t_G (HS Anhalt)",
+      "bereich": [2.0, 3.5],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert Stangenbreite zu Bolzendurchmesser t_S/d nicht gleitend bis gleitend (HS Anhalt)",
+      "bereich": [1.0, 1.6],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert Gabelbreite zu Bolzendurchmesser t_G/d nicht gleitend bis gleitend (HS Anhalt)",
+      "bereich": [0.5, 0.6],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert Lochdurchmesser d zu Mittellaschendicke t_m am Augenstab (Schweizer-FN)",
+      "wert": "d = 2,5 · t_m",
+      "einheit": "mm"
+    },
+    {
+      "name": "Richtwert Scheitelhöhe a zu Lochdurchmesser d am Augenstab (Schweizer-FN)",
+      "wert": "a = 1,1 · d",
+      "einheit": "mm"
+    },
+    {
+      "name": "Richtwert Wangenbreite c zu Lochdurchmesser d am Augenstab (Schweizer-FN)",
+      "wert": "c = 0,75 · d",
+      "einheit": "mm"
+    },
+    {
+      "name": "Sicherheitsfaktor S_M nach DIN 18800 T1 am Augenstab (Schweizer-FN)",
+      "wert": 1.1,
+      "einheit": ""
+    },
+    {
+      "name": "Grenzverhältnis Randabstand zu Lochdurchmesser e/D für Scheitelabscheren vs. Lochleibung (MechaniCalc)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Scherwinkel zur Lochachse für verfeinerte Scherlänge L_sp (MechaniCalc)",
+      "wert": 40,
+      "einheit": "°"
+    },
+    {
+      "name": "Formel Größte Normalspannung im Wangenquerschnitt der Stange bei Spielpassung (HS Anhalt)",
+      "wert": "σ = F / (2 · c · t_S) + (F · (d_L + c) / 8) / (c² · t_S / 6)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Nettoquerschnittsfläche Augenstab A_t (MechaniCalc)",
+      "wert": "A_t = (w - D_h) · t",
+      "einheit": "mm²"
+    },
+    {
+      "name": "Formel Zugtragfähigkeit Nettoquerschnitt P_nu,L mit Kerbfaktor K_n (Air Force Method / MechaniCalc)",
+      "wert": "P_nu,L = K_n · min(S_tu, 1,304 · S_ty) · (w - D) · t",
+      "einheit": "N"
+    },
+    {
+      "name": "Formel Scherfläche Scheitelausreißen entlang zweier Ebenen A_s (MechaniCalc)",
+      "wert": "A_s = 2 · L_sp · t (konservativ L_sp = a = R - 0,5 · D_h)",
+      "einheit": "mm²"
+    },
+    {
+      "name": "Formel zweischnittige Bolzenscherspannung τ_s im Vollkreisquerschnitt (HS Anhalt)",
+      "wert": "τ_s = (4/3) · F / (2 · A_s)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Lochleibungspressung p in Stange bzw. Gabelschenkeln (HS Anhalt)",
+      "wert": "p = F / A_proj (A_proj = d · t_S bzw. 2 · d · t_G)",
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Stahlguss",
+      "Gusswerkstoffe",
+      "Metall"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Augenstab",
+      "Gabelkopf",
+      "Bolzenverbindung",
+      "Lagerauge"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+      "stelle": "Kapitel 2 Bolzenverbindungen – Aufbau/Gestaltung einer Bolzenverbindung, Wirkende Spannungen und Auslegungskriterium (Folien 10–13)",
+      "zitat": "Größte Normalspannung im Wangenquerschnitt der Stange (bei Spielpassung)",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Abschnitt Augenstab – Abmessungen eines Augenstabes und Richtwerte für die Abmessungen eines Augenstabs",
+      "zitat": "Im Stahlbau (im Maschinenbau als Leichtbauausführung) werden Augenstäbe mit Bolzen verwendet, wenn häufiges und einfaches Lösen der Verbindung verlangt wird. Die unten genannten Abmessungen sind Richtwerte für Grenzabmessungen bei ausgewogener Beanspruchung.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://mechanicalc.com/reference/lug-analysis",
+      "stelle": "Abschnitte Simplified Analysis (Net Section, Shear Tear Out Along Two Planes, Bearing Failure) und Air Force Method (Axial Loading)",
+      "zitat": "For ratios of e/D less than 1.5, the hole is close to the edge of the lug and so shear-out and hoop tension are likely to be the most critical failure modes.",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Ein Augenstab oder Gabelkopf leitet die Zugkraft über die zylindrische Lochleibungsfläche um die Bolzenbohrung in die beiden seitlichen Wangen und stützt die Querkraft hinter dem Bolzen gegen den Augen-Scheitel ab. Die abgestimmten Maßverhältnisse (D/d, Scheitelhöhe a und Wangenbreite c bzw. Randabstandsverhältnis e/D >= 1,5) verhindern ein vorzeitiges Ausreißen oder Aufspalten des Scheitels und gleichen Nettoquerschnitts-, Lochleibungs- und Abschertragfähigkeit aneinander an. Bei Spielpassung überlagert sich in den Augenwangen neben der reinen Zugkraft durch die Umlenkung und Biegeverformung ein zusätzliches Biegemoment (σ = F/A + M_b/W_b), während in genaueren Verfahren (Air Force Method) der Kerbeinfluss des Lochs über K_n berücksichtigt wird.",
+  "ausnahmen": "Die Richtwerte von Schweizer-FN (d = 2,5 · t_m, a = 1,1 · d, c = 0,75 · d) gelten als Grenzabmessungen für ausgewogene Beanspruchung bei Augenstäben mit Bolzen im Stahl- bzw. Leichtbau; bei schräger oder quer zur Stabachse wirkender Last (Transverse/Oblique Loading, vgl. MechaniCalc) oder engen Übergangsradien sind abweichende Querschnitte und kombinierte Nachweise erforderlich. Die vereinfachte Nettoquerschnittsformel P_tu = S_tu · A_t vernachlässigt die Spannungskonzentration am Bohrungsrand und darf laut MechaniCalc nicht für kritische Strukturen ohne Korrekturfaktor K_n eingesetzt werden. Bei einem Verhältnis e/D < 1,5 fällt die Tragfähigkeit stark durch Scheitelabscheren und Ringspannung ab.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_biegemoment_lagerstellen_berechnung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzengelenk_auslegung_reihenfolge_nachweise"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_flaechenpressung_projektionsflaeche"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stiftverbindung_zweischnittig_scherspannung"
+    }
+  ]
+}

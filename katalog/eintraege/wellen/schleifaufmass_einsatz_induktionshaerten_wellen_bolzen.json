@@ -1,0 +1,140 @@
+{
+  "id": "schleifaufmass_einsatz_induktionshaerten_wellen_bolzen",
+  "aussage": "Vor dem Einsatz- oder Induktionshärten von Bolzen und Wellen wird auf Funktionsflächen ein Schleifaufmaß eingeplant, das die Maß- und Formänderungen aus der Wärmebehandlung sowie Vorbearbeitungsfehler sicher ausgleicht, ohne beim Schleifen die gehärtete Randschicht unzulässig abzutragen oder Schleifbrand auszulösen. In den frei zugänglichen Quellen gibt es keine einheitliche, durchmesserabhängige Normtabelle für das Roh-Schleifaufmaß vor dem Härten; Batal Präzisionswellen nennt als typischen Richtwert auf den Durchmesser einige Zehntel Millimeter (bei sehr genauen Teilen darunter). Beim Einsatzhärten durchläuft das gesamte Bauteil den Ofen, weshalb größerer Verzug auftritt und Funktionsflächen nach dem Härten häufig mit vorgehaltenem Aufmaß geschliffen werden (HMW); beim lokalen Induktionshärten sind Verzug und Oxidation nach HMW und IHT deutlich geringer (bzw. vernachlässigbar gering mit geringem Zunderanfall), sodass ein knapperes Aufmaß genügt (zum Vergleich nennt JOSCH für verzugsarmes Elektronenstrahlhärten <= 0,2 mm). Für den nachgeschalteten Abtrag je Schleifstufe gibt Tafel 7.2 (Wirtschaftliches Spanen / Saint Gobain) maximale Aufmaße von < 200 µm (< 0,2 mm) für Fertigschleifen (Rz 1,5–5 µm), < 100 µm (< 0,1 mm) für Feinschleifen (Rz 0,7–1,5 µm) und < 50 µm (< 0,05 mm) für Feinstschleifen (Rz 0,4–0,7 µm) an; ein Praxisbeispiel für eine Vergütungsstahlwelle d = 30 mm (42CrMoV4) rechnet mit einem Schleifaufmaß w = 0,25 mm. Entscheidend ist die rechnerische Abstimmung mit der Härtetiefe: Da Lohnhärtereien ohne ausdrückliche Vereinbarung nur die bestellte Härtetiefe einstellen (FSSA), verringert jeder radiale Schleifabtrag Δr die verbleibende Einhärtetiefe direkt um Δr (bei doppelter Durchmesserabnahme 2 · Δr, RapidEfficient).",
+  "werte": [
+    {
+      "name": "Maximales Aufmaß für Fertigschleifen (Tafel 7.2 Wirtschaftliches Spanen, Rz 1,5–5 µm)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximales Aufmaß für Fertigschleifen in µm (Tafel 7.2 Wirtschaftliches Spanen)",
+      "wert": 200,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximales Aufmaß für Feinschleifen (Tafel 7.2 Wirtschaftliches Spanen, Rz 0,7–1,5 µm)",
+      "wert": 0.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximales Aufmaß für Feinschleifen in µm (Tafel 7.2 Wirtschaftliches Spanen)",
+      "wert": 100,
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximales Aufmaß für Feinstschleifen (Tafel 7.2 Wirtschaftliches Spanen, Rz 0,4–0,7 µm)",
+      "wert": 0.05,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximales Aufmaß für Feinstschleifen in µm (Tafel 7.2 Wirtschaftliches Spanen)",
+      "wert": 50,
+      "einheit": "µm"
+    },
+    {
+      "name": "Praxisbeispiel Schleifaufmaß w für Welle Ø 30 mm aus 42CrMoV4 (Wirtschaftliches Spanen)",
+      "wert": 0.25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximales Schleifaufmaß bei verzugsarmem Elektronenstrahlhärten zum Vergleich (JOSCH)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Rechenzusammenhang verbleibende Härtetiefe nach Schleifen (RapidEfficient)",
+      "wert": "CHD_fertig = CHD_vor_Schleifen - Δr_radial",
+      "einheit": "mm"
+    },
+    {
+      "name": "Rechenzusammenhang Durchmesserabnahme zu radialem Schleifabtrag (RapidEfficient)",
+      "wert": "Δd = 2 · Δr_radial",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Einsatzstahl",
+      "Vergütungsstahl",
+      "42CrMoV4",
+      "Stahl"
+    ],
+    "verfahren": [
+      "Einsatzhärten",
+      "Induktionshärten",
+      "Rundschleifen",
+      "Fertigschleifen",
+      "Spannungsarmglühen"
+    ],
+    "feature": [
+      "Welle",
+      "Bolzen",
+      "Lagersitz",
+      "Schleifaufmaß"
+    ],
+    "groesse": [
+      "d = 30 mm (Beispiel)"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://batal.de/technik-lexikon/schleifaufmass/",
+      "stelle": "Batal Präzisionswellen GmbH – Technik-Lexikon Schleifaufmaß",
+      "zitat": "Typische Werte liegen je nach Durchmesser und Verzugsneigung im Bereich einiger Zehntel Millimeter auf den Durchmesser, bei sehr genauen Teilen darunter.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.massivumformung.de/fileadmin/user_upload/6_Presse_und_Medien/massiverfokus/Wirtschaftliches_Spanen_2010_1.pdf",
+      "stelle": "Industrieverband Massivumformung – Massivumformteile wirtschaftlich spanen (2010), Tafel 7.2 (PDF-Seite 103) und Praxisbeispiel (PDF-Seite 111)",
+      "zitat": "Tafel 7.2: Oberflächengüten, Korngrößen und Aufmaß.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.hmwelser.com/2026/11/einsatzhaerten-oder-induktivhaerten-welches-verfahren-fuer-zahnraeder-und-wellen-in-der-serie/",
+      "stelle": "Härterei Michael Welser GmbH – Einsatzhärten oder Induktivhärten, Abschnitt Verzug und Nacharbeit",
+      "zitat": "Funktionsflächen werden deshalb häufig nach dem Härten geschliffen, und dafür muss in der Vorbearbeitung ein Aufmaß eingeplant werden. Ein Spannungsarmglühen vor der Fertigbearbeitung kann den Verzug zusätzlich reduzieren.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://fssa.ch/de/choix-tolerances/",
+      "stelle": "François Studer SA – Leitfaden Wahl der Toleranzen, Hinweis zum Schleifaufmaß",
+      "zitat": "Das Schleifaufmaß ist ebenfalls ein wichtiges Thema: Wir wenden die Tiefe der Bestellung an, berücksichtigen aber nicht die möglichen Aufmaße.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://rapidefficient.com/induction-hardening-and-tempering/",
+      "stelle": "RapidEfficient – Induction Hardening and Tempering, Abschnitt Grinding allowance and depth accounting",
+      "zitat": "Finish grinding then removes 0.20 mm radially. Remaining depth to the same hardness limit = 2.00 mm − 0.20 mm = 1.80 mm. That radial removal reduces the diameter by 0.40 mm.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://haertetechnik.org/technische-informationen/induktiv-und-flammhaerten/",
+      "stelle": "Industrieverband Härtetechnik (IHT) – Technische Informationen Induktiv- und Flammhärten, Abschnitt 4 Kundenangaben",
+      "zitat": "gewünschte Härtetiefe Rht in mm (evtl. Schleifaufmaß)",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.josch.net/elektronenstrahl-haerten/",
+      "stelle": "JOSCH Strahlschweißtechnik GmbH – Elektronenstrahlhärten, Tabelle Technische Spezifikationen",
+      "zitat": "≤ 0,2 mm – oft direkt einbaubar",
+      "abgerufen": "2026-12-16"
+    }
+  ],
+  "begruendung": "Ist das Schleifaufmaß zu klein bemessen, kann das Schleifen den Wärmebehandlungsverzug und Vorbearbeitungsfehler (Unrundheit) nicht vollständig beseitigen und das Bauteil bleibt außer Toleranz; ist es zu groß, steigen Schleifzeit, Scheibenverschleiß und das Risiko von Schleifbrand (Batal) sowie der Abtrag der harten Randschicht (HMW, RapidEfficient). Besonders beim Einsatzhärten werden Eigenspannungen bei voller Ofenerwärmung frei, weshalb vorheriges Spannungsarmglühen den Verzug mindert, während beim lokalen Induktionshärten der Verzug geringer bleibt (HMW).",
+  "ausnahmen": "Abweichungen und Grenzen der Quellenlage: (1) Eine allgemeingültige durchmesser- oder längenabhängige Tabelle für das Roh-Schleifaufmaß vor dem Einsatz- oder Induktionshärten ist in den frei zugänglichen Quellen nicht veröffentlicht; der genaue Wert richtet sich nach Durchmesser, Werkstoff, Länge und zu erwartendem Härteverzug (Batal). (2) Die Zahlenwerte 2,00 mm / 0,20 mm / 0,40 mm bei RapidEfficient dienen laut Quelle ausdrücklich nur der Veranschaulichung der radial-diametralen Umrechnung und sind keine Empfehlung für Aufmaß oder Härtetiefe. (3) Die Aufmaße in Tafel 7.2 (Wirtschaftliches Spanen) gelten für den jeweiligen Endschleifschritt nach vorausgegangenem Vorschleifen. (4) Werden Rohaufmaße zu tief geschliffen, sinkt die verbleibende CHD/Rht unter den Sollwert, da Lohnhärtereien ohne explizite Angabe nur die bestellte Härtetiefe ohne Schleifzugabe erzeugen (FSSA).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "einsatzhaertetiefe_chd_eht_standard_toleranzfelder"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gelenkbolzen_mindesthaerte_einhaertetiefe_durchmesser"
+    }
+  ]
+}

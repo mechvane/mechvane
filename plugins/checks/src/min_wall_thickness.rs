@@ -10,7 +10,7 @@ const CATALOG_ENTRY: &str = include_str!("../../../katalog/eintraege/fertigung/m
 pub const RULE: &str = "min_wall_thickness";
 
 pub fn check(design: &Design, profile: &Profile) -> Value {
-    let src = rule_source(CATALOG_ENTRY);
+    let src = profile_source(CATALOG_ENTRY, RULE, profile);
     let min_wall = profile.cfg["min_wall_thickness"].as_f64().unwrap_or(0.0);
     let mut findings = Vec::new();
     for (body, ex) in &design.bodies {

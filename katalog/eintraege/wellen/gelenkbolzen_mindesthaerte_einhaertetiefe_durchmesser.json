@@ -1,0 +1,234 @@
+{
+  "id": "gelenkbolzen_mindesthaerte_einhaertetiefe_durchmesser",
+  "aussage": "Für einsatz- oder induktionsgehärtete Gelenkbolzen und zylindrische Lager-/Führungsachsen sind in Herstellerunterlagen je nach Lagerart und Werkstoff Mindesthärten zwischen 50 und 60 HRC (bei induktiv gehärteten Präzisionswellen aus Cf53/Ck53 bis 60–64 HRC bzw. 62 ± 2 HRC) üblich. Bei Gelenklagern fordert SKF für Bolzen als Loslager mindestens 50 HRC (Rz <= 10 µm), FLURO HRC > 56 (Gleitbuchsen HRc >= 55, Rz <= 1 µm) und THK bei Spielpassung und schwerer Belastung mindestens 58 HRC (Ra <= 0,8 µm). Einsatzgehärtete Hydraulik-Gelenkbolzen von Assfalg (Ø 12–100 mm, h6) erreichen 60 HRC, einsatzgehärtete Bolzen aus 16MnCr5/18MnCrB5 bei SENN 58–60 HRC bei einer Einsatzhärtetiefe Eht von 0,6–1,2 mm. Für induktiv gehärtete Präzisionsstahlwellen aus Cf53 (60–64 HRC, laut SKF u. a. auch als Achsen oder Führungssäulen verwendet) staffelt sich die Mindest-Randschichthärtetiefe nach dem Durchmesser: bis 10 mm min. 0,4 mm (SNR; Rodriguez Rht 0,4–1,0 mm) bzw. 0,5 mm (SKF); über 10 bis 18 mm min. 0,6 mm (SNR; Rodriguez Rht 0,6–1,5 mm) bzw. 0,8 mm (SKF); über 18 bis 30 mm min. 0,9 mm (SNR; Rodriguez Rht 0,9–1,7 mm) bzw. 1,2 mm (SKF); über 30 bis 50 mm min. 1,5 mm (SNR, SKF; Rodriguez Rht 1,5–2,6 mm); über 50 bis 80 mm min. 2,2 mm (SNR, SKF; Rodriguez Rht 2,2–3,0 mm); über 80 bis 100 mm min. 3,0 mm (SKF; Rodriguez Rht 3,0–3,6 mm). Nach DIN EN ISO 18203 wird die Einsatzhärtetiefe Eht/CHD bis zur Grenzhärte 550 HV 1 (bei Kernhärte < 450 HV 1 in 3 × EHT) und die Randschichthärtetiefe Rht/SHD bis 80 % der Mindest-Oberflächenhärte gemessen.",
+  "werte": [
+    {
+      "name": "Mindesthärte Gelenkbolzen als Loslager bei Gelenklagern (SKF)",
+      "wert": 50,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindest-Oberflächenhärte Gegenlauf-Bolzen bei zylindrischen Gleitbuchsen (FLURO)",
+      "wert": 55,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindest-Oberflächenhärte Gegenlauf-Bolzen bei Gelenklagern (FLURO, > 56 HRC)",
+      "wert": 56,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Mindesthärte Gelenkbolzen bei Spielpassung und schwerer Belastung (THK)",
+      "wert": 58,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Oberflächenhärte einsatzgehärteter Hydraulik-Gelenkbolzen Ø 12–100 mm (Assfalg)",
+      "wert": 60,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Oberflächenhärte einsatzgehärteter Bolzen aus 16MnCr5/18MnCrB5 (SENN)",
+      "bereich": [58, 60],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Einsatzhärtetiefe Eht einsatzgehärteter Bolzen aus 16MnCr5/18MnCrB5 (SENN)",
+      "bereich": [0.6, 1.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenhärte induktiv gehärteter Präzisionswellen/Achsen aus Cf53/Ck53 (SKF / SNR / Rodriguez)",
+      "bereich": [60, 64],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Oberflächenhärte induktiv gehärteter Vollwellen aus rostbeständigem Stahl X90CrMoV18 / X46Cr13 (SKF)",
+      "bereich": [52, 56],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Grenzhärte zur Bestimmung der Einsatzhärtetiefe EHT/CHD bei Kernhärte < 450 HV1 in 3×EHT (HAERTHA)",
+      "wert": 550,
+      "einheit": "HV1"
+    },
+    {
+      "name": "Grenzhärte-Anteil der Mindest-Oberflächenhärte für Randschichthärtetiefe Rht/SHD (Gerster)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Mindest-Einhärtetiefe induktiv gehärteter Wellen/Achsen für Durchmesser bis 10 mm (SNR / SKF)",
+      "bereich": [0.4, 0.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "Randhärtetiefe Rht induktiv gehärteter Wellen Ø 5–10 mm (Rodriguez)",
+      "bereich": [0.4, 1.0],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Einhärtetiefe induktiv gehärteter Wellen/Achsen für Durchmesser > 10 bis 18 mm (SNR / SKF)",
+      "bereich": [0.6, 0.8],
+      "einheit": "mm"
+    },
+    {
+      "name": "Randhärtetiefe Rht induktiv gehärteter Wellen Ø 12–18 mm (Rodriguez)",
+      "bereich": [0.6, 1.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Einhärtetiefe induktiv gehärteter Wellen/Achsen für Durchmesser > 18 bis 30 mm (SNR / SKF)",
+      "bereich": [0.9, 1.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Randhärtetiefe Rht induktiv gehärteter Wellen Ø 20–30 mm (Rodriguez)",
+      "bereich": [0.9, 1.7],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Einhärtetiefe induktiv gehärteter Wellen/Achsen für Durchmesser > 30 bis 50 mm (SNR / SKF)",
+      "wert": 1.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Randhärtetiefe Rht induktiv gehärteter Wellen Ø 32–50 mm (Rodriguez)",
+      "bereich": [1.5, 2.6],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Einhärtetiefe induktiv gehärteter Wellen/Achsen für Durchmesser > 50 bis 80 mm (SNR / SKF)",
+      "wert": 2.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Randhärtetiefe Rht induktiv gehärteter Wellen Ø 60–80 mm (Rodriguez)",
+      "bereich": [2.2, 3.0],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Einhärtetiefe induktiv gehärteter Wellen/Achsen für Durchmesser > 80 bis 100 mm (SKF)",
+      "wert": 3.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Randhärtetiefe Rht induktiv gehärteter Wellen Ø 100 mm (Rodriguez)",
+      "bereich": [3.0, 3.6],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Einsatzstahl",
+      "16MnCr5",
+      "18MnCrB5",
+      "Vergütungsstahl",
+      "Cf53",
+      "Ck53",
+      "1.1213",
+      "X90CrMoV18",
+      "X46Cr13"
+    ],
+    "verfahren": [
+      "Einsatzhärten",
+      "Induktionshärten",
+      "Randschichthärten",
+      "Schleifen"
+    ],
+    "feature": [
+      "Gelenkbolzen",
+      "Bolzen",
+      "Präzisionswelle",
+      "Achse",
+      "Gelenklager"
+    ],
+    "groesse": [
+      "d = 4 bis 100 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/SKF/4407I_G.pdf",
+      "stelle": "SKF Gelenklager und Gelenkköpfe, Kap. 2 Empfehlungen – 5. Verschiebbarkeit von Loslagern und Rauheit der Lagersitzflächen (S. 36)",
+      "zitat": "Die Mindesthärte sollte bei 50 HRC [...] und die Oberflächenrauheit bei [...] Rz ≤ 10 µm liegen.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://fluro.de/04_service-support/downloads/hochleistung/hochleistung_englisch_2015.pdf",
+      "stelle": "FLURO High Performance Catalogue, Selection as floating bearing (S. 17) und Sliding bushings GB...ZW (S. 64)",
+      "zitat": "counter mate bolt/shaft should have a surface hardness of HRC > 56 and a maximum roughness of Rz10. [...] HRc ≥ 55 and a roughness of Rz ≤ 1.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://tech.thk.com/de/products/pdf/de_a21_012.pdf",
+      "stelle": "THK Konstruktionshinweise Gelenklager, Abschnitt Ausführung Bolzen (S. A21-12)",
+      "zitat": "Um dieses Abrutschen zu vermeiden, muss der Bolzen eine Härte von min. 58 HRC haben, und die Oberflächenrauhigkeit darf max. Ra0,8 betragen.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://assfalg.com/hydraulikzylinder/bolzen/",
+      "stelle": "Assfalg Qualitätshydraulik – Bolzen für Hydraulikzylinder (Bolzen-Ø 12 bis 100 mm)",
+      "zitat": "Bolzen für die Befestigung von Hydraulikzylindern in Schwenklagerböcken und Gelenkköpfen. Die Bolzen sind einsatzgehärtet (60 HRC) und mit Toleranz h6 gefertigt.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://senn-gruppe.com/produkte/foerderketten/stahlqualitaet",
+      "stelle": "SENN Gruppe – Stahlqualität für Förderketten (Buchsen und Bolzen)",
+      "zitat": "Einsatzstähle 16MnCr5 und 18MnCrB5 für Buchsen und Bolzen (einsatzgehärtet 58–60 HRC, Eht 0,6–1,2 mm)",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.ludwigmeister.de/content/techn-informationen/lineartechnik/skf_lineartechnik_standardliefersortiment_de.pdf",
+      "stelle": "SKF Lineartechnik Standardliefersortiment, Kap. 2 Führungssysteme – Toleranzen, Tabelle 5 Einhärtetiefen bei SKF Wellen und Tabelle 6 (S. 46–47)",
+      "zitat": "Wellen aus rostbeständigem Stahl haben allerdings nicht die gleiche hohe Oberflächenhärte wie die Standardwellen. Auch kann, abweichend von den Angaben in Table 5 die Einhärtetiefe größer sein, was sich möglicherweise auf die Bearbeitung der Welle auswirkt. SKF Präzisionsstahlwellen werden aufgrund ihrer guten Betriebseigenschaften nicht nur in Verbindung mit SKF Linearkugellagern zu Linearführungen verbaut, sondern finden z. B. auch als Achsen oder Führungssäulen Verwendung.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://schleer.de/wp-content/uploads/2021/09/snrkugelbuchsenkatalog.pdf",
+      "stelle": "SNR Kugelbuchsenkatalog, Abschnitt Stähle, Oberflächenhärte, Härtetiefe (S. 66)",
+      "zitat": "Die Oberfläche der Welle wird induktiv gehärtet. [...] Vergütungsstahl Cf53 (1.1213) mit einer Oberflächenhärte HRC 62±2",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.rodriguez.de/fileadmin/4_downloads/3_kataloge/01_lineartechnik/rodriguez_lk_d_08-2022_web_03.pdf",
+      "stelle": "Rodriguez Linearkomponenten Katalog (08/2022), Präzisionsführungswellen WV/WV1 (S. 76)",
+      "zitat": "WV Vollwellen, induktivgehärtet, HRC 62±2, geschliffen, Werkstoff CF53 (1.1213)",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.hmwelser.com/2026/10/einsatzhaerten-oder-carbonitrieren-einsatzhaertetiefe-richtig-festlegen/",
+      "stelle": "Härterei Michael Welser GmbH – Einsatzhärten oder Carbonitrieren: Einsatzhärtetiefe richtig festlegen",
+      "zitat": "Die harte Randschicht nimmt Flächenpressung und Reibung auf, der zähe Kern fängt Stöße und Biegebelastung ab. [...] Die harte Randschicht muss so tief reichen, dass diese Zone noch abgedeckt ist. Sonst kann die Schicht unter Last einbrechen oder abplatzen. [...] Jedes Schleifaufmaß nimmt Härtetiefe weg. [...] Eine größere Härtetiefe als nötig hat deshalb mehrere Nachteile: längere Ofenzeit und damit höhere Kosten je Charge, mehr Verzug, weil das Bauteil länger auf hoher Temperatur gehalten wird, die Gefahr, dass dünne Bereiche durchhärten und an Zähigkeit verlieren.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://haertha.de/glossar/einhaertungstiefe/",
+      "stelle": "HAERTHA – Glossar Einhärtungstiefe (EHT/CHD nach DIN EN ISO 18203)",
+      "zitat": "Diese Grenzhärte entspricht 550 HV1, sofern die Kernhärte des Fertigteils in einer Tiefe von 3 x EHT geringer als 450 HV1 ist.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.gerster.ch/de/download/leitfaden-haerten/",
+      "stelle": "Härterei Gerster AG – Leitfaden Härten, Stähle und Verfahren (Definition SHD/Rht)",
+      "zitat": "SHD Einhärtungstiefe nach Randschichthärten. [...] Grenzhärte = 80% der min. Oberflächenhärte aufweist",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Beim Einsatz- und Randschichthärten übernimmt die harte Randschicht die Flächenpressung und Reibung, während der zähe Kern Stöße und Biegebelastungen abfängt (Härterei Michael Welser). Eine gleichmäßige, dem Durchmesser und der Beanspruchung angepasste Einhärtetiefe verhindert einerseits das Einbrechen oder Abplatzen der Randschicht bei zu geringer Tiefe unter tiefer liegenden Beanspruchungsmaxima und vermeidet andererseits bei unnötig großer Tiefe vermehrten Verzug sowie den Verlust der Kernzähigkeit durch Durchhärten dünner Querschnitte (Härterei Michael Welser).",
+  "ausnahmen": "Abweichungen und Abgrenzung der Quellen: (1) Die durchmesserabhängigen Mindest-Einhärtetiefen stammen aus Katalogen für induktiv gehärtete zylindrische Präzisionsstahlwellen (Cf53, laut SKF u. a. als Achsen oder Führungssäulen eingesetzt) und weichen bei kleineren Durchmessern bis 30 mm zwischen den Herstellern ab (SNR: 0,4 / 0,6 / 0,9 mm für <=10 / <=18 / <=30 mm; SKF: 0,5 / 0,8 / 1,2 mm; Rodriguez nennt Spannen inkl. oberem Rht-Wert von 0,4–0,8 bis 3,0–3,6 mm). (2) Für einsatzgehärtete Gelenkbolzen existiert in den frei zugänglichen Quellen keine universelle durchmesserabhängige Eht-Tabelle; dort werden bauteil-, werkstoff- und belastungsabhängige Werte vorgegeben (z. B. SENN Eht 0,6–1,2 mm bei 58–60 HRC; Assfalg 60 HRC für Ø 12–100 mm). (3) Jedes nachfolgende Schleifaufmaß verringert die verbleibende Härtetiefe und muss bei der Zeichnungsvorgabe für den Fertigzustand berücksichtigt werden (Härterei Michael Welser). (4) Bei rostbeständigen Stählen (X90CrMoV18, X46Cr13) liegt die Oberflächenhärte mit 52–57 HRC unter der von Cf53, und die Einhärtetiefe kann laut SKF größer als in Tabelle 5 ausfallen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_stifte_gelenke_mindesthaerte_hrc_hv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "16mncr5_einsatzgehaertet"
+    }
+  ]
+}

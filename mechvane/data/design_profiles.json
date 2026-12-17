@@ -21,6 +21,12 @@
     "thread_depth_factor": 1.5,
     "min_hole_diameter": 1.0,
     "max_overhang_angle": null,
+    "source_select": {
+      "min_wall_thickness": {
+        "url": "https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/",
+        "titel_contains": "CNC"
+      }
+    },
     "check_pocket_corner_radius": true,
     "check_hole_depth_ratio": true,
     "check_undercuts": true

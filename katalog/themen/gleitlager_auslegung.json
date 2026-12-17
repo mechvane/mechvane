@@ -9,8 +9,10 @@
       "id": "f1",
       "frage": "Wie berechnet man die Übergangsdrehzahl vom Mischreibungs- in den hydrodynamischen Betrieb eines Radialgleitlagers über die Sommerfeldzahl und die zulässige Mindestschmierfilmhöhe?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "radialgleitlager_uebergangsdrehzahl_sommerfeldzahl_hmin"
+      ]
     },
     {
       "id": "f2",
@@ -37,6 +39,20 @@
       "id": "f5",
       "frage": "Welche zulässigen Flächenpressungen und pv-Werte gelten für axiale Anlaufscheiben und Bundbuchsen aus Bronze und Verbundgleitwerkstoffen?",
       "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f6",
+      "frage": "Welcher Sicherheitsabstand (Verhältnis Betriebsdrehzahl zu Übergangsdrehzahl n / n_ü bzw. zulässiger Bereich der Sommerfeldzahl So und relativen Exzentrizität ε) gilt beim hydrodynamischen Radialgleitlager?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f7",
+      "frage": "Wie berechnet sich das effektive relative Betriebslagerspiel ψ_eff eines eingepressten Radialgleitlagers aus Einpressverengung und unterschiedlicher Wärmeausdehnung von Welle und Buchse?",
+      "art": "berechnung",
       "status": "offen",
       "eintraege": []
     }

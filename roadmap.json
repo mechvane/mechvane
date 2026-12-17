@@ -135,8 +135,8 @@
         },
         {
           "status": "done",
-          "title": "Moves to SolidCraft 0.60",
-          "text": "Mechvane follows SolidCraft to 0.60, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.",
+          "title": "Moves to SolidCraft 0.66",
+          "text": "Mechvane follows SolidCraft to 0.66, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.",
           "milestone": "v0.2"
         },
         {

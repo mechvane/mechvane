@@ -1,0 +1,231 @@
+{
+  "id": "schraubendruckfedern_relaxation_temperatur_waermefeste_werkstoffe",
+  "aussage": "Unter statischer Dauerlast bei konstanter Einbaulänge (konstantem Federweg) tritt bei Schraubendruckfedern eine zeit- und temperaturabhängige Relaxation auf, also ein plastischer Kraftverlust bezogen auf die Ausgangskraft (Relaxation = ΔF · 100 / F1 in %); nach DIN EN 13906-1 werden als Kennwerte üblicherweise die Relaxationsverluste nach 48 Stunden herangezogen (obwohl die Relaxation danach weiter abläuft). Gutekunst nennt für eine Belastungsdauer von 50 h bei 50 °C Relaxationsverluste von 5 bis 10 % für unlegierten Federstahl nach EN 10270-1 (1.1200) — bereits bei 50 °C kann EN 10270-1 bis zu 10 % Federkraft einbüßen —, 3 bis 5 % für Edelstahl X7CrNiAl17-7 (1.4568), 1 bis 3 % für Nimonic 90 und < 2 % für Inconel X-750 (das selbst bei 550 °C noch 79 % seiner ursprünglichen Federkraft behält). Nicht vorgesetzte Katalog-Druckfedern können zudem ein Setzmaß (bleibender Längenverlust von L0) von bis zu 5 % von L0 aufweisen (Hennlich). Da die Neigung zur Relaxation oberhalb von etwa 0,3 · T_m exponentiell ansteigt, sind je nach Auslastung ab folgenden Temperaturgrenzen wärmefeste Federwerkstoffe nötig (Gutekunst Tabelle 1.4 / Blog): Patentiert gezogener Federstahldraht nach EN 10270-1 nur bis 60–80 °C bei hoher Belastung (80–150 °C bei niedriger Belastung; Blog pauschal max. 80 °C); ölschlussvergüteter Ventilfederdraht nach EN 10270-2 bis 80–160 °C (hohe Last) bzw. 120–160 °C (niedrige Last); nichtrostender 1.4310 bis 160 °C (hohe Last) bzw. 250 °C (niedrige Last), 1.4401 bis 160 / 300 °C und 1.4568 bis 200 / 350 °C; oberhalb von 300 °C kommen nur noch Nickel-Chrom-Basislegierungen wie Hastelloy C4 (2.4610, bis 450 °C), Nimonic 90 (2.4632, bis 500 °C) oder Inconel X-750 (2.4669, bis 475 °C bei hoher bzw. 550 °C bei niedriger Last) in Betracht.",
+  "werte": [
+    {
+      "name": "Formel Relaxationsverlust (prozentualer Kraftverlust bezogen auf Ausgangskraft F1)",
+      "wert": "Relaxation = ΔF · 100 / F1",
+      "einheit": "%"
+    },
+    {
+      "name": "Genormte Bezugs-Prüfdauer für Relaxationskennwerte nach DIN EN 13906-1 (Gutekunst / TU Ilmenau)",
+      "wert": 48,
+      "einheit": "h"
+    },
+    {
+      "name": "Relaxationsverlust Federstahl EN 10270-1 (1.1200) nach 50 h bei 50 °C (Gutekunst Blog)",
+      "bereich": [5, 10],
+      "einheit": "%"
+    },
+    {
+      "name": "Relaxationsverlust Edelstahl X7CrNiAl17-7 (1.4568) nach 50 h bei 50 °C (Gutekunst Blog)",
+      "bereich": [3, 5],
+      "einheit": "%"
+    },
+    {
+      "name": "Relaxationsverlust Nimonic 90 nach 50 h bei 50 °C (Gutekunst Blog)",
+      "bereich": [1, 3],
+      "einheit": "%"
+    },
+    {
+      "name": "Maximaler Relaxationsverlust Inconel X-750 nach 50 h bei 50 °C (< 2 %, Gutekunst Blog)",
+      "wert": 2,
+      "einheit": "%"
+    },
+    {
+      "name": "Verbleibende Federkraft Inconel X-750 bei 550 °C (Gutekunst Blog)",
+      "wert": 79,
+      "einheit": "%"
+    },
+    {
+      "name": "Maximales Setzmaß nicht vorgesetzter Katalog-Druckfedern bezogen auf L0 (Hennlich)",
+      "wert": 5,
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlene maximale Hubspannung bezogen auf Streckgrenze Rp bei Einsatz über 100 °C (Gutekunst Blog)",
+      "wert": 35,
+      "einheit": "%"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur EN 10270-1 bei hoher Belastung (Gutekunst Tabelle 1.4)",
+      "bereich": [60, 80],
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur EN 10270-1 bei niedriger Belastung (Gutekunst Tabelle 1.4)",
+      "bereich": [80, 150],
+      "einheit": "°C"
+    },
+    {
+      "name": "Warmfestigkeitsgrenze EN 10270-1 SH/DH bei max. Belastung < 60 % τ_k,zul bzw. < 30 % Rm (Hennlich / Knörzer)",
+      "wert": 100,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur EN 10270-2 Ventilfederdraht bei hoher Belastung (Gutekunst Tabelle 1.4)",
+      "bereich": [80, 160],
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur EN 10270-2 Ventilfederdraht bei niedriger Belastung (Gutekunst Tabelle 1.4)",
+      "bereich": [120, 160],
+      "einheit": "°C"
+    },
+    {
+      "name": "Warmfestigkeitsgrenze EN 10270-2 VD SiCr (1.7103) bei reduzierter Last (Hennlich / Knörzer)",
+      "wert": 170,
+      "einheit": "°C"
+    },
+    {
+      "name": "Warmfestigkeitsgrenze 51CrV4 (1.8159, EN 10089) bei reduzierter Last (Hennlich / Knörzer)",
+      "wert": 200,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur 1.4310 bei hoher Belastung (Gutekunst Tabelle 1.4 / Blog)",
+      "wert": 160,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur 1.4310 bei niedriger Belastung (Gutekunst Tabelle 1.4 / Hennlich / Knörzer)",
+      "wert": 250,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur 1.4401 bei niedriger Belastung / 1.4571 (Gutekunst / Hennlich / Knörzer)",
+      "wert": 300,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur 1.4568 bei hoher Belastung (Gutekunst Tabelle 1.4)",
+      "wert": 200,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur 1.4568 bei niedriger Belastung (Gutekunst Tabelle 1.4 / Hennlich / Knörzer)",
+      "wert": 350,
+      "einheit": "°C"
+    },
+    {
+      "name": "Temperaturschwelle, ab der nur noch Nickel-Chrom-Basislegierungen (Nimonic 90, Inconel X-750) einsetzbar sind (Gutekunst Blog)",
+      "wert": 300,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur Hastelloy C4 (2.4610, Gutekunst Blog)",
+      "wert": 450,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur Nimonic 90 (2.4632, Gutekunst Blog)",
+      "wert": 500,
+      "einheit": "°C"
+    },
+    {
+      "name": "Warmfestigkeitsgrenze Nimonic 90 (2.4632) bei reduzierter Last (Hennlich / Knörzer)",
+      "wert": 570,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur Inconel X-750 (2.4669) bei hoher Belastung (Gutekunst Tabelle 1.4)",
+      "wert": 475,
+      "einheit": "°C"
+    },
+    {
+      "name": "Warmfestigkeitsgrenze Inconel X-750 (2.4669) bei reduzierter Last (Hennlich / Knörzer)",
+      "wert": 530,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Arbeitstemperatur Inconel X-750 (2.4669) bei niedriger Belastung (Gutekunst Tabelle 1.4 / Blog)",
+      "wert": 550,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "EN 10270-1",
+      "EN 10270-2",
+      "EN 10270-3",
+      "1.4310",
+      "1.4568",
+      "1.4401",
+      "51CrV4",
+      "Inconel X-750",
+      "Nimonic 90",
+      "Hastelloy C4"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Vorsetzen",
+      "Wärmebehandlung",
+      "Kugelstrahlen"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Schraubendruckfeder",
+      "Relaxation",
+      "Setzverlust"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://blog.federnshop.com/wie-beeinflusst-die-einsatztemperatur-die-lebensdauer-einer-metallfeder/",
+      "stelle": "Gutekunst Federn Blog – Wie beeinflusst die Einsatztemperatur die Lebensdauer einer Metallfeder? (Abschnitte 1–5)",
+      "zitat": "Relaxation hingegen zeigt sich, wenn eine Feder bei konstanter Verformung gehalten wird, was zu einem allmählichen Verlust der Federkraft führt. [...] Hochtemperaturlegierungen wie Inconel X-750 behalten bei 550 °C noch 79 % ihrer ursprünglichen Federkraft, während Metallfedern aus Standardmaterialien, wie EN 10270-1, bereits bei 50 °C bis zu 10 % ihrer Federkraft einbüßen können. [...] Normaler Federstahl EN 10270-1DH/-SH kann nur bis maximal 80 °C genutzt werden, rostfreier Federstahl 1.4310 bis maximal 160 °C. [...] Bei Temperaturen über 300 °C kommen so nur Chrom-Nickelbasislegierungen in Frage, wie Nimonic 90 oder Inconel X-750.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.2.5 Relaxation (S. 5) und Kap. 1.3.5.1 Tabelle 1.4 Grenztemperaturen (S. 9)",
+      "zitat": "Relaxation des Werkstoffes ist eine plastische Verformung, die sich bei konstanter Einbaulänge als Kraftverlust äußert. Dieser wird prozentual bezogen auf die Ausgangskraft F1 angegeben [...] 48 Stunden gelten als Kennwerte, obwohl zu diesem Zeitpunkt die Relaxation noch nicht völlig abgeschlossen ist.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://blog.federnshop.com/federwerkstoffe-arbeitstemperatur/",
+      "stelle": "Gutekunst Federn Blog – Maximale Arbeitstemperatur Federwerkstoffe (Tabelle Grenztemperaturen)",
+      "zitat": "Die Höhe der Arbeitstemperatur kann die Funktion einer Metallfeder erheblich beeinflussen, da die Neigung zu Relaxation mit steigender Temperatur zunimmt.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.hennlich.at/fileadmin/user_upload/HAT/Produktkategorien/Federn_Maschinenelemente/Federn/Federnkatalog.pdf",
+      "stelle": "Hennlich Federnkatalog, Werkstofftabelle S. 7 (mit Fußnote zu Tk2) und Setzen und Relaxation S. 12",
+      "zitat": "Die Warmfestigkeit bezieht sich auf eine maximale Belastung Tk2 von weniger als 60% von Tau k zulässig bzw. 30% vom Rm-Wert! Bedingt höhere Werte lassen sich nur durch spezielle, einsatzorientierte Wärmebehandlungsverfahren erzielen. [...] Durch ein gezieltes Vorsetzen, d.h. Belasten der Feder auf Block über einen gewissen Zeitraum, kann ein späteres Setzen während des Betriebes vorweggenommen werden. Die Druckfedern des Katalogs sind nicht vorgesetzt. Sie sind um das Setzmaß länger als L0. Dieses Setzmaß kann bis zu 5% von L0 betragen.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.knoerzer.eu/werkstofftabelle/",
+      "stelle": "Knörzer Federn – Werkstofftabelle (Warmfest bis °C)",
+      "zitat": "Werkstofftabelle [...] Warmfest bis °C",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.db-thueringen.de/servlets/MCRFileNodeServlet/dbt_derivate_00061779/ilm1-2023isc-091.pdf",
+      "stelle": "TU Ilmenau (Schleichert / Kletzin 2023) – Creep and relaxation behavior of spring steel wires and helical compression springs, Kap. 4.2 & 6",
+      "zitat": "According to the European standard EN 13906-1 [1] the relaxation is usually determined after 48h. [...] Increasing relaxation temperature results in increasing relaxation losses whereas increasing pre-torsion stress results in decreasing relaxation losses.",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Relaxation beruht auf thermisch aktivierten Kriech- und Versetzungsplatzwechselvorgängen (Versetzungskriechen) im Federwerkstoff unter dauerhafter Torsionsspannung bei konstanter Verformung. Da diese Vorgänge mit steigender Temperatur stark zunehmen (exponentiell oberhalb von etwa 0,3 · T_m) und durch höhere Ausgangsspannung verstärkt werden, führen erhöhte Betriebstemperaturen ohne angepassten Werkstoff zu fortschreitendem Vorspannungs- und Längenverlust.",
+  "ausnahmen": "Abweichungen zwischen Quellen und Gegenmaßnahmen: (1) Die Temperaturgrenzen unterscheiden sich je nach angesetzter Auslastung: Gutekunst nennt für EN 10270-1 60–80 °C bei hoher und 80–150 °C bei niedriger Belastung (Blog pauschal 80 °C), während Hennlich und Knörzer 100 °C nennen – ausdrücklich gebunden an eine maximale Belastung unter 60 % von τ_k,zul bzw. 30 % von R_m (bei Inconel X-750 530 °C statt 475–550 °C; bei Nimonic 90 570 °C statt 500 °C; bei Hastelloy C4 500 °C bei Hennlich statt 450 °C bei Gutekunst). (2) Durch kaltes oder warmes Vorsetzen auf Blocklänge lässt sich späteres Setzen vorwegnehmen (Hennlich; laut TU Ilmenau sinkt der Relaxationsverlust mit steigender Vorsetzspannung bis ca. τ_t/R_m ≈ 0,65), durch Kugelstrahlen steigt die Relaxationsbeständigkeit um bis zu 30 %, und bei > 100 °C sollte die Hubspannung auf max. 35 % von R_p begrenzt werden (Gutekunst Blog). (3) Laut TU Ilmenau hängen die Relaxationsverluste bei Schraubendruckfedern nicht vom Wickelverhältnis (w = 3..12) ab, sind bei dickeren Drähten (d > 5 mm) aber stärker ausgeprägt.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_drahtsorte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_en10270_2_3"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_zulaessige_spannung"
+    }
+  ]
+}

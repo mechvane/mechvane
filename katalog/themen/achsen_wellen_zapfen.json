@@ -331,15 +331,19 @@
       "id": "f37",
       "frage": "Welches Betriebslagerspiel (in % vom Wellendurchmesser) und welche Wandstärken- sowie Längenverhältnisse gelten für Gleitlager aus Kohlegraphit bzw. thermoplastischem Vollkunststoff im Trockenlauf?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "kohlegraphit_vollkunststoff_gleitlager_spiel_wandstaerke_laenge"
+      ]
     },
     {
       "id": "f38",
       "frage": "Welche Form- und Lagetoleranzen (Rundheit, Parallelität/Gesamtrundlauf, Planlauf der Anlageschulter) gelten für Wälzlagersitze auf Wellen bei Lagern höherer Genauigkeitsklassen (P6, P5, P4)?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "wellenlagersitz_form_lagetoleranzen_p6_p5_p4"
+      ]
     },
     {
       "id": "f39",

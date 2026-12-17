@@ -242,6 +242,33 @@ def rule_sources() -> dict:
     return out
 
 
+def _profile_source(rule: str, src: dict, cfg: dict) -> dict:
+    """Swap a rule's source for the one the profile names in `source_select` (design_profiles.json).
+
+    A catalog entry may serve several processes (min wall thickness: FDM and CNC); its first source is the FDM one.
+    The profile picks another source of the same entry by URL, and `titel_contains` keeps only the sentences of the
+    entry's statement (`aussage`) that contain the word. Without the catalog, or when the URL is not found, the
+    source stays as it is. The Rust plugin (plugins/checks, `common::profile_source`) does the same."""
+    sel = (cfg.get("source_select") or {}).get(rule)
+    if not sel or katalog is None:
+        return src
+    try:
+        e = katalog.get_entry(src.get("entry"), eintraege=katalog.load())
+    except Exception:
+        return src
+    q = next((q for q in (e or {}).get("quellen", []) if q.get("url") == sel.get("url")), None)
+    if q is None:
+        return src
+    out = dict(src, url=q["url"], stelle=q["stelle"], zitat=q["zitat"])
+    word = sel.get("titel_contains")
+    if word:
+        parts = [p for p in str(e.get("aussage", "")).split(". ") if word in p]
+        if parts:
+            titel = ". ".join(parts)
+            out["titel"] = titel if titel.endswith(".") else titel + "."
+    return out
+
+
 def get_katalog_verfahrensregeln(reload: bool = False) -> dict:
     global _KATALOG_RULES_CACHE
     if _KATALOG_RULES_CACHE is None or reload:
@@ -1105,7 +1132,9 @@ def check(session_or_doc, profile: str | dict | None = None,
 
     tl_map = {f["id"]: f for f in timeline if isinstance(f, dict) and "id" in f}
     for f in tl_map.values():
-        if f.get("type") in ("HoleFeature", "CylinderFeature", "ExtrudeFeature") and not f.get("definition"):
+        ftype = f.get("type") or ""
+        if (ftype in ("HoleFeature", "CylinderFeature", "ExtrudeFeature", "MirrorFeature")
+                or ftype.endswith("PatternFeature")) and not f.get("definition"):
             try:
                 insp = session.cmd("timeline.inspect", {"feature": f["id"]})
                 if isinstance(insp, dict):
@@ -1147,7 +1176,7 @@ def check(session_or_doc, profile: str | dict | None = None,
         if kept:
             src = sources.get(r_name)
             if src:
-                rule_src = dict(src)
+                rule_src = _profile_source(r_name, dict(src), cfg)
             else:
                 for f in kept:
                     f_src = f.get("source")

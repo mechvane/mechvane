@@ -1,0 +1,124 @@
+{
+  "id": "bolzen_vergleichsspannung_biegung_querkraftschub",
+  "aussage": "Bei einem gleichzeitig auf Biegung (Normalspannung σ_b = M_b / W_b mit W_b = π · d³ / 32) und Querkraftschub (mittlere Scherspannung τ_S = F / (n · A) mit A = π · d² / 4 und Schnittigkeit n) beanspruchten Bolzen oder Stift aus zähem Stahl wird die Vergleichsspannung nach der Gestaltänderungsenergiehypothese (GEH / von Mises) zu σ_V = sqrt(σ_b² + 3 · τ²) gebildet (HS Anhalt Folien 36–37, Umwelt-Campus Kap. 9.1.1; nach der Schubspannungshypothese SH gilt σ_v = sqrt(σ² + 4 · τ²)). Nur bei kurz eingespannten Stiften oder Bolzen darf die Biegung vernachlässigt werden (HS Anhalt Folie 37). Mechanisch tritt im Vollkreisquerschnitt die maximale parabolische Querkraftschubspannung τ_a,max = (4 / 3) · τ_a,m in der neutralen Faser auf (wo σ_b = 0 ist), während σ_b am Rand maximal wird (Johannes Strommer); die Überlagerung von σ_b und τ_S in σ_V = sqrt(σ_b² + 3 · τ²) ist die übliche vereinfachte Nachweisform der Maschinenelemente (HS Anhalt Folien 33–37). Als zulässiger Vergleichswert σ_V,zul gilt in der allgemeinen Festigkeitsbedingung (OST / Kunz, Umwelt-Campus) die einachsige zulässige Normalspannung σ_zul = σ_G · C / S bzw. S_zul aus einem Werkstoffkennwert (Streckgrenze R_e bzw. 0,2-Dehngrenze R_p0,2 oder Zugfestigkeit R_m) dividiert durch den Sicherheitsbeiwert S (bzw. k); als Anhaltspunkt für ferritische Stähle nennt Umwelt-Campus S_zul = min(R_e / 1,5 ; R_m / 3). In den Erfahrungswert-Tabellen für glatte Bolzen bei Gleitsitz (schweizer-fn.de für S235, E295, Stahlguss, Grauguss und NE-Legierungen) beträgt die zulässige Biege- bzw. Normalspannung σ_b,zul 200 N/mm² bei ruhender, 140 N/mm² bei schwellender und 70 N/mm² bei wechselnder Belastung.",
+  "werte": [
+    {
+      "name": "Formel Vergleichsspannung Bolzen nach GEH (Biegung und Querkraftschub)",
+      "wert": "σ_V = sqrt(σ_b² + 3 · τ²)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Vergleichsspannung nach Schubspannungshypothese SH (Umwelt-Campus)",
+      "wert": "σ_v = sqrt(σ² + 4 · τ²)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel allgemeine Festigkeitsbedingung gegen zulässigen Vergleichswert (OST / Kunz)",
+      "wert": "σ_Vmax <= σ_zul = σ_G · C / S",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel zulässiger Vergleichswert ferritische Stähle (Anhaltspunkt Umwelt-Campus)",
+      "wert": "S_zul = min(R_e / 1,5 ; R_m / 3)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Biege- bzw. Vergleichsnormalspannung σ_b,zul glatte Bolzen bei Gleitsitz (ruhend, schweizer-fn.de)",
+      "wert": 200,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Biege- bzw. Vergleichsnormalspannung σ_b,zul glatte Bolzen bei Gleitsitz (schwellend, schweizer-fn.de)",
+      "wert": 140,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Biege- bzw. Vergleichsnormalspannung σ_b,zul glatte Bolzen bei Gleitsitz (wechselnd, schweizer-fn.de)",
+      "wert": 70,
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Vergütungsstahl",
+      "Einsatzstahl",
+      "Stahlguss"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Bolzen",
+      "Bolzenverbindung",
+      "Stift",
+      "Gabelkopf",
+      "Vergleichsspannung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Kapitel 3.4 Dimensionierung und Tragfähigkeitsnachweis – Versagensursache Abscheren und Biegung (Folien 33, 36–37)",
+      "zitat": "Nur bei kurz eingespannten Stiften oder Bolzen darf die Biegung vernachlässigt werden.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.umwelt-campus.de/fileadmin/Umwelt-Campus/User/TPreussler/Download/Grundlagen_der_Mechanik_und_Maschinenelemente/Foliensaetze/09_Bauteilauslegung_neu.pdf",
+      "stelle": "Kapitel 9.1.1 Vergleichsspannung und 9.1.2 Zulässige Spannung (Folien 5–6)",
+      "zitat": "Die zulässige Spannung (Spannungsvergleichswert) ergibt sich aus einem Werkstoffkennwert, der durch einem Sicherheitsbeiwert k abgemindert wird.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.ost.ch/fileadmin/dateiliste/3_forschung_dienstleistung/institute/iwk/mechanische_systeme/fachbeitraege/2018_randnotizen_zur_gestaltaenderungsenergiehypothese.pdf",
+      "stelle": "Abschnitt 1 Einleitung – Festigkeitsbedingung Gl. (1) und Fließbedingung Gl. (2) (S. 53)",
+      "zitat": "Auch die bei Festigkeitsnachweisen verbreitet angewendete Gestaltänderungsenergiehypothese (GEH) hat ihre Stärken und Schwächen.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Abschnitt Bolzenverbindungen – Zulässige Beanspruchung für glatte Bolzen bei Gleitsitz (N/mm²)",
+      "zitat": "Zulässige Beanspruchung für glatte Bolzen bei Gleitsitz (N/mm²)",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/allg_festigkeit/allg_festigkeit_start.php",
+      "stelle": "Abschnitte Gestaltänderungshypothese (GEH) und Normalspannungshypothese (NH)",
+      "zitat": "Die Gestaltänderungshypothese wird bei zähen Werkstoffen (z.B. Stahl) verwendet, welche hauptsächlich im Maschinenbau und Stahlbau eingesetzt wird. Voraussetzung für die Anwendung dieser Vergleichsspannungshypothese ist, dass man ein isotropes Material annehmen kann, das auf Zug und Druck die gleiche Belastbarkeit hat.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/formeln-mechanik/schubspannungen/",
+      "stelle": "Abschnitt Berechnung der Schubspannung zufolge Querkraft",
+      "zitat": "In der Regel wird mit der mittleren Abscherspannung τa.m gerechnet. In manchen Fällen ist jedoch auch die maximale Schubspannung τa.max zufolge der Querkraft Q von Interesse, die in der Mitte des Querschnittprofils auftritt.",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Weil in Bolzen mit größerem Lagerabstand oder Spielpassung neben der Querkraftschubspannung auch erhebliche Biegespannungen entstehen, bildet die Gestaltänderungsenergiehypothese (GEH) den mehrachsigen Spannungszustand auf eine äquivalente einachsige Vergleichsnormalspannung ab, die unmittelbar gegen die werkstoffabhängige zulässige Normalspannung (bzw. Streckgrenze / Sicherheit) geprüft werden kann. Die Sicherheitsbeiwerte berücksichtigen Beanspruchungsart, Werkstoffkennwert, Umgebungseinfluss und Schadensfolge (Umwelt-Campus).",
+  "ausnahmen": "Die Gestaltänderungsenergiehypothese setzt einen zähen, isotropen Werkstoff mit gleicher Zug- und Druckbelastbarkeit voraus (schweizer-fn.de); für spröde, trennbruchempfindliche Werkstoffe (z. B. Grauguss, Keramik, Glas) gilt stattdessen die Normalspannungshypothese (NH). Bei sehr kurz eingespannten Bolzen oder Stiften darf die Biegung vernachlässigt werden (HS Anhalt). Der Vergleichsspannungsnachweis ersetzt bei Bolzenverbindungen nicht den separaten Nachweis der Flächenpressung (Lochleibung) in Bolzen und Laschen sowie bei Bedarf der reinen Abscherspannung.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzen_biegemoment_lagerstellen_berechnung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stiftverbindung_zweischnittig_scherspannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "bolzengelenk_auslegung_reihenfolge_nachweise"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_festigkeitsnachweis_vergleichsspannung_fliessen"
+    }
+  ]
+}

@@ -40,6 +40,7 @@ Eintrag neu bauen.
   der Nightly vom 2026-11-27) und wird einer `read`-Entry verweigert. Innengewinde helfen deshalb nicht bei der
   Einordnung; der Code dafür bleibt.
 - Sacklöcher und Gewindezuordnung gehören zu anderen Regeln und fehlen.
+- **Kopien von Verrundungen (#229):** Muster- und Spiegelkopien einer Kehlnaht verlieren in SolidCraft den `:blend(...)`-Namen. `classify` erkennt sie wie `geometry._is_copied_blend_group` am Radius der kopierten Verrundung (aus deren Flächen oder Definition). Ein parametrischer Radius ohne Fläche, den Python mit `expr.evaluate` auflöst, gilt im Plugin als unbekannt (der Befehl ist für `read`-Entries gesperrt); die Gruppe bleibt dann, was die übrigen Regeln aus ihr machen.
 
 Wörtlich portiert, aber von den Referenzteilen nicht abgedeckt: Senkungsausnahme (`:cbore:`), offene Rundung ohne
 Wand in Reichweite, Rückfall über die Bounding Box (prüft wie Python nur x und y).
@@ -83,3 +84,26 @@ Gemessen am 2026-11-28 (Linux, 0.50.0): Laufzeit 90–150 ms je Teil; das Gehäu
 ## Schritt 2c: Wandstärke
 
 `min_wall_thickness` (Entry `min-wall-thickness`): Wand je Loch zum Rand, Steg zwischen Löchern (koaxiale Paare und Paare ohne Überlappung im Achsbereich entfallen) und kleinste Körpermaße. Die Abstandsrechnung teilt sich `hole_distances.rs` mit `hole_edge_distance`. Angleichung an Python: Ein Loch mit Senkung (`:cbore:`) überspringt nur seinen Randabstandsbefund, die Wandrechnung läuft weiter. Testteil `tests/wandstaerke.build.json` (dünner Steg, Gegenbohrung, loses Blech, Bosse mit Bohrung); das Tor vergleicht gegen Python und die Referenzwerte unter `tests/reference/design_rules/`.
+
+## Befund-Panel (#345)
+
+`all-rules` füllt als Nebenwirkung ein angedocktes Panel „Mechvane findings“ (`ui@0.1`, Welt `panel-plugin`, `ui_version: 1`, Tabelle mit
+`select: single`). Je Befund eine Zeile: Status (`FAIL`/`OK`/`WARN` als Text, Farben gibt es in 0.66 nicht), Regel, Fläche/Kante/Körper,
+Ist, Schwelle, Meldung, Quelle (Katalogeintrag) und Zitat; Fehler zuerst. Ein Klick ruft den Entry `select-finding` (Wirkung `edit`,
+`host_ui: false`): `select.set` mit Körper und Index der Fläche/Kante (Körper bei der Körper-Wandstärke) und danach `view.fit`. Das legt
+weder einen Undo-Schritt an noch ändert es das Design (gemessen: Undo-Zähler unverändert). Die Zeilen-ID ist `<n>:<Ziel als JSON>`, weil
+das Plugin pro Klick neu startet und es kein `ui.get-data` gibt.
+
+- **Ausgabe für Agenten unverändert:** `all-rules` gibt dasselbe JSON zurück (einzige Ausnahme: `source` bei `cnc_alu` und `min_wall_thickness`, siehe unten); die `ui.*`-Aufrufe sind best effort (Fehler werden ignoriert, ein
+  Lauf ohne Fenster funktioniert wie bisher). Das Tor (`gate.py`) vergleicht weiter gegen `design_rules.check`.
+- **WIT:** `wit/plugin.wit` stammt vom Tag v0.66.0 (gegenüber dem früheren 0.50-WIT neu: `screen@0.1` und `control.usage`, beides additiv und vom Plugin nicht benutzt; die Recherche vom
+  2026-12-14 hielt 0.63 bis 0.66 irrtümlich für bytegleich, es gilt bis 0.65).
+- **Quelle je Profil:** `design_profiles.json` kann je Profil und Regel eine andere Quelle desselben Katalogeintrags wählen (`source_select`:
+  `url`, `titel_contains`). Für `cnc_alu` zeigt `min_wall_thickness` damit Protolabs-Zitat und den CNC-Satz der Aussage statt des FDM-Textes;
+  `fdm_0.4` bleibt unverändert. Python (`design_rules._profile_source`) und Plugin (`common::profile_source`) tun dasselbe.
+- **Grenzen in 0.66:** keine 3D-Überlagerung oder Einfärbung der Befunde, keine farbigen Badges, keine Links, keine Zwischenablage;
+  `select.set` und `view.fit` sind `edit`, deshalb ein eigener Entry.
+- **Grenzen des Panels:** Das Panel zeigt höchstens 300 Zeilen (Fehler zuerst, danach eine Hinweiszeile „N more findings not shown“), Meldung und
+  Zitat sind auf 300 Zeichen gekürzt; sonst überschreitet ein großes Teil die 1-MiB-Grenze je Panel und das Panel bliebe leer. Das JSON hat alles.
+  Ein Klick auf eine veraltete Zeile (Teil seit der Prüfung geändert) wählt nichts, wenn Name und Index der Fläche nicht mehr zusammenpassen, und meldet „run it again“.
+  Rust-Tests (`cargo test`, auf dem Host) decken Zahlentext, Kürzen, Zeile-zu-Auswahl und Bounding Box ab; die Körperwahl bei gleichen Namen, die Panelgröße nahe 1 MiB und der Klick im Fenster für Mehrkörperteile sind nicht getestet.

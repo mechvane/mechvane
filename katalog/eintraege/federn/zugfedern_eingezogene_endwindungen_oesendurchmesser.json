@@ -1,0 +1,102 @@
+{
+  "id": "zugfedern_eingezogene_endwindungen_oesendurchmesser",
+  "aussage": "Eingezogene Endwindungen (typischerweise 2 bis 4 am Federende stufenweise oder konisch im Durchmesser verkleinerte Windungen bzw. ein gegenüber dem Körperdurchmesser D_m reduzierter Ösendurchmesser D_m,Öse) beeinflussen Zugfedern in vier Punkten: (1) Biege- und Torsionsspannung am Ösenübergang: Durch den verkleinerten Ösen- und Endwindungsdurchmesser verringert sich der wirksame Hebelarm D_m,Öse / 2 (der Kraftangriff rückt näher an die Federachse), wodurch sowohl die Biegespannung am Ösenscheitel als auch die Torsionsspannung im Übergangsbogen sinken und sich die Ermüdungslebensdauer erhöht (HEXAGON Infobriefe 179 und 164; NorenSpring; India Springs; im NorenSpring-Rechenbeispiel mit D = 12 mm auf 8 mm verjüngt sinkt die Haken-Biegespannung bei F = 88 N von 792 auf 577 MPa und die Haken-Torsionsspannung bei r_2 = 4 mm von 418 auf 279 MPa). (2) Einbaulänge und ungespannte Länge L_0: Die ungespannte Länge über die Öseninnenkanten beträgt L_0 = L_K + 2 · L_H (mit Körperlänge L_K und Ösenhöhe L_H = 0,80 bis 1,10 · D_i für ganze bzw. 0,55 bis 0,80 · D_i für halbe deutsche Ösen nach Gutekunst 1x1); ein verkleinerter Ösendurchmesser D_i,Öse verkürzt bei gleicher Körperlänge L_K die Ösenhöhe L_H und damit L_0 (bzw. lässt bei gegebener Einbaulänge mehr Platz für den Federkörper; bei konisch eingezogenen Enden mit eingeschraubtem Gewindestopfen, Wirbelhaken oder Schraublasche sind die Endstücke in L_0 und L_H gesondert zu bemessen). (3) Federrate R und Federkennlinie: Bleibt der Hauptkörper zylindrisch und sind nur Öse bzw. Übergangsradius eingezogen, bleibt die Körper-Federrate unverändert vom zylindrischen Federkörper bestimmt. (4) Quellenwiderspruch zur Kennlinie bei konisch eingezogenen Windungsabschnitten: Gutekunst Federn (blog.federnshop.com) gibt an, konisch verjüngte Federenden erzeugten eine progressive Federkennlinie und ein degressiver Kraftverlauf sei über die Zugfederbauform nicht möglich; HEXAGON (Infobrief 164, Fritz Ruoss) widerspricht dem ausdrücklich und nennt die Kennlinie bei höherer Vorspannkraft F_0 in den kleineren Windungen leicht degressiv, weil zunächst die weicheren Windungen mit größerem Durchmesser abheben und die gesamte End-Federrate R_0 erst am Kennlinienende ohne wirksame Vorspannung erreicht wird.",
+  "werte": [
+    {
+      "name": "Anzahl stufenweise verjüngter Endwindungen bei konischen Zugfederenden (India Springs)",
+      "bereich": [2, 4],
+      "einheit": "Windungen"
+    },
+    {
+      "name": "Ösenhöhe L_H ganze deutsche Öse bezogen auf Ösen-Innendurchmesser D_i (Gutekunst 1x1)",
+      "bereich": [0.8, 1.1],
+      "einheit": "x Di"
+    },
+    {
+      "name": "Ösenhöhe L_H halbe deutsche Öse bezogen auf Ösen-Innendurchmesser D_i (Gutekunst 1x1)",
+      "bereich": [0.55, 0.8],
+      "einheit": "x Di"
+    },
+    {
+      "name": "Formel ungespannte Länge Zugfeder über Öseninnenkanten (Gutekunst 1x1)",
+      "wert": "L_0 = L_K + 2 · L_H",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Federstahldraht",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Kaltformen",
+      "Winden",
+      "Federauslegung"
+    ],
+    "feature": [
+      "Zugfeder",
+      "Federöse",
+      "Schraubenfeder"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.hexagon.de/info179/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 179 (Jan./Feb. 2020, Fritz Ruoss), Abschnitt FED2+: Ösenspannung bei eingezogenen Windungen und kleineren Ösen",
+      "zitat": "Um Biege- und Torsionsspannung im Ösenübergang zu verringern, kann man Ösendurchmesser und Windungsdurchmesser am Ösenübergang verringern (\"eingezogene\" Windungen), dadurch verringert sich der Hebelarm DmÖse/2.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.hexagon.de/info164/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 164 (Juli/Aug. 2017, Fritz Ruoss), Abschnitt Zugfedern tonnenförmig oder mit konischen Endwindungen",
+      "zitat": "Die Federkennlinie der Zugfeder wird durch konische oder tonnenförmige Windungsabschnitte keineswegs progressiv, wie von GUTEKUNST fälschlicherweise in einem Zeitungsartikel behauptet (Hanser Konstruktion 5/2017). Die Federkennlinie ist sogar leicht degressiv, wenn die Windungen mit kleinerem Windungsdurchmesser infolge höherer Vorspannkraft F0 länger anliegen.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://blog.federnshop.com/zugfedern-wissen/",
+      "stelle": "Abschnitt Federbauformen und Ösenformen",
+      "zitat": "Dabei wird mit den konisch verjüngten Federenden, neben einer progressiven Federkennlinie, auch eine höhere Lebensdauer erreicht. Ein degressiver Kraftverlauf kann nicht über die Zugfederbauform erzeugt werden; dazu ist ein Zugfeder-Hebelmechanismus nötig, wie bei einem Bettkasten.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.norenspring.com/news/exhaust-springs/",
+      "stelle": "Abschnitt Worked example: why the hook fails during fitting (Tapered ends)",
+      "zitat": "Coiling the last turns down to a smaller diameter puts the hook closer to the spring axis, so the same force makes less bending and torsion.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.indiaspringsparts.com/conical-extension-springs.html",
+      "stelle": "Abschnitt Conical Extension Springs",
+      "zitat": "Conical Extension Springs or Conical End Reduced Extension Springs are made by coiling two or three or possibly four coils gradually smaller in diameter and then forming the hook on the smallest reduced coil.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Kapitel 1.4.3.2 Berechnung von Zugfedern (Längenformeln L_0, L_K, L_H, S. 18)",
+      "zitat": "Für dynamische Beanspruchungen können keine allgemeingültigen Dauerfestigkeitswerte angegeben werden, da an den Biegestellen der Ösen zusätzliche Spannungen auftreten können, die zum Teil über die zulässigen Spannungen hinausgehen können.",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Weil beim Übergang vom zylindrischen Federkörper in eine angebogene Öse ein Biegemoment proportional zum wirksamen Ösenhebelarm D_m,Öse / 2 entsteht, senkt das Einziehen der Endwindungen bzw. des Ösendurchmessers sowohl die Biegespannung am Ösenscheitel als auch die Torsionsspannung am Übergangsbogen (HEXAGON Infobrief 179; NorenSpring). Gleichzeitig hängt die Ösenhöhe L_H geometrisch vom Ösen-Innendurchmesser ab (Gutekunst 1x1). Bei konisch verjüngten Endwindungen hängt der reale Kennlinienverlauf davon ab, wann die Windungen unterschiedlichen Durchmessers ihre jeweilige eingewundene Vorspannkraft überwinden (HEXAGON Infobrief 164).",
+  "ausnahmen": "Auch bei eingezogenen Endwindungen lassen sich für angebogene Drahtösen nach EN 13906-2 keine allgemeingültigen Dauerfestigkeitswerte angeben, weil an den Biegestellen zusätzliche Umform- und Kerbspannungen auftreten (Gutekunst 1x1). Bei hohen dynamischen Lastspielzahlen sind eingerollte Haken oder eingeschraubte Endstücke (Gewindestopfen, Schraublaschen, Wirbelhaken) in verjüngten Enden vorzuziehen (blog.federnshop.com; NorenSpring). Eine quantitative Formel zur Änderung von R_0 oder der Einbaulänge durch konische Endwindungen allein liegt in den zitierten freien Quellen nicht geschlossen vor (nicht belegt; HEXAGON verweist hierfür auf numerische Berechnung mit FED7).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_oesenformen_spannung_festigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfeder_oese_uebergangsbogen_biege_torsionsspannung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zugfedern_schubspannung_vorspannung_korrekturfaktor"
+    }
+  ]
+}

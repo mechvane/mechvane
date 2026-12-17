@@ -1,0 +1,215 @@
+{
+  "id": "gummifedern_verlustfaktor_tan_delta_eigenerwaermung",
+  "aussage": "Der mechanische Verlustfaktor tan δ (auch η, Verhältnis von Verlustmodul G'' bzw. E'' zu Speichermodul G' bzw. E') bestimmt die innere Dämpfung und die hysteretische Eigenerwärmung dynamisch beanspruchter Gummifedern je nach Elastomerwerkstoff, Mischung, Temperatur und Frequenz: (1) Naturkautschuk NR (geringe Dämpfung, Standard für hochdynamische Gummifedern): tan δ = 0,01 bis 0,08 (Newayco) bzw. 0,05 bis 0,15 (Thomasnet; Ginotek < 0,15; NPTEL ≈ 0,1; extrem gering gedämpfte Auslegungsbeispiele bei Sheridan Z = 0,02). (2) Chloropren-Kautschuk CR (Neoprene): tan δ = 0,03 bis 0,08 (Newayco) bzw. 0,05 bis 0,10 (Thomasnet); abweichend nennt NPTEL für schwingungsdämpfende Neopren-VEM einen deutlich höheren Wert von 0,5. (3) Nitril-Kautschuk NBR: Hochdämpfende NBR-Mischungen erreichen tan δ > 0,30 (Ginotek); für allgemein eingesetzte Standard-NBR-Gummifedern wurde in den hier ausgewerteten freien Quellen kein geschlossener Tabellenbereich gefunden. (4) Butylkautschuk IIR (ausgeprägtes Dämpfungselastomer): tan δ = 0,05 bis 0,5 (Newayco) bzw. > 0,30 (Ginotek); in hochdämpfenden VEM-Tabellen (NPTEL) bis 1,04 (M 169A Butyl Gum) bzw. 1,5 (Butyl Rubber). (5) Ethylen-Propylen-Dien-Kautschuk EPDM: tan δ = 0,05 bis 0,12 (Thomasnet). (6) Silikonkautschuk VMQ / MQ: tan δ = 0,15 bis 0,2 (Newayco für MQ); NPTEL nennt 0,13 für gefüllten Silikonkautschuk und 0,6 für dämpfendes Silikon. (7) Polyurethan-Elastomere PUR: je nach Rezeptur und Zellstruktur stark gespreizt von niedrig gedämpftem KRAIBURG PURASYS vibradyn mit 0,03 bis 0,06 (DIN 53513) und Getzner Sylodyn mit 0,07 bis 0,09 bei 20 °C (über −10 bis +50 °C bzw. 1 bis 1000 Hz von 0,05 bis 0,37) über Standard-PUR 0,05 bis 0,15 (Thomasnet) und zelliges Getzner Sylomer 0,09 bis 0,25 bis hin zu dämpfungsoptimiertem PUR 0,15 bis 0,40 (Thomasnet; NPTEL PU 0,3) und hochdämpfendem Getzner Sylodamp mit 0,47 bis 0,61 (ISO 4664-1). (8) Begrenzung durch Eigenerwärmung und Schwingamplitude: In jedem Schwingungszyklus wird die Verlustarbeit W'' = σ_a · ε_a · N · π · sin δ (für δ < 15° mit sin δ ≈ tan δ; Polymerservice Merseburg) im Elastomer in Wärme umgesetzt, die aufgrund der sehr geringen Wärmeleitfähigkeit von Gummi (K = 0,2 bis 0,3 W/m°C; AVMR) zu einem Wärmestau im Bauteilkern führt. Ein universeller Millimeter-Grenzwert der Schwingamplitude existiert nicht, da die Kerntemperatur von der Kombination aus Dehnungsamplitude, Frequenz, Bauteilwanddicke, Verlustfaktor und Kühlung abhängt (thermischer Kollaps bei W'' > Wärmeabfuhr Q); allgemein begrenzen Elastomer-Schwingungsisolatoren die dynamische Dehnungsamplitude auf maximal 30 bis 40 %, um Ermüdung und Eigenerwärmung (heat build-up) gering zu halten (Sheridan), und Kautschukfedern (NR) dürfen dauernd höchstens ca. +75 °C (STS) bzw. +80 °C (HUG) erreichen (direkter Energieverlust je Schwingspiel bei Druck/Schub 6 bis 30 %, STS).",
+  "werte": [
+    {
+      "name": "Verlustfaktor tan δ Naturkautschuk NR Elastomer-Dämpfer (Newayco)",
+      "bereich": [0.01, 0.08],
+      "einheit": ""
+    },
+    {
+      "name": "Verlustfaktor η Naturkautschuk NR Schwingungsdämpfer (Thomasnet; NPTEL 0,1; Ginotek < 0,15)",
+      "bereich": [0.05, 0.15],
+      "einheit": ""
+    },
+    {
+      "name": "Verlustfaktor tan δ Chloropren-Kautschuk CR Elastomer-Dämpfer (Newayco)",
+      "bereich": [0.03, 0.08],
+      "einheit": ""
+    },
+    {
+      "name": "Verlustfaktor η Chloropren-Kautschuk CR (Thomasnet; abweichend NPTEL Dämpfungs-VEM 0,5)",
+      "bereich": [0.05, 0.1],
+      "einheit": ""
+    },
+    {
+      "name": "Untergrenze Verlustfaktor tan δ hochdämpfende IIR- und NBR-Mischungen (Ginotek)",
+      "wert": 0.3,
+      "einheit": ""
+    },
+    {
+      "name": "Verlustfaktor tan δ Butylkautschuk IIR Elastomer-Dämpfer (Newayco; NPTEL bis 1,5)",
+      "bereich": [0.05, 0.5],
+      "einheit": ""
+    },
+    {
+      "name": "Verlustfaktor η EPDM Schwingungsdämpfer (Thomasnet)",
+      "bereich": [0.05, 0.12],
+      "einheit": ""
+    },
+    {
+      "name": "Verlustfaktor tan δ Silikonkautschuk MQ/VMQ (Newayco; NPTEL gefüllt 0,13 bzw. 0,6)",
+      "bereich": [0.15, 0.2],
+      "einheit": ""
+    },
+    {
+      "name": "Mechanischer Verlustfaktor PUR-Elastomer PURASYS vibradyn nach DIN 53513 (KRAIBURG)",
+      "bereich": [0.03, 0.06],
+      "einheit": ""
+    },
+    {
+      "name": "Mechanischer Verlustfaktor PUR-Elastomer Sylodyn bei 20 °C (Getzner; gesamt 0,05 bis 0,37)",
+      "bereich": [0.07, 0.09],
+      "einheit": ""
+    },
+    {
+      "name": "Mechanischer Verlustfaktor PUR-Elastomer Sylomer (Getzner)",
+      "bereich": [0.09, 0.25],
+      "einheit": ""
+    },
+    {
+      "name": "Mechanischer Verlustfaktor hochdämpfendes PUR-Elastomer Sylodamp nach ISO 4664-1 (Getzner)",
+      "bereich": [0.47, 0.61],
+      "einheit": ""
+    },
+    {
+      "name": "Verlustfaktor η Standard-PUR vs. dämpfungsoptimiertes PUR (Thomasnet)",
+      "bereich": [0.05, 0.4],
+      "einheit": ""
+    },
+    {
+      "name": "Formel Verlustarbeit je Zeiteinheit W'' im Elastomer (Polymerservice Merseburg)",
+      "wert": "W'' = σ_a · ε_a · N · π · sin δ (für δ < 15°: sin δ ≈ tan δ)",
+      "einheit": ""
+    },
+    {
+      "name": "Direkter Energieverlust von Gummifedern bei Druck- oder Schubbelastung (STS)",
+      "bereich": [6, 30],
+      "einheit": "%"
+    },
+    {
+      "name": "Maximal zulässige dynamische Dehnungsamplitude zur Begrenzung von Ermüdung und Eigenerwärmung (Sheridan)",
+      "bereich": [30, 40],
+      "einheit": "%"
+    },
+    {
+      "name": "Wärmeleitfähigkeit K von Elastomeren (AVMR)",
+      "bereich": [0.2, 0.3],
+      "einheit": "W/m°C"
+    },
+    {
+      "name": "Höchste dauernd zulässige Betriebstemperatur für Kautschukfedern (STS)",
+      "wert": 75,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Naturkautschuk (NR)",
+      "Chloropren-Kautschuk (CR)",
+      "Nitril-Kautschuk (NBR)",
+      "Butylkautschuk (IIR)",
+      "Ethylen-Propylen-Dien-Kautschuk (EPDM)",
+      "Silikonkautschuk (VMQ)",
+      "Polyurethan (PUR)",
+      "Elastomer"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Schwingungsisolierung",
+      "Vulkanisieren"
+    ],
+    "feature": [
+      "Gummifeder",
+      "Elastomerfeder",
+      "Schwingungsdämpfer",
+      "Verlustfaktor",
+      "Eigenerwärmung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.newayco.com/all-about-the-rubber-damper/",
+      "stelle": "Newayco – All about the Rubber Damper, Tabelle Loss Factor of Rubbers (NR, CR, IIR, MQ, SBR)",
+      "zitat": "The higher the Loss Factor the better the dissipation of energy and thus the greater the reduction, absorption, and isolation of vibration.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.thomasnet.com/articles/process-equipment/about-vibration-dampers/",
+      "stelle": "Thomasnet – All About Vibration Dampers, Abschnitt Loss factor values by material type (NR, CR, EPDM, Polyurethane)",
+      "zitat": "The effectiveness of a damping material is quantified by its loss factor (eta, also written as tan delta).",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://ginotek.com/high-damping-rubber-vibration-control-performance/",
+      "stelle": "Ginotek – High Damping Rubber for Vibration Control (Abschnitt Material Impact: IIR/NBR > 0.30, NR/BR < 0.15)",
+      "zitat": "Butyl rubber (IIR) and nitrile rubber (NBR) commonly achieve tan δ > 0.30 due to high internal friction caused by bulky molecular side groups, making them ideal for noise and vibration control in industrial machinery.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.getzner.com/media/20778/download/Data%20Sheet%20Detail%20Sylodyn%20EN.pdf?v=2",
+      "stelle": "Getzner Sylodyn Detailed Data Sheet – Tab. 1/2 Mechanical loss factor (20 °C: 0.07–0.09; −10 bis +50 °C: 0.05–0.37; 1–1000 Hz: 0.05–0.36; Amplitude bis 0,6 mm)",
+      "zitat": "The mechanical loss factor of Sylodyn® is related to the temperature of the ambient and to the excitation frequency.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://verotek.nl/wp-content/uploads/Pyrotek-Getzner-Sylomer-TDS-114IP.pdf",
+      "stelle": "Getzner / Pyrotek Sylomer Technical Data Sheet – Abschnitt Loss factor (0.09 to 0.25)",
+      "zitat": "mechanical loss factor, which ranges between 0.09 and",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.getzner.com/media/2804/download/Data%20Sheet%20Overview%20Sylodamp%20.pdf?v=5",
+      "stelle": "Getzner Sylodamp Datenblatt – Tabelle Werkstoffeigenschaften (Mechanischer Verlustfaktor ISO 4664-1: 0,47 bis 0,61)",
+      "zitat": "Mechanischer Verlustfaktor                           ISO 4664-1 2                     0,61           0,52          0,50                0,49         0,48        0,47",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.kraiburg-purasys.com/wp-content/uploads/2017/02/vibradyn_Produktuebersicht.pdf",
+      "stelle": "KRAIBURG PuraSys – PURASYS vibradyn Produktübersicht (Mechanischer Verlustfaktor nach DIN 53513: 0,03 bis 0,06)",
+      "zitat": "Mechanischer Verlustfaktor (2)                           0,06            0,03                  0,03                 0,04",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112104040/lecture14/14_1a.htm",
+      "stelle": "NPTEL Module 3 Lecture 14 – Table 14.1 Important VEM for damping (Natural Rubber 0.1, Filled Silicon 0.13, PU 0.3, Neoprene 0.5, Silicone 0.6, Butyl Rubber 1.5)",
+      "zitat": "There are about 23 VEMs frequently used for vibration damping. A few of these materials and their loss factors are listed below",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Sheridan-1992.pdf",
+      "stelle": "Sheridan (1992) – Chapter 8 Elastomeric Isolators, S. 240, 247, 250 (30–40 % dynamic strain limit, Z = 0.02)",
+      "zitat": "Typical vibration isolators limit dynamic strains to 30 to 40% maximum to minimize fatigue wear and heat build-up.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://wiki.polymerservice-merseburg.de/index.php/Dauerschwingversuch",
+      "stelle": "Polymerservice Merseburg Wiki – Dauerschwingversuch (Verlustarbeit W'' und thermisches Versagen)",
+      "zitat": "Der Verlustwinkel δ ist bei Polymeren im Allgemeinen kleiner als 15°. Deshalb kann sin δ gleich dem Verlustfaktor d = tan δ gesetzt werden, der ebenfalls temperaturabhängig ist.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.sts-schwingungstechnik.de/gummi-als-baustoff/",
+      "stelle": "STS Schwingungstechnik – Gummi als Baustoff, Abschnitte B und D (Energieverlust 6–30 %, +75 °C Dauertemperatur)",
+      "zitat": "Bei einer Gummifeder, die Druck oder Schubbelastungen ausgesetzt wird, liegt der direkte Energieverlust zwischen 6 und 30 % abhängig von der Härte des Gummis.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://avmr.com/blogs/resources/engineering-with-rubber-heat-generation",
+      "stelle": "AVMR – Engineering with Rubber: Heat Generation (Wärmeleitfähigkeit K = 0.2 – 0.3 W/m°C, Einfluss von Amplitude und Frequenz)",
+      "zitat": "All elastomers are poor conductors of heat with K (thermal conductivity) being low at 0.2 – 0.3 W/m°C.",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Durch viskoelastische Molekülkettenreibung und Füllstoffnetzwerk-Hysterese (Payne-Effekt) eilt die Dehnung der Spannung um den Verlustwinkel δ nach, sodass je Lastwechsel Energie proportional zum Verlustfaktor tan δ und zur Dehnungsamplitude in Wärme umgewandelt wird. Unpolare oder wenig gefüllte Elastomere mit weit unter Raumtemperatur liegender Glasübergangstemperatur (z. B. NR, EPDM) zeigen niedrige Verlustfaktoren (typisch 0,01 bis 0,15) und geringe Eigenerwärmung, während stark dämpfende Werkstoffe (IIR, speziell eingestelltes PUR wie Sylodamp) durch hohe innere Reibung Resonanzspitzen wirksam dämpfen, aber bei großer Amplitude und Frequenz wegen der schlechten Wärmeleitfähigkeit von Gummi (0,2–0,3 W/m°C) im Kern überhitzen können.",
+  "ausnahmen": "Der Verlustfaktor tan δ ist keine feste Werkstoffkonstante, sondern hängt stark von Mischungsrezeptur (Füllstoffart/-grad, Weichmacher), Temperatur (Anstieg nahe der Glasübergangstemperatur, z. B. Getzner Sylodyn 0,07–0,09 bei 20 °C gegenüber 0,35–0,37 bei −10 °C), Anregungsfrequenz (z. B. Sylodyn 0,05 bei 1 Hz gegenüber 0,36 bei 1000 Hz) und Schwingungsamplitude ab. Auffällige Quellenabweichungen: Während Elastomer-Dämpfer-Tabellen (Newayco, Thomasnet) für CR 0,03–0,10 und für IIR 0,05–0,5 angeben, listet die NPTEL-Tabelle für spezielle Dämpfungs-Viskoelastomere (VEM) deutlich höhere Werte (Neopren 0,5; Silikon 0,6; Butyl 1,5). Für Standard-NBR-Gummifedern liegt in den ausgewerteten freien Quellen lediglich der Richtwert tan δ > 0,30 für hochdämpfende Mischungen (Ginotek) vor. Eine allgemeingültige absolute Wegamplitude (in mm), ab der Eigenerwärmung die Auslegung begrenzt, existiert nicht unabhängig von Erregerfrequenz, Bauteilwanddicke und Wärmeabfuhr; maßgeblich ist das thermische Gleichgewicht zwischen erzeugter Verlustleistung und Wärmeabfuhr bzw. die allgemeine Dehnungsgrenze von 30–40 % nach Sheridan.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_shore_haerte_schubmodul_elastizitaetsmodul"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_versteifungsfaktor_dynamisch_statisch_kriechen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gummifedern_zulaessige_verformung_dehnung_dauerbelastung_temperatur"
+    }
+  ]
+}

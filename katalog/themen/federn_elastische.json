@@ -278,36 +278,55 @@
       "id": "f31",
       "frage": "Welcher Relaxations- bzw. Setzverlust (prozentualer Kraftverlust) tritt bei Schraubendruckfedern unter statischer Dauerlast und erhöhter Temperatur auf, und ab welcher Temperatur sind wärmefeste Federwerkstoffe nötig?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schraubendruckfedern_relaxation_temperatur_waermefeste_werkstoffe"
+      ]
     },
     {
       "id": "f32",
       "frage": "Welche Zeitfestigkeitsfaktoren (Verhältnis der zulässigen Hubspannung bei N = 10^6 bzw. 10^5 zur Dauerhubfestigkeit) gelten für kalt- und warmgeformte Schraubendruckfedern nach DIN EN 13906-1 und neueren Berechnungsrichtlinien?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schraubendruckfedern_zeitfestigkeitsfaktoren_13906_1"
+      ]
     },
     {
       "id": "f33",
       "frage": "Welchen Einfluss haben das Vorsetzen und das Festwalzen auf Eigenspannungen, Setzverhalten und Lebensdauer von Tellerfedern?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "tellerfedern_vorsetzen_festwalzen_eigenspannungen_lebensdauer"
+      ]
     },
     {
       "id": "f34",
       "frage": "Welchen Einfluss haben eingezogene Endwindungen (verkleinerter Ösendurchmesser) auf die Biege- und Torsionsspannung sowie auf die Einbaulänge und Federrate von Zugfedern?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "zugfedern_eingezogene_endwindungen_oesendurchmesser"
+      ]
     },
     {
       "id": "f35",
       "frage": "Welcher mechanische Verlustfaktor (tan delta) gilt für Gummifedern verschiedener Elastomere (NR, CR, NBR, IIR, EPDM, VMQ, PUR), und ab welcher Schwingamplitude begrenzt die Eigenerwärmung die Auslegung?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "gummifedern_verlustfaktor_tan_delta_eigenerwaermung"
+      ]
+    },
+    {
+      "id": "f36",
+      "frage": "Wie ändern sich Schubmodul G und Elastizitätsmodul E von Federwerkstoffen bei erhöhter Betriebstemperatur, und welche minimalen Einsatztemperaturen gelten im Tieftemperaturbereich?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "federwerkstoffe_schubmodul_emodul_temperatur_tieftemperatur"
+      ]
     }
   ],
   "verdrahtet_in": [],

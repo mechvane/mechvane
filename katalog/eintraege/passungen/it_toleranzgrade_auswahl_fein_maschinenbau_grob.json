@@ -1,0 +1,178 @@
+{
+  "id": "it_toleranzgrade_auswahl_fein_maschinenbau_grob",
+  "aussage": "ISO-Grundtoleranzgrade (IT01, IT0, IT1 bis IT18 nach DIN EN ISO 286-1) legen die Breite des Toleranzfelds in Abhängigkeit vom Nennmaßbereich fest (kleinere Zahl = engeres Toleranzfeld, höhere Fertigungs- und Prüfkosten). MetronQ ordnet IT01, IT0 und IT1 bis IT5 Endmaßen, Lehren, Messgeräten sowie genauesten Teilen (wie Wälzlagerlaufbahnen) zu (IT0/IT01 praktisch Laborgrade), IT6 bis IT11 Maschinenteilen in Passungen (gebräuchlich im Maschinenbau: IT6–IT7 für Passungen wie H7/g6, H7/h6, H7/k6; IT8–IT9 für weniger kritische Verbindungen; IT11–IT12 für Maße, die nur passen müssen) und IT12 bis IT18 Freimaßen, Halbzeugen, Schmiede- und Gussteilen. PREMSA unterscheidet analog IT4–IT6 für Schleifen, Läppen oder Feinbohren (Lehren, Spindeln, hochbelastete Lager), IT7 für geriebene oder feingedrehte Standardbohrungen und IT8–IT11 für Spielpassungen und unkritische Wellen. Auswahlkriterien sind (1) die Funktion am Formelement (Passung, Dichtung, Lage vs. Freimaß) nach dem Grundsatz „so grob wie möglich, so fein wie nötig“, (2) die Fertigungsverfahren und Bearbeitungskosten (jeder feinere IT-Grad verengt das Feld um etwa 40 % und erfordert häufig einen zusätzlichen Arbeitsgang wie Schleifen statt Schlichtdrehen; Innenmaße erhalten oft einen gröberen Grad als die zugehörige Welle, z. B. H7/g6) sowie (3) die Messbarkeit (Messmittelauflösung etwa 1/10 der Toleranz).",
+  "werte": [
+    {
+      "name": "IT-Grade für Endmaße, Lehren, Messgeräte und genaueste Teile (MetronQ)",
+      "bereich": [
+        "IT01",
+        "IT5"
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "IT-Grade für Feinbearbeitung durch Schleifen, Läppen oder Feinbohren (PREMSA)",
+      "bereich": [
+        "IT4",
+        "IT6"
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "IT-Grade für Passungen im Maschinenbau (MetronQ)",
+      "bereich": [
+        "IT6",
+        "IT11"
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Gebräuchlichste Passungsgrade im Maschinenbau (MetronQ / PREMSA)",
+      "bereich": [
+        "IT6",
+        "IT8"
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "IT-Grade für grobe Toleranzen: Freimaße, Halbzeuge, Schmiede- und Gussteile (MetronQ)",
+      "bereich": [
+        "IT12",
+        "IT18"
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Verengung der Toleranzfeldbreite je feinerem IT-Grad (MetronQ)",
+      "wert": 40,
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlene Messmittelauflösung bezogen auf die Toleranz (MetronQ)",
+      "wert": "1/10",
+      "einheit": "× IT"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Gusseisen",
+      "Buntmetalle"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Fräsen",
+      "Bohren",
+      "Reiben",
+      "Schleifen",
+      "Läppen",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Passung",
+      "Bohrung",
+      "Welle",
+      "Grundtoleranz",
+      "Freimaß"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://metronq.com/de/blog/masstoleranz",
+      "stelle": "MetronQ – Maßtoleranzen im Maschinenbau, Abschnitt „Gradgruppen: IT01-IT5, IT6-IT11 und IT12-IT18“",
+      "zitat": "Die Grade IT01, IT0 und IT1 bis IT5 gelten für Endmaße, Lehren und Messgeräte sowie die genauesten Teile wie Wälzlagerlaufbahnen. IT0 und IT01 sind praktisch Laborgrade. Die Grade IT6 bis IT11 umfassen Maschinenteile in Passungen, IT12 bis IT18 Freimaße, Halbzeuge, Schmiede- und Gussteile.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://metronq.com/de/blog/masstoleranz",
+      "stelle": "MetronQ – Maßtoleranzen im Maschinenbau, Abschnitt „Wie man die Toleranzklasse wählt“ (Funktion, Verfahren und Kosten)",
+      "zitat": "Die Wahl der Toleranzklasse beginnt bei der Funktion: Beeinflusst das Maß eine Passung, eine Dichtung oder die Lage eines anderen Teils, oder ist es ein Freimaß? Eine engere Klasse als nötig erhöht nur die Kosten, daher gilt: so grob wie möglich, so fein wie nötig.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://metronq.com/de/blog/masstoleranz",
+      "stelle": "MetronQ – Maßtoleranzen im Maschinenbau, Abschnitt „Wie man die Toleranzklasse wählt“ (Verfahren)",
+      "zitat": "Die gebräuchlichsten Grade im Maschinenbau sind IT6 und IT7 für Passungen (Bohrungen H7, Wellen g6, h6, k6), IT8-IT9 für weniger kritische Verbindungen und IT11-IT12 für Maße, die nur passen müssen. Schlichtdrehen erreicht meist IT7-IT8, Reiben IT7 und Schleifen IT5-IT6.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://metronq.com/de/blog/masstoleranz",
+      "stelle": "MetronQ – Maßtoleranzen im Maschinenbau, Abschnitt „Wie man die Toleranzklasse wählt“ (Kosten)",
+      "zitat": "Die Wahl des Grades ist auch ein Kompromiss mit den Kosten: Jeder feinere Grad bedeutet ein um etwa 40 % schmaleres Feld und oft einen zusätzlichen Arbeitsgang.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://metronq.com/de/blog/masstoleranz",
+      "stelle": "MetronQ – Maßtoleranzen im Maschinenbau, Abschnitt „Innenmaße und Außenmaße“",
+      "zitat": "Innenmaße, also Bohrungsdurchmesser sowie Breiten von Nuten und Taschen, lassen sich schwerer bearbeiten und messen als Außenmaße. Deshalb ist die Bohrungstoleranz oft einen Grad gröber als die der Welle in derselben Verbindung, etwa Bohrung H7 mit Welle g6",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://metronq.com/de/blog/masstoleranz",
+      "stelle": "MetronQ – Maßtoleranzen im Maschinenbau, Abschnitte „Allgemeintoleranzen ISO 2768“ und „Messen: Messmittel und Istmaß“",
+      "zitat": "Allgemeintoleranzen gelten für Maße, für die die Zeichnung keine Abmaße angibt. ISO 2768-1 legt sie in vier Toleranzklassen fest: f (fein), m (mittel), c (grob) und v (sehr grob).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://metronq.com/de/blog/masstoleranz",
+      "stelle": "MetronQ – Maßtoleranzen im Maschinenbau, Abschnitt „Messen: Messmittel und Istmaß“",
+      "zitat": "Messmittel wählt man so, dass ihre Auflösung etwa 1/10 der Toleranz beträgt. Für Freimaße genügt ein Messschieber, für IT7-IT8 eine Bügelmessschraube oder ein Innenmessgerät, in der Serie Grenzlehrdorne und Grenzrachenlehren.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://premsaindustries.com/en/resources/fit-tolerances-chart",
+      "stelle": "PREMSA Industries – ISO 286 Fit & Tolerances Chart, Section „IT grades and what they cost in the shop“",
+      "zitat": "IT4–IT6 need grinding, lapping, or precision boring—reserve for gauges, spindles, and high-load bearings. IT7 holes are everyday reamed or finish-bored bores. IT8–IT11 cover clearance running fits and non-critical shafts.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/technische-darstellungen-maschienenbau/notwendige-angaben-in-zeichnungen-zu-toleranzen-und-passungen-sowie-form-und-lagetoleranzen/toleranzen-und-passungen.html",
+      "stelle": "ingenieurkurse.de – Toleranzen und Passungen",
+      "zitat": "Werkstücke sind so genau wie nötig; jedoch so grob wie möglich zu gestalten und zu fertigen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.elesa-ganter.at/siteassets/technical/DIN_ISO_286_ISO_Fundamental_Tolerances_DE.pdf",
+      "stelle": "ELESA+GANTER Technische Daten 10.8 – DIN ISO 286 ISO-Grundtoleranzen, S. A21",
+      "zitat": "Der einem ISO-Toleranzgrad (IT) zugeordneten Zahlenwert legt die Größe der Toleranz und damit das Toleranzfeld fest; mit steigender Zahl nimmt es an Größe zu.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.elesa-ganter.at/siteassets/technical/DIN_ISO_286_ISO_Fundamental_Tolerances_DE.pdf",
+      "stelle": "ELESA+GANTER Technische Daten 10.8 – DIN ISO 286 ISO-Grundtoleranzen, Anwendungsbereich S. A21",
+      "zitat": "Der Anwendungsbereich beschränkt sich auf glatte kreiszylindrische Werkstücke oder solche mit zwei parallelen Paßflächen oder Berührungsebenen.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Mit kleinerer IT-Zahl verengt sich das Toleranzfeld je Stufe um etwa 40 % (MetronQ), was oft zusätzliche Arbeitsgänge erfordert: Schlichtdrehen erreicht meist IT7–IT8, Reiben IT7 und Schleifen IT5–IT6 bzw. bei PREMSA IT4–IT6 durch Schleifen, Läppen oder Feinbohren. Weil Innenmaße (Bohrungsdurchmesser sowie Breiten von Nuten und Taschen) schwerer zu bearbeiten und zu messen sind als Außenmaße, wählt man für die Bohrung oft einen Grad gröber als für die Welle, etwa H7/g6 (MetronQ). Zudem verlangt die Prüfplanung eine Messmittelauflösung von etwa 1/10 der Toleranz (MetronQ).",
+  "ausnahmen": "Abweichende Bereichsabgrenzungen zwischen Quellen: MetronQ ordnet IT01–IT5 Endmaßen, Lehren und Messgeräten, IT6–IT11 Maschinenteilen in Passungen (gebräuchlich IT6–IT7, weniger kritisch IT8–IT9, IT11–IT12 für Maße die nur passen müssen) und IT12–IT18 Freimaßen, Halbzeugen, Schmiede- und Gussteilen zu; PREMSA grenzt IT4–IT6 für Schleifen/Läppen/Feinbohren, IT7 für Standardbohrungen und IT8–IT11 für Spielpassungen und unkritische Wellen ab. Für Maße ohne ausdrückliche Toleranzangabe gelten statt ISO 286 die Allgemeintoleranzen nach ISO 2768-1 in den Klassen f, m, c und v (MetronQ). ISO 286 beschränkt sich auf glatte kreiszylindrische Werkstücke oder solche mit zwei parallelen Passflächen oder Berührungsebenen (ELESA+GANTER).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "grundtoleranzen_it7_it6_iso286"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "grundtoleranzen_it8_iso286"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "grundtoleranz_it_einheitsfaktor_i_iso286"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso286_passungen_h7_h8_grenzabmasse"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "allgemeintoleranz_iso_2768_m"
+    }
+  ]
+}

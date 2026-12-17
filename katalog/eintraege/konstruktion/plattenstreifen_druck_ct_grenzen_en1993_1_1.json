@@ -1,0 +1,122 @@
+{
+  "id": "plattenstreifen_druck_ct_grenzen_en1993_1_1",
+  "aussage": "Nach DIN EN 1993-1-1 (Eurocode 3, Abschnitt 5.5 und Tabelle 5.2) müssen druckbeanspruchte Plattenstreifen eines Stahlquerschnitts die Schlankheitsgrenzen c/t der Querschnittsklasse 3 einhalten, damit vor Erreichen der Streckgrenze f_y kein örtliches Plattenbeulen auftritt und der Querschnitt voll mitträgt (elastische Tragfähigkeit über W_el bzw. A ohne Abminderung; bei Klassen 1 und 2 zusätzlich plastisch mittragend über W_pl): (1) Beidseitig gestützte (interne) Plattenstreifen unter reinem Druck (z. B. Stege von I-Profilen oder Wände von Rechteckhohlprofilen): maximal zulässiges Verhältnis für volles Mittragen (Klasse 3) ist c/t <= 42 · ε (Klasse 1: c/t <= 33 · ε; Klasse 2: c/t <= 38 · ε; bei c/t > 42 · ε Klasse 4 mit Abminderung auf wirksame Breiten nach DIN EN 1993-1-5). (2) Einseitig gestützte (auskragende) Plattenstreifen unter reinem Druck (z. B. freie Flanschüberstände von I-, U- oder L-Profilen): maximal zulässiges Verhältnis für volles Mittragen (Klasse 3) ist c/t <= 14 · ε (Klasse 1: c/t <= 9 · ε; Klasse 2: c/t <= 10 · ε; bei c/t > 14 · ε Klasse 4). Dabei ist c die ebene, ungestützte Teilbreite des Plattenstreifens (ohne Ausrundungsradien bei Walzprofilen bzw. ohne Eckenradien/Schweißnahtübergänge), t die Blechdicke und ε = √(235 / f_y) der Werkstoffbeiwert (für S235 mit f_y = 235 N/mm² ist ε = 1, sodass c/t <= 42 bzw. 14 gilt; für S275 ε = 0,92; für S355 ε = 0,81; für S420 ε = 0,75; für S460 ε = 0,71 nach bauforumstahl).",
+  "werte": [
+    {
+      "name": "Grenze c/t beidseitig gestützter Plattenstreifen unter reinem Druck (Querschnittsklasse 3, voll mittragend elastisch)",
+      "wert": "c/t <= 42 · ε",
+      "einheit": ""
+    },
+    {
+      "name": "Grenze c/t beidseitig gestützter Plattenstreifen unter reinem Druck für S235 (ε = 1, QKL 3)",
+      "wert": 42,
+      "einheit": ""
+    },
+    {
+      "name": "Grenze c/t beidseitig gestützter Plattenstreifen unter reinem Druck (QKL 1 / QKL 2)",
+      "wert": "c/t <= 33 · ε (QKL 1) bzw. 38 · ε (QKL 2)",
+      "einheit": ""
+    },
+    {
+      "name": "Grenze c/t einseitig gestützter Plattenstreifen unter reinem Druck (Querschnittsklasse 3, voll mittragend elastisch)",
+      "wert": "c/t <= 14 · ε",
+      "einheit": ""
+    },
+    {
+      "name": "Grenze c/t einseitig gestützter Plattenstreifen unter reinem Druck für S235 (ε = 1, QKL 3)",
+      "wert": 14,
+      "einheit": ""
+    },
+    {
+      "name": "Grenze c/t einseitig gestützter Plattenstreifen unter reinem Druck (QKL 1 / QKL 2)",
+      "wert": "c/t <= 9 · ε (QKL 1) bzw. 10 · ε (QKL 2)",
+      "einheit": ""
+    },
+    {
+      "name": "Werkstoffbeiwert ε zur Skalierung der c/t-Grenzen nach EN 1993-1-1",
+      "wert": "ε = √(235 / f_y)",
+      "einheit": ""
+    },
+    {
+      "name": "Werkstoffbeiwert ε für Baustahl S235 / S275 / S355 / S420 / S460 (1 / 0,92 / 0,81 / 0,75 / 0,71, bauforumstahl)",
+      "bereich": [0.71, 1.0],
+      "einheit": ""
+    },
+    {
+      "name": "Werkstoffbeiwert ε für S355 (f_y = 355 N/mm², bauforumstahl)",
+      "wert": 0.81,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "S235",
+      "S275",
+      "S355",
+      "S420",
+      "S460"
+    ],
+    "verfahren": [
+      "Stahlbau",
+      "Schweißen",
+      "Schweißkonstruktion"
+    ],
+    "feature": [
+      "Plattenstreifen",
+      "Steg",
+      "Flansch",
+      "Querschnittsklassifizierung",
+      "Beulen"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://bauforumstahl.de/wp-content/uploads/2024/10/Bemessungshilfen_Stuetzen_im_Geschossbau.pdf",
+      "stelle": "bauforumstahl Nr. B 503 – Stützen im Geschossbau, Abschnitt 2.1.2 Querschnittsklassifizierung, Tabelle 3 und Tabelle 4 (S. 17–18)",
+      "zitat": "Tabelle 3: Maximale c/t-Verhältnise der druckbeanspuchten Querschnittsteile",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://crosssections.app/en/guides/cross-section-classification-ec3",
+      "stelle": "Cross Sections – Eurocode 3 Cross-Section Classification (Class 1–4), Table Class limits per EN 1993-1-1",
+      "zitat": "The width c is the flat part of the plate, measured between the fillets or corner radii, not the overall width.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://skyciv.com/docs/tech-notes/other/guide-to-eurocode-3-steel-design/",
+      "stelle": "SkyCiv – Guide to Eurocode 3 Steel Design, Section Classification Ratios (EN 1993-1-1 Compression Classification)",
+      "zitat": "Elements in pure compression are classified based on their slenderness only using the limits outlined below.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://download.infograph.de/man_en/en1993_steel_checks.pdf",
+      "stelle": "InfoGraph – EN 1993-1-1 Steel Checks, S. 7 (Chapter 5.5.2 (9) Ausnahmeregelung Klasse 4 zu Klasse 3)",
+      "zitat": "Cross-sections of class 4 will be treated like cross-sections of class 3, if the c/t ratio does not exceed the limits of class 3 increased by a factor according to Chapter 5.5.2 (9).",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://repos.hcu-hamburg.de/bitstream/hcu/776/1/2022-10-20_hennes-philipp_dissertation.pdf",
+      "stelle": "Hennes (2022, HCU Hamburg) – Abschnitt 3 Beulen längsausgesteifter Platten, S. 11–12 (QKL 3 vs. QKL 4)",
+      "zitat": "Die Zuordnung der Querschnittsklassen findet sich in den meisten Bemessungsnormen (DIN EN 1993, DIN 18800, SIA 263, SNiP II-23-81, BS 5950 oder AISC-360) in ähnlicher Form wieder. Dabei basiert der Übergang von Querschnittsklasse 3 zu 4 bei allen Bemessungsnormen auf der kritischen Plattenbeulspannung bzw. Verzweigungsspannung",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Unter Druckspannung neigen dünne Plattenstreifen zum lokalen Plattenbeulen bei einer kritischen Verzweigungsspannung σ_cr ~ (t/c)², die für Baustähle bei gleichem E-Modul gleich bleibt, während das Erreichen der Streckgrenze f_y bei höherfesten Stählen größere Verformungen erfordert. Beidseitig entlang beider Längsränder gestützte Plattenstreifen (z. B. Stege oder Hohlprofilwände) besitzen eine wesentlich höhere Beulsteifigkeit als einseitig gestützte Plattenstreifen mit freiem Rand (z. B. Flanschüberstände), sodass ihre zulässige c/t-Grenze für Querschnittsklasse 3 mit 42·ε dreimal so hoch liegt wie beim einseitig gestützten Plattenstreifen (14·ε). Die Skalierung mit ε = √(235/f_y) berücksichtigt die höhere Fließgrenze höherfester Stähle.",
+  "ausnahmen": "Die Grenzwerte 42·ε und 14·ε gelten für reinen, über die Plattenbreite gleichmäßigen Druck (Spannungsverteilung ψ = 1) ohne Querdruck- oder Schubbeuleinfluss. Bei reiner Biegung beidseitig gestützter Stege steigen die c/t-Grenzen auf 72·ε (QKL 1), 83·ε (QKL 2) und 124·ε (QKL 3); bei kombinierter Druck- und Biegebeanspruchung gelten die von α bzw. ψ abhängigen Zwischenformeln aus EN 1993-1-1 Tabelle 5.2 (bauforumstahl, CrossSections, SkyCiv). Für kreisförmige Hohlprofile (CHS) gilt stattdessen d/t <= 50·ε² (QKL 1), 70·ε² (QKL 2) bzw. 90·ε² (QKL 3). Querschnitte mit c/t knapp oberhalb der Klasse-3-Grenze dürfen nach EN 1993-1-1 Kap. 5.5.2 (9) wie Klasse 3 behandelt werden, sofern das c/t-Verhältnis den mit dem Spannungsfaktor erhöhten Grenzwert nicht überschreitet (InfoGraph); bei einem Querschnitt mit Flanschen der Klasse 1 oder 2 und Steg der Klasse 3 ist nach EN 1993-1-1 eine Einstufung als effektiver Klasse-2-Querschnitt mit reduziertem Steg möglich (CrossSections).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "baustahl_en1993_1_1_streckgrenze_zugfestigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    }
+  ]
+}

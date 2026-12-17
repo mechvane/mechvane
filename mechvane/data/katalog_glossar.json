@@ -1931,11 +1931,6 @@
 "federstahl",
 "federdraht"
 ],
-"gland": [
-"einbauraum",
-"o-ring-nut",
-"nut"
-],
 "groove depth": [
 "nuttiefe",
 "nutmaß"
@@ -2032,8 +2027,8 @@
 "dichtung"
 ],
 "ip rating": [
-"wasserdicht",
-"dichtung"
+"schutzart",
+"ip-schutzart"
 ],
 "sealed enclosure": [
 "druck- und wasserdichten",
@@ -3447,6 +3442,300 @@
 "soft jaws": [
 "spannbacken",
 "sonderspannbacken"
+],
+"o-ring gland": [
+"einbauraum",
+"o-ring-nut",
+"nut"
+],
+"seal gland": [
+"einbauraum",
+"o-ring-nut",
+"nut"
+],
+"cable gland": [
+"kabelverschraubung"
+],
+"tolerance": [
+"toleranz",
+"passung",
+"grenzabmaß"
+],
+"tolerances": [
+"toleranz",
+"toleranzen",
+"passung",
+"toleranzkette"
+],
+"diameter": [
+"durchmesser"
+],
+"minimum": [
+"mindest",
+"minimal",
+"kleinste"
+],
+"recommended": [
+"empfohlen",
+"richtwert",
+"nenn"
+],
+"sheet": [
+"blech",
+"blechdicke",
+"feinblech"
+],
+"slot": [
+"nut",
+"tasche",
+"schlitz"
+],
+"groove": [
+"nut",
+"einstich",
+"freistich"
+],
+"deep": [
+"tief",
+"tiefe",
+"einschraubtiefe",
+"bohrungstiefe"
+],
+"wide": [
+"breit",
+"breite"
+],
+"mill": [
+"fräsen",
+"fräser"
+],
+"hook": [
+"öse",
+"federöse",
+"hakenöse"
+],
+"hooks": [
+"öse",
+"ösen",
+"ösenformen",
+"federöse"
+],
+"loop": [
+"öse",
+"ösenformen",
+"federöse"
+],
+"loops": [
+"öse",
+"ösen",
+"ösenformen",
+"federöse"
+],
+"buckle": [
+"knicken",
+"ausknicken",
+"knickung"
+],
+"load": [
+"belastung",
+"last",
+"kraft"
+],
+"radial load": [
+"radialbelastung",
+"radiallast",
+"umfangslast"
+],
+"rotating": [
+"umlaufend",
+"rotierend",
+"drehend"
+],
+"seat": [
+"sitz",
+"lagersitz",
+"wellensitz"
+],
+"hole": [
+"bohrung",
+"loch"
+],
+"shoulder": [
+"absatz",
+"wellenabsatz",
+"schulter"
+],
+"crack": [
+"riss",
+"bruch",
+"kerbwirkung"
+],
+"factor": [
+"faktor",
+"beiwert"
+],
+"factors": [
+"faktoren",
+"beiwerte",
+"kerbfaktoren"
+],
+"vibration": [
+"schwingung",
+"dynamisch",
+"losdrehen"
+],
+"stack": [
+"toleranzkette",
+"maßkette",
+"stapel"
+],
+"gap": [
+"spalt",
+"spiel",
+"schließmaß"
+],
+"ends": [
+"enden",
+"federenden",
+"endwindungen"
+],
+"end support": [
+"federendenlagerung",
+"lagerung",
+"lagerungsbeiwert"
+],
+"end supports": [
+"federendenlagerung",
+"lagerung",
+"lagerungsbeiwert"
+],
+"support": [
+"stütze",
+"abstützung",
+"lagerung",
+"stützstruktur"
+],
+"supports": [
+"stützen",
+"abstützung",
+"lagerung",
+"stützstruktur"
+],
+"unguided": [
+"ungeführt"
+],
+"bow": [
+"ausknicken",
+"knicken",
+"durchbiegung"
+],
+"bows": [
+"ausknicken",
+"knicken",
+"durchbiegung"
+],
+"sideways": [
+"seitlich",
+"ausknicken"
+],
+"compressed": [
+"zusammengedrückt",
+"druckbelastet"
+],
+"polypropylene": [
+"pp",
+"polypropylen"
+],
+"injection molded": [
+"spritzguss",
+"kunststoffspritzguss",
+"spritzgussteil"
+],
+"injection moulded": [
+"spritzguss",
+"kunststoffspritzguss",
+"spritzgussteil"
+],
+"molded": [
+"spritzguss",
+"spritzgussteil"
+],
+"moulded": [
+"spritzguss",
+"spritzgussteil"
+],
+"pass through": [
+"durchgangsbohrung",
+"durchgangsloch"
+],
+"normal fit": [
+"mittel",
+"h13",
+"durchgangsbohrung"
+],
+"fit": [
+"passung",
+"spiel"
+],
+"metric": [
+"metrisch",
+"metrische"
+],
+"metric thread": [
+"metrisch",
+"regelgewinde",
+"iso 965"
+],
+"dimensions": [
+"abmessungen",
+"maße"
+],
+"uniform wall thickness": [
+"gleichmäßige",
+"wanddicke",
+"wandstärke"
+],
+"thickness": [
+"dicke",
+"wanddicke",
+"wandstärke",
+"blechdicke"
+],
+"inner": [
+"innen",
+"innenradius"
+],
+"outer": [
+"außen",
+"außenradius"
+],
+"box": [
+"gehäuse",
+"kasten"
+],
+"strain": [
+"dehnung",
+"randfaserdehnung"
+],
+"k-factor": [
+"k-faktor",
+"abwicklung"
+],
+"range": [
+"bereich",
+"grenzen"
+],
+"backing out": [
+"losdrehen",
+"losdrehsicherung"
+],
+"back out": [
+"losdrehen",
+"losdrehsicherung"
+],
+"external": [
+"außengewinde",
+"außen"
 ]
 },
 "de": {
@@ -4767,6 +5056,27 @@
 ],
 "mindestscherkraft": [
 "scherkraft"
+],
+"abkantung": [
+"biegekante",
+"biegelinie",
+"abkanten",
+"biegevorgang"
+],
+"toleranzangabe": [
+"allgemeintoleranz",
+"toleranzklasse",
+"iso 2768"
+],
+"verstärkungsrippe": [
+"versteifungsrippe",
+"rippe",
+"rippendicke"
+],
+"kunststoffgehäuse": [
+"kunststoff",
+"spritzguss",
+"thermoplaste"
 ]
 }
 }

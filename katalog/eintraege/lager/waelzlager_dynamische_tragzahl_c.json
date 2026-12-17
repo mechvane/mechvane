@@ -1,0 +1,89 @@
+{
+  "id": "waelzlager_dynamische_tragzahl_c",
+  "aussage": "Für rotierende, unter Drehzahl (n > 10 min⁻¹) dynamisch beanspruchte Wälzlager ist die dynamische Tragzahl C (Cr bei Radiallagern, Ca bei Axiallagern) nach DIN ISO 281 maßgebend; sie wird in Produkttabellen und für die Lebensdauerberechnung L10 = (C/P)^p in Kilonewton (kN) angegeben. Definitionsgemäß ist C jene nach Größe und Richtung konstante Belastung (bei Radiallagern rein radial, bei Axiallagern rein axial und zentrisch), bei der 90 % eines größeren Kollektivs baugleicher Wälzlager (Chromstahl, mindestens 58 HRC, unter normalen Bedingungen) eine nominelle Lebensdauer von 1 Million Umdrehungen erreicht bzw. überschreitet, bevor erste Anzeichen von Materialermüdung auftreten (10 % Ausfallwahrscheinlichkeit). Die dynamische Tragzahl ist lager- und herstellerabhängig (z. B. Rillenkugellager 6205: 14,8 kN bei SKF vs. 15,9 kN bei Schaeffler 6205-C).",
+  "werte": [
+    {
+      "name": "Überlebenswahrscheinlichkeit bei dynamischer Tragzahl C (L10)",
+      "wert": 90,
+      "einheit": "%"
+    },
+    {
+      "name": "Ausfallwahrscheinlichkeit bei dynamischer Tragzahl C",
+      "wert": 10,
+      "einheit": "%"
+    },
+    {
+      "name": "Nominelle Referenz-Lebensdauer bei Belastung mit C",
+      "wert": 1,
+      "einheit": "Million Umdrehungen"
+    },
+    {
+      "name": "Drehzahlgrenze für dynamische Lagerauswahl über C",
+      "wert": 10,
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Mindesthärte Chromstahl für Katalogwert C (Normion)",
+      "wert": 58,
+      "einheit": "HRC"
+    },
+    {
+      "name": "Beispiel Rillenkugellager 6205: dynamische Tragzahl C (SKF vs. Schaeffler 6205-C)",
+      "bereich": [14.8, 15.9],
+      "einheit": "kN"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "Chromstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Radiallager",
+      "Axiallager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.normion.de/waelzlager/lebensdauer-berechnen/",
+      "stelle": "Normion – Lebensdauer von Wälzlagern berechnen, Abschnitte Die Grundgleichung und Dynamische Tragzahl C",
+      "zitat": "Die dynamische Tragzahl ist die Lagerbelastung, die zu einer nominellen Lebensdauer von einer Million Umdrehungen führt. Angenommen wird eine nach Größe und Richtung konstante Belastung: bei Radiallagern radial, bei Axiallagern axial und zentrisch. C steht in den Produkttabellen der Hersteller und gilt für Lager aus Chromstahl, auf mindestens 58 HRC wärmebehandelt, unter normalen Bedingungen. Die Herstellerwerte desselben Kurzzeichens können abweichen. Für ein Rillenkugellager 6205 nennt SKF 14,8 kN, Schaeffler (6205-C) 15,9 kN.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.findling.com/wissenswertes/glossar/glossar-detailseite/c-dynamische-tragzahl",
+      "stelle": "Findling Wälzlager Glossar – dynamische Tragzahl - C",
+      "zitat": "Die dynamische Tragzahl von Wälzlagern ist in DIN ISO 281 definiert. Nach dieser Norm ist die dynamische Tragzahl C eine konstante Belastung (für Radiallager rein radial, für Axiallager rein axial), bei der 90% eines größeren Kollektives baugleicher Wälzlager mindestens 1 Millionen Umdrehungen erreicht, bevor erste Anzeichen von Materialermüdung auftreten.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Abschnitt Die nominelle Lebensdauer in Stunden L10h",
+      "zitat": "Eine wichtige Grundlage für die Berechnung von L10h bildet die lagerspezifisch dynamische Tragzahl C , die das Tragvermögen von Wälzlagern und demzufolge die dynamische Last, die ein Lager tragen kann, angibt. Die Berechnung der dynamischen Tragzahl ist ebenfalls nach DIN 281:2007 genormt und wird für Standardlager vom Wälzlagerhersteller im jeweiligen Katalog angegeben.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Abschnitt 2.1, Folie 11",
+      "zitat": "Ein Lager ist hinsichtlich der Lebensdauer (d.h. auf Basis der dynamischen Tragfähigkeit) auszuwählen, wenn es mit einer Drehzahl 𝑛𝑛 > 10 min−1 unter Belastung umläuft.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Versuche an scheinbar identischen Wälzlagern unter gleichen Bedingungen zeigen eine große Streuung bis zum ersten Ermüdungsabblättern an Wälzkörper oder Laufbahn; daher legt DIN ISO 281 mit der dynamischen Tragzahl C eine statistische Vergleichs- und Bezugsgröße für 90 % Überlebenswahrscheinlichkeit bei 1 Million Umdrehungen fest (Normion, Findling, HS Anhalt).",
+  "ausnahmen": "(1) Bei stehenden Lagern, langsamen Schwenk- und Einstellbewegungen, zeitweiligen Spitzen- bzw. Stoßbelastungen oder Drehzahlen n < 10 min⁻¹ ist die statische Tragfähigkeit (C0 nach ISO 76) maßgebend bzw. zusätzlich zu prüfen (Normion, HS Anhalt). (2) Bei sehr geringer Belastung drohen Schlupf, Anschmierungen und Käfigschäden; Normion nennt als SKF-Faustregel Mindestlasten von 0,01 C bei Kugellagern und 0,02 C bei Rollenlagern, NTN Wälzlagerwissen nennt 0,01 x C0 für Pendelrollenlager. (3) Herstellerangaben desselben Kurzzeichens können abweichen (z. B. 6205: 14,8 kN bei SKF vs. 15,9 kN bei Schaeffler 6205-C), weshalb der Katalog des gewählten Lagers maßgeblich ist (Normion, Findling). (4) In der Berechnung müssen C und P in derselben Einheit vorliegen (Normion).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    }
+  ]
+}

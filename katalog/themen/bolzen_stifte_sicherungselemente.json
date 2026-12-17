@@ -290,57 +290,82 @@
       "id": "f33",
       "frage": "Welche zulässige Lochleibungspressung p_zul (in N/mm²) gilt für glatte Stifte und Kerbstifte bei ruhender, schwellender und wechselnder Belastung je Bauteilwerkstoff?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "stiftverbindung_lochleibungspressung_glatt_kerbstift_werkstoff"
+      ]
     },
     {
       "id": "f34",
       "frage": "Ab welcher Grenzdrehzahl (Abhebedrehzahl durch Fliehkraft) hebt eine Sicherungsscheibe nach DIN 6799 bzw. ein Sicherungsring nach DIN 471 aus der Wellennut ab?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "sicherungsring_din471_din6799_abloesedrehzahl"
+      ]
     },
     {
       "id": "f35",
       "frage": "Welche Aufnahmebohrungstoleranz (z. B. H12) und welche Endenfasen gelten für geschlitzte Spannhülsen nach ISO 8752 und ISO 13337 in Abhängigkeit vom Nenndurchmesser?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "spannhuelsen_iso8752_iso13337_bohrung_h12_endenfasen"
+      ]
     },
     {
       "id": "f36",
       "frage": "Welche Mindesthärte und Einhärtetiefe (Eht / Rht) gelten für einsatz- oder induktionsgehärtete Gelenkbolzen in Abhängigkeit vom Bolzendurchmesser?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "gelenkbolzen_mindesthaerte_einhaertetiefe_durchmesser"
+      ]
     },
     {
       "id": "f37",
       "frage": "Wie wird bei einem gleichzeitig auf Biegung und Querkraftschub beanspruchten Bolzen die Vergleichsspannung gebildet, und welcher zulässige Vergleichswert gilt?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "bolzen_vergleichsspannung_biegung_querkraftschub"
+      ]
     },
     {
       "id": "f38",
       "frage": "Welche Maßverhältnisse (Augendurchmesser, Wangenbreite, Scheitelhöhe) und Festigkeitsnachweise (Zug im Nettoquerschnitt, Abscheren) gelten für den Augenstab bzw. Gabelkopf einer Bolzenverbindung?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "augenstab_gabelkopf_massverhaeltnisse_festigkeitsnachweise"
+      ]
     },
     {
       "id": "f39",
       "frage": "Welche Abmessungen (Gewindegröße, Gewindetiefe, Schutzsenkung) hat das Auszugs-Innengewinde von Zylinderstiften für Sacklöcher nach DIN EN ISO 8735 (früher DIN 7979) je Stiftdurchmesser?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso8735_zylinderstifte_innengewinde_abmessungen"
+      ]
     },
     {
       "id": "f40",
       "frage": "Welcher Sicherheitsfaktor gegenüber der statischen zweischnittigen Mindest-Abscherkraft gilt bei schwellender oder stoßartiger Querbelastung von Spann- und Kerbstiften?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "Frei zugängliche Herstellerkataloge (Reyher, Mecanindus-Vogelsang, SPIROL) und Hochschulskripte nennen für Spann- und Kerbstifte nur die statische zweischnittige Mindest-Abscherkraft und qualitative Sicherheitshinweise, aber keinen bezifferten Sicherheitsfaktor für schwellende oder stoßartige Querbelastung."
+    },
+    {
+      "id": "f41",
+      "frage": "Welche Standard-Toleranzfelder der Einsatzhärtetiefe (CHD / Eht) sind bei der Wärmebehandlung üblich, und welches Schleifaufmaß ist vor dem Einsatz- oder Induktionshärten von Bolzen und Wellen vorzusehen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "einsatzhaertetiefe_chd_eht_standard_toleranzfelder",
+        "schleifaufmass_einsatz_induktionshaerten_wellen_bolzen"
+      ]
     }
   ],
   "verdrahtet_in": [],

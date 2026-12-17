@@ -1,0 +1,183 @@
+{
+  "id": "einsatzhaertetiefe_chd_eht_standard_toleranzfelder",
+  "aussage": "Bei der Wärmebehandlung von Wellen, Bolzen und Getriebeteilen werden für die Einsatzhärtetiefe CHD (früher Eht, nach DIN ISO 15787 bzw. DIN EN ISO 18203) gestaffelte, einseitige oder als Bereich angegebene Standard-Toleranzfelder verwendet, deren zulässige Streubreite mit zunehmender Zieltiefe wächst. Im Standardprozess der H-O-T Gruppe (nach DIN ISO 15787:2010-01, teilw. interpoliert) gelten einseitige Plustoleranzfelder: CHD 0,2 -> 0,2–0,35 mm; CHD 0,4 -> 0,4–0,65 mm; CHD 0,6 -> 0,6–0,93 mm; CHD 0,8 -> 0,8–1,2 mm; CHD 1,0 -> 1,0–1,45 mm; CHD 1,2 -> 1,2–1,7 mm; CHD 1,6 -> 1,6–2,2 mm. François Studer SA (FSSA) gibt auf Basis der ISO 15787 für Serienteile zulässige Toleranzgabeln der Aufkohlungstiefe CHD (früher Eht) an: 0,03 mm bei Zieltiefe 0,05 mm; 0,05 mm bei 0,07 mm; 0,10 mm bei 0,10 mm; 0,20 mm bei 0,30 mm; 0,30 mm bei 0,50 mm; 0,40 mm bei 0,80 mm; 0,50 mm bei 1,20 mm; 0,60 mm bei 1,60 mm; 0,80 mm bei 2,00 mm; 1,00 mm bei 2,50 mm; 1,20 mm bei 3,00 mm. Zum Vergleich fallen die Toleranzgabeln beim Induktionshärten (Randschichthärtetiefe SHD, früher Rht) deutlich breiter aus (z. B. 0,4 mm bei Zieltiefe 0,4 mm; 0,8 mm bei 0,8 mm; 1,0 mm bei 1,0 mm; 1,6 mm bei 2,0 mm; 2,5 mm bei 4,0 mm). Übliche Toleranzfelder der Oberflächenhärte liegen bei ±2 HRC bzw. ±30 HV (nach vorheriger Vereinbarung eingeengt auf ±1 HRC bzw. ±20 HV).",
+  "werte": [
+    {
+      "name": "Standard-Toleranzfeld CHD 0,2 (H-O-T, DIN ISO 15787)",
+      "bereich": [0.2, 0.35],
+      "einheit": "mm"
+    },
+    {
+      "name": "Standard-Toleranzfeld CHD 0,4 (H-O-T, DIN ISO 15787)",
+      "bereich": [0.4, 0.65],
+      "einheit": "mm"
+    },
+    {
+      "name": "Standard-Toleranzfeld CHD 0,6 (H-O-T, DIN ISO 15787)",
+      "bereich": [0.6, 0.93],
+      "einheit": "mm"
+    },
+    {
+      "name": "Standard-Toleranzfeld CHD 0,8 (H-O-T, DIN ISO 15787)",
+      "bereich": [0.8, 1.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Standard-Toleranzfeld CHD 1,0 (H-O-T, DIN ISO 15787)",
+      "bereich": [1.0, 1.45],
+      "einheit": "mm"
+    },
+    {
+      "name": "Standard-Toleranzfeld CHD 1,2 (H-O-T, DIN ISO 15787)",
+      "bereich": [1.2, 1.7],
+      "einheit": "mm"
+    },
+    {
+      "name": "Standard-Toleranzfeld CHD 1,6 (H-O-T, DIN ISO 15787)",
+      "bereich": [1.6, 2.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 0,05 mm (FSSA, ISO 15787)",
+      "wert": 0.03,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 0,07 mm (FSSA, ISO 15787)",
+      "wert": 0.05,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 0,10 mm (FSSA, ISO 15787)",
+      "wert": "0,10",
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 0,30 mm (FSSA, ISO 15787)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 0,50 mm (FSSA, ISO 15787)",
+      "wert": "0,30",
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 0,80 mm (FSSA, ISO 15787)",
+      "wert": 0.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 1,20 mm (FSSA, ISO 15787)",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 1,60 mm (FSSA, ISO 15787)",
+      "wert": 0.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 2,00 mm (FSSA, ISO 15787)",
+      "wert": 0.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 2,50 mm (FSSA, ISO 15787)",
+      "wert": 1.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel CHD bei Zieltiefe 3,00 mm (FSSA, ISO 15787)",
+      "wert": 1.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel-Bereich CHD für Zieltiefen 0,05 bis 3,00 mm (FSSA, ISO 15787)",
+      "bereich": [0.03, 1.2],
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel Induktionshärten SHD bei Zieltiefe 1,0 mm (FSSA)",
+      "wert": 1.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzgabel Induktionshärten SHD bei Zieltiefe 2,0 mm (FSSA)",
+      "wert": 1.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Übliche Oberflächenhärte-Toleranz Rockwell (FSSA)",
+      "bereich": [-2, 2],
+      "einheit": "HRC"
+    },
+    {
+      "name": "Übliche Oberflächenhärte-Toleranz Vickers (FSSA)",
+      "bereich": [-30, 30],
+      "einheit": "HV"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Einsatzstahl",
+      "16MnCr5",
+      "1.7131",
+      "Stahl"
+    ],
+    "verfahren": [
+      "Einsatzhärten",
+      "Induktionshärten",
+      "Wärmebehandlung"
+    ],
+    "feature": [
+      "Bolzen",
+      "Welle",
+      "Einsatzhärtetiefe",
+      "Randschichthärtetiefe"
+    ],
+    "groesse": [
+      "CHD 0,05..3,00 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.hot-online.de/fileadmin/PDF/merkblaetter/20240612_Merkblatt_Einsatzhaerten.pdf",
+      "stelle": "H-O-T Merkblatt Angaben des Auftraggebers zum Einsatzhärten (Juni 2024), Tabelle Erreichbare Einsatztiefentoleranzen nach DIN ISO 15787:2010-01, PDF-Seite 1–2",
+      "zitat": "In der folgenden Tabelle können die erreichbaren Einsatztiefen unserer Standardprozesse entnommen werden. Bitte geben Sie auf der Bestellung den CHD-Wert des Standardprozesses an.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://fssa.ch/de/choix-tolerances/",
+      "stelle": "François Studer SA – Leitfaden Wahl der Toleranzen, Abschnitte Übliche Härtetoleranzen und Toleranzen für die Tiefe (basierend auf ISO 15787)",
+      "zitat": "Diese Tiefentoleranzen werden in der Industrie üblicherweise bei Serienteilen angewendet. Bei kleinen, gelegentlichen Chargen ist die Genauigkeit geringer, da es weniger Erfahrung mit jedem einzelnen Fall gibt. Bei der Induktion ist dies besonders heikel, da nichts standardisiert ist.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.hmwelser.com/2026/10/einsatzhaerten-oder-carbonitrieren-einsatzhaertetiefe-richtig-festlegen/",
+      "stelle": "Härterei Michael Welser GmbH – Einsatzhärten oder Carbonitrieren: Einsatzhärtetiefe richtig festlegen",
+      "zitat": "Sie ist die wichtigste Angabe beim Einsatzhärten und gehört als Bereich mit Unter- und Obergrenze in die Zeichnung, nicht als einzelner Wert.",
+      "abgerufen": "2026-12-16"
+    }
+  ],
+  "begruendung": "Aufkohlen ist ein diffusionsgesteuerter Ofenprozess, dessen Ergebnis neben Ofenführung und Chargierung von der Bauteilgeometrie sowie Schwankungen innerhalb der Werkstoff-Legierungstoleranzen abhängt (H-O-T). Entsprechend ist eine realistische, mit der Zieltiefe wachsende Toleranzspanne erforderlich, um eine stabile Prozessfähigkeit (Cp/Cpk) zu erreichen (HMW) und überzogene Anforderungen auszuschließen, die enger sind als die Streuung von Prüfgerät, Stahl und Ofen (FSSA). Die Angabe als Bereich mit Unter- und Obergrenze samt Grenzhärte vermeidet Rückfragen und Ausschuss (HMW).",
+  "ausnahmen": "Abweichungen und Einschränkungen nach Quellenlage: (1) Die dargestellten H-O-T-Standardbereiche sind einseitige Plustoleranzen bezogen auf Probenmaterial 1.7131 (angelassen bei 180 °C), während FSSA die gesamte Toleranzgabel für eingespielte Serienteile angibt (bei Einzel- oder Kleinchargen fällt die Genauigkeit geringer aus, und beim Induktionshärten existiert laut FSSA keine Standardisierung). (2) Engere CHD-Toleranzen erfordern nach H-O-T Sonderprozesse nach vorheriger Absprache; eingeengte Härtetoleranzen (±1 HRC bzw. ±20 HV) erfordern nach FSSA entweder Losmittelwert-Betrachtung oder 100-%-Kontrolle mit erhöhten Kosten und Fristen. (3) Da die Tiefenprüfung zerstörend am Schliff erfolgt, wird ein Tiefenzertifikat von FSSA nur auf ausdrückliche Bestellung erstellt. (4) Bei einigen hochlegierten Einsatzstählen (z. B. 1.5752, 1.5920, 1.6587) ist nach dem Einsatzhärten ein Tiefkühlen zur Begrenzung des Restaustenitgehalts nötig (H-O-T).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gelenkbolzen_mindesthaerte_einhaertetiefe_durchmesser"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din743_2_kv_eht_nht_oberflaechenhaerte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "16mncr5_einsatzgehaertet"
+    }
+  ]
+}

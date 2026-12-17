@@ -47,9 +47,144 @@ def apply_dir(m, d):
 
 def blend_parts(name: str) -> list[str] | None:
     """The faces a blend face (fillet or chamfer) joins, from its name, or None when it is no blend face.
-    SolidCraft up to 0.30 wrote "F4:blend:F1:+x|F1:+z", since 0.40 it is "F4:blend(F1:+x|F1:+z)"."""
-    m = re.search(r":blend\((.*)\)$", name or "") or re.search(r":blend:(.*)$", name or "")
+    SolidCraft up to 0.30 wrote "F4:blend:F1:+x|F1:+z", since 0.40 it is "F4:blend(F1:+x|F1:+z)"
+    (optionally wrapped as "F4:inner(F3:blend(...))" or suffixed with copy markers like "@F5.1")."""
+    s = name or ""
+    idx = s.find(":blend(")
+    if idx != -1:
+        start = idx + len(":blend(")
+        depth = 1
+        parts = []
+        cur_start = start
+        for i in range(start, len(s)):
+            ch = s[i]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    parts.append(s[cur_start:i])
+                    return parts
+            elif ch == "|" and depth == 1:
+                parts.append(s[cur_start:i])
+                cur_start = i + 1
+    m = re.search(r":blend:([^@]*)", s)
     return m.group(1).split("|") if m else None
+
+
+def _feature_id_from_name(name: str) -> int | None:
+    """Extract the numeric feature ID from a SolidCraft face name like 'F4:face:18' or None."""
+    parts = (name or "").split(":")
+    if parts[0].startswith("F") and parts[0][1:].isdigit():
+        return int(parts[0][1:])
+    return None
+
+
+def _is_pattern_or_mirror(feat_info: dict) -> bool:
+    """Whether a timeline entry is a pattern or mirror feature that can replicate earlier features."""
+    ftype = feat_info.get("type") or ""
+    return ftype == "MirrorFeature" or ftype.endswith("PatternFeature")
+
+
+def _pattern_blend_sources(feat_id: int, timeline_map: dict, session=None) -> list[tuple[int, dict]]:
+    """Transitive FilletFeature / ChamferFeature sources replicated by a pattern or mirror feature.
+    Lazily inspects pattern/mirror feature definitions when not yet populated in timeline_map."""
+    by_name = None
+    blend_sources = []
+    visited = set()
+    stack = [feat_id]
+    while stack:
+        cid = stack.pop()
+        if cid in visited:
+            continue
+        visited.add(cid)
+        info = timeline_map.get(cid)
+        if not isinstance(info, dict) or not _is_pattern_or_mirror(info):
+            continue
+        defn = info.get("definition")
+        if not defn and session is not None:
+            try:
+                insp = session.cmd("timeline.inspect", {"feature": cid})
+                if isinstance(insp, dict) and insp.get("definition"):
+                    defn = insp["definition"]
+                    info["definition"] = defn
+            except Exception:
+                pass
+        for ref in (defn or {}).get("features") or []:
+            src_id = None
+            if isinstance(ref, int) and ref in timeline_map:
+                src_id = ref
+            elif isinstance(ref, str):
+                if ref.isdigit() and int(ref) in timeline_map:
+                    src_id = int(ref)
+                else:
+                    if by_name is None:
+                        by_name = {f.get("name"): fid for fid, f in timeline_map.items()
+                                   if isinstance(f, dict) and f.get("name")}
+                    src_id = by_name.get(ref)
+            if src_id is None:
+                continue
+            sinfo = timeline_map.get(src_id)
+            if not isinstance(sinfo, dict):
+                continue
+            if _is_pattern_or_mirror(sinfo):
+                stack.append(src_id)
+            elif sinfo.get("type") == "FilletFeature":  # chamfers make planar faces, never a cylinder
+                blend_sources.append((src_id, sinfo))
+    return blend_sources
+
+
+def _is_copied_blend_group(grp: list[dict], feat_id: int | None, groups: list[list[dict]],
+                           timeline_map: dict, session=None) -> bool:
+    """True when a cylindrical face group is a patterned or mirrored copy of a FilletFeature / ChamferFeature
+    whose persistent ':blend(...)' name was lost by SolidCraft (falling back to 'F<pattern_id>:face:<n>').
+    Requires an open cylindrical arc (edge fillets never close to 360°) and a matching radius of a replicated
+    FilletFeature, known from its original faces or its definition (#229)."""
+    if feat_id is None:
+        return False
+    feat_info = timeline_map.get(feat_id, {})
+    if not _is_pattern_or_mirror(feat_info):
+        return False
+    if any(":bore:" in f.get("name", "") or ":cut:" in f.get("name", "")
+           or "hole" in f.get("name", "").lower() for f in grp):
+        return False
+    if not cylinder_group_is_open(grp):
+        return False
+    blend_sources = _pattern_blend_sources(feat_id, timeline_map, session=session)
+    if not blend_sources:
+        return False
+
+    blend_ids = {sid for sid, _ in blend_sources}
+    fillet_radii = []
+    seen_sids = set()
+    for og in groups:
+        for f in og:
+            og_fid = _feature_id_from_name(f.get("name", ""))
+            if og_fid in blend_ids:
+                seen_sids.add(og_fid)
+                fillet_radii.append(og[0]["cylinder"]["radius"])
+                break
+    for sid, sinfo in blend_sources:
+        if sid in seen_sids:
+            continue
+        defn = sinfo.get("definition")
+        if not defn and session is not None:
+            try:
+                insp = session.cmd("timeline.inspect", {"feature": sid})
+                if isinstance(insp, dict) and insp.get("definition"):
+                    defn = insp["definition"]
+                    sinfo["definition"] = defn
+            except Exception:
+                pass
+        rad_expr = (defn or {}).get("radius")
+        if rad_expr is not None:
+            rv = eval_length(session, rad_expr, default=0.0)
+            if rv > 0.0:
+                fillet_radii.append(rv)
+
+    r = grp[0]["cylinder"]["radius"]
+    # no known fillet radius: do not guess, the group stays what the other rules make of it
+    return any(abs(r - fr) < 0.05 for fr in fillet_radii)
 
 
 def mat_mul(parent, child):
@@ -115,7 +250,7 @@ def eval_length(session, val, default=0.0):
             except Exception:
                 pass
         try:
-            return float(val_str)
+            return float(val_str[:-2].strip() if val_str.endswith("mm") else val_str)
         except ValueError:
             pass
     return default
@@ -391,14 +526,16 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
     for idx, grp in enumerate(groups):
         feat_id = None
         for f in grp:
-            parts = f["name"].split(":")
-            if parts[0].startswith("F") and parts[0][1:].isdigit():
-                feat_id = int(parts[0][1:])
+            feat_id = _feature_id_from_name(f.get("name", ""))
+            if feat_id is not None:
                 break
         feat_info = timeline_map.get(feat_id, {})
 
-        # Ignore edge fillets, chamfers and blend faces
-        if feat_info.get("type") in ("FilletFeature", "ChamferFeature") or any(blend_parts(f["name"]) is not None for f in grp):
+        # Ignore edge fillets, chamfers, blend faces, and pattern/mirror copies of blends
+        # whose ':blend(...)' name was dropped by SolidCraft (#229)
+        if (feat_info.get("type") in ("FilletFeature", "ChamferFeature")
+                or any(blend_parts(f["name"]) is not None for f in grp)
+                or _is_copied_blend_group(grp, feat_id, groups, timeline_map, session=session)):
             is_hole[idx] = False
             continue
 

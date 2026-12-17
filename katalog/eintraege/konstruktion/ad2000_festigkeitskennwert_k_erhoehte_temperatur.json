@@ -1,0 +1,187 @@
+{
+  "id": "ad2000_festigkeitskennwert_k_erhoehte_temperatur",
+  "aussage": "Im Druckbehälterbau nach AD 2000 wird für die Bauteilberechnungstemperatur der temperaturabhängige Festigkeitskennwert K_ϑ (in N/mm²) aus den Werkstoffnormen bzw. AD 2000-Merkblättern der Reihe W angesetzt (Gültigkeit nach schweizer-fn.de: Raumtemperatur-Kennwerte K_20 bis 50 °C, 100-°C-Werte bis 120 °C, Zwischenwerte linear interpolieren ohne Aufrunden). Für ferritische Druckbehälterstähle (AD W-1 / EN 10028-2) ist die 0,2-%-Dehngrenze Rp0,2 maßgebend: für P265GH (1.0425, <= 16 mm) nennt Lauterbach nach EN 10028-2:1992 von 50 bis 400 °C die Werte 234 / 215 (100 °C) / 205 (150 °C, als K = 205 N/mm² im AD-W1-Beispiel) / 195 (200 °C) / 175 (250 °C) / 155 (300 °C) / 140 (350 °C) / 130 N/mm² (400 °C), während Basedo Steel nach aktuellerer DIN EN 10028-2 für P265GH (<= 16 mm) 256 / 241 / 223 / 205 / 188 / 173 / 160 / 150 N/mm² ausweist; für P235GH (1.0345, <= 16 mm) liegen Rp0,2 bei 227 (50 °C) bis 133 N/mm² (400 °C) und für P355GH (1.0473, <= 16 mm) bei 343 (50 °C) bis 202 N/mm² (400 °C, Basedo Steel; Omega Steel nennt abweichend 300 / 250 / 206 / 176 N/mm² bei 100 / 200 / 300 / 400 °C). Für austenitische Stähle (AD W-2 / EN 10028-7) wird im Regelwerk üblicherweise die 1-%-Dehngrenze Rp1,0 angesetzt: für 1.4571 (warmgewalztes Blech, Lauterbach AD W-2) betragen K = 206 N/mm² bei 150 °C und K = 196 N/mm² bei 200 °C (Rp1,0 von 218 N/mm² bei 100 °C bis 157 N/mm² bei 550 °C), für 1.4301 (DLR-Thesis) Rp1,0 = 230 / 211 / 191 / 172 / 157 N/mm² (20 / 50 / 100 / 150 / 200 °C; konservativ Rp0,2 = 195 / 177 / 157 / 142 / 127 N/mm²). Im Zeitstandbereich gilt nach AD-S6 die mittlere Zeitstandfestigkeit bei standardmäßig 100 000 h Auslegungslebensdauer (Sicherheitsbeiwert SFcr = 1,5 für Walz-/Schmiedestähle, 2,0 für Stahlguss).",
+  "werte": [
+    {
+      "name": "Gültigkeitsgrenze Raumtemperatur-Kennwert K_20 nach AD 2000",
+      "wert": 50,
+      "einheit": "°C"
+    },
+    {
+      "name": "Gültigkeitsgrenze 100-°C-Kennwert nach AD 2000",
+      "wert": 120,
+      "einheit": "°C"
+    },
+    {
+      "name": "P265GH (1.0425, <= 16 mm): Rp0,2 bei 100 °C (EN 10028-2:1992 vs. neu)",
+      "bereich": [215, 241],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "P265GH (1.0425, <= 16 mm): Rp0,2 bei 200 °C (EN 10028-2:1992 vs. neu)",
+      "bereich": [195, 205],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "P265GH (1.0425, <= 16 mm): Rp0,2 bei 300 °C (EN 10028-2:1992 vs. neu)",
+      "bereich": [155, 173],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "P265GH (1.0425, <= 16 mm): Rp0,2 bei 400 °C (EN 10028-2:1992 vs. neu)",
+      "bereich": [130, 150],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "P235GH (1.0345, <= 16 mm): Rp0,2 von 100 bis 400 °C",
+      "bereich": [133, 214],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "P355GH (1.0473, <= 16 mm): Rp0,2 bei 100 °C (Omega vs. Basedo Steel)",
+      "bereich": [300, 323],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "P355GH (1.0473, <= 16 mm): Rp0,2 bei 200 °C (Omega vs. Basedo Steel)",
+      "bereich": [250, 275],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "P355GH (1.0473, <= 16 mm): Rp0,2 bei 300 °C (Omega vs. Basedo Steel)",
+      "bereich": [206, 232],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "P355GH (1.0473, <= 16 mm): Rp0,2 bei 400 °C (Omega vs. Basedo Steel)",
+      "bereich": [176, 202],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "1.4571 (AD W-2 / EN 10028-7): K = Rp1,0 bei 150 °C",
+      "wert": 206,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "1.4571 (AD W-2 / EN 10028-7): K = Rp1,0 bei 200 °C",
+      "wert": 196,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "1.4571 (EN 10028-7): Rp1,0 von 100 bis 550 °C",
+      "bereich": [157, 218],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "1.4301 (DLR / EN 10028-7): Rp1,0 bei 100 / 150 / 200 °C",
+      "bereich": [157, 191],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "1.4301 (DLR): Rp0,2 bei 100 / 150 / 200 °C (konservativ)",
+      "bereich": [127, 157],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Standard-Auslegungslebensdauer im Zeitstandbereich nach AD 2000",
+      "wert": 100000,
+      "einheit": "h"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Druckbehälterstahl",
+      "P235GH",
+      "P265GH",
+      "P355GH",
+      "1.4301",
+      "1.4571"
+    ],
+    "verfahren": [
+      "Druckbehälterbau",
+      "Schweißkonstruktion"
+    ],
+    "feature": [
+      "Druckbehälter",
+      "Behältermantel",
+      "Boden",
+      "Stutzen"
+    ],
+    "groesse": [
+      "t <= 16 mm",
+      "50-550 °C"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/helpdat/rohr/help_ad2000.php",
+      "stelle": "AD 2000 Info – Abschnitt W - Werkstoffkennwerte (Gültigkeit der Werkstoffkennwerte K)",
+      "zitat": "Die für Raumtemperatur angegebenen Werkstoffkennwerte gelten bis 50°C. Die für 100°C angegebenen Werkstoffkennwerte gelten bis 120°C. Für andere Temperaturen sind die Festigkeitswerte zu interpolieren. z. B. für 80°C zwischen 20°C und 100°C oder für 180°C zwischen 100°C und 200°C. Aufrunden ist nicht zulässig.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://lv-soft.net/wp-content/uploads/2019/01/fest_bsp_doku.pdf",
+      "stelle": "Lauterbach Verfahrenstechnik – Beispielausdruck Festigkeitsberechnung AD 2000 B3/B9, S. 2 und 16–18 (P265GH nach AD W-1 / EN 10028-2:1992 und 1.4571 nach AD W-2 / EN 10028-7)",
+      "zitat": "Regelwerk: AD W-1 Liefernorm: EN 10028-2:1992Erzeugnis: Blech / Plate Werkstoffnummer: 1.0425 Kurzname: P265GH [...] Festigkeitskennwert [N/mm²]: 265,00 205,00",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://lv-soft.net/wp-content/uploads/2019/01/fest_bsp_doku.pdf",
+      "stelle": "Lauterbach Verfahrenstechnik – Beispielausdruck Festigkeitsberechnung, S. 18 (1.4571 nach AD W-2 / EN 10028-7, Tabellen 11–15)",
+      "zitat": "Regelwerk: AD W-2 Liefernorm: EN 10028-7 Erzeugnis: warmgewalztes Blech / hot ro- lled plate Werkstoffnummer: 1.4571(P) Kurzname: X 6 CrNiMoTi 17-12-2 [...] Festigkeitskennwert [N/mm²]: 260,00 206,00",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.basedosteel.com/werkstoffe/werkstoff/Materialien/10425.html",
+      "stelle": "Basedo Steel – Werkstoff 1.0425 (P265GH), Mechanische Eigenschaften DIN EN 10028-2 (0,2% Dehngrenze Rp0,2)",
+      "zitat": "0,2% Dehngrenze (Rp0,2) Wert bei Temperatur <= 16 mm >= 256 N/mm² ~ 50 ° C <= 16 mm >= 241 N/mm² ~ 100 ° C <= 16 mm >= 223 N/mm² ~ 150 ° C <= 16 mm >= 205 N/mm² ~ 200 ° C <= 16 mm >= 188 N/mm² ~ 250 ° C <= 16 mm >= 173 N/mm² ~ 300 ° C <= 16 mm >= 160 N/mm² ~ 350 ° C <= 16 mm >= 150 N/mm² ~ 400 ° C",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.basedosteel.com/werkstoffe/werkstoff/Materialien/10345.html",
+      "stelle": "Basedo Steel – Werkstoff 1.0345 (P235GH), Mechanische Eigenschaften DIN EN 10028-2 (0,2% Dehngrenze Rp0,2)",
+      "zitat": "0,2% Dehngrenze (Rp0,2) Wert bei Temperatur <= 16 mm >= 227 N/mm² ~ 50 ° C <= 16 mm >= 214 N/mm² ~ 100 ° C <= 16 mm >= 198 N/mm² ~ 150 ° C <= 16 mm >= 182 N/mm² ~ 200 ° C <= 16 mm >= 167 N/mm² ~ 250 ° C <= 16 mm >= 153 N/mm² ~ 300 ° C <= 16 mm >= 142 N/mm² ~ 350 ° C <= 16 mm >= 133 N/mm² ~ 400 ° C",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.basedosteel.com/werkstoffe/werkstoff/Materialien/10473.html",
+      "stelle": "Basedo Steel – Werkstoff 1.0473 (P355GH), Mechanische Eigenschaften DIN EN 10028-2 (0,2% Dehngrenze Rp0,2)",
+      "zitat": "0,2% Dehngrenze (Rp0,2) Wert bei Temperatur <= 16 mm >= 343 N/mm² ~ 50 ° C <= 16 mm >= 323 N/mm² ~ 100 ° C <= 16 mm >= 299 N/mm² ~ 150 ° C <= 16 mm >= 275 N/mm² ~ 200 ° C <= 16 mm >= 252 N/mm² ~ 250 ° C <= 16 mm >= 232 N/mm² ~ 300 ° C <= 16 mm >= 214 N/mm² ~ 350 ° C <= 16 mm >= 202 N/mm² ~ 400 ° C",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://omegasteelco.com/assets/pdf/p355gh-steel-plate.pdf",
+      "stelle": "Omega Steel Co. – P355GH Boiler Plate, Strength and Elevated-Temperature Design Data",
+      "zitat": "Rp0.2 at 100 / 200 / 300 / 400 °C (≤ 16 mm) 300 / 250 / 206 / 176",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://elib.dlr.de/196717/1/Auslegung%20und%20Konstruktion%20einer%20optisch%20zug%C3%A4nglichen%20Verspr%C3%BChkammer%20mit%20Versrp%C3%BChversuchen%20-%20Jonas%20Straub%20-%20Bachelorthesis.pdf",
+      "stelle": "DLR Bachelorthesis (Jonas Straub) – Abschnitt 5.5.2/5.5.3, Tabelle 7 Festigkeitskennwerte von 1.4301, S. 43",
+      "zitat": "T 20 50 100 150 200 °C RP0,2 195 177 157 142 127 N/mm2 RP1,0 230 211 191 172 157 N/mm2 Tabelle 7: Festigkeitskennwerte von 1.4301 in Abhängigkeit von der Temperatur [20]",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.rohr2.com/files/content/probad/probad_pdf/EN_Aenderungen_09_2018.pdf",
+      "stelle": "ROHR2 / PROBAD – Änderungen PROBAD-EN 09/2018, S. 5 und S. 8 (AD 2000-S6 Zeitstandbereich)",
+      "zitat": "bei Nachweisen nach AD 2000 oder nach EN 13445 mit Auslegungslebensdauer 100.000 h und mit einem Sicherheitsbeiwert SFcr = 1.5 berechnet.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Mit steigender Bauteilberechnungstemperatur nehmen die Streck- bzw. Dehngrenzen der Druckbehälterstähle deutlich ab (belegt durch die Temperaturreihen von P235GH, P265GH, P355GH, 1.4301 und 1.4571). Im AD 2000-Regelwerk wird deshalb bei erhöhten Temperaturen der temperaturabhängige Festigkeitskennwert K_ϑ (in N/mm²) angesetzt bzw. zwischen den Tabellenstützstellen linear ohne Aufrunden interpoliert (schweizer-fn.de); im Zeitstandbereich tritt die mittlere Zeitstandfestigkeit für 100 000 h Auslegungslebensdauer nach AD-S6 an diese Stelle (ROHR2, Lauterbach).",
+  "ausnahmen": "Hinweise und Abweichungen aus den Quellen: (1) Raumtemperatur-Kennwerte K_20 gelten bis 50 °C, 100-°C-Werte bis 120 °C; Zwischenwerte sind linear zu interpolieren, Aufrunden ist nicht zulässig (schweizer-fn.de). (2) Bei austenitischen Stählen wird in der Norm üblicherweise mit Rp1,0 gerechnet (Lauterbach AD W-2 für 1.4571, DLR für 1.4301); für höhere Sicherheitsreserven kann konservativ Rp0,2 verwendet werden (DLR). (3) Abweichungen zwischen den Quellen je Normausgabe: Für P265GH (<= 16 mm) nennt Lauterbach nach EN 10028-2:1992 für 100 / 200 / 300 / 400 °C die Rp0,2-Werte 215 / 195 / 155 / 130 N/mm², während Basedo Steel nach aktueller DIN EN 10028-2 die höheren Werte 241 / 205 / 173 / 150 N/mm² ausweist; für P355GH (<= 16 mm) nennt Basedo Steel 323 / 275 / 232 / 202 N/mm², Omega Steel dagegen 300 / 250 / 206 / 176 N/mm². (4) Bei größeren Wanddicken (> 16 mm) sinken die Kennwerte weiter (z. B. Basedo Steel). (5) Für Werkstoffgruppen außerhalb der hier belegten Stähle sowie die vollständigen amtlichen AD-2000-W-Tabellen liegen im frei zugänglichen Bereich keine weiteren Kennwertreihen vor.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "1_4301"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "1_4571"
+    }
+  ]
+}

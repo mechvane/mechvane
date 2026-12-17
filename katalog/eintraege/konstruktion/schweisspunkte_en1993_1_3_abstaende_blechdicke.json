@@ -1,0 +1,169 @@
+{
+  "id": "schweisspunkte_en1993_1_3_abstaende_blechdicke",
+  "aussage": "Im Stahlleichtbau mit kaltgeformten dünnwandigen Bauteilen und Blechen nach DIN EN 1993-1-3 (Eurocode 3 Teil 1-3, Abschnitt 8.4) sind Schweißpunkte (Widerstands- oder Schmelzpunktschweißungen) für Blechdicken des Grundmaterials bis 4,0 mm zulässig, sofern das dünnere angeschlossene Blech eine Dicke t <= 3,0 mm nicht überschreitet (Andrometa STO nach EN 1993-1-3). Der maßgebende Schweißpunktdurchmesser d_s in mm hängt direkt von der Dicke t des dünneren Blechs ab: beim Widerstandspunktschweißen d_s = 5 · √t (z. B. 5,0 mm bei t = 1,0 mm; 6,1 mm bei t = 1,5 mm; 7,1 mm bei t = 2,0 mm; 8,7 mm bei t = 3,0 mm nach Spawacz/TWI) und beim Schmelzpunktschweißen d_s = 0,5 · t + 5 mm (Andrometa STO). Über d_s (und damit über die Blechdicke t) legt EN 1993-1-3 den geometrischen Geltungsbereich der Abstände in mm fest (Andrometa STO nach EN 1993-1-3): Endabstand in Kraftrichtung 2 · d_s <= e_1 <= 6 · d_s (bei t = 1,0 mm: 10 bis 30 mm; bei t = 3,0 mm: ca. 17,3 bis 52,0 mm), Randabstand quer zur Kraftrichtung e_2 <= 4 · d_s (bei t = 1,0 mm: <= 20 mm; bei t = 3,0 mm: <= ca. 34,6 mm), Punktabstand in Kraftrichtung 3 · d_s <= p_1 <= 8 · d_s (bei t = 1,0 mm: 15 bis 40 mm; bei t = 3,0 mm: ca. 26,0 bis 69,3 mm) und Reihenabstand quer zur Kraftrichtung 3 · d_s <= p_2 <= 6 · d_s (bei t = 1,0 mm: 15 bis 30 mm; bei t = 3,0 mm: ca. 26,0 bis 52,0 mm). Fertigungs- und DVS-Richtwerte ergänzen die Mindestabstände zur Vermeidung von elektrischem Nebenschluss und Randauswurf: SILA nennt für niedriglegiertes Stahlblech Mindestpunktabstände A_min = 13,0 mm (s = 0,75 mm), 17,0 mm (1,0 mm), 27,0 mm (1,5 mm), 35,0 mm (2,0 mm), 41,0 mm (2,5 mm) und 45,0 mm (3,0 mm) sowie Mindestüberlappungen L_min = 12,0; 13,0; 16,0; 17,0; 19,0 und 22,0 mm (bei verzinkten Blechen A_min = 15,0 bis 50,0 mm); Harms & Wende nennt als Faustformel gegen Nebenschluss > 10 · Gesamtblechdicke sowie einen Mindestrandabstand >= 1 · Punktdurchmesser; DVS Merkblatt 2902-2 (zitiert im TIB-Forschungsbericht) gibt als Mindestrandabstand v = 1,25 · d_Linse an (4,2 mm bei t = 0,7 mm; 6,1 mm bei t = 1,5 mm).",
+  "werte": [
+    {
+      "name": "Maximale Dicke des dünneren angeschlossenen Blechs t für Schweißpunkte nach EN 1993-1-3 (Andrometa STO)",
+      "wert": 3.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Grundmaterialdicke für Schweißpunkte nach EN 1993-1-3 (Andrometa STO)",
+      "wert": 4.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Schweißpunktdurchmesser d_s beim Widerstandspunktschweißen nach EN 1993-1-3",
+      "wert": "d_s = 5 · √t",
+      "einheit": "mm"
+    },
+    {
+      "name": "Schweißpunktdurchmesser d_s beim Schmelzpunktschweißen nach EN 1993-1-3",
+      "wert": "d_s = 0,5 · t + 5",
+      "einheit": "mm"
+    },
+    {
+      "name": "Zulässiger Endabstand in Kraftrichtung e_1 nach EN 1993-1-3",
+      "wert": "2 · d_s <= e_1 <= 6 · d_s",
+      "einheit": "mm"
+    },
+    {
+      "name": "Zulässiger Randabstand quer zur Kraftrichtung e_2 nach EN 1993-1-3 (Obergrenze)",
+      "wert": "e_2 <= 4 · d_s",
+      "einheit": "mm"
+    },
+    {
+      "name": "Zulässiger Punktabstand in Kraftrichtung p_1 nach EN 1993-1-3",
+      "wert": "3 · d_s <= p_1 <= 8 · d_s",
+      "einheit": "mm"
+    },
+    {
+      "name": "Zulässiger Reihenabstand quer zur Kraftrichtung p_2 nach EN 1993-1-3",
+      "wert": "3 · d_s <= p_2 <= 6 · d_s",
+      "einheit": "mm"
+    },
+    {
+      "name": "Ziel-Linsendurchmesser 5·√t für t = 1,0 / 1,5 / 2,0 / 3,0 mm (Spawacz / TWI)",
+      "bereich": [5.0, 8.7],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestpunktabstand A_min (Nebenschlussvermeidung) niedriglegiertes Stahlblech s = 0,75 bis 3,0 mm (SILA)",
+      "bereich": [13.0, 45.0],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestpunktabstand A_min niedriglegiertes Stahlblech bei s = 1,0 mm (SILA)",
+      "wert": 17.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestpunktabstand A_min niedriglegiertes Stahlblech bei s = 1,5 mm (SILA)",
+      "wert": 27.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestpunktabstand A_min niedriglegiertes Stahlblech bei s = 2,0 mm (SILA)",
+      "wert": 35.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestpunktabstand A_min niedriglegiertes Stahlblech bei s = 2,5 mm (SILA)",
+      "wert": 41.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Blechüberlappung L_min niedriglegiertes Stahlblech s = 0,75 bis 3,0 mm (SILA)",
+      "bereich": [12.0, 22.0],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestpunktabstand A_min verzinktes / nichtrostendes Stahlblech s = 0,75 bis 3,0 mm (SILA)",
+      "bereich": [15.0, 50.0],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestrandabstand v = 1,25 · d_Linse bei t = 0,7 mm bzw. t = 1,5 mm (DVS 2902-2 laut TIB)",
+      "bereich": [4.2, 6.1],
+      "einheit": "mm"
+    },
+    {
+      "name": "Faustformel Mindestpunktabstand gegen Nebenschluss (Faktor auf Gesamtblechdicke, Harms & Wende)",
+      "wert": 10,
+      "einheit": "× Gesamtblechdicke"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Kaltgeformter Stahl",
+      "Stahlblech niedriglegiert",
+      "Verzinktes Stahlblech",
+      "Nichtrostender Stahl"
+    ],
+    "verfahren": [
+      "Widerstandspunktschweißen",
+      "Schmelzpunktschweißen",
+      "Stahlbau",
+      "Stahlleichtbau"
+    ],
+    "feature": [
+      "Schweißpunkt",
+      "Punktschweißverbindung",
+      "Überlappstoß",
+      "Randabstand",
+      "Punktabstand"
+    ],
+    "groesse": [
+      "t <= 3,0 mm",
+      "t1 <= 4,0 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://andrometa.ru/assets/files/biblioteka/normativy/sto_82866678_2_06_2016.pdf",
+      "stelle": "Andrometa STO 82866678-2-06-2016 (mit Bezug auf Eurocode 3 EN 1993-1-3), Abschnitt 10.3, S. 68–69 (Blechdickengrenzen, d_s, e_1, e_2, p_1, p_2)",
+      "zitat": "Расположение точек сварки в соединении приведены на рисунке 10.2, где 2ds ≤ e1 ≤6ds; 3ds≤ p1≤ 8ds; e2 ≤ 4ds; 3ds≤ p2≤ 6ds.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.sila.at/wp-content/uploads/2014/07/widerstandskatalog.pdf",
+      "stelle": "SILA Schweißmaschinen – Widerstandskatalog, Tabellen Elektrischer Nebenschluss (s = 0,75..3,0 mm, A min, L min)",
+      "zitat": "Die in der Tabelle angeführten Mindestpunktabstände sowie Blechüberlappungen sollten nicht unterschritten werden",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://harms-wende.de/lexikon/nebenschluss-und-abstand-von-schweisspunkten/",
+      "stelle": "Harms & Wende Lexikon – Nebenschluss und Abstand von Schweißpunkten",
+      "zitat": "Als Faustformel für einen Punktabstand nahezu ohne Nebenschlusswirkung kann bei geringen Qualitätsanforderungen zugrunde gelegt werden, Punktabstand soll größer als 10 * Gesamtblechdicke sein.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://edocs.tib.eu/files/e01fn16/866680136.pdf",
+      "stelle": "TIB Hannover Abschlussbericht – Einseitiges Widerstandspunktschweißen, Kap. zu Randabstand nach DVS Merkblatt 2902-2",
+      "zitat": "Diverse OEM Werksnormen und das DVS Merkblatt 2902-2 besagen, dass der (RP) Mindestrandabstand bei ca. v= 1,25 * dLinse liegen sollte, s. Abbildung 71.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://spawacz.waw.pl/en/welding-processes/resistance-spot-welding/",
+      "stelle": "Spawacz – Resistance spot welding: Nugget diameter 5√t rule (t = 1,0; 1,5; 2,0; 3,0 mm)",
+      "zitat": "TWI gives the target weld diameter as typically 5√t, with t the sheet thickness in mm. Its minimum acceptable size is 70 to 80 % of that target, depending on the application standard.",
+      "abgerufen": "2026-12-16"
+    }
+  ],
+  "begruendung": "Die Abstands- und Randabstandsgrenzen nach EN 1993-1-3 skalieren mit dem Schweißpunktdurchmesser d_s (und damit über d_s = 5·√t bzw. 0,5·t + 5 mm mit der Blechdicke t), weil sowohl zu geringe als auch zu große Abstände die Tragfähigkeit mindern: Ein zu kleiner Endabstand e_1 oder Randabstand begünstigt Endausriss und Randauswurf beim Schweißen, ein zu kleiner Punktabstand p_1 führt beim Widerstandspunktschweißen zum elektrischen Nebenschluss über bereits gesetzte Punkte und damit zu untermaßigen Schweißlinsen (SILA, Harms & Wende, Spawacz), während zu große Abstände p_1, p_2 oder e_2 das lokale Plattenbeulen zwischen den Punkten und eine ungleichmäßige Lastverteilung begünstigen.",
+  "ausnahmen": "Abgrenzungen und Unterschiede zwischen Bemessungsnorm und Schweißpraxis: (1) EN 1993-1-3 regelt nur auf Abscheren beanspruchte Schweißpunkte bis t <= 3,0 mm (dünneres Blech) bzw. 4,0 mm Gesamtdicke (Andrometa STO); nach Spawacz und Pfetten gelten die Mindest-Schweißlinsendurchmesser bzw. fertigungstechnischen Tabellen bei ungleichen Blechdicken für das dünnere Blech (SILA begrenzt das Dickenverhältnis auf max. 1:3). (2) Während die Obergrenze e_2 <= 4 · d_s in EN 1993-1-3 die Breite am Rand begrenzt, erfordert die schweißtechnische Praxis einen Mindestrandabstand von >= 1 · Punktdurchmesser (Harms & Wende) bzw. v = 1,25 · d_Linse nach DVS Merkblatt 2902-2 (TIB), was z. B. bei t = 1,5 mm und d_Linse >= 4 · √t bereits 6,1 mm verlangt. (3) Bei verzinktem oder hochlegiertem nichtrostendem Stahlblech nennt SILA größere Mindestpunktabstände A_min (15 bis 50 mm bzw. 16 bis 50 mm für s = 0,75 bis 3,0 mm) als bei blankem niedriglegiertem Stahlblech (13 bis 45 mm). (4) Bei dynamischer einschnittiger Belastung nennt Harms & Wende >= 4 · Punktdurchmesser (mehrreihig ca. 5 · Punktdurchmesser) für maximale Scherfestigkeit.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "baustahl_en1993_1_1_streckgrenze_zugfestigkeit"
+    }
+  ]
+}

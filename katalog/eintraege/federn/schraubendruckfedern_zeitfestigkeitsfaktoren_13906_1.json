@@ -1,0 +1,149 @@
+{
+  "id": "schraubendruckfedern_zeitfestigkeitsfaktoren_13906_1",
+  "aussage": "Bei dynamisch beanspruchten Schraubendruckfedern beschreibt der Zeitfestigkeitsfaktor (bei HEXAGON als E6_E7 = τ_hz(N = 10^6) / τ_hz(N = 10^7) bezeichnet) das Verhältnis der zulässigen Hubspannung im Zeitfestigkeitsbereich zur Dauerhubfestigkeit. Für kaltgeformte Schraubendruckfedern nach DIN EN 13906-1 (Dauerfestigkeitsgrenze N >= 10^7 Lastspiele; Zeitfestigkeitsschaubilder für N = 10^6 bei kugelgestrahltem DH/SH- sowie TD/FD- bzw. TDC/FDC-Draht) beträgt dieser Faktor pauschal 1,25: Die zulässige Hubspannung bei 1 Million Lastspielen liegt damit um ca. 25 % über der Dauerhubfestigkeit (HEXAGON Infobrief 196). Neuere Berechnungsrichtlinien und die im IGF-Vorhaben 19693 BR / VDFI L-001 (TU Ilmenau / VDFI) erarbeiteten Goodman-Diagramme zeigen für kaltgeformte Federn bei N = 10^6 jedoch deutlich geringere Zeitfestigkeitsfaktoren von 1,1 bis 1,15 (10 bis 15 % über der Dauerhubfestigkeit bei N = 10^7): konkret E6_E7 = 1,15 für nichtrostende Stähle 1.4310 und 1.4568 sowie E6_E7 = 1,1 für DH, VDSiCr, VDSiCrV und ultrahochvergütete Drähte wie Oteva 70, 74, 75, 76, 90, 91, 96, 100, 101 und Garba 177 (HEXAGON Infobrief 195 und 196). Die FKM-Richtlinie Federn (1. Aufl. 2020, nur für kaltgeformte Federn mit d = 1,0 bis 12,0 mm; ihf / umformtechnik.net) ersetzt pauschale Stufenfaktoren durch eine bilineare Wöhlerlinie mit Knickpunkt (N_D, τ_D) sowie Neigungsexponenten k_1τ vor und k_2τ hinter dem Knickpunkt für beliebige Lastspielzahlen N_i. Für warmgeformte Schraubendruckfedern aus warmgewalzten Stählen nach EN 10089 (geschliffene oder geschälte, kugelgestrahlte Oberfläche) liegt die Dauerfestigkeitsgrenze nach DIN EN 13906-1 bereits bei N >= 2 · 10^6 Lastspielen, und das einzige zugehörige Goodman-Diagramm enthält nur zwei Kurven für 2 · 10^6 und 10^5 Lastspiele (HEXAGON Infobrief 160 und 174; eAssistant Kap. 22.3.6). HEXAGON Infobrief 196 nennt für die Zeitfestigkeitsschaubilder in EN 13906-1 einschließlich der warmgeformten EN-10089-Federn pauschal den Faktor 1,25 (ca. 25 % über Dauerhubfestigkeit), ordnet sie dort im Fließtext aber abweichend zu Infobrief 160 unter „1 Million Lastspiele“ ein.",
+  "werte": [
+    {
+      "name": "Zeitfestigkeitsfaktor E6_E7 = tau_hz(10^6)/tau_hz(10^7) nach DIN EN 13906-1 (pauschal)",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Hubspannungs-Überhöhung bei Zeitfestigkeit nach DIN EN 13906-1 gegenüber Dauerfestigkeit",
+      "wert": 25,
+      "einheit": "%"
+    },
+    {
+      "name": "Zeitfestigkeitsfaktor E6_E7 nach IGF 19693 BR / VDFI L-001 (kaltgeformte Federn, Bereich)",
+      "bereich": [1.1, 1.15],
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Hubspannungs-Überhöhung bei N = 10^6 gegenüber N = 10^7 nach IGF 19693 BR",
+      "bereich": [10, 15],
+      "einheit": "%"
+    },
+    {
+      "name": "Zeitfestigkeitsfaktor E6_E7 für nichtrostende Federstahldrähte 1.4310 und 1.4568 (IGF 19693 / VDFI L-001)",
+      "wert": 1.15,
+      "einheit": ""
+    },
+    {
+      "name": "Zeitfestigkeitsfaktor E6_E7 für DH, VDSiCr, VDSiCrV und ultrahochvergütete Drähte (IGF 19693 / Oteva / Garba)",
+      "wert": 1.1,
+      "einheit": ""
+    },
+    {
+      "name": "Grenzlastspielzahl Dauerfestigkeit kaltgeformter Schraubendruckfedern (DIN EN 13906-1)",
+      "wert": "10^7",
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Grenzlastspielzahl Dauerfestigkeit warmgeformter Schraubendruckfedern (DIN EN 13906-1)",
+      "wert": "2·10^6",
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Lastspielzahl des Zeitfestigkeitsdiagramms warmgeformter Federn (DIN EN 13906-1, HEXAGON Info 160)",
+      "wert": "10^5",
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Lastspielzahl des Zeitfestigkeitsdiagramms kaltgeformter Federn (DIN EN 13906-1, HEXAGON Info 196)",
+      "wert": "10^6",
+      "einheit": "Lastspiele"
+    },
+    {
+      "name": "Drahtdurchmesser-Geltungsbereich der FKM-Richtlinie Federn (nur kaltgeformte Federn)",
+      "bereich": [1.0, 12.0],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahldraht",
+      "EN 10270-1",
+      "EN 10270-2",
+      "EN 10270-3",
+      "EN 10089",
+      "1.4310",
+      "1.4568",
+      "VDSiCr"
+    ],
+    "verfahren": [
+      "Kaltformen",
+      "Warmformen",
+      "Kugelstrahlen",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Schraubendruckfeder",
+      "Druckfeder",
+      "Zeitfestigkeit",
+      "Dauerfestigkeit",
+      "Goodman-Diagramm"
+    ],
+    "groesse": [
+      "d = 1,0..12,0 mm (FKM-Richtlinie Federn)"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.hexagon.de/info196/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 196 (Nov./Dez. 2022) – Zeitfestigkeit und fedwst.dbf Feld E6_E7",
+      "zitat": "Nach EN 13906-1 ist dieser Faktor 1,25 für alle dort abgebildeten Zeitfestigkeitsschaubilder, das heißt die zulässige Hubspannung für 1 Million Lastspiele ist um 25% höher als für Dauerfestigkeit (>=10 Millionen Lastspiele). Bei den neuen Goodman-Diagrammen nach IGF 19693 bzw. VDFI L-001 ist dieser Zeitfestigkeitsfaktor etwas kleiner: E6_E7=1.15 für 1.4310 und 1.4568, E6_E7=1.1 für DH, VDSiCr und VDSiCrV.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.hexagon.de/info195/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 195 (Sept./Okt. 2022) – FED: Dauerfestigkeit, Zeitfestigkeit, Lebensdauer (Vergleich EN 13906-1 vs. IGF 19693 BR)",
+      "zitat": "War die zulässige Hubspannung nach EN 13906-1 für 1E6 Lastspiele um ca. 25% höher als für 1E7, sind es nach den neuen Goodman-Diagrammen nur zwischen 10 und 15%.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.hexagon.de/pdf/info160.pdf",
+      "stelle": "HEXAGON Infobrief Nr. 160 (Nov./Dez. 2016) – Warmgeformte Federn: 2E6 Lastzyklen (2 Mio. vs. 100.000 Lastspiele)",
+      "zitat": "In den Diagrammen für warmgeformte Federn in EN 13906-1 ist das Dauerfestigkeitsschaubild allerdings für 2E6 Lastspiele gezeichnet, und das Zeitfestigkeitsdiagramm für 1E5 Lastspiele.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.hexagon.de/info174/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 174 – Warmgeformte Federn in EN 13906 (EN 10089, geschliffene/geschälte Oberfläche, kugelgestrahlt)",
+      "zitat": "In EN 13906 gibt es genau ein Dauerfestigkeitsschaubild für warmgeformte Federn: für warmgewalzte Stähle nach EN 10089 mit geschliffener oder geschälter Oberfläche, kugelgestrahlt. Anders als bei kaltgeformten Federn gilt die Feder als dauerfest bei 2 Millionen Lastspielen, nicht bei 10 Millionen wie kaltgeformte Federn.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://umformtechnik.net/content/location/103415",
+      "stelle": "Petrich/Kletzin (TU Ilmenau, IGF 19693 BR) – Bilineare Wöhlerlinie (k_1τ, k_2τ) und FKM-Verfahren für beliebige Zyklenzahl N_i",
+      "zitat": "Die Basis für die Maximum-Likelihood-Auswertung der Ergebnisse aus den Schwingversuchen bildet die Modellierung der bilinearen Wöhlerlinie im doppelt logarithmischen Wöhlerdiagramm zur Ermittlung der Wöhlerlinienparameter (Abbildung 2).",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://ihf-ffm.de/wissen/fkm-richtlinie-federn",
+      "stelle": "ihf Ingenieurgesellschaft – FKM-Richtlinie Federn (1. Auflage 2020, Geltungsbereich kaltgeformte Drähte 1,0 bis 12,0 mm)",
+      "zitat": "gilt vorrangig für Federn und Federelemente aus ölschlussvergüteten, patentiert gezogenen und korrosionsbeständigen Drähten mit Drahtdurchmessern von 1,0 bis 12,0 mm",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch22.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 22.3.6 – Dauerfestigkeit (10^7 bzw. 2·10^6) und Zeitfestigkeit (< 10^7 bzw. < 2·10^6)",
+      "zitat": "Hierbei ist die Hubspannung größer als die Dauerhubfestigkeit und kleiner als die Zeithubfestigkeit.",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Je höher Festigkeit, Härte und Sprödigkeit eines Federwerkstoffs sind, desto geringer fällt die zulässige Überlastung im Zeitfestigkeitsbereich gegenüber der Dauerfestigkeit aus (HEXAGON Infobrief 196). Daher weisen moderne hoch- und ultrahochfeste Federdrähte (wie VDSiCr oder Oteva-Sorten) nach IGF 19693 BR einen flacheren Zeitfestigkeitsfaktor von 1,1 bis 1,15 zwischen N = 10^6 und 10^7 auf als die älteren EN-13906-1-Schaubilder mit 1,25; bei Überlastung fällt die berechnete Lebensdauer entsprechend deutlich kürzer aus (HEXAGON Infobrief 195 und 196).",
+  "ausnahmen": "Abgrenzung und Beleglage: (1) Für N = 10^5 Lastspiele bei kaltgeformten Schraubendruckfedern sowie für einen getrennt von N = 10^6 ausgewiesenen Zahlenfaktor warmgeformter Federn (N = 10^5 gegenüber 2 · 10^6) nennen die frei zugänglichen Sekundärquellen keinen pauschalen Zahlenfaktor; im Anwendungsfall sind diese Spannungen aus den kostenpflichtigen Goodman-Diagrammen der DIN EN 13906-1 abzulesen bzw. über die Wöhlerlinienparameter der FKM-Richtlinie Federn zu berechnen. (2) Zwischen HEXAGON Infobrief 160 und Infobrief 196 besteht eine redaktionelle Unschärfe bei warmgeformten Federn nach EN 10089: Infobrief 160 dokumentiert für das warmgeformte Goodman-Diagramm Kurven bei 2 · 10^6 und 10^5 Lastspielen, während Infobrief 196 die warmgeformten EN-10089-Federn in die allgemeine Aufzählung der 1,25-Zeitfestigkeitsschaubilder unter „1 Million Lastspiele“ mit aufnimmt. (3) Die FKM-Richtlinie Federn (1. Aufl. 2020) und das IGF-Vorhaben 19693 BR gelten für kaltgeformte Federn und ersetzen keine spezifische Auslegung warmgeformter Federn; für ultrahochvergütete Werkstoffe (Oteva 70, 74, 75, 76, 90, 91, 96, 100, 101; Garba 177) setzt HEXAGON Infobrief 196 E6_E7 = 1,1.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubendruckfedern_kalt_warmgeformt_festigkeitsnachweis"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "druckfedern_dauerfestigkeit_schubspannung_goodman"
+    }
+  ]
+}

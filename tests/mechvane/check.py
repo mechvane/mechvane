@@ -868,6 +868,15 @@ def design_rule_checks(ws):
        and all("location" in f and "value" in f and "threshold" in f and "source" not in f for f in fail_edge["findings"])
        and isinstance(fail_edge.get("source"), dict) and bool(fail_edge["source"].get("zitat")),
        str(r_fail["summary"]))
+    # 1-1. The rule source follows the profile (#345): cnc_alu shows the CNC source and sentence of the shared catalog entry for
+    # min_wall_thickness, fdm_0.4 keeps the FDM one (first source of the entry).
+    src_fdm = design_rules.check(doc_fail.session, profile="fdm_0.4", verbose=True)["rules"]["min_wall_thickness"].get("source", {})
+    src_cnc = design_rules.check(doc_fail.session, profile="cnc_alu", verbose=True)["rules"]["min_wall_thickness"].get("source", {})
+    ok("design rules: min_wall_thickness source follows the profile (FDM text for fdm_0.4, CNC text for cnc_alu)",
+       "hubs.com/3d-printing/fdm" in src_fdm.get("url", "") and "FDM" in src_fdm.get("titel", "")
+       and "protolabs.com" in src_cnc.get("url", "") and "FDM" not in src_cnc.get("titel", "") and "CNC" in src_cnc.get("titel", "")
+       and src_fdm.get("entry") == src_cnc.get("entry") == "mindestwandstaerke_fdm_cnc",
+       f"fdm {src_fdm.get('url')} / cnc {src_cnc.get('url')}")
     ws.close("rule_fail")
 
     # 1a. Profile and material saved in the part file apply to a later check without arguments (round trip through the
@@ -9300,6 +9309,452 @@ def upstream_watch_checks():
        and "Which file?" not in rep50,
        rep50[-500:])
 
+    # #340 (A28 Neon): parameter-level diff (added, removed, required, type, default) for used commands only.
+    import datetime as _dt
+    import shutil as _shutil
+    import subprocess
+
+    old_pair = [
+        {
+            "id": "solid.fillet",
+            "enabled": True,
+            "params": "edges, radius, fit?: exact|reduce|taper",
+            "input": {
+                "type": "object",
+                "required": ["edges"],
+                "$defs": {
+                    "FilletFit": {"type": "string", "enum": ["exact", "reduce", "taper"]},
+                    "LengthExpr": {"anyOf": [{"type": "number"}, {"type": "string"}]},
+                },
+                "properties": {
+                    "edges": {"type": "array", "items": {"type": "string"}},
+                    "radius": {"type": "number", "default": 1.0},
+                    "fit": {"$ref": "#/$defs/FilletFit", "description": "exact (the default)"},
+                    "legacy_opt": {"type": "boolean", "default": False},
+                },
+            },
+        },
+        {
+            "id": "solid.hole",
+            "enabled": True,
+            "params": "position: [x,y,z]; mode?: simple|drilled (default: simple); depth? (default through all)",
+        },
+        {
+            "id": "inspect.interference",
+            "enabled": True,
+            "params": "bodies?: [names] (old wording)",
+            "input": {
+                "type": "object",
+                "properties": {"bodies": {"type": "string"}},
+            },
+        },
+        {
+            "id": "file.save",
+            "enabled": True,
+            "params": "path?, cache?",
+            "input": {
+                "type": "object",
+                "properties": {"path": {"type": "string"}, "cache": {"type": "boolean", "default": True}},
+            },
+        },
+        {
+            "id": "unused.only_internal",
+            "enabled": True,
+            "params": "a, b",
+            "input": {
+                "type": "object",
+                "required": ["a"],
+                "properties": {"a": {"type": "string"}, "b": {"type": "number"}},
+            },
+        },
+    ]
+    new_pair = [
+        {
+            "id": "solid.fillet",
+            "enabled": True,
+            "params": "edges, radius, fit?: exact|reduce|taper|keep_edges, keep_edges?: bool (default true)",
+            "input": {
+                "type": "object",
+                "required": ["edges", "radius"],
+                "$defs": {
+                    "FilletFit": {"type": "string", "enum": ["exact", "reduce", "taper", "keep_edges"]},
+                    "LengthExpr": {"anyOf": [{"type": "number"}, {"type": "string"}]},
+                },
+                "properties": {
+                    "edges": {"type": "array", "items": {"type": "string"}},
+                    "radius": {"$ref": "#/$defs/LengthExpr", "default": 2.0},
+                    "fit": {"$ref": "#/$defs/FilletFit", "description": "keep_edges (the default)"},
+                    "keep_edges": {"type": "boolean", "default": True},
+                },
+            },
+        },
+        {
+            "id": "solid.hole",
+            "enabled": True,
+            "params": "position: [x,y,z]; mode?: simple|drilled|cbore (default: drilled); clearance?: length (default 0.5 mm)",
+        },
+        {
+            "id": "inspect.interference",
+            "enabled": True,
+            "params": "bodies?: [names] (new wording)",
+            "input": {
+                "type": "object",
+                "properties": {"bodies": {"type": "string"}},
+            },
+        },
+        {
+            "id": "file.save",
+            "enabled": True,
+            "params": "path?, cache?",
+            "input": {
+                "type": "object",
+                "properties": {"path": {"type": "string"}, "cache": {"type": "boolean", "default": False}},
+            },
+        },
+        {
+            "id": "unused.only_internal",
+            "enabled": True,
+            "params": "a, b, c?",
+            "input": {
+                "type": "object",
+                "required": ["a"],
+                "properties": {"a": {"type": "string"}, "b": {"type": "number"}, "c": {"type": "boolean"}},
+            },
+        },
+    ]
+    dp = uw.diff_commands(uw.snapshot_from_list(old_pair), uw.snapshot_from_list(new_pair))
+    by_id = {c["id"]: c for c in dp["changed"]}
+    fillet_diff = by_id["solid.fillet"]["param_diff"]
+    hole_diff = by_id["solid.hole"]["param_diff"]
+    save_diff = by_id["file.save"]["param_diff"]
+    ok("upstream_watch: schema param diff detects added, removed, required, type, enum and default changes",
+       [p["name"] for p in fillet_diff["added"]] == ["keep_edges"]
+       and fillet_diff["added"][0]["default"] == "true"
+       and [p["name"] for p in fillet_diff["removed"]] == ["legacy_opt"]
+       and {p["name"]: p["changes"] for p in fillet_diff["changed"]} == {
+           "fit": {
+               "type": ("enum(exact|reduce|taper)", "enum(exact|reduce|taper|keep_edges)"),
+               "default": ("exact", "keep_edges"),
+           },
+           "radius": {
+               "required": (False, True),
+               "type": ("number", "LengthExpr"),
+               "default": ("1", "2"),
+           },
+       }
+       and save_diff["changed"] == [{"name": "cache", "changes": {"default": ("true", "false")}}],
+       str({"fillet": fillet_diff, "save": save_diff}))
+
+    ok("upstream_watch: text params fallback parses added, removed, type and default changes without schema",
+       [p["name"] for p in hole_diff["added"]] == ["clearance"]
+       and hole_diff["added"][0]["default"] == "0.5 mm"
+       and [p["name"] for p in hole_diff["removed"]] == ["depth"]
+       and hole_diff["changed"] == [{
+           "name": "mode",
+           "changes": {
+               "type": ("simple|drilled", "simple|drilled|cbore"),
+               "default": ("simple", "drilled"),
+           },
+       }],
+       str(hole_diff))
+
+    cov_p = uw.mentioned_in_mechvane(uw.diff_command_ids(dp))
+    rep_p = uw.render_report("2026-12-13", "0.60.0", [], {"0.60.0 → 0.63.0 (neueste stabile)": dp}, cov_p, [])
+    unused_idx = rep_p.index("- ✘ `unused.only_internal` (parameters)")
+    after_unused = rep_p[unused_idx:].splitlines()
+    ok("upstream_watch: report shows parameter diffs under Geändert for used commands only",
+       "- ✔ `solid.fillet` (parameters)\n" in rep_p
+       and "  - neu: `keep_edges` (optional, `bool`, Standard: `true`)" in rep_p
+       and "  - entfernt: `legacy_opt`" in rep_p
+       and "  - geändert: `radius` (Pflicht: optional → Pflicht; Typ: `number` → `LengthExpr`; Standard: `1` → `2`)" in rep_p
+       and "  - geändert: `fit` (Typ: `enum(exact|reduce|taper)` → `enum(exact|reduce|taper|keep_edges)`; Standard: `exact` → `keep_edges`)" in rep_p
+       and "- ✔ `solid.hole` (parameters) (aus Text, ungeprüft)\n" in rep_p
+       and "  - neu: `clearance` (optional, `length`, Standard: `0.5 mm`)" in rep_p
+       and "- ✔ `inspect.interference` (parameters)\n  - (nur Beschreibung geändert)" in rep_p
+       and "  - geändert: `cache` (Standard: `true` → `false`)" in rep_p
+       and (len(after_unused) < 2 or not after_unused[1].startswith("  - "))
+       and "(aus Text, ungeprüft)" not in after_unused[0],
+       rep_p)
+
+    # #340 review: default canonicalization (True/true, 1/1.0), params=None ("null"), and text-fallback tagging.
+    norm_old = uw.snapshot_from_list([{
+        "id": "solid.fillet",
+        "enabled": True,
+        "params": "same",
+        "input": {
+            "type": "object",
+            "properties": {
+                "flag": {"type": "boolean", "description": "Default: True."},
+                "radius": {"type": "number", "default": 1.0},
+                "gap": {"type": "string", "description": "Default: 0.50 mm"},
+                "mode": {"type": "string", "description": "Default: \"Exact\""},
+            },
+        },
+    }])
+    norm_new = uw.snapshot_from_list([{
+        "id": "solid.fillet",
+        "enabled": True,
+        "params": "same",
+        "input": {
+            "type": "object",
+            "properties": {
+                "flag": {"type": "boolean", "default": True},
+                "radius": {"type": "number", "default": 1},
+                "gap": {"type": "string", "default": "0.5 mm"},
+                "mode": {"type": "string", "default": "exact"},
+            },
+        },
+    }])
+    # Also test against pre-existing cached specs that still store "True" / "1.0".
+    cached_legacy = {
+        "solid.fillet": {
+            "label": None, "enabled": True, "planned": None, "params": "same",
+            "param_specs": {
+                "flag": {"required": False, "type": "bool", "default": "True"},
+                "radius": {"required": False, "type": "number", "default": "1.0"},
+                "gap": {"required": False, "type": "string", "default": "0.50 mm"},
+                "mode": {"required": False, "type": "string", "default": "Exact"},
+            },
+            "param_specs_source": "schema",
+        }
+    }
+    ok("upstream_watch: defaults normalize case and numeric forms (True/true, 1/1.0, 0.50 mm) without false diffs",
+       uw.diff_commands(norm_old, norm_new)["changed"] == []
+       and uw.diff_commands(cached_legacy, norm_new)["changed"] == []
+       and uw.diff_param_specs(cached_legacy["solid.fillet"]["param_specs"], norm_new["solid.fillet"]["param_specs"])
+       == {"added": [], "removed": [], "changed": []},
+       str((uw.diff_commands(norm_old, norm_new), uw.diff_commands(cached_legacy, norm_new))))
+
+    null_snap_old = uw.snapshot_from_list([{"id": "solid.fillet", "enabled": True, "params": None}])
+    null_snap_new = uw.snapshot_from_list([{"id": "solid.fillet", "enabled": True, "params": "radius: number"}])
+    null_diff = uw.diff_commands(null_snap_old, null_snap_new)
+    null_rep = uw.render_report("2026-12-15", "0.60.0", [], {"0.60.0 → 0.63.0": null_diff}, {"solid.fillet": True}, [])
+    ok("upstream_watch: params=None keeps stored 'null' but text parser ignores it and marks text diffs",
+       null_snap_old["solid.fillet"]["params"] == "null"
+       and uw.param_specs_from_text("null") == {}
+       and uw.param_specs_from_text("NULL → ok") == {}
+       and null_diff["changed"][0]["param_diff_source"] == "text"
+       and [p["name"] for p in null_diff["changed"][0]["param_diff"]["added"]] == ["radius"]
+       and null_diff["changed"][0]["param_diff"]["removed"] == []
+       and "- ✔ `solid.fillet` (parameters) (aus Text, ungeprüft)" in null_rep,
+       str((null_snap_old, null_diff)))
+
+    # #340: CLI `--offline OLD NEW` supports both list fixtures and cached snapshot dicts.
+    with tempfile.TemporaryDirectory() as td:
+        p_old = Path(td) / "old.json"
+        p_new = Path(td) / "new.json"
+        p_old.write_text(json.dumps(old_pair), encoding="utf-8")
+        p_new.write_text(json.dumps(new_pair), encoding="utf-8")
+        off = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parents[2] / "tools" / "upstream_watch.py"),
+             "--offline", str(p_old), str(p_new)],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+        ok("upstream_watch: --offline OLD NEW prints parameter diffs for used commands",
+           off.returncode == 0
+           and "- ✔ `solid.fillet` (parameters)" in off.stdout
+           and "  - neu: `keep_edges` (optional, `bool`, Standard: `true`)" in off.stdout
+           and "  - entfernt: `legacy_opt`" in off.stdout
+           and "  - geändert: `radius`" in off.stdout
+           and "- ✘ `unused.only_internal` (parameters)" in off.stdout
+           and "  - neu: `c`" not in off.stdout,
+           off.stdout[-400:] + off.stderr[-200:])
+
+        p_snap_old = Path(td) / "commands-0.60.0.json"
+        p_snap_new = Path(td) / "commands-0.63.0.json"
+        p_snap_old.write_text(json.dumps(uw.snapshot_from_list(old_pair)), encoding="utf-8")
+        p_snap_new.write_text(json.dumps(uw.snapshot_from_list(new_pair)), encoding="utf-8")
+        off_snap = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve().parents[2] / "tools" / "upstream_watch.py"),
+             "--offline", str(p_snap_old), str(p_snap_new)],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+        ok("upstream_watch: --offline also accepts cached snapshot dicts (commands-<ver>.json)",
+           off_snap.returncode == 0 and "  - neu: `keep_edges`" in off_snap.stdout,
+           off_snap.stdout[-300:] + off_snap.stderr[-200:])
+
+    # #340 (A26 + #344): Canary suite list, night window, output parsing, heavy_lock and report rendering.
+    ok("upstream_watch: canary runs both tests/reference/check.py and tests/reference/check_design_rules.py",
+       uw.CANARY_SUITES == ("tests/reference/check.py", "tests/reference/check_design_rules.py"),
+       str(uw.CANARY_SUITES))
+
+    ok("upstream_watch: night window blocks 00:00–06:59 Europe/Zurich and allows 07:00–23:59",
+       uw.is_night_window(_dt.datetime(2026, 12, 14, 0, 0)) is True
+       and uw.is_night_window(_dt.datetime(2026, 12, 14, 6, 59)) is True
+       and uw.is_night_window(_dt.datetime(2026, 12, 14, 7, 0)) is False
+       and uw.is_night_window(_dt.datetime(2026, 12, 14, 15, 30)) is False
+       and uw.is_night_window(_dt.datetime(2026, 12, 14, 23, 59)) is False
+       and uw.is_night_window(_dt.datetime(2026, 12, 14, 5, 30, tzinfo=_dt.timezone.utc)) is True)
+
+    ok("upstream_watch: UPSTREAM_CANARY_ALLOW_NIGHT allows night run only when set to '1' (not '0' or 'true')",
+       uw.canary_allow_night({}) is False
+       and uw.canary_allow_night({"UPSTREAM_CANARY_ALLOW_NIGHT": ""}) is False
+       and uw.canary_allow_night({"UPSTREAM_CANARY_ALLOW_NIGHT": "0"}) is False
+       and uw.canary_allow_night({"UPSTREAM_CANARY_ALLOW_NIGHT": "true"}) is False
+       and uw.canary_allow_night({"UPSTREAM_CANARY_ALLOW_NIGHT": "1"}) is True)
+
+    ref_ok_parsed = uw.parse_reference_output(
+        "flansch      ok   default: volume = 27586.5511 (expected 27586.5511)\n"
+        "gehaeuse     ok   default: volume = 12345.0000 (expected 12345.0000)\n", 0)
+    dr_fail_lines = "\n".join(
+        ["flansch      ok   fdm_0.4: verdict=ok, 8 findings",
+         "flansch      ok   cnc_alu: verdict=ok, 8 findings"]
+        + [f"rippenplatte FAIL fdm_0.4 hole_edge_distance @[1.0, 2.0, {i}.0]: missing finding" for i in range(8)]
+    )
+    dr_fail_parsed = uw.parse_reference_output(dr_fail_lines, 1)
+    crash_parsed = uw.parse_reference_output("Traceback...\nRuntimeError: boom\n", 1)
+    ok("upstream_watch: reference output parser counts ok/FAIL for check.py, check_design_rules.py and crashes",
+       ref_ok_parsed["ok"] is True and ref_ok_parsed["passed"] == 2 and ref_ok_parsed["failed"] == 0
+       and dr_fail_parsed["ok"] is False and dr_fail_parsed["passed"] == 2 and dr_fail_parsed["failed"] == 8
+       and crash_parsed["ok"] is False and crash_parsed["failed"] == 1 and "Exit-Code 1" in crash_parsed["failures"][0],
+       str((ref_ok_parsed, dr_fail_parsed, crash_parsed)))
+
+    canary_sample = {
+        "version": "0.63.0",
+        "cli": str(Path(__file__).resolve().parents[2] / "build" / "canary" / "0.63.0" / "solidcraft-cli"),
+        "suites": [
+            {"name": "tests/reference/check.py", "ok": True, "passed": 47, "failed": 0, "failures": [], "duration_s": 12.3},
+            {"name": "tests/reference/check_design_rules.py", "ok": False, "passed": 6, "failed": 8,
+             "failures": dr_fail_parsed["failures"], "duration_s": 18.4},
+        ],
+    }
+    rep_canary = uw.render_report("2026-12-14", "0.60.0", [], {}, {}, [], canary=canary_sample)
+    rep_skip = uw.render_report("2026-12-14", "0.60.0", [], {}, {}, [],
+                                canary={"version": "0.63.0", "skipped": "Nachtfenster (00:00–07:00 Europe/Zurich)"})
+    msg_canary_fail = uw.ntfy_text([], {}, {}, [], canary=canary_sample)
+    msg_canary_ok = uw.ntfy_text([], {}, {}, [], canary={
+        "version": "0.63.0", "suites": [{"name": "tests/reference/check.py", "ok": True, "passed": 47, "failed": 0}],
+    })
+    ok("upstream_watch: report and ntfy render canary results (both suites) and skipped night runs",
+       "## Canary-Lauf" in rep_canary
+       and "build/canary/0.63.0/solidcraft-cli" in rep_canary
+       and "`tests/reference/check.py`: **grün** (47 ok, 0 FAIL, 12.3 s)" in rep_canary
+       and "`tests/reference/check_design_rules.py`: **rot** (6 ok, 8 FAIL, 18.4 s)" in rep_canary
+       and "rippenplatte FAIL fdm_0.4 hole_edge_distance" in rep_canary
+       and "Übersprungen für **0.63.0**: Nachtfenster" in rep_skip
+       and "Canary 0.63.0: 8 FAIL" in msg_canary_fail
+       and "Canary 0.63.0: grün" in msg_canary_ok,
+       rep_canary[-500:])
+
+    # #340: run_canary executes suites with SOLIDCRAFT_CLI and acquires tools/heavy_lock.py.
+    with tempfile.TemporaryDirectory() as td:
+        fake_ok = Path(td) / "fake_ref.py"
+        fake_fail = Path(td) / "fake_dr.py"
+        fake_cli = Path(td) / "solidcraft-cli"
+        fake_cli.write_text("", encoding="utf-8")
+        fake_ok.write_text(
+            "import os\nassert os.environ.get('SOLIDCRAFT_CLI', '').endswith('solidcraft-cli')\n"
+            "print('flansch      ok   default: volume = 1.0 (expected 1.0)')\n",
+            encoding="utf-8",
+        )
+        fake_fail.write_text(
+            "import sys\nprint('rippenplatte FAIL fdm_0.4 min_wall_thickness @[0, 0, 0]: missing finding')\nsys.exit(1)\n",
+            encoding="utf-8",
+        )
+        canary_res = uw.run_canary("0.63.0", str(fake_cli), suites=(str(fake_ok), str(fake_fail)), hold_lock=False,
+                                   check_night=False)
+        ok("upstream_watch: run_canary sets SOLIDCRAFT_CLI and collects results from both suites",
+           canary_res["version"] == "0.63.0"
+           and len(canary_res["suites"]) == 2
+           and canary_res["suites"][0]["ok"] is True and canary_res["suites"][0]["passed"] == 1
+           and canary_res["suites"][1]["ok"] is False and canary_res["suites"][1]["failed"] == 1,
+           str(canary_res))
+
+        # #340 review: if waiting on heavy_lock crosses into 00:00–07:00, run_canary skips without running suites.
+        import contextlib as _ctxlib
+        import io as _io
+        import unittest.mock as _mock
+        import heavy_lock as _hl
+        marker = Path(td) / "suite_ran"
+        fake_marker = Path(td) / "fake_marker.py"
+        fake_marker.write_text(f"from pathlib import Path\nPath({str(marker)!r}).write_text('ran')\n", encoding="utf-8")
+        clock = [_dt.datetime(2026, 12, 14, 23, 55)]
+
+        def _fake_hold(_name):
+            clock[0] = _dt.datetime(2026, 12, 15, 0, 10)
+
+        with _mock.patch.object(_hl, "hold", side_effect=_fake_hold), \
+             _mock.patch.dict(os.environ, {"UPSTREAM_CANARY_ALLOW_NIGHT": "0"}), \
+             _ctxlib.redirect_stderr(_io.StringIO()):
+            post_lock_res = uw.run_canary(
+                "0.63.0", str(fake_cli), suites=(str(fake_marker),), hold_lock=True,
+                check_night=True, now_fn=lambda: clock[0],
+            )
+        ok("upstream_watch: run_canary re-checks night window after heavy_lock wait and skips suites",
+           "Nachtfenster" in str(post_lock_res.get("skipped", ""))
+           and "heavy_lock" in str(post_lock_res.get("skipped", ""))
+           and not marker.exists(),
+           str(post_lock_res))
+
+        # #340 review: test main() canary switch (night with ALLOW_NIGHT=0/1, --no-download, stable == installed).
+        def _run_main_canary(argv, *, installed_ver, stable_ver, night, allow_night=None, canary_cli_found=None):
+            fake_rels = [{"tag_name": f"v{stable_ver}", "prerelease": False, "published_at": "2026-12-13T10:00:00Z", "body": ""}]
+            calls = {"ensure_cli": [], "run_canary": []}
+            env_patch = {} if allow_night is None else {"UPSTREAM_CANARY_ALLOW_NIGHT": allow_night}
+            buf = _io.StringIO()
+            err = _io.StringIO()
+            iso_state = Path(td) / "iso_state"
+            iso_state.mkdir(exist_ok=True)
+            (iso_state / f"commands-{stable_ver}.json").write_text("{}", encoding="utf-8")
+            import sc_canary as _scc
+            with _mock.patch.object(sys, "argv", ["upstream_watch.py", "--canary", "--dry-run", "--no-ntfy", *argv]), \
+                 _mock.patch.object(uw, "STATE_DIR", iso_state), \
+                 _mock.patch.object(uw, "STATE", iso_state / "state.json"), \
+                 _mock.patch.object(_scc, "fetch_releases", return_value=fake_rels), \
+                 _mock.patch.object(_scc, "ensure_cli", side_effect=lambda rel, vd: (calls["ensure_cli"].append(rel["tag_name"]), str(fake_cli))[1]), \
+                 _mock.patch.object(uw, "sh_version", return_value=installed_ver), \
+                 _mock.patch.object(uw, "load_snapshot", return_value={}), \
+                 _mock.patch.object(uw, "find_canary_cli", return_value=canary_cli_found), \
+                 _mock.patch.object(uw, "gh_issue_states", side_effect=lambda ws: {str(w["number"]): ("open", "") for w in ws}), \
+                 _mock.patch.object(uw, "is_night_window", return_value=night), \
+                 _mock.patch.object(uw, "run_canary", side_effect=lambda v, c: (calls["run_canary"].append((v, c)), {"version": v, "cli": c, "suites": []})[1]), \
+                 _mock.patch.dict(os.environ, {"SOLIDCRAFT_CLI": "/fake/installed-cli", **env_patch}, clear=False), \
+                 _ctxlib.redirect_stdout(buf), _ctxlib.redirect_stderr(err):
+                if allow_night is None:
+                    os.environ.pop("UPSTREAM_CANARY_ALLOW_NIGHT", None)
+                rc = uw.main()
+            return rc, buf.getvalue(), calls
+
+        rc_n0, out_n0, calls_n0 = _run_main_canary([], installed_ver="0.60.0", stable_ver="0.63.0", night=True, allow_night="0")
+        rc_n1, out_n1, calls_n1 = _run_main_canary([], installed_ver="0.60.0", stable_ver="0.63.0", night=True, allow_night="1", canary_cli_found=str(fake_cli))
+        rc_nd, out_nd, calls_nd = _run_main_canary(["--no-download"], installed_ver="0.60.0", stable_ver="0.63.0", night=False, canary_cli_found=None)
+        rc_eq, out_eq, calls_eq = _run_main_canary(["--no-download"], installed_ver="0.63.0", stable_ver="0.63.0", night=False, canary_cli_found=None)
+        ok("upstream_watch: main() canary switch handles night (ALLOW_NIGHT=0 vs 1), --no-download and stable == installed",
+           rc_n0 == 0 and "Übersprungen für **0.63.0**: Nachtfenster" in out_n0 and not calls_n0["run_canary"] and not calls_n0["ensure_cli"]
+           and rc_n1 == 0 and calls_n1["run_canary"] == [("0.63.0", str(fake_cli))]
+           and rc_nd == 0 and "--no-download" in out_nd and not calls_nd["run_canary"] and not calls_nd["ensure_cli"]
+           and rc_eq == 0 and calls_eq["run_canary"] == [("0.63.0", "/fake/installed-cli")] and not calls_eq["ensure_cli"],
+           str({"n0": calls_n0, "n1": calls_n1, "nd": calls_nd, "eq": calls_eq}))
+
+        if sys.platform != "win32":
+            import fcntl as _fcntl
+            lock_path = Path(td) / "heavy.lock"
+            with open(lock_path, "a+") as lf:
+                _fcntl.flock(lf, _fcntl.LOCK_EX | _fcntl.LOCK_NB)
+                lock_env = {k: v for k, v in os.environ.items() if k != "MECHVANE_HEAVY_LOCK"}
+                lock_env["MECHVANE_HEAVY_LOCKFILE"] = str(lock_path)
+                lock_env["MECHVANE_HEAVY_WAIT"] = "0"
+                lock_env["UPSTREAM_CANARY_ALLOW_NIGHT"] = "1"
+                probe = subprocess.run(
+                    [sys.executable, "-c",
+                     f"import sys; sys.path.insert(0, {str(Path(__file__).resolve().parents[2] / 'tools')!r}); "
+                     f"import upstream_watch as uw; uw.run_canary('0.63.0', {str(fake_cli)!r}, suites=({str(fake_ok)!r},), hold_lock=True)"],
+                    env=lock_env, capture_output=True, text=True,
+                )
+            ok("upstream_watch: run_canary waits on tools/heavy_lock.py when another heavy run holds the lock",
+               probe.returncode != 0 and "another heavy run held" in probe.stderr,
+               probe.stdout[-200:] + probe.stderr[-200:])
+
+    # #340: live describe_param_specs extracts schema params on installed CLI and marks schema-less commands as text.
+    live_cli = os.environ.get("SOLIDCRAFT_CLI") or _shutil.which("solidcraft-cli")
+    if live_cli:
+        live_desc = uw.describe_param_specs(live_cli, ["solid.fillet", "solid.hole"])
+        ok("upstream_watch: live describe_param_specs reads JSON Schema for solid.fillet and falls back on solid.hole",
+           "solid.fillet" in live_desc and live_desc["solid.fillet"][1] == "schema"
+           and "radius" in live_desc["solid.fillet"][0] and "edges" in live_desc["solid.fillet"][0]
+           and "solid.hole" in live_desc and live_desc["solid.hole"][1] in ("text", "schema"),
+           str({k: (len(v[0]) if v[0] else None, v[1]) for k, v in live_desc.items()}))
+
 
 def command_matrix_checks():
     """tools/command_matrix.py (#77): schema-first classification, error handling, counts, and live CLI command list."""
@@ -9444,10 +9899,35 @@ def tester_tasks_checks():
        out.stdout[-400:] + out.stderr[-300:])
 
 
+def _gate_tool_classification_errors(gt, tracked_paths):
+    """Return error messages for tracked tools/*.py, tools/*.sh, tools/systemd/* and .agents/* not classified in gate.py (#303)."""
+    not_c = getattr(gt, "GATE_NOT_C", None)
+    if not isinstance(not_c, dict):
+        return ["GATE_NOT_C fehlt in tools/gate.py oder ist kein dict (Pfad -> Begründung)"]
+    errors = []
+    targets = sorted(
+        p for p in tracked_paths
+        if (p.startswith("tools/") and p.endswith((".py", ".sh"))) or p.startswith(("tools/systemd/", ".agents/"))
+    )
+    for path in targets:
+        if not gt.match(path, gt.CLASS_C) and path not in not_c:
+            errors.append(
+                f"{path}: in tools/gate.py weder in CLASS_C noch in GATE_NOT_C "
+                "(entweder in CLASS_C aufnehmen oder mit Begründung in GATE_NOT_C eintragen)"
+            )
+    for path, reason in sorted(not_c.items()):
+        if gt.match(path, gt.CLASS_C):
+            errors.append(f"{path}: steht sowohl in CLASS_C als auch in GATE_NOT_C (tools/gate.py)")
+        if not isinstance(reason, str) or not reason.strip():
+            errors.append(f"{path}: Eintrag in GATE_NOT_C (tools/gate.py) braucht eine kurze Begründung")
+    return errors
+
+
 def gate_class_checks():
     """tools/gate.py: what reaches class A (merges by itself) is data only; pipeline files are class C."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("gate", Path(__file__).resolve().parents[2] / "tools" / "gate.py")
+    import importlib.util, subprocess
+    root = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("gate", root / "tools" / "gate.py")
     gt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gt)
     cls = lambda *paths: gt.classify([(10, 0, p) for p in paths])[0]
@@ -9464,6 +9944,32 @@ def gate_class_checks():
        all(cls(p) == "C" for p in ("tools/agent_clone.sh", "tools/gemini_queue.sh", "tools/upstream_watch.py",
                                    "tests/tasks/scharnier/grade.py", "tools/status_collect.py", "tools/systemd/x.timer")))
     ok("gate: a count of ok( calls is read from a revision", gt.count_checks("HEAD") > 500, str(gt.count_checks("HEAD")))
+
+    # #303: every tracked tools/*.py, tools/*.sh, tools/systemd/* and .agents/* is consciously classified in gate.py
+    ls = subprocess.run(
+        ["git", "-C", str(root), "ls-files", "-z", "tools/", ".agents/"],
+        capture_output=True, text=True,
+    )
+    tracked_tools = [p for p in ls.stdout.split("\0") if p]
+    cls_errs = _gate_tool_classification_errors(gt, tracked_tools)
+    ok("gate (#303): every tracked file under tools/ (*.py, *.sh), tools/systemd/* and .agents/* is in CLASS_C or GATE_NOT_C with a reason",
+       ls.returncode == 0 and not cls_errs,
+       ls.stderr.strip() if ls.returncode else "; ".join(cls_errs))
+
+    # Red-green proof on a synthetic tools/x.py: red without entry, green in CLASS_C or GATE_NOT_C
+    fake_gt = type("GateStub", (), {"match": staticmethod(gt.match), "CLASS_C": list(gt.CLASS_C), "GATE_NOT_C": dict(gt.GATE_NOT_C)})
+    red_x = _gate_tool_classification_errors(fake_gt, ["tools/x.py"])
+    fake_gt_c = type("GateStub", (), {"match": staticmethod(gt.match), "CLASS_C": [*gt.CLASS_C, "tools/x.py"], "GATE_NOT_C": dict(gt.GATE_NOT_C)})
+    green_c = _gate_tool_classification_errors(fake_gt_c, ["tools/x.py"])
+    fake_gt_not_c = type("GateStub", (), {"match": staticmethod(gt.match), "CLASS_C": list(gt.CLASS_C), "GATE_NOT_C": {**gt.GATE_NOT_C, "tools/x.py": "reine Auswertung"}})
+    green_not_c = _gate_tool_classification_errors(fake_gt_not_c, ["tools/x.py"])
+    fake_gt_empty = type("GateStub", (), {"match": staticmethod(gt.match), "CLASS_C": list(gt.CLASS_C), "GATE_NOT_C": {**gt.GATE_NOT_C, "tools/x.py": " "}})
+    red_empty = _gate_tool_classification_errors(fake_gt_empty, ["tools/x.py"])
+    ok("gate (#303): unclassified tools/x.py fails naming file and both options; CLASS_C or GATE_NOT_C with reason passes; empty reason fails",
+       len(red_x) == 1 and "tools/x.py" in red_x[0] and "CLASS_C" in red_x[0] and "GATE_NOT_C" in red_x[0]
+       and green_c == [] and green_not_c == []
+       and len(red_empty) == 1 and "Begründung" in red_empty[0],
+       (red_x, green_c, green_not_c, red_empty))
 
 
 def katalog_to_solidcraft_fallback_checks(ws):
@@ -12130,6 +12636,121 @@ def bolted_subfolder_checks(tmp):
         ws_sub.close_all()
 
 
+def patterned_fillet_checks():
+    """#229: patterned and mirrored fillet copies whose ':blend(...)' face name is dropped by SolidCraft
+    (e.g. F4:face:18 in rippenplatte) must not be classified as holes / slot ends."""
+    from mechvane.solidcraft import Session
+
+    # 1. blend_parts handles copy suffixes (@F5.1), shell wrappers (F4:inner(...)) and nested blends
+    ok("geometry.blend_parts (#229): handles copy suffixes, shell wrappers and nested blends",
+       g.blend_parts("F3:blend(F1:+z|F2:-x)@F5.1") == ["F1:+z", "F2:-x"]
+       and g.blend_parts("F4:inner(F3:blend(F2:side:l3|F2:side:l4))") == ["F2:side:l3", "F2:side:l4"]
+       and g.blend_parts("F5:blend(F3:blend(F1:+z|F2:-x)|F2:+y)") == ["F3:blend(F1:+z|F2:-x)", "F2:+y"]
+       and g.blend_parts("F4:face:18") is None)
+
+    # 2. Rippenplatte reports no Ø 4 hole/slot-end from patterned rib fillets; a real Ø 4 hole still counts
+    ref_dir = Path(__file__).resolve().parents[1] / "reference"
+    cmds = json.loads((ref_dir / "rippenplatte.build.json").read_text(encoding="utf-8"))["commands"]
+    with Session() as s:
+        s.batch(cmds)
+        r_fdm = design_rules.check(s, profile="fdm_0.4", verbose=True)
+        r_cnc = design_rules.check(s, profile="cnc_alu", verbose=True)
+        n_fdm = sum(len(v["findings"]) for v in r_fdm["rules"].values())
+        n_cnc = sum(len(v["findings"]) for v in r_cnc["rules"].values())
+        ok("rippenplatte (#229): no Ø 4 hole/slot-end findings from patterned fillets (FDM and CNC)",
+           r_fdm["verdict"] == "ok" and n_fdm == 0 and r_cnc["verdict"] == "ok" and n_cnc == 0,
+           f"fdm={n_fdm} cnc={n_cnc}")
+
+        # Add a real Ø 4 mm hole (same diameter as the R2 fillet) on the base plate
+        s.cmd("solid.hole", {"face": "F1:+z", "position": [50, 30, 10], "diameter": 4, "name": "RealHole4"})
+        r_with_hole = design_rules.check(s, profile="fdm_0.4", verbose=True)
+        ok("rippenplatte (#229): real Ø 4 mm hole is still detected alongside R2 patterned fillets",
+           r_with_hole["rules"]["hole_edge_distance"]["ok_count"] == 1
+           and r_with_hole["rules"]["min_wall_thickness"]["ok_count"] == 1,
+           str({k: v["ok_count"] for k, v in r_with_hole["rules"].items() if v["ok_count"]}))
+
+    # 3. Circular pattern, feature mirror, and mixed pattern (hole + rib + fillet)
+    with Session() as s:
+        s.batch([
+            {"command": "solid.cylinder", "params": {"radius": 40, "height": 10, "base": [0, 0, 0], "name": "Disk"}},
+            {"command": "solid.box", "params": {"length": 6, "width": 20, "height": 10, "corner": [10, -10, 10], "operation": "join", "name": "Lug"}},
+            {"command": "solid.fillet", "params": {"edges": [[10, 0, 10]], "radius": 2, "name": "LugFillet"}},
+            {"command": "solid.pattern.circular", "params": {"features": ["Lug", "LugFillet"], "axis": "Z", "count": 3, "name": "Circ"}},
+        ])
+        r_circ = design_rules.check(s, profile="fdm_0.4", verbose=True)
+        n_circ = sum(len(v["findings"]) for v in r_circ["rules"].values())
+        ok("patterned fillet (#229): circular pattern of lug + fillet reports no hole findings",
+           n_circ == 0, f"findings={n_circ}")
+
+    with Session() as s:
+        s.batch([
+            {"command": "solid.box", "params": {"length": 120, "width": 60, "height": 10, "corner": [-60, 0, 0], "name": "Plate"}},
+            {"command": "solid.box", "params": {"length": 8, "width": 50, "height": 15, "corner": [8, 5, 10], "operation": "join", "name": "Rib"}},
+            {"command": "solid.fillet", "params": {"edges": [[8, 30, 10], [16, 30, 10]], "radius": 2, "name": "RibFillet"}},
+            {"command": "solid.mirror", "params": {"features": ["Rib", "RibFillet"], "plane": "YZ", "name": "Mir"}},
+        ])
+        r_mir = design_rules.check(s, profile="fdm_0.4", verbose=True)
+        n_mir = sum(len(v["findings"]) for v in r_mir["rules"].values())
+        ok("patterned fillet (#229): feature mirror of rib + fillet reports no hole findings",
+           n_mir == 0, f"findings={n_mir}")
+
+    with Session() as s:
+        s.batch([
+            {"command": "solid.box", "params": {"length": 100, "width": 60, "height": 10, "corner": [0, 0, 0], "name": "Plate"}},
+            {"command": "solid.cylinder", "params": {"diameter": 6, "height": 12, "base": [25, 30, -1], "operation": "cut", "name": "CylHole"}},
+            {"command": "solid.box", "params": {"length": 8, "width": 50, "height": 15, "corner": [8, 5, 10], "operation": "join", "name": "Rib"}},
+            {"command": "solid.fillet", "params": {"edges": [[8, 30, 10], [16, 30, 10]], "radius": 2, "name": "RibFillet"}},
+            {"command": "solid.pattern.rectangular", "params": {"features": ["CylHole", "Rib", "RibFillet"], "dir1": [1, 0, 0], "count1": 2, "spacing1": 35, "name": "Pat"}},
+        ])
+        r_mix = design_rules.check(s, profile="fdm_0.4", verbose=True)
+        ok("patterned fillet (#229): mixed pattern keeps both real holes and excludes copied fillets",
+           r_mix["rules"]["hole_edge_distance"]["ok_count"] == 2
+           and r_mix["rules"]["min_wall_thickness"]["ok_count"] == 2,
+           str({k: v["ok_count"] for k, v in r_mix["rules"].items() if v["ok_count"]}))
+
+    # 4. Unit checks on classify_hole_groups: closed cylinder vs radius mismatch vs definition-radius fallback
+    tl_unit = {
+        2: {"id": 2, "name": "Rib", "type": "BoxFeature"},
+        3: {"id": 3, "name": "RibFillet", "type": "FilletFeature", "definition": {"radius": "2 mm"}},
+        4: {"id": 4, "name": "Ribs", "type": "RectangularPatternFeature", "definition": {"features": [2, 3]}},
+    }
+    bbox_unit = {"min": [0.0, 0.0, 0.0], "max": [100.0, 60.0, 25.0]}
+    # Open quarter-cylinder matching fillet radius r=2.0 (excluded)
+    open_fillet_copy = [{
+        "name": "F4:face:18",
+        "cylinder": {"radius": 2.0, "axis": [0.0, -1.0, 0.0], "origin": [24.0, 55.0, 12.0]},
+        "point": [25.4, 30.0, 10.6],
+        "centroid": [25.2, 30.0, 10.8],
+        "normal": [-0.707, 0.0, 0.707],
+        "area": 157.08,
+    }]
+    # Closed full 360° cylinder with the same radius r=2.0 on the pattern (NOT excluded -> hole)
+    closed_hole_same_r = [{
+        "name": "F4:face:99",
+        "cylinder": {"radius": 2.0, "axis": [0.0, 0.0, 1.0], "origin": [50.0, 30.0, 0.0]},
+        "point": [52.0, 30.0, 5.0],
+        "centroid": [50.0, 30.0, 5.0],
+        "normal": [-1.0, 0.0, 0.0],
+        "area": 2.0 * math.pi * 2.0 * 10.0,
+    }]
+    # Open half-cylinder with different radius r=3.0 (NOT excluded -> hole/slot end)
+    open_slot_diff_r = [{
+        "name": "F4:face:77",
+        "cylinder": {"radius": 3.0, "axis": [0.0, 0.0, 1.0], "origin": [40.0, 30.0, 0.0]},
+        "point": [43.0, 30.0, 5.0],
+        "centroid": [41.9, 30.0, 5.0],
+        "normal": [-1.0, 0.0, 0.0],
+        "area": math.pi * 3.0 * 10.0,
+    }]
+    res_unit = g.classify_hole_groups(
+        None, "Body1",
+        [open_fillet_copy, closed_hole_same_r, open_slot_diff_r],
+        tl_unit, bbox=bbox_unit, probe=False, keep_open=True,
+    )
+    ok("classify_hole_groups (#229): excludes matching open fillet copy, keeps closed hole and other-radius arc",
+       res_unit == [False, True, True], f"got {res_unit}")
+
+
 def classify_points_checks():
     """#230: geometry.classify_hole_groups uses inspect.classify_points (0.47+, <= 256 points/call,
     no document revision bump) and falls back to probe cuts on unknown command or mesh bodies."""
@@ -12186,7 +12807,7 @@ def classify_points_checks():
         ("flansch", "flansch", {}, False),
         ("flansch_n6", "flansch", {"n": "6"}, False),
         ("gehaeuse", "gehaeuse", {}, True),
-        ("rippenplatte", "rippenplatte", {}, True),
+        ("rippenplatte", "rippenplatte", {}, False),  # #229: patterned fillet copies are recognized as blends, no ambiguous cylinders
         ("rohrhalter", "rohrhalter", {}, True),
         ("blechwinkel", "blechwinkel", {}, True),
         ("welle", "welle", {}, True),
@@ -12550,6 +13171,28 @@ def katalog_suche_checks():
     ok("katalog_suche: the material filter drops an entry scoped to another material and keeps a general one",
        ids == {"s_alu", "s_allg"} and ids_all == {"s_stahl", "s_alu", "s_allg"}, (ids, ids_all))
 
+    # #324 / review #323: token-based material/process filtering avoids false substring matches
+    sub_entries = [
+        syn("m_passiv", "Oberflaeche Passiviert", ["Passivierte Metalle"]),
+        syn("m_pa6", "Spritzguss Polyamid", ["PA 6"]),
+        syn("m_petg", "Druckteil PETG", ["PETG"]),
+        syn("m_pe", "Druckteil Polyethylen", ["PE-HD"]),
+        syn("m_stahl", "Werkstoff Stahlbau", ["Stahl"]),
+        syn("m_edel", "Werkstoff Rostfrei", ["Edelstahl"]),
+        dict(syn("p_fraes", "Taschen Fraesen"), geltungsbereich={"verfahren": ["Fräsen"]}),
+        dict(syn("p_gwf", "Gewinde Fraesen"), geltungsbereich={"verfahren": ["Gewindefräsen"]}),
+    ]
+    pa_ids = {r["id"] for r in ks.suche("Polyamid", sub_entries, 10, material="PA", min_score=0)}
+    pe_ids = {r["id"] for r in ks.suche("Druckteil", sub_entries, 10, material="PE", min_score=0)}
+    st_ids = {r["id"] for r in ks.suche("Werkstoff", sub_entries, 10, material="Stahl", min_score=0)}
+    ed_ids = {r["id"] for r in ks.suche("Werkstoff", sub_entries, 10, material="Edelstahl", min_score=0)}
+    cnc_ids = {r["id"] for r in ks.suche("Fraesen", sub_entries, 10, process="CNC-Fräsen", min_score=0)}
+    ok("katalog_suche: material/process filter avoids false substring hits (PA vs Passivierte, PE vs PETG, Stahl vs Edelstahl; #324)",
+       pa_ids == {"m_pa6"} and pe_ids == {"m_pe"}
+       and st_ids == {"m_stahl"} and ed_ids == {"m_edel"}
+       and cnc_ids == {"p_fraes"},
+       (pa_ids, pe_ids, st_ids, ed_ids, cnc_ids))
+
     # empty question and stop words only
     outs = [ks.search_tool(q, entries, dossiers) for q in ("", "   ", "der die und ist")]
     ok("katalog_suche: an empty question or only stop words give no hits and point to knowledge_gap",
@@ -12605,6 +13248,21 @@ def katalog_suche_checks():
     dump = json.dumps([h, f], ensure_ascii=False)
     ok("katalog_suche: a private entry is marked 'privat' and neither hit nor full entry show quote or file name",
        h.get("privat") is True and f.get("privat") is True and "GEHEIMES" not in dump and "geheim/" not in dump and "datei" not in dump, dump)
+
+    # #324 / review #323: private neighbours in full_entry (knowledge_entry) carry `privat: True` in both directions
+    pub_n = syn("pub_n", "Oeffentlicher Nachbar")
+    priv_out = dict(syn("priv_out", "Geheimer Ziel-Nachbar"), _privat=True,
+                    quellen=[{"werk": "Geheim", "stelle": "S. 1", "zitat": "GEHEIM"}])
+    priv_in = dict(syn("priv_in", "Geheimer Quell-Nachbar"), _privat=True,
+                   beziehungen=[{"typ": "gilt_fuer", "ziel": "pub_n"}])
+    pub_n["beziehungen"] = [{"typ": "leitet_ab", "ziel": "priv_out"}]
+    fn_pub = ks.full_entry("pub_n", [pub_n, priv_out, priv_in])
+    n_by_id = {n["id"]: n for n in fn_pub["nachbarn"]}
+    ok("katalog_suche: private neighbours in knowledge_entry carry privat=True in both directions (#324)",
+       n_by_id["priv_out"].get("privat") is True and n_by_id["priv_out"]["richtung"] == "aus"
+       and n_by_id["priv_in"].get("privat") is True and n_by_id["priv_in"]["richtung"] == "ein"
+       and "GEHEIM" not in json.dumps(fn_pub, ensure_ascii=False),
+       fn_pub["nachbarn"])
     many = [dict(syn(f"m{i}", "Gewindesteigung Feingewinde Regel " + "x" * i), **({"_privat": True} if i == 5 else {})) for i in range(6)]
     short_hits = ks.search_tool("Gewindesteigung Feingewinde Regel", many, [], limit=6)["hits"]
     ok("katalog_suche: a private entry is marked 'privat' in the short hits (rank 4 and later) too",
@@ -12646,21 +13304,26 @@ def katalog_suche_checks():
         r = None
     ok("katalog_suche: every word in `matched` occurs in the indexed text of the hit", r is None, r)
 
-    # #332: glossary split into en/de; English keys switch off by relative catalog share, German/code keys by content fields (excluding `stelle`)
+    # #324: glossary split into en/de; English keys stay active regardless of df and weight German targets above raw English;
+    # German/code keys switch off once present in content fields (excluding `stelle`); short-token multi-word keys keep full key
     en_gl, de_gl = ks._glossar()
     ok("katalog_suche: glossary splits non-empty disjoint en and de sections",
        bool(en_gl) and bool(de_gl) and not (set(en_gl) & set(de_gl)), (len(en_gl), len(de_gl), set(en_gl) & set(de_gl)))
+    ok("katalog_suche: short-token glossary keys keep their prefix token instead of collapsing (#324)",
+       "rating" not in en_gl and "limit" not in en_gl and "ip rating" in en_gl and "pv limit" in en_gl
+       and "trapezgewinde" not in {w for t in en_gl.get("thread", ()) for w in t},
+       (en_gl.get("ip rating"), en_gl.get("thread")))
+
     def _terms(question, idx):
         return {t for c in ks._concepts(question, idx) for t, _ in c}
     filler = [syn(f"f{i}", f"Platzhalter Eintrag {i}") for i in range(250)]
-    two_shaft = [dict(syn(f"sh{i}", "Welle"), quellen=[{"stelle": "Shaft design"}]) for i in range(2)]
-    three_shaft = [dict(syn(f"sh{i}", "Welle"), quellen=[{"stelle": "Shaft design"}]) for i in range(3)]
-    idx_250_2 = ks.Index(two_shaft + filler[:248])      # n=250, en_min=3: df("shaft")=2 < 3 -> active
-    idx_250_3 = ks.Index(three_shaft + filler[:247])    # n=250, en_min=3: df("shaft")=3 >= 3 -> off
-    idx_400_3 = ks.Index(three_shaft + [syn(f"g{i}", f"Platzhalter {i}") for i in range(397)])  # n=400, en_min=4: df("shaft")=3 < 4 -> active again
-    ok("katalog_suche: English glossary threshold scales with catalog size (#332)",
-       "welle" in _terms("shaft", idx_250_2) and "welle" not in _terms("shaft", idx_250_3) and "welle" in _terms("shaft", idx_400_3),
-       (_terms("shaft", idx_250_2), _terms("shaft", idx_250_3), _terms("shaft", idx_400_3)))
+    many_shaft = [dict(syn(f"sh{i}", "Welle Shaft"), quellen=[{"stelle": "Shaft design"}]) for i in range(10)]
+    idx_en = ks.Index(many_shaft + filler[:240])
+    shaft_c = ks._concepts("shaft", idx_en)[0]
+    shaft_weights = dict(shaft_c)
+    ok("katalog_suche: English glossary keys stay active regardless of catalog df and prefer German targets (#324)",
+       "welle" in _terms("shaft", idx_en) and shaft_weights.get("welle", 0) > shaft_weights.get("shaft", 0),
+       shaft_c)
     stelle_only = [dict(syn("st0", "Sicherungsring auf Welle"), quellen=[{"stelle": "Seegerring Katalog"}])]
     content_hit = [syn("c0", "Federring nach DIN 127")]
     idx_de = ks.Index(stelle_only + content_hit + [syn(f"g{i}", f"Platzhalter {i}") for i in range(398)])
@@ -12668,27 +13331,42 @@ def katalog_suche_checks():
        "sicherungsring" in _terms("Seegerring", idx_de) and "schraubensicherung" not in _terms("Federring", idx_de),
        (_terms("Seegerring", idx_de), _terms("Federring", idx_de)))
 
-    # #332 part 2: empty-result threshold for weak partial matches on off-topic ('keine') questions
+    # #324 / review #323: index_for reuses cached Index across fresh list objects with identical content, invalidates on edit
+    entries_copy = copy.deepcopy(entries)
+    idx_a = ks.index_for(entries)
+    idx_b = ks.index_for(entries_copy)
+    entries_copy[0]["aussage"] = entries_copy[0]["aussage"] + " geaendert"
+    idx_c = ks.index_for(entries_copy)
+    ok("katalog_suche: index_for caches Index by content signature across fresh list copies (#324)",
+       idx_a is idx_b and idx_c is not idx_a, (id(idx_a), id(idx_b), id(idx_c)))
+
+    # #332 part 2 + #324: empty-result threshold for weak partial matches on off-topic ('keine') questions
     # 1) partial match below MIN_SCORE (even with 2 matched words), 2) 3+-concept query with only 1 matched word
-    # (even with score >= MIN_SCORE), 3) full-concept match kept even with score < MIN_SCORE; min_score=0 disables both
-    syn_cut = [syn("c_rare", "Kegelrad Sonderbegriff")] + [
+    # (even with score >= MIN_SCORE), 3) multi-concept partial match with only compound chops (no direct alpha match),
+    # 4) full-concept match kept even with score < MIN_SCORE; min_score=0 disables guards
+    syn_cut = [syn("c_rare", "Kegelrad Sonderbegriff"), syn("c_sub", "Schritt Abstand Bohrung")] + [
         syn(f"c_pad{i}", f"Alpha Beta Fueller {i}") for i in range(40)
     ]
     q_low = "Alpha Beta Unbekannt"       # matches alpha & beta (high df -> low score < MIN_SCORE), misses unbekannt
     q_one = "Kegelrad Unbekannt1 Unbekannt2"  # matches only kegelrad (rare -> high score >= MIN_SCORE), 3 concepts
+    q_comp = "Schrittmotor Nietabstand Blindnieten"  # only compound chops ('schritt', 'abstand'), missing 'blindnieten'
     q_full = "Alpha Beta"                # all concepts matched -> kept even though score < MIN_SCORE
     raw_low = ks.suche(q_low, syn_cut, 5, min_score=0)
     raw_one = ks.suche(q_one, syn_cut, 5, min_score=0)
+    raw_comp = ks.suche(q_comp, syn_cut, 5, min_score=0)
     out_low = ks.search_tool(q_low, syn_cut, [])
     out_one = ks.search_tool(q_one, syn_cut, [])
+    out_comp = ks.search_tool(q_comp, syn_cut, [])
     hits_full = ks.suche(q_full, syn_cut, 5)
-    ok("katalog_suche: weak partial matches (low score or single matched word on multi-concept question) return no hits and point to knowledge_gap (#332)",
+    ok("katalog_suche: weak or compound-only partial matches return no hits and point to knowledge_gap (#324, #332)",
        raw_low and raw_low[0]["score"] < ks.MIN_SCORE and len(set(raw_low[0]["matched"])) >= 2
        and raw_one and raw_one[0]["score"] >= ks.MIN_SCORE and len(set(raw_one[0]["matched"])) == 1
+       and raw_comp and raw_comp[0]["score"] >= ks.MIN_SCORE
        and out_low["hits"] == [] and "knowledge_gap" in out_low["note"]
        and out_one["hits"] == [] and "knowledge_gap" in out_one["note"]
+       and out_comp["hits"] == [] and "knowledge_gap" in out_comp["note"]
        and bool(hits_full),
-       (raw_low[:1], raw_one[:1], out_low, out_one, hits_full[:1]))
+       (raw_low[:1], raw_one[:1], raw_comp[:1], out_low, out_one, out_comp, hits_full[:1]))
 
     # a gap report keeps weak related hits as candidates to cross-check (min_score=0), unlike knowledge_search
     from mechvane import server as _gap_server
@@ -12701,13 +13379,71 @@ def katalog_suche_checks():
     ok("katalog_suche: knowledge_gap still lists weak related entries as candidates (min_score=0, follow-up of #332)",
        bool(gap_low) and gap_low[0]["id"] == raw_low[0]["id"] and out_low["hits"] == [], (gap_low[:1], raw_low[:1]))
 
-    # regression threshold on the evaluation set (measured 2026-12-10: de 0.935, en 0.767); a buffer of a few
-    # questions, because nightly catalog branches (class A) merge without this check
+    # regression threshold on evaluation and holdout sets (#324: en >= 0.85 without loss on de)
     res = keval.evaluate(ks.suche, keval.load_questions(), entries, 5)
-    ok(f"katalog_suche: evaluation set hit@5 de >= 0.85 and en >= 0.65 (de {res['de']['hit']}, en {res['en']['hit']})",
-       res["de"]["hit"] >= 0.85 and res["en"]["hit"] >= 0.65, (res["de"], res["en"]))
-    ok(f"katalog_suche: evaluation set empty_ok > 0 for 'keine' questions (#332) (all {res['all']['empty_ok']}, de {res['de']['empty_ok']}, en {res['en']['empty_ok']})",
-       (res["all"]["empty_ok"] or 0.0) > 0, (res["all"], res["de"], res["en"]))
+    res_hold = keval.evaluate(ks.suche, keval.load_questions(root / "tests" / "knowledge" / "fragen_holdout.jsonl"), entries, 5)
+    ok(f"katalog_suche: evaluation set hit@5 de >= 0.90 and en >= 0.85 (de {res['de']['hit']}, en {res['en']['hit']})",
+       res["de"]["hit"] >= 0.90 and res["en"]["hit"] >= 0.85, (res["de"], res["en"]))
+    ok(f"katalog_suche: holdout set hit@5 de >= 0.875 and en >= 0.85 (de {res_hold['de']['hit']}, en {res_hold['en']['hit']})",
+       res_hold["de"]["hit"] >= 0.875 and res_hold["en"]["hit"] >= 0.85, (res_hold["de"], res_hold["en"]))
+    ok(f"katalog_suche: evaluation and holdout empty_ok >= 0.5 for 'keine' questions (#324) (eval {res['all']['empty_ok']}, hold {res_hold['all']['empty_ok']})",
+       (res["all"]["empty_ok"] or 0.0) >= 0.5 and (res_hold["all"]["empty_ok"] or 0.0) >= 0.5,
+       (res["all"], res_hold["all"]))
+
+    # #355: hyphenated glossary keys match both hyphenated and spaced queries even when the joined token is absent from index.df
+    with tempfile.TemporaryDirectory() as td:
+        gl_path = Path(td) / "glossar.json"
+        gl_path.write_text(json.dumps({
+            "en": {
+                "k-factor": ["k-faktor", "abwicklung"],
+                "o-ring gland": ["einbauraum", "o-ring-nut", "nut"],
+            },
+            "de": {},
+        }), encoding="utf-8")
+        old_gl_path = ks.GLOSSAR
+        ks.GLOSSAR = gl_path
+        ks._glossar.cache_clear()
+        try:
+            idx_hy = ks.Index([
+                syn("hk", "K-Faktor Abwicklung Blech"),
+                syn("ho", "O-Ring Einbauraum O-Ring-Nut"),
+            ])
+            c_kf_hy = ks._concepts("k-factor", idx_hy)
+            c_kf_sp = ks._concepts("k factor", idx_hy)
+            c_or_hy = ks._concepts("o-ring gland", idx_hy)
+            c_or_sp = ks._concepts("o ring gland", idx_hy)
+        finally:
+            ks.GLOSSAR = old_gl_path
+            ks._glossar.cache_clear()
+    ok("katalog_suche: hyphenated glossary keys match both hyphenated and spaced queries (#355)",
+       len(c_kf_hy) == 1 and "abwicklung" in dict(c_kf_hy[0])
+       and len(c_kf_sp) == 1 and "abwicklung" in dict(c_kf_sp[0])
+       and len(c_or_hy) == 1 and "einbauraum" in dict(c_or_hy[0])
+       and len(c_or_sp) == 1 and "einbauraum" in dict(c_or_sp[0]),
+       (c_kf_hy, c_kf_sp, c_or_hy, c_or_sp))
+    real_idx = ks.index_for(entries)
+    c_real_or = ks._concepts("o ring gland", real_idx)
+    c_real_ec = ks._concepts("e-clip", real_idx)
+    c_real_nl = ks._concepts("non-locating bearing", real_idx)
+    ok("katalog_suche: real catalog hyphenated keys match spaced and hyphenated queries (#355)",
+       len(c_real_or) == 1 and "einbauraum" in dict(c_real_or[0])
+       and len(c_real_ec) == 1 and "sicherungsring" in dict(c_real_ec[0])
+       and len(c_real_nl) == 1 and "loslager" in dict(c_real_nl[0]) and "festlager" not in dict(c_real_nl[0]),
+       (c_real_or, c_real_ec, c_real_nl))
+
+    # #355: Index.expand limits alt_stem length (gehaertet -> haertepruefung not STEM_FACTOR) and matches shorter base forms (aenderungen -> aendern)
+    idx_exp = ks.Index([
+        syn("h1", "Haerte Haerten Haertepruefung"),
+        syn("a1", "Aendern Aenderungsdienst"),
+    ])
+    exp_geh = dict(idx_exp.expand("gehaertet"))
+    exp_aen = dict(idx_exp.expand("aenderungen"))
+    ok("katalog_suche: Index.expand bounds alt_stem length and matches shorter base forms (#355)",
+       exp_geh.get("haerte") == ks.STEM_FACTOR and exp_geh.get("haerten") == ks.STEM_FACTOR
+       and exp_geh.get("haertepruefung", 0) < ks.STEM_FACTOR
+       and exp_aen.get("aendern") == ks.STEM_FACTOR
+       and exp_aen.get("aenderungsdienst", 0) < ks.STEM_FACTOR,
+       (exp_geh, exp_aen))
 
 
 def main():
@@ -12818,6 +13554,7 @@ def main():
             bolted_review_205_checks(tmp)
             bolted_249_link_blocked_checks(tmp)
             classify_points_checks()
+            patterned_fillet_checks()
             if _private_tool("audit_run.sh"):
                 audit_checks(tmp)
             heavy_lock_checks(tmp)

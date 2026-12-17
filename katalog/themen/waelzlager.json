@@ -9,8 +9,10 @@
       "id": "f1",
       "frage": "Welche Belastungsarten nehmen Wälzlager je nach Bauform auf, und wie beeinflusst das die Lagerwahl?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_bauformen_belastungsarten_lagerwahl"
+      ]
     },
     {
       "id": "f2",
@@ -25,15 +27,19 @@
       "id": "f3",
       "frage": "Welche dynamische Tragzahl C ist für Wälzlager maßgebend, und in welcher Einheit wird sie angegeben?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_dynamische_tragzahl_c"
+      ]
     },
     {
       "id": "f4",
       "frage": "Welche statische Tragzahl C0 ist für Stillstand oder sehr langsame Drehung maßgebend, und in welcher Einheit wird sie angegeben?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_statische_tragzahl_c0"
+      ]
     },
     {
       "id": "f5",

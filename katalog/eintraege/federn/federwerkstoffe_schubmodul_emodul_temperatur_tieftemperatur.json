@@ -1,0 +1,178 @@
+{
+  "id": "federwerkstoffe_schubmodul_emodul_temperatur_tieftemperatur",
+  "aussage": "Bei metallischen Federwerkstoffen nehmen sowohl der Schubmodul G als auch der Elastizitätsmodul E mit steigender Betriebstemperatur T kontinuierlich ab (weil zunehmende thermische Schwingungen im Kristallgitter und Änderungen der Kristallstruktur die Rückstellkräfte mindern), sodass die Federkraft bzw. Federrate bei Erwärmung sinkt; umgekehrt steigen Zugfestigkeit und Elastizitätsmodul bei Kälte an. Gutekunst gibt für die Auslegung bei erhöhten Temperaturen (bezogen auf die Kennwerte G_20 und E_20 bei 20 °C Raumtemperatur) die lineare Näherungsformel G_t = G_20 · (3620 - T) / 3600 bzw. E_t = E_20 · (3620 - T) / 3600 (T in °C; dies entspricht einem Abfall von ca. 5 % bei 200 °C). Differenzierte Werkstoffmessungen nach Richter (TU Graz / 4Ming) zeigen für den E-Modul zwischen 20 °C, 200 °C, 400 °C und 600 °C je nach Stahlgruppe unterschiedliche Abnahmen: niedriglegierte Stähle 212 -> 199 -> 184 -> 164 GPa, austenitische Stähle 196 -> 186 -> 179 -> 157 GPa und Stähle mit ca. 12 % Cr 216 -> 200 -> 177 -> 127 GPa (Aluminiumlegierungen 70 -> 63 GPa bei 200 °C). Im Tieftemperaturbereich nimmt die Zähigkeit vieler Werkstoffe ab, sodass Sprödbruchgefahr besteht und unlegierte bzw. ölschlussvergütete Federstähle nicht für Extremkälte geeignet sind; als minimale Einsatztemperaturen nennen die Hersteller (Gutekunst, Formfedern, Febrotec, Hopp): (1) Unlegierte patentiert gezogene Drähte (EN 10270-1) und ölschlussvergütete Ventilfederdrähte (EN 10270-2) sowie C67S/C75S/C85S und 51CrV4: -60 °C (Gutekunst, Hopp für EN 10270-2) bzw. konservativer -40 °C (Febrotec). (2) Nichtrostende austenitische bzw. ausscheidungshärtende Federstähle (1.4310, 1.4568, 1.4401): -200 °C (Gutekunst, Formfedern, Febrotec für 1.4310/1.4568), während Hopp für runde Federstahldrähte nach EN 10270-3 (1.4310, 1.4568, 1.4571) deutlich konservativer nur -30 °C angibt. (3) Kupferlegierungen (CuSn6, CuZn36, CuBe2, CuNi18Zn20): -200 °C (Gutekunst, Formfedern) bis -250 °C (Febrotec für CuSn6 und CuBe2). (4) Nickelbasislegierungen: Nimonic 90 (2.4632) und Inconel 718 (2.4668) bis -100 °C (Gutekunst, Formfedern), Hastelloy C4 (2.4610) bis -200 °C (Febrotec), Inconel X-750 (2.4669) bis -100 °C (Gutekunst) bzw. -200 °C (Formfedern).",
+  "werte": [
+    {
+      "name": "Temperaturabhängiger Schubmodul G_t bezogen auf G_20 bei 20 °C (Gutekunst 1x1)",
+      "wert": "G_t = G_20 · (3620 - T) / 3600",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Temperaturabhängiger Elastizitätsmodul E_t bezogen auf E_20 bei 20 °C (Gutekunst 1x1)",
+      "wert": "E_t = E_20 · (3620 - T) / 3600",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul niedriglegierter Stähle bei 20 / 200 / 400 / 600 °C (4Ming / TU Graz)",
+      "bereich": [164, 212],
+      "einheit": "GPa"
+    },
+    {
+      "name": "Elastizitätsmodul niedriglegierter Stähle bei 200 °C (4Ming / TU Graz)",
+      "wert": 199,
+      "einheit": "GPa"
+    },
+    {
+      "name": "Elastizitätsmodul austenitischer Stähle bei 20 / 200 / 400 / 600 °C (4Ming / TU Graz)",
+      "bereich": [157, 196],
+      "einheit": "GPa"
+    },
+    {
+      "name": "Elastizitätsmodul austenitischer Stähle bei 200 °C (4Ming / TU Graz)",
+      "wert": 186,
+      "einheit": "GPa"
+    },
+    {
+      "name": "Elastizitätsmodul 12-%-Chromstähle bei 20 / 200 / 400 / 600 °C (4Ming / TU Graz)",
+      "bereich": [127, 216],
+      "einheit": "GPa"
+    },
+    {
+      "name": "Elastizitätsmodul 12-%-Chromstähle bei 200 °C (4Ming / TU Graz)",
+      "wert": 200,
+      "einheit": "GPa"
+    },
+    {
+      "name": "Minimale Einsatztemperatur Federstahldraht EN 10270-1 (Gutekunst -60 °C; Febrotec -40 °C)",
+      "bereich": [-60, -40],
+      "einheit": "°C"
+    },
+    {
+      "name": "Minimale Einsatztemperatur ölschlussvergüteter Ventilfederdraht EN 10270-2 (Gutekunst/Hopp -60 °C; Febrotec -40 °C)",
+      "bereich": [-60, -40],
+      "einheit": "°C"
+    },
+    {
+      "name": "Minimale Einsatztemperatur nichtrostende Federstähle 1.4310 / 1.4568 / 1.4401 (Gutekunst/Formfedern/Febrotec)",
+      "wert": -200,
+      "einheit": "°C"
+    },
+    {
+      "name": "Minimale Einsatztemperatur nichtrostende Federstahldrähte EN 10270-3 (1.4310, 1.4568, 1.4571 laut Hopp)",
+      "wert": -30,
+      "einheit": "°C"
+    },
+    {
+      "name": "Minimale Einsatztemperatur Kupfer-Federlegierungen CuSn6 / CuBe2 (Gutekunst/Formfedern -200 °C; Febrotec -250 °C)",
+      "bereich": [-250, -200],
+      "einheit": "°C"
+    },
+    {
+      "name": "Minimale Einsatztemperatur Inconel X-750 (2.4669) (Gutekunst -100 °C; Formfedern -200 °C)",
+      "bereich": [-200, -100],
+      "einheit": "°C"
+    },
+    {
+      "name": "Minimale Einsatztemperatur Nimonic 90 (2.4632) und Inconel 718 (2.4668) (Gutekunst, Formfedern)",
+      "wert": -100,
+      "einheit": "°C"
+    },
+    {
+      "name": "Minimale Einsatztemperatur Hastelloy C4 (2.4610, Febrotec)",
+      "wert": -200,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "EN 10270-1",
+      "EN 10270-2",
+      "EN 10270-3",
+      "1.4310",
+      "1.4568",
+      "1.4401",
+      "51CrV4",
+      "CuSn6",
+      "CuZn36",
+      "CuBe2",
+      "Inconel X-750",
+      "Nimonic 90",
+      "Hastelloy C4"
+    ],
+    "verfahren": [
+      "Federauslegung",
+      "Kaltumformen",
+      "Tieftemperatureinsatz",
+      "Hochtemperatureinsatz"
+    ],
+    "feature": [
+      "Druckfeder",
+      "Zugfeder",
+      "Schenkelfeder",
+      "Tellerfeder",
+      "Schubmodul",
+      "Elastizitätsmodul"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.federnshop.com/download/pdf/Gutekunst-Federn-1x1-2013-D.pdf",
+      "stelle": "Gutekunst Federn – Das Federn 1x1, Kap. 1.3.5 Einfluss der Arbeitstemperatur und Tabelle 1.5 (S. 9–10)",
+      "zitat": "Außerdem nehmen die für die Federfunktion wichtigen Werkstoffeigenschaften Elastizitätsmodul und Schubmodul mit steigender Temperatur ab.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://blog.federnshop.com/auslegung-metallfedern-grundlagen/",
+      "stelle": "Gutekunst Federn Blog – Auslegung von Metallfedern (Grundlagen), Abschnitt Einfluss der Arbeitstemperatur",
+      "zitat": "Damit ist es dem Konstrukteur möglich, die tatsächlichen Federkräfte bei der voraussichtlichen Betriebstemperatur zu bestimmen.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://blog.federnshop.com/tieftemperatur-federwerkstoffe/",
+      "stelle": "Gutekunst Federn Blog – Federstahl für tiefe Temperaturen, Tabelle Empfehlungen für den Tieftemperatureinsatz",
+      "zitat": "Trotz steigender Zugfestigkeit wirken sich tiefe Temperaturen ungünstig auf den Werkstoff aus, da die Zähigkeit abnimmt und Sprödbrüche auftreten können.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://4ming.de/de/forming-handbuch/e-modul-und-temperatur/",
+      "stelle": "4Ming Handbuch zur Blechumformung, Kap. 1.1.1 E-Modul & Temperatur (nach Richter, TU Graz 2011, Tbl. 1)",
+      "zitat": "Mit steigender Temperatur nimmt das E-Modul bei vielen Metallen ab, was auf den thermischen Ausdehnungskoeffizienten α und Veränderungen der Kristallstruktur zurückzuführen ist.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.febrotec.com/index.php?module=explorer&index[explorer][action]=download&index[explorer][file]=werkstofftabelle/material_for-springs_en.pdf",
+      "stelle": "Febrotec – Material for Springs V2019-01-24 (Tmin/Tmax für 1.1200, 1.1211, 1.71xx, 1.8159, 1.4310, 1.4568, CuSn6, CuBe2, Hastelloy C4)",
+      "zitat": "Patented drawn music wire",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://info.formfedern.com/federstahlbleche-eigenschaften/",
+      "stelle": "Formfedern Info – Federstahlbleche und ihre Eigenschaften (Max. Einsatztemperatur von -200 / -100 °C für 1.4310, 1.4568, 1.4401, CuSn6, CuBe2, Nimonic 90, Inconel X-750, Inconel 718)",
+      "zitat": "Die Federstahlbleche, bzw. Federbanstähle aus Kupferberyllium CuBe2 haben eine gute Kälteunempfindlichkeit und eignen sich so für extrem tiefe Temperaturen bis in die Nähe des absoluten Nullpunktes.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.hopp-federn.de/_Resources/Persistent/f0660e3066e311f18ad9891b3d23fab656b9d8f0/HOPP_Federwerkstoffe_fu%CC%88r_runde_Federstahldraehte.pdf",
+      "stelle": "HOPP Federn – Federwerkstoffe für runde Federstahldrähte (Einsatzbereiche VDCrV -60 °C, EN 10270-3 -30 °C)",
+      "zitat": "für hohe dynamische Beanspruchung",
+      "abgerufen": "2026-12-16"
+    }
+  ],
+  "begruendung": "Da der Schubmodul G bei Schraubendruck-, Zug- und Drehstabfedern sowie der Elastizitätsmodul E bei Schenkel-, Blatt- und Tellerfedern linear in die Federrate eingeht, verringert ein Modulabfall bei erhöhter Temperatur die Federkraft direkt proportional (Gutekunst 1x1). Ursache der Modulabnahme sind thermische Ausdehnung und Veränderungen der Kristallstruktur (4Ming). Im Tieftemperaturbereich steigt die Zugfestigkeit zwar an, zugleich sinkt jedoch die Werkstoffzähigkeit, sodass bei ferritisch-perlitischen bzw. unlegierten Drähten Sprödbruch droht und austenitische nichtrostende Stähle sowie Kupfer- und Nickellegierungen vorzuziehen sind (Gutekunst 1x1, Blog).",
+  "ausnahmen": "Abweichungen und Einschränkungen zwischen den Quellen: (1) Die pauschale Gutekunst-Formel (3620 - T)/3600 unterstellt für alle metallischen Federwerkstoffe denselben linearen Temperaturgradienten; werkstoffspezifische Daten nach Richter (TU Graz / 4Ming) zeigen jedoch für den E-Modul bei 200 °C unterschiedlich starke Abfälle von rund 5,1 % bei austenitischen Stählen über 6,1 % bei niedriglegierten Stählen bis zu 7,4 % bei 12-%-Chromstählen (und über 400 °C ein nichtlineares Abfallen bei 12-%-Cr-Stählen). (2) Bei den minimalen Einsatztemperaturen unterscheiden sich die Herstellerempfehlungen teils deutlich: EN 10270-1/2 -60 °C (Gutekunst, Hopp für EN 10270-2) vs. -40 °C (Febrotec); 1.4310 und 1.4568 -200 °C (Gutekunst, Formfedern, Febrotec) vs. -30 °C (Hopp); CuSn6 und CuBe2 -200 °C (Gutekunst, Formfedern) vs. -250 °C (Febrotec); Inconel X-750 -100 °C (Gutekunst) vs. -200 °C (Formfedern). (3) Im Tieftemperatureinsatz sind Bearbeitungsfehler an der Oberfläche (z. B. Riefen) und enge Biegeradien wegen der erhöhten Kerb- und Sprödbruchgefahr zu vermeiden (Gutekunst 1x1, Blog). (4) Bei erhöhten Temperaturen tritt zusätzlich zum reversiblen Modulabfall eine zeitabhängige plastische Relaxation auf.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "federwerkstoffe_schubmodul_stahl_kupferlegierungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schraubendruckfedern_relaxation_temperatur_waermefeste_werkstoffe"
+    }
+  ]
+}

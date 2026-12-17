@@ -1,0 +1,115 @@
+{
+  "id": "radialgleitlager_uebergangsdrehzahl_sommerfeldzahl_hmin",
+  "aussage": "Die Übergangsdrehzahl n_ü markiert beim hydrodynamischen Radialgleitlager den Übergangspunkt zwischen Mischreibung und vollständiger Flüssigkeitsreibung, bei dem die minimale Schmierfilmdicke h_min (auch h_0) gerade die zulässige Mindestschmierfilmhöhe h_lim (auch h_0,zul; Kennzahl für den Übergang zur Mischreibung nach ISO 7902-1 / ISO 7902-3 bzw. DIN 31652-3 aus Rauheiten R_zB, R_zJ, Filterpartikelgröße f, Wellenschiefstellung, Durchbiegung und Welligkeit) erreicht. Die Berechnung erfolgt nach ingenieurkurse.de und MITCalc (ISO 7902 / DIN 31652) in vier Schritten: (1) Relative Übergangsexzentrizität ε_ü (bei ingenieurkurse.de φ_ü) aus dem effektiven relativen Lagerspiel Ψ = (R - r) / R = s / D und der zulässigen Mindestschmierfilmhöhe berechnen: ε_ü = e_max / (R - r) = 1 - h_lim / (r · Ψ) = 1 - 2 · h_lim / (D · Ψ). (2) Zugehörige Übergangs-Sommerfeldzahl So_ü (bei MITCalc Sou) aus den Gleitlager-Kennfeldern oder Tabellen (ISO 7902-2 für B/D = 0,25 bis 1,5 und Umschlingungswinkel Ω = 90° bis 360°) zu ε_ü und B/D ablesen bzw. interpolieren. (3) Gleichung der Sommerfeldzahl So = (p̄ · Ψ²) / (η · ω) = (F · Ψ²) / (D · B · η · ω) nach der Übergangs-Winkelgeschwindigkeit auflösen: ω_ü = (p̄ · Ψ²) / (η · So_ü) mit der mittleren Flächenpressung p̄ = F / (B · D) und der effektiven dynamischen Schmierstoffviskosität η bei Schmierfilmtemperatur. (4) Übergangsdrehzahl berechnen: n_ü = ω_ü / (2 · π) (in 1/s; bzw. · 60 in 1/min). Hinweis zur Quellennotation: ingenieurkurse.de verwendet in der Formel das Symbol ν für die Schmierstoffviskosität, während MITCalc (ISO 7902) physikalisch konsistent mit der dynamischen Viskosität η (in Pa·s) rechnet. Im stabilen Flüssigkeitsreibungsbetrieb gibt MITCalc den Sommerfeldzahlbereich 1 < So < 15 an (So > 15: Gefahr des Gleitflächenkontakts; ε > 0,96: Grenzreibung der Rauheitsspitzen; ε < 0,70: Gefahr selbsterregter Schwingungen), während ingenieurkurse.de 1 < So < 10 als Sollgrenzen in der Praxis und 10 < So <= ∞ als Mischreibungsgebiet ausweist.",
+  "werte": [
+    {
+      "name": "Formel relative Übergangsexzentrizität ε_ü (bzw. φ_ü)",
+      "wert": "ε_ü = 1 - h_lim / (r · Ψ) = 1 - 2 · h_lim / (D · Ψ)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Sommerfeldzahl So (Radialgleitlager)",
+      "wert": "So = (p̄ · Ψ²) / (η · ω) = (F · Ψ²) / (D · B · η · ω)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel minimale Schmierfilmdicke h_min (bzw. h_0)",
+      "wert": "h_min = 0,5 · D · Ψ_eff · (1 - ε) ≥ h_lim",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Übergangs-Winkelgeschwindigkeit ω_ü aus So_ü",
+      "wert": "ω_ü = (p̄ · Ψ²) / (η · So_ü)",
+      "einheit": "1/s"
+    },
+    {
+      "name": "Formel Übergangsdrehzahl n_ü",
+      "wert": "n_ü = ω_ü / (2 · π)",
+      "einheit": "1/s"
+    },
+    {
+      "name": "Stabiler Bereich Sommerfeldzahl So im Flüssigkeitsreibungsbetrieb (MITCalc)",
+      "bereich": [1, 15],
+      "einheit": ""
+    },
+    {
+      "name": "Praxis-Sollgrenzen Sommerfeldzahl So (ingenieurkurse.de)",
+      "bereich": [1, 10],
+      "einheit": ""
+    },
+    {
+      "name": "Grenz-Exzentrizität ε ab der Grenzreibung der Rauheitsspitzen entsteht (MITCalc)",
+      "wert": 0.96,
+      "einheit": ""
+    },
+    {
+      "name": "Untere Grenze Exzentrizität ε gegen selbsterregte Schwingungen (MITCalc)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Breitenverhältnis B/D der ISO 7902-2 Kennfelder (MITCalc)",
+      "bereich": [0.25, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Umschlingungswinkel Ω der ISO 7902-2 Kennfelder (MITCalc)",
+      "bereich": [90, 360],
+      "einheit": "°"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Gleitlagerwerkstoff",
+      "Schmieröl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Gleitlagerung",
+      "Hydrodynamische Schmierung"
+    ],
+    "feature": [
+      "Radialgleitlager",
+      "Gleitlager",
+      "Schmierspalt",
+      "Sommerfeldzahl"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-2/gleitlager/lagerverlustleistung-und-uebergangsdrehzahl.html",
+      "stelle": "Maschinenelemente 2 – Lagerverlustleistung und Übergangsdrehzahl, Abschnitt Übergangsdrehzahl",
+      "zitat": "Das Ergebnis aus dieser Berechnung ermöglicht eine Bestimmung der zugehörigen Sommerfeldzahl $ So_{ü} in diesem Punkt mit Hilfe eines entsprechenden Diagramms:",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-2/gleitlager/betriebszustand-und-hoehe-des-schmierspalts.html",
+      "stelle": "Maschinenelemente 2 – Betriebszustand und Höhe des Schmierspalts, Abschnitte Spalthöhe und Sommerfeldzahl",
+      "zitat": "Die Sommerfeldzahl $ So $ ist eine dimensionslose Kennzahl und stellt einen Zusammenhang zwischen Traglast, Geometrie, Drehzahl und Viskosität des verwendeten Öls her:",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc Hydrodynamische Radialgleitlager (ISO 7902 / DIN 31652) – Sommerfeldzahl, hlim und Abschnitte 2.82, 2.98, 2.99",
+      "zitat": "Die zulässige minimale Schmierfilmdicke als charakteristische Kennzahl für den Übergang zur Mischreibung (siehe ISO 7902-1:2020, 7.6) lässt sich aus der folgenden Formel wie in der Abbildung dargestellt ermitteln.",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Sinkt die Drehzahl eines Radialgleitlagers oder steigt die Lagerbelastung, nimmt die hydrodynamische Tragfähigkeit ab und der Wellenzapfen verlagert sich stärker exzentrisch in der Bohrung, bis die minimale Schmierfilmdicke h_min die zulässige Grenzfilmdicke h_lim unterschreitet und Rauheitsspitzen in Kontakt treten (Mischreibung). Weil nach dem Ähnlichkeitsgesetz der hydrodynamischen Schmierung (ingenieurkurse.de, MITCalc / ISO 7902) die dimensionslose Übergangs-Sommerfeldzahl So_ü bei gegebenem Breitenverhältnis B/D eindeutig der Übergangsexzentrizität ε_ü zugeordnet ist, lässt sich aus der geometrisch definierten Grenzfilmdicke h_lim über So_ü unmittelbar die Übergangsdrehzahl n_ü bestimmen.",
+  "ausnahmen": "Die Berechnung gilt für stationär belastete hydrodynamische Kreiszylinder-Radialgleitlager im laminaren Strömungsbereich (MITCalc: Prüfung über die Reynoldszahl Re; ISO 7902-2 Kennfelder gelten für B/D = 0,25 bis 1,5 und Umschlingungswinkel Ω = 90° bis 360°). Für die Schmierstoffviskosität verwendet MITCalc die temperaturabhängige effektive dynamische Viskosität η (in Pa·s, iterativ aus der Wärmebilanz bestimmt), während ingenieurkurse.de abweichend das Symbol ν notiert. Bei sehr präziser Fertigung, Montage und Gleitflächenqualität kann die tatsächliche Grenzdrehzahl zur Mischreibung laut MITCalc (Abschnitt 2.82) nur etwa halb so hoch liegen wie der Richtwert; für die Praxis nennt MITCalc 1 < So < 15 als stabilen Flüssigkeitsreibungsbereich, ingenieurkurse.de hingegen 1 < So < 10 als Sollgrenzen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_lagerbreite_durchmesser_verhaeltnis"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_mischreibung_oberflaechenrauheit_ra_rz"
+    }
+  ]
+}

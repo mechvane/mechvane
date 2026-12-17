@@ -1,0 +1,125 @@
+{
+  "id": "knicklinien_imperfektionsbeiwerte_en1993_1_1",
+  "aussage": "Nach DIN EN 1993-1-1 (Eurocode 3, Abschnitt 6.3.1.2, Tabelle 6.1 und Tabelle 6.2) werden Druckstabquerschnitte für den Biegeknicknachweis fünf Knicklinien (a0, a, b, c, d) mit zugehörigen Imperfektionsbeiwerten α zugeordnet: Knicklinie a0 -> α = 0,13 (günstigste Knicklinie mit geringstem Imperfektionseinfluss), a -> α = 0,21, b -> α = 0,34, c -> α = 0,49, d -> α = 0,76 (ungünstigste Knicklinie; übereinstimmend bei bauforumstahl Tabelle 8, Dlubal KB 000604 und Lead Group). Die Zuordnung in Tabelle 6.2 richtet sich nach Querschnittstyp, Herstellungsverfahren, Abmessungsverhältnis h/b, Flanschdicke tf, Stahlgüte und Ausweichachse: (1) Gewalzte doppeltsymmetrische I-Profile (bauforumstahl Tabelle 7): bei h/b > 1,2 und tf <= 40 mm -> y-y in Knicklinie a, z-z in b (S235/S275/S355/S420) bzw. beide in a0 (S460); bei h/b > 1,2 und 40 mm <= tf <= 100 mm -> y-y in b, z-z in c (S235–S420) bzw. beide in a (S460); bei h/b <= 1,2 und tf <= 100 mm -> y-y in b, z-z in c (S235–S420) bzw. beide in a (S460); bei h/b <= 1,2 und tf > 100 mm -> y-y und z-z in d (S235–S420) bzw. in c (S460). (2) Hohlprofile (CHS, RHS, SHS; EurocodeApplied und Lead Group): warmgefertigte Hohlprofile -> Knicklinie a für S235–S420 bzw. a0 für S460; kaltgefertigte Hohlprofile -> Knicklinie c für S235–S460. (3) U-Profile, T-Profile und Vollquerschnitte -> Knicklinie c; Winkelprofile -> Knicklinie b (Lead Group, für S235–S420).",
+  "werte": [
+    {
+      "name": "Imperfektionsbeiwert α Knicklinie a0 (EN 1993-1-1 Tabelle 6.1)",
+      "wert": 0.13,
+      "einheit": ""
+    },
+    {
+      "name": "Imperfektionsbeiwert α Knicklinie a (EN 1993-1-1 Tabelle 6.1)",
+      "wert": 0.21,
+      "einheit": ""
+    },
+    {
+      "name": "Imperfektionsbeiwert α Knicklinie b (EN 1993-1-1 Tabelle 6.1)",
+      "wert": 0.34,
+      "einheit": ""
+    },
+    {
+      "name": "Imperfektionsbeiwert α Knicklinie c (EN 1993-1-1 Tabelle 6.1)",
+      "wert": 0.49,
+      "einheit": ""
+    },
+    {
+      "name": "Imperfektionsbeiwert α Knicklinie d (EN 1993-1-1 Tabelle 6.1)",
+      "wert": 0.76,
+      "einheit": ""
+    },
+    {
+      "name": "Imperfektionsbeiwert α Bereich Knicklinien a0 bis d (EN 1993-1-1 Tabelle 6.1)",
+      "bereich": [0.13, 0.76],
+      "einheit": ""
+    },
+    {
+      "name": "Flanschdicken-Grenze tf gewalzte I-Profile h/b > 1,2 (a/b vs. b/c, S235–S420)",
+      "wert": 40,
+      "einheit": "mm"
+    },
+    {
+      "name": "Flanschdicken-Grenze tf gewalzte I-Profile h/b <= 1,2 (b/c vs. d/d, S235–S420)",
+      "wert": 100,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profilverhältnis-Grenze h/b gewalzte doppeltsymmetrische I-Profile (Tabelle 6.2)",
+      "wert": 1.2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "S235",
+      "S275",
+      "S355",
+      "S420",
+      "S460"
+    ],
+    "verfahren": [
+      "Stahlbau",
+      "Warmwalzen",
+      "Kaltumformen",
+      "Schweißkonstruktion"
+    ],
+    "feature": [
+      "Druckstab",
+      "Stütze",
+      "I-Profil",
+      "Hohlprofil",
+      "U-Profil",
+      "T-Profil",
+      "Winkelprofil",
+      "Vollquerschnitt",
+      "Biegeknicken"
+    ],
+    "groesse": [
+      "tf <= 40 mm",
+      "40 mm <= tf <= 100 mm",
+      "tf > 100 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://bauforumstahl.de/wp-content/uploads/2024/10/Bemessungshilfen_Stuetzen_im_Geschossbau.pdf",
+      "stelle": "bauforumstahl Nr. B 503 – Stützen im Geschossbau, Abschnitt 2.1.3 Einstufung in die Knicklinie, Tabelle 7 und Tabelle 8 (S. 22)",
+      "zitat": "Tabelle 8: Imperfektionsbeiwert α",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.dlubal.com/de/support-und-schulungen/support/knowledge-base/000604",
+      "stelle": "Dlubal Knowledge Base KB 000604 – Manuelle Anpassung der Knicklinie nach EN 1993-1-1, Tabelle Imperfektionsbeiwerte",
+      "zitat": "Die günstigste Knicklinie a0 steht für den geringsten Einfluss der Imperfektionen und liefert somit bei gleicher Schlankheit eine höhere Biegknicktragfähigkeit. Die ungünstigste Knicklinie mit dem größten Imperfektionsbeiwert ist Knicklinie d.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/rhs-design-properties",
+      "stelle": "EurocodeApplied – Design properties for rectangular and square hollow sections (RHS/SHS), Buckling curves (EN 1993-1-1 Table 6.2)",
+      "zitat": "The appropriate buckling curve for rectangular hollow sections and square hollow sections is specified in EN1993-1-1 Table 6.2 depending on the steel yield stress fy, and whether the section is hot finished or cold formed as described in the following table:",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.leadgroup.uk/eurocodes/bs-en-1993-1-1",
+      "stelle": "Lead Group – BS EN 1993-1-1 Eurocode 3 Part 1-1, Section Buckling curves and imperfection factors",
+      "zitat": "Table 6.1 gives alpha as 0.13, 0.21, 0.34, 0.49 and 0.76 for curves a0, a, b, c and d, and clause 6.3.1.2(4) allows buckling to be ignored where the slenderness does not exceed 0.2 or the ratio of design force to elastic critical force does not exceed 0.04.",
+      "abgerufen": "2026-12-16"
+    }
+  ],
+  "begruendung": "Die Knicklinien und der zugehörige Imperfektionsbeiwert α erfassen den Einfluss geometrischer und struktureller Imperfektionen (insbesondere Eigenspannungen) auf die Abminderung der Biegeknicktragfähigkeit χ in Abhängigkeit vom bezogenen Schlankheitsgrad (bauforumstahl, Dlubal KB 000604). Hochfeste Stähle wie S460 weisen geringere auf die Streckgrenze bezogene Eigenspannungen und damit geringere strukturelle Imperfektionen auf, weshalb sie günstigeren Knicklinien (z. B. a0 statt a) zugeordnet werden (bauforumstahl); umgekehrt erhalten kaltgefertigte Hohlprofile wegen der höheren Kaltumform-Eigenspannungen Knicklinie c statt a bei warmgefertigten Hohlprofilen (EurocodeApplied, Lead Group).",
+  "ausnahmen": "Hinweise zur Anwendung: (1) Nach EN 1993-1-1 Abschn. 6.3.1.2(4) darf der Knicknachweis entfallen, wenn die bezogene Schlankheit höchstens 0,2 oder das Verhältnis aus Bemessungsdruckkraft und idealer Verzweigungslast höchstens 0,04 beträgt (Lead Group). (2) Werden Theorie II. Ordnung und Stabschiefstellungen bzw. -vorkrümmungen nach Abschn. 5.3.4 bereits vollständig in der Schnittgrößenermittlung erfasst, entfällt ein gesonderter Bauteilnachweis nach Abschn. 6.3 gemäß Abschn. 5.2.2(7)(a) (Lead Group). (3) Kaltgeformte dünnwandige Profile wie Pfetten und Wandriegel fallen unter EN 1993-1-3 (Lead Group). (4) Für schwere gewalzte I-Profile mit h/b > 1,2 und Flanschdicke tf > 100 mm (z. B. HD400x900 bis HD400x1299) nennt bauforumstahl abweichend eine Einstufung in Knicklinie b (starke Achse) bzw. c (schwache Achse) für S355 sowie a bzw. b für S460M auf Basis eines Forschungsprojekts der TU Eindhoven. (5) Die vier herangezogenen frei zugänglichen Sekundärquellen tabellieren Tabelle 6.1 sowie gewalzte I-Profile, warm- und kaltgefertigte Hohlprofile, U-, T-, Winkel- und Vollquerschnitte; für geschweißte I-Profile und geschweißte Kastenquerschnitte aus Tabelle 6.2 enthalten sie keine eigene Zuordnungstabelle (nicht belegt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "baustahl_en1993_1_1_streckgrenze_zugfestigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "plattenstreifen_druck_ct_grenzen_en1993_1_1"
+    }
+  ]
+}

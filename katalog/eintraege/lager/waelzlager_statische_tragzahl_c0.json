@@ -1,0 +1,123 @@
+{
+  "id": "waelzlager_statische_tragzahl_c0",
+  "aussage": "Für stillstehende, langsame Schwenk- oder Einstellbewegungen ausführende, sehr langsam drehende (Drehzahl n < 10 min⁻¹) oder durch Stoß- bzw. Spitzenlasten beanspruchte Wälzlager ist nach DIN ISO 76 die statische Tragzahl C0 (C0r bei Radiallagern, C0a bei Axiallagern) maßgebend; sie wird in Herstellerkatalogen standardmäßig in Kilonewton (kN) angegeben (in einzelnen Katalogen oder Gleichungen auch in Newton, wobei C0 und P0 in derselben Krafteinheit einzusetzen sind). Definitionsgemäß ist C0 jene konstante, zentrisch wirkende Belastung (rein radial bei Radiallagern, rein axial bei Axiallagern), die an der am höchsten belasteten Berührstelle zwischen Wälzkörper und Laufbahn eine bleibende (plastische) Gesamtverformung von etwa 0,0001 (0,01 %) des Wälzkörperdurchmessers hervorruft. Dies entspricht nach DIN ISO 76 einer rechnerischen Hertzschen Pressung von 4 600 MPa (N/mm²) bei Pendelkugellagern, 4 200 MPa bei allen übrigen Kugellagern und 4 000 MPa bei allen Rollenlagern. Die Bewertung erfolgt über die statische Tragsicherheit s0 = C0 / P0 mit der äquivalenten statischen Lagerbelastung P0 = X0 · Fr + Y0 · Fa (Richtwerte für Kugellager laut Normion 0,4 bis mindestens 2; für Werkzeugmaschinenlager laut myonic S0 >= 4).",
+  "werte": [
+    {
+      "name": "Drehzahlgrenze für statische Lagerauslegung über C0 (n < 10 min⁻¹)",
+      "wert": 10,
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Bleibende Gesamtverformung bei Belastung mit C0 bezogen auf Wälzkörperdurchmesser Dw (ISO 76)",
+      "wert": 0.0001,
+      "einheit": "Dw"
+    },
+    {
+      "name": "Bleibende Gesamtverformung bei Belastung mit C0 in Prozent des Wälzkörperdurchmessers (ISO 76)",
+      "wert": 0.01,
+      "einheit": "%"
+    },
+    {
+      "name": "Hertzsche Pressung im Wälzkontakt bei C0: Pendelkugellager (DIN ISO 76)",
+      "wert": 4600,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Hertzsche Pressung im Wälzkontakt bei C0: alle anderen Kugellager (DIN ISO 76)",
+      "wert": 4200,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Hertzsche Pressung im Wälzkontakt bei C0: alle Rollenlager (DIN ISO 76)",
+      "wert": 4000,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Richtwertbereich statische Tragsicherheit s0 für Kugellager (Normion)",
+      "bereich": [0.4, 2],
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene statische Tragsicherheit S0 für Werkzeugmaschinenlager (myonic)",
+      "wert": 4,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "Chromstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Radiallager",
+      "Axiallager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.findling.com/wissenswertes/glossar/glossar-detailseite/c0-statische-tragzahl",
+      "stelle": "Findling Wälzlager Glossar – statische Tragzahl - C₀ (DIN ISO 76)",
+      "zitat": "Die statische Tragzahl von Wälzlagern ist in DIN ISO 76 definiert. Hier wird einleitend folgende Aussage getroffen: \"Die Erfahrung zeigt, dass eine bleibende Gesamtverformung entsprechend dem 0,0001 fachen des Wälzkörperdurchmessers im Mittelpunkt der am höchsten belasteten Berührstelle zwischen Wälzkörper und Laufbahn in den meisten Anwendungsfällen ohne Beeinträchtigung des Betriebsverhaltens des Lagers zugelassen werden kann.\"",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.findling.com/wissenswertes/glossar/glossar-detailseite/c0-statische-tragzahl",
+      "stelle": "Findling Wälzlager Glossar – Maximalspannungen im Wälzkontakt nach DIN ISO 76",
+      "zitat": "Diese plastische Verformung von 1/10000 des Wälzkörperdurchmessers kann erfahrungsgemäß mit folgenden Maximalspannungen im Wälzkontakt gleichgesetzt werden: - 4600 N/mm² bei Pendelkugellagern - 4200 N/mm² bei allen anderen Kugellagern - 4000 N/mm² bei allen Rollenlagern",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.eurobearing.de/lexikon/statische-tragzahl",
+      "stelle": "Euro Bearing Wälzlagerlexikon – Statische Tragzahl C0",
+      "zitat": "Die statische Tragzahl C0 ist die Belastung, die ein stillstehendes oder sehr langsam drehendes Wälzlager aufnehmen kann, ohne dass unzulässige plastische Verformungen an Wälzkörpern und Laufbahnen entstehen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.normion.de/waelzlager/lebensdauer-berechnen/",
+      "stelle": "Normion – Lebensdauer von Wälzlagern berechnen, Abschnitt Statische Tragfähigkeit: wann L10 nicht genügt",
+      "zitat": "Die Lagergröße sollte zusätzlich oder stattdessen nach der statischen Belastung geprüft werden, wenn das Lager steht und dauerhaft hoch oder durch Spitzen belastet wird, langsame Schwenkbewegungen unter Last ausführt, sich dreht und dabei zusätzlich zeitweilige Spitzenlasten aufnehmen muss oder bei niedriger Drehzahl (n < 10 min⁻¹) belastet wird und nur eine begrenzte Lebensdauer erreichen soll.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.normion.de/waelzlager/lebensdauer-berechnen/",
+      "stelle": "Normion – Lebensdauer von Wälzlagern berechnen, statische Kennzahl s0",
+      "zitat": "Die statische Kennzahl lautet s0 = C0 / P0 mit P0 = X0 · Fr + Y0 · Fa. Richtwerte für s0 reichen bei Kugellagern von 0,4 bis mindestens 2, abhängig von Laufruhe, Sicherheit der Lastannahme und akzeptierter Verformung.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://product-myonic.com/tragfaehigkeit-und-lebensdauer-technische-grundlagen-werkzeugmaschinenlager-2/",
+      "stelle": "myonic – Technische Grundlagen Werkzeugmaschinenlager, Abschnitte Statische Tragzahl C0 und Statische Tragsicherheit S0",
+      "zitat": "Bei Wälzlagern ist dies diejenige Belastungsgrenze eines Werkstoffes, die eine bleibende Verformung von 0,0001-fachen (0,01 %) des Wälzkörperdurchmessers verursacht. Bei Überschreitung der Belastung über die statische Tragzahl wird die Funktion, der Lärmpegel und die Genauigkeit einer Lagerung nachteilig beeinflusst. Statische Tragsicherheit S0 Die Berechnung der statischen Tragsicherheit muss für den radialen und axialen Lagerteil separat durchgeführt werden. Die statische Tragsicherheit sollte für Werkzeugmaschinenanwendung S0 ≥ 4 betragen, um bleibende plastische Verformungen im Lager zu vermeiden.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.3 Bearing size, S. 106 (Static safety factor s0 und Einheit kN)",
+      "zitat": "s0 = static safety factor [...] C0 = required basic static load rating [kN] [...] P0 = equivalent static bearing load [kN]",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Abschnitt 1.1–1.2, Folie 3–4",
+      "zitat": "Maßgebend sind hierbei bleibende Verformungen an den Wälzkörpern",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Im Stillstand, bei langsamen Schwenkbewegungen oder sehr niedrigen Drehzahlen (n < 10 min⁻¹) tritt keine Werkstoffermüdung durch häufige Überrollung ein; begrenzend wirken vielmehr plastische Eindrückungen an Wälzkörpern und Laufbahnen, die im späteren Betrieb zu Laufgeräuschen, Vibrationen, erhöhter Reibung und Genauigkeitsverlust führen (Euro Bearing, myonic, HS Anhalt, SKF). DIN ISO 76 legt daher mit C0 diejenige Last fest, die eine in den meisten Anwendungen noch tolerierbare bleibende Gesamtverformung von 0,0001 (0,01 %) des Wälzkörperdurchmessers erzeugt (Findling, myonic).",
+  "ausnahmen": "Hinweise und Abweichungen zwischen den Quellen: (1) Bei Werkzeugmaschinenlagern wird eine höhere statische Tragsicherheit S0 >= 4 gefordert, um bleibende Verformungen zu vermeiden (myonic), während allgemeine Kugellager-Richtwerte bei s0 von 0,4 bis mindestens 2 liegen (Normion). (2) Auch bei rotierenden Lagern (n > 10 min⁻¹) ist C0 zusätzlich zu prüfen, wenn kurzzeitige Stoß- bzw. Spitzenlasten auftreten (Normion, Euro Bearing, SKF). (3) Abweichung zur Hertzschen Pressung bei Rollenlagern: Findling, Normion, myonic und SKF nennen übereinstimmend 4 000 MPa (N/mm²) für Rollenlager, während das Vorlesungsskript der HS Anhalt (Folie 4) für Radialrollenlager 4 600 N·mm⁻² angibt (vermutlich Schreibfehler in der Folie). (4) Die statische Tragzahl ist hersteller- und lagerabhängig (Findling).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_dynamische_tragzahl_c"
+    }
+  ]
+}

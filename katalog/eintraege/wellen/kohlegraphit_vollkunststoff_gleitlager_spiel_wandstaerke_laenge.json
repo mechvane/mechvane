@@ -1,0 +1,158 @@
+{
+  "id": "kohlegraphit_vollkunststoff_gleitlager_spiel_wandstaerke_laenge",
+  "aussage": "Für trockenlaufende Gleitlager aus Kohlegraphit bzw. thermoplastischem Vollkunststoff gelten gegenüber ölgeschmierten Metalllagern deutlich größere Lagerspiele sowie werkstoffspezifische Wandstärken- und Längenverhältnisse: (1) Kohlegraphit-Gleitlager im Trockenlauf: Das Betriebslagerspiel (Warmspiel bei Betriebstemperatur) beträgt 0,3 bis 0,5 % des Wellendurchmessers (SGL Carbon, GGT Gleitlager AG; Morgan Performance Carbon nennt üblicherweise 0,3 % des Wellendurchmessers und in keinem Fall weniger als 0,05 mm absolut; im Nasslauf dagegen 0,1 bis 0,3 %). Für Zylinder- und Bundbuchsen nach DIN 1850 Blatt 4 nennt GGT eine Wandstärke von s = 0,1 bis 0,2 · d_1 (Wandstärkenverhältnis s/d_1 = 0,1 bis 0,2, mindestens 3 mm; Morgan gibt gestufte Mindestwandstärken von 3 mm bis Bohrung 12,5 mm aufsteigend bis 16 mm über 150 mm Bohrung an). Das Längenverhältnis liegt bei Kohlegraphit zwischen b/d_1 = 1,0 und 2,0: SGL Carbon gibt l <= 2 · d_1 vor, GGT b = d_1 bis d_2 (max. 2 · d_2), und Morgan nennt 1,5 : 1 als Normalfall (bei kleinen, leicht belasteten oder umlaufenden Lagern 2 : 1; unter 1 : 1 im trockenen stationären Betrieb nicht empfohlen). (2) Thermoplastische Vollkunststoff-Gleitlager im Trockenlauf: Als rechnerische Grundlage für das erforderliche Betriebslagerspiel h_0 (Mindestspiel unter ungünstigsten Bedingungen) nennt die Literatur laut KTW Gornau und L-Tech h_0 = 0,015 · d_w (1,5 % des Wellendurchmessers d_w), während Diagramm 1 für typische Ausführungen Werte von ca. 0,1 bis 1,0 % bezogen auf den Lagerinnendurchmesser zeigt; bei geschlitzten Kunststoffbuchsen wird eine Schlitzbreite von ca. 1 bis 1,5 % des Gleitlagerumfangs empfohlen. Eingepresste iglidur-Vollkunststoffbuchsen arbeiten nach Einpressen (Einpressübermaß bis 2 % des Innendurchmessers in H7-Gehäuse) auf mindestens h9-Wellen mit ISO-3547-1-Innendurchmessertoleranzen E10, E11, F10 oder D11 (Standardauslegung bis 70 % Luftfeuchtigkeit). Die Lagerbreite (Längenverhältnis) von Vollkunststofflagern sollte laut KTW/L-Tech bei b/d_w = 1,0 bis 1,5 liegen (ideal ca. 1,2 · d_w zur Vermeidung eines Wärmestaus in der Lagermitte). Für die Wandstärke thermoplastischer Vollkunststofflager nennen KTW/L-Tech und igus kein festes pauschales Verhältnis s/d im Text, sondern die Konstruktionsregel, die Wandstärke wegen der geringen Wärmeleitfähigkeit zur Wärmeabfuhr und Maßhaltigkeit möglichst gering zu halten (dünnwandig bei hohen Geschwindigkeiten/Pressungen, dickwandiger bei hohen Stoßbelastungen; je dicker das Lager, desto größer das Lagerspiel).",
+  "werte": [
+    {
+      "name": "Betriebslagerspiel Kohlegraphit-Gleitlager im Trockenlauf (% vom Wellendurchmesser, SGL / GGT)",
+      "bereich": [0.3, 0.5],
+      "einheit": "%"
+    },
+    {
+      "name": "Übliches Betriebslagerspiel Kohlegraphit im Trockenlauf (Morgan)",
+      "wert": 0.3,
+      "einheit": "%"
+    },
+    {
+      "name": "Absolutes Mindest-Betriebsspiel Kohlegraphit im Trockenlauf (Morgan)",
+      "wert": 0.05,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wandstärkenverhältnis s / d_1 Kohlegraphit-Buchsen nach DIN 1850-4 (GGT)",
+      "bereich": [0.1, 0.2],
+      "einheit": ""
+    },
+    {
+      "name": "Mindestwandstärke Kohlegraphit-Buchsen (GGT nach DIN 1850-4 / Morgan bis 12,5 mm Bohrung)",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gestufte Mindestwandstärke Kohlegraphit-Buchsen für Bohrungen <= 12,5 mm bis > 150 mm (Morgan)",
+      "bereich": [3, 16],
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenverhältnis l / d_1 Kohlegraphit-Gleitlager im Trockenlauf (Morgan / SGL)",
+      "bereich": [1.0, 2.0],
+      "einheit": ""
+    },
+    {
+      "name": "Normales Längenverhältnis l / d_1 Kohlegraphit-Gleitlager (Morgan)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Formel Betriebslagerspiel h_0 thermoplastisches Vollkunststoff-Gleitlager (KTW / L-Tech)",
+      "wert": "h_0 = 0,015 · d_w (1,5 % von d_w)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Schlitzbreite geschlitzter Kunststoff-Lagerbuchsen (% vom Umfang, KTW / L-Tech)",
+      "bereich": [1, 1.5],
+      "einheit": "%"
+    },
+    {
+      "name": "Maximales Einpressübermaß Vollkunststoff-Einpressbuchsen (% vom Innendurchmesser, igus)",
+      "wert": 2,
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlenes Längenverhältnis b / d_w Vollkunststoff-Gleitlager (KTW / L-Tech)",
+      "bereich": [1.0, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Ideales Längenverhältnis b / d_w zur Vermeidung von Wärmestau (KTW / L-Tech)",
+      "wert": 1.2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Kohlegraphit",
+      "Kunstkohle",
+      "Thermoplast",
+      "Vollkunststoff",
+      "POM",
+      "PA",
+      "PEEK",
+      "Polymer"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Gleitlagerung",
+      "Trockenlauf"
+    ],
+    "feature": [
+      "Gleitlager",
+      "Lagerbuchse",
+      "Lagerspiel",
+      "Wandstärke",
+      "Lagerlänge"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.sglcarbon.com/pdf/SGL-Broschuere-Spezialgraphite-fuer-die-Automobilindustrie-DE.pdf",
+      "stelle": "SGL Carbon SIGRAFINE Spezialgraphite – Berechnungsrichtlinien Trockenlauf und Mischreibung (S. 20)",
+      "zitat": "vom Wellendurchmesser bei Betriebstemperatur (Warmspiel)",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.ggt-gleitlager.de/de/produkte/gleitlager/gleitlager-aus-kohlenstoff",
+      "stelle": "GGT Gleitlager AG – Gleitlager aus Kohlenstoff, Abschnitte Lagergestaltung (DIN 1850 Blatt 4) und Lagerspiel",
+      "zitat": "Massgebend für Radial- und Bundlager aus Kohlenstoffwerkstoffen ist DIN 1850 Blatt 4 \"Buchsen aus Kunstkohle\".",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.morganperformancecarbon.com/media/dzzluovf/white-paper-morgan-carbon-bearings.pdf",
+      "stelle": "Morgan Performance Carbon White Paper – Section 7 Design arrangements & Section 9.1 Dry operation",
+      "zitat": "The running clearance for dry bearings should in no case be less than 0,05 mm and is usually 0,3% of the shaft diameter.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://ktw-gornau.de/media/files/PDF-Dateien/Broschuere_Kunststoffe_Gleitlager.pdf",
+      "stelle": "KTW Gornau – Gleitlager aus Kunststoff, Abschnitte 2.1 Lagerspiel, 2.2 Wanddicken/Lagerbreite, 2.4 Geschlitzte Buchse",
+      "zitat": "Zur Gewährleistung einer ausreichenden Wärmeabfuhr und guten Maßhaltigkeit sollte die Wandstärke des Gleitlagers gering sein.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://l-te.ch/wp-content/uploads/2024/04/technische-unterlagen-konstruktionshilfe.pdf",
+      "stelle": "L-Tech Konstruktionshilfe – Gleitlager aus Kunststoff, Abschnitte 2.1 Lagerspiel und 2.2 Wanddicken/Lagerbreite (S. 55–56)",
+      "zitat": "Die Wanddicken thermoplastischer Gleitlager sind im Hinblick auf die guten Isoliereigenschaften der Kunststoffe von großer Bedeutung.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.igus.de/gleitlager/wiki/toleranzen",
+      "stelle": "igus Gleitlager-Wiki – Gleitlager – Einbau und Toleranzen",
+      "zitat": "Die Einbaumaße und Toleranzen der iglidur Gleitlager sind abhängig vom Werkstoff und der Wandstärke. Beim Werkstoff sind die Feuchtigkeitsaufnahme und die Wärmeausdehnung entscheidend. Gleitlager mit geringer Feuchtigkeitsaufnahme können mit kleinem Lagerspiel eingebaut werden. Für die Wanddicke gilt: Je dicker die Lager, desto größer muss das Lagerspiel sein.",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Kohlegraphit besitzt gegenüber Metallwellen einen deutlich geringeren Wärmeausdehnungskoeffizienten, neigt bei zu engem Spiel bei Erwärmung zum Klemmen und bildet im Trockenlauf Abriebstaub, der sich ohne ausreichendes Spiel an den Lagerrändern staut (Morgan, GGT); die größere Wandstärke (mindestens 3 mm, s = 0,1 bis 0,2 · d_1) schützt den spröden Werkstoff beim Einpressen und im Betrieb vor Bruch. Thermoplastische Vollkunststoffe weisen hingegen eine geringe Wärmeleitfähigkeit, eine große Wärmeausdehnung und teils Feuchtigkeitsquellung auf, weshalb einerseits die Wandstärke für die Wärmeabfuhr gering bleiben soll (Ausnahme hohe Stoßlast) und andererseits das Längenverhältnis auf etwa 1 bis 1,5 · d_w (ideal 1,2 · d_w) begrenzt wird, um Wärmestau in der Lagermitte zu vermeiden.",
+  "ausnahmen": "Bei Kohlegraphit gilt das Warmspiel 0,3 bis 0,5 % für den Trockenlauf; beim Kaltspiel vor Erwärmung ist die Differenz der Wärmedehnung zwischen Kohlebuchse und Welle zuzuschlagen (sofern die Buchse nicht eingeschrumpft unter Vorspannung mit dem Gehäuse dehnt, GGT/SGL). Für flüssigkeitsgeschmierten Nasslauf sinkt das Spiel bei Kohlegraphit auf 0,1 bis 0,3 % und das Längenverhältnis darf laut Morgan bis 0,25 : 1 sinken. Bei Vollkunststoff-Gleitlagern ist der Überschlagsansatz h_0 = 0,015 · d_w (1,5 %) laut KTW/L-Tech nur bei unbekannten Bedingungen als Richtwert zu sehen (Diagramm 1 liegt darunter bei ca. 0,1 bis 1,0 %; bei höheren Führungsansprüchen kleiner wählbar; bei bekannter Temperatur und Feuchte sind Zuschläge sowie die Bohrungsverengung durch das Einpressen zu berechnen). Ein pauschales Zahlenverhältnis s/d für die Wandstärke thermoplastischer Vollkunststofflager ist in den zitierten Textquellen nicht angegeben (KTW/L-Tech stellen nur Kurven in Diagramm 2 dar).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kunststoff_kohlegraphit_gleitlager_pv_trockenlauf"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iglidur_einpressmasse_toleranzen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_lagerbreite_durchmesser_verhaeltnis"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "id": "stiftverbindung_lochleibungspressung_glatt_kerbstift_werkstoff",
+  "aussage": "Für Stiftverbindungen (Presssitz) geben die Maschinenelemente-Richtwerttabellen (Schlecht / Roloff-Matek laut HS Anhalt, ingenieurkurse.de und Schweizer-FN) für glatte Stifte und Kerbstifte abgestufte zulässige Lochleibungspressungen p_zul (in N/mm²) je Bauteilwerkstoff und Lastfall (ruhend / schwellend / wechselnd) an, wobei Kerbstifte aufgrund der Kerb- und Einpressvorspannung auf etwa 0,7 · p_zul abgemindert werden (auf ganze N/mm² gerundet): (1) S235 (St 37): glatter Stift 98 / 72 / 36 N/mm², Kerbstift 69 / 52 / 26 N/mm²; (2) E295 (St 50; ingenieurkurse.de nennt hier abweichend St50, S355): glatter Stift 104 / 76 / 38 N/mm², Kerbstift 73 / 55 / 28 N/mm²; (3) Stahlguss: glatter Stift 83 / 62 / 31 N/mm², Kerbstift 58 / 43 / 21 N/mm²; (4) Grauguss: glatter Stift 68 / 52 / 26 N/mm², Kerbstift 48 / 36 / 18 N/mm²; (5) Bronze, Messing (CuSn-, CuZn-Leg.): glatter Stift 40 / 29 / 14 N/mm², Kerbstift 28 / 21 / 10 N/mm²; (6) AlCuMg-Leg.: glatter Stift 65 / 47 / 23 N/mm², Kerbstift 46 / 35 / 17 N/mm²; (7) AlSi-Leg.: glatter Stift 45 / 33 / 16 N/mm², Kerbstift 32 / 24 / 12 N/mm². Zusätzlich nennt Schweizer-FN (nach Dubbel) für C 35 / C 45 (glatte Stifte im Presssitz) 140 / 100 / 63 N/mm² (ruhend / schwellend / wechselnd). Maßgebend beim Nachweis p = F / A_proj <= p_zul ist der jeweils schwächere beteiligte Werkstoff.",
+  "werte": [
+    {
+      "name": "p_zul glatter Stift Presssitz in S235 (ruhend / schwellend / wechselnd)",
+      "wert": "98 / 72 / 36",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in S235 (ruhend, Bereich wechselnd bis ruhend)",
+      "bereich": [36, 98],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in S235 (schwellend)",
+      "wert": 72,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in S235 (ruhend / schwellend / wechselnd)",
+      "wert": "69 / 52 / 26",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in S235 (wechselnd bis ruhend)",
+      "bereich": [26, 69],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in S235 (schwellend)",
+      "wert": 52,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in E295 (ruhend / schwellend / wechselnd)",
+      "wert": "104 / 76 / 38",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in E295 (wechselnd bis ruhend)",
+      "bereich": [38, 104],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in E295 (schwellend)",
+      "wert": 76,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in E295 (ruhend / schwellend / wechselnd)",
+      "wert": "73 / 55 / 28",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in E295 (wechselnd bis ruhend)",
+      "bereich": [28, 73],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in E295 (schwellend)",
+      "wert": 55,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in C 35 / C 45 (ruhend / schwellend / wechselnd, Schweizer-FN)",
+      "wert": "140 / 100 / 63",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in C 35 / C 45 (wechselnd bis ruhend, Schweizer-FN)",
+      "bereich": [63, 140],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in C 35 / C 45 (schwellend, Schweizer-FN)",
+      "wert": 100,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Stahlguss (ruhend / schwellend / wechselnd)",
+      "wert": "83 / 62 / 31",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Stahlguss (wechselnd bis ruhend)",
+      "bereich": [31, 83],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Stahlguss (schwellend)",
+      "wert": 62,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Stahlguss (ruhend / schwellend / wechselnd)",
+      "wert": "58 / 43 / 21",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Stahlguss (wechselnd bis ruhend)",
+      "bereich": [21, 58],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Stahlguss (schwellend)",
+      "wert": 43,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Grauguss (ruhend / schwellend / wechselnd)",
+      "wert": "68 / 52 / 26",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Grauguss (wechselnd bis ruhend)",
+      "bereich": [26, 68],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Grauguss (schwellend)",
+      "wert": 52,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Grauguss (ruhend / schwellend / wechselnd)",
+      "wert": "48 / 36 / 18",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Grauguss (wechselnd bis ruhend)",
+      "bereich": [18, 48],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Grauguss (schwellend)",
+      "wert": 36,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Bronze / Messing (ruhend / schwellend / wechselnd)",
+      "wert": "40 / 29 / 14",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Bronze / Messing (wechselnd bis ruhend)",
+      "bereich": [14, 40],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in Bronze / Messing (schwellend)",
+      "wert": 29,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Bronze / Messing (ruhend / schwellend / wechselnd)",
+      "wert": "28 / 21 / 10",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Bronze / Messing (wechselnd bis ruhend)",
+      "bereich": [10, 28],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in Bronze / Messing (schwellend)",
+      "wert": 21,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in AlCuMg-Leg. (ruhend / schwellend / wechselnd)",
+      "wert": "65 / 47 / 23",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in AlCuMg-Leg. (wechselnd bis ruhend)",
+      "bereich": [23, 65],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in AlCuMg-Leg. (schwellend)",
+      "wert": 47,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in AlCuMg-Leg. (ruhend / schwellend / wechselnd)",
+      "wert": "46 / 35 / 17",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in AlCuMg-Leg. (wechselnd bis ruhend)",
+      "bereich": [17, 46],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in AlCuMg-Leg. (schwellend)",
+      "wert": 35,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in AlSi-Leg. (ruhend / schwellend / wechselnd)",
+      "wert": "45 / 33 / 16",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in AlSi-Leg. (wechselnd bis ruhend)",
+      "bereich": [16, 45],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul glatter Stift Presssitz in AlSi-Leg. (schwellend)",
+      "wert": 33,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in AlSi-Leg. (ruhend / schwellend / wechselnd)",
+      "wert": "32 / 24 / 12",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in AlSi-Leg. (wechselnd bis ruhend)",
+      "bereich": [12, 32],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "p_zul Kerbstift in AlSi-Leg. (schwellend)",
+      "wert": 24,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Abminderungsfaktor Kerbstift gegenüber glattem Stift für p_zul (Schweizer-FN)",
+      "wert": 0.7,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "S235",
+      "E295",
+      "C35",
+      "C45",
+      "Stahlguss",
+      "Grauguss",
+      "Bronze",
+      "Messing",
+      "AlCuMg",
+      "AlSi"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis",
+      "Stiftverbindung"
+    ],
+    "feature": [
+      "Stift",
+      "Zylinderstift",
+      "Kerbstift",
+      "Lochleibung",
+      "Presssitz"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+      "stelle": "Übung Maschinenelemente, Kapitel 1 Stiftverbindungen – Zulässige Beanspruchungen von Stiftverbindungen (Schlecht, FS S. 145, Folie 7)",
+      "zitat": "Zulässige Beanspruchungen von Stiftverbindungen (Schlecht, FS S.145)",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-1/verbindungen-und-verbindungselemente/formschluessige-verbindungen/bolzen-und-stifte/spannungsbestimmung-einer-bolzenverbindung.html",
+      "stelle": "Maschinenelemente 1 – Spannungsbestimmung einer Bolzenverbindung (Tabellen Ruhender, Schwellender, Wechselnder Lastfall)",
+      "zitat": "In den nachfolgenden Tabellen siehst du eine Übersicht verschiedener Werkstoffe. Es werden dabei drei Lastfälle unterschieden und die zugehörigen Spannungen aufgeführt.",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Abschnitt Querstift – Zulässige Beanspruchung für glatte Stifte bei Presssitz und Zulässige Werte für Kerbstifte",
+      "zitat": "Zulässige Beanspruchung für glatte Stifte bei Presssitz (N/mm²)",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Bei Stiftverbindungen entsteht beim Einpressen in der Bohrungsleibung bereits eine Vorspannung; unter schwellender und insbesondere unter wechselnder Belastung verringern Materialermüdung, Mikroschlupf und Lochaufweitung die ertragbare mittlere Lochleibungspressung gegenüber ruhender Last deutlich (wechselnd etwa auf gut ein Drittel des ruhenden Richtwerts). Bei Kerbstiften verdrängen bzw. verformen die eingekerbten Längswulste den Bohrungswerkstoff beim Eintreiben lokal plastisch und erzeugen zusätzliche Kerbwirkung sowie Eigenspannungen, weshalb die zulässige Lochleibungspressung gegenüber glatten Stiften auf rund 70 % (0,7 · p_zul) reduziert wird.",
+  "ausnahmen": "Die Richtwerte gelten für fest sitzende Stifte (Presssitz glatter Stifte bzw. Sitz mit gekerbtem Teil bei Kerbstiften). Für bewegliche Gleitsitze glatter Bolzen nennt ingenieurkurse.de deutlich niedrigere zulässige Pressungen (30 / 24 / 12 N/mm² bei St37/St50/Stahlguss, 40 / 32 / 16 N/mm² bei Grauguss/Bronze/Messing, 20 / 16 / 8 N/mm² bei AlCuMg/AlSi). Abweichung zwischen den Quellen: HS Anhalt und Schweizer-FN führen die zweite Baustahlgruppe als E295 (St 50), während ingenieurkurse.de derselben Zahlenreihe (104 / 76 / 38 N/mm² bzw. 73 / 55 / 28 N/mm²) die Bezeichnung St50, S355 zuordnet; zudem führt nur Schweizer-FN (mit Verweis auf Dubbel) zusätzlich C 35 / C 45 (140 / 100 / 63 N/mm² für glatte Stifte) auf.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stiftverbindung_lochleibungspressung_projektionsflaeche"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stiftverbindung_ungehaertet_zulaessige_schubspannung"
+    }
+  ]
+}

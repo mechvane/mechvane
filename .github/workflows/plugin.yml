@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  SOLIDCRAFT_VERSION: "0.60.0"
+  SOLIDCRAFT_VERSION: "0.66.0"
 
 jobs:
   checks:
@@ -25,11 +25,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            asset: solidcraft-cli-0.60.0-linux-x86_64.tar.gz
-            sha256: 724f3f7ebdb948a1ba5da3bce4d01bb541d654d4cabca5a93c432ad4cf90b607
+            asset: solidcraft-cli-0.66.0-linux-x86_64.tar.gz
+            sha256: 2f3ac755a7eed592d3b4d67c6f417bace59f58909ddd9e4a35fd1cca09f83490
           - os: windows-latest
-            asset: solidcraft-cli-0.60.0-windows-x64.zip
-            sha256: a23fb5f1071d560dc4cc7d3b533ccefe141ea94b90b2877bb87a656467bada56
+            asset: solidcraft-cli-0.66.0-windows-x64.zip
+            sha256: 8aa39e72667e6c0fa2599f738a0ceddb6b14589e8edcb0231172f111143bf125
     defaults:
       run:
         shell: bash

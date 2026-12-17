@@ -1,0 +1,124 @@
+{
+  "id": "tellerfedern_vorsetzen_festwalzen_eigenspannungen_lebensdauer",
+  "aussage": "Vorsetzen und Festwalzen beeinflussen Eigenspannungen, Setzverhalten und Lebensdauer von Tellerfedern gezielt, jedoch an unterschiedlichen Stellen und mit teils gegenläufigen Randschichteffekten: (1) Beim Vorsetzen wird die Tellerfeder am Ende der Fertigung nach dem Vergüten mindestens bis zur Planlage (Mubea; nach Christian Bauer / DIN 2093 Belastung mit doppelter Prüfkraft F bei s = 0,75 h0) belastet, damit sie im späteren Einsatz ausschließlich elastisch arbeitet und Setzverluste vorweggenommen werden (bei zulässigen Spannungen ist der Setzvorgang nach den ersten 20 Hüben praktisch beendet, Häussermann). Dabei entstehen einerseits förderliche Druckeigenspannungen an der Tellerfederunterseite, andererseits aber durch Überschreiten der Streckgrenze am oberen Innenrand (Querschnittsstelle I) schädliche Zugeigenspannungen, denen bei schwingender Belastung durch einen Mindestvorspannweg von etwa s = 0,15 h0 bis 0,20 h0 entgegengewirkt werden muss (Christian Bauer; Häussermann 0,15 h). Warmvorgesetzte Federn (bis ca. 200 °C) zeigen gegenüber kaltvorgesetzten Federn bei ähnlicher Oberflächeneigenspannung eine tiefer ins Material reichende Plastifizierungszone mit weniger steilem Eigenspannungsabfall und dadurch eine geringere Nachsetzneigung (Relaxation bzw. Kriechen, Mubea). (2) Beim Festwalzen (Mubea Generation II, bis 500 mm Außendurchmesser) werden die im Betrieb zugbeanspruchten Oberflächenbereiche (Federunterseite und/oder innere/äußere Ringkante) nach dem Vergüten — ggf. nach vorherigem Kugelstrahlen, auch im eingespannten/flachgedrückten Zustand oder bei > 180 °C bzw. ca. 200 °C — mit einer Kugel oder Walze abrollend verdichtet (DE 10 2006 029 316 A1). Dadurch werden die Oberfläche geglättet, höhere Druckeigenspannungen als beim Kugelstrahlen erzeugt (Anspruch: Maximum mindestens 850 MPa, in 200 µm Tiefe mindestens 500 MPa) und tiefer in die Randschicht verlagert. Rissentstehung und Risswachstum werden gehemmt, die ertragbaren Zugspannungen steigen deutlich, und die Lebensdauer von Tellerfedersäulen lässt sich nach Mubea bis um den Faktor 10 steigern (bzw. Außendurchmesser bis 25 % und Einbaulänge bis 33 % reduzieren).",
+  "werte": [
+    {
+      "name": "Prüffederweg-Bezug beim Setzvorgang nach DIN 2093 (Christian Bauer, Belastung mit doppelter Prüfkraft)",
+      "wert": 0.75,
+      "einheit": "h0"
+    },
+    {
+      "name": "Empfohlener Mindestvorspannweg gegen Zugeigenspannungen am oberen Innenrand (Christian Bauer / Häussermann)",
+      "bereich": [0.15, 0.2],
+      "einheit": "h0"
+    },
+    {
+      "name": "Hubzahl bis zum praktischen Abschluss des Setzvorgangs bei zulässiger Federspannung (Häussermann)",
+      "wert": 20,
+      "einheit": "Hübe"
+    },
+    {
+      "name": "Temperaturgrenze beim Warmvorsetzen zur Verringerung der Nachsetzneigung (Mubea)",
+      "wert": 200,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximaler Außendurchmesser für das Festwalzen auf Mubea-Fertigungsanlagen",
+      "wert": 500,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Lebensdauersteigerung durch Festwalzen bei Tellerfedersäulen der Generation II (Mubea)",
+      "wert": 10,
+      "einheit": "Faktor"
+    },
+    {
+      "name": "Mögliche Verringerung des Außendurchmessers bei Generation-II-Tellerfedersäulen (Mubea)",
+      "wert": 25,
+      "einheit": "%"
+    },
+    {
+      "name": "Mögliche Reduktion der Einbaulänge bei Generation-II-Tellerfedersäulen (Mubea)",
+      "wert": 33,
+      "einheit": "%"
+    },
+    {
+      "name": "Mindestwert der maximalen Druckeigenspannung in der Randschicht durch Festwalzen (DE 10 2006 029 316 A1)",
+      "wert": 850,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Mindest-Druckeigenspannung in 200 µm Tiefe durch Festwalzen (DE 10 2006 029 316 A1)",
+      "wert": 500,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Erhöhte Prozesstemperatur beim Warm-Festwalzen (DE 10 2006 029 316 A1)",
+      "bereich": [180, 200],
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Federstahl",
+      "Chrom- und Chrom-Vanadium-legierter Federstahl"
+    ],
+    "verfahren": [
+      "Vorsetzen",
+      "Warmvorsetzen",
+      "Festwalzen",
+      "Kugelstrahlen"
+    ],
+    "feature": [
+      "Tellerfeder",
+      "Tellerfedersäule",
+      "Eigenspannungen",
+      "Lebensdauer"
+    ],
+    "groesse": [
+      "De <= 500 mm (Festwalzen Mubea)"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.christianbauer.com/fileadmin/user_upload/Downloads/Katalog_D_2TheoriePraxis.pdf",
+      "stelle": "Christian Bauer Tellerfedern-Handbuch, Kap. 2.8.2.1 Mindestvorspannung (S. 2-18) und Kap. 2.8.3 Vorsetzen von Tellerfedern (S. 2-20)",
+      "zitat": "Beim Setzvorgang werden durch Überschreiten der [...] Zugeigenspannungen erzeugt. Diese [...] können bei wechselnder Beanspruchung zu [...] Mindestvorspannweg sollte etwa s = 0,15 h0 bis [...] Tellerfedern werden nach der Wärmebehandlung vorgesetzt. [...] Der Setzvorgang der Tellerfeder hat so zu erfolgen, dass nach einer Belastung mit doppelter Prüfkraft F (s = 0,75 h0) die zulässigen Federkraft- [...] eingehalten werden (vergleiche DIN 2093). [...] Durch das Vorsetzen können in der Tellerfeder [...] spannungen erzeugt werden, die den Spannungen [...] der späteren Einsatzbelastungen entgegenwirken. [...] Insbesondere Druckeigenspannungen an der Teller- [...] federunterseite wirken sich förderlich auf die [...] da eine Absenkung der tatsächlichen [...] Spannungen einhergeht. [...] Da der Vorsetzvorgang nur ein kurzzeitiger Vorgang [...] ist kann bei längerer Belastungsdauer ein zu- [...] sätzliches Nachsetzen auftreten. Dies macht sich [...] durch eine Abnahme der Federkraft bei konstanten [...] Einspannbedingungen (Relaxation) oder eine [...] Reduzierung der Bauhöhe l0 bei konstanter [...] Belastung (Kriechen) bemerkbar.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://haussermann.com/wp-content/uploads/1-Physik-der-Tellerfeder.pdf",
+      "stelle": "Häussermann – Physik der Tellerfeder, Abschnitt Das Setzen der Tellerfeder (S. 9–10)",
+      "zitat": "0,15 h betragen, damit die vom Setzen der [...] Tellerfeder herrührenden Zugeigenspan- [...] nungen am oberen Innenrand ausge- [...] Halten sich die Federspannungen [...] in den zulässigen Grenzen, so ist der [...] Setzvorgang nach den ersten 20 Hüben [...] praktisch beendet. Das Vorsetzen der Feder [...] durch entsprechendes Blocken kann auch [...] vom Hersteller übernommen werden.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://tellerfedern-mubea.de/wp-content/uploads/2023/05/Mubea-Tellerfedern-Handbuch_2023_DE.pdf",
+      "stelle": "Mubea Tellerfedern-Handbuch 2023 (DE), Kap. 2.1 (S. 9), Kap. 3.12 (S. 28) sowie Kap. 5.1.8 & 5.1.9 (S. 51)",
+      "zitat": "Hierbei werden durch einen zusätzlichen [...] schritt, dem Festwalzen, Druckeigenspannungen [...] an den kritischen Stellen der Tellerfeder [...] Das Festwalzen kann partiell oder je nach [...] auch auf der gesamten Federunterseite [...] Zugspannungen deutlich erhöht und die [...] und -ausbreitung verringert werden. [...] Sie haben jedoch eine tiefer [...] ins Material reichende Plastifizierungszone und [...] damit einen weniger steilen Eigenspannungs- [...] Die Folge ist eine geringere Nachsetz- [...] neigung als bei kaltvorgesetzten Federn.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://patents.google.com/patent/DE102006029316A1/de",
+      "stelle": "DE 10 2006 029 316 A1 (Muhr und Bender KG – Festwalzen von Tellerfedern oder Wellfedern), Beschreibung und Ansprüche 1–10",
+      "zitat": "Durch eine Druckeigenspannung in der Randschicht wird eine Rißbildung und das Rißwachstum von der Oberfläche aus behindert, was zu einer erhöhten Dauerfestigkeit des Bauteils führt. [...] Neben der Verbesserung der Werte für die Druckeigenspannung liegt ein besonderer Vorteil in der gleichzeitigen Glättung der behandelten Oberflächenbereiche, wodurch die Gefahr der Rißbildung ausgehend von den Oberflächen reduziert wird. [...] Hierbei erfolgt in bevorzugter Weise das Oberflächenverdichten nach dem Kugelstrahlverfahren zuerst, damit der vorstehend beschriebene Glättungseffekt durch das Rollverdichten in den höchstbelasteten Bereichen der Tellerfedern oder Wellfedern erhalten bleibt. Das abrollende Verdichten und das Verdichten nach dem Kugelstrahlen erfolgt in günstiger Weise nach dem Vergüten der Feder, damit die Ergebnisse des Festwalzens bzw. Festrollens nicht durch eine anschließende Wärmebehandlung teilweise wieder beeinträchtigt werden.",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Durch plastische Verformung beim Vorsetzen entstehen im Querschnitt Eigenspannungen, die den späteren Betriebsspannungen an der Tellerunterseite entgegenwirken und die wirksamen Spannungen absenken (Christian Bauer), während Warmvorsetzen durch eine tiefer reichende Plastifizierungszone mit flacherem Eigenspannungsabfall die Nachsetzneigung gegenüber Kaltvorsetzen weiter reduziert (Mubea). Beim Festwalzen überlagern sich tief in die Randschicht eingebrachte Druckeigenspannungen mit der gleichzeitigen Oberflächenglättung an den zugbeanspruchten Zonen und hemmen Rissbildung und Risswachstum nachhaltig (DE 10 2006 029 316 A1; Mubea).",
+  "ausnahmen": "Hinweise und Grenzen aus den Quellen: (1) Beim Vorsetzen entstehen durch Überschreiten der Streckgrenze am oberen Innenrand (Querschnittsstelle I) Zugeigenspannungen, die bei wechselnder Beanspruchung zu Anrissen führen können; daher ist im Betrieb ein Mindestvorspannweg von etwa s = 0,15 h0 bis 0,20 h0 erforderlich (Christian Bauer; Häussermann). (2) Da das Vorsetzen nur kurzzeitig erfolgt, kann bei längerer Belastungsdauer zusätzliches Nachsetzen als Relaxation oder Kriechen auftreten (Christian Bauer). (3) Wird nur partiell festgewalzt, sollten die übrigen Bereiche zuvor kugelgestrahlt werden (Kugelstrahlen vor dem Festwalzen, damit die Glättung in den höchstbelasteten Bereichen erhalten bleibt), und beide Verfahren erfolgen nach dem Vergüten, damit nachfolgende Wärmebehandlungen die Druckeigenspannungen nicht abbauen (DE 10 2006 029 316 A1).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "tellerfedern_kugelstrahlen_dauerfestigkeit_wirkung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "tellerfedern_kennlinie_stapelung"
+    }
+  ]
+}

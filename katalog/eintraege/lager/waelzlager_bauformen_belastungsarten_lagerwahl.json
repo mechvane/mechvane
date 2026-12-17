@@ -1,0 +1,195 @@
+{
+  "id": "waelzlager_bauformen_belastungsarten_lagerwahl",
+  "aussage": "Die Lastrichtung (Radial-, Axial- oder kombinierte Belastung) und der Druckwinkel α sind primäre Kriterien der Wälzlagerwahl: Nach ISO/SKF und NTN gelten Lager mit Druckwinkeln α <= 45° (0°–45°) als Radiallager und solche mit α > 45° (45°–90°) als Axiallager. Kugellager arbeiten mit Punktkontakt (geringer Rollwiderstand, hohe Drehzahlen, begrenztes Tragvermögen), Rollenlager mit Linienkontakt (höhere Tragfähigkeit, geringere Drehzahlgrenzen). Je Bauform gilt: (1) Reine Radiallast (0°): Zylinderrollenlager NU/N und Nadellager (ohne Borde am freien Ring, vorwiegend als Loslager; Nadellager besonders bei kleinstem Bauraum). (2) Reine Axiallast (90°): Axial-Rillenkugellager (ein- oder zweiseitig wirkend) und Axial-Zylinderrollenlager (in Verbindung mit Radiallagern). (3) Kombinierte Belastung: Rillenkugellager für hohe Drehzahlen sowie radiale und beidseitige axiale Lasten; einreihige Schrägkugellager und Kegelrollenlager für Radial- und einseitige Axialbelastungen (für zwei Richtungen paarweise in O- oder X-Anordnung bzw. bei Schrägkugellagern zweireihig; Kegelrollenlager benötigen stets eine axiale Lastkomponente); Zylinderrollenlager NJ/NF (einseitig) und NUP/NH (beidseitig) für hohe Radial- und geringe Axialbelastungen; Pendelkugellager und Pendelrollenlager für radiale und beidseitige axiale Lasten bei Ausgleich von Fluchtungsfehlern. In Fest-Loslager-Anordnungen übernimmt das Festlager die Axialkräfte, während das Loslager Wärmedehnungen der Welle ausgleicht.",
+  "werte": [
+    {
+      "name": "Druckwinkelbereich Radiallager (ISO / NTN)",
+      "bereich": [
+        0,
+        45
+      ],
+      "einheit": "°"
+    },
+    {
+      "name": "Druckwinkelbereich Axiallager (NTN)",
+      "bereich": [
+        45,
+        90
+      ],
+      "einheit": "°"
+    },
+    {
+      "name": "Lastwirkungsrichtung reine Radiallast (SKF)",
+      "wert": 0,
+      "einheit": "°"
+    },
+    {
+      "name": "Lastwirkungsrichtung reine Axiallast (SKF)",
+      "wert": 90,
+      "einheit": "°"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "100Cr6"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Rillenkugellager",
+      "Schrägkugellager",
+      "Zylinderrollenlager",
+      "Kegelrollenlager",
+      "Pendelrollenlager",
+      "Nadellager",
+      "Axial-Rillenkugellager",
+      "Festlager",
+      "Loslager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.2 Bearing type and arrangement, Selection criteria – Loads, S. 78",
+      "zitat": "ISO defines bearings with contact angles ≤ 45° as radial bearings, and the others",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.2 Bearing type and arrangement, Combined radial and axial loads, S. 78",
+      "zitat": "The direction of load is a primary factor in",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.2 Bearing type and arrangement, Combined radial and axial loads (Four-point contact ball bearing), S. 78",
+      "zitat": "bearing outer ring must be mounted radially",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.2 Bearing type and arrangement, Combined radial and axial loads (Four-point contact ball bearing), S. 78",
+      "zitat": "free and should not be clamped axially.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/einfuehrung-in-waelzlagertechnik/aufbau-und-funktionsweise/",
+      "stelle": "NTN Wälzlagerwissen – Aufbau und Funktionsweise, Abschnitt „Axial- und Radiallager“",
+      "zitat": "Der Druckwinkel α ist bei Axiallagern höher als bei Radiallagern und beträgt zwischen 45° und 90° (Axiallager) bzw. zwischen 0° und 45° (Radiallager).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/ueberblick-waelzlagerarten/",
+      "stelle": "NTN Wälzlagerwissen – Überblick Wälzlagerarten, Abschnitte „Kugellager“ und „Rollenlager“",
+      "zitat": "Durch die Punktberührung ist der Rollwiderstand bei dieser Wälzlagerart gering, sodass die Lager vorrangig in Anwendungen mit hoher Drehzahl und geringeren Belastungen eingesetzt werden.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/rillenkugellager/",
+      "stelle": "NTN Wälzlagerwissen – Rillenkugellager, Abschnitt „Charakteristika der Rillenkugellager“",
+      "zitat": "Rillenkugellager sind nicht zerlegbare Lager mit tiefen Laufbahnen, die sich für die Aufnahme sowohl radialer als auch axialer Belastungen aus beiden Richtungen eignen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/schraegkugellager/",
+      "stelle": "NTN Wälzlagerwissen – Schrägkugellager, Abschnitt „Charakteristika der Schrägkugellager“",
+      "zitat": "Schrägkugellager können Radialbelastungen ebenso wie Axialbelastungen aus einer Richtung aufnehmen. Je nach Verhältnis von axialer und radialer Belastung kommen Schrägkugellager mit unterschiedlichen Druckwinkeln zum Einsatz.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/schraegkugellager/",
+      "stelle": "NTN Wälzlagerwissen – Schrägkugellager, Abschnitt „Charakteristika der Schrägkugellager“ (Paarung)",
+      "zitat": "In der Folge können auf die Lager wirkende Axialkräfte in zwei verschiedene Richtungen (O- oder X-Anordnung) verlaufen oder es kann eine größere Belastung in eine axiale Richtung aufgenommen werden (Tandem-Anordnung).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/zylinderrollenlager/",
+      "stelle": "NTN Wälzlagerwissen – Zylinderrollenlager, Abschnitt „Charakteristika der Zylinderrollenlager“",
+      "zitat": "Einmal lassen sich die Typen NU und N nennen, die besonders als Loslager eingesetzt werden und nicht für Axiallasten geeignet sind, da sie nur über Borde an einem Lagerring verfügen. Während Zylinderrollenlager mit den Bezeichnungen NJ und NF Axiallasten aus einer Richtung aufnehmen können, sind die Typen NUP und NH sogar für Axiallasten aus beiden Richtungen geeignet.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/zylinderrollenlager/",
+      "stelle": "NTN Wälzlagerwissen – Zylinderrollenlager, Abschnitt „Charakteristika der Zylinderrollenlager“ (Schiefstellung)",
+      "zitat": "Des Weiteren sind Zylinderrollenlager im Hinblick auf die Wellendurchbiegung deutlich sensibler als Kugellager, da Schiefstellungen bei diesen Lagertypen vermieden werden sollten.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/kegelrollenlager/",
+      "stelle": "NTN Wälzlagerwissen – Kegelrollenlager, Abschnitt „Charakteristika der Kegelrollenlager“",
+      "zitat": "Diese Lager können eine Kombination von Radial- und einseitig wirkenden Axialbelastungen aufnehmen, wobei darauf zu achten ist, dass keine reine radiale Belastung auf das Lager wirkt.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/pendelrollenlager/",
+      "stelle": "NTN Wälzlagerwissen – Pendelrollenlager, Abschnitt „Charakteristika der Pendelrollenlager“",
+      "zitat": "Zum einen sind die Lager dank ihres Aufbaus für die Aufnahme einer Kombination von Radial- und beidseitigen Axialbelastungen (kombinierte Belastungen) geeignet, zum anderen besitzen Pendelrollenlager im Allgemeinen eine hohe Tragfähigkeit und sind dazu fähig, stoßartige Belastungen aufzunehmen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/pendelrollenlager/",
+      "stelle": "NTN Wälzlagerwissen – Pendelrollenlager, Abschnitt „Charakteristika der Pendelrollenlager“ (Fluchtungsfehler)",
+      "zitat": "Der wesentliche Vorteil gegenüber anderen Wälzlagerbauformen ist, dass Pendelrollenlager statische und dynamische Fluchtungsfehler",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/waelzlagerarten1/nadellager/",
+      "stelle": "NTN Wälzlagerwissen – Nadellager, Abschnitt „Charakteristika der Nadellager“",
+      "zitat": "Nadellager werden hauptsächlich als Loslager verwendet. Typisch für diese Lagerart sind zudem ihre sehr kompakten Abmessungen: So kann es hier und da mal sein, dass Innen- und/oder Außenring fehlen, dasselbe gilt für den Käfig.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://netzkonstrukteur.de/maschinenelemente/waelzlager/",
+      "stelle": "Netzkonstrukteur – Wälzlager – Lagerarten und Lageranordnung, Abschnitt 1 (Axial- und Pendellager)",
+      "zitat": "Axial-Rillenkugellager DIN 711 nehmen nur Axialkräfte auf",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://netzkonstrukteur.de/maschinenelemente/waelzlager/",
+      "stelle": "Netzkonstrukteur – Wälzlager – Lagerarten und Lageranordnung, Abschnitt 1 (Axial-Zylinderrollenlager)",
+      "zitat": "Axial-Zylinderrollenlager DIN 722 nehmen nur Axialkräfte auf in Verbindung mit Radiallagern einzubauen",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://netzkonstrukteur.de/maschinenelemente/waelzlager/",
+      "stelle": "Netzkonstrukteur – Wälzlager – Lagerarten und Lageranordnung, Abschnitt 1 (Pendelkugellager)",
+      "zitat": "Pendelkugellager DIN 630 radial sowie axial belastbar unempfindlich gegen winklige Wellenverlagerung",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://netzkonstrukteur.de/maschinenelemente/waelzlager/",
+      "stelle": "Netzkonstrukteur – Wälzlager – Lagerarten und Lageranordnung, Abschnitt 2.1 (Fest- und Loslager)",
+      "zitat": "Wälzlagerungen sind meistens als Fest- und Loslager ausgeführt. Dabei können beide Lager auf radiale Kräfte belastet werden. Das Festlager ist gegen eine axiale Verschiebung gesichert. Dadurch kann dieses die auf die Welle oder Achse einwirkenden Axialkräfte aufnehmen. Auf der Seite des Loslagers kann sich die Welle bei Erwärmung ausdehnen.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Kugel- oder Rollenform bestimmen über Punkt- versus Linienkontakt das Verhältnis von Rollwiderstand, Drehzahleignung und Tragfähigkeit (NTN Überblick Wälzlagerarten). Der Druckwinkel α entscheidet über die axiale Belastbarkeit im Verhältnis zur Radialkraft (SKF S. 78, NTN Aufbau und Funktionsweise), und die Bordausführung an Innen- und Außenring legt fest, ob ein Lager als axial verschiebbares Loslager dient oder ein- bzw. beidseitige Axialkräfte übernimmt (NTN Zylinderrollenlager, Netzkonstrukteur).",
+  "ausnahmen": "Zylinderrollenlager der Typen NU und N sind nicht für Axiallasten geeignet, und Nadellager werden hauptsächlich als Loslager ohne axiale Tragfähigkeit verwendet; umgekehrt nehmen Axial-Rillenkugellager DIN 711 und Axial-Zylinderrollenlager DIN 722 nur Axialkräfte auf und letztere sind in Verbindung mit Radiallagern einzubauen (NTN, Netzkonstrukteur). Kegelrollenlager und einreihige Schrägkugellager tragen Axialkräfte nur in einer Richtung (bei zweiseitiger Axiallast paarweise in O- oder X-Anordnung); auf Kegelrollenlager darf keine reine Radiallast wirken (NTN). Wird ein Vierpunktlager zur Aufnahme der Axialkomponente einer kombinierten Last eingesetzt, muss der Außenring radial frei montiert und darf axial nicht geklemmt werden (SKF S. 78). Zylinderrollenlager reagieren sensibel auf Wellendurchbiegung und Schiefstellungen, sodass bei Fluchtungsfehlern Pendelrollen- oder Pendelkugellager zu wählen sind (NTN, Netzkonstrukteur).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_axiale_festlegung_mutter_sicherungsring_schulter"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_gehaeusepassung_loslager"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din625_rillenkugellager_hauptabmessungen"
+    }
+  ]
+}

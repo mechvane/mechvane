@@ -4,12 +4,15 @@ Ranks entries with BM25 over weighted fields (statement, scope, value names, id 
 are in other languages and would pull unrelated entries). Query words also match German compounds and inflections
 (``schraube`` finds ``zylinderschraube`` and ``schrauben``), hyphenated words count joined and in parts, sizes and
 norms are kept as tokens (``m8``, ``8.8``, ``h7``, ``din912``), and an English and shop-talk glossary
-(``data/katalog_glossar.json``, written from the catalog side without the evaluation set) maps question words the
-catalog does not use onto its words. Each question word together with its translations counts once (a concept).
+An English and shop-talk glossary (``data/katalog_glossar.json``, written from the catalog side without the evaluation
+set) maps question words onto catalog words. English keys stay active regardless of catalog document frequency and
+weight their German targets above raw English words; German/code keys turn off once the catalog uses them in content
+fields (excluding ``stelle``). Each question word together with its translations counts once (a concept).
 
-Questions whose best partial match is too weak (score below ``MIN_SCORE``, or only one matched catalog word for a
-multi-concept question) return no hits so the calling agent can rephrase or call ``knowledge_gap`` (#332). Otherwise
-each hit names the catalog words it matched and the calling agent judges whether it answers the question.
+Questions whose best partial match is too weak (score below ``MIN_SCORE``, only one matched catalog word for a
+multi-concept question, or no direct non-compound alphanumeric match on a multi-concept question) return no hits so the
+calling agent can rephrase or call ``knowledge_gap`` (#324, #332). Otherwise each hit names the catalog words it matched
+and the calling agent judges whether it answers the question.
 """
 
 from __future__ import annotations
@@ -19,18 +22,20 @@ import math
 import re
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 GLOSSAR = Path(__file__).with_name("data") / "katalog_glossar.json"
 
 # share of the question's known concepts (weighted by idf) that must be found in an entry; 0 = do not filter by coverage
 MIN_COVERAGE = 0.0
-# empty-result threshold for partial matches (#332): when not every question concept matched the best hit, return nothing
-# if its score stays below MIN_SCORE or if a question with at least MIN_CONCEPTS_MULTI concepts matched fewer than
-# MIN_MATCHES_MULTI distinct catalog words; pass min_score=0 to disable
+# empty-result threshold for partial matches (#324, #332): when not every question concept matched the best hit, return
+# nothing if its score stays below MIN_SCORE, if a question with at least MIN_CONCEPTS_MULTI concepts matched fewer than
+# MIN_MATCHES_MULTI distinct catalog words, or if a multi-concept question has no direct (non-compound) alphanumeric
+# match; pass min_score=0 to disable
 MIN_SCORE = 2.0
 MIN_CONCEPTS_MULTI = 3
 MIN_MATCHES_MULTI = 2
+DIRECT_MATCH_MIN = 0.75
 
 FIELDS = {  # field -> weight
     "id": 2.0,
@@ -42,24 +47,32 @@ FIELDS = {  # field -> weight
     "stelle": 0.4,
 }
 K1, B = 1.2, 0.6
-STEM_FACTOR = 0.9      # shared prefix: schraube ~ schrauben
-COMPOUND_FACTOR = 0.6  # schraube in zylinderschraube, trapezgewinde in trapezgewindespindel
-GLOSSAR_FACTOR = 0.85       # translated or synonym word
+STEM_FACTOR = 0.9           # shared prefix: schraube ~ schrauben
+COMPOUND_FACTOR = 0.6       # schraube in zylinderschraube, trapezgewinde in trapezgewindespindel
+GLOSSAR_FACTOR = 0.85       # German/code synonym word
+GLOSSAR_EN_RAW_FACTOR = 0.5 # raw English word when glossary translations exist
+GLOSSAR_EN_FACTOR = 1.1     # German glossary target for an English key (#324: prefer glossary values)
 GLOSSAR_DE_DF_MIN = 1       # German/catalog-native key (synonyms, norms, alloy codes): left out once all its words appear in content fields (excluding `stelle`)
-GLOSSAR_EN_DF_MIN = 2       # minimum document frequency before an English glossary key is left out (guard for tiny catalogs)
-GLOSSAR_EN_DF_SHARE = 0.01  # English key: left out once all its words occur in at least this share of catalog entries (#332)
 
 _STOP = set("""
 a an and are as at be by can do does for from how i if in into is it its me my of on or should so than that the this
 to use what when where which why will with without you your get need much many must best good make made per like
-also any about there their them then they we our
+also any about there their them then they we our keep back backing out under know final matter exist styles next
+check long more between before after around onto even still already too very just really actually work works take put
+give leave stay change changes choose pick add adding avoid estimate five two three four
 aber als am an auf aus bei bin bis da das dass dem den der des die doch du ein eine einem einen einer eines er es
 fuer gibt habe hat ich ihr im in ist ja kann mit nach nicht noch nur ob oder sich sie sind so soll sollte ueber um
 und unter vom von vor was welche welchen welcher welches wenn wie wir wird zu zum zur muss darf brauche nehme
 mache wieviel wieviele wo wann warum werden wurde gilt gibt's man mein meine moeglich sein
+ohne damit worauf achte reicht nimmt sonst waehle waehlt braucht lege rechne aendert beachten viel viele
 """.split())
 
 _TOKEN = re.compile(r"[a-z]+\d+(?:x\d+(?:\.\d+)?)?|\d+(?:[.,]\d+)*|[a-z][a-z0-9]*")
+_PASSES_TOK = re.compile(r"[a-z]+|\d+(?:\.\d+)?")
+_DE_STEM_SUFFIXES = (
+    "ungen", "ische", "ischen", "ischer", "iertes", "ierten",
+    "ung", "heit", "keit", "isch", "ten", "tem", "ter", "tes",
+)
 
 
 def normalize(text: str) -> str:
@@ -76,16 +89,19 @@ def _join_hyphens(text: str) -> str:
     return _HYPHENED.sub(lambda m: m.group(0).replace("-", "") + " " + m.group(0).replace("-", " "), text)
 
 
-def tokens(text: str) -> List[str]:
+def _raw_tokens(text: str) -> List[str]:
+    """Normalized non-stopword tokens including 1- and 2-char tokens (for multi-word glossary keys)."""
     out = []
     for tok in _TOKEN.findall(_join_hyphens(normalize(text))):
         tok = tok.replace(",", ".")
         if tok in _STOP:
             continue
-        if tok.isalpha() and len(tok) < 3:
-            continue
         out.append(tok)
     return out
+
+
+def tokens(text: str) -> List[str]:
+    return [tok for tok in _raw_tokens(text) if not (tok.isalpha() and len(tok) < 3)]
 
 
 def _field_texts(entry: Dict[str, Any]) -> Dict[str, str]:
@@ -156,15 +172,28 @@ class Index:
         if term in self.df:
             out[term] = 1.0
         if term.isalpha() and len(term) >= 5:
-            pre = term[:max(4, len(term) - 2)] if len(term) >= 6 else term
+            stem = None
+            for suf in _DE_STEM_SUFFIXES:
+                if len(term) - len(suf) >= 5 and term.endswith(suf):
+                    stem = term[:-len(suf)]
+                    break
+            if stem is None:
+                stem = term[:max(5, len(term) - 2)] if len(term) >= 6 else term
+            alt_stem = None
+            if stem.startswith("ge") and len(stem) >= 6:
+                alt_stem = stem[2:]
+                if alt_stem.endswith("t") and len(alt_stem) >= 6:
+                    alt_stem = alt_stem[:-1]
             for t in self.vocab:
                 if t == term or not t.isalpha():
                     continue
-                if t.startswith(pre) and abs(len(t) - len(term)) <= 3:
+                if len(stem) >= 5 and t.startswith(stem) and len(t) - len(term) <= 3:
                     out[t] = max(out.get(t, 0), STEM_FACTOR)
-                elif len(t) > len(term) and term in t:
+                elif alt_stem and t.startswith(alt_stem) and len(alt_stem) >= 5 and len(t) - len(alt_stem) <= 3:
+                    out[t] = max(out.get(t, 0), STEM_FACTOR)
+                elif len(t) > len(term) and (t.startswith(term) or t.endswith(term) or (len(term) >= 6 and term in t)):
                     out[t] = max(out.get(t, 0), COMPOUND_FACTOR)
-                elif len(t) >= 6 and len(term) > len(t) and t in term:
+                elif len(t) >= 5 and len(term) > len(t) and (term.startswith(t) or term.endswith(t) or (len(t) >= 6 and t in term)):
                     out[t] = max(out.get(t, 0), COMPOUND_FACTOR)
         res = sorted(out.items(), key=lambda x: -x[1])
         self._expand_cache[term] = res
@@ -184,27 +213,35 @@ def _glossar() -> Tuple[Dict[str, Tuple[Tuple[str, ...], ...]], Dict[str, Tuple[
     else:
         en_raw, de_raw = raw, {}
 
-    def _norm(section: Dict[str, List[str]]) -> Dict[str, Tuple[Tuple[str, ...], ...]]:
+    def _norm(section: Dict[str, List[str]], forbidden: Optional[Set[Tuple[str, ...]]] = None) -> Dict[str, Tuple[Tuple[str, ...], ...]]:
+        blocked = forbidden or set()
         out: Dict[Tuple[str, ...], List[Tuple[str, ...]]] = {}
         for key, values in section.items():
-            k = tuple(tokens(key)) or tuple(normalize(key).split())
+            # Keep 1- and 2-char tokens in keys so "ip rating" or "tr thread" does not collapse into "rating"/"thread".
+            k = tuple(_raw_tokens(key)) or tuple(normalize(key).split())
             if not k:
                 continue
-            vs = [tuple(tokens(v)) for v in values]
-            out.setdefault(k, []).extend(v for v in vs if v)
-        return {" ".join(k): tuple(v) for k, v in out.items()}
+            vs = [tuple(tokens(v)) or tuple(_raw_tokens(v)) for v in values]
+            clean_vs = [v for v in vs if v]
+            out.setdefault(k, []).extend(clean_vs)
+            # Also register the split form of hyphenated keys (when no part is a stopword) so queries match both when
+            # the joined token is absent from index.df (e.g. k-factor, e-clip) and when typed with spaces (o ring gland).
+            if "-" in key:
+                spaced = key.replace("-", " ")
+                k_parts = tuple(_raw_tokens(spaced))
+                if (len(k_parts) >= 2 and k_parts != k and k_parts not in blocked
+                        and not any(t in _STOP for t in _TOKEN.findall(normalize(spaced)))):
+                    out.setdefault(k_parts, []).extend(clean_vs)
+        return {" ".join(k): tuple(dict.fromkeys(v)) for k, v in out.items()}
 
-    return _norm(en_raw), _norm(de_raw)
-
-
-def _glossar_en_df_min(n: int) -> int:
-    """Minimum document frequency at which an English glossary key is switched off for a catalog of size n."""
-    return max(GLOSSAR_EN_DF_MIN, math.ceil(n * GLOSSAR_EN_DF_SHARE))
+    en = _norm(en_raw)
+    de = _norm(de_raw, {tuple(k.split()) for k in en})
+    return en, de
 
 
 def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple[str, float]]]:
     """Group the question into concepts: each is a list of (term, weight) whose best match counts once."""
-    raw = tokens(question)
+    raw = _raw_tokens(question)
     toks = []
     for n, t in enumerate(raw):
         # a hyphenated word comes joined and then in parts: keep the joined one only when the catalog knows it
@@ -213,15 +250,15 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
         toks.append(t)
     en_gl, de_gl = _glossar()
     if index is not None:
-        # German/catalog-native keys switch off once the catalog uses them in content fields (excluding source headings in `stelle`);
-        # English keys stay active until their words reach a relative share of the catalog (#285, #332)
-        en_min = _glossar_en_df_min(index.n)
-        gl = {k: v for k, v in en_gl.items() if not all(index.df.get(w, 0) >= en_min for w in k.split())}
-        for k, v in de_gl.items():
-            if not all(index.content_df.get(w, 0) >= GLOSSAR_DE_DF_MIN for w in k.split()):
-                gl[k] = v
+        # English keys stay active regardless of catalog df; German/code keys switch off once the catalog uses them in
+        # content fields (excluding source headings in `stelle`) (#285, #324, #332)
+        de_active = {
+            k: v for k, v in de_gl.items()
+            if not all(index.content_df.get(w, 0) >= GLOSSAR_DE_DF_MIN for w in k.split())
+        }
     else:
-        gl = {**en_gl, **de_gl}
+        de_active = de_gl
+    gl = {**en_gl, **de_active}
     concepts: List[List[Tuple[str, float]]] = []
     i = 0
     while i < len(toks):
@@ -232,18 +269,21 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
                 hit = n
                 break
         if hit:
-            phrase = toks[i:i + hit]
-            members: List[Tuple[str, float]] = [(t, 1.0) for t in phrase] if hit == 1 else []
-            for target in gl[" ".join(phrase)]:
+            ph = " ".join(toks[i:i + hit])
+            phrase = [t for t in toks[i:i + hit] if not (t.isalpha() and len(t) < 3)]
+            is_en = ph in en_gl
+            raw_w = GLOSSAR_EN_RAW_FACTOR if is_en else 1.0
+            tgt_w = GLOSSAR_EN_FACTOR if is_en else GLOSSAR_FACTOR
+            members: List[Tuple[str, float]] = [(t, raw_w) for t in phrase]
+            for target in gl[ph]:
                 # a multi-word target ("iso 4762") counts through its rarest word below; take all its words
-                members.extend((t, GLOSSAR_FACTOR) for t in target)
-            if hit > 1:
-                # the words of the phrase keep their own match as well
-                members.extend((t, 1.0) for t in phrase)
-            concepts.append(members)
+                members.extend((t, tgt_w) for t in target)
+            if members:
+                concepts.append(members)
             i += hit
         else:
-            concepts.append([(toks[i], 1.0)])
+            if not (toks[i].isalpha() and len(toks[i]) < 3):
+                concepts.append([(toks[i], 1.0)])
             i += 1
     # the same concept twice (repeated word) counts once
     seen, uniq = set(), []
@@ -255,19 +295,32 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
     return uniq
 
 
-def _concept_postings(index: Index, concept: List[Tuple[str, float]]) -> Tuple[Dict[int, Tuple[float, str]], float]:
+def _concept_postings(index: Index, concept: List[Tuple[str, float]]) -> Tuple[Dict[int, Tuple[float, str]], float, Set[int]]:
     """Per entry the weighted term frequency of the concept's best matching term with the catalog word that matched,
-    and the concept's idf."""
+    the concept's idf, and the set of entries with a direct (non-compound) alphanumeric match."""
     docs: Dict[int, Tuple[float, str]] = {}
+    direct: Set[int] = set()
     for term, w in concept:
         for tok, f in index.expand(term):
             fac = w * f
+            is_direct = fac >= DIRECT_MATCH_MIN and any(ch.isalpha() for ch in tok)
             for d, tf in enumerate(index.tf):
                 x = tf.get(tok)
-                if x and x * fac > docs.get(d, (0.0, ""))[0]:
-                    docs[d] = (x * fac, tok)
+                if x:
+                    if is_direct:
+                        direct.add(d)
+                    if x * fac > docs.get(d, (0.0, ""))[0]:
+                        docs[d] = (x * fac, tok)
     idf = index.idf_of(len(docs)) if docs else index.idf_of(0)
-    return docs, idf
+    return docs, idf, direct
+
+
+def _tokens_match(needle: List[str], haystack: List[str]) -> bool:
+    """True when every token in needle matches a token in haystack (exact, or alpha prefix >= 3 chars)."""
+    return bool(needle) and all(
+        any(ht == nt or (nt.isalpha() and len(nt) >= 3 and ht.startswith(nt)) for ht in haystack)
+        for nt in needle
+    )
 
 
 def _passes(entry: Dict[str, Any], key: str, want: Optional[str]) -> bool:
@@ -277,17 +330,43 @@ def _passes(entry: Dict[str, Any], key: str, want: Optional[str]) -> bool:
     if not vals:
         return True  # a general entry applies to every material and process
     w = normalize(want)
-    return any(w in normalize(str(v)) or normalize(str(v)) in w for v in vals)
+    wtoks = _PASSES_TOK.findall(w)
+    for v in vals:
+        nv = normalize(str(v))
+        if w == nv:
+            return True
+        vtoks = _PASSES_TOK.findall(nv)
+        if _tokens_match(wtoks, vtoks) or _tokens_match(vtoks, wtoks):
+            return True
+    return False
 
 
 _INDEX: Dict[int, Index] = {}
 
 
+def _entries_sig(entries: List[Dict[str, Any]]) -> int:
+    """Content signature over indexed fields so repeated katalog.load() calls reuse the cached Index."""
+    parts = []
+    for e in entries:
+        gb = e.get("geltungsbereich") or {}
+        parts.append((
+            e.get("id", ""),
+            e.get("aussage", ""),
+            e.get("begruendung", "") or "",
+            e.get("ausnahmen", "") or "",
+            tuple((k, tuple(v) if isinstance(v, list) else v) for k, v in sorted(gb.items())),
+            tuple((str(w.get("name", "")), str(w.get("einheit", ""))) for w in (e.get("werte") or [])),
+            tuple(str(q.get("stelle", "")) for q in (e.get("quellen") or [])),
+        ))
+    return hash(tuple(parts))
+
+
 def index_for(entries: List[Dict[str, Any]]) -> Index:
-    key = id(entries)
+    key = _entries_sig(entries)
     idx = _INDEX.get(key)
-    if idx is None or idx.entries is not entries:
-        _INDEX.clear()
+    if idx is None:
+        if len(_INDEX) >= 4:
+            _INDEX.clear()
         idx = _INDEX[key] = Index(entries)
     return idx
 
@@ -298,8 +377,9 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
     """Rank catalog entries for a question. Returns dicts with id, score and coverage, best first.
 
     `ids` restricts the result to these entry ids (area filter of the caller). Returns ``[]`` when ``min_score > 0`` and
-    the best hit is a weak partial match (score below ``min_score``, or only one distinct matched catalog word on a
-    question with at least ``MIN_CONCEPTS_MULTI`` concepts)."""
+    the best hit is a weak partial match (score below ``min_score``, only one distinct matched catalog word on a
+    question with at least ``MIN_CONCEPTS_MULTI`` concepts, or no direct non-compound alphanumeric match on a
+    multi-concept question)."""
     index = index_for(entries)
     concepts = _concepts(question, index)
     if not concepts:
@@ -308,12 +388,14 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
     scores: Dict[int, float] = {}
     covered: Dict[int, float] = {}
     matched: Dict[int, List[str]] = {}
+    direct_hits: Set[int] = set()
     total_idf = 0.0
     for c in concepts:
-        docs, idf = _concept_postings(index, c)
+        docs, idf, direct = _concept_postings(index, c)
         if not docs:
             continue  # a word the catalog never uses (verbs, filler, foreign words) says nothing either way
         total_idf += idf
+        direct_hits.update(direct)
         for d, (tf, tok) in docs.items():
             norm = K1 * (1 - B + B * index.lengths[d] / index.avg_len)
             scores[d] = scores.get(d, 0.0) + idf * tf * (K1 + 1) / (tf + norm)
@@ -329,7 +411,8 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
             continue
         if not (_passes(e, "werkstoff", material) and _passes(e, "verfahren", process)):
             continue
-        out.append({"id": e["id"], "score": round(s * cov, 3), "coverage": round(cov, 2), "matched": matched[d]})
+        out.append({"id": e["id"], "score": round(s * cov, 3), "coverage": round(cov, 2),
+                    "matched": matched[d], "_d": d})
     out.sort(key=lambda r: (-r["score"], r["id"]))
     if not out:
         return []
@@ -339,7 +422,9 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
             return []
         if len(concepts) >= MIN_CONCEPTS_MULTI and len(set(top["matched"])) < MIN_MATCHES_MULTI:
             return []
-    return out[:limit]
+        if len(concepts) >= 2 and top["_d"] not in direct_hits:
+            return []
+    return [{k: v for k, v in r.items() if k != "_d"} for r in out[:limit]]
 
 
 # ---------------------------------------------------------------- answer format for agents
@@ -425,6 +510,8 @@ def neighbours(entry_id: str, entries: List[Dict[str, Any]]) -> List[Dict[str, A
     for b in by_id[entry_id].get("beziehungen") or []:
         t = by_id.get(b["ziel"])
         n = {"typ": b["typ"], "richtung": "aus", "id": b["ziel"], "aussage": _short(t["aussage"], 160) if t else None}
+        if t and t.get("_privat"):
+            n["privat"] = True
         if b["typ"] == "ersetzt":
             n["hinweis"] = f"this entry replaces {b['ziel']}: use this one"
         elif b["typ"] in NOTE_RELATION:
@@ -434,6 +521,8 @@ def neighbours(entry_id: str, entries: List[Dict[str, Any]]) -> List[Dict[str, A
         for b in e.get("beziehungen") or []:
             if b["ziel"] == entry_id and e["id"] != entry_id:
                 n = {"typ": b["typ"], "richtung": "ein", "id": e["id"], "aussage": _short(e["aussage"], 160)}
+                if e.get("_privat"):
+                    n["privat"] = True
                 if b["typ"] == "ersetzt":
                     n["hinweis"] = f"this entry is superseded by {e['id']}: use that one"
                 elif b["typ"] in NOTE_RELATION:

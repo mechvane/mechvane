@@ -1,0 +1,147 @@
+{
+  "id": "ad2000_b0_sicherheitsbeiwerte_streckgrenze_zeitstandfestigkeit",
+  "aussage": "Für Druckbehälter nach AD 2000-Merkblatt B0 (Tafel 2) gelten als Sicherheitsbeiwerte S gegen die Streck- bzw. Dehngrenze (bei Berechnungstemperatur) und S' beim Prüfdruck: für Walz- und Schmiedestähle sowie Aluminium und Aluminium-Knetlegierungen S = 1,5 (Betrieb) und S' = 1,05 (Prüfdruck); für Stahlguss S = 2,0 und S' = 1,4; für Gusseisen mit Kugelgraphit nach DIN EN 1563 je nach Sorte S = 2,4 bis 5,0 und S' = 1,2 bis 2,5 (EN-GJS-700-2/2U und EN-GJS-600-3/3U: 5,0 / 2,5; EN-GJS-500-7/7U: 4,0 / 2,0; EN-GJS-400-15/15U: 3,5 / 1,7; tieftemperaturzähe Sorten LT: 2,4 / 1,2). Für zeitabhängige Festigkeitskennwerte (Zeitstandbereich) verweist AD 2000-B0 Abschnitt 6.2 laut ROHR2/PROBAD auf AD 2000-Merkblatt S6 Abschnitt 4.3 (während schweizer-fn.de die Tabelle direkt unter „Sicherheitswerte gegen Streck-, Dehngrenze oder Zeitstandfestigkeit“ führt): Nach AD-S6 (Ausgabe 05/2018, Tafel 2 und 3) gilt für die mittlere Zeitstandfestigkeit bei Auslegungslebensdauer t (standardmäßig 100 000 h) ohne Überwachung der Zeitstanderschöpfung für Walz- und Schmiedestähle S_fc = 1,5 (mit Überwachung der Lebensdauer S_Fcr = 1,25) und für Stahlguss S_fc = 2,0.",
+  "werte": [
+    {
+      "name": "Walz- und Schmiedestähle: Sicherheitsbeiwert S gegen Streck-/Dehngrenze bei Berechnungstemperatur (AD 2000-B0 Tafel 2)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Walz- und Schmiedestähle: Sicherheitsbeiwert S' bei Prüfdruck (AD 2000-B0 Tafel 2)",
+      "wert": 1.05,
+      "einheit": ""
+    },
+    {
+      "name": "Stahlguss: Sicherheitsbeiwert S gegen Streck-/Dehngrenze bei Berechnungstemperatur (AD 2000-B0 Tafel 2)",
+      "wert": 2.0,
+      "einheit": ""
+    },
+    {
+      "name": "Stahlguss: Sicherheitsbeiwert S' bei Prüfdruck (AD 2000-B0 Tafel 2)",
+      "wert": 1.4,
+      "einheit": ""
+    },
+    {
+      "name": "Aluminium und Aluminiumlegierungen-Knetwerkstoffe: Sicherheitsbeiwert S bei Berechnungstemperatur (AD 2000-B0 Tafel 2)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Aluminium und Aluminiumlegierungen-Knetwerkstoffe: Sicherheitsbeiwert S' bei Prüfdruck (AD 2000-B0 Tafel 2)",
+      "wert": 1.05,
+      "einheit": ""
+    },
+    {
+      "name": "Gusseisen mit Kugelgraphit EN-GJS-700-2/2U, EN-GJS-600-3/3U: Sicherheitsbeiwert S (Betrieb, AD 2000-B0 Tafel 2)",
+      "wert": 5.0,
+      "einheit": ""
+    },
+    {
+      "name": "Gusseisen mit Kugelgraphit EN-GJS-700-2/2U, EN-GJS-600-3/3U: Sicherheitsbeiwert S' (Prüfdruck, AD 2000-B0 Tafel 2)",
+      "wert": 2.5,
+      "einheit": ""
+    },
+    {
+      "name": "Gusseisen mit Kugelgraphit EN-GJS-500-7/7U: Sicherheitsbeiwert S (Betrieb, AD 2000-B0 Tafel 2)",
+      "wert": 4.0,
+      "einheit": ""
+    },
+    {
+      "name": "Gusseisen mit Kugelgraphit EN-GJS-500-7/7U: Sicherheitsbeiwert S' (Prüfdruck, AD 2000-B0 Tafel 2)",
+      "wert": 2.0,
+      "einheit": ""
+    },
+    {
+      "name": "Gusseisen mit Kugelgraphit EN-GJS-400-15/15U: Sicherheitsbeiwert S (Betrieb, AD 2000-B0 Tafel 2)",
+      "wert": 3.5,
+      "einheit": ""
+    },
+    {
+      "name": "Gusseisen mit Kugelgraphit EN-GJS-400-15/15U: Sicherheitsbeiwert S' (Prüfdruck, AD 2000-B0 Tafel 2)",
+      "wert": 1.7,
+      "einheit": ""
+    },
+    {
+      "name": "Gusseisen mit Kugelgraphit tieftemperaturzäh (LT): Sicherheitsbeiwert S (Betrieb, AD 2000-B0 Tafel 2)",
+      "wert": 2.4,
+      "einheit": ""
+    },
+    {
+      "name": "Gusseisen mit Kugelgraphit tieftemperaturzäh (LT): Sicherheitsbeiwert S' (Prüfdruck, AD 2000-B0 Tafel 2)",
+      "wert": 1.2,
+      "einheit": ""
+    },
+    {
+      "name": "Walz- und Schmiedestähle im Zeitstandbereich ohne Lebensdauerüberwachung: Sicherheitsbeiwert S_fc (AD 2000-S6 Tafel 2)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Walz- und Schmiedestähle im Zeitstandbereich mit Lebensdauerüberwachung: Sicherheitsbeiwert S_Fcr (AD 2000-S6 Tafel 2, 05/2018)",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Stahlguss im Zeitstandbereich: Sicherheitsbeiwert S_fc (AD 2000-S6 Tafel 3)",
+      "wert": 2.0,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Walz- und Schmiedestähle",
+      "Stahlguss",
+      "Gusseisen mit Kugelgraphit",
+      "Aluminium-Knetlegierungen"
+    ],
+    "verfahren": [
+      "Druckbehälterbau",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Druckbehälter",
+      "Behältermantel",
+      "Boden"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/helpdat/rohr/help_ad2000.php",
+      "stelle": "AD 2000 Info – Sicherheitswerte gegen Streck-, Dehngrenze oder Zeitstandfestigkeit und Tafel gegen Zugfestigkeit",
+      "zitat": "Sicherheitswerte gegen Streck-, Dehngrenze oder Zeitstandfestigkeit Werkstoff Sicherheit S bei Berechnungstemperatur Sicherheit S' bei Prüfdruck Walz- und Schmiedestähle 1,5 1,05 Stahlguss 2,0 1,4 Gusseisen mit Kugelgraphit DIN EN 1563 EN-GJS-700-2/2U EN-GJS-600-3/3U 5,0 2,5 EN-GJS-500-7/7U 4,0 2,0 EN-GJS-400-15/15U 3,5 1,7 EN-GJS-400-18/18U-LT EN-GJS-350-22/22U-LT 2,4 1,2 Aluminium Aluminiumlegierungen- Knetwerkstoffe 1,5 1,05",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://ce-cae.com/de/sicherheiten",
+      "stelle": "Christian Eichert CAE – AD 2000 Werkstoffe allgemein (aus B0), Tafel 2 Sicherheitsbeiwerte gegen Streck- bzw. Dehngrenze",
+      "zitat": "AD 2000 Tafel 2 - Sicherheitsbeiwerte gegen Streck – bzw - Dehngrenze Werkstoff und Ausführung Sicherheitsbeiwert S für den Werkstoff bei Berechnungstemperatur Sicherheitsbeiwert S' beim Prüfdruck 1 - Walz- und Schmiedestähle 1,5 1,05 2 - Stahlguss 2,0 1,4 3 - Gusseisen mit Kugelgraphit, nach DIN EN 1563 3.1 - EN-GJS-700-2/2U, EN-GJS-600-3/3U 5,0 2,5 3.2 - EN-GJS-500-7/7U 4,0 2,0 3.3 - EN-GJS-400-15/15U 3,5 1,7 3.4 - EN-GJS-400-15/15U-LT 2,4 1,2 4 - Aluminium und Aluminiumlegierungen-Knetwerkstoffe 1,5 1,05",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.rohr2.com/files/content/UM%202023/ROHR2_PROBAD_UM2023_Tag1.pdf",
+      "stelle": "SIGMA Ingenieurgesellschaft – ROHR2/PROBAD Benutzertreffen 2023, Folien 20–21 (AD-Merkblatt B0 Tafel 2, Abschn. 6.2 und AD-S6 Abschn. 4.3.2.1)",
+      "zitat": "In Tafel 2 sind für Walz- und Schmiedestähle (sowie für Stahlguss) nur die geforderten Sicherheitsbeiwerte gegen Streck- bzw. Dehngrenze Rp,t bei Berechnungstemperatur t dokumentiert. Für zeitabhängige Festigkeitskennwerte wird in Abschnitt 6.2 wird auf AD-S6, Abschnitt 4.3 verwiesen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.rohr2.com/files/content/probad/probad_pdf/EN_Aenderungen_09_2018.pdf",
+      "stelle": "SIGMA Ingenieurgesellschaft – Änderungen PROBAD-EN 09/2018, S. 8 (AD 2000-S6, Ausgabe 05/2018, Tafel 2 und 3)",
+      "zitat": "Gemäß AD-S6, Tafel 2 ergibt sich in diesem Fall die Berechnungsnennspannung fc im Zeitstandbereich als Quotient fc = Rm,t,T / Sfc = Mittlere Zeitstandfestigkeit bei Auslegungslebensdauer t / 1.5. Für Stahlguss gilt gemäß AD-S6, Tafel 3 der Sicherheitsbeiwert Sfc = 2.0. Im neuen Release kann nun über einen Schalter ‚Überwachung der Lebensdauer = ja‘ auf eine Berechnung mit Sicherheitsbeiwert SFcr = 1.25 gemäß AD-S6, Tafel 2 umgeschaltet werden. Für Stahlguss gilt gemäß AD-S6, Tafel 3 weiterhin der Sicherheitsbeiwert Sfc = 2.0.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Die Sicherheitsbeiwerte begrenzen die zulässige Berechnungsnennspannung gegenüber der Streck- bzw. Dehngrenze bei Berechnungstemperatur (AD 2000-B0 Tafel 2) sowie im Zeitstandbereich gegenüber der mittleren Zeitstandfestigkeit bei der Auslegungslebensdauer t (AD 2000-B0 Abschn. 6.2 i. V. m. AD 2000-S6 Tafel 2/3, belegt durch schweizer-fn.de, ce-cae.com und ROHR2/PROBAD). Beim Prüfdruck gelten abgeminderte Beiwerte S'.",
+  "ausnahmen": "Hinweise und Abweichungen zwischen den Quellen: (1) Für zeitabhängige Festigkeitskennwerte (Zeitstandbereich) überschreibt schweizer-fn.de die Tabelle allgemein mit „Sicherheitswerte gegen Streck-, Dehngrenze oder Zeitstandfestigkeit“, während ROHR2/PROBAD klarstellt, dass B0 Tafel 2 nur die Sicherheitsbeiwerte gegen die Streck- bzw. Dehngrenze Rp,t bei Berechnungstemperatur t dokumentiert und B0 Abschnitt 6.2 für zeitabhängige Festigkeitskennwerte auf AD-S6 Abschnitt 4.3 verweist (dort nach AD-S6 Ausgabe 05/2018 für Walz- und Schmiedestähle Sfc = 1,5 ohne bzw. SFcr = 1,25 mit Lebensdauerüberwachung und für Stahlguss Sfc = 2,0). (2) Für die tieftemperaturzähe Gusseisen-Sorte mit S = 2,4 und S' = 1,2 nennt schweizer-fn.de EN-GJS-400-18/18U-LT und EN-GJS-350-22/22U-LT, während ce-cae.com dort EN-GJS-400-15/15U-LT angibt. (3) Für weitere Werkstoffe (Grauguss nach DIN EN 1561 sowie Kupfer und Kupferlegierungen) und für Schrauben verweist die AD-2000-Systematik auf gesonderte Tabellen (Tafel 3 gegen Zugfestigkeit bzw. AD 2000-B7, ce-cae.com und schweizer-fn.de).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_festigkeitskennwert_k_erhoehte_temperatur"
+    }
+  ]
+}

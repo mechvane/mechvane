@@ -1,0 +1,162 @@
+{
+  "id": "grundtoleranz_it_einheitsfaktor_i_iso286",
+  "aussage": "Nach DIN EN ISO 286-1 wird die ISO-Grundtoleranz T für die Toleranzgrade IT5 bis IT18 bei Nennmaßen über 3 bis 500 mm in drei Schritten aus dem Nennmaßbereich [D₁, D₂], dem Grundtoleranzfaktor (Toleranzeinheit) i und dem Zahlenfaktor K des Toleranzgrades berechnet: (1) Zunächst bestimmt man das geometrische Mittel des jeweiligen Nennmaßbereichs D = √(D₁ · D₂) in mm (die Nennmaßstufen basieren nach Welt der Fertigung auf den Normzahlreihen nach DIN 323). (2) Daraus errechnet sich die Toleranzeinheit i in µm nach i = 0,45 · ∛D + 0,001 · D (der erste Term bildet näherungsweise das Anwachsen von Bearbeitungsfehlern mit dem Maß ab, der zweite den mit der Größe zunehmenden Messfehler). (3) Die Grundtoleranz T in µm ergibt sich durch Multiplikation der Toleranzeinheit i mit dem Zahlenfaktor K des jeweiligen Toleranzgrades: T = K · i, mit anschließender Normrundung. Die Zahlenfaktoren K folgen den Normzahlen der Reihe R5 (Stufensprung ≈ 1,6 je Grad ab IT6, Faktor 10 alle fünf Stufen): IT5 = 7 · i, IT6 = 10 · i, IT7 = 16 · i, IT8 = 25 · i, IT9 = 40 · i, IT10 = 64 · i, IT11 = 100 · i, IT12 = 160 · i, IT13 = 250 · i (Beispiele: für >18 bis 30 mm gilt D = 23,24 mm bzw. gerundet 23,2 mm, i = 1,3 bzw. 1,31 µm und IT7 = 16 · 1,31 = 21 µm; für >10 bis 18 mm gilt D = 13,4164 mm, i = 1,08269 µm und IT6 = 10 · 1,08269 = 10,8269 µm, normgerecht gerundet auf 11 µm).",
+  "werte": [
+    {
+      "name": "Geometrisches Mittel D eines Nennmaßbereichs [D₁, D₂]",
+      "wert": "√(D₁ · D₂)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Grundtoleranzfaktor (Toleranzeinheit) i für Nennmaße > 3 bis 500 mm",
+      "wert": "0,45 · ∛D + 0,001 · D",
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz T für Toleranzgrade IT5 bis IT18",
+      "wert": "K · i",
+      "einheit": "µm"
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT5 (HS München / Indumor)",
+      "wert": 7,
+      "einheit": ""
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT6 (HS München / Indumor / Welt der Fertigung)",
+      "wert": 10,
+      "einheit": ""
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT7 (HS München / Indumor / Welt der Fertigung)",
+      "wert": 16,
+      "einheit": ""
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT8 (HS München / Indumor)",
+      "wert": 25,
+      "einheit": ""
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT9 (HS München / Indumor)",
+      "wert": 40,
+      "einheit": ""
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT10 (Indumor)",
+      "wert": 64,
+      "einheit": ""
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT11 (Indumor / Welt der Fertigung)",
+      "wert": 100,
+      "einheit": ""
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT12 (Indumor)",
+      "wert": 160,
+      "einheit": ""
+    },
+    {
+      "name": "Zahlenfaktor K für Toleranzgrad IT13 (Indumor)",
+      "wert": 250,
+      "einheit": ""
+    },
+    {
+      "name": "Stufensprung zwischen benachbarten Toleranzgraden ab IT6 (Indumor / Welt der Fertigung)",
+      "wert": 1.6,
+      "einheit": ""
+    },
+    {
+      "name": "Rechenbeispiel Grundtoleranzfaktor i (>18 bis 30 mm, D = 23,24 mm, HS München)",
+      "wert": 1.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Rechenbeispiel Grundtoleranzfaktor i (>18 bis 30 mm, D = 23,2 mm, Indumor)",
+      "wert": 1.31,
+      "einheit": "µm"
+    },
+    {
+      "name": "Rechenbeispiel Grundtoleranz IT7 (>18 bis 30 mm, Indumor)",
+      "wert": 21,
+      "einheit": "µm"
+    },
+    {
+      "name": "Rechenbeispiel Grundtoleranzfaktor i (>10 bis 18 mm, D = 13,4164 mm, Welt der Fertigung)",
+      "wert": 1.08269,
+      "einheit": "µm"
+    },
+    {
+      "name": "Rechenbeispiel Grundtoleranz IT6 (>10 bis 18 mm, normgerecht gerundet aus 10,8269 µm, Welt der Fertigung)",
+      "wert": 11,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Gusseisen",
+      "Buntmetalle"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Fräsen",
+      "Bohren",
+      "Reiben",
+      "Rundschleifen",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Passung",
+      "Bohrung",
+      "Welle",
+      "Grundtoleranz"
+    ],
+    "groesse": [
+      ">3 bis 500 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://anzinger-online.de/prof/pdf/tz_skript_6-8.pdf",
+      "stelle": "Prof. Dr.-Ing. M. Anzinger (Hochschule München) – Skript Technisches Zeichnen, Teil 2 (Toleranzen, Oberflächen, Werkstoffe), PDF-Seite 1",
+      "zitat": "Die ISO-Grundtoleranzen IT ergeben sich jeweils als Vielfache von i, d.h. für große Nennmaße D errechnen sich größere zulässige Toleranzen, was in etwa auch der Maschinengenauigkeit in der Praxis entspricht.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://indumor.com/guias/tolerancias-y-ajustes-iso.php",
+      "stelle": "Indumor Escuela del Acero – Tolerancias y ajustes ISO, Abschnitt La tabla de tolerancias fundamentales IT",
+      "zitat": "Los valores de la tabla no son arbitrarios: salen de la unidad de tolerancia i, que crece con la raíz cúbica del diámetro, y cada grado es un múltiplo fijo de i. De IT6 en adelante cada grado multiplica por 1,6 al anterior, y cada cinco grados la tolerancia se multiplica por diez.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://alt.weltderfertigung.de/suchen/lernen/mathematik/das-iso-toleranzsystem-und-dessen-berechnung.html",
+      "stelle": "Welt der Fertigung – Das ISO-Toleranzsystem und dessen Berechnung, Abschnitte Streng rationiert und Zusammenhänge erkennen",
+      "zitat": "Die Grundtoleranz T wird berechnet, indem der Toleranzfaktor i mit dem Faktor K multipliziert wird.",
+      "abgerufen": "2026-12-16"
+    }
+  ],
+  "begruendung": "Durch die geometrische Stufung der Nennmaßbereiche auf Basis der Normzahlreihen (DIN 323) und die Bildung der Toleranzeinheit i aus einem kubischen und einem linearen Term wachsen die zulässigen Toleranzen mit zunehmender Bauteilgröße näherungsweise entsprechend der in der Fertigung erreichbaren Maschinengenauigkeit an (HS München, Welt der Fertigung). Um Abweichungen zu Tabellenbüchern zu vermeiden, wird die Zwischenrechnung mit voller Genauigkeit durchgeführt und erst das Ergebnis normgerecht gerundet (Welt der Fertigung).",
+  "ausnahmen": "Die angegebene Formel für i = 0,45 · ∛D + 0,001 · D gilt für die Toleranzgrade IT5 bis IT18 im Nennmaßbereich bis 500 mm (Welt der Fertigung; feinere Grade IT01 bis IT4 für Lehren und Bereiche > 500 mm folgen eigenen Festlegungen). Für die konkrete Anwendung am Bauteil werden in der Praxis die gerundeten Tabellenwerte der abgestuften Nennmaßbereiche verwendet (HS München).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "grundtoleranzen_it7_it6_iso286"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "grundtoleranzen_it8_iso286"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso286_passungen_h7_h8_grenzabmasse"
+    }
+  ]
+}

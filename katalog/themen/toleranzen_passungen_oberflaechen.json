@@ -9,36 +9,46 @@
       "id": "f1",
       "frage": "Wie groß ist die Grundtoleranz in µm für den Toleranzgrad IT8 im Nennmaßbereich über 18 bis 30 mm nach DIN EN ISO 286-1?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "grundtoleranzen_it8_iso286"
+      ]
     },
     {
       "id": "f2",
       "frage": "Wie berechnet man die Grundtoleranz IT aus dem Nennmaß, dem Einheitsfaktor i und dem Zahlenfaktor des Toleranzgrades nach DIN EN ISO 286-1?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "grundtoleranz_it_einheitsfaktor_i_iso286"
+      ]
     },
     {
       "id": "f3",
       "frage": "Welche Toleranzgrade IT eignen sich für Feinpassungen, Passungen im Maschinenbau und grobe Toleranzen, und nach welchen Kriterien wählt man sie?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "it_toleranzgrade_auswahl_fein_maschinenbau_grob"
+      ]
     },
     {
       "id": "f4",
       "frage": "Welche Allgemeintoleranzen gelten nach ISO 2768-1 für Längenmaße von 0,5 bis 3 mm in den Klassen fein, mittel und grob?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso2768_1_allgemeintoleranzen_0_5_bis_3_mm"
+      ]
     },
     {
       "id": "f5",
       "frage": "Wie werden Winkelmaße nach ISO 2768 mit allgemeinen Toleranzen versehen, und wovon hängt der zulässige Winkelfehler ab?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso2768_1_allgemeintoleranzen_winkelmasse"
+      ]
     },
     {
       "id": "f6",

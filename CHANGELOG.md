@@ -7,6 +7,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-17
+
+### Added
+
+- The `mechvane-checks` plugin shows the findings of `all-rules` in a docked panel (one plain-text row per finding: status, rule, part/face, actual, limit, finding, source, quote); a click selects the face, edge or body in the 3D view and frames it. The JSON result for agents is unchanged (except the `source` of `min_wall_thickness` under `cnc_alu`, see below). Needs SolidCraft 0.66.
+
+### Changed
+
+- Catalog search (#324): keep English glossary keys active regardless of catalog document frequency and weight their German targets above raw English terms, keep short-token prefix keys (`ip rating`, `pv limit`, `tr thread`, `k factor`) intact, refine German suffix/past-participle stemming and compound matching, and add catalog-side engineering terms to `mechvane/data/katalog_glossar.json` (English hit@5 improved to 0.967 on the evaluation set and 0.944 on the expanded holdout set without loss on German queries).
+- Built and tested with **SolidCraft 0.66.0** (was 0.60.0); `mechvane setup` fetches it and the plugin workflow builds against it. SolidCraft 0.62 and later save designs in design format 89 or higher: older SolidCraft versions open them with a warning. New fillets keep the edge past a short face since SolidCraft 0.62 (`overflow: keep_edges`). The `mechvane-checks` plugin needs SolidCraft 0.66 (its manifest uses `host_ui`).
+
+### Fixed
+
+- Design checks (`check_design`) no longer misclassify patterned or mirrored edge fillet copies whose `:blend(...)` face name was dropped by SolidCraft (such as the rib fillets in `rippenplatte`) as Ø 4 holes / slot ends.
+- Catalog search (#324): require at least one direct (non-compound) alphanumeric match on multi-concept partial matches before returning hits (`empty_ok` 0.778 on the evaluation set and 0.600 on the holdout set).
+- Catalog search (#324, follow-up to #323): mark private neighbours with `privat: true` in `knowledge_entry`, switch material and process filtering to token-based matching to prevent false substring hits (such as `PA` matching `Passivierte Metalle` or `Stahl` matching `Edelstahl`), and cache the search index by content signature across repeated `katalog.load()` calls.
+- Design checks with the `cnc_alu` profile show the CNC source and statement for `min_wall_thickness` instead of the FDM text.
+- Catalog search (#355): also index the space-separated form of hyphenated glossary keys so queries match regardless of whether the joined token is in the catalog or typed with spaces (e.g. `k-factor`/`k factor`, `o ring gland`, `e-clip`, `non-locating bearing`), bound `Index.expand` `alt_stem` matches to at most +3 characters over the stem (`gehaertet` no longer matches compounds like `haertepruefung` at `STEM_FACTOR`), and allow shorter inflected base forms in `Index.expand` (e.g. `aenderungen` -> `aendern`).
+
 ## [0.1.2] - 2026-12-14
 
 ### Added

@@ -5,12 +5,17 @@
 (2) Command difference: `list_commands` of the installed CLI against the latest stable and the latest pre-release
     (downloaded once into build/canary/<version>/, SHA256 checked by tools/sc_canary.py): new, removed and changed
     commands, and commands that went from "planned" to available. For listed commands: whether mechvane/ or plugins/ mentions them.
+    For changed commands used in mechvane/ or plugins/: parameter-level diff (added, removed, required, type, default) via
+    `describe_command` schemas (falling back to the `params` summary string when no schema is present).
 (3) Watched upstream issues (tools/upstream_watched.json): reports the ones that are closed, with the place in the
     repository to update.
+(4) Optional canary run (`--canary`): runs `tests/reference/check.py` and `tests/reference/check_design_rules.py`
+    against the latest stable CLI in `build/canary/` (under `tools/heavy_lock.py`, skipped during the night window
+    00:00–07:00 Europe/Zurich) and writes the result into the report.
 
 Output: docs/upstream/YYYY-MM-DD.md and one short ntfy message. State: build/upstream/state.json.
-  tools/upstream_watch.py [--no-download] [--no-ntfy] [--dry-run] [--offline OLD.json NEW.json]
---offline compares two saved command lists (fixtures) and prints the report, nothing else (used by the tests).
+  tools/upstream_watch.py [--no-download] [--no-ntfy] [--dry-run] [--canary] [--offline OLD.json NEW.json]
+--offline compares two saved command lists (fixtures or snapshots) and prints the report, nothing else (used by the tests).
 Exit code 0 also when there is news; != 0 only for tool errors.
 """
 
@@ -24,6 +29,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -36,9 +42,439 @@ STATE = STATE_DIR / "state.json"
 WATCHED = ROOT / "tools" / "upstream_watched.json"
 OUT_DIR = ROOT / "docs" / "upstream"
 GH_API = "https://api.github.com/repos/tangency-labs/solidcraft"
+CANARY_SUITES = (
+    "tests/reference/check.py",
+    "tests/reference/check_design_rules.py",
+)
+CANARY_NIGHT_START = 0  # inclusive, Europe/Zurich
+CANARY_NIGHT_END = 7    # exclusive, Europe/Zurich (night queue runs 00:30–06:30, upstream timer 06:20)
 
 
 # ------------------------------------------------------------------------------------------ pure functions
+
+def _extract_enum(node: dict) -> list | None:
+    """Return explicit enum/oneOf-const values from a JSON Schema node if present."""
+    if not isinstance(node, dict):
+        return None
+    if isinstance(node.get("enum"), list) and node["enum"]:
+        return node["enum"]
+    if isinstance(node.get("oneOf"), list) and node["oneOf"]:
+        vals = []
+        for branch in node["oneOf"]:
+            if not isinstance(branch, dict):
+                return None
+            if "const" in branch:
+                vals.append(branch["const"])
+            elif isinstance(branch.get("enum"), list):
+                vals.extend(branch["enum"])
+            else:
+                return None
+        if vals:
+            return vals
+    return None
+
+
+def _unwrap_nullable(node: dict) -> dict:
+    """Unwrap single-branch nullable `anyOf`/`oneOf` wrappers."""
+    if not isinstance(node, dict):
+        return node
+    for key in ("anyOf", "oneOf"):
+        if isinstance(node.get(key), list):
+            non_null = [b for b in node[key] if isinstance(b, dict) and b.get("type") != "null"]
+            if len(non_null) == 1:
+                return non_null[0]
+    return node
+
+
+def _fmt_enum_val(v) -> str:
+    if v is None:
+        return "null"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    return str(v)
+
+
+def _schema_type_str(node: dict, defs: dict, _seen: frozenset[str] = frozenset()) -> str:
+    """Summarize a JSON Schema property node into a stable, readable type string."""
+    if not isinstance(node, dict):
+        return "any"
+    enums = _extract_enum(node)
+    if enums is not None:
+        return "enum(" + "|".join(_fmt_enum_val(v) for v in enums) + ")"
+    if "const" in node:
+        return f"const({json.dumps(node['const'], ensure_ascii=False)})"
+    if "$ref" in node:
+        ref_name = node["$ref"].split("/")[-1]
+        if ref_name in defs and ref_name not in _seen:
+            target = defs[ref_name]
+            tenums = _extract_enum(target)
+            if tenums is not None:
+                return "enum(" + "|".join(_fmt_enum_val(v) for v in tenums) + ")"
+        return ref_name
+    for key in ("anyOf", "oneOf"):
+        if isinstance(node.get(key), list):
+            non_null = [b for b in node[key] if isinstance(b, dict) and b.get("type") != "null"]
+            if len(non_null) == 1:
+                return _schema_type_str(non_null[0], defs, _seen)
+            if non_null:
+                parts = list(dict.fromkeys(_schema_type_str(b, defs, _seen) for b in non_null))
+                return " | ".join(parts)
+    t = node.get("type")
+    if isinstance(t, list):
+        non_null = [x for x in t if x != "null"]
+        t = non_null[0] if len(non_null) == 1 else (non_null or None)
+    if t == "array":
+        items = node.get("items")
+        if isinstance(items, dict):
+            return f"array<{_schema_type_str(items, defs, _seen)}>"
+        return "array"
+    if isinstance(t, list):
+        return " | ".join("bool" if x == "boolean" else str(x) for x in t)
+    if isinstance(t, str):
+        return "bool" if t == "boolean" else t
+    return "any"
+
+
+def _collect_enum_strings(node: dict, defs: dict, _seen: frozenset[str] = frozenset()) -> list[str]:
+    """Collect string/scalar enum values from a schema node (including `$ref` and `anyOf`/`oneOf` branches)."""
+    if not isinstance(node, dict):
+        return []
+    out: list[str] = []
+    enums = _extract_enum(node)
+    if enums:
+        out.extend(_fmt_enum_val(v) for v in enums if v is not None)
+    if "$ref" in node:
+        ref_name = node["$ref"].split("/")[-1]
+        if ref_name in defs and ref_name not in _seen:
+            out.extend(_collect_enum_strings(defs[ref_name], defs, _seen | {ref_name}))
+    for key in ("anyOf", "oneOf"):
+        if isinstance(node.get(key), list):
+            for branch in node[key]:
+                if isinstance(branch, dict) and branch.get("type") != "null":
+                    out.extend(_collect_enum_strings(branch, defs, _seen))
+    return list(dict.fromkeys(out))
+
+
+_NUM_UNIT_RE = re.compile(r"^([+-]?\d+(?:\.\d+)?)(\s*(?:mm|deg|°|s|%))?$", re.IGNORECASE)
+
+
+def _normalize_number_str(num_s: str) -> str:
+    """Normalize numeric literal strings: '1.0' -> '1', '0.50' -> '0.5', '-0.0' -> '0'."""
+    s = num_s.strip()
+    if s.startswith("+"):
+        s = s[1:]
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    if s in ("-0", ""):
+        return "0"
+    return s
+
+
+def _normalize_json_numbers(val):
+    """Recursively convert integral floats (e.g. 1.0, -0.0) to ints for stable default strings."""
+    if isinstance(val, bool) or val is None:
+        return val
+    if isinstance(val, float):
+        if val == 0:
+            return 0
+        if val.is_integer() and abs(val) < 1e15:
+            return int(val)
+        return val
+    if isinstance(val, list):
+        return [_normalize_json_numbers(x) for x in val]
+    if isinstance(val, dict):
+        return {k: _normalize_json_numbers(v) for k, v in val.items()}
+    return val
+
+
+def _normalize_default_str(s: str | None) -> str | None:
+    """Canonicalize a default string (lowercase, normalized numbers) to avoid false diffs."""
+    if s is None:
+        return None
+    text = s.strip()
+    if not text:
+        return None
+    low = text.lower()
+    m = _NUM_UNIT_RE.match(low)
+    if m:
+        num = _normalize_number_str(m.group(1))
+        unit = m.group(2)
+        if unit:
+            u = unit.strip()
+            return f"{num} {u}" if unit[0].isspace() else f"{num}{u}"
+        return num
+    return low
+
+
+def _format_default(val) -> str | None:
+    if val is None:
+        return None
+    if isinstance(val, bool):
+        return "true" if val else "false"
+    if isinstance(val, int):
+        return _normalize_number_str(str(val))
+    if isinstance(val, float):
+        if val == 0:
+            return "0"
+        formatted = f"{val:.15g}"
+        if "e" not in formatted.lower():
+            return _normalize_number_str(formatted)
+        return str(val).lower()
+    if isinstance(val, str):
+        return _normalize_default_str(val)
+    return _normalize_default_str(json.dumps(_normalize_json_numbers(val), ensure_ascii=False, sort_keys=True))
+
+
+def _extract_literal_default_from_desc(raw: str, enum_vals: list[str] | None = None) -> str | None:
+    """Extract an unambiguous literal default value from prose (`Default: true`, `exact (the default)`, etc.)."""
+    desc = " ".join((raw or "").split())
+    if not desc:
+        return None
+    for ev in (enum_vals or ()):
+        if re.search(
+            rf"(?i)\b{re.escape(ev)}\s*\((?:the\s+)?default\b"
+            rf"|\bdefault\s*(?::\s*|=\s*|\s+)[`\"']?{re.escape(ev)}[`\"']?(?=[\s.,;:\)]|$)",
+            desc,
+        ):
+            return _normalize_default_str(ev)
+    m = re.search(
+        r"(?i)\bdefault\s*(?::\s*|=\s*|\s+)(?:`([^`\s]+)`|\"([^\"]+)\"|(true|false|-?\d+(?:\.\d+)?(?:\s*(?:mm|deg|°|s|%))?))(?=[\s.,;:\)]|$)",
+        desc,
+    )
+    if m:
+        return _normalize_default_str(m.group(1) or m.group(2) or m.group(3))
+    m2 = re.search(r"(?i)(?:`([^`\s]+)`|\"([^\"]+)\")\s*\((?:the\s+)?default\b", desc)
+    if m2:
+        return _normalize_default_str(m2.group(1) or m2.group(2))
+    return None
+
+
+def _schema_default_str(pdef: dict, defs: dict) -> str | None:
+    """Return a canonical default string from JSON Schema `default` or unambiguous literal description."""
+    if not isinstance(pdef, dict):
+        return None
+    if "default" in pdef and pdef["default"] is not None:
+        return _format_default(pdef["default"])
+    enums = _collect_enum_strings(pdef, defs)
+    descs: list[str] = []
+    if pdef.get("description"):
+        descs.append(pdef["description"])
+    unwrapped = _unwrap_nullable(pdef)
+    if isinstance(unwrapped, dict) and "$ref" in unwrapped:
+        ref_name = unwrapped["$ref"].split("/")[-1]
+        target = defs.get(ref_name)
+        if isinstance(target, dict) and target.get("description"):
+            descs.append(target["description"])
+    for raw in descs:
+        found = _extract_literal_default_from_desc(raw, enums)
+        if found is not None:
+            return found
+    return None
+
+
+def param_specs_from_schema(schema: dict) -> dict[str, dict]:
+    """Extract {param_name: {required, type, default}} from a `describe_command` JSON Schema."""
+    if not isinstance(schema, dict):
+        return {}
+    defs = schema.get("$defs") or schema.get("definitions") or {}
+    required = set(schema.get("required") or [])
+    props = schema.get("properties") or {}
+    out: dict[str, dict] = {}
+    for pname, pdef in props.items():
+        if not isinstance(pdef, dict):
+            pdef = {}
+        out[pname] = {
+            "required": pname in required,
+            "type": _schema_type_str(pdef, defs),
+            "default": _schema_default_str(pdef, defs),
+        }
+    return out
+
+
+def _split_top_level(text: str, seps: str, split_pipe_params: bool = False) -> list[str]:
+    """Split `text` on top-level separator characters, ignoring brackets and quotes."""
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    in_q: str | None = None
+    n = len(text)
+    i = 0
+    while i < n:
+        ch = text[i]
+        if in_q:
+            buf.append(ch)
+            if ch == in_q:
+                in_q = None
+            i += 1
+            continue
+        if ch in ('"', "`"):
+            in_q = ch
+            buf.append(ch)
+            i += 1
+            continue
+        if ch in "([{":
+            depth += 1
+            buf.append(ch)
+            i += 1
+            continue
+        if ch in ")]}":
+            depth = max(0, depth - 1)
+            buf.append(ch)
+            i += 1
+            continue
+        if depth == 0 and ch in seps:
+            parts.append("".join(buf).strip())
+            buf = []
+            i += 1
+            continue
+        if depth == 0 and split_pipe_params and ch == "|":
+            ahead = text[i + 1:].lstrip()
+            if re.match(r"^[a-z_][a-zA-Z0-9_]*(\?(?:[\s:,;(|=]|$)|\s*:)", ahead):
+                parts.append("".join(buf).strip())
+                buf = []
+                i += 1
+                continue
+        buf.append(ch)
+        i += 1
+    if buf:
+        parts.append("".join(buf).strip())
+    return [p for p in parts if p]
+
+
+def _extract_text_type(rhs: str) -> str | None:
+    """Extract a concise type token/expression from the right-hand side of `name: type ...`."""
+    s = rhs.strip()
+    if not s:
+        return None
+    depth = 0
+    in_q: str | None = None
+    end = len(s)
+    for i, ch in enumerate(s):
+        if in_q:
+            if ch == in_q:
+                in_q = None
+            continue
+        if ch in ('"', "`"):
+            in_q = ch
+        elif ch in "[{":
+            depth += 1
+        elif ch in "]}":
+            depth = max(0, depth - 1)
+        elif depth == 0 and ch in "(=":
+            end = i
+            break
+    head = s[:end].strip().rstrip(".,;:")
+    if not head or len(head) > 60:
+        return None
+    # Skip prose descriptions ("the series the thread is of", "where it goes")
+    if " " in head and not any(c in head for c in "|[{"):
+        return None
+    if head == "boolean":
+        return "bool"
+    return head
+
+
+def param_specs_from_text(text: str) -> dict[str, dict]:
+    """Fallback parser for `list_commands` `params` summary strings (commands without JSON Schema or text fixtures)."""
+    if not text or not isinstance(text, str):
+        return {}
+    # Drop return-value description after top-level `→`
+    before_ret = _split_top_level(text, "→")
+    body = before_ret[0].strip() if before_ret else ""
+    if body.lower().startswith("planned:"):
+        body = body[len("planned:"):].strip()
+    if not body or body.lower() == "null":
+        return {}
+
+    specs: dict[str, dict] = {}
+    for clause in _split_top_level(body, ";"):
+        prose_seen = False
+        for seg in _split_top_level(clause, ",", split_pipe_params=True):
+            m = re.match(r"^([a-z_][a-zA-Z0-9_]*)(\?)?\s*(.*)$", seg, re.DOTALL)
+            if not m:
+                prose_seen = True
+                continue
+            name, opt, rest = m.group(1), m.group(2), m.group(3).strip()
+            if rest and not rest.startswith((":", "=", "(")):
+                prose_seen = True
+                continue
+            if not rest and not opt and prose_seen:
+                continue
+            req = not bool(opt)
+            ptype: str | None = None
+            pdef: str | None = None
+            if rest.startswith(":"):
+                rhs = rest[1:].strip()
+                m_eq = re.match(r"^([^=(]+?)\s*=\s*([^\s(]+)", rhs)
+                if m_eq:
+                    ptype = _extract_text_type(m_eq.group(1))
+                    pdef = _normalize_default_str(m_eq.group(2).strip().strip('"`'))
+                else:
+                    ptype = _extract_text_type(rhs)
+                    choices = [c.strip().strip('"`') for c in ptype.split("|")] if (ptype and "|" in ptype) else []
+                    pdef = _extract_literal_default_from_desc(rhs, choices)
+            elif rest.startswith("="):
+                pdef = _normalize_default_str(rest[1:].strip().split()[0].strip('"`'))
+            elif rest.startswith("("):
+                pdef = _extract_literal_default_from_desc(rest)
+            specs[name] = {"required": req, "type": ptype, "default": pdef}
+            if rest.startswith(":") and ". " in rest:
+                prose_seen = True
+    return specs
+
+
+def _normalize_param_specs(raw) -> dict[str, dict] | None:
+    """Normalize an explicit param-spec dict or list of parameter dicts into `{name: {required, type, default}}`."""
+    if isinstance(raw, dict):
+        out: dict[str, dict] = {}
+        for pname, spec in raw.items():
+            if not isinstance(spec, dict):
+                continue
+            ptype = spec.get("type", spec.get("typ"))
+            if ptype == "boolean":
+                ptype = "bool"
+            pdef = spec.get("default", spec.get("vorgabe"))
+            out[str(pname)] = {
+                "required": bool(spec.get("required", spec.get("pflicht", False))),
+                "type": str(ptype) if ptype is not None else None,
+                "default": _format_default(pdef),
+            }
+        return out
+    if isinstance(raw, list):
+        out = {}
+        for item in raw:
+            if not isinstance(item, dict) or not item.get("name"):
+                continue
+            ptype = item.get("type", item.get("typ"))
+            if ptype == "boolean":
+                ptype = "bool"
+            pdef = item.get("default", item.get("vorgabe"))
+            out[str(item["name"])] = {
+                "required": bool(item.get("required", item.get("pflicht", False))),
+                "type": str(ptype) if ptype is not None else None,
+                "default": _format_default(pdef),
+            }
+        return out
+    return None
+
+
+def _extract_structured_param_specs(cmd: dict) -> tuple[dict[str, dict] | None, str | None]:
+    """Return `(param_specs, source)` if `cmd` already carries structured schema/parameter metadata."""
+    if isinstance(cmd.get("param_specs"), dict):
+        return _normalize_param_specs(cmd["param_specs"]), cmd.get("param_specs_source", "schema")
+    for key in ("input", "schema"):
+        sch = cmd.get(key)
+        if isinstance(sch, dict) and ("properties" in sch or sch.get("type") == "object"):
+            return param_specs_from_schema(sch), "schema"
+    if isinstance(cmd.get("parameters"), list):
+        return _normalize_param_specs(cmd["parameters"]), "schema"
+    raw_params = cmd.get("params")
+    if isinstance(raw_params, dict) and ("properties" in raw_params or raw_params.get("type") == "object"):
+        return param_specs_from_schema(raw_params), "schema"
+    if isinstance(raw_params, list):
+        return _normalize_param_specs(raw_params), "schema"
+    return None, None
+
 
 def snapshot_from_list(cmds: list[dict]) -> dict[str, dict]:
     """{command id: the fields that matter for a difference} from the answer of `list_commands`."""
@@ -46,13 +482,123 @@ def snapshot_from_list(cmds: list[dict]) -> dict[str, dict]:
     for c in cmds:
         if not isinstance(c, dict) or not c.get("id"):
             continue
-        out[c["id"]] = {
+        raw_params = c.get("params")
+        entry = {
             "label": c.get("label"),
             "enabled": bool(c.get("enabled", True)),
             "planned": str(c["planned"]) if c.get("planned") else None,
-            "params": c.get("params") if isinstance(c.get("params"), str) else json.dumps(c.get("params"), sort_keys=True),
+            "params": raw_params if isinstance(raw_params, str) else json.dumps(raw_params, sort_keys=True),
         }
+        specs, src = _extract_structured_param_specs(c)
+        if specs is not None:
+            entry["param_specs"] = specs
+            if src:
+                entry["param_specs_source"] = src
+        out[c["id"]] = entry
     return out
+
+
+def load_offline_snapshot(path: Path) -> dict[str, dict]:
+    """Load an offline fixture: a `list_commands` list, a `{"commands": [...]}` dict, or a cached snapshot dict."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, list):
+        return snapshot_from_list(data)
+    if isinstance(data, dict):
+        if isinstance(data.get("commands"), list):
+            return snapshot_from_list(data["commands"])
+        out: dict[str, dict] = {}
+        for cid, entry in data.items():
+            if not isinstance(entry, dict):
+                continue
+            item = {"id": cid, **entry}
+            snap = snapshot_from_list([item])
+            out.update(snap)
+        return out
+    raise ValueError(f"Unsupported offline fixture format in {path}")
+
+
+def _effective_param_specs(a: dict, b: dict) -> tuple[dict[str, dict], dict[str, dict], str]:
+    """Return comparable `(old_specs, new_specs, source)` where `source` is `'schema'` or `'text'`."""
+    sa, sb = a.get("param_specs"), b.get("param_specs")
+    src_a = a.get("param_specs_source", "schema" if sa is not None else "text")
+    src_b = b.get("param_specs_source", "schema" if sb is not None else "text")
+    if sa is not None and sb is not None and src_a == src_b:
+        return sa, sb, src_a
+    if src_a != src_b and a.get("params") and b.get("params"):
+        return param_specs_from_text(a["params"]), param_specs_from_text(b["params"]), "text"
+    return (
+        sa if sa is not None else param_specs_from_text(a.get("params") or ""),
+        sb if sb is not None else param_specs_from_text(b.get("params") or ""),
+        "schema" if (sa is not None and sb is not None and src_a == "schema" and src_b == "schema") else "text",
+    )
+
+
+def diff_param_specs(old_specs: dict[str, dict], new_specs: dict[str, dict]) -> dict:
+    """Compute added, removed, and changed parameters (required, type, default)."""
+    added = [
+        {
+            "name": p,
+            "required": bool(new_specs[p].get("required")),
+            "type": new_specs[p].get("type"),
+            "default": _format_default(new_specs[p].get("default")),
+        }
+        for p in sorted(set(new_specs) - set(old_specs))
+    ]
+    removed = [
+        {
+            "name": p,
+            "required": bool(old_specs[p].get("required")),
+            "type": old_specs[p].get("type"),
+            "default": _format_default(old_specs[p].get("default")),
+        }
+        for p in sorted(set(old_specs) - set(new_specs))
+    ]
+    changed = []
+    for p in sorted(set(old_specs) & set(new_specs)):
+        oa, nb = old_specs[p], new_specs[p]
+        changes: dict[str, tuple] = {}
+        if bool(oa.get("required")) != bool(nb.get("required")):
+            changes["required"] = (bool(oa.get("required")), bool(nb.get("required")))
+        if oa.get("type") != nb.get("type"):
+            changes["type"] = (oa.get("type"), nb.get("type"))
+        old_def = _format_default(oa.get("default"))
+        new_def = _format_default(nb.get("default"))
+        if old_def != new_def:
+            changes["default"] = (old_def, new_def)
+        if changes:
+            changed.append({"name": p, "changes": changes})
+    return {"added": added, "removed": removed, "changed": changed}
+
+
+def format_param_diff_lines(pdiff: dict | None) -> list[str]:
+    """Format a command's parameter diff as indented Markdown sub-bullets (German)."""
+    if not pdiff:
+        return ["  - (nur Beschreibung geändert)"]
+    lines: list[str] = []
+    for p in pdiff.get("added") or []:
+        meta = ["Pflicht" if p.get("required") else "optional"]
+        if p.get("type"):
+            meta.append(f"`{p['type']}`")
+        if p.get("default") is not None:
+            meta.append(f"Standard: `{p['default']}`")
+        lines.append(f"  - neu: `{p['name']}` ({', '.join(meta)})")
+    for p in pdiff.get("removed") or []:
+        lines.append(f"  - entfernt: `{p['name']}`")
+    for p in pdiff.get("changed") or []:
+        ch = p.get("changes") or {}
+        parts = []
+        if "required" in ch:
+            old_r, new_r = ch["required"]
+            parts.append(f"Pflicht: {'Pflicht' if old_r else 'optional'} → {'Pflicht' if new_r else 'optional'}")
+        if "type" in ch:
+            old_t, new_t = ch["type"]
+            parts.append(f"Typ: `{old_t or '—'}` → `{new_t or '—'}`")
+        if "default" in ch:
+            old_d, new_d = ch["default"]
+            parts.append(f"Standard: `{old_d if old_d is not None else '—'}` → `{new_d if new_d is not None else '—'}`")
+        if parts:
+            lines.append(f"  - geändert: `{p['name']}` ({'; '.join(parts)})")
+    return lines or ["  - (nur Beschreibung geändert)"]
 
 
 def diff_commands(old: dict[str, dict], new: dict[str, dict]) -> dict:
@@ -65,15 +611,83 @@ def diff_commands(old: dict[str, dict], new: dict[str, dict]) -> dict:
         if a["planned"] and not b["planned"]:
             ready.append(cid)
             continue
-        if a["params"] != b["params"]:
-            changed.append({"id": cid, "what": "parameters"})
-        elif a["enabled"] != b["enabled"] or a["planned"] != b["planned"]:
+        both_same_specs = (
+            a.get("param_specs") is not None
+            and b.get("param_specs") is not None
+            and a.get("param_specs_source", "schema") == b.get("param_specs_source", "schema")
+        )
+        params_differ = a["params"] != b["params"]
+        if params_differ or both_same_specs:
+            old_specs, new_specs, specs_src = _effective_param_specs(a, b)
+            pdiff = diff_param_specs(old_specs, new_specs)
+            specs_differ = both_same_specs and bool(pdiff["added"] or pdiff["removed"] or pdiff["changed"])
+            if params_differ or specs_differ:
+                changed.append({
+                    "id": cid,
+                    "what": "parameters",
+                    "param_diff": pdiff,
+                    "param_diff_source": specs_src,
+                })
+                continue
+        if a["enabled"] != b["enabled"] or a["planned"] != b["planned"]:
             changed.append({"id": cid, "what": "availability"})
     # a command that appears already available (not planned) is new in the strict sense
     new_available = [c for c in added if not new[c]["planned"]]
     new_planned = [c for c in added if new[c]["planned"]]
     return {"added": added, "new_available": new_available, "new_planned": new_planned, "removed": removed,
             "changed": changed, "ready": ready}
+
+
+def canary_allow_night(env: dict[str, str] | None = None) -> bool:
+    """Only `UPSTREAM_CANARY_ALLOW_NIGHT=1` overrides the night window (0 or empty does not)."""
+    src = os.environ if env is None else env
+    return src.get("UPSTREAM_CANARY_ALLOW_NIGHT", "").strip() == "1"
+
+
+def is_night_window(now: dt.datetime | None = None) -> bool:
+    """True during the night queue window (00:00–07:00 Europe/Zurich) when heavy canary runs must not start."""
+    if now is None:
+        try:
+            from zoneinfo import ZoneInfo
+            now = dt.datetime.now(ZoneInfo("Europe/Zurich"))
+        except Exception:
+            now = dt.datetime.now()
+    elif now.tzinfo is not None:
+        try:
+            from zoneinfo import ZoneInfo
+            now = now.astimezone(ZoneInfo("Europe/Zurich"))
+        except Exception:
+            pass
+    return CANARY_NIGHT_START <= now.hour < CANARY_NIGHT_END
+
+
+def parse_reference_output(text: str, returncode: int) -> dict:
+    """Parse stdout/stderr of `tests/reference/check.py` or `tests/reference/check_design_rules.py`."""
+    passed = 0
+    failures: list[str] = []
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if re.match(r"^\S+\s+ok\s+", line):
+            passed += 1
+        elif re.match(r"^\S+\s+FAIL\s+", line) or ": BUILD FAILED" in line or line.endswith("BUILD FAILED"):
+            failures.append(line)
+    if "Traceback (most recent call last):" in (text or ""):
+        non_empty = [l.strip() for l in (text or "").splitlines() if l.strip()]
+        detail = non_empty[-1] if non_empty else f"Exit-Code {returncode}"
+        failures.append(f"Abbruch (Exit-Code {returncode}): {detail}")
+    elif returncode != 0 and not failures:
+        non_empty = [l.strip() for l in (text or "").splitlines() if l.strip()]
+        detail = non_empty[-1] if non_empty else f"Exit-Code {returncode}"
+        failures.append(f"Abbruch (Exit-Code {returncode}): {detail}")
+    return {
+        "ok": returncode == 0 and not failures,
+        "passed": passed,
+        "failed": len(failures),
+        "failures": failures,
+        "returncode": returncode,
+    }
 
 
 CODE_GLOBS = (
@@ -179,7 +793,7 @@ def new_releases(releases: list[dict], seen: list[str]) -> list[dict]:
 
 
 def render_report(day: str, installed: str, releases_new: list[dict], diffs: dict[str, dict], coverage: dict[str, bool],
-                  issues: list[dict], notes_limit: int | None = 4000) -> str:
+                  issues: list[dict], notes_limit: int | None = 4000, canary: dict | None = None) -> str:
     L = [f"# Upstream-Bestandsaufnahme {day}", "",
          f"Installierte SolidCraft-Version: **{installed}**. Erzeugt von `tools/upstream_watch.py` (ohne Modell).", ""]
     L.append("## Neue Releases seit dem letzten Lauf")
@@ -213,7 +827,37 @@ def render_report(day: str, installed: str, releases_new: list[dict], diffs: dic
             L += [f"- {'✔' if coverage.get(c) else '✘'} `{c}`" for c in d["removed"]]
         if d["changed"]:
             L.append("\nGeändert (✔ = `mechvane/` oder `plugins/` nennt den Befehl, ✘ = nicht genannt):")
-            L += [f"- {'✔' if coverage.get(c['id']) else '✘'} `{c['id']}` ({c['what']})" for c in d["changed"]]
+            for c in d["changed"]:
+                used = bool(coverage.get(c["id"]))
+                src_note = (
+                    " (aus Text, ungeprüft)"
+                    if used and c.get("what") == "parameters" and c.get("param_diff_source") == "text"
+                    else ""
+                )
+                L.append(f"- {'✔' if used else '✘'} `{c['id']}` ({c['what']}){src_note}")
+                if used and c.get("what") == "parameters":
+                    L.extend(format_param_diff_lines(c.get("param_diff")))
+    if canary is not None:
+        L.append("\n## Canary-Lauf")
+        ver = canary.get("version") or "unbekannt"
+        if canary.get("skipped"):
+            L.append(f"\nÜbersprungen für **{ver}**: {canary['skipped']}.")
+        else:
+            cli_disp = canary.get("cli") or ""
+            try:
+                cli_disp = str(Path(cli_disp).resolve().relative_to(ROOT))
+            except Exception:
+                pass
+            L.append(f"\nGeprüfte Version: **{ver}** (`{cli_disp}`, mit `tools/heavy_lock.py`).")
+            for suite in canary.get("suites") or []:
+                status = "**grün**" if suite.get("ok") else "**rot**"
+                dur = f", {suite['duration_s']:.1f} s" if suite.get("duration_s") is not None else ""
+                L.append(f"- `{suite['name']}`: {status} ({suite.get('passed', 0)} ok, {suite.get('failed', 0)} FAIL{dur})")
+                fails = suite.get("failures") or []
+                for f in fails[:30]:
+                    L.append(f"  - `{f}`")
+                if len(fails) > 30:
+                    L.append(f"  - … (+{len(fails) - 30} weitere)")
     L.append("\n## Beobachtete Upstream-Issues")
     if not issues:
         L.append("\nKeines geschlossen.")
@@ -223,7 +867,8 @@ def render_report(day: str, installed: str, releases_new: list[dict], diffs: dic
     return "\n".join(L) + "\n"
 
 
-def ntfy_text(releases_new: list[dict], diffs: dict[str, dict], coverage: dict[str, bool], issues: list[dict]) -> str:
+def ntfy_text(releases_new: list[dict], diffs: dict[str, dict], coverage: dict[str, bool], issues: list[dict],
+              canary: dict | None = None) -> str:
     parts = []
     if releases_new:
         parts.append("Releases: " + ", ".join(r.get("tag_name", "?") for r in releases_new[-3:]))
@@ -232,6 +877,11 @@ def ntfy_text(releases_new: list[dict], diffs: dict[str, dict], coverage: dict[s
         if ids:
             without = sum(1 for c in ids if not coverage.get(c))
             parts.append(f"{label}: {len(ids)} neue Befehle ({without} ohne Mechvane-Code)")
+    if canary and canary.get("suites"):
+        ver = canary.get("version") or "?"
+        total_fail = sum(int(s.get("failed", 0)) for s in canary["suites"])
+        all_ok = all(bool(s.get("ok")) for s in canary["suites"])
+        parts.append(f"Canary {ver}: {'grün' if all_ok else f'{total_fail} FAIL'}")
     newly = [f"#{i['number']}" for i in issues if i.get("newly")]
     if newly:
         parts.append("Upstream-Issues geschlossen: " + ", ".join(newly))
@@ -255,16 +905,136 @@ def commands_of(cli: str) -> dict[str, dict]:
         s.close()
 
 
-def load_snapshot(version: str, cli: str | None) -> dict[str, dict] | None:
+def describe_param_specs(cli: str, ids: list[str]) -> dict[str, tuple[dict[str, dict] | None, str]]:
+    """Query `describe_command` for the given command ids in one CLI session."""
+    if not ids:
+        return {}
+    from mechvane.solidcraft import Session
+    out: dict[str, tuple[dict[str, dict] | None, str]] = {}
+    s = Session(executable=cli, timeout=120.0)
+    try:
+        for cid in ids:
+            try:
+                d = s.tool("describe_command", {"id": cid})
+            except Exception:
+                continue
+            inp = d.get("input") if isinstance(d, dict) else None
+            if isinstance(inp, dict) and ("properties" in inp or inp.get("type") == "object"):
+                out[cid] = (param_specs_from_schema(inp), "schema")
+            else:
+                out[cid] = (None, "text")
+    finally:
+        s.close()
+    return out
+
+
+def ensure_param_specs(version: str, snap: dict[str, dict], cli: str | None, wanted_ids: list[str],
+                       save: bool = True) -> dict[str, dict]:
+    """Populate `param_specs` on `snap` for any `wanted_ids` that lack them, using `describe_command`."""
+    missing = [cid for cid in sorted(set(wanted_ids)) if cid in snap and "param_specs" not in snap[cid]]
+    if not missing or cli is None:
+        return snap
+    described = describe_param_specs(cli, missing)
+    changed = False
+    for cid, (specs, src) in described.items():
+        if specs is None:
+            snap[cid]["param_specs"] = param_specs_from_text(snap[cid].get("params") or "")
+            snap[cid]["param_specs_source"] = "text"
+        else:
+            snap[cid]["param_specs"] = specs
+            snap[cid]["param_specs_source"] = src
+        changed = True
+    if changed and save:
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+        path = STATE_DIR / f"commands-{version}.json"
+        path.write_text(json.dumps(snap, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    return snap
+
+
+def find_unpacked_cli(version_dir: Path) -> str | None:
+    """Return an executable SolidCraft CLI inside `version_dir` if already unpacked, else None."""
+    if not version_dir.is_dir():
+        return None
+    from mechvane import install
+    exe = install.exe_name()
+    found = next((p for p in sorted(version_dir.rglob(exe)) if p.is_file() and os.access(p, os.X_OK)), None)
+    return str(found) if found else None
+
+
+def find_canary_cli(version: str) -> str | None:
+    """Look for an already unpacked canary CLI under `build/canary/<ver>/` (or `build/canary/v<ver>/`)."""
+    ver = version.lstrip("v")
+    for name in (ver, f"v{ver}"):
+        found = find_unpacked_cli(ROOT / "build" / "canary" / name)
+        if found:
+            return found
+    return None
+
+
+def load_snapshot(version: str, cli: str | None, save: bool = True) -> dict[str, dict] | None:
     path = STATE_DIR / f"commands-{version}.json"
     if path.is_file():
         return json.loads(path.read_text(encoding="utf-8"))
     if cli is None:
         return None
     snap = commands_of(cli)
-    STATE_DIR.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(snap, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    if save:
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(snap, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     return snap
+
+
+def run_canary(version: str, cli: str, timeout: int = 900,
+               suites: tuple[str, ...] = CANARY_SUITES, hold_lock: bool = True,
+               check_night: bool = True, now_fn=None) -> dict:
+    """Run reference geometry and design-rule checks against `cli` under `tools/heavy_lock.py`."""
+    if check_night and not canary_allow_night() and is_night_window(now_fn() if now_fn else None):
+        print("upstream_watch: --canary wird im Nachtfenster (00:00–07:00 Europe/Zurich) übersprungen.", file=sys.stderr)
+        return {"version": version, "skipped": "Nachtfenster (00:00–07:00 Europe/Zurich)"}
+
+    if hold_lock:
+        from heavy_lock import hold
+        hold("upstream_watch")
+        if check_night and not canary_allow_night() and is_night_window(now_fn() if now_fn else None):
+            print("upstream_watch: --canary wird im Nachtfenster (00:00–07:00 Europe/Zurich) nach Warten auf heavy_lock übersprungen.",
+                  file=sys.stderr)
+            return {"version": version, "skipped": "Nachtfenster (00:00–07:00 Europe/Zurich) nach Warten auf heavy_lock"}
+
+    env = os.environ.copy()
+    env["SOLIDCRAFT_CLI"] = str(Path(cli).resolve())
+    suite_results: list[dict] = []
+    for rel_path in suites:
+        script = ROOT / rel_path
+        t0 = time.monotonic()
+        try:
+            proc = subprocess.run(
+                [sys.executable, str(script)],
+                env=env,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+            )
+            combined = "\n".join(p for p in (proc.stdout, proc.stderr) if p)
+            parsed = parse_reference_output(combined, proc.returncode)
+        except subprocess.TimeoutExpired:
+            parsed = {
+                "ok": False,
+                "passed": 0,
+                "failed": 1,
+                "failures": [f"Timeout nach {timeout} s"],
+                "returncode": -1,
+            }
+        parsed["name"] = rel_path
+        parsed["duration_s"] = round(time.monotonic() - t0, 1)
+        suite_results.append(parsed)
+
+    return {
+        "version": version,
+        "cli": str(cli),
+        "suites": suite_results,
+    }
 
 
 def gh_issue_states(watched: list[dict]) -> dict[str, tuple[str, str]]:
@@ -285,13 +1055,15 @@ def main() -> int:
     ap.add_argument("--no-download", action="store_true", help="only compare with versions already unpacked")
     ap.add_argument("--no-ntfy", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="print the report; write no file, no state, no message")
+    ap.add_argument("--canary", action="store_true",
+                    help="run tests/reference/check.py and check_design_rules.py with the latest stable CLI from build/canary/ (heavy_lock, skipped at night)")
     ap.add_argument("--offline", nargs=2, metavar=("OLD", "NEW"), help="compare two saved command lists and print")
     a = ap.parse_args()
     day = dt.date.today().isoformat()
 
     if a.offline:
-        old = snapshot_from_list(json.loads(Path(a.offline[0]).read_text(encoding="utf-8")))
-        new = snapshot_from_list(json.loads(Path(a.offline[1]).read_text(encoding="utf-8")))
+        old = load_offline_snapshot(Path(a.offline[0]))
+        new = load_offline_snapshot(Path(a.offline[1]))
         d = diff_commands(old, new)
         cov = mentioned_in_mechvane(diff_command_ids(d))
         print(render_report(day, "(offline)", [], {"offline": d}, cov, []))
@@ -313,7 +1085,7 @@ def main() -> int:
     # made the report of 2026-11-16 name 0.41.0 although 0.43.0 was installed.
     installed_cli = os.environ.get("SOLIDCRAFT_CLI") or shutil.which("solidcraft-cli") or install.find_cli()
     installed = sh_version(installed_cli)
-    base = load_snapshot(installed, installed_cli)
+    base = load_snapshot(installed, installed_cli, save=not a.dry_run)
 
     diffs, coverage = {}, {}
     candidates = [("neueste stabile", stable)]
@@ -325,17 +1097,49 @@ def main() -> int:
         ver = rel["tag_name"].lstrip("v")
         if ver == installed:
             continue
-        cli = None
         vdir = ROOT / "build" / "canary" / ver
+        cli = find_canary_cli(ver)
         if not (STATE_DIR / f"commands-{ver}.json").is_file():
-            if a.no_download and not vdir.is_dir():
-                continue
-            cli = str(sc_canary.ensure_cli(rel, vdir))
-        snap = load_snapshot(ver, cli)
+            if cli is None:
+                if a.no_download:
+                    continue
+                cli = str(sc_canary.ensure_cli(rel, vdir))
+        snap = load_snapshot(ver, cli, save=not a.dry_run)
         if snap and base:
+            all_ids = sorted(set(base) | set(snap))
+            used_map = mentioned_in_mechvane(all_ids)
+            used_ids = [cid for cid, m in used_map.items() if m]
+            ensure_param_specs(installed, base, installed_cli, used_ids, save=not a.dry_run)
+            if cli is None and not a.no_download and any(cid in snap and "param_specs" not in snap[cid] for cid in used_ids):
+                cli = str(sc_canary.ensure_cli(rel, vdir))
+            ensure_param_specs(ver, snap, cli, used_ids, save=not a.dry_run)
             d = diff_commands(base, snap)
             diffs[f"{installed} → {ver} ({kind})"] = d
-            coverage.update(mentioned_in_mechvane(diff_command_ids(d)))
+            coverage.update({cid: used_map.get(cid, False) for cid in diff_command_ids(d)})
+
+    canary = None
+    if a.canary:
+        if not stable:
+            canary = {"version": None, "skipped": "kein stabiles Release gefunden"}
+        else:
+            stable_ver = stable["tag_name"].lstrip("v")
+            if is_night_window() and not canary_allow_night():
+                print("upstream_watch: --canary wird im Nachtfenster (00:00–07:00 Europe/Zurich) übersprungen.", file=sys.stderr)
+                canary = {"version": stable_ver, "skipped": "Nachtfenster (00:00–07:00 Europe/Zurich)"}
+            else:
+                stable_vdir = ROOT / "build" / "canary" / stable_ver
+                canary_cli = find_canary_cli(stable_ver)
+                if canary_cli is None and stable_ver == installed:
+                    canary_cli = installed_cli
+                if canary_cli is None and not a.no_download:
+                    canary_cli = str(sc_canary.ensure_cli(stable, stable_vdir))
+                if canary_cli is None:
+                    canary = {
+                        "version": stable_ver,
+                        "skipped": f"CLI für {stable_ver} nicht unter build/canary/{stable_ver}/ vorhanden (--no-download)",
+                    }
+                else:
+                    canary = run_canary(stable_ver, canary_cli)
 
     watched = json.loads(WATCHED.read_text(encoding="utf-8"))["issues"]
     states = gh_issue_states(watched)
@@ -343,8 +1147,8 @@ def main() -> int:
         w["title"] = states[str(w["number"])][1]
     issues = issue_news(watched, {k: v[0] for k, v in states.items()}, state.get("issues", {}))
 
-    report = render_report(day, installed, fresh, diffs, coverage, issues)
-    msg = ntfy_text(fresh if not first_run else [], diffs, coverage, issues)
+    report = render_report(day, installed, fresh, diffs, coverage, issues, canary=canary)
+    msg = ntfy_text(fresh if not first_run else [], diffs, coverage, issues, canary=canary)
     if a.dry_run:
         print(report)
         print("ntfy:", msg)

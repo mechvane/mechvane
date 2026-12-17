@@ -1,0 +1,204 @@
+{
+  "id": "wellenlagersitz_form_lagetoleranzen_p6_p5_p4",
+  "aussage": "Bei Wälzlagern höherer Genauigkeitsklassen (P6, P5, P4 nach ISO 492 / DIN 620) müssen die Form- und Lagetoleranzen der Wellensitze und Anlageschultern gegenüber Normallagern (PN/P0) deutlich eingeengt werden, weil sich die dünnwandigen Lagerringe der Sitzgeometrie anpassen: (1) Nach SKF Rolling bearings catalogue (Chapter B.6, Table 2) gelten für den Wellensitz bei Lagern der Toleranzklasse P6 die Maßtoleranz IT5, die Gesamtrundlauftoleranz t1 = IT4/2 (halbe IT4-Grundtoleranz, da der Gesamtrundlauf als Radiendifferenz definiert ist) und die Gesamtplanlauftoleranz der Anlageschulter t2 = IT4; bei Klasse P5 gelten die Maßtoleranz IT4, der Gesamtrundlauf t1 = IT3/2 und der Planlauf der Schulter t2 = IT3. (2) Für Hochpräzisionslager der Klassen P4, P4A, P4C und SP gibt der SKF Super-precision bearings catalogue (Table 13) auf geschliffenen Wellensitzen einen Gesamtrundlauf t3 = IT2/2, einen Gesamtplanlauf der planen Anlageschulter t4 = IT1 und bei kegeligen Sitzen eine Neigungstoleranz t2 = IT3/2 vor (für P2, PA9A, UP: t3 = IT1/2, t4 = IT0, t2 = IT2/2), begleitet von empfohlenen Mittenrauwerten Ra <= 0,2 µm für d <= 80 mm, Ra <= 0,4 µm für 80 < d <= 250 mm und Ra <= 0,8 µm für 250 < d <= 1000 mm (Table 15). (3) Nach Schaeffler (wiedergegeben bei Findling, Tabelle Form- und Lagetoleranzen der Lagersitzflächen) wird zusätzlich zwischen Umfangslast und Punktlast auf der Welle unterschieden: Für PN (P0) / P6 gelten bei Umfangslast Rundheitstoleranz t1 = IT4 * 0,5, Parallelitätstoleranz t2 = IT4 * 0,5 und Schulterplanlauf t3 = IT4 (bei Punktlast IT5 * 0,5 bzw. IT5); für P5 gelten bei Umfangslast t1 = IT2 * 0,5, t2 = IT2 * 0,5 und t3 = IT2 (bei Punktlast IT3 * 0,5 bzw. IT3); für P4 gelten bei Umfangslast t1 = IT1 * 0,5, t2 = IT1 * 0,5 und t3 = IT1 (bei Punktlast IT2 * 0,5 bzw. IT2). Für typische Wellendurchmesser 10 < d <= 80 mm entsprechen die ISO-Grundtoleranzen nach SKF Table 14 Werten von IT1 = 1,2 bis 2 µm, IT2 = 2 bis 3 µm, IT3 = 3 bis 5 µm, IT4 = 5 bis 8 µm und IT5 = 8 bis 13 µm.",
+  "werte": [
+    {
+      "name": "Maßtoleranz Wellensitz, Lagerklasse P6 (SKF Table 2)",
+      "wert": "IT5",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtrundlauftoleranz t1 Wellensitz, Lagerklasse P6 (SKF Table 2)",
+      "wert": "IT4/2",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtplanlauftoleranz t2 der Anlageschulter, Lagerklasse P6 (SKF Table 2)",
+      "wert": "IT4",
+      "einheit": ""
+    },
+    {
+      "name": "Maßtoleranz Wellensitz, Lagerklasse P5 (SKF Table 2)",
+      "wert": "IT4",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtrundlauftoleranz t1 Wellensitz, Lagerklasse P5 (SKF Table 2)",
+      "wert": "IT3/2",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtplanlauftoleranz t2 der Anlageschulter, Lagerklasse P5 (SKF Table 2)",
+      "wert": "IT3",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtrundlauftoleranz t3 zylindrischer Wellensitz, Lagerklasse P4/P4A/P4C/SP (SKF Super-precision Table 13)",
+      "wert": "IT2/2",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtplanlauftoleranz t4 der planen Anlageschulter, Lagerklasse P4/P4A/P4C/SP (SKF Super-precision Table 13)",
+      "wert": "IT1",
+      "einheit": ""
+    },
+    {
+      "name": "Neigungstoleranz t2 kegeliger Wellensitz, Lagerklasse P4/P4A/P4C/SP (SKF Super-precision Table 13)",
+      "wert": "IT3/2",
+      "einheit": ""
+    },
+    {
+      "name": "Rundheits- und Parallelitätstoleranz t1/t2 Wellensitz bei Umfangslast, Lagerklasse P6 (Schaeffler/Findling)",
+      "wert": "IT4 * 0,5",
+      "einheit": ""
+    },
+    {
+      "name": "Planlauftoleranz t3 der Anlageschulter bei Umfangslast, Lagerklasse P6 (Schaeffler/Findling)",
+      "wert": "IT4",
+      "einheit": ""
+    },
+    {
+      "name": "Rundheits- und Parallelitätstoleranz t1/t2 Wellensitz bei Umfangslast, Lagerklasse P5 (Schaeffler/Findling)",
+      "wert": "IT2 * 0,5",
+      "einheit": ""
+    },
+    {
+      "name": "Planlauftoleranz t3 der Anlageschulter bei Umfangslast, Lagerklasse P5 (Schaeffler/Findling)",
+      "wert": "IT2",
+      "einheit": ""
+    },
+    {
+      "name": "Rundheits- und Parallelitätstoleranz t1/t2 Wellensitz bei Punktlast, Lagerklasse P5 (Schaeffler/Findling)",
+      "wert": "IT3 * 0,5",
+      "einheit": ""
+    },
+    {
+      "name": "Planlauftoleranz t3 der Anlageschulter bei Punktlast, Lagerklasse P5 (Schaeffler/Findling)",
+      "wert": "IT3",
+      "einheit": ""
+    },
+    {
+      "name": "Rundheits- und Parallelitätstoleranz t1/t2 Wellensitz bei Umfangslast, Lagerklasse P4 (Schaeffler/Findling)",
+      "wert": "IT1 * 0,5",
+      "einheit": ""
+    },
+    {
+      "name": "Planlauftoleranz t3 der Anlageschulter bei Umfangslast, Lagerklasse P4 (Schaeffler/Findling)",
+      "wert": "IT1",
+      "einheit": ""
+    },
+    {
+      "name": "Rundheits- und Parallelitätstoleranz t1/t2 Wellensitz bei Punktlast, Lagerklasse P4 (Schaeffler/Findling)",
+      "wert": "IT2 * 0,5",
+      "einheit": ""
+    },
+    {
+      "name": "Planlauftoleranz t3 der Anlageschulter bei Punktlast, Lagerklasse P4 (Schaeffler/Findling)",
+      "wert": "IT2",
+      "einheit": ""
+    },
+    {
+      "name": "ISO-Grundtoleranz IT1 für Wellendurchmesser 10 < d <= 80 mm (SKF Super-precision Table 14)",
+      "bereich": [1.2, 2],
+      "einheit": "µm"
+    },
+    {
+      "name": "ISO-Grundtoleranz IT2 für Wellendurchmesser 10 < d <= 80 mm (SKF Super-precision Table 14)",
+      "bereich": [2, 3],
+      "einheit": "µm"
+    },
+    {
+      "name": "ISO-Grundtoleranz IT3 für Wellendurchmesser 10 < d <= 80 mm (SKF Table 3 / Table 14)",
+      "bereich": [3, 5],
+      "einheit": "µm"
+    },
+    {
+      "name": "ISO-Grundtoleranz IT4 für Wellendurchmesser 10 < d <= 80 mm (SKF Table 3 / Table 14)",
+      "bereich": [5, 8],
+      "einheit": "µm"
+    },
+    {
+      "name": "ISO-Grundtoleranz IT5 für Wellendurchmesser 10 < d <= 80 mm (SKF Table 3 / Table 14)",
+      "bereich": [8, 13],
+      "einheit": "µm"
+    },
+    {
+      "name": "Empfohlener Mittenrauwert Ra (max.) geschliffener Wellensitz d <= 80 mm, Lagerklasse P4/P4A/P4C/SP (SKF Table 15)",
+      "wert": 0.2,
+      "einheit": "µm"
+    },
+    {
+      "name": "Empfohlener Mittenrauwert Ra (max.) geschliffener Wellensitz 80 < d <= 250 mm, Lagerklasse P4/P4A/P4C/SP (SKF Table 15)",
+      "wert": 0.4,
+      "einheit": "µm"
+    },
+    {
+      "name": "Empfohlener Mittenrauwert Ra (max.) geschliffener Wellensitz 250 < d <= 1000 mm, Lagerklasse P4/P4A/P4C/SP (SKF Table 15)",
+      "wert": 0.8,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Einsatzstahl",
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Rundschleifen",
+      "Schleifen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Lagersitz",
+      "Welle",
+      "Anlageschulter",
+      "Wälzlager",
+      "Form- und Lagetoleranz"
+    ],
+    "groesse": [
+      "10 < d <= 1000 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue (PUB BU/P1 17000/1 EN), Chapter B.6 Bearing interfaces, S. 144–145 (Table 2 & Table 3)",
+      "zitat": "Bearing to P6 tolerances IT5 IT4/2 IT4 IT6 IT5/2 IT5 [...] Bearing to P5 tolerances IT4 IT3/2 IT3 IT5 IT4/2 IT4 [...] For very high-speed and high-precision applications, use SKF super-precision bearings and reduced IT tolerances",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d19680495562/pdf_preview_medium/0901d19680495562_pdf_preview_medium.pdf",
+      "stelle": "SKF Super-precision bearings catalogue, Chapter 1 Design considerations, S. 74–76 (Table 13, Table 14 & Table 15)",
+      "zitat": "Thin-walled bearing rings adapt themselves to the form of their seat. [...] can cause loss of running accuracy, load concentration and high operating [...] apply to ground seats. [...] Total radial run-out t3 IT2/2 IT1/2 [...] Total axial run-out t4 IT1 IT0 [...] Angularity t2 IT3/2 IT2/2",
+      "abgerufen": "2026-12-14"
+    },
+    {
+      "url": "https://www.findling.com/wissenswertes/glossar/glossar-detailseite/toleranzen-der-lagersitze",
+      "stelle": "Findling Wälzlager Glossar, Tabelle Form- und Lagetoleranzen der Lagersitzflächen (nach Schaeffler Technologies 2014, S. 170 f.)",
+      "zitat": "Nachfolgend werden Anhaltswerte für die Form- und Lagetoleranzen, sowie die Rauheit der Lagersitze aufgelistet. Die Richtwerte stammen vom Hersteller Schaeffler, können jedoch auch als allgemeine Richtwerte herstellerunabhängig eingesetzt werden.",
+      "abgerufen": "2026-12-14"
+    }
+  ],
+  "begruendung": "Dünnwandige Wälzlagerringe passen sich beim Fügen der Form ihres Wellensitzes an. Formabweichungen des Lagersitzes oder Winkelfehler der Anlageschulter übertragen sich unmittelbar auf die Laufbahnen und verursachen bei den hohen Drehzahlen und engen Laufgenauigkeitsanforderungen der Klassen P6, P5 und P4 Laufgenauigkeitsverluste, Lastkonzentrationen und hohe Betriebstemperaturen.",
+  "ausnahmen": "Abweichungen zwischen den Herstellern und Geltungsgrenzen: (1) SKF Super-precision Table 13 gilt ausdrücklich für geschliffene Lagersitze und legt für Klasse P4 den Planlauf der planen Anlageschulter auf IT1 (Gesamtrundlauf IT2/2) fest, während Schaeffler/Findling für P4 bei Umfangslast IT1·0,5 bzw. IT1 und bei Punktlast IT2·0,5 bzw. IT2 angibt. (2) Bei Klasse P5 verlangt Schaeffler/Findling unter Umfangslast IT2·0,5 und IT2, während SKF Table 2 lastunabhängig IT3/2 (Gesamtrundlauf) und IT3 (Planlauf) nennt (entspricht Schaeffler/Findling bei Punktlast). (3) Bei Klasse P6 fasst Schaeffler/Findling PN (P0) und P6 mit IT4·0,5 / IT4 (Umfangslast) bzw. IT5·0,5 / IT5 (Punktlast) zusammen, während SKF P6 sauber von Normaltoleranzen abgrenzt (IT4/2 und IT4 statt IT5/2 und IT5). (4) Für noch höhere Klassen (P2, PA9A, UP) nennt SKF Table 13 noch engere Werte (Gesamtrundlauf IT1/2, Planlauf IT0).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellenlagersitz_form_lagetoleranzen_normale_betriebsbedingungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellenlagersitz_rautiefe_ra"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_wellenpassung_umfangslast"
+    }
+  ]
+}

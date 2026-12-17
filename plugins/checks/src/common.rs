@@ -37,7 +37,7 @@ pub fn edge_touches(edge: &str, face: &str) -> bool {
 }
 
 /// geometry.blend_parts is not None: "F4:blend(...)" (since 0.40) or "F4:blend:..." (up to 0.30).
-pub fn is_blend(name: &str) -> bool { (name.contains(":blend(") && name.ends_with(')')) || name.contains(":blend:") }
+pub fn is_blend(name: &str) -> bool { blend_parts(name).is_some() }
 
 /// Feature id from a face name "F{id}:...", as `_extract_holes` reads it.
 pub fn feature_id(name: &str) -> Option<i64> {
@@ -144,6 +144,69 @@ pub fn group_length(grp: &[Cyl]) -> f64 {
 
 pub fn group_feature(grp: &[Cyl]) -> Option<i64> { grp.iter().find_map(|f| feature_id(&f.name)) }
 
+fn is_pattern_or_mirror(info: &Value) -> bool {
+    let t = info["type"].as_str().unwrap_or("");
+    t == "MirrorFeature" || t.ends_with("PatternFeature")
+}
+
+/// geometry._pattern_blend_sources: ids of the FilletFeatures a pattern or mirror replicates, transitively.
+fn pattern_blend_sources(feat_id: i64, timeline: &Map<String, Value>) -> Vec<i64> {
+    let (mut out, mut visited, mut stack) = (Vec::new(), Vec::new(), vec![feat_id]);
+    while let Some(cid) = stack.pop() {
+        if visited.contains(&cid) { continue }
+        visited.push(cid);
+        let Some(info) = timeline.get(&cid.to_string()) else { continue };
+        if !is_pattern_or_mirror(info) { continue }
+        for r in info["definition"]["features"].as_array().cloned().unwrap_or_default() {
+            let src = match &r {
+                Value::Number(n) => n.as_i64().filter(|i| timeline.contains_key(&i.to_string())),
+                Value::String(t) => match t.parse::<i64>() {
+                    Ok(i) if timeline.contains_key(&i.to_string()) => Some(i),
+                    _ => timeline.iter().find(|(_, f)| f["name"].as_str() == Some(t.as_str()))
+                        .and_then(|(k, _)| k.parse::<i64>().ok()),
+                },
+                _ => None,
+            };
+            let Some(src) = src else { continue };
+            let sinfo = &timeline[&src.to_string()];
+            if is_pattern_or_mirror(sinfo) { stack.push(src) }
+            else if sinfo["type"].as_str() == Some("FilletFeature") { out.push(src) }
+        }
+    }
+    out
+}
+
+/// geometry._is_copied_blend_group (#229): an open cylinder group made by a pattern or mirror whose fillet name
+/// was dropped by SolidCraft, with the radius of a replicated FilletFeature (read from its faces or its definition;
+/// a parametric radius Python resolves with `expr.evaluate` counts as unknown here).
+fn is_copied_blend_group(grp: &[Cyl], feat_id: Option<i64>, groups: &[Vec<Cyl>], timeline: &Map<String, Value>) -> bool {
+    let Some(feat_id) = feat_id else { return false };
+    let Some(info) = timeline.get(&feat_id.to_string()) else { return false };
+    if !is_pattern_or_mirror(info) { return false }
+    if grp.iter().any(|f| f.name.contains(":bore:") || f.name.contains(":cut:") || f.name.to_lowercase().contains("hole")) {
+        return false;
+    }
+    if !group_is_open(grp) { return false }
+    let sources = pattern_blend_sources(feat_id, timeline);
+    if sources.is_empty() { return false }
+    let mut radii = Vec::new();
+    let mut seen = Vec::new();
+    for og in groups {
+        if let Some(fid) = og.iter().find_map(|f| feature_id(&f.name).filter(|id| sources.contains(id))) {
+            // Python takes the first face of the group that carries a source id, then the group's first radius
+            seen.push(fid);
+            radii.push(og[0].radius);
+        }
+    }
+    for sid in &sources {
+        if seen.contains(sid) { continue }
+        let r = eval_length(&timeline[&sid.to_string()]["definition"]["radius"], 0.0);
+        if r > 0.0 { radii.push(r) }
+    }
+    let r = grp[0].radius;
+    radii.iter().any(|fr| (r - fr).abs() < 0.05)
+}
+
 /// geometry.classify_hole_groups with keep_open=True and probe=False (see the header comment).
 pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, threads: &[Value], bmin: V, bmax: V)
              -> Vec<bool> {
@@ -152,7 +215,8 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
     for (idx, grp) in groups.iter().enumerate() {
         let feat = group_feature(grp).and_then(|id| timeline.get(&id.to_string())).cloned().unwrap_or(Value::Null);
         let ftype = feat["type"].as_str().unwrap_or("");
-        if matches!(ftype, "FilletFeature" | "ChamferFeature") || grp.iter().any(|f| is_blend(&f.name)) {
+        if matches!(ftype, "FilletFeature" | "ChamferFeature") || grp.iter().any(|f| is_blend(&f.name))
+            || is_copied_blend_group(grp, group_feature(grp), groups, timeline) {
             continue;
         }
         let op = feat["definition"]["operation"].as_str().or_else(|| feat["operation"].as_str()).unwrap_or("");
@@ -322,7 +386,8 @@ pub fn load_design() -> Result<Design, PluginError> {
         let Some(id) = f["id"].as_i64() else { continue };
         let mut f = f;
         let ftype = f["type"].as_str().unwrap_or("");
-        if matches!(ftype, "HoleFeature" | "CylinderFeature" | "ExtrudeFeature") && f["definition"].as_object().is_none_or(|d| d.is_empty()) {
+        if (matches!(ftype, "HoleFeature" | "CylinderFeature" | "ExtrudeFeature" | "MirrorFeature" | "FilletFeature")
+            || ftype.ends_with("PatternFeature")) && f["definition"].as_object().is_none_or(|d| d.is_empty()) {
             if let Ok(insp) = run("timeline.inspect", json!({"feature": id})) {
                 f["definition"] = insp["definition"].clone();
             }
@@ -397,6 +462,25 @@ pub fn rule_source(entry: &str) -> Value {
     json!({"entry": e["id"], "titel": e["aussage"], "url": q["url"], "stelle": q["stelle"], "zitat": q["zitat"]})
 }
 
+/// The source for a rule under a profile: the profile may name another source of the same catalog entry by URL
+/// (`source_select` in design_profiles.json) and keep only the sentences of the entry's statement that contain a word.
+/// Same as `design_rules._profile_source`; the source stays as it is when the profile names none or the URL is not found.
+pub fn profile_source(entry: &str, rule: &str, profile: &Profile) -> Value {
+    let src = rule_source(entry);
+    let sel = &profile.cfg["source_select"][rule];
+    let (Ok(e), Some(url)) = (serde_json::from_str::<Value>(entry), sel["url"].as_str()) else { return src };
+    let Some(q) = e["quellen"].as_array().and_then(|qs| qs.iter().find(|q| q["url"] == url)) else { return src };
+    let mut out = json!({"entry": e["id"], "titel": e["aussage"], "url": q["url"], "stelle": q["stelle"], "zitat": q["zitat"]});
+    if let Some(word) = sel["titel_contains"].as_str() {
+        let parts: Vec<&str> = e["aussage"].as_str().unwrap_or("").split(". ").filter(|p| p.contains(word)).collect();
+        if !parts.is_empty() {
+            let titel = parts.join(". ");
+            out["titel"] = json!(if titel.ends_with('.') { titel } else { format!("{titel}.") });
+        }
+    }
+    out
+}
+
 /// Python's repr of a float (`str(0.1)`, `1e-05`, `-0.0`), as the messages print numbers inside f-strings of lists.
 pub fn py_float(x: f64) -> String {
     if x.is_nan() { return "nan".into() }
@@ -434,14 +518,29 @@ pub fn py_str(val: &Value) -> String {
     }
 }
 
-/// geometry.blend_parts: the faces a blend face joins, from its name ("F4:blend(F1:+x|F1:+z)" or "F4:blend:F1:+x|F1:+z").
+/// geometry.blend_parts: the faces a blend face joins, from its name ("F4:blend(F1:+x|F1:+z)", wrapped as
+/// "F4:inner(F3:blend(...))", with a copy suffix like "@F5.1", or "F4:blend:F1:+x|F1:+z" up to 0.30).
 pub fn blend_parts(name: &str) -> Option<Vec<String>> {
-    let inner = if let (Some(i), true) = (name.find(":blend("), name.ends_with(')')) {
+    if let Some(i) = name.find(":blend(") {
         let start = i + ":blend(".len();
-        if start <= name.len() - 1 { Some(&name[start..name.len() - 1]) } else { None }
-    } else { None };
-    let inner = inner.or_else(|| name.find(":blend:").map(|i| &name[i + ":blend:".len()..]))?;
-    Some(inner.split('|').map(str::to_string).collect())
+        let (mut depth, mut cur, mut parts) = (1, start, Vec::new());
+        for (off, ch) in name[start..].char_indices() {
+            let pos = start + off;
+            match ch {
+                '(' => depth += 1,
+                ')' => {
+                    depth -= 1;
+                    if depth == 0 { parts.push(name[cur..pos].to_string()); return Some(parts) }
+                }
+                '|' if depth == 1 => { parts.push(name[cur..pos].to_string()); cur = pos + 1 }
+                _ => {}
+            }
+        }
+    }
+    let i = name.find(":blend:")?;
+    let rest = &name[i + ":blend:".len()..];
+    let rest = rest.split('@').next().unwrap_or(rest);
+    Some(rest.split('|').map(str::to_string).collect())
 }
 
 /// `f.get("centroid") or f.get("point")` of a face dictionary.

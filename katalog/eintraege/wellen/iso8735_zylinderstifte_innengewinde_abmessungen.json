@@ -1,0 +1,325 @@
+{
+  "id": "iso8735_zylinderstifte_innengewinde_abmessungen",
+  "aussage": "Zylinderstifte mit Auszugs-Innengewinde für Sacklöcher nach DIN EN ISO 8735 (Nachfolger der zurückgezogenen DIN 7979; DIN 7979 Form D entspricht ISO 8735 Typ A durchgehärtet mit Fase/Kuppe, Typ B einsatzgehärtet mit Fase) werden im Schafttoleranzfeld m6 (Übergangspassung in Aufnahmebohrung H7) für die genormten Nenndurchmesser d = 6 bis 50 mm (gängig d = 6; 8; 10; 12; 14; 16; 20; 25; 30; 40 mm; ungenormte Zwischengrößen d = 4 und 5 mm sowie d = 18 mm als Hersteller-Richtwerte) gefertigt. Je Stiftdurchmesser d1 gelten für das stirnseitige Innengewinde d2, die Gewindetiefe t1, die Mindest-Kernbohrungstiefe t2 min sowie Durchmesser d3 und Tiefe t3 (bei Ganter l4, bei Elesa h) der stirnseitigen Schutzsenkung (Ansenkung gegen Beschädigung des Gewindes bei Montage/Demontage) folgende Maße in mm: d = 6 mm -> d2 = M4, t1 = 6 mm, t2 min = 10 mm, d3 = 4,3 mm, t3 = 1,0 mm; d = 8 mm -> d2 = M5, t1 = 8 mm, t2 min = 12 mm, d3 = 5,3 mm, t3 = 1,2 mm; d = 10 mm -> d2 = M6, t1 = 10 mm, t2 min = 16 mm, d3 = 6,4 mm (MAKE AG: 6,3 mm), t3 = 1,2 mm; d = 12 mm -> d2 = M6, t1 = 10 mm (Ganter/MAKE AG: 12 mm), t2 min = 16 mm (MAKE AG: 18 mm), d3 = 6,4 mm (MAKE AG: 6,3 mm), t3 = 1,2 mm; d = 14 mm -> d2 = M8, t1 = 12 mm, t2 min = 20 mm, t3 = 1,2 mm; d = 16 mm -> d2 = M8, t1 = 12 mm (Ganter/MAKE AG: 16 mm), t2 min = 20 mm (MAKE AG: 23 mm), d3 = 8,4 mm (MAKE AG: 8,3 mm), t3 = 1,5 mm (MAKE AG: 1,6 mm); d = 20 mm -> d2 = M10, t1 = 16 mm (Ganter/MAKE AG: 20 mm), t2 min = 25 mm (MAKE AG: 27 mm), d3 = 10,5 mm (MAKE AG: 10,3 mm), t3 = 1,5 mm (MAKE AG: 1,6 mm); d = 25 mm -> d2 = M16, t1 = 24 mm, t2 min = 34 mm, t3 = 2 mm; d = 30 und 40 mm -> d2 = M20, t1 = 30 mm, t2 min = 42 mm. Für die ungenormten Größen d = 4 und 5 mm nennen Schrauben-Lexikon/Reyher M2 bzw. M3 mit t1 = 6 mm und t2 min = 7 mm.",
+  "werte": [
+    {
+      "name": "Genormter Nenndurchmesserbereich d nach DIN EN ISO 8735 (fasten.it)",
+      "bereich": [6, 50],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 6 mm: Auszugs-Innengewinde d2",
+      "wert": "M4",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 6 mm: Gewindetiefe t1",
+      "wert": 6,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 6 mm: Mindesttiefe Gewindekernloch t2 min",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 6 mm: Schutzsenkung Durchmesser d3",
+      "wert": 4.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 6 mm: Schutzsenkung Tiefe t3 (l4 / h)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Auszugs-Innengewinde d2",
+      "wert": "M5",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 8 mm: Gewindetiefe t1",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Mindesttiefe Gewindekernloch t2 min",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Schutzsenkung Durchmesser d3",
+      "wert": 5.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 8 mm: Schutzsenkung Tiefe t3 (l4 / h)",
+      "wert": 1.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Auszugs-Innengewinde d2",
+      "wert": "M6",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 10 mm: Gewindetiefe t1",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Mindesttiefe Gewindekernloch t2 min",
+      "wert": 16,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Schutzsenkung Durchmesser d3 (Ganter/Elesa 6,4 mm; MAKE AG 6,3 mm)",
+      "bereich": [6.3, 6.4],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 10 mm: Schutzsenkung Tiefe t3 (l4 / h)",
+      "wert": 1.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Auszugs-Innengewinde d2",
+      "wert": "M6",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 12 mm: Gewindetiefe t1 (DIN/ISO-Tabellen 10 mm; Ganter/MAKE AG 12 mm)",
+      "bereich": [10, 12],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Mindesttiefe Gewindekernloch t2 min (DIN/ISO 16 mm; MAKE AG 18 mm)",
+      "bereich": [16, 18],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Schutzsenkung Durchmesser d3 (Ganter/Elesa 6,4 mm; MAKE AG 6,3 mm)",
+      "bereich": [6.3, 6.4],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 12 mm: Schutzsenkung Tiefe t3 (l4 / h)",
+      "wert": 1.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 14 mm: Auszugs-Innengewinde d2",
+      "wert": "M8",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 14 mm: Gewindetiefe t1",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 14 mm: Mindesttiefe Gewindekernloch t2 min",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 14 mm: Schutzsenkung Tiefe t3 (fasten.it DIN 7979)",
+      "wert": 1.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Auszugs-Innengewinde d2",
+      "wert": "M8",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 16 mm: Gewindetiefe t1 (DIN/ISO-Tabellen 12 mm; Ganter/MAKE AG 16 mm)",
+      "bereich": [12, 16],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Mindesttiefe Gewindekernloch t2 min (DIN/ISO 20 mm; MAKE AG 23 mm)",
+      "bereich": [20, 23],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Schutzsenkung Durchmesser d3 (Ganter/Elesa 8,4 mm; MAKE AG 8,3 mm)",
+      "bereich": [8.3, 8.4],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 16 mm: Schutzsenkung Tiefe t3 (Ganter/Elesa 1,5 mm; MAKE AG 1,6 mm)",
+      "bereich": [1.5, 1.6],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Auszugs-Innengewinde d2",
+      "wert": "M10",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 20 mm: Gewindetiefe t1 (DIN/ISO-Tabellen 16 mm; Ganter/MAKE AG 20 mm)",
+      "bereich": [16, 20],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Mindesttiefe Gewindekernloch t2 min (DIN/ISO 25 mm; MAKE AG 27 mm)",
+      "bereich": [25, 27],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Schutzsenkung Durchmesser d3 (Ganter/Elesa 10,5 mm; MAKE AG 10,3 mm)",
+      "bereich": [10.3, 10.5],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 20 mm: Schutzsenkung Tiefe t3 (Ganter/Elesa 1,5 mm; MAKE AG 1,6 mm)",
+      "bereich": [1.5, 1.6],
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Auszugs-Innengewinde d2",
+      "wert": "M16",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 25 mm: Gewindetiefe t1",
+      "wert": 24,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Mindesttiefe Gewindekernloch t2 min",
+      "wert": 34,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 25 mm: Schutzsenkung Tiefe t3 (fasten.it DIN 7979)",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 und 40 mm: Auszugs-Innengewinde d2",
+      "wert": "M20",
+      "einheit": ""
+    },
+    {
+      "name": "d1 = 30 und 40 mm: Gewindetiefe t1",
+      "wert": 30,
+      "einheit": "mm"
+    },
+    {
+      "name": "d1 = 30 und 40 mm: Mindesttiefe Gewindekernloch t2 min",
+      "wert": 42,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl durchgehärtet",
+      "100Cr6",
+      "Einsatzstahl",
+      "Martensitischer nichtrostender Stahl"
+    ],
+    "verfahren": [
+      "Einpressen",
+      "Demontage",
+      "Schleifen",
+      "Reiben"
+    ],
+    "feature": [
+      "Zylinderstift",
+      "Innengewinde",
+      "Sackloch",
+      "Schutzsenkung",
+      "Passstift"
+    ],
+    "groesse": [
+      "6 mm",
+      "8 mm",
+      "10 mm",
+      "12 mm",
+      "14 mm",
+      "16 mm",
+      "20 mm",
+      "25 mm",
+      "30 mm",
+      "40 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.ganternorm.com/fileadmin/user_upload/downloads/kataloge/gruppe_3_2.pdf",
+      "stelle": "Ganter Norm Katalog Gruppe 3.2, Seite 1100: DIN 7979 Zylinderstifte Stahl mit Innengewinde (d1 = 6..20, d2, d3, l4, t)",
+      "zitat": "Der Zylinderstift lässt sich über das Innengewinde mithilfe eines Abziehers oder Gleithammers demontieren. Die Schutzsenkung d3 am Gewinde schützt dieses vor Beschädigungen bei der Montage. Die Abmessungen entsprechen der ISO 8735.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.elesa.com/siteassets/PDF/PDF_DE/DIN%207979.pdf",
+      "stelle": "Elesa+Ganter Datenblatt DIN 7979 Zylinderstifte mit Innengewinde, Stahl (d1 = 6..20, d2, d3, h, l)",
+      "zitat": "Die Schutzsenkung d3 am Gewinde schützt dieses vor Beschädigungen bei der Montage. Die Abmessungen entsprechen der ISO 8735. In Kombination mit einer Aufnahmebohrung H7 entsteht eine Übergangspassung.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/en/shop/parallel-pin-with-female-thread-din-en-iso-8735-a-8-x-32-stainless-steel-bright-surface-roughness-ra-0-8-m",
+      "stelle": "mbo Oßwald Produktdatenblatt Parallel pin with female thread DIN EN ISO 8735 A 8 x 32 (d, d2, d3, t1, t2 min, t3)",
+      "zitat": "type A: with chamfer and tip, through-hardened steel and martensitic stainless steel",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.schrauben-lexikon.de/download/tiso_8735.pdf",
+      "stelle": "Wegertseder GmbH Technisches Datenblatt DIN 7979 Form D / ISO 8735 (d = 6..20, d2, f1, f2, t)",
+      "zitat": "DIN 7979 Form D / ISO 8735 Zylinderstifte mit Innengewinde, gehärtet",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.schrauben-lexikon.de/norm/ISO_8735.asp",
+      "stelle": "Schrauben-Lexikon – Technische Maße ISO 8735 (d1 m6 = 4..40 mm, d2, t1, t2 min, c1, c2, a2)",
+      "zitat": "austauschbar mit DIN 7979",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.make-ag.ch/images/Produkte/PDF/DE/Make_DIN_7979.pdf",
+      "stelle": "MAKE AG Datenblatt DIN 7979 Zylinderstifte (d1 = 6..20 mm, d2, d3, t1, t2, t3)",
+      "zitat": "680 + 100 HV(60±2 HRC) durchgehärtet",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/din_7979",
+      "stelle": "Fasten.it – DIN 7979 Key Dimensions (d = 6..25 mm, d2, t1, t2, t3)",
+      "zitat": "This norm has been replaced by DIN EN ISO 8735",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.fasten.it/en/norms/norm/iso_8735",
+      "stelle": "Fasten.it – ISO 8735 Standard Dimensions overview (d = 6..50 mm)",
+      "zitat": "This standard ISO 8735 specifies the characteristics of parallel pins with internal thread of steel, through hardened or case hardened and martensitic stainless steel, with nominal diameters d from 6 to 50 mm inclusive.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
+      "stelle": "Reyher Technische Informationen – Normenumstellung DIN 7979 -> ISO 8735 und Maßtabelle DIN 7979 (d = 4..40 mm)",
+      "zitat": "Länge I neu nach ISO inkl. Kuppen",
+      "abgerufen": "2026-12-16"
+    }
+  ],
+  "begruendung": "In Sacklochbohrungen eingepresste Zylinderstifte lassen sich nicht von der Gegenseite her ausschlagen, sodass zum Herausziehen mit einem Abzieher oder Gleithammer ein stirnseitiges Innengewinde d2 vorgesehen wird (Ganter, Elesa). Die Schutzsenkung mit Durchmesser d3 (leicht größer als der Gewindeaußendurchmesser) und Tiefe t3 (l4 bzw. h) schützt die ersten Gewindegänge vor Stauchung, Gratbildung und Beschädigung beim Eintreiben oder Ziehen (Ganter, Elesa). Die tangentiale Abflachung bzw. Längsnut am Schaft lässt die beim Einpressen ins Sackloch verdrängte Luft entweichen (Ganter, MAKE AG, mbo Oßwald).",
+  "ausnahmen": "Abweichungen zwischen Katalogen und Normübergang: (1) Für d1 = 12, 16 und 20 mm geben Schrauben-Lexikon, Wegertseder, Reyher, Elesa (l) und fasten.it die Gewindetiefe t1 = 10, 12 und 16 mm (und t2 min = 16, 20, 25 mm) an, während Ganter (t) und MAKE AG (t1) hierfür 12, 16 und 20 mm (MAKE AG t2 = 18, 23, 27 mm) nennen. (2) Für den Schutzsenkungsdurchmesser d3 bei d1 = 10, 12, 16 und 20 mm führen Ganter und Elesa 6,4, 6,4, 8,4 und 10,5 mm, MAKE AG hingegen 6,3, 6,3, 8,3 und 10,3 mm (und t3 = 1,6 mm statt 1,5 mm bei d = 16 und 20 mm). (3) Die Durchmesser d = 4 und 5 mm sind nach Reyher und Seimatec nicht genormt und nur Richtwerte; d = 18 mm ist herstellerspezifisch bei MAKE AG geführt. Für d3 bei d = 14 mm sowie d = 25 bis 50 mm liegt in den geprüften freien Tabellen kein Wert vor (nicht belegt). (4) Bei der Umstellung von DIN 7979 auf ISO 8735 verweist Reyher auf eine niedrigere Härte nach ISO sowie die geänderte Längenmessung (Länge l nach ISO inklusive Kuppen, nach DIN ohne Kuppen).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso8734_zylinderstifte_durchgehaertet_abmessungen_haerte"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "zylinderstift_sackloch_entlueftung_abflachung_bohrung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2338_zylinderstifte_bohrung_passung_festsitz"
+    }
+  ]
+}

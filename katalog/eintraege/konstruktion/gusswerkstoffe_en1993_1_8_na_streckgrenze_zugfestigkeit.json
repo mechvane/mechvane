@@ -1,0 +1,181 @@
+{
+  "id": "gusswerkstoffe_en1993_1_8_na_streckgrenze_zugfestigkeit",
+  "aussage": "Im deutschen Nationalen Anhang DIN EN 1993-1-8/NA:2010-12 (Anhang NA.B, veröffentlicht u. a. im Nds. MBl. Nr. 37j/2012) sind für spezielle Formstücke (z. B. Verankerungsbauteile für Rundstäbe mit Gewinde) ausgewählte Stahlguss- und Kugelgraphitguss-Sorten mit charakteristischen Nennwerten der Streckgrenze fy,k (Re) und Zugfestigkeit fu,k (Rm) in N/mm² (Anhang NA.B, Tabelle NA.B.3) geregelt: (1) Stahlguss nach DIN EN 10340 und DIN EN 10293 (E-Modul 210 000 N/mm², Schubmodul 81 000 N/mm²): GS200 (t <= 100 mm: fy,k = 200 N/mm², fu,k = 380 N/mm²), GS240 (t <= 100 mm: 240 / 450 N/mm²), GE200 (t <= 160 mm: 200 / 380 N/mm²), GE240 (t <= 160 mm: 240 / 450 N/mm²), G17Mn5+QT (t <= 50 mm: 240 / 450 N/mm²), G20Mn5+N (t <= 30 mm: 300 / 480 N/mm²) und G20Mn5+QT (t <= 100 mm: 300 / 500 N/mm²). (2) Gusseisen mit Kugelgraphit nach DIN EN 1563 für Erzeugnisdicke t <= 60 mm (E-Modul 169 000 N/mm², Schubmodul 46 000 N/mm²): EN-GJS-400-15, EN-GJS-400-18 und EN-GJS-400-18-RT jeweils mit fy,k = 250 N/mm² und fu,k = 390 N/mm² sowie EN-GJS-400-18-LT mit fy,k = 230 N/mm² und fu,k = 380 N/mm². Zweitquellen bestätigen die normgemäße Zuordnung für G20Mn5 (Casting Quality: Rp0,2 >= 300 MPa; Rm = 480–620 MPa bei +N bis t <= 30 mm bzw. 500–650 MPa bei +QT bis t <= 100 mm) und für die EN-GJS-400-Sorten bei Wanddicken 31–60 mm (Dossmann Eisengießerei: EN-GJS-400-18-LT mit Rp0,2 = 230 MPa / Rm = 380 MPa, EN-GJS-400-18 und -15 mit Rp0,2 = 250 MPa / Rm = 390 MPa).",
+  "werte": [
+    {
+      "name": "GS200 (DIN EN 10340, t <= 100 mm): charakteristische Streckgrenze fy,k",
+      "wert": 200,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "GS200 (DIN EN 10340, t <= 100 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 380,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "GS240 (DIN EN 10340, t <= 100 mm): charakteristische Streckgrenze fy,k",
+      "wert": 240,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "GS240 (DIN EN 10340, t <= 100 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 450,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "GE200 (DIN EN 10293, t <= 160 mm): charakteristische Streckgrenze fy,k",
+      "wert": 200,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "GE200 (DIN EN 10293, t <= 160 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 380,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "GE240 (DIN EN 10293, t <= 160 mm): charakteristische Streckgrenze fy,k",
+      "wert": 240,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "GE240 (DIN EN 10293, t <= 160 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 450,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "G17Mn5+QT (DIN EN 10340, t <= 50 mm): charakteristische Streckgrenze fy,k",
+      "wert": 240,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "G17Mn5+QT (DIN EN 10340, t <= 50 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 450,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "G20Mn5+N (DIN EN 10340, t <= 30 mm): charakteristische Streckgrenze fy,k",
+      "wert": 300,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "G20Mn5+N (DIN EN 10340, t <= 30 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 480,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "G20Mn5+QT (DIN EN 10340, t <= 100 mm): charakteristische Streckgrenze fy,k",
+      "wert": 300,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "G20Mn5+QT (DIN EN 10340, t <= 100 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 500,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN-GJS-400-15 / 400-18 / 400-18-RT (DIN EN 1563, t <= 60 mm): charakteristische Streckgrenze fy,k",
+      "wert": 250,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN-GJS-400-15 / 400-18 / 400-18-RT (DIN EN 1563, t <= 60 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 390,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN-GJS-400-18-LT (DIN EN 1563, t <= 60 mm): charakteristische Streckgrenze fy,k",
+      "wert": 230,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN-GJS-400-18-LT (DIN EN 1563, t <= 60 mm): charakteristische Zugfestigkeit fu,k",
+      "wert": 380,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul Stahlguss (DIN EN 1993-1-8/NA Tabelle NA.B.3)",
+      "wert": 210000,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Elastizitätsmodul Gusseisen mit Kugelgraphit EN-GJS-400 (DIN EN 1993-1-8/NA Tabelle NA.B.3)",
+      "wert": 169000,
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahlguss",
+      "GS200",
+      "GS240",
+      "GE200",
+      "GE240",
+      "G17Mn5+QT",
+      "G20Mn5+N",
+      "G20Mn5+QT",
+      "Gusseisen mit Kugelgraphit",
+      "EN-GJS-400-15",
+      "EN-GJS-400-18",
+      "EN-GJS-400-18-LT",
+      "EN-GJS-400-18-RT"
+    ],
+    "verfahren": [
+      "Gießen",
+      "Stahlbau"
+    ],
+    "feature": [
+      "Formstück",
+      "Gussknoten",
+      "Verankerungsbauteil"
+    ],
+    "groesse": [
+      "t <= 30 mm (G20Mn5+N)",
+      "t <= 50 mm (G17Mn5+QT)",
+      "t <= 60 mm (EN-GJS-400)",
+      "t <= 100 mm (GS200, GS240, G20Mn5+QT)",
+      "t <= 160 mm (GE200, GE240)"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.niedersachsen.de/download/80828/Nds._MBl._Nr._37_2012_vom_30.10.2012_Anlagenband_37j.pdf",
+      "stelle": "Niedersächsisches Ministerialblatt Nr. 37j/2012 (Anlagenband – DIN EN 1993-1-8/NA:2010-12), Anhang NA.B.1 bis NA.B.3 und Tabelle NA.B.3 (S. 165–167)",
+      "zitat": "sind nur für spezielle Formstücke, wie z. B. Verankerungsbauteile für Rundstäbe mit Gewinde, anzuwenden. [...] Bauteile aus den oben genannten Werkstoffen dürfen nur elastisch berechnet und bemessen werden. [...] Bei der Ermittlung von Beanspruchungen und Beanspruchbarkeiten sind für die Gusswerkstoffe die in Tabelle NA.B.3 angegebenen charakteristischen Werte zu verwenden. [...] dürfen als charakteristische [...] Werte für die entsprechenden Wanddickenbereiche die unteren Grenzwerte der Streckgrenze und der Zugfestigkeit nach den jeweiligen Technischen Lieferbedingungen verwendet werden. [...] Bauteile, deren Wanddicken größer als 160 mm sind, gehören nicht zum Anwendungsbereich der Norm. [...] Die temperaturabhängige Veränderung der charakteristischen Werte ist bei Temperaturen über 100 °C zu berücksichtigen.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.dossmann-eisengiesserei.de/en/materials/cast_iron_spherulitic_graphite/",
+      "stelle": "Dossmann GmbH Eisengießerei – Cast Iron Spherulitic Graphite (EN 1563: 400-18-LT, 400-18, 400-15 je Wanddickenbereich)",
+      "zitat": "Measured on samples prepared from cast prototypes by mechanical working [...] 400-18-LT [...] 31–60 mm 230 380 [...] 400-18 31–60 mm 250 390 [...] 400-15 31–60 mm 250 390",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://castingquality.com/wp-admin/admin-post.php?action=cqm_v3_download_mds&material_id=mat:G20Mn5",
+      "stelle": "Casting Quality – Material Data Sheet G20Mn5 (EN 1.6220), Mechanical Properties EN 10293 / EN 10340 (+N und +QT)",
+      "zitat": "EN 10213, EN 10293 and EN 10340 Grade G20Mn5 is a low-alloy steel casting grade.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/festigkeitswerte/guss/stahlguss_start.php",
+      "stelle": "schweizer-fn.de – Formelsammlung Maschinen- und Anlagenbau: Festigkeitswerte Gusswerkstoffe",
+      "zitat": "Festigkeitswerte Gusswerkstoffe [...] GE240 1.0446 GS 45 450 230 [...] G20Mn5 1.6220 GS-20Mn5 500 360 [...] EN-GJS-400-15 EN-JS 1030 GGG-40 400 250",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "Gusswerkstoffe unterliegen bei zunehmender Erzeugnis- bzw. Wanddicke geringeren Mindestfestigkeiten (abgebildet in den dickenabhängigen Stufen bis 30, 50, 60, 100 bzw. 160 mm der Tabelle NA.B.3 sowie den Wanddickenbereichen 1–30, 31–60 und 61–200 mm bei Dossmann) und müssen im Stahlbau nach DIN EN 1993-1-8/NA elastisch bemessen werden.",
+  "ausnahmen": "Einschränkungen und Abweichungen zwischen den Quellen: (1) Nach DIN EN 1993-1-8/NA Anhang NA.B sind die genannten Gusswerkstoffe nur für spezielle Formstücke (z. B. Verankerungsbauteile für Rundstäbe mit Gewinde) anzuwenden, dürfen nur elastisch berechnet und bemessen werden und gehören bei Wanddicken > 160 mm nicht zum Anwendungsbereich der Norm (bei Temperaturen über 100 °C ist die temperaturabhängige Veränderung der Werte zu berücksichtigen; bei Dicken oberhalb Spalte 2 bis zur Grenze der Technischen Lieferbedingungen gelten deren untere Grenzwerte). (2) Gegenüber DIN EN 1993-1-8/NA Tabelle NA.B.3 nennt die Maschinenbau-Formelsammlung schweizer-fn.de abweichende Richtwerte ohne Dickenstaffelung: für GE240 Rp0,2 = 230 N/mm² (statt 240 N/mm² in NA.B.3), für G20Mn5 Rp0,2 = 360 N/mm² (statt 300 N/mm² in NA.B.3) sowie für EN-GJS-400-15 und EN-GJS-400-18 Rm = 400 N/mm² (entspricht bei Dossmann dem dünneren Wanddickenbereich 1–30 mm, während NA.B.3 für t <= 60 mm den unteren Wert 390 N/mm² aus 31–60 mm ansetzt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "baustahl_en1993_1_1_streckgrenze_zugfestigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    }
+  ]
+}

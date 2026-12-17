@@ -1,0 +1,138 @@
+{
+  "id": "grundtoleranzen_it8_iso286",
+  "aussage": "Die Grundtoleranz für den ISO-Toleranzgrad IT8 nach DIN EN ISO 286-1 beträgt im Nennmaßbereich über 18 bis 30 mm exakt 33 µm (0,033 mm). Über die genormten Nennmaßbereiche von 0 bis 500 mm steigt die Grundtoleranz IT8 schrittweise an: bis 3 mm -> 14 µm; >3 bis 6 mm -> 18 µm; >6 bis 10 mm -> 22 µm; >10 bis 18 mm -> 27 µm; >18 bis 30 mm -> 33 µm; >30 bis 50 mm -> 39 µm; >50 bis 80 mm -> 46 µm; >80 bis 120 mm -> 54 µm; >120 bis 180 mm -> 63 µm; >180 bis 250 mm -> 72 µm; >250 bis 315 mm -> 81 µm; >315 bis 400 mm -> 89 µm; >400 bis 500 mm -> 97 µm (übereinstimmend bei ELESA+GANTER und PREMSA; NVG Einspannzapfen bestätigt zudem die abgeleiteten Grenzabmaße für Bohrung H8 mit 0/+33 µm und Welle h8 mit 0/-33 µm im Bereich >18 bis 30 mm).",
+  "werte": [
+    {
+      "name": "Grundtoleranz IT8 (>18 bis 30 mm)",
+      "wert": 33,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (bis 3 mm)",
+      "wert": 14,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>3 bis 6 mm)",
+      "wert": 18,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>6 bis 10 mm)",
+      "wert": 22,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>10 bis 18 mm)",
+      "wert": 27,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>30 bis 50 mm)",
+      "wert": 39,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>50 bis 80 mm)",
+      "wert": 46,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>80 bis 120 mm)",
+      "wert": 54,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>120 bis 180 mm)",
+      "wert": 63,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>180 bis 250 mm)",
+      "wert": 72,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>250 bis 315 mm)",
+      "wert": 81,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>315 bis 400 mm)",
+      "wert": 89,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 (>400 bis 500 mm)",
+      "wert": 97,
+      "einheit": "µm"
+    },
+    {
+      "name": "Grundtoleranz IT8 Bereich über alle Nennmaße 0 bis 500 mm",
+      "bereich": [14, 97],
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Gusseisen",
+      "Buntmetalle"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Bohren",
+      "Fräsen",
+      "Reiben",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Passung",
+      "Bohrung",
+      "Welle",
+      "Grundtoleranz"
+    ],
+    "groesse": [
+      ">18-30 mm",
+      "0-500 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.elesa-ganter.at/siteassets/technical/DIN_ISO_286_ISO_Fundamental_Tolerances_DE.pdf",
+      "stelle": "ELESA+GANTER Technische Daten 10.8 – DIN ISO 286 ISO-Grundtoleranzen, Tabelle Nennmaßbereich bis 500 mm, S. A21",
+      "zitat": "Der einem ISO-Toleranzgrad (IT) zugeordneten Zahlenwert legt die Größe der Toleranz und damit das Toleranzfeld fest; mit steigender Zahl nimmt es an Größe zu.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://premsaindustries.com/en/resources/fit-tolerances-chart",
+      "stelle": "PREMSA Industries – ISO 286 Fit & Tolerances Chart, Section Standard Tolerance Grades (IT)",
+      "zitat": "International Tolerance (IT) values in micrometres by nominal size step. Combine a fundamental deviation letter with an IT number to form a tolerance class—H7, g6, k6, p6, and so on.",
+      "abgerufen": "2026-12-16"
+    },
+    {
+      "url": "https://einspannzapfen.de/assets/toleranztabelle.pdf",
+      "stelle": "NVG Normteilvertriebsgesellschaft – Toleranztabelle Außenmaße (h8) und Innenmaße (H8), 1 bis 120 mm",
+      "zitat": "Grenzabmaße in µm (1 µm = 0,001 mm)",
+      "abgerufen": "2026-12-16"
+    }
+  ],
+  "begruendung": "Der ISO-Toleranzgrad IT legt die Breite des Toleranzfelds in Abhängigkeit vom Nennmaßbereich fest; kombiniert mit einem Buchstaben für das Grundabmaß ergibt sich die Passungsklasse (z. B. Bohrung H8 mit Mindestmaß gleich Nennmaß und Höchstmaß gleich Nennmaß plus 33 µm für >18 bis 30 mm nach ELESA+GANTER und PREMSA). Während feinere Grade wie IT4–IT6 Schleifen, Läppen oder Feinbohren erfordern und IT7/IT6 die Standard-Passungsbearbeitung dominieren, deckt IT8 gröbere Passungen mit größerem Spiel- oder Toleranzfeld ab (PREMSA).",
+  "ausnahmen": "Der Anwendungsbereich von ISO 286 beschränkt sich auf glatte kreiszylindrische Werkstücke oder solche mit zwei parallelen Passflächen oder Berührungsebenen (ELESA+GANTER). Für unbemaßte oder nicht passende Merkmale greift stattdessen ISO 2768 (Allgemeintoleranzen), und für Form- und Lagetoleranzen wie Rundheit oder Zylindrizität ISO 1101 (PREMSA).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "grundtoleranzen_it7_it6_iso286"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso286_passungen_h7_h8_grenzabmasse"
+    }
+  ]
+}

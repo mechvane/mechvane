@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "description": "Mechvane design rules as Inspect entries, with their catalog sources: wall thickness, edge distance, holes, countersink, printability, pocket corners, undercuts. The entry all-rules runs them all.",
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "ui@0.1"
   ],
   "runtime": {
     "module": "mechvane-checks.wasm",
@@ -13,7 +14,9 @@
       "model.faces",
       "model.edges",
       "timeline.inspect",
-      "inspect.classify_points"
+      "inspect.classify_points",
+      "select.set",
+      "view.fit"
     ],
     "entries": [
       {
@@ -339,12 +342,94 @@
             "name": "Inspect"
           }
         ]
+      },
+      {
+        "name": "select-finding",
+        "effect": "edit",
+        "host_ui": false,
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {}
+        }
       }
     ],
     "limits": {
       "fuel": 1000000000,
       "memory_mib": 16,
       "deadline_ms": 10000
+    },
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "findings",
+          "title": "Mechvane findings",
+          "zones": [
+            "bottom",
+            "right"
+          ],
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/findings",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "status",
+                        "label": "Status",
+                        "unit": null
+                      },
+                      {
+                        "key": "rule",
+                        "label": "Rule",
+                        "unit": null
+                      },
+                      {
+                        "key": "where",
+                        "label": "Part / face",
+                        "unit": null
+                      },
+                      {
+                        "key": "value",
+                        "label": "Actual",
+                        "unit": null
+                      },
+                      {
+                        "key": "threshold",
+                        "label": "Limit",
+                        "unit": null
+                      },
+                      {
+                        "key": "message",
+                        "label": "Finding",
+                        "unit": null
+                      },
+                      {
+                        "key": "source",
+                        "label": "Source",
+                        "unit": null
+                      },
+                      {
+                        "key": "quote",
+                        "label": "Quote",
+                        "unit": null
+                      }
+                    ],
+                    "select": "single",
+                    "on_select": "select-finding",
+                    "on_edit": null
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
     }
   }
 }

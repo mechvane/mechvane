@@ -1,0 +1,245 @@
+{
+  "id": "baustahl_en1993_1_1_streckgrenze_zugfestigkeit",
+  "aussage": "Nach DIN EN 1993-1-1 (Eurocode 3, Tabelle 3.1) werden für warmgewalzte Baustähle Nennwerte der Streckgrenze f_y (Re) und Zugfestigkeit f_u (Rm) in N/mm² (= MPa) abhängig von Stahlsorte, Erzeugnisnorm und Nenndicke t in zwei Dickenbereichen (t <= 40 mm und 40 mm < t <= 80 mm) angegeben (EurocodeApplied): Für unlegierte Baustähle nach EN 10025-2 gelten bei t <= 40 mm für S235 f_y = 235 / f_u = 360, für S275 f_y = 275 / f_u = 430, für S355 f_y = 355 / f_u = 490 und für S450 f_y = 440 / f_u = 550 N/mm²; bei 40 mm < t <= 80 mm sinken die Werte auf S235 (215 / 360), S275 (255 / 410), S355 (335 / 470) und S450 (410 / 550 N/mm²). Für Feinkornbaustähle gelten nach EN 10025-3 (normalgeglüht N/NL) bei t <= 40 mm bzw. 40 < t <= 80 mm: S275 N/NL (275/390 bzw. 255/370), S355 N/NL (355/490 bzw. 335/470), S420 N/NL (420/520 bzw. 390/520) und S460 N/NL (460/540 bzw. 430/540 N/mm²); nach EN 10025-4 (thermomechanisch gewalzt M/ML): S275 M/ML (275/370 bzw. 255/360), S355 M/ML (355/470 bzw. 335/450), S420 M/ML (420/520 bzw. 390/500) und S460 M/ML (460/540 bzw. 430/530 N/mm²). Für wetterfeste Baustähle nach EN 10025-5 gelten S235 W (235/360 bzw. 215/340) und S355 W (355/490 bzw. 335/490 N/mm²), für vergüteten Stahl nach EN 10025-6 S460 Q/QL/QL1 (460/570 bzw. 440/550 N/mm²) sowie für warmgefertigte Hohlprofile nach EN 10210-1 u. a. S235 H (235/360 bzw. 215/340), S275 H (275/430 bzw. 255/410) und S355 H (355/510 bzw. 335/490 N/mm²). Die zugrunde liegende Produktnorm EN 10025-2 unterteilt zudem feiner (z. B. S235JR/J2: ReH = 235 MPa bis 16 mm, 225 MPa für 16 < t <= 40 mm, 215 MPa für 40 < t <= 100 mm, weiter fallend bis 165 MPa für 250 < t <= 400 mm; Rm = 360–510 MPa für 3 <= t <= 100 mm).",
+  "werte": [
+    {
+      "name": "EN 10025-2 S235 (t <= 40 mm): Streckgrenze fy",
+      "wert": 235,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S235 (40 < t <= 80 mm): Streckgrenze fy",
+      "wert": 215,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S235 (t <= 80 mm): Zugfestigkeit fu",
+      "wert": 360,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S275 (t <= 40 mm): Streckgrenze fy",
+      "wert": 275,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S275 (40 < t <= 80 mm): Streckgrenze fy",
+      "wert": 255,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S275 (t <= 40 mm): Zugfestigkeit fu",
+      "wert": 430,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S275 (40 < t <= 80 mm): Zugfestigkeit fu",
+      "wert": 410,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S355 (t <= 40 mm): Streckgrenze fy",
+      "wert": 355,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S355 (40 < t <= 80 mm): Streckgrenze fy",
+      "wert": 335,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S355 (t <= 40 mm): Zugfestigkeit fu",
+      "wert": 490,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S355 (40 < t <= 80 mm): Zugfestigkeit fu",
+      "wert": 470,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S450 (t <= 40 mm): Streckgrenze fy",
+      "wert": 440,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S450 (40 < t <= 80 mm): Streckgrenze fy",
+      "wert": 410,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S450 (t <= 80 mm): Zugfestigkeit fu",
+      "wert": 550,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-3 S420 N/NL (t <= 40 mm): Streckgrenze fy / Zugfestigkeit fu (420 / 520)",
+      "wert": 420,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-3 S420 N/NL (t <= 80 mm): Zugfestigkeit fu",
+      "wert": 520,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-3 S420 N/NL (40 < t <= 80 mm): Streckgrenze fy",
+      "wert": 390,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-3 S460 N/NL (t <= 40 mm): Streckgrenze fy",
+      "wert": 460,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-3 S460 N/NL (40 < t <= 80 mm): Streckgrenze fy",
+      "wert": 430,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-3 S460 N/NL (t <= 80 mm): Zugfestigkeit fu",
+      "wert": 540,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-4 S275 M/ML (t <= 40 mm / 40 < t <= 80 mm): Zugfestigkeit fu",
+      "bereich": [360, 370],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-4 S355 M/ML (t <= 40 mm / 40 < t <= 80 mm): Zugfestigkeit fu",
+      "bereich": [450, 470],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-4 S420 M/ML (t <= 40 mm / 40 < t <= 80 mm): Zugfestigkeit fu",
+      "bereich": [500, 520],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-4 S460 M/ML (t <= 40 mm / 40 < t <= 80 mm): Zugfestigkeit fu",
+      "bereich": [530, 540],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-5 S235 W (40 < t <= 80 mm): Zugfestigkeit fu",
+      "wert": 340,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-6 S460 Q/QL/QL1 (t <= 40 mm): Zugfestigkeit fu",
+      "wert": 570,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10210-1 S355 H (t <= 40 mm): Zugfestigkeit fu",
+      "wert": 510,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10210-1 S460 NH/NLH (t <= 40 mm): Zugfestigkeit fu",
+      "wert": 560,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S235JR/J2 Produktdicken-Abstufung ReH (t <= 400 mm bis t <= 16 mm, ThyssenKrupp)",
+      "bereich": [165, 235],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S235JR/J2 Zugfestigkeit Rm (3 <= t <= 100 mm, ThyssenKrupp)",
+      "bereich": [360, 510],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "EN 10025-2 S355J2 Zugfestigkeit Rm (3 <= e <= 16 mm, ThyssenKrupp)",
+      "bereich": [470, 630],
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "S235",
+      "S275",
+      "S355",
+      "S420",
+      "S450",
+      "S460",
+      "EN 10025-2",
+      "EN 10025-3",
+      "EN 10025-4",
+      "EN 10025-5",
+      "EN 10025-6",
+      "EN 10210-1"
+    ],
+    "verfahren": [
+      "Warmwalzen",
+      "Schweißen",
+      "Stahlbau"
+    ],
+    "feature": [
+      "Blech",
+      "Profil",
+      "Hohlprofil",
+      "Schweißkonstruktion"
+    ],
+    "groesse": [
+      "t <= 40 mm",
+      "40 mm < t <= 80 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/steel-design-properties",
+      "stelle": "EurocodeApplied – Material Design Properties for Structural Steel according to EN 1993-1-1 Table 3.1 (t <= 40 mm und 40 mm < t <= 80 mm)",
+      "zitat": "For structural design according to Eurocode 3 (EN1993-1-1), the nominal values of the yield strength fy and the ultimate strength fu for structural steel are obtained as a simplification from EN1993-1-1 Table 3.1, which is reproduced above in tabular format.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://baustatik-wiki.fiw.hs-wismar.de/mediawiki/index.php/Schwei%C3%9Fn%C3%A4hte_(%C3%9Cbersicht)",
+      "stelle": "Hochschule Wismar Baustatik-Wiki – Schweißnähte (Übersicht), Tafel 8.63 Zugfestigkeit fu für Blechdicken t <= 40 mm",
+      "zitat": "fu in N/mm² für Blechdicken t ≤ 40 mm",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAMXFrance/assets.files/product_pdf/carbon_flat_steel_/plates_and_slabs_carbon_steel/s235jr_1_0038_11_2016_engl.pdf",
+      "stelle": "ThyssenKrupp Materials Services – Material Data Sheet S235JR/S235J2 (EN 10025-2), S. 2 Tabelle Mechanical properties at ambient temperature",
+      "zitat": "This data sheet applies to hot rolled flat and long products of non-alloyed quality steel.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://www.thyssenkrupp-materials-processing-europe.com/de/c-stahl/warmband/s235jr-s355k2/s355j2",
+      "stelle": "ThyssenKrupp Materials Processing Europe – S355J2 | 1.0577 Eigenschaften gemäß DIN EN 10025-2",
+      "zitat": "Die Güte S355J2 hat eine Mindeststreckgrenze von 355 MPa.",
+      "abgerufen": "2026-12-15"
+    },
+    {
+      "url": "https://bauforumstahl.de/stahlbau/technische-vorgaben/stahlsorten",
+      "stelle": "bauforumstahl e.V. – Stahlsorten (Überblick DIN EN 10025-2 bis -6 und DIN EN 10210)",
+      "zitat": "unlegierte Baustähle (DIN EN 10025-2: S235, S275, S355)",
+      "abgerufen": "2026-12-15"
+    }
+  ],
+  "begruendung": "EN 1993-1-1 Tabelle 3.1 fasst die Nennwerte der Streckgrenze f_y und Zugfestigkeit f_u als Bemessungsvereinfachung in zwei Dickenbereichen (t <= 40 mm und 40 mm < t <= 80 mm) zusammen (EurocodeApplied), wobei die Werkstoffeigenschaften auf die jeweiligen Erzeugnisnormen (EN 10025-2 bis -6 für warmgewalzte Baustähle und EN 10210-1 für warmgefertigte Hohlprofile) zurückgehen und mit zunehmender Erzeugnisdicke abnehmen.",
+  "ausnahmen": "Hinweise zur Anwendung: (1) Die Tabellenwerte f_y und f_u nach EN 1993-1-1 sind Nennwerte; für die Bemessung sind Teilsicherheitsbeiwerte wie γ_M0, γ_M1 und γ_M2 nach EN 1993-1-1 §6.1 anzuwenden (EurocodeApplied). (2) Bei S450 (EN 10025-2) beträgt f_y nach EN 1993-1-1 Tabelle 3.1 bei t <= 40 mm 440 N/mm² (nicht 450 N/mm²). (3) Für Erzeugnisdicken über 80 mm oder Zwischenstufen wie 16 < t <= 40 mm enthält EN 1993-1-1 Tabelle 3.1 keine eigene Spalte; hier gelten die feineren Abstufungen der Produktnorm (z. B. ThyssenKrupp S235JR/J2 nach EN 10025-2 mit 225 MPa für 16 < t <= 40 mm bzw. 195 bis 165 MPa für t = 100 bis 400 mm). (4) Kaltgefertigte geschweißte Hohlprofile nach EN 10219-1 sind in der EurocodeApplied-Tabelle nur bis t <= 40 mm mit Werten belegt (für 40 < t <= 80 mm „-“). Eventuelle Abweichungen nationaler Anhänge (z. B. DIN EN 1993-1-1/NA) sind in den genannten Sekundärquellen nicht separat ausgewiesen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "s235jr"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "s355j2"
+    }
+  ]
+}

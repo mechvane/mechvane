@@ -5,7 +5,7 @@
 // One module per rule (`edge_distance`), shared geometry helpers in `common`. An entry per rule and the entry
 // `all-rules`, which runs every rule ported so far and merges their results under the rule names.
 
-wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+wit_bindgen::generate!({ path: "wit", world: "panel-plugin" });
 
 use craft::plugin::types::{FieldFailure, PluginError};
 use exports::craft::plugin::entry::Guest;
@@ -18,6 +18,7 @@ mod hole_distances;
 mod hole_depth_ratio;
 mod horizontal_hole;
 mod min_wall_thickness;
+mod panel;
 mod pocket_corner_radius;
 mod printability;
 mod undercut;
@@ -39,8 +40,8 @@ fn edge_distance(design: &common::Design, params: &Value, profile: &common::Prof
 }
 
 /// Every rule ported so far, results merged under the rule names (the shape of `design_rules.check` "rules").
-fn all_rules(params: &Value) -> Result<Value, PluginError> {
-    let design = common::load_design()?;
+fn all_rules(design: &common::Design, params: &Value) -> Result<Value, PluginError> {
+    let design = design;
     let profile = profile_of(params)?;
     let mut out = serde_json::Map::new();
     let ed = edge_distance(&design, params, &profile)?;
@@ -72,7 +73,15 @@ impl Guest for Plugin {
             "pocket-corner-radius" => json!({pocket_corner_radius::RULE: pocket_corner_radius::check(&common::load_design()?, &profile_or(&params, "cnc_alu")?)}),
             "undercut" => json!({undercut::RULE: undercut::check(&common::load_design()?, &profile_or(&params, "cnc_alu")?)}),
             "hole-depth-ratio" => json!({hole_depth_ratio::RULE: hole_depth_ratio::check(&common::load_design()?, &profile_of(&params)?)}),
-            "all-rules" => all_rules(&params)?,
+            "all-rules" => {
+                let design = common::load_design()?;
+                let out = all_rules(&design, &params)?;
+                // The findings panel is a side effect: the returned JSON is the same with or without it, and a host that
+                // refuses the panel calls (headless run, older host) must not turn a good check into an error; it is logged.
+                if let Err(e) = panel::publish(&out, &design) { craft::plugin::log::log(craft::plugin::log::Level::Warn, &format!("findings panel not updated: {e:?}")) }
+                out
+            }
+            panel::SELECT_ENTRY => panel::select(&params),
             _ => return Err(invalid("entry", format!("no entry `{entry}`"))),
         };
         Ok(out.to_string())
@@ -81,6 +90,14 @@ impl Guest for Plugin {
 
 pub(crate) fn invalid(field: &str, reason: impl ToString) -> PluginError {
     PluginError::InvalidInput(FieldFailure { field: field.into(), reason: reason.to_string() })
+}
+
+impl exports::craft::plugin::ui_provider::Guest for Plugin {
+    fn describe() -> craft::plugin::ui::Declarations { panel::describe() }
+    // Clicks arrive as ordinary entry runs (`on_select`), so these hooks have nothing to do.
+    fn on_event(_event: craft::plugin::ui::UiEvent) -> Result<(), PluginError> { Ok(()) }
+    fn on_enter(_workspace: String) -> Result<(), PluginError> { Ok(()) }
+    fn on_exit(_workspace: String) -> Result<(), PluginError> { Ok(()) }
 }
 
 export!(Plugin);

@@ -1,0 +1,150 @@
+{
+  "id": "iso2768_1_allgemeintoleranzen_winkelmasse",
+  "aussage": "Nach DIN ISO 2768-1 (Tabelle 3, Grenzabmaße für Winkelmaße) werden Winkelmaße ohne eigene Einzeltoleranz mit Allgemeintoleranzen versehen, indem im oder neben dem Schriftfeld der technischen Zeichnung auf ISO 2768 und die gewünschte Toleranzklasse verwiesen wird (z. B. „ISO 2768 - m“ bzw. „Allgemeintoleranz ISO 2768 - m“, oder kombiniert mit Form- und Lagetoleranzen nach ISO 2768-2 als „ISO 2768-mK“). Der zulässige Winkelfehler hängt von der gewählten Toleranzklasse (f fein, m mittel, c grob, v sehr grob) und ausschließlich von der Nennlänge des kürzeren Schenkels des Winkels in mm ab – nicht vom Nennwinkel, da bereits kleine Winkelabweichungen am Ende eines langen Schenkels einen großen Versatz bewirken. Die Toleranzklassen f (fein) und m (mittel) weisen in allen Längenbereichen identische Grenzabmaße auf: bis 10 mm ±1° (c: ±1° 30', v: ±3°), über 10 bis 50 mm ±30' (c: ±1°, v: ±2°), über 50 bis 120 mm ±20' (c: ±30', v: ±1°), über 120 bis 400 mm ±10' (c: ±15', v: ±30') und über 400 mm ±5' (c: ±10', v: ±20').",
+  "werte": [
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klassen f und m, kürzerer Schenkel bis 10 mm",
+      "wert": 1,
+      "einheit": "°"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse c (grob), kürzerer Schenkel bis 10 mm",
+      "wert": "±1° 30'",
+      "einheit": "Winkelgrad / Winkelminute"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse v (sehr grob), kürzerer Schenkel bis 10 mm",
+      "wert": 3,
+      "einheit": "°"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klassen f und m, kürzerer Schenkel über 10 bis 50 mm",
+      "wert": 30,
+      "einheit": "'"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse c (grob), kürzerer Schenkel über 10 bis 50 mm",
+      "wert": 1,
+      "einheit": "°"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse v (sehr grob), kürzerer Schenkel über 10 bis 50 mm",
+      "wert": 2,
+      "einheit": "°"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klassen f und m, kürzerer Schenkel über 50 bis 120 mm",
+      "wert": 20,
+      "einheit": "'"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse c (grob), kürzerer Schenkel über 50 bis 120 mm",
+      "wert": 30,
+      "einheit": "'"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse v (sehr grob), kürzerer Schenkel über 50 bis 120 mm",
+      "wert": 1,
+      "einheit": "°"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klassen f und m, kürzerer Schenkel über 120 bis 400 mm",
+      "wert": 10,
+      "einheit": "'"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse c (grob), kürzerer Schenkel über 120 bis 400 mm",
+      "wert": 15,
+      "einheit": "'"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse v (sehr grob), kürzerer Schenkel über 120 bis 400 mm",
+      "wert": 30,
+      "einheit": "'"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klassen f und m, kürzerer Schenkel über 400 mm",
+      "wert": 5,
+      "einheit": "'"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse c (grob), kürzerer Schenkel über 400 mm",
+      "wert": 10,
+      "einheit": "'"
+    },
+    {
+      "name": "Winkel-Grenzabmaß (±) ISO 2768-1 Klasse v (sehr grob), kürzerer Schenkel über 400 mm",
+      "wert": 20,
+      "einheit": "'"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "CNC-Fräsen",
+      "CNC-Drehen",
+      "Zerspanung",
+      "Blechbearbeitung"
+    ],
+    "feature": [
+      "Winkelmaß",
+      "Allgemeintoleranz"
+    ],
+    "groesse": [
+      "kürzerer Schenkel <= 10 bis > 400 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.messtec.ch/downloads/Allgemeintoleranzen_DIN_ISO_2768-1.pdf",
+      "stelle": "Messtec – Allgemeintoleranzen nach DIN ISO 2768-1, Tabelle 3 (Grenzabmaße für Winkelmaße) und Zeichnungseintrag",
+      "zitat": "Tabelle 3 Grenzabmasse für Winkelmasse [...] f (fein) ±1° ± 30 ' ± 20 ' ± 10 ' ±5' m (mittel) c (grob ) ± 1 ° 30 ' ±1° ± 30 ' ± 15 ' ± 10 ' v (sehr grob) ±3° ±2° ±1° ± 30 ' ± 20 '",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.csl-imt.ch/wissen/iso-2768-toleranztabellen/",
+      "stelle": "CSL Industrielle Messtechnik – ISO 2768-1: Grenzabmasse für Winkelmasse",
+      "zitat": "ISO 2768-1: Grenzabmasse für Winkelmasse Massgebend ist die Länge des kürzeren Schenkels des Winkels, nicht der Nennwinkel.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://taupitz.com/wiki/allgemeintoleranzen/",
+      "stelle": "Taupitz Wiki – Allgemeintoleranzen nach ISO 2768-1, Abschnitt Tabelle Winkelmaße",
+      "zitat": "Je länger der Schenkel, desto kleiner die zulässige Abweichung in Grad, denn schon wenige Winkelminuten führen am Ende eines langen Schenkels zu einem deutlichen Versatz.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://taupitz.com/wiki/allgemeintoleranzen/",
+      "stelle": "Taupitz Wiki – Allgemeintoleranzen nach ISO 2768-1, Abschnitte Wann gelten Allgemeintoleranzen und Tabelle Winkelmaße",
+      "zitat": "1° = 60′ (Winkelminuten). Die Winkeltoleranz begrenzt nur die Richtung der Schenkel, nicht deren Formabweichung wie Durchbiegung oder Welligkeit.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.uhe.de/fileadmin/d/DIN-ISO2768-Allgemeintoleranzen.pdf",
+      "stelle": "Erich Uhe GmbH – Allgemeintoleranzen nach DIN ISO 2768-1, Eintrag im Schriftfeld und Tabelle 3",
+      "zitat": "Sollen die AllIgmeintoleranzen nach ISO 2768-1 gelten, so ist im oder neben dem Schriftfeld folgendes einzutragen, z. B. für Toleranzklasse mittel. ISO 2768 -m oder Allgemeintoleranz ISO 2768 - m",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Allgemeintoleranzen nach ISO 2768-1 vereinfachen technische Zeichnungen, indem unkritische Maße ohne eigene Toleranzangabe über einen Sammelverweis im Schriftfeld nach der werkstattüblichen Genauigkeit toleriert werden (Messtec, CSL-IMT, Taupitz). Die Winkelabweichung wird über den kürzeren Schenkel gestaffelt, weil mit zunehmender Schenkellänge dieselbe Winkelabweichung zu einem größeren linearen Lageversatz am Schenkelende führt (Taupitz).",
+  "ausnahmen": "Hinweise und Abgrenzungen aus den Quellen: (1) Direkt am Maß eingetragene Einzeltoleranzen oder Passungen haben immer Vorrang vor der Allgemeintoleranz; Hilfsmaße in Klammern und theoretisch genaue Maße im Rahmen sind ausgenommen (Taupitz). (2) Die Winkeltoleranz nach ISO 2768-1 begrenzt ausschließlich die Richtung der Schenkel, nicht deren Formabweichung wie Durchbiegung oder Welligkeit (Taupitz). (3) In der Quelle Erich Uhe GmbH werden die Klassen grob und sehr grob mit „g“ und „sg“ statt „c“ und „v“ bezeichnet, und die vierte Spaltenüberschrift der Winkeltabelle enthält dort einen Druckfehler („über 50 bis 400“ statt „über 120 bis 400“ wie bei Messtec, CSL-IMT und Taupitz) bei identischen Zahlenwerten.",
+  "haerte": "fehler",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2768_1_allgemeintoleranzen_0_5_bis_3_mm"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "allgemeintoleranz_iso_2768_m"
+    }
+  ]
+}
