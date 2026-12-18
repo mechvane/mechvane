@@ -11,6 +11,8 @@
     "module": "mechvane-checks.wasm",
     "commands": [
       "document.inspect",
+      "inspect.measure",
+      "component.metadata",
       "model.faces",
       "model.edges",
       "timeline.inspect",
@@ -205,6 +207,10 @@
                 "+Y",
                 "-Y"
               ]
+            },
+            "material": {
+              "type": "string",
+              "title": "Material of the part (steel, cast_iron, alu, alu_cast, alu_wrought, brass, plastic or a library material): the thread depth then follows the engagement table; without it the material saved in the part file, then the bodies' material applies"
             }
           },
           "x-solidcraft-icon": "icons/thread_depth.svg"
@@ -416,6 +422,10 @@
               "type": "boolean",
               "title": "Return intermediate values",
               "default": false
+            },
+            "material": {
+              "type": "string",
+              "title": "Material of the part (steel, cast_iron, alu, alu_cast, alu_wrought, brass, plastic or a library material): the thread depth then follows the engagement table; without it the material saved in the part file, then the bodies' material applies"
             }
           },
           "x-solidcraft-icon": "icons/all_rules.svg"

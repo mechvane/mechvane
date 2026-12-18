@@ -1,0 +1,212 @@
+{
+  "id": "waelzlager_radialfaktor_x_axialfaktor_y",
+  "aussage": "In die dynamisch äquivalente Lagerbelastung P = X · Fr + Y · Fa nach DIN ISO 281 gehen der dimensionslose Radialfaktor X (Gewichtung der Radialkraft Fr) und der Axialfaktor Y (Gewichtung der Axialkraft Fa) ein. Sie hängen von der Wälzlagerbauart, der Baugröße bzw. -reihe (und damit vom Herstellerkatalog), dem Lastverhältnis Fa/Fr im Vergleich zum lagerspezifischen Grenzwert e sowie je nach Bauart von Druckwinkel, Anordnung (Einzellager/Tandem vs. O-/X-Anordnung), Betriebslagerluft und dem Verhältnis f0 · Fa / C0 ab. Bei einreihigen Radiallagern mit Fa/Fr <= e bleibt die Axialkraft unberücksichtigt (X = 1, Y = 0, also P = Fr); erst für Fa/Fr > e greifen die katalogspezifischen Faktoren X < 1 und Y > 0. Zylinderrollenlager (Loslagerausführung) und Nadellager berücksichtigen keine Axialkraft (X = 1, Y = 0; P = Fr); bei zweireihigen Lagern und O-/X-Lagerpaaren gilt bei Fa/Fr <= e bereits P = Fr + Y1 · Fa. Für einreihige Rillenkugellager nach SKF Table 9 liegen bei Normallagerluft X = 0,56, e = 0,19 bis 0,44 und Y = 2,30 bis 1,00 (für f0·Fa/C0 = 0,172 bis 6,89), bei C3-Lagerluft X = 0,46 (e = 0,29 bis 0,54; Y = 1,88 bis 1,00) und bei C4-Lagerluft X = 0,44 (e = 0,38 bis 0,56; Y = 1,47 bis 1,00). Bei Schrägkugellagern hängen X, Y und e vom Druckwinkel und der Anordnung ab (z. B. IBC 15° Einzellager: e = 0,38 bis 0,56, X = 0,44, Y = 1,47 bis 1,00; 25° Einzellager: e = 0,68, X = 0,41, Y = 0,87; 40° Einzellager: X = 0,35, Y = 0,57 bei e = 1,14 laut UIKER vs. e = 1,4 laut SKF Table 10).",
+  "werte": [
+    {
+      "name": "Radialfaktor X bei geringer Axiallast (einreihige Radiallager, Fa/Fr <= e)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Axialfaktor Y bei geringer Axiallast (einreihige Radiallager, Fa/Fr <= e)",
+      "wert": 0,
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager Normallagerluft (Fa/Fr > e, SKF Tab. 9): Radialfaktor X",
+      "wert": 0.56,
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager Normallagerluft (f0·Fa/C0 = 0,172 bis 6,89, SKF Tab. 9): Axialfaktor Y",
+      "bereich": [1, 2.3],
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager Normallagerluft (f0·Fa/C0 = 0,172 bis 6,89, SKF Tab. 9): Grenzwert e",
+      "bereich": [0.19, 0.44],
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager C3-Lagerluft (Fa/Fr > e, SKF Tab. 9): Radialfaktor X",
+      "wert": 0.46,
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager C3-Lagerluft (f0·Fa/C0 = 0,172 bis 6,89, SKF Tab. 9): Axialfaktor Y",
+      "bereich": [1, 1.88],
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager C4-Lagerluft (Fa/Fr > e, SKF Tab. 9): Radialfaktor X",
+      "wert": 0.44,
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager C4-Lagerluft (f0·Fa/C0 = 0,172 bis 6,89, SKF Tab. 9): Axialfaktor Y",
+      "bereich": [1, 1.47],
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 15° (Einzellager/Tandem, Fa/Fr > e, IBC Tab. 5.1a): Radialfaktor X",
+      "wert": 0.44,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 15° (Fa/(i·C0) = 0,011 bis 0,446, IBC Tab. 5.1a): Axialfaktor Y",
+      "bereich": [1, 1.47],
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 25° (Einzellager/Tandem, IBC Tab. 5.1a / SKF Tab. 10): Grenzwert e",
+      "wert": 0.68,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 25° (Einzellager/Tandem, Fa/Fr > e, IBC Tab. 5.1a / SKF Tab. 10): Radialfaktor X",
+      "wert": 0.41,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 25° (Einzellager/Tandem, Fa/Fr > e, IBC Tab. 5.1a / SKF Tab. 10): Axialfaktor Y",
+      "wert": 0.87,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 40° (einreihig, Fa/Fr > e, UIKER / SKF Tab. 10): Radialfaktor X",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 40° (einreihig, Fa/Fr > e, UIKER / SKF Tab. 10): Axialfaktor Y",
+      "wert": 0.57,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 40° (einreihig): Grenzwert e nach UIKER (ISO 281)",
+      "wert": 1.14,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 40° (Einzellager/Tandem Suffix B): Grenzwert e nach SKF Tab. 10",
+      "wert": 1.4,
+      "einheit": ""
+    },
+    {
+      "name": "Zylinderrollenlager Festlager mit Käfig (Fa/Fr > e, HS Anhalt): Radialfaktor X",
+      "wert": 0.92,
+      "einheit": ""
+    },
+    {
+      "name": "Zylinderrollenlager Festlager mit Käfig (HS Anhalt): max. Lastverhältnis Fa/Fr",
+      "wert": 0.5,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Rillenkugellager",
+      "Schrägkugellager",
+      "Zylinderrollenlager",
+      "Äquivalente Lagerbelastung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://uiker.ch/aequivalente-lagerbelastung-berechnen/",
+      "stelle": "UIKER Antriebstechnik – Äquivalente Lagerbelastung berechnen, Grundlagen (ISO 281:2007)",
+      "zitat": "Die Faktoren X und Y hängen von der Lagerart und vom Verhältnis Fa/Fr zum Grenzwert e ab. Bei Rillenkugel-, Schrägkugel- und Kegelrollenlagern bleibt eine kleine Axialkraft (Fa/Fr ≤ e) unberücksichtigt, dann gilt P = Fr. Darüber wird die Axialkraft mit dem Faktor Y gewichtet.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://uiker.ch/aequivalente-lagerbelastung-berechnen/",
+      "stelle": "UIKER Antriebstechnik – Schrägkugellager 40° (einreihig) und Zylinderrollen-/Nadellager",
+      "zitat": "Schrägkugellager (einreihig, 40°) – e = 1.14, darüber X = 0.35 und Y = 0.57",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://uiker.ch/aequivalente-lagerbelastung-berechnen/",
+      "stelle": "UIKER Antriebstechnik – Zylinderrollen- und Nadellager",
+      "zitat": "Zylinderrollen- und Nadellager – nehmen hier nur radiale Kräfte auf: P = Fr",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://uiker.ch/aequivalente-lagerbelastung-berechnen/",
+      "stelle": "UIKER Antriebstechnik – Herstellerkatalog-Hinweis (ISO 281:2007)",
+      "zitat": "Die Faktoren X und Y in diesem Rechner folgen ISO 281:2007 (in Deutschland und der Schweiz als DIN ISO 281 übernommen). Herstellerkataloge können für einzelne Lagerreihen abweichende Werte angeben – massgebend ist immer der Katalog des eingesetzten Lagers.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.findling.com/wissenswertes/glossar/glossar-detailseite/p-dynamisch-aequivalente-belastung",
+      "stelle": "Findling Wälzlager Glossar – dynamisch äquivalente Belastung - P",
+      "zitat": "Diese Lastfaktoren hängen vom Belastungszustand, dem prozentualen Verhältnis von Axial- und Radialkraft, der Wälzlagertype und der Lagergröße ab.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folien 18–19",
+      "zitat": "Berechnungsfaktor 𝑓𝑓0 und stat. Tragfähigkeit 𝐶𝐶0 sind lagerspezifische Werte  Tabellen des WLK",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt – Rillenkugellager Interpolation (Folie 18) und Zylinderrollenlager mit Käfig (Folie 19)",
+      "zitat": "Grundsätzlich sollte gelten: 𝐹𝐹a /𝐹𝐹r ≤ 0,5",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.ibc-waelzlager.com/files/Lebensdauerberechnung.pdf",
+      "stelle": "IBC Wälzlager – Lebensdauerberechnung, Abschnitt Bestimmung der Axial- und Radialfaktoren, Tab. 5.1a",
+      "zitat": "Ist das Verhältnis kleiner e, dann entfällt die Axialkomponente",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Deep groove ball bearings Table 9 (S. 256), Betriebslagerluft",
+      "zitat": "Calculation factors must be selected according to the operating clearance in the bearing, which may differ from the internal clearance before mounting",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Table 9 (S. 256), lineare Interpolation",
+      "zitat": "Intermediate values can be obtained by linear interpolation",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Deep groove / Angular contact ball bearings (S. 254, 400), Lagerpaare",
+      "zitat": "Fa/Fr ≤ e → P = Fr + Y1 Fa",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Formel 2",
+      "zitat": "X Radiallastfaktor im Katalog für jede Wälzlagerart zu finden. Y Axiallastfaktor im Katalog für jede Wälzlagerart zu finden.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Katalogtragzahlen C gelten für definierte reine Referenzlasten (rein radial bei Radiallagern, rein axial und zentrisch bei Axiallagern), während in der Praxis häufig kombinierte Radial- und Axialkräfte wirken; daher rechnet DIN ISO 281 kombinierte Belastungen über X und Y in eine gleichwertige Ersatzlast P = X · Fr + Y · Fa um (Findling, UIKER, IBC). Da ein geringer Axiallastanteil bei einreihigen Radiallagern die Wälzkörperbeanspruchung bis zum Grenzwert Fa/Fr <= e kaum verändert, gilt dort X = 1 und Y = 0; oberhalb von e bestimmen Bauart, Druckwinkel bzw. Betriebslagerluft und bei Rillenkugellagern sowie 15°-Schrägkugellagern zusätzlich das lastabhängige Verhältnis f0·Fa/C0 bzw. Fa/(i·C0) die Werte von e, X und Y (UIKER, HS Anhalt, SKF, IBC).",
+  "ausnahmen": "(1) Quellenabweichung bei einreihigen 40°-Schrägkugellagern: UIKER nennt nach ISO 281:2007 für einreihige 40°-Schrägkugellager (72B/73B) e = 1,14 (X = 0,35, Y = 0,57), während der SKF-Katalog (Table 10, S. 400) für Einzellager und Tandemanordnungen Suffix B e = 1,4 (X = 0,35, Y2 = 0,57) und erst für paarweise O-/X-Anordnung Suffix B e = 1,14 (X = 0,57, Y1 = 0,55, Y2 = 0,93) angibt; maßgeblich ist stets der Katalog des eingesetzten Lagers (UIKER, SKF). (2) Zweireihige Radiallager und O-/X-Lagerpaare berücksichtigen bereits kleine Axialkräfte bei Fa/Fr <= e mit P = Fr + Y1 · Fa (SKF S. 254, 400). (3) Reine Radiallager (Zylinderrollen-Loslager, Nadellager) nehmen keine Axialkraft auf (P = Fr); axial belastete Zylinderrollen-Festlager mit Käfig sollten nach HS Anhalt auf Fa/Fr <= 0,5 begrenzt bleiben (UIKER, HS Anhalt). (4) Bei Rillenkugellagern sind die Faktoren nach der tatsächlichen Betriebslagerluft im eingebauten Zustand zu wählen und Zwischenwerte von f0·Fa/C0 linear zu interpolieren (SKF, HS Anhalt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_dynamische_tragzahl_c"
+    }
+  ]
+}

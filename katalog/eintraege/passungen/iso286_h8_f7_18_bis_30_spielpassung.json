@@ -1,0 +1,114 @@
+{
+  "id": "iso286_h8_f7_18_bis_30_spielpassung",
+  "aussage": "Bei der ISO-Spielpassung H8/f7 nach DIN EN ISO 286 im Nennmaßbereich über 18 bis 30 mm (System Einheitsbohrung) beträgt das Mindestspiel +20 µm (0,020 mm) und das Höchstspiel +74 µm (0,074 mm). Dies ergibt sich aus den Grenzabmaßen der Bohrung H8 (EI = 0 µm, ES = +33 µm, IT8 = 33 µm) und der Welle f7 (es = -20 µm, ei = -41 µm, IT7 = 21 µm), woraus auch die Passtoleranz von 54 µm folgt.",
+  "werte": [
+    {
+      "name": "Mindestspiel H8/f7 (>18 bis 30 mm)",
+      "wert": 20,
+      "einheit": "µm"
+    },
+    {
+      "name": "Höchstspiel H8/f7 (>18 bis 30 mm)",
+      "wert": 74,
+      "einheit": "µm"
+    },
+    {
+      "name": "Spielbereich H8/f7 (>18 bis 30 mm)",
+      "bereich": [20, 74],
+      "einheit": "µm"
+    },
+    {
+      "name": "Passtoleranz H8/f7 (>18 bis 30 mm, IT8 + IT7)",
+      "wert": 54,
+      "einheit": "µm"
+    },
+    {
+      "name": "Bohrung H8 (>18 bis 30 mm): Grenzabmaße (EI bis ES)",
+      "bereich": [0, 33],
+      "einheit": "µm"
+    },
+    {
+      "name": "Welle f7 (>18 bis 30 mm): Grenzabmaße (ei bis es)",
+      "bereich": [-41, -20],
+      "einheit": "µm"
+    },
+    {
+      "name": "Bezugstemperatur für ISO-286-Maß- und Spielangaben",
+      "wert": 20,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Gusseisen",
+      "Buntmetalle"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Fräsen",
+      "Reiben",
+      "Schleifen",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Passung",
+      "Spielpassung",
+      "Bohrung",
+      "Welle"
+    ],
+    "groesse": [
+      ">18-30 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://ohmatik.com/de/nachschlagen/passung-h8-f7-30-mm",
+      "stelle": "Ohmatik – Passung 30 H8/f7: Abmaße, Grenzmaße und Spiel im Nennmaßbereich über 18 bis 30 mm",
+      "zitat": "Das Nennmaß 30 mm liegt im Nennmaßbereich über 18 bis 30 mm (obere Grenze eingeschlossen). Dort gelten die Grundtoleranzen IT8 = 33 µm für die Bohrung und IT7 = 21 µm für die Welle. Bohrung H: Das untere Abmaß ist null (EI = 0), das obere folgt aus ES = EI + IT8 = 0 + 33 = +33 µm. Grenzmaße 30,000 bis 30,033 mm. Welle f: Das Grundabmaß ist das obere Abmaß es = −20 µm. Das untere Abmaß folgt aus ei = es − IT7 = −20 − 21 = −41 µm. Grenzmaße 29,959 bis 29,980 mm. Höchstspiel = ES − ei = +33 − (−41) = +74 µm Mindestspiel = EI − es = 0 − (−20) = +20 µm Passtoleranz = IT8 + IT7 = 33 + 21 = 54 µm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://ohmatik.com/de/nachschlagen/passung-h8-f7-30-mm",
+      "stelle": "Ohmatik – Gültigkeitsbedingungen für 30 H8/f7 (Bezugstemperatur, Form und Rauheit)",
+      "zitat": "Die Werte gelten bei 20 °C. Bei Teilen aus verschiedenen Werkstoffen oder heißem Betrieb ändert sich das Spiel; Rundheit, Zylindrizität und Rauheit beeinflussen den tatsächlichen Sitz zusätzlich.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://c.wgr.de/f/buchlinks/978-3-427-16261-2/Zusatzmaterial%20-%20Passungsberechnung.pdf",
+      "stelle": "Westermann Zusatzmaterial – Passungsberechnung (vgl. DIN EN ISO 286-1), Rechenbeispiel Passung ∅ 30 H8/f7",
+      "zitat": "Passung ∅ 30 H8/f7; PSH = ?; PSM = ? GoW = N + es = 30 mm + (−0,020 mm) = 29,980 mm [...] PSH = GoB − GuW = 30,033 mm − 29,959 mm = 0,074 mm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://einspannzapfen.de/assets/toleranztabelle.pdf",
+      "stelle": "NVG Normteilvertriebsgesellschaft – Toleranztabelle Außenmaße (f7) und Innenmaße (H8), Bereich über 18 bis 30 mm",
+      "zitat": "Grenzabmaße in µm (1 µm = 0,001 mm) [...] über 18 -20 -20 -7 0 0 0 0 0 0 0 +9 +3 +15 +17 +21 +28 +35 +41 bis 30 -33 -41 -20 -4 -6 -9 -13 -33 -52 -840 -4 -3 +2 +8 +8 +15 +22 +28",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.baouch.fr/telechargements/en/iso-286-fits-chart.pdf",
+      "stelle": "Baouch – ISO 286 Fits Chart, Abschnitt 1 (H8/f7) und Abschnitt 2 (f7 für 18–30 mm)",
+      "zitat": "H8/f7 Running Lubricated plain bearings, shafts rotating in a bush",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Im System Einheitsbohrung liegt das untere Grenzabmaß EI der Bohrung H8 bei 0 µm und das obere Grenzabmaß ES bei +33 µm (IT8); die Welle f7 weist im gesamten Nennmaßbereich über 18 bis 30 mm ein oberes Grenzabmaß es = -20 µm und ein unteres Grenzabmaß ei = -41 µm (IT7 = 21 µm) auf. Damit ergeben sich Mindestspiel = EI - es = +20 µm und Höchstspiel = ES - ei = +74 µm in jeder Paarung, geeignet als geschmierter Laufsitz z. B. für Buchsen und Gleitlager (Ohmatik, Westermann, NVG, Baouch).",
+  "ausnahmen": "Die angegebenen Abmaße und Spielwerte gelten bei der Bezugstemperatur von 20 °C; bei Paarungen aus unterschiedlichen Werkstoffen oder erhöhter Betriebstemperatur verändert die Wärmedehnung das Betriebsspiel, und Form- sowie Oberflächenabweichungen (Rundheit, Zylindrizität, Rauheit) beeinflussen den tatsächlichen Sitz zusätzlich (Ohmatik).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "leitet_ab",
+      "ziel": "iso286_passungen_h7_h8_grenzabmasse"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "grundtoleranzen_it8_iso286"
+    }
+  ]
+}

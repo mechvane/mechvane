@@ -3594,21 +3594,6 @@
 "spiel",
 "schließmaß"
 ],
-"ends": [
-"enden",
-"federenden",
-"endwindungen"
-],
-"end support": [
-"federendenlagerung",
-"lagerung",
-"lagerungsbeiwert"
-],
-"end supports": [
-"federendenlagerung",
-"lagerung",
-"lagerungsbeiwert"
-],
 "support": [
 "stütze",
 "abstützung",
@@ -3621,97 +3606,19 @@
 "lagerung",
 "stützstruktur"
 ],
-"unguided": [
-"ungeführt"
-],
-"bow": [
-"ausknicken",
-"knicken",
-"durchbiegung"
-],
-"bows": [
-"ausknicken",
-"knicken",
-"durchbiegung"
-],
-"sideways": [
-"seitlich",
-"ausknicken"
-],
-"compressed": [
-"zusammengedrückt",
-"druckbelastet"
-],
 "polypropylene": [
 "pp",
 "polypropylen"
 ],
-"injection molded": [
-"spritzguss",
-"kunststoffspritzguss",
-"spritzgussteil"
-],
-"injection moulded": [
-"spritzguss",
-"kunststoffspritzguss",
-"spritzgussteil"
-],
-"molded": [
-"spritzguss",
-"spritzgussteil"
-],
-"moulded": [
-"spritzguss",
-"spritzgussteil"
-],
-"pass through": [
-"durchgangsbohrung",
-"durchgangsloch"
-],
-"normal fit": [
-"mittel",
-"h13",
-"durchgangsbohrung"
-],
 "fit": [
 "passung",
 "spiel"
-],
-"metric": [
-"metrisch",
-"metrische"
-],
-"metric thread": [
-"metrisch",
-"regelgewinde",
-"iso 965"
-],
-"dimensions": [
-"abmessungen",
-"maße"
-],
-"uniform wall thickness": [
-"gleichmäßige",
-"wanddicke",
-"wandstärke"
 ],
 "thickness": [
 "dicke",
 "wanddicke",
 "wandstärke",
 "blechdicke"
-],
-"inner": [
-"innen",
-"innenradius"
-],
-"outer": [
-"außen",
-"außenradius"
-],
-"box": [
-"gehäuse",
-"kasten"
 ],
 "strain": [
 "dehnung",
@@ -3733,9 +3640,90 @@
 "losdrehen",
 "losdrehsicherung"
 ],
-"external": [
-"außengewinde",
-"außen"
+"angular contact ball bearing": [
+"schrägkugellager"
+],
+"tapered roller bearing": [
+"kegelrollenlager"
+],
+"spherical roller bearing": [
+"pendelrollenlager"
+],
+"needle bearing": [
+"nadellager"
+],
+"needle roller bearing": [
+"nadellager"
+],
+"radial bearing": [
+"radiallager"
+],
+"thrust bearing": [
+"axiallager"
+],
+"axial bearing": [
+"axiallager"
+],
+"inner ring": [
+"innenring"
+],
+"rubber spring": [
+"gummifeder",
+"elastomerfeder"
+],
+"elastomer spring": [
+"elastomerfeder",
+"gummifeder"
+],
+"torsion bar": [
+"drehstabfeder"
+],
+"pressure vessel": [
+"druckbehälter"
+],
+"hollow section": [
+"hohlprofil"
+],
+"weldment": [
+"schweißkonstruktion"
+],
+"welded": [
+"schweißkonstruktion",
+"schweißnaht",
+"geschweißt"
+],
+"spherical plain bearing": [
+"gelenklager"
+],
+"press fit": [
+"presssitz",
+"übermaßpassung"
+],
+"laser cutting": [
+"laserschneiden"
+],
+"counterboring": [
+"flachsenken"
+],
+"countersinking": [
+"kegelsenken"
+],
+"plate": [
+"platte",
+"blech"
+],
+"pipe": [
+"rohrleitung",
+"rohr"
+],
+"polyamide": [
+"polyamid",
+"pa6",
+"pa12"
+],
+"polycarbonate": [
+"polycarbonat",
+"pc"
 ]
 },
 "de": {
@@ -5062,21 +5050,6 @@
 "biegelinie",
 "abkanten",
 "biegevorgang"
-],
-"toleranzangabe": [
-"allgemeintoleranz",
-"toleranzklasse",
-"iso 2768"
-],
-"verstärkungsrippe": [
-"versteifungsrippe",
-"rippe",
-"rippendicke"
-],
-"kunststoffgehäuse": [
-"kunststoff",
-"spritzguss",
-"thermoplaste"
 ]
 }
 }

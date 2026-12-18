@@ -88,7 +88,39 @@ Am Ende steht `Ready. Next: connect your agent (mechvane mcp) and the SolidCraft
 
 *(Im geklonten Repo liegt die Referenz `tests/reference/flansch.build.json`, und `python3 tests/reference/check.py flansch` prüft zudem Volumen und Bounding-Box; nutzt `SOLIDCRAFT_CLI` oder `PATH`.)*
 
-## 7. Häufige Fehler
+## 7. Plugin `mechvane-checks` (optional, ohne Rust-Toolchain)
+Das Plugin bringt die zehn Mechvane-Konstruktionsprüfungen inklusive klickbarem Befund-Panel direkt in den Ribbon-Reiter **Inspect** von SolidCraft (Gruppen **Holes**, **Walls**, **Make** sowie `all-rules`; benötigt SolidCraft ≥ **0.66.0**, Mechvane pinnt **0.67.0**). Die fertige Paketdatei hängt (bei 0.1.3 ohne `.sha256`, von Hand angehängt; ab der nächsten Version automatisch) an jedem [GitHub-Release](https://github.com/mechvane/mechvane/releases) (`mechvane-checks-<version>.zip` mit `.sha256`-Datei) – eine Rust-Toolchain ist dafür nicht nötig.
+
+1. **`mechvane-checks-<version>.zip` herunterladen** (passend zur installierten Mechvane-Version) und die SHA256-Prüfsumme gegen die Release-Notes bzw. `mechvane-checks-<version>.zip.sha256` prüfen.
+2. **Vorab prüfen (`dry_run`):** `plugin.install` prüft das Archiv, gibt `approval`- und `archive`-Hash aus und installiert noch nichts (niemals aus einer MCP-Sitzung aufrufen, sondern über `solidcraft-cli` oder in der SolidCraft-App unter **Preferences › Plugins**; `solidcraft-cli` liegt im SolidCraft-Ordner bzw. im Cache von `mechvane setup`):
+
+```sh
+# Linux (im Ordner mit der heruntergeladenen ZIP-Datei; JSON löst ~ nicht auf)
+solidcraft-cli exec plugin.install "{\"path\":\"$(pwd)/mechvane-checks-<version>.zip\",\"dry_run\":true}"
+```
+
+```powershell
+# Windows (PowerShell, im Ordner mit der heruntergeladenen ZIP-Datei)
+$zip = (Resolve-Path .\mechvane-checks-<version>.zip).Path.Replace('\', '\\')
+solidcraft-cli exec plugin.install "{`"path`":`"$zip`",`"dry_run`":true}"
+```
+
+   Vergleiche `archive` aus der Ausgabe mit der SHA256-Prüfsumme des Releases. (PowerShell 5.1 braucht vor inneren Anführungszeichen `\"` statt `` `" ``.)
+3. **Installieren:** Denselben Befehl mit `approval` und `archive` aus Schritt 2 erneut ausführen (bei einem Update eines bereits installierten Plugins zusätzlich `"replace":true` setzen):
+
+```sh
+# Linux
+solidcraft-cli exec plugin.install "{\"path\":\"$(pwd)/mechvane-checks-<version>.zip\",\"approval\":\"<approval>\",\"archive\":\"<archive>\"}"
+```
+
+```powershell
+# Windows (PowerShell)
+solidcraft-cli exec plugin.install "{`"path`":`"$zip`",`"approval`":`"<approval>`",`"archive`":`"<archive>`"}"
+```
+
+   Danach listet `solidcraft-cli exec plugin.list` die `mechvane-checks`-Einträge auf, und SolidCraft zeigt sie im Reiter **Inspect**.
+
+## 8. Häufige Fehler
 - **`invalid choice: 'check'` oder `connect_window` fehlt:** Mechvane ist zu alt (0.1.0a25 und älter kennen beides nicht). `pip install --upgrade mechvane` in der venv, danach `mechvane --help` zeigt `check`.
 - **`no running SolidCraft window found`:** In SolidCraft **Let AI agents connect** einschalten oder App mit `--control PORT` starten.
 - **`stale files from an app that was force-quit`:** Verwaiste `.token`/`.pid`-Dateien im Steuerordner → App neu starten oder alte Dateien dort löschen.

@@ -1,0 +1,120 @@
+{
+  "id": "iso286_h7_p6_18_bis_30_uebermass",
+  "aussage": "Bei der ISO-Passung H7/p6 nach DIN EN ISO 286 im Nennmaßbereich über 18 bis 30 mm (System Einheitsbohrung) beträgt das Mindestübermaß +1 µm (+0,001 mm) und das Höchstübermaß +35 µm (+0,035 mm). Dies folgt aus den Grenzabmaßen der Bohrung H7 (EI = 0 µm, ES = +21 µm, IT7 = 21 µm) und der Welle p6 (ei = +22 µm, es = +35 µm, IT6 = 13 µm), woraus sich die Passtoleranz Tp = 34 µm ergibt. Da das untere Grenzabmaß der Welle (+22 µm) im Bereich über 18 bis 30 mm größer ist als das obere Grenzabmaß der Bohrung (+21 µm), handelt es sich in diesem Nennmaßbereich nicht um eine Übergangspassung, sondern um eine reine Übermaßpassung (leichter Presssitz, z. B. für Lagerbuchsen, Zahnkränze und Passstifte).",
+  "werte": [
+    {
+      "name": "Mindestübermaß H7/p6 (>18 bis 30 mm)",
+      "wert": 1,
+      "einheit": "µm"
+    },
+    {
+      "name": "Höchstübermaß H7/p6 (>18 bis 30 mm)",
+      "wert": 35,
+      "einheit": "µm"
+    },
+    {
+      "name": "Übermaßbereich H7/p6 (>18 bis 30 mm)",
+      "bereich": [1, 35],
+      "einheit": "µm"
+    },
+    {
+      "name": "Passtoleranz H7/p6 (>18 bis 30 mm, IT7 + IT6)",
+      "wert": 34,
+      "einheit": "µm"
+    },
+    {
+      "name": "Bohrung H7 (>18 bis 30 mm): Grenzabmaße (EI bis ES)",
+      "bereich": [0, 21],
+      "einheit": "µm"
+    },
+    {
+      "name": "Welle p6 (>18 bis 30 mm): Grenzabmaße (ei bis es)",
+      "bereich": [22, 35],
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Gusseisen",
+      "Buntmetalle"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Reiben",
+      "Schleifen",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Passung",
+      "Übermaßpassung",
+      "Presssitz",
+      "Bohrung",
+      "Welle"
+    ],
+    "groesse": [
+      ">18-30 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://de.abrams-industries.com/stahl/passungstabellen/",
+      "stelle": "ABRAMS Industries – Passungstabellen nach DIN EN ISO 286, Berechnungsbeispiel am Nennmaß ø 30 mm (>18 bis 30 mm), Beispiel B: Presspassung ø 30 H7 / p6",
+      "zitat": "Berechnung der Grenzmaße, des Spiels und des Übermaßes für den Nennmaßbereich >18 bis 30 mm im System der Einheitsbohrung (Bohrung ø 30 H7: Grundtoleranz IT7 = 21 µm, EI = 0, ES = +21 µm; Mindestmaß Gub = 30,000 mm, Höchstmaß Gob = 30,021 mm).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://de.abrams-industries.com/stahl/passungstabellen/",
+      "stelle": "ABRAMS Industries – Berechnungsbeispiel Presspassung ø 30 H7 / p6 und Passtoleranz",
+      "zitat": "Ergebnis: Reine Übermaßpassung mit min. 1 µm bis max. 35 µm Überdeckung.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://de.abrams-industries.com/stahl/passungstabellen/",
+      "stelle": "ABRAMS Industries – Berechnungsgrundsatz Passtoleranz Tp und Definition Presspassung",
+      "zitat": "Die Passtoleranz (Tp) entspricht immer der Summe der Einzeltoleranzen von Bohrung und Welle: Tp = TB + TW = 21 µm + 13 µm = 34 µm.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://metallhandbuch.de/tabellenbuch/passungen-abmasse/",
+      "stelle": "Metallhandbuch – Passungstabelle (Abmaße für Bohrungen H7, Wellen p6 im Bereich > 18 … 30 mm und Bewährte Passungen)",
+      "zitat": "H7/k6 Übergang mit Holzhammer fügbar: Zahnräder, Kupplungen, Lagerinnenringe H7/n6 Übergang fester Sitz, meist mit Presse: Buchsen, Kupplungsnaben H7/p6 Übermaß leichter Presssitz: Lagerbuchsen, Zahnkränze",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.baouch.fr/telechargements/en/iso-286-fits-chart.pdf",
+      "stelle": "Baouch – ISO 286 fits chart, Abschnitt 1 (H7/p6) und Abschnitt 2 (18–30 mm)",
+      "zitat": "H7/p6 Interference Press fit: friction bushes, dowel pins in steel",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.baouch.fr/telechargements/en/iso-286-fits-chart.pdf",
+      "stelle": "Baouch – ISO 286 fits chart, Hinweis zu Wälzlagersitzen",
+      "zitat": "For rolling bearings, don't pick from this table: the shaft and housing tolerance depends on the load (rotating or stationary) and its magnitude.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://c.wgr.de/f/buchlinks/978-3-427-16261-2/Zusatzmaterial%20-%20Passungsberechnung.pdf",
+      "stelle": "Westermann Zusatzmaterial – Passungsberechnung (vgl. DIN EN ISO 286-1), S. 1–2",
+      "zitat": "Wenn beide Ergebnisse negativ sind → Übermaßpassung",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Im System Einheitsbohrung liegt die Bohrung H7 im Bereich >18 bis 30 mm zwischen EI = 0 µm und ES = +21 µm (IT7 = 21 µm), während die Welle p6 zwischen ei = +22 µm und es = +35 µm (IT6 = 13 µm) liegt. Daraus folgen das Mindestübermaß Umin = ei - ES = 22 - 21 = +1 µm und das Höchstübermaß Umax = es - EI = 35 - 0 = +35 µm bzw. in der Differenzschreibweise Bohrung minus Welle beiderseits negative Werte (-1 µm und -35 µm), also eine reine Übermaßpassung (ABRAMS, Metallhandbuch, Baouch, Westermann).",
+  "ausnahmen": "Entgegen der umgangssprachlichen Zuordnung zu Übergangspassungen ergibt H7/p6 im Nennmaßbereich >18 bis 30 mm in jeder Paarung eine reine Übermaßpassung (leichter Presssitz für Lagerbuchsen, Zahnkränze oder Passstifte), da das Mindestmaß der Welle (ei = +22 µm) über dem Höchstmaß der Bohrung (ES = +21 µm) liegt; echte Übergangspassungen in diesem Bereich sind z. B. H7/j6, H7/k6 oder H7/n6 (ABRAMS, Metallhandbuch, Baouch). Für Wälzlagersitze gelten vorrangig die last- und drehzahlabhängigen Empfehlungen der Lagerhersteller statt allgemeiner ISO-286-Auswahltabellen (Baouch).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "leitet_ab",
+      "ziel": "iso286_passungen_h7_h8_grenzabmasse"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    }
+  ]
+}

@@ -83,12 +83,14 @@ def expected(part, profile, rule="hole_edge_distance"):
     return sorted((f for f in d["findings"] if f["rule"] == rule), key=key)
 
 
-def run_plugin(session, folder, profile, entry="all-rules", build_direction=None):
+def run_plugin(session, folder, profile, entry="all-rules", build_direction=None, material=None):
     """The plugin's result for one profile: {rule: {"status", "findings"}}, findings sorted, plus the run time in ms."""
     insp = session.cmd("plugin.inspect", {"path": folder})
     params = {"profile": profile}
     if build_direction is not None:
         params["build_direction"] = build_direction
+    if material is not None:
+        params["material"] = material
     t0 = time.perf_counter()
     out = session.cmd("plugin.run", {"path": folder, "approval": insp["approval"], "entry": entry,
                                      "params": params})
@@ -129,9 +131,9 @@ def same_as_check(ref, got):
     return True
 
 
-def python_rules(session, profile, build_direction=None):
+def python_rules(session, profile, build_direction=None, material=None):
     """design_rules.check in the same session, as {rule: {"status", "findings"}} with the same shape as the plugin's."""
-    res = design_rules.check(session, profile, build_direction=build_direction, verbose=True)["rules"]
+    res = design_rules.check(session, profile, build_direction=build_direction, material=material, verbose=True)["rules"]
     out = {}
     for rule in RULES:
         r = res[rule]
@@ -144,6 +146,53 @@ def python_rules(session, profile, build_direction=None):
             items.append(item)
         out[rule] = {"status": r["status"], "findings": sorted(items, key=key)}
     return out
+
+
+def material_runs(s, folder, profile, label):
+    """thread_depth under a material (#372): the argument, the material saved in the part file (`document.metadata` as
+    save_rules writes it), the one assigned to the bodies; each against design_rules.check, and the factor must really change
+    the result (the message names the material). The metadata (emptied) and the body material (Default) are put back afterwards. The saved
+    material is compared on the plugin side only: Python gets it as an argument, a bare session has no saved rules."""
+    msgs = []
+
+    def compare(case, plugin_material, check_material, want_in):
+        got, _ = run_plugin(s, str(folder), profile, "thread-depth", material=plugin_material)
+        ref = python_rules(s, profile, material=check_material)
+        live = [{k: v for k, v in c.items() if k != "face"} for c in ref["thread_depth"]["findings"]]
+        if got["thread_depth"]["status"] != ref["thread_depth"]["status"] or not same_as_check(live, got["thread_depth"]["findings"]):
+            msgs.append(f"{label} {case}: thread_depth differs from design_rules.check")
+        if want_in and not any(want_in in f["message"] for f in got["thread_depth"]["findings"]):
+            msgs.append(f"{label} {case}: no finding names `{want_in.strip()}`")
+        return got
+
+    base = compare("no material", None, None, "")
+    for m in ("alu", "brass", "steel", "ALU wrought"):
+        got = compare(f"argument {m}", m, m, " in " + m.lower().replace(" ", "_"))
+    if got["thread_depth"] == base["thread_depth"]:
+        msgs.append(f"{label}: the material changed nothing")
+    bad = None
+    try:
+        run_plugin(s, str(folder), profile, "thread-depth", material="pla")
+    except Exception as e:  # noqa: BLE001
+        bad = str(e)
+    if not bad or "heat-set" not in bad:
+        msgs.append(f"{label}: an unsupported material is not refused with the hint ({bad})")
+    # saved in the part file: the same key as `design_rules.save_rules` (dev.mechvane, rules.material)
+    s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {"rules": {"material": "alu"}}})
+    compare("saved alu", None, "alu", " in alu")
+    # the argument wins over the saved material
+    compare("argument over saved", "brass", "brass", " in brass")
+    s.cmd("document.metadata.set", {"key": "io.github.nilsgollub.inventa", "value": {"rules": {"material": "brass"}}})
+    s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {}})
+    compare("saved under the legacy key", None, "brass", " in brass")
+    s.cmd("document.metadata.set", {"key": "io.github.nilsgollub.inventa", "value": {}})
+    # assigned to the bodies: Python reads it from the session, the plugin from inspect.measure
+    names = [b["name"] for b in s.cmd("inspect.measure", {}).get("bodies", [])]
+    s.cmd("material.assign", {"bodies": names, "material": "Steel"})
+    compare("body Steel", None, None, " in steel")
+    s.cmd("material.assign", {"bodies": names, "material": "Default"})
+    compare("body Default again", None, None, "")
+    return msgs
 
 
 def main(parts):
@@ -191,6 +240,8 @@ def main(parts):
                         one = run_plugin(s, str(folder), profile, single, build_direction=direction)[0][rule]
                         if one != g_:
                             msgs.append(f"entry {single} differs from all-rules")
+                    if part == "gewinde" and direction is None:
+                        msgs += material_runs(s, folder, profile, f"{part} {profile}")
                     n = "/".join(str(len(got[r]["findings"])) for r in RULES)
                     run_label = f"{profile} {direction}" if direction else profile
                     print(f"{part:12} {run_label:12} {'ok ' if not msgs else 'DIFF'} findings {n}  {ms:.0f} ms")

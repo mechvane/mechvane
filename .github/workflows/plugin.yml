@@ -1,12 +1,16 @@
-# Builds the checks plugin (U2, #220) for wasm32, checks the package with the SolidCraft target version
-# and runs the equality gate against the reference baselines and design_rules.check. Runs in the public repo only.
+# Builds the checks plugin (U2, #220) for wasm32, checks the package with the SolidCraft target version,
+# runs the equality gate against the reference baselines and design_rules.check, uploads the Linux ZIP
+# as a workflow artifact and attaches it to the GitHub release on v* tags. Runs in the public repo only.
 name: Plugin
 
 "on":
   push:
     branches: [main]
+    tags: ["v*"]
     paths: ["plugins/**", "mechvane/design_rules.py", "mechvane/geometry.py", "mechvane/data/design_profiles.json", "katalog/eintraege/**",
             "tests/reference/**"]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -18,7 +22,7 @@ env:
 jobs:
   checks:
     name: checks (${{ matrix.os }})
-    if: github.repository == 'mechvane/mechvane'
+    if: github.repository == 'mechvane/mechvane' && (github.event_name != 'release' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -63,8 +67,107 @@ jobs:
       - name: Install Mechvane
         run: pip install -e .
 
-      - name: Package check
-        run: '"$SOLIDCRAFT_CLI" plugin check plugins/checks/mechvane-checks'
+      - name: Package check (zip, inspect, install dry-run)
+        run: python plugins/checks/package_check.py
 
       - name: Equality gate
         run: python plugins/checks/gate.py
+
+      - name: Upload plugin artifact
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mechvane-checks
+          path: plugins/checks/mechvane-checks.zip
+          if-no-files-found: error
+
+  release:
+    name: Attach plugin to release
+    needs: checks
+    if: github.repository == 'mechvane/mechvane' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: plugin-release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Verify tag matches pyproject.toml version
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME, pyproject $version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Download plugin artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mechvane-checks
+          path: dist
+
+      - name: Prepare versioned zip and SHA256
+        run: |
+          zip_name="mechvane-checks-${VERSION}.zip"
+          mv dist/mechvane-checks.zip "dist/${zip_name}"
+          (cd dist && sha256sum "${zip_name}" > "${zip_name}.sha256")
+          sha256=$(awk '{print $1}' "dist/${zip_name}.sha256")
+          echo "ZIP_NAME=${zip_name}" >> "$GITHUB_ENV"
+          echo "ZIP_SHA256=${sha256}" >> "$GITHUB_ENV"
+          cat "dist/${zip_name}.sha256"
+
+      - name: Attach plugin zip and SHA256 to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, sys
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tag = os.environ["GITHUB_REF_NAME"]
+          event = os.environ["GITHUB_EVENT_NAME"]
+          zip_name = os.environ["ZIP_NAME"]
+          sha_name = f"{zip_name}.sha256"
+          zip_sha = os.environ["ZIP_SHA256"]
+
+          view = subprocess.run(
+              ["gh", "release", "view", tag, "--repo", repo, "--json", "body,assets"],
+              capture_output=True, text=True,
+          )
+          if view.returncode != 0:
+              err = view.stderr.strip()
+              if "release not found" in err.lower():
+                  print(f"::notice::Release {tag} does not exist yet; release:published will attach {zip_name} once created.")
+                  sys.exit(0)
+              sys.exit(f"gh release view {tag} failed: {err}")
+
+          rel = json.loads(view.stdout)
+          assets = {a["name"] for a in rel.get("assets", [])}
+          if event != "workflow_dispatch" and zip_name in assets and sha_name in assets:
+              print(f"{zip_name} and {sha_name} are already attached to {tag}; skipping.")
+              sys.exit(0)
+
+          subprocess.run(
+              ["gh", "release", "upload", tag, "--repo", repo, f"dist/{zip_name}", f"dist/{sha_name}", "--clobber"],
+              check=True,
+          )
+
+          sha_line = f"Plugin ZIP (`{zip_name}`) SHA256: `{zip_sha}`"
+          body = (rel.get("body") or "").replace("\r\n", "\n").rstrip()
+          pattern = re.compile(rf"^Plugin ZIP \(`{re.escape(zip_name)}`\) SHA256: `[^`]+`$", re.MULTILINE)
+          if pattern.search(body):
+              new_body = pattern.sub(sha_line, body) + "\n"
+          elif zip_sha in body:
+              new_body = None
+          elif body:
+              new_body = f"{body}\n\n{sha_line}\n"
+          else:
+              new_body = f"{sha_line}\n"
+
+          if new_body is not None and new_body.rstrip() != body:
+              subprocess.run(["gh", "release", "edit", tag, "--repo", repo, "--notes", new_body], check=True)
+          PY

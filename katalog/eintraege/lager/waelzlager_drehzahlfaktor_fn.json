@@ -1,0 +1,157 @@
+{
+  "id": "waelzlager_drehzahlfaktor_fn",
+  "aussage": "Der dimensionslose Drehzahlfaktor fn ist eine Hilfsgröße in der klassischen Wälzlager-Lebensdauerberechnung (Umformung der Stundengleichung L10h = (10⁶ / (60 · n)) · (C / P)^p auf die Bezugsbasis 500 h Prüfdauer bei 10⁶ Umdrehungen und einer Bezugsdrehzahl von 100/3 min⁻¹ ≈ 33,33 min⁻¹). Er wird aus fn = (100 / (3 · n))^(1/p) bestimmt und verknüpft das Belastungsverhältnis C/P mit dem Lebensdauerfaktor (der dynamischen Kennzahl) fL = (L10h / 500)^(1/p) über fL = (C / P) · fn bzw. für die erforderliche dynamische Tragzahl C_erf = P · (fL / fn). Der Drehzahlfaktor fn hängt damit unmittelbar von zwei Größen ab: (1) der Betriebsdrehzahl n (in min⁻¹) und (2) der Lagerbauart über den Lebensdauerexponenten p nach DIN ISO 281 (p = 3 für Kugellager, also fn = (100 / (3 · n))^(1/3), und p = 10/3 für Rollenlager, also fn = (100 / (3 · n))^(3/10)). Bei der Bezugsdrehzahl n = 100/3 min⁻¹ gilt fn = 1; mit steigender Drehzahl sinkt fn (z. B. im UKF-Rechenbeispiel für ein Kugellager bei n = 1000 min⁻¹: fn = 0,322, C = 34600 N, P = 3960 N ergibt fL = 2,81 und Lh = 11000 h).",
+  "werte": [
+    {
+      "name": "Drehzahlfaktor fn (allgemein)",
+      "wert": "(100 / (3 · n))^(1/p)",
+      "einheit": ""
+    },
+    {
+      "name": "Drehzahlfaktor fn für Kugellager (p = 3)",
+      "wert": "(100 / (3 · n))^(1/3)",
+      "einheit": ""
+    },
+    {
+      "name": "Drehzahlfaktor fn für Rollenlager (p = 10/3)",
+      "wert": "(100 / (3 · n))^(3/10)",
+      "einheit": ""
+    },
+    {
+      "name": "Dynamische Kennzahl / Lebensdauerfaktor fL aus fn",
+      "wert": "(C / P) · fn",
+      "einheit": ""
+    },
+    {
+      "name": "Erforderliche dynamische Tragzahl Cerf aus fL und fn",
+      "wert": "P · (fL / fn)",
+      "einheit": "kN / N"
+    },
+    {
+      "name": "Lebensdauerexponent p für Kugellager (DIN ISO 281)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerexponent p für Rollenlager (DIN ISO 281)",
+      "wert": "10/3",
+      "einheit": ""
+    },
+    {
+      "name": "Bezugsdrehzahl für fn = 1 (HS Anhalt)",
+      "wert": "100/3",
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Bezugs-Prüfdauer für fL = 1 (HS Anhalt / UKF)",
+      "wert": 500,
+      "einheit": "h"
+    },
+    {
+      "name": "Rechenbeispiel UKF (Kugellager, n = 1000 min^-1): Drehzahlfaktor fn",
+      "wert": 0.322,
+      "einheit": ""
+    },
+    {
+      "name": "Rechenbeispiel UKF (C = 34600 N, P = 3960 N): Lebensdauerfaktor fL",
+      "wert": 2.81,
+      "einheit": ""
+    },
+    {
+      "name": "Rechenbeispiel UKF: nominelle Lebensdauer Lh",
+      "wert": 11000,
+      "einheit": "h"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Kugellager",
+      "Rollenlager",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 27–28 (Nominelle Lebensdauer, Dynamischer Kennzahl fL und Drehzahlfaktor fn)",
+      "zitat": "Lagervorauswahl anhand von Erfahrungswerten für bereits ausgeführte Lagerungen (Bezugsdrehzahl 100/3 min−1 , Prüfdauer 500 h, 106 Umdrehungen)",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 27",
+      "zitat": "Die nominelle Lebensdauer (Ausfallwahrscheinlichkeit 10%, in 106 Umdrehungen) eines Wälzlagers bei konstanter Drehzahl und Belastung ist nach DIN ISO 281 gegeben durch",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 3 (Statische Beanspruchung)",
+      "zitat": "mit einer Drehzahl 𝑛𝑛 < 10 min−1 läuft oder [...] große Stoßbelastungen aufnehmen muss [...] gilt als statisch beansprucht.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/rechner/waelzlagerberechnung/",
+      "stelle": "DI Johannes Strommer – Rechner für Kugellager & Rollenlager (Wälzlager), Abschnitte „Einleitung“ und „Lebensdauer-Exponent p“",
+      "zitat": "Zusätzlich wird ein sogenannter Drehzahlfaktor ermittelt, der von der Drehzahl und der Lagerart abhängig ist.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/rechner/waelzlagerberechnung/",
+      "stelle": "DI Johannes Strommer – Rechner für Kugellager & Rollenlager (Wälzlager), Abschnitt „Lebensdauer-Exponent p“ und „Formel“",
+      "zitat": "Für den Lebensdauer-Exponenten p gelten folgende Werte: p = 3 für Kugellager p = 10/3 für Rollenlager",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/rechner/waelzlagerberechnung/",
+      "stelle": "DI Johannes Strommer – Rechner für Kugellager & Rollenlager (Wälzlager), Abschnitt „Hintergrundwissen und Formel“",
+      "zitat": "Oftmals werden die beiden Faktoren a1 und aISO gleich 1 gesetzt.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.ukf.de/files/content/downloads/Lagerkatalog_2014_engl.pdf",
+      "stelle": "UKF Spindellager-Katalog – Calculation Principles (Nominal bearing life Lh, S. 60) und Design Examples (S. 34)",
+      "zitat": "With the calculated value for fL, the nominal bearing life Lh in hours can be determined from the table below. This is in accordance with the International Standard (DIN ISO 281) for a bearing failure rate probability of 10 %.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.ukf.de/files/content/downloads/Lagerkatalog_2014_engl.pdf",
+      "stelle": "UKF Spindellager-Katalog – Calculation Principles (S. 60, Gleichung Lh = 500 h · fL^3)",
+      "zitat": "Intermediate values can be found with the following equation: Lh = 500 h · fL3",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.ukf.de/files/content/downloads/Lagerkatalog_2014_engl.pdf",
+      "stelle": "UKF Spindellager-Katalog – Design Examples (S. 34, n = 1000 RPM, fn = 0,322, fL = 2,81, Lh = 11000 h)",
+      "zitat": "axial forces F a = 1000 N, speed is n = 1000 RPM [...] Speed Factor fn = 0,322",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "begruendung": "Durch die Aufteilung der Stundengleichung L10h = (10⁶ / (60 · n)) · (C / P)^p in einen reinen Drehzahlanteil fn = (100 / (3 · n))^(1/p) und die dynamische Kennzahl fL = (C / P) · fn lässt sich die Lagervorauswahl direkt anhand tabellierter Erfahrungswerte für fL (und der Bezugsdauer 500 h bei 100/3 min⁻¹) vornehmen, ohne in jedem Entwurfsschritt die Potenzrechnung ausführen zu müssen (HS Anhalt, UKF).",
+  "ausnahmen": "(1) Statische Beanspruchung bzw. sehr niedrige Drehzahlen: Bei Stillstand, langsamen Schwenk- oder Einstellbewegungen sowie bei Drehzahlen n < 10 min⁻¹ oder großen Stoßbelastungen gilt das Lager als statisch beansprucht (HS Anhalt, Folie 3) und ist nicht über die dynamische Lebensdauer mit fn, sondern über die statische Tragzahl C0 zu bemessen. (2) Erweiterte/modifizierte Lebensdauer und reale Betriebsbedingungen: Die über fn und fL ermittelte nominelle Lebensdauer L10h gilt für eine Ausfallwahrscheinlichkeit von 10 % bei einwandfreier Schmierung, Sauberkeit und Montage (UKF); für abweichende Zuverlässigkeiten (a1 ≠ 1) sowie Schmierstoff- und Verunreinigungseinflüsse (aISO ≠ 1) dient die erweiterte Lebensdauergleichung nach DIN ISO 281 (HS Anhalt, Johannes Strommer).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_dynamische_tragzahl_c"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_statische_tragzahl_c0"
+    }
+  ]
+}

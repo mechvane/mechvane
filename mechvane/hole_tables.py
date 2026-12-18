@@ -10,8 +10,10 @@ Contains standardized engineering tables and selection logic for:
 - Thread runout according to DIN 76-1 and 118 deg drill point depths
 """
 
+import json
 import math
 import re
+from pathlib import Path
 from . import standard_parts
 
 # ISO 273:1979 / DIN EN ISO 273:1991: Clearance holes for metric bolts and screws.
@@ -190,87 +192,13 @@ def preferred_screw_length(size: str, req_length: float, norm: str = "ISO 4762")
 
 # Minimum thread engagement depths by material group, factor times nominal diameter d, for property
 # class 8.8 and coarse thread. Checked 2026-10-20 against the Bossard table where it has a row.
-MATERIAL_ENGAGEMENT_DEPTHS = {
-    "steel": {
-        "factor": 1.0,
-        "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): S235, Rm > 360",
-        "verified": True,
-    },
-    "cast_iron": {
-        "factor": 1.0,
-        "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): GJL 250, Rm > 220",
-        "verified": True,
-    },
-    "alu": {
-        "factor": 2.0,
-        "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): AlMg3 F18 (softest aluminium row), used when the alloy is unknown",
-        "verified": True,
-    },
-    "alu_cast": {
-        "factor": 2.0,
-        "source": "no online source checked for aluminium casting alloys; 2.0 d as for soft aluminium",
-        "verified": False,
-        "note": "UNVERIFIED",
-    },
-    "alu_wrought": {
-        "factor": 1.4,
-        "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): AlMgSi1 F32 / AlMg4,5Mn F28, Rm > 330",
-        "verified": True,
-    },
-    "brass": {
-        "factor": 1.2,
-        "source": "Roloff-Matek Maschinenelemente (Kupferlegierungen / Messing CuZn39Pb3)",
-        "verified": False,
-        "note": "UNVERIFIED: Richtwert Literatur, abhängig von Legierung und Härte",
-    },
-    "plastic": {
-        "factor": 2.5,
-        "source": "VDI 2230 Richtwert für Thermoplaste (Direktverschraubung)",
-        "verified": False,
-        "note": "UNVERIFIED: Im 3D-Druck unzuverlässig; stattdessen use_insert=True (Ruthex) verwenden",
-    },
-}
-
-_MATERIAL_ALIASES = {
-    "steel": "steel",
-    "stahl": "steel",
-    "st": "steel",
-    "cast_iron": "cast_iron",
-    "castiron": "cast_iron",
-    "grauguss": "cast_iron",
-    "guss": "cast_iron",
-    "gg": "cast_iron",
-    "alu": "alu",
-    "aluminum": "alu",
-    "aluminium": "alu",
-    "alu_cast": "alu_cast",
-    "aluguss": "alu_cast",
-    "alu_guss": "alu_cast",
-    "alu_wrought": "alu_wrought",
-    "aluknet": "alu_wrought",
-    "alu_knet": "alu_wrought",
-    "brass": "brass",
-    "messing": "brass",
-    "plastic": "plastic",
-    "kunststoff": "plastic",
-    # Materials of the catalog library (tools/katalog_to_solidcraft.py) by their SolidCraft name.
-    # Aluminium only counts as alu_wrought where Rm reaches the Bossard row (Rm > 330 MPa): 7075 T6;
-    # 6060/6082 T6 and 5083 H111 stay below it and take the soft-aluminium value. Stainless steels have
-    # no checked row and are left out.
-    "s235jr": "steel",
-    "s355j2": "steel",
-    "c45_+qt": "steel",
-    "42crmo4_+qt": "steel",
-    "en_gjl_250": "cast_iron",
-    "en_aw_6060_t6": "alu",
-    "en_aw_6082_t6": "alu",
-    "en_aw_5083_h111": "alu",
-    "en_aw_7075_t6": "alu_wrought",
-    "cuzn39pb3_(cw614n)": "brass",
-    "11smnpb30": "steel",
-    "en_ac_42100_t6": "alu_cast",
-    "en_aw_2007": "alu_wrought",   # Rm 370 MPa and more, above the Bossard row's 330
-}
+# The table, the material aliases (SolidCraft material names of the catalog library included) and the ISO metric
+# thread table live in data/thread_engagement.json, shared with the Rust plugin (plugins/checks), which embeds it (#372).
+with open(Path(__file__).with_name("data") / "thread_engagement.json", encoding="utf-8") as _f:
+    _THREAD_DATA = json.load(_f)
+MATERIAL_ENGAGEMENT_DEPTHS = _THREAD_DATA["engagement_depths"]
+_MATERIAL_ALIASES = _THREAD_DATA["aliases"]
+ISO_METRIC_THREADS = [tuple(t) for t in _THREAD_DATA["iso_metric_threads"]]
 
 
 def normalize_material(material: str | None) -> str:
@@ -345,6 +273,7 @@ __all__ = [
     "ISO_273",
     "DIN_336",
     "DIN_974_1",
+    "ISO_METRIC_THREADS",
     "MATERIAL_ENGAGEMENT_DEPTHS",
     "normalize_size",
     "normalize_fit",

@@ -1,0 +1,168 @@
+{
+  "id": "waelzlager_innenring_umfangslast_passung_uebermass",
+  "aussage": "Läuft ein Wälzlagerinnenring unter Umfangslast um (die Last dreht relativ zum Ring, z. B. rotierende Welle unter fester Kraftrichtung, oder bei unbestimmter Lastrichtung), ist ein fester Sitz (Übermaßpassung bzw. enge Übergangspassung mit sicherem Übermaß) nach ISO 286 zwingend erforderlich, weil ein loser Sitz zum Abwälzen/Wandern des Rings auf dem Wellensitz und damit zu Passungsrost und Verschleiß führt. Für Vollstahlwellen mit Lagern der Toleranzklasse Normal (oder P6) empfiehlt SKF bei Umfangslast am Innenring für Radialkugellager unter leichter Last (P <= 0,05 C) js5 (d <= 17 mm), j6 (17 < d <= 100 mm) bzw. k6 (100 < d <= 140 mm) und unter normaler bis hoher Last (0,05 C < P <= 0,1 C) js5 (d <= 10 mm), j5 (10 < d <= 17 mm), k5 (17 < d <= 100 mm), m5 (100 < d <= 140 mm), m6 (140 < d <= 200 mm), n6 (200 < d <= 500 mm) bzw. p7 (> 500 mm); für Radialrollenlager gelten engere Klassen, unter normaler bis hoher Last (0,05 C < P <= 0,1 C) k6 (d <= 30 mm), m5 (30 < d <= 50 mm), n5 (50 < d <= 65 mm), n6 (65 < d <= 100 mm), p6 (100 < d <= 280 mm), r6 (280 < d <= 500 mm) bzw. r7 (> 500 mm). Da die Lagerbohrung nach ISO 492 ein Minustoleranzfeld besitzt (z. B. 0 bis −10 µm bei d = 18 bis 30 mm in Normaltoleranz), ergibt bereits ein Wellensitz wie k5 (+2 bis +11 µm) ein sicheres Übermaß (−2 bis −21 µm bzw. 2 bis 21 µm Überdeckung). Für das Übermaß entstehen daraus vier direkte Konstruktionskonsequenzen: (1) Höhere Radiallast verformt den Ring stärker und lockert den Presssitz, sodass mit steigender Last ein größeres Übermaß nötig ist (SKF-Abschätzung Δ = 2,5 · √(Fr · d / B) in µm); (2) Erwärmung des Innenrings im Betrieb gegenüber der Welle (NTN: ΔdT = 0,0015 · d · ΔT), Hohlwellen und die Einglättung der Sitzflächen bei Pressmontage (NTN: 1,0–2,5 µm bei geschliffenen, 5,0–7,0 µm bei gedrehten Wellen) verringern das wirksame Übermaß; (3) Das Übermaß weitet den Innenring elastisch auf und vermindert die radiale Lagerluft, weshalb bei engen Presssitzen und Temperaturgefälle oft eine erhöhte Lagerluftklasse (z. B. C3 oder C4) nötig ist; (4) Zu starkes Übermaß erzeugt unzulässige Ringspannungen mit Rissgefahr im Innenring bzw. Bordbruch (NTN nennt ca. 127 MPa als Obergrenze der Flächen-/Ringspannung).",
+  "werte": [
+    {
+      "name": "Wellenpassung Radialkugellager Umfangslast, normale bis hohe Last (0,05 C < P <= 0,1 C, 17 < d <= 100 mm, SKF)",
+      "wert": "k5",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenpassung Radialkugellager Umfangslast, normale bis hohe Last (100 < d <= 140 mm, SKF)",
+      "wert": "m5",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenpassung Radialkugellager Umfangslast, normale bis hohe Last (140 < d <= 200 mm, SKF)",
+      "wert": "m6",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenpassung Radialkugellager Umfangslast, normale bis hohe Last (200 < d <= 500 mm, SKF)",
+      "wert": "n6",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenpassung Radialrollenlager Umfangslast, normale bis hohe Last (d <= 30 mm, SKF)",
+      "wert": "k6",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenpassung Radialrollenlager Umfangslast, normale bis hohe Last (30 < d <= 50 mm, SKF)",
+      "wert": "m5",
+      "einheit": ""
+    },
+    {
+      "name": "Wellenpassung Radialrollenlager Umfangslast, normale bis hohe Last (65 < d <= 100 mm, SKF)",
+      "wert": "n6",
+      "einheit": ""
+    },
+    {
+      "name": "Beispiel 6205 (d = 25 mm, Normaltoleranz 0/−10 µm) mit Welle k5 (+2/+11 µm): theoretisches Übermaß",
+      "bereich": [2, 21],
+      "einheit": "µm"
+    },
+    {
+      "name": "Abschätzung lastbedingt erforderliches Übermaß Δ (Fr in kN, d und B in mm, Normion/SKF)",
+      "wert": "2,5 · √(Fr · d / B)",
+      "einheit": "µm"
+    },
+    {
+      "name": "Übermaßverlust durch Rauheitsglättung bei Pressmontage auf geschliffener Welle (NTN)",
+      "bereich": [1.0, 2.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Übermaßverlust durch Rauheitsglättung bei Pressmontage auf gedrehter Welle (NTN)",
+      "bereich": [5.0, 7.0],
+      "einheit": "µm"
+    },
+    {
+      "name": "Obergrenze der Beanspruchung durch Übermaß zur Vermeidung von Innenringrissen (NTN)",
+      "wert": 127,
+      "einheit": "MPa"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "Stahl"
+    ],
+    "verfahren": [
+      "Schleifen",
+      "Drehen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Wälzlagersitz",
+      "Innenring",
+      "Welle",
+      "Presspassung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.normion.de/waelzlager/passungen-toleranzen/",
+      "stelle": "Normion – Lagerpassungen und Toleranzen, Abschnitte „Grundlagen“, „Lastfall bestimmt die Passung“, „Weitere Einflussgrößen“ und „Rechenbeispiel 6205“",
+      "zitat": "Umfangslast: Der Ring rotiert relativ zur Lastrichtung. Bei einem losen Sitz würde er auf seiner Sitzfläche abwälzen oder wandern. Dadurch können Passungsrost und Verschleiß entstehen. Für den betroffenen Ring ist ein fester Sitz (Übermaß) erforderlich.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.normion.de/waelzlager/passungen-toleranzen/",
+      "stelle": "Normion – Lagerpassungen und Toleranzen, Abschnitt „Grundlagen: Toleranzklassen von Lager und Sitz“",
+      "zitat": "Entscheidend für die Passung ist, dass die Toleranzfelder von Lagerbohrung und Außendurchmesser unterhalb der Nulllinie liegen. Ein Lager mit Normaltoleranz und einer Bohrung von 25 mm hat zum Beispiel ein Bohrungsabmaß von 0 bis −10 µm. Ein Wellensitz mit dem Abmaß +2 bis +11 µm (k5) führt deshalb zwangsläufig zu einem Übermaß.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.normion.de/waelzlager/passungen-toleranzen/",
+      "stelle": "Normion – Lagerpassungen und Toleranzen, Abschnitt „Lagerluft“",
+      "zitat": "Lagerluft: Ein Übermaß weitet den Innenring auf und verengt den Außenring. Die Lagerluft nimmt dadurch ab. Das ist bei der Wahl der Lagerluftklasse zu berücksichtigen.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.normion.de/waelzlager/passungen-toleranzen/",
+      "stelle": "Normion – Lagerpassungen und Toleranzen, Abschnitte „Gehäuse und Welle“ und „Häufige Fragen (P5-Lager)“",
+      "zitat": "Dünnwandige Gehäuse oder Hohlwellen erfordern engere Passungen als massive Wellen und Gussgehäuse. [...] Die Empfehlungen sind für Lager mit Normaltoleranz ausgelegt und gelten laut SKF auch für P6. Bei P5 sind engere Sitztoleranzen nötig (Wellensitz IT4, Gehäusesitz IT5).",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.6 Bearing interfaces, S. 142 und Table 5/6 S. 148–149",
+      "zitat": "A bearing ring [...] mounted with a loose fit will creep on its [...] seat when subjected to a rotating load",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter A.1 S. 26 und Chapter B.6 S. 142 (Magnitude of load)",
+      "zitat": "The expansion of the inner ring or the compression of the outer ring reduces the internal clearance.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/passungswahl/",
+      "stelle": "NTN Wälzlagerwissen – Passungswahl, Abschnitt „Minimale und maximale Überdeckung“",
+      "zitat": "Ist die Überdeckung zu groß – hierbei muss auf jeden Fall die vorgegebene Obergrenze von ca. 127 MPa im Auge behalten werden – darf man sich über Beschädigungen der Lagerringe und damit einhergehend eine kürzere Lebensdauer nicht wundern. Folgen einer zu hohen Überdeckung können Risse im Innenring und ein Brechen der Führungsborde darstellen.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.krw.de/produkte/waelzlagergrundlagen/anschlusskonstruktion-und-einbau-von-waelzlagern/",
+      "stelle": "KRW Leipzig – Anschlusskonstruktion und Einbau von Wälzlagern, Abschnitt „Arten und Beispiele von Passungen“",
+      "zitat": "Bei einer Übermaßpassung / Presspassung dagegen überlappen die Komponenten, was zu einem festen Sitz des jeweiligen Ringes führt. Außerdem wird verhindert, dass sich der Ring durch eine tangentiale Kraft dreht. Die Presspassung verursacht ein Aufweiten des Innenringes und ein Einschnüren des Außenringes. Diese Veränderung der Ringgeometrie wirkt sich auf die Laufbahn aus und muss im Vorfeld berücksichtigt werden.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://wwwpub.zih.tu-dresden.de/~tschoen/konstr/chapter03/tables/lager.pdf",
+      "stelle": "TU Dresden (Auszug aus Wälzlagerkatalog FAG Kugelfischer) – Wellentoleranzen für Radiallager, S. 1",
+      "zitat": "Umfangslast Kugellager bis 40 mm normale Belastung j6 (j5)",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "begruendung": "Bei Umfangslast wandert die Belastungszone über den gesamten Umfang des Innenrings und verformt ihn elastisch proportional zur Last. Ohne ausreichendes Übermaß verliert der Ring örtlich den Reibschluss, wälzt sich relativ zum Wellenzapfen ab („Wandern“) und verursacht Passungsrost sowie Zapfenverschleiß. Umgekehrt weitet das Übermaß den Innenring auf, sodass die radiale Lagerluft abnimmt und die Ringspannung begrenzt bleiben muss (SKF, Normion, NTN Wälzlagerwissen, KRW).",
+  "ausnahmen": "(1) Abweichende Empfehlungen zwischen SKF und älteren FAG-Tabellen: Die TU-Dresden-Tabelle (FAG-Auszug) empfiehlt für Kugellager bei Umfangslast und normaler Belastung bis 40 mm pauschal j6 (j5) und bis 100 mm k6 (k5), während SKF (Table 5) bei normaler bis hoher Last (0,05 C < P <= 0,1 C) ab 17 mm bis 100 mm bereits k5 (und darunter js5/j5) vorsieht und j6 nur bei leichter Last (P <= 0,05 C) nennt. (2) Für Hohlwellen, dünnwandige Gehäuse oder Lager höherer Genauigkeit (P5 erfordert Wellensitz IT4 und Gehäusesitz IT5 statt IT6/IT7 bei Normaltoleranz und P6) gelten engere Sitztoleranzen bzw. abweichende Standardempfehlungen (Normion / SKF).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_wellenpassung_umfangslast"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_lagerluft_presspassung_temperatur"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passung_h7_k6_waelzlager"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    }
+  ]
+}

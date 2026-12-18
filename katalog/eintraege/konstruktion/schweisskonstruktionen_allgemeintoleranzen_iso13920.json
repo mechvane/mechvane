@@ -1,0 +1,188 @@
+{
+  "id": "schweisskonstruktionen_allgemeintoleranzen_iso13920",
+  "aussage": "DIN EN ISO 13920 legt Allgemeintoleranzen für geschweißte Konstruktionen auf zwei unabhängig voneinander kombinierten Klassenachsen fest (z. B. DIN EN ISO 13920-BF): (1) Grenzabmaße für Längen- und Winkelmaße in den Klassen A (fein), B (mittel, Standard im Stahlbau), C (grob) und D (sehr grob) sowie (2) Form- und Lagetoleranzen für Geradheit, Ebenheit und Parallelität in den Klassen E (fein), F (mittel), G (grob) und H (sehr grob). Für Längenmaße über 11 Nennmaßbereiche von 2 bis >20 000 mm reichen die symmetrischen Grenzabmaße (±t) je nach Nennmaß in Klasse A von ±1 bis ±9 mm, in Klasse B von ±1 bis ±16 mm, in Klasse C von ±1 bis ±27 mm und in Klasse D von ±1 bis ±40 mm (bei 2 bis 30 mm in allen Klassen A–D ±1 mm; bei >120 bis 400 mm ±1 / ±2 / ±4 / ±7 mm; bei >400 bis 1000 mm ±2 / ±3 / ±6 / ±9 mm). Für Winkelmaße (maßgebend ist der kürzere Winkelschenkel: ≤400, >400 bis 1000, >1000 mm) betragen die Grenzabmaße Δα in Grad/Minuten (gleichwertig als Tangenswert in mm/m): Klasse A ±20′ bis ±10′ (±6 bis ±3 mm/m), Klasse B ±45′ bis ±20′ (±13 bis ±6 mm/m), Klasse C ±1° bis ±30′ (±18 bis ±9 mm/m) und Klasse D ±1°30′ bis ±1° (±26 bis ±18 mm/m). Für Geradheit, Ebenheit und Parallelität (>30 bis >20 000 mm) reichen die Toleranzen t in Klasse E von 0,5 bis 8 mm, in Klasse F von 1 bis 16 mm, in Klasse G von 1,5 bis 25 mm und in Klasse H von 2,5 bis 40 mm (bei >400 bis 1000 mm: 1,5 / 3 / 5,5 / 9 mm).",
+  "werte": [
+    {
+      "name": "Längenmaß-Grenzabmaß (±) 2 bis 30 mm (Klassen A bis D)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenmaß-Grenzabmaß (±) >30 bis 120 mm (Klassen A bis D)",
+      "bereich": [1, 4],
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenmaß-Grenzabmaß (±) >120 bis 400 mm (Klassen A bis D)",
+      "bereich": [1, 7],
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenmaß-Grenzabmaß (±) >400 bis 1000 mm (Klassen A bis D)",
+      "bereich": [2, 9],
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenmaß-Grenzabmaß (±) >1000 bis 2000 mm (Klassen A bis D)",
+      "bereich": [3, 12],
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenmaß-Grenzabmaß (±) Klasse A (gesamter Bereich 2 bis >20 000 mm)",
+      "bereich": [1, 9],
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenmaß-Grenzabmaß (±) Klasse B (Standard, 2 bis >20 000 mm)",
+      "bereich": [1, 16],
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenmaß-Grenzabmaß (±) Klasse C (2 bis >20 000 mm)",
+      "bereich": [1, 27],
+      "einheit": "mm"
+    },
+    {
+      "name": "Längenmaß-Grenzabmaß (±) Klasse D (2 bis >20 000 mm)",
+      "bereich": [1, 40],
+      "einheit": "mm"
+    },
+    {
+      "name": "Winkelmaß-Grenzabmaß (±) Klasse A (kürzerer Schenkel ≤400 mm bis >1000 mm)",
+      "wert": "±20′ bis ±10′",
+      "einheit": "Winkelgrad / Winkelminute"
+    },
+    {
+      "name": "Winkelmaß-Grenzabmaß (±) Klasse B (kürzerer Schenkel ≤400 mm bis >1000 mm)",
+      "wert": "±45′ bis ±20′",
+      "einheit": "Winkelgrad / Winkelminute"
+    },
+    {
+      "name": "Winkelmaß-Grenzabmaß (±) Klasse C (kürzerer Schenkel ≤400 mm bis >1000 mm)",
+      "wert": "±1° bis ±30′",
+      "einheit": "Winkelgrad / Winkelminute"
+    },
+    {
+      "name": "Winkelmaß-Grenzabmaß (±) Klasse D (kürzerer Schenkel ≤400 mm bis >1000 mm)",
+      "wert": "±1° 30′ bis ±1°",
+      "einheit": "Winkelgrad / Winkelminute"
+    },
+    {
+      "name": "Winkelmaß-Tangenswert (±) Klassen A bis D (≤400 mm bis >1000 mm)",
+      "bereich": [3, 26],
+      "einheit": "mm/m"
+    },
+    {
+      "name": "Form-/Lagetoleranz Geradheit, Ebenheit, Parallelität Klasse E (>30 bis >20 000 mm)",
+      "bereich": [0.5, 8],
+      "einheit": "mm"
+    },
+    {
+      "name": "Form-/Lagetoleranz Geradheit, Ebenheit, Parallelität Klasse F (>30 bis >20 000 mm)",
+      "bereich": [1, 16],
+      "einheit": "mm"
+    },
+    {
+      "name": "Form-/Lagetoleranz Geradheit, Ebenheit, Parallelität Klasse G (>30 bis >20 000 mm)",
+      "bereich": [1.5, 25],
+      "einheit": "mm"
+    },
+    {
+      "name": "Form-/Lagetoleranz Geradheit, Ebenheit, Parallelität Klasse H (>30 bis >20 000 mm)",
+      "bereich": [2.5, 40],
+      "einheit": "mm"
+    },
+    {
+      "name": "Form-/Lagetoleranz bei 1000 mm Nennmaß (Klassen E / F / G / H)",
+      "wert": "1,5 / 3 / 5,5 / 9",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Edelstahl"
+    ],
+    "verfahren": [
+      "Schweißen",
+      "Stahlbau",
+      "Maschinenbau"
+    ],
+    "feature": [
+      "Schweißkonstruktion",
+      "Allgemeintoleranz",
+      "Längenmaß",
+      "Winkelmaß",
+      "Ebenheit",
+      "Geradheit",
+      "Parallelität"
+    ],
+    "groesse": [
+      "2 bis >20 000 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://stahlnorm.de/normen/iso-13920",
+      "stelle": "StahlNorm – ISO 13920 Allgemeintoleranzen für Schweißkonstruktionen (Auswertung bauforumstahl Arbeitshilfe 10.3, 04/2020, Tabellen 1–3)",
+      "zitat": "ISO 13920 regelt die Allgemeintoleranzen geschweißter Konstruktionen auf zwei getrennten Achsen: Grenzabmaße für Längen- und Winkelmaße in den Toleranzklassen A bis D und Geradheits-, Ebenheits- und Parallelitätstoleranzen in den Toleranzklassen E bis H.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://stahlnorm.de/normen/iso-13920",
+      "stelle": "StahlNorm – ISO 13920, Ausgabestand und Abgrenzung zu ISO 2768",
+      "zitat": "Aktuell gilt DIN EN ISO 13920:2023-08 (ersetzt 1996-11). Die Tabellenwerte folgen der bauforumstahl-Arbeitshilfe 10.3 (04/2020), die auf der Vorgängerausgabe beruht; der Abgleich mit der Ausgabe 2023 steht aus.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://stahlnorm.de/normen/iso-13920",
+      "stelle": "StahlNorm – ISO 13920, Abgrenzung zu Einzelteilen (ISO 2768), DIN EN 1090-2, Schweißverzug und Tabelle 3",
+      "zitat": "Für spanend oder aus Blech gefertigte Einzelteile ist ISO 2768 die passende Allgemeintoleranz-Norm; maßgebend ist die Angabe im Schriftfeld.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://stahlnorm.de/normen/iso-13920",
+      "stelle": "StahlNorm – ISO 13920, Schweißverzug und Anmerkung zu Tabelle 3",
+      "zitat": "ISO 13920 Toleranzen gelten für das fertige, abgekühlte Bauteil. Schweißverzug muss im Vorfeld berücksichtigt werden (Gegenzug, Reihenfolge, Heftung).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://stahlnorm.de/normen/iso-13920",
+      "stelle": "StahlNorm – ISO 13920, Anmerkung zu Tabelle 3 (>16 000 bis 20 000 und >20 000)",
+      "zitat": "In Tabelle 3 tragen die beiden obersten Nennmaßbereiche (> 16000 bis 20000 und > 20000) für die Klassen G und H identische Werte (25 mm bzw. 40 mm).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://stahlnorm.de/normen/iso-13920",
+      "stelle": "StahlNorm – ISO 13920, Verhältnis zu EN 1090-2",
+      "zitat": "EN 1090-2:2018+A1:2024 nennt in 11.3.3 a) die Klassen C und G der ISO 13920 als alternative Kriterien für die funktionalen Toleranzen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://bauforumstahl.de/wp-content/uploads/2024/06/B.11.1.1.3_Arbeitshilfe_Allgemeintoleranzen_fuer_Schweisskonstruktionen.pdf",
+      "stelle": "bauforumstahl e. V. – Stahlbau Arbeitshilfe 10.3 Allgemeintoleranzen für Schweißkonstruktionen (04/2020), S. 1–2",
+      "zitat": "Zur Bestimmung des Grenzabmaßes für Winkelmaße ist die Länge des kürzeren Winkelschenkels des Bauteils zugrunde zu legen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://rs-metall.de/unternehmen/werknormen/allgemein-toleranzen-schweisskonstruktionen-en-iso-13920",
+      "stelle": "RS-Metall – Werknorm Schweißen: Allgemeine Toleranzen-Schweisskonstruktionen nach EN ISO 13920, Abschnitte 1 bis 4",
+      "zitat": "Nennmaßbereich in mm für die Länge des kurzen Schenkels. Die Grenzabmaße gelten als Winkel und gleichwertig als Tangenswert.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Schweißkonstruktionen unterliegen durch Wärmeeintrag und Schrumpfung größeren Maß- und Formabweichungen als spanend gefertigte Einzelteile, weshalb DIN EN ISO 13920 zwei getrennt vereinbare Klassenachsen (A–D für Längen- und Winkelmaße, E–H für Geradheit, Ebenheit und Parallelität) vorgibt (StahlNorm, bauforumstahl). Bei Winkelmaßen bestimmt stets der kürzere Winkelschenkel das Grenzabmaß in Winkelminuten/-graden oder gleichwertig als Tangenswert in mm/m, und die Toleranzen gelten am fertigen, abgekühlten Bauteil (bauforumstahl, RS-Metall, StahlNorm).",
+  "ausnahmen": "(1) Ausgabestand: Aktuell gilt DIN EN ISO 13920:2023-08 (ersetzt 1996-11); die vorliegenden Werte entstammen der bauforumstahl-Arbeitshilfe 10.3 (04/2020) bzw. RS-Metall und basieren auf der Vorgängerausgabe (Abgleich mit 2023-08 laut StahlNorm ausstehend). (2) Für spanend oder aus Blech gefertigte Einzelteile gilt stattdessen ISO 2768, und direkt am Maß eingetragene Einzeltoleranzen sowie zwingende Regeln weiterer Normen wie DIN EN 1090-2 haben Vorrang (StahlNorm, bauforumstahl). (3) In Tabelle 3 der bauforumstahl-Arbeitshilfe 10.3 tragen die beiden obersten Nennmaßbereiche (>16 000–20 000 mm und >20 000 mm) in den Klassen G und H identische Werte (25 mm bzw. 40 mm), während RS-Metall Tabellen bis 12 000 mm führt (StahlNorm, RS-Metall). (4) Winkelmaße werden auf die Länge des kürzeren Schenkels bezogen, sofern kein abweichender Bezugspunkt in der Zeichnung vereinbart wird (bauforumstahl).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    }
+  ]
+}

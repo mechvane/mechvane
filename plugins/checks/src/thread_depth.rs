@@ -1,24 +1,76 @@
 // Rule `thread_depth`: threaded and blind holes need the engagement depth `thread_depth_factor × d`
 // (design_rules.py `_check_body` rule 2).
 //
-// Differences to Python: the factor is the profile's; the material table (material saved in the part file or assigned to
-// the bodies, `thread_depth_basis`) is not read. Without a matched thread (none sits on the hole's axis) the designation comes from the hole feature's `thread` field, else from the tap-drill table.
+// The factor is the material's when one applies (argument `material`, else the material saved in the part file by
+// `save_rules`, else the material assigned to the bodies in SolidCraft, as `design_rules.check` resolves it), else the
+// profile's. The material table and the ISO tap-drill table are one shared file, `mechvane/data/thread_engagement.json`,
+// embedded here and read by Python (`hole_tables.py`): no second truth (#372). Without a matched thread (none sits on the
+// hole's axis) the designation comes from the hole feature's `thread` field, else from the tap-drill table.
 
 use crate::common::*;
+use crate::craft::plugin::types::PluginError;
+use crate::invalid;
 use serde_json::{Value, json};
 
 const CATALOG_ENTRY: &str = include_str!("../../../katalog/eintraege/schrauben/einschraubtiefe_werkstoffgruppen.json");
 pub const RULE: &str = "thread_depth";
 
-// ISO metric coarse threads: (nominal diameter, tap drill diameter), design_rules.ISO_METRIC_THREADS without the pitch
-const ISO_TAP_DRILL: [(f64, f64); 12] = [
-    (2.0, 1.6), (2.5, 2.05), (3.0, 2.5), (4.0, 3.3), (5.0, 4.2), (6.0, 5.0),
-    (8.0, 6.8), (10.0, 8.5), (12.0, 10.2), (14.0, 12.0), (16.0, 14.0), (20.0, 17.5),
-];
+const TABLE: &str = include_str!("../../../mechvane/data/thread_engagement.json");
 
-/// design_rules.match_iso_tap_drill: the thread whose tap drill is within ±0.15 mm of the diameter.
+/// The shared table, parsed once. The file is embedded at build time and checked by Python's import, a broken one fails loudly.
+fn table() -> &'static Value {
+    static T: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    T.get_or_init(|| serde_json::from_str(TABLE).expect("thread_engagement.json is valid JSON"))
+}
+
+/// The material the factor comes from: its factor and the message suffix (` in alu`, plus `, unverified value`).
+pub struct Material { pub factor: f64, pub basis: String }
+
+/// hole_tables.normalize_material: the canonical key of the engagement table, or the reason it has none.
+fn normalize_material(material: &str) -> Result<String, String> {
+    let t = table();
+    let raw = material.trim().to_lowercase().replace('-', "_").replace(' ', "_");
+    let canon = t["aliases"][raw.as_str()].as_str().unwrap_or(&raw).to_string();
+    if t["engagement_depths"].get(&canon).is_some() { return Ok(canon) }
+    let avail = t["engagement_depths"].as_object().map(|o| o.keys().cloned().collect::<Vec<_>>().join(", ")).unwrap_or_default();
+    if matches!(raw.as_str(), "pla" | "petg" | "abs" | "asa") {
+        return Err(format!("unsupported blind material '{material}': direct metric threads in 3D-printed plastics ({}) have no verified thread engagement depth; recommend heat-set inserts (use_insert=True) or thread-forming screws instead (available: {avail})", raw.to_uppercase()));
+    }
+    Err(format!("unsupported blind material '{material}' (available: {avail})"))
+}
+
+fn material_of(name: &str) -> Result<Material, PluginError> {
+    let canon = normalize_material(name).map_err(|e| invalid("material", e))?;
+    let entry = &table()["engagement_depths"][canon.as_str()];
+    let verified = entry["verified"].as_bool().unwrap_or(false);
+    Ok(Material {
+        factor: entry["factor"].as_f64().unwrap_or(1.0),
+        basis: format!(" in {canon}{}", if verified { "" } else { ", unverified value" }),
+    })
+}
+
+/// design_rules.check's material choice: the argument, else `rules.material` of the part file's metadata (save_rules; `component.metadata` of the design itself, `document.metadata` is an edit command for the host),
+/// else the one material assigned to the bodies (Default and unknown groups do not count). None leaves the profile's factor.
+pub fn resolve_material(params: &Value) -> Result<Option<Material>, PluginError> {
+    if let Some(m) = params["material"].as_str().filter(|m| !m.is_empty()) { return material_of(m).map(Some) }
+    let meta = run("component.metadata", json!({"component": 0}))?;
+    let ours = &meta["metadata"];
+    // this layer's entry under the current or the legacy key (mechvane.read_metadata)
+    let entry = [&ours["dev.mechvane"], &ours["io.github.nilsgollub.inventa"]].into_iter().find(|e| truthy(e)).cloned().unwrap_or(Value::Null);
+    if let Some(m) = entry["rules"]["material"].as_str().filter(|m| !m.is_empty()) { return material_of(m).map(Some) }
+    let measured = run("inspect.measure", json!({}))?;
+    let names: std::collections::BTreeSet<String> = measured["bodies"].as_array().into_iter().flatten()
+        .filter_map(|b| b["material"].as_str()).filter(|m| *m != "Default").map(str::to_string).collect();
+    if names.len() != 1 { return Ok(None) }
+    // an unknown group is not an error here: the body's SolidCraft material may simply not be in the table
+    Ok(names.iter().next().and_then(|n| material_of(n).ok()))
+}
+
+/// design_rules.match_iso_tap_drill: the thread whose tap drill is within ±0.15 mm of the diameter, as (nominal, tap drill).
 fn match_iso_tap_drill(d: f64) -> Option<(f64, f64)> {
-    ISO_TAP_DRILL.iter().copied().find(|&(_, tap)| (d - tap).abs() <= 0.15)
+    table()["iso_metric_threads"].as_array()?.iter()
+        .filter_map(|t| Some((t[0].as_f64()?, t[2].as_f64()?)))
+        .find(|&(_, tap)| (d - tap).abs() <= 0.15)
 }
 
 /// `float(thread_spec[1:].split("X")[0].split("x")[0])` for a designation starting with M; None when it does not parse.
@@ -28,8 +80,9 @@ fn nominal_diameter(spec: &str) -> Option<f64> {
     rest.split('X').next()?.split('x').next()?.trim().parse::<f64>().ok()
 }
 
-pub fn check(design: &Design, profile: &Profile) -> Value {
-    let factor = profile.cfg["thread_depth_factor"].as_f64().unwrap_or(1.5);
+pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) -> Value {
+    let factor = material.map(|m| m.factor).or(profile.cfg["thread_depth_factor"].as_f64()).unwrap_or(1.5);
+    let basis = material.map(|m| m.basis.as_str()).unwrap_or("");
     let src = profile_source(CATALOG_ENTRY, RULE, profile);
     let mut findings = Vec::new();
     for (_, ex) in &design.bodies {
@@ -66,7 +119,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                 let (status, rel) = if act < req - 1e-4 { ("fail", "<") } else { ("ok", ">=") };
                 findings.push(finding(json!({
                     "rule": RULE, "status": status, "location": loc,
-                    "message": format!("Thread engagement depth {act:.1} mm {rel} {req:.1} mm ({factor:.1} × d for {spec})"),
+                    "message": format!("Thread engagement depth {act:.1} mm {rel} {req:.1} mm ({factor:.1} × d for {spec}{basis})"),
                     "value": round4(act), "threshold": round4(req),
                 }), &src));
             } else if h.is_blind {

@@ -54,29 +54,37 @@
       "id": "f6",
       "frage": "Wie groß ist das Mindest- und Höchstspiel in µm bei der Passung H8/f7 im Nennmaßbereich über 18 bis 30 mm?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso286_h8_f7_18_bis_30_spielpassung"
+      ]
     },
     {
       "id": "f7",
       "frage": "Wie groß ist das Mindest- und Höchstübermaß in µm bei der Übergangspassung H7/p6 im Nennmaßbereich über 18 bis 30 mm?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso286_h7_p6_18_bis_30_uebermass"
+      ]
     },
     {
       "id": "f8",
       "frage": "Wie berechnet man Höchst- und Mindestspiel bzw. Höchst- und Mindestübermaß aus den Grenzabmaßen von Bohrung und Welle?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "passungsberechnung_spiel_uebermass_grenzabmasse"
+      ]
     },
     {
       "id": "f9",
       "frage": "Welche ISO-Passung wählt man für einen Wälzlagerinnenring, der unter Umfangslast umläuft (Wanderring), und welche Konsequenz hat das für das Übermaß?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_innenring_umfangslast_passung_uebermass"
+      ]
     },
     {
       "id": "f10",

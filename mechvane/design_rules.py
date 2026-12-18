@@ -61,21 +61,9 @@ def _format_build_direction(d: list[float]) -> str:
             return f"{name} ({vec})"
     return str([round(x, 4) for x in d])
 
-# ISO metric coarse threads: (nominal_diameter_mm, pitch_mm, tap_drill_diameter_mm)
-ISO_METRIC_THREADS = [
-    (2.0, 0.4, 1.6),
-    (2.5, 0.45, 2.05),
-    (3.0, 0.5, 2.5),
-    (4.0, 0.7, 3.3),
-    (5.0, 0.8, 4.2),
-    (6.0, 1.0, 5.0),
-    (8.0, 1.25, 6.8),
-    (10.0, 1.5, 8.5),
-    (12.0, 1.75, 10.2),
-    (14.0, 2.0, 12.0),
-    (16.0, 2.0, 14.0),
-    (20.0, 2.5, 17.5),
-]
+# ISO metric coarse threads: (nominal_diameter_mm, pitch_mm, tap_drill_diameter_mm), in data/thread_engagement.json
+# (shared with the Rust plugin, #372)
+ISO_METRIC_THREADS = hole_tables.ISO_METRIC_THREADS
 
 
 def match_iso_tap_drill(diameter: float) -> tuple[float, float, float] | None:

@@ -45,29 +45,37 @@
       "id": "f5",
       "frage": "Welche Ermüdungsgrenzbelastung Cu kennzeichnet ein Wälzlager, und in welcher Einheit wird sie angegeben?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_ermuedungsgrenzbelastung_cu"
+      ]
     },
     {
       "id": "f6",
       "frage": "Welche Radialfaktoren X und Axialfaktoren Y gehen in die dynamische äquivalente Lagerbelastung ein, und wovon hängen sie ab?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_radialfaktor_x_axialfaktor_y"
+      ]
     },
     {
       "id": "f7",
       "frage": "Welche Faktoren X0 und Y0 gehen in die statische äquivalente Lagerbelastung ein, und wovon hängen sie ab?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_statische_faktoren_x0_y0"
+      ]
     },
     {
       "id": "f8",
       "frage": "Wie ist der Drehzahlfaktor fn für die Lebensdauerberechnung zu bestimmen, und von welcher Größe hängt er ab?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_drehzahlfaktor_fn"
+      ]
     },
     {
       "id": "f9",

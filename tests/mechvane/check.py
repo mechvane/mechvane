@@ -8,6 +8,8 @@ import json
 import math
 import os
 import queue
+import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -10006,6 +10008,85 @@ def plugin_icon_checks():
        f"grouped {grouped}")
 
 
+def thread_engagement_shared_checks():
+    """#372: material table, aliases and ISO tap-drill table are one file that Python reads and the plugin embeds."""
+    root = Path(__file__).resolve().parents[2]
+    data = json.loads((root / "mechvane" / "data" / "thread_engagement.json").read_text(encoding="utf-8"))
+    rs = (root / "plugins" / "checks" / "src" / "thread_depth.rs").read_text(encoding="utf-8")
+    from mechvane import hole_tables as ht
+    ok("thread engagement (#372): hole_tables and design_rules read the shared file, the plugin embeds it and keeps no copy",
+       ht.MATERIAL_ENGAGEMENT_DEPTHS == data["engagement_depths"] and ht._MATERIAL_ALIASES == data["aliases"]
+       and [list(t) for t in design_rules.ISO_METRIC_THREADS] == data["iso_metric_threads"]
+       and 'include_str!("../../../mechvane/data/thread_engagement.json")' in rs
+       and "ISO_TAP_DRILL" not in rs and "(6.0, 5.0)" not in rs,
+       "tables differ or the plugin keeps a copy")
+    # the plugin may read the saved material and the bodies' material only through read-only commands
+    manifest = json.loads((root / "plugins" / "checks" / "mechvane-checks" / "plugin.json").read_text(encoding="utf-8"))
+    cmds = manifest["runtime"]["commands"]
+    ents = {e["name"]: e for e in manifest["runtime"]["entries"]}
+    ok("thread engagement (#372): plugin asks component.metadata and inspect.measure (not document.metadata) and offers `material`",
+       "component.metadata" in cmds and "inspect.measure" in cmds and "document.metadata" not in cmds
+       and all("material" in ents[n]["input_schema"]["properties"] for n in ("thread-depth", "all-rules")),
+       cmds)
+
+
+def plugin_workflow_checks():
+    """#361: plugin workflow uploads the Linux ZIP artifact, attaches it to v* releases with SHA256, and docs/installation.md covers plugin.install."""
+    root = Path(__file__).resolve().parents[2]
+    wf = (root / ".github" / "workflows" / "plugin.yml").read_text(encoding="utf-8")
+    header_block, _, jobs_block = wf.partition("\njobs:\n")
+    checks_block, _, release_block = jobs_block.partition("\n  release:\n")
+    ok("plugin workflow (#361): triggers on v* tags and limits contents:write to the release job",
+       'tags: ["v*"]' in header_block
+       and "permissions:\n  contents: read" in header_block
+       and "contents: write" not in header_block
+       and "contents: write" not in checks_block
+       and bool(release_block)
+       and "contents: write" in release_block
+       and "needs: checks" in release_block
+       and "startsWith(github.ref, 'refs/tags/v')" in release_block,
+       "missing trigger, scoped permissions or release job")
+    ok("plugin workflow (#361): checks zip/inspect/install dry_run against SOLIDCRAFT_CLI and uploads Linux artifact",
+       "actions/upload-artifact@v4" in checks_block
+       and "matrix.os == 'ubuntu-latest'" in checks_block
+       and "plugins/checks/mechvane-checks.zip" in checks_block
+       and "python plugins/checks/package_check.py" in checks_block,
+       "missing artifact upload or CLI check")
+    # The step runs for real against the pinned CLI when a built ZIP and the CLI are at hand (the CI run would be the first
+    # execution otherwise: the first version read insp['id'], which sits under 'manifest', and failed there).
+    script = root / "plugins" / "checks" / "package_check.py"
+    zip_path = root / "plugins" / "checks" / "mechvane-checks.zip"
+    cli = os.environ.get("SOLIDCRAFT_CLI") or shutil.which("solidcraft-cli")
+    manifest_file = root / "plugins" / "checks" / "mechvane-checks" / "plugin.json"
+    if cli and zip_path.exists() and zip_path.stat().st_mtime >= manifest_file.stat().st_mtime:
+        try:
+            r = subprocess.run([sys.executable, str(script)], cwd=root, capture_output=True, text=True, encoding="utf-8",
+                               env={**os.environ, "SOLIDCRAFT_CLI": cli}, timeout=120)
+            good = r.returncode == 0 and "id=mechvane" in r.stdout and "version=None" not in r.stdout and "id=None" not in r.stdout
+            detail = (r.stdout + r.stderr)[-300:]
+        except subprocess.TimeoutExpired:
+            good, detail = False, "timeout"
+        ok("plugin workflow (#361): package_check.py runs green against the CLI and prints id and version", good, detail)
+    else:
+        ok("plugin workflow (#361): package_check.py reads id/version from the manifest (no built ZIP or CLI here)",
+           "insp.get(\"manifest\")" in script.read_text(encoding="utf-8") and "insp['id']" not in script.read_text(encoding="utf-8"))
+    ok("plugin workflow (#361): release job checks pyproject.toml version and attaches mechvane-checks-<version>.zip + SHA256",
+       "pyproject.toml" in release_block
+       and "actions/download-artifact@v4" in release_block
+       and 'zip_name="mechvane-checks-${VERSION}.zip"' in release_block
+       and "sha256sum" in release_block
+       and '"gh", "release", "upload"' in release_block,
+       "missing version check, artifact download or release upload")
+    inst = (root / "docs" / "installation.md").read_text(encoding="utf-8")
+    ok("docs/installation.md (#361): Plugin section documents ZIP download and plugin.install",
+       "Plugin" in inst
+       and "mechvane-checks-<version>.zip" in inst
+       and "plugin.install" in inst
+       and '"dry_run":true' in inst.replace('\\"', '"')
+       and '"approval"' in inst.replace('\\"', '"'),
+       "missing Plugin install instructions")
+
+
 def katalog_to_solidcraft_fallback_checks(ws):
     """#259: entries not yet in LOOKS use a per-family fallback look (incl. Mg/Zn/Ni) and produce valid physical cards."""
     import importlib.util
@@ -13492,6 +13573,10 @@ def katalog_suche_checks():
        res["de"]["hit"] >= 0.90 and res["en"]["hit"] >= 0.85, (res["de"], res["en"]))
     ok(f"katalog_suche: holdout set hit@5 de >= 0.875 and en >= 0.85 (de {res_hold['de']['hit']}, en {res_hold['en']['hit']})",
        res_hold["de"]["hit"] >= 0.875 and res_hold["en"]["hit"] >= 0.85, (res_hold["de"], res_hold["en"]))
+    fresh_hold = [q for q in keval.load_questions(root / "tests" / "knowledge" / "fragen_holdout.jsonl") if int(q["id"][1:]) >= 45]
+    res_fresh = keval.evaluate(ks.suche, fresh_hold, entries, 5)
+    ok(f"katalog_suche: fresh holdout (h45-h68, written after the glossary was frozen, small sample) hit@5 de >= 0.90 and en >= 0.85 (de {res_fresh['de']['hit']}, en {res_fresh['en']['hit']})",
+       res_fresh["de"]["hit"] >= 0.90 and res_fresh["en"]["hit"] >= 0.85, (res_fresh["de"], res_fresh["en"]))
     ok(f"katalog_suche: evaluation and holdout empty_ok >= 0.5 for 'keine' questions (#324) (eval {res['all']['empty_ok']}, hold {res_hold['all']['empty_ok']})",
        (res["all"]["empty_ok"] or 0.0) >= 0.5 and (res_hold["all"]["empty_ok"] or 0.0) >= 0.5,
        (res["all"], res_hold["all"]))
@@ -13550,6 +13635,38 @@ def katalog_suche_checks():
        and exp_aen.get("aendern") == ks.STEM_FACTOR
        and exp_aen.get("aenderungsdienst", 0) < ks.STEM_FACTOR,
        (exp_geh, exp_aen))
+
+    # #354 (1): 'back out' / 'backing out' (all stop words) still match the glossary, while 'out' stays a stop word, so
+    # ordinary questions with "work out" / "find out" do not lose their hits
+    c_bo = ks._concepts("bolt back out", real_idx)
+    c_bko = ks._concepts("keep bolt from backing out", real_idx)
+    lose = ks.suche("bolt keeps coming out under vibration", entries)
+    work = ks.suche("How do I work out the spring rate of a compression spring?", entries)
+    ok("katalog_suche: 'back out'/'backing out' match as phrases, 'out' stays a stop word and 'work out' questions keep hits (#354)",
+       {"back", "backing", "out"} <= ks._STOP
+       and any("losdrehen" in dict(c) and "back" in dict(c) for c in c_bo)
+       and any("losdrehen" in dict(c) and "backing" in dict(c) for c in c_bko)
+       and bool(lose) and bool(work),
+       (c_bo, c_bko, len(lose), len(work)))
+
+    # #354 (2): _entries_sig and index_for handle nested lists and dicts in geltungsbereich without TypeError
+    nested_a = [dict(syn("n1", "Regel"), geltungsbereich={"w": [["a"]], "m": {"k": ["v"]}})]
+    nested_b = copy.deepcopy(nested_a)
+    nested_c = [dict(syn("n1", "Regel"), geltungsbereich={"w": [["b"]], "m": {"k": ["v"]}})]
+    sig_a = ks._entries_sig(nested_a)
+    idx_na = ks.index_for(nested_a)
+    idx_nb = ks.index_for(nested_b)
+    idx_nc = ks.index_for(nested_c)
+    ok("katalog_suche: _entries_sig handles nested lists/dicts in geltungsbereich without TypeError (#354)",
+       isinstance(sig_a, int) and idx_na is idx_nb and idx_nc is not idx_na,
+       (sig_a, id(idx_na), id(idx_nb), id(idx_nc)))
+
+    # #354 (3): every phrase lifted from the holdout questions is absent from the glossary
+    lifted = ("bow", "bows", "box", "compressed", "dimensions", "end support", "end supports", "ends", "external",
+              "injection molded", "injection moulded", "inner", "metric", "metric thread", "molded", "moulded",
+              "normal fit", "outer", "pass through", "sideways", "unguided", "uniform wall thickness")
+    ok("katalog_suche: all 22 question-lifted phrases are absent from the glossary (#354)",
+       not [ph for ph in lifted if ph in en_gl], [ph for ph in lifted if ph in en_gl])
 
 
 def main():
@@ -13649,6 +13766,8 @@ def main():
                 gate_class_checks()
                 gate_werkstoff_checks(tmp)
             plugin_icon_checks()
+            plugin_workflow_checks()
+            thread_engagement_shared_checks()
             katalog_to_solidcraft_fallback_checks(ws)
             check_sources_gzip_check()
             check_sources_unit_tests()

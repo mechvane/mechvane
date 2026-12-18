@@ -1,0 +1,126 @@
+{
+  "id": "schweissnaht_symbolische_darstellung_iso2553",
+  "aussage": "Nach DIN EN ISO 2553 werden Schweißnähte in technischen Zeichnungen über ein standardisiertes Schweißsymbol aus Pfeillinie, Bezugslinie und optionaler Gabel beschrieben. Man unterscheidet das europäische System A mit doppelter Bezugslinie (durchgezogene Volllinie und gestrichelte Kennlinie) und das System B mit doppelter Volllinie (beide Systeme dürfen in einer Zeichnung nie vermischt werden). In System A liegt das Nahtgrundsymbol für eine Naht auf der Pfeilseite auf der Volllinie, für eine Naht auf der Gegenseite auf der Strichlinie; bei beidseitigen Nähten entfällt die Strichlinie und die Grundsymbole stehen ober- und unterhalb der Volllinie. Links vor dem Grundsymbol werden die Querschnittsmaße in mm angegeben: die Nahtdicke a (bei Kehlnähten die Höhe des größten einbeschriebenen gleichschenkligen Dreiecks, bei nicht voll durchgeschweißten Stumpfnähten s) oder die Schenkellänge z; bei Kehlnahtdicken gilt als Faustformel a_max = 0,7 · t_min (bei gleichschenkliger Kehlnaht ist a = 0,5 · √2 · z). Rechts hinter dem Grundsymbol stehen die Nahtlängenmaße in mm: fehlt die Längenangabe, ist die Naht über die gesamte Stoßlänge durchzuschweißen; bei unterbrochenen Nähten stehen Anzahl, Einzellänge und Abstand (z. B. 4 × 100 mm mit 200 mm Abstand). Endkrater sowie Nahtanfänge und -enden ohne volle Nahtdicke zählen rechnerisch nicht zur tragenden Nahtlänge (Mindestkehlnahtlänge bei Direktanschluss nach Schweizer-FN: 30 mm bzw. 6 · a). Ergänzungs- und Zusatzsymbole kennzeichnen unter anderem Nahtoberfläche (flach, konvex, konkav, kerbfrei), umlaufende Ringsumnähte (Kreis am Knickpunkt von Pfeil- und Bezugslinie, nur bei gleichbleibender Nahtart und Nahtdicke) sowie Baustellennähte (Fähnchen am Knickpunkt). In der Gabel am Ende der Bezugslinie stehen Schweißprozess nach ISO 4063, Bewertungsgruppe nach DIN EN ISO 5817, Arbeitsposition nach DIN EN ISO 6947 und Zusatzwerkstoff (getrennt durch Schrägstriche) oder in geschlossener Gabel ein Verweis auf eine Schweißanweisung.",
+  "werte": [
+    {
+      "name": "Position der Nahtdicke (a oder s) bzw. Schenkellänge (z) relativ zum Grundsymbol",
+      "wert": "links (vor dem Grundsymbol, in mm)",
+      "einheit": ""
+    },
+    {
+      "name": "Position der Nahtlänge und Unterbrechungsmaße relativ zum Grundsymbol",
+      "wert": "rechts (hinter dem Grundsymbol, in mm)",
+      "einheit": ""
+    },
+    {
+      "name": "Faustformel maximales a-Maß bei Kehlnähten (schweissaufsicht-kompakt.de)",
+      "wert": "0,7 · t_min",
+      "einheit": "mm"
+    },
+    {
+      "name": "Umrechnung Kehlnahtdicke a aus Schenkellänge z (gleichschenklig, schweizer-fn.de)",
+      "wert": "0,5 · √2 · z",
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestlänge einer tragenden Kehlnaht bei Direktanschluss (schweizer-fn.de)",
+      "wert": 30,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Edelstahl",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Schweißen",
+      "Technisches Zeichnen"
+    ],
+    "feature": [
+      "Schweißnaht",
+      "Kehlnaht",
+      "Stumpfnaht",
+      "Schweißsymbol"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://aweldi.de/schweissnahtsymbole/",
+      "stelle": "aweldi – Schweißnahtsymbole, Abschnitte „System A und B“ und „Technische Darstellung von Schweißverbindungen – Aufbau und Inhalt“",
+      "zitat": "In ein und derselben technischen Darstellung darf jedoch nur mit dem System A oder B gearbeitet werden. Das Mischen beider Darstellungsformen für Schweißnahtsymbole in Zeichnungen ist unzulässig.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://aweldi.de/schweissnahtsymbole/",
+      "stelle": "aweldi – Schweißnahtsymbole, Abschnitt „Technische Darstellung von Schweißverbindungen – Aufbau und Inhalt“",
+      "zitat": "Auf der Bezugslinie werden Nahtsymbol, Nahtdicke (a) oder alternativ Schenkellänge (z) sowie Länge der Schweißnaht in Millimeter angegeben. Steht das Nahtsymbol auf der Volllinie, bezieht es sich auf die vom Pfeil bezeichnete Position. Befindet es sich an der darunter liegenden Strichlinie, gilt es für die Naht auf der Gegenseite. Soll die Schweißnaht beidseitig ausgeführt werden, entfällt die Strichlinie.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://aweldi.de/schweissnahtsymbole/",
+      "stelle": "aweldi – Schweißnahtsymbole, Abschnitt „Technische Darstellung von Schweißverbindungen – Aufbau und Inhalt“ (Ringsumnaht, Baustellennaht, Mehrlagen)",
+      "zitat": "Sollen die Fügeteile mittels umlaufender Schweißnaht oder Ringsum-Naht verbunden werden, wird am Kontaktpunkt von Pfeil- und Bezugslinie ein Ring eingezeichnet. Befindet sich an gleicher Stelle zudem ein angedeutetes Fähnchen, verweist dies auf eine Baustellennaht.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.technisches-zeichnen.net/technisches-zeichnen/grundkurs-03/schweissnaht-bemassen.php",
+      "stelle": "technisches-zeichnen.net – Schweißteile & Schweißnähte bemaßen mit dem Schweißsymbol (Dicke, Länge, Gabel)",
+      "zitat": "Zur Bemaßung der Schweißnahtdicke wird eine Angabe vor dem Symbol der Schweißnahtform gemacht. Diese Angabe kann entweder ein a sein, wenn konkret die Nahtdicke angegeben werden soll, oder ein z, für den Fall, dass man die Schenkellänge der Schweißnaht bemaßen will.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.technisches-zeichnen.net/technisches-zeichnen/grundkurs-03/schweissnaht-bemassen.php",
+      "stelle": "technisches-zeichnen.net – Schweißteile & Schweißnähte bemaßen, Abschnitt „Bemaßung der Länge der Schweißnaht“",
+      "zitat": "Man dann die der Länge der Schweißnaht bemaßen, indem man eine Angabe hinter dem Symbol der Schweißnahtform vornimmt. Diese Bemaßung wird in Millimeter angegeben.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.schweissaufsicht-kompakt.de/zeichnerische-darstellung-schweissverbindungen/",
+      "stelle": "Schweißaufsicht kompakt (Jan Pitzer) – Schweißnahtsymbole: Zeichnerische Darstellung, Abschnitte „Grundlegender Aufbau“, „Zusatzsymbole“ und „Bemaßung“",
+      "zitat": "Es soll ein a5 (links des Grundsymbols) mit den Längen 4 x 100 mm mit 200 mm Abstand dazwischen geschweißt werden (rechts des Grundsymbols).",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.schweissaufsicht-kompakt.de/zeichnerische-darstellung-schweissverbindungen/",
+      "stelle": "Schweißaufsicht kompakt – Zusammenhang zwischen Nahtdicke und Schenkellänge",
+      "zitat": "Die folgende Abbildung zeigt den Zusammenhang zwischen Nahtdicke a und Schenkellänge z. Daraus geht hervor, dass ein a-Maß von 10 mm (wie in der Zeichnung gefordert) ein z-Maß von ca. 14,4 mm zur Folge hat. Aus der Zeichnung muss daher klar hervorgehen, ob die Bemaßung für das a-Maß gilt oder für das z-Maß.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.schweissaufsicht-kompakt.de/zeichnerische-darstellung-schweissverbindungen/",
+      "stelle": "Schweißaufsicht kompakt – Zusatzsymbole: Form, Herstellung und weitere Bearbeitung (Ringsumnaht)",
+      "zitat": "Soll eine Naht als umlaufende Naht (Ringsumnaht) ausgeführt werden, wird dies durch einen kleinen Kreis um die Ecke zwischen Pfeil- und Bezugslinie kenntlich gemacht. [...] Für eine offensichtliche Rundnaht (z.B. Rohr auf Platte) ist das Symbol für eine Ringsumnaht nicht notwendig.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schweissnaht/schweissverbindung.php",
+      "stelle": "Schweizer-FN – Schweißnahtverbindungen, Abschnitte „Kehlnaht – Schweißnahtdicke“ und „Nahtlänge Kehlnaht“",
+      "zitat": "Die rechnerische Länge L einer Schweißnaht ist ihre geometrische Länge. Für Kehlnähte ist sie die Länge der Wurzellinie. Krater, Nahtanfänge und Nahtenden, die die verlangte Nahtdicke nicht erreichen, zählen nicht zur Nahtlänge.",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "begruendung": "Gerade in globalen Lieferketten zwischen Konstruktion, Werkstatt und externen Dienstleistern muss die technische Zeichnung Nahtart, Lage (Pfeil- oder Gegenseite), Querschnittsmaß (a oder z) und Nahtlänge eindeutig festlegen, da Missverständnisse zu falsch dimensionierten Nähten, überhöhtem Schweißaufwand durch mehrlagiges Schweißen oder Kollisionen mit Bauteilrändern führen (Schweißaufsicht kompakt).",
+  "ausnahmen": "(1) Eindeutigkeit von a- und z-Maß: Bei einer Kehlnaht entspricht a = 10 mm einem deutlich größeren Schenkelmaß z von ca. 14,4 mm; deshalb muss aus der Angabe vor dem Symbol klar hervorgehen, ob a oder z bemaßt ist (Schweißaufsicht kompakt). (2) Ringsumnaht-Symbol: Der Kreis am Knick zwischen Pfeil- und Bezugslinie darf nur verwendet werden, wenn die Naht am selben Punkt endet, an dem sie begonnen hat, und Nahtart sowie Nahtdicke konstant bleiben; bei offensichtlichen Rundnähten (z. B. Rohr auf Platte) ist das Ringsymbol nicht nötig (Schweißaufsicht kompakt). (3) Systemtrennung: System A (Voll- und Strichlinie, Europa) und System B (zwei Volllinien / AWS A2.4) dürfen in derselben Zeichnung nicht gemischt werden (aweldi, Schweißaufsicht kompakt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissnaehte_bewertungsgruppen_iso5817"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweisskonstruktionen_allgemeintoleranzen_iso13920"
+    }
+  ]
+}

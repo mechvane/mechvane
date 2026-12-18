@@ -1,0 +1,144 @@
+{
+  "id": "ad2000_b5_ebene_platten_berechnungsbeiwert_c",
+  "aussage": "Im Druckbehälterbau nach AD 2000-Merkblatt B5 (Tafel 1) hängt der Berechnungsbeiwert C (auf schweizer-fn.de auch C1 für runde ebene Böden und Platten ohne zusätzliches Randmoment) von der Bauform, Randlagerung und Befestigung ab und liegt bei unverankerten ebenen Böden und Platten ohne Randmoment zwischen 0,30 und 0,50 (mit einem abweichenden Wert von 1,25 auf schweizer-fn.de für von außen vorgelegte ebene Platten mit Weichstoffdichtung bis D1 <= 500 mm): gekrempter ebener Boden C = 0,30; geschmiedeter oder gepresster Boden C = 0,35; ebene Platte an Flanschverbindung mit durchgehender Dichtung C = 0,35; beidseitig eingeschweißte Platte C = 0,35 (s <= 3·s1) bzw. C = 0,40 (s > 3·s1); beidseitig aufgeschweißte Platte C = 0,40 (s <= 3·s1) bzw. C = 0,45 (s > 3·s1); beidseitig frei aufliegende ebene Platte (z. B. Steckscheibe) C = 0,40 (DIN EN 13480-3 / EN 13445-3 nennen laut ROHR2/PROBAD für Steckscheiben C = 0,41); einseitig eingeschweißte sowie partiell durchgeschweißte ebene Platte C = 0,45 (s <= 3·s1) bzw. C = 0,50 (s > 3·s1); von innen vorgelegte ebene Platte C = 0,45.",
+  "werte": [
+    {
+      "name": "Gekrempter ebener Boden: Berechnungsbeiwert C (AD 2000-B5 Tafel 1, schweizer-fn.de)",
+      "wert": "0,30",
+      "einheit": ""
+    },
+    {
+      "name": "Gekrempter ebener Boden: Mindest-Krempenhalbmesser r je Da (bis 500 mm bis >1900 mm)",
+      "bereich": [30, 50],
+      "einheit": "mm"
+    },
+    {
+      "name": "Geschmiedeter oder gepresster Boden: Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
+      "name": "Geschmiedeter oder gepresster Boden: absoluter Mindest-Krempenhalbmesser r",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Beidseitig eingeschweißte Platte (s <= 3·s1): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
+      "name": "Beidseitig eingeschweißte Platte (s > 3·s1): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Ebene Platte an Flanschverbindung mit durchgehender Dichtung (D1 >= Di): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
+      "name": "Beidseitig aufgeschweißte Platte (s <= 3·s1): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Beidseitig aufgeschweißte Platte (s > 3·s1): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.45,
+      "einheit": ""
+    },
+    {
+      "name": "Beidseitig frei aufliegende ebene Platte (Steckscheibe): Berechnungsbeiwert C (AD 2000-B5 Tafel 1 g)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Einseitig eingeschweißte Platte (s <= 3·s1): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.45,
+      "einheit": ""
+    },
+    {
+      "name": "Einseitig eingeschweißte Platte (s > 3·s1): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Partiell durchgeschweißte ebene Platte (s <= 3·s1): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.45,
+      "einheit": ""
+    },
+    {
+      "name": "Partiell durchgeschweißte ebene Platte (s > 3·s1): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Von außen vorgelegte ebene Platte (Weichstoffdichtung, D1 <= 500 mm, schweizer-fn.de): Berechnungsbeiwert C",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Von innen vorgelegte ebene Platte (sR >= 0,7·s): Berechnungsbeiwert C (AD 2000-B5 Tafel 1)",
+      "wert": 0.45,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Druckbehälterstahl",
+      "Walz- und Schmiedestähle",
+      "Austenitische Stähle"
+    ],
+    "verfahren": [
+      "Druckbehälterbau",
+      "Schweißkonstruktion",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Ebene Platte",
+      "Ebener Boden",
+      "Steckscheibe",
+      "Flanschverbindung"
+    ],
+    "groesse": [
+      "Da <= 500 bis >1900 mm",
+      "D1 <= 500 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/helpdat/rohr/help_ad2000.php",
+      "stelle": "AD 2000 Info – B5 - Ebene Böden und Platten nebst Verankerungen, Tabelle Berechnungsbeiwert C1 runder, ebener Böden und Platten ohne zusätzliches Randmoment",
+      "zitat": "Berechnungsbeiwert C1 runder, ebener Böden und Platten ohne zusätzliches Randmoment Ausführungsform Voraussetzung Berechnungswert C gekrempter ebener Boden Krempenhalbmesser: Da r Mindestmaß bis 500 30 über 500 bis 1400 35 über 1400 bis 1600 40 über 1600 bis 1900 45 über 1900 50 und r ≥ 1,3*s Bordhöhe: h ≥ 3,5*s 0,30 geschmiedeter oder gepresster Boden Krempenhalbmesser: r ≥ s/3 jedoch nicht weniger als 8 mm Bordhöhe h ≥ s 0,35 beidseitig eingeschweißte Platte Plattenwanddicke: s ≤ 3*s1 s > 3*s1 0,35 0,40 ebene Platte an einer Flanschverbindung mit durchgehender Dichtung D1 ≥ Di 0,35 beidseitig aufgeschweißte Platte Plattenwanddicke: s ≤ 3*s1 s > 3*s1 0,40 0,45 beidseitig frei aufliegende ebene Platte Restwanddicke am Dichtungskreis oder in der Nut sR ≥ 0,7*s 0,40 einseitig eingeschweißte Platte Plattenwanddicke: s ≤ 3*s1 s > 3*s1 0,45 0,50 partiell durchgeschweißte ebene Platte Plattenwanddicke: s ≤ 3*s1 s > 3*s1 Bedingungen für a: a ≥ 0,5*s und a ≥ 1,4*s1 Df / D1 ≥ 0,7 0,45 0,50 von außenvorgelegte ebene Platte Restwanddicke am Dichtungskreis: sR ≥ 0,7*s Weichstoffdichtung: D1 ≤ 500 mm 1,25 von innen vorgelegte ebene Platte Restwanddicke am Dichtungskreis: sR ≥ 0,7*s 0,45",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.rohr2.com/files/content/probad/probad_pdf/EN_Aenderungen_09_2018.pdf",
+      "stelle": "SIGMA Ingenieurgesellschaft – Änderungen PROBAD-EN 09/2018, S. 7 (Steckscheiben nach AD-2000 B5 Tafel 1 g und EN 13480-3 / EN 13445-3)",
+      "zitat": "Bisher konnten Steckscheiben nur als beidseitig frei aufliegende Platten gemäß AD-2000, B5, Tafel 1 g) mit Berechnungsbeiwert C = 0.4 nachgewiesen werden. Gemäß DIN 2626, Anhang A kann der Nachweis nun auch wahlweise nach EN 13480-3, Formel (7.2.4-6) bzw. EN 13445-3, Formel (10.5-7) mit C = 0.41 und mittlerem Dichtungsdurchmesser erfolgen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://api.pageplace.de/preview/DT0400.9783410308737_A42381050/preview-9783410308737_A42381050.pdf",
+      "stelle": "DIN 2626:2016-06 Anhang A (Vorschau) – Berechnungsgrundlagen für Steckscheiben in Anlehnung an AD 2000-Merkblatt B 5, S. 33",
+      "zitat": "Eine Steckscheibe ist eine beidseitig frei aufliegende ebene Platte (siehe Bild A.1). Die Norm DIN EN 13480-3 kennt derzeit diese Bauform der ebenen Böden nicht. [...] C = 0,4; CA = 1,0 für Platten ohne Bohrung.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Je steifer die Randeinbindung einer runden ebenen Platte bzw. eines ebenen Bodens in den Behältermantel ausgeführt ist (z. B. gekrempter Boden oder beidseitig durchgeschweißter Anschluss), desto kleiner ist der Berechnungsbeiwert C bzw. C1 in der Wanddickenformel nach AD 2000-Merkblatt B5; bei gelenkiger bzw. einseitiger Lagerung (frei aufliegende Platte, einseitig oder partiell geschweißte Platte, große Plattendicke s > 3·s1 gegenüber dem Mantel s1) steigen die Biegespannungen in Plattenmitte und damit C auf 0,40 bis 0,50 (schweizer-fn.de, ROHR2/PROBAD, DIN 2626 Anhang A).",
+  "ausnahmen": "Hinweise, Voraussetzungen und Abweichungen aus den Quellen: (1) Die tabellierten Werte nach schweizer-fn.de gelten für runde, ebene Böden und Platten ohne zusätzliches Randmoment und setzen die je Bauform genannten Randbedingungen voraus (z. B. Krempenhalbmesser r >= 1,3·s und Bordhöhe h >= 3,5·s beim gekrempten Boden; r >= s/3 mit Minimum 8 mm und h >= s beim geschmiedeten/gepressten Boden; D1 >= Di bei Flanschverbindung mit durchgehender Dichtung; Restwanddicke am Dichtungskreis bzw. in der Nut sR >= 0,7·s bei frei aufliegenden und vorgelegten Platten; Nahtdicke a >= 0,5·s und a >= 1,4·s1 sowie Df/D1 >= 0,7 bei partiell durchgeschweißten Platten). (2) Für Steckscheiben als beidseitig frei aufliegende Platte bestätigen drei Quellen übereinstimmend C = 0,4 nach AD 2000-B5 Tafel 1 g), während EN 13480-3 / EN 13445-3 nach ROHR2/PROBAD C = 0,41 ansetzen; die DIN-2626-Vorschau ergänzt CA = 1,0 für Platten ohne Bohrung. (3) Für die „von außen vorgelegte ebene Platte“ (Weichstoffdichtung D1 <= 500 mm, sR >= 0,7·s) führt schweizer-fn.de den abweichend hohen Wert 1,25 auf, für den keine zweite frei zugängliche Quelle vorliegt. (4) Zu Platten mit zusätzlichem Randmoment (z. B. geschraubte Flanschdeckel mit nicht durchgehender Dichtung), verankerten Platten und rechteckigen Platten liegen in diesen frei zugänglichen Quellen keine AD-2000-B5-Tabellenwerte vor.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_b0_sicherheitsbeiwerte_streckgrenze_zeitstandfestigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_festigkeitskennwert_k_erhoehte_temperatur"
+    }
+  ]
+}

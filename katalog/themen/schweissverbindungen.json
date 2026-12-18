@@ -97,29 +97,37 @@
       "id": "f11",
       "frage": "Welche Berechnungsbeiwerte C gelten für ebene Platten und Böden nach AD 2000-Merkblatt B5, abhängig von Lagerung und Befestigung?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "ad2000_b5_ebene_platten_berechnungsbeiwert_c"
+      ]
     },
     {
       "id": "f12",
       "frage": "Welche Allgemeintoleranzen in mm und Grad gelten für Längen-, Winkel- und Formmaße von Schweißkonstruktionen nach DIN EN ISO 13920?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schweisskonstruktionen_allgemeintoleranzen_iso13920"
+      ]
     },
     {
       "id": "f13",
       "frage": "Welche Bewertungsgruppen (B, C, D) gelten nach DIN EN ISO 5817 für Unregelmäßigkeiten wie Poren, Einbrand und Kantenversatz bei Stahlschweißverbindungen, und welche Grenzmaße in mm ergeben sich daraus?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schweissnaehte_bewertungsgruppen_iso5817"
+      ]
     },
     {
       "id": "f14",
       "frage": "Wie werden Schweißnähte nach DIN EN ISO 2553 symbolisch dargestellt, und welche Angaben wie Nahtdicke und Nahtlänge gehören in die Zeichnung?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schweissnaht_symbolische_darstellung_iso2553"
+      ]
     },
     {
       "id": "f15",

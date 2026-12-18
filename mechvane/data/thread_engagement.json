@@ -1,0 +1,141 @@
+{
+ "_comment": "Shared by mechvane/hole_tables.py, mechvane/design_rules.py and the checks plugin (plugins/checks/src/thread_depth.rs, include_str). One table, no second truth (#372). engagement_depths: minimum thread engagement as factor x nominal diameter by material group (the Python error message lists the groups in this order, the plugin's alphabetically); aliases: spellings and SolidCraft material names -> group; iso_metric_threads: [nominal diameter, pitch, tap drill diameter] in mm.",
+ "engagement_depths": {
+  "steel": {
+   "factor": 1.0,
+   "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): S235, Rm > 360",
+   "verified": true
+  },
+  "cast_iron": {
+   "factor": 1.0,
+   "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): GJL 250, Rm > 220",
+   "verified": true
+  },
+  "alu": {
+   "factor": 2.0,
+   "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): AlMg3 F18 (softest aluminium row), used when the alloy is unknown",
+   "verified": true
+  },
+  "alu_cast": {
+   "factor": 2.0,
+   "source": "no online source checked for aluminium casting alloys; 2.0 d as for soft aluminium",
+   "verified": false,
+   "note": "UNVERIFIED"
+  },
+  "alu_wrought": {
+   "factor": 1.4,
+   "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): AlMgSi1 F32 / AlMg4,5Mn F28, Rm > 330",
+   "verified": true
+  },
+  "brass": {
+   "factor": 1.2,
+   "source": "Roloff-Matek Maschinenelemente (Kupferlegierungen / Messing CuZn39Pb3)",
+   "verified": false,
+   "note": "UNVERIFIED: Richtwert Literatur, abhängig von Legierung und Härte"
+  },
+  "plastic": {
+   "factor": 2.5,
+   "source": "VDI 2230 Richtwert für Thermoplaste (Direktverschraubung)",
+   "verified": false,
+   "note": "UNVERIFIED: Im 3D-Druck unzuverlässig; stattdessen use_insert=True (Ruthex) verwenden"
+  }
+ },
+ "aliases": {
+  "steel": "steel",
+  "stahl": "steel",
+  "st": "steel",
+  "cast_iron": "cast_iron",
+  "castiron": "cast_iron",
+  "grauguss": "cast_iron",
+  "guss": "cast_iron",
+  "gg": "cast_iron",
+  "alu": "alu",
+  "aluminum": "alu",
+  "aluminium": "alu",
+  "alu_cast": "alu_cast",
+  "aluguss": "alu_cast",
+  "alu_guss": "alu_cast",
+  "alu_wrought": "alu_wrought",
+  "aluknet": "alu_wrought",
+  "alu_knet": "alu_wrought",
+  "brass": "brass",
+  "messing": "brass",
+  "plastic": "plastic",
+  "kunststoff": "plastic",
+  "s235jr": "steel",
+  "s355j2": "steel",
+  "c45_+qt": "steel",
+  "42crmo4_+qt": "steel",
+  "en_gjl_250": "cast_iron",
+  "en_aw_6060_t6": "alu",
+  "en_aw_6082_t6": "alu",
+  "en_aw_5083_h111": "alu",
+  "en_aw_7075_t6": "alu_wrought",
+  "cuzn39pb3_(cw614n)": "brass",
+  "11smnpb30": "steel",
+  "en_ac_42100_t6": "alu_cast",
+  "en_aw_2007": "alu_wrought"
+ },
+ "iso_metric_threads": [
+  [
+   2.0,
+   0.4,
+   1.6
+  ],
+  [
+   2.5,
+   0.45,
+   2.05
+  ],
+  [
+   3.0,
+   0.5,
+   2.5
+  ],
+  [
+   4.0,
+   0.7,
+   3.3
+  ],
+  [
+   5.0,
+   0.8,
+   4.2
+  ],
+  [
+   6.0,
+   1.0,
+   5.0
+  ],
+  [
+   8.0,
+   1.25,
+   6.8
+  ],
+  [
+   10.0,
+   1.5,
+   8.5
+  ],
+  [
+   12.0,
+   1.75,
+   10.2
+  ],
+  [
+   14.0,
+   2.0,
+   12.0
+  ],
+  [
+   16.0,
+   2.0,
+   14.0
+  ],
+  [
+   20.0,
+   2.5,
+   17.5
+  ]
+ ]
+}

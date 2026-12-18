@@ -1,0 +1,120 @@
+{
+  "id": "waelzlager_ermuedungsgrenzbelastung_cu",
+  "aussage": "Die Ermüdungsgrenzbelastung Cu (in SKF-Katalogen und einzelnen Lehrunterlagen auch Pu genannt) nach DIN ISO 281 kennzeichnet jene zentrische und rein radial (bei Radiallagern) bzw. rein axial (bei Axiallagern) wirkende Belastung, unterhalb derer bei idealen Bedingungen (vollständig trennender Schmierfilm, saubere Laufbahnen ohne Eindrückungen oder Vorschäden) keine Werkstoffermüdung im Wälzkontakt auftritt bzw. die Dauerfestigkeitsgrenze erreicht wird. Sie entspricht nach ISO 281:2007 einer maximalen Hertzschen Kontaktspannung von 1 500 MPa (1,5 GPa bzw. ca. 1 500 N/mm² am höchstbelasteten Wälzkontakt bei etwa 10^9 bis 10^12 Lastwechseln am Innenring), wird als lagerspezifischer Kennwert in Herstellerkatalogen standardmäßig in Kilonewton (kN) angegeben (in einzelnen Katalogen für Klein-/Hochdrehzahllager auch in Newton, N) und geht über das Verhältnis Cu / P in den Lebensdauerbeiwert aISO (bei SKF aSKF) der erweiterten modifizierten Lebensdauer Lnm = a1 · aISO · L10 ein.",
+  "werte": [
+    {
+      "name": "Empfohlene maximale Hertzsche Kontaktspannung bei Cu nach ISO 281:2007 (NTN, HS Anhalt)",
+      "wert": 1500,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Lastwechselzahl am Innenring an der Ermüdungsgrenze Cu / Pu (HS Anhalt)",
+      "wert": "ca. 10^9 bis 10^12",
+      "einheit": "Lastwechsel"
+    },
+    {
+      "name": "Standardeinheit der Ermüdungsgrenzbelastung Cu in Herstellerkatalogen und Berechnung (SKF, NTN, eAssistant)",
+      "wert": "kN (in Einzelkatalogen z. B. Findling Xspeed auch N)",
+      "einheit": ""
+    },
+    {
+      "name": "Gültigkeitsgrenze Teilkreisdurchmesser Dpw für ISO-281-Näherung ohne Katalogwert (eAssistant)",
+      "wert": 150,
+      "einheit": "mm"
+    },
+    {
+      "name": "Näherung Ermüdungsgrenzbelastung Kugellager (Dpw < 150 mm, DIN ISO 281, eAssistant)",
+      "wert": "C_ur ≈ C_0r / 27 (bzw. C_ua ≈ C_0a / 27)",
+      "einheit": "kN"
+    },
+    {
+      "name": "Näherung Ermüdungsgrenzbelastung Rollenlager (Dpw < 150 mm, DIN ISO 281, eAssistant)",
+      "wert": "C_ur ≈ C_0r / 8,2 (bzw. C_ua ≈ C_0a / 8,2)",
+      "einheit": "kN"
+    },
+    {
+      "name": "Beispielwerte Ermüdungsgrenzbelastung (SKF 6207-2RSH/WT: Pu = 0,655 kN; NTN-Beispiel: Cu = 0,795 kN)",
+      "bereich": [0.655, 0.795],
+      "einheit": "kN"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "Chromstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Radiallager",
+      "Axiallager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Abschnitt Die erweiterte modifizierte Lebensdauer (1,5 GPa / 1500 MPa und Beispiel Cu = 0,795 kN)",
+      "zitat": "Die Ermüdungsgrenzbelastung stellt eine weitere Einflussgröße dar und ist die Last, die auf ein Lager ausgeübt wird und zur Ermüdungsgrenzspannung am höchstbelasteten Kontakt innerhalb der Laufbahn führt. Dies hängt vom Lagertyp, den internen Spezifikationen, der Qualität und der Materialfestigkeit ab. In ISO 281:2007 werden 1,5 GPa als Kontaktspannung entsprechend Cu für die Lager empfohlen, die aus üblicherweise verwendetem hochwertigem Material und guter Fertigungsqualität bestehen.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Abschnitt Die erweiterte modifizierte Lebensdauer (1500 MPa und Cu = 0,795 kN)",
+      "zitat": "Bei einer maximalen Kontaktspannung von 1500 MPa wird das Lager in der Regel als dauerfest bezeichnet (Lagerbelastung unterhalb der Grenzbelastung Cu).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Abschnitt 2.3.1, Folie 21",
+      "zitat": "ist diejenige (zentrisch und rein radial bzw. rein axial wirkende) Belastung, bei der die Ermüdungsgrenze (Dauerfestigkeit) des Innenrings erreicht wird.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.3 Bearing size, S. 90, 103 und 224 (Pu = 0,655 kN)",
+      "zitat": "Since the life adjustment factor a1 is related to fatigue, it is less relevant for load levels P below the fatigue load limit Pu.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch5.html",
+      "stelle": "eAssistant Handbuch – Abschnitt 5.3.2 Ermüdungsgrenzbelastung (DIN ISO 281 Näherung für Dpw < 150 mm und Eingabeeinheit kN)",
+      "zitat": "Die für die Ermüdung maßgebende Spannung in der Laufbahn ist hauptsächlich von der inneren Lastverteilung im Lager abhängig. Zur einfacheren Berechnung wurde die Ermüdungsgrenzbelastung \\(C_{u}\\) eingeführt. Die Werte für \\(C_{u}\\) werden vom Lagerhersteller angegeben. Für den Fall, dass diese Werte fehlen, werden die in DIN ISO 281 angegebenen Gleichungen verwendet. Diese Gleichungen gelten für Lager der Größe \\(D_{pw} < 150mm\\).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.findling.com/fileadmin/Inhalt/PDFs/Kataloge/ABEG-Xspeed-Katalog.pdf",
+      "stelle": "Findling Wälzlager – ABEG Xspeed Katalog, S. 9 und Produkttabellen (Spalte Cu(N) in Newton)",
+      "zitat": "Cu = Ermüdungsgrenzbelastung (s. Lagertypentabelle) [...] Cstat (N) Cdyn (N) Cu(N)",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.findling.com/wissenswertes/glossar/glossar-detailseite/lebensdauer-2-4-erweiterte-lebensdauer",
+      "stelle": "Findling Wälzlager Glossar – Lebensdauer (2/4) Erweiterte Lebensdauer (Einfluss von Cu auf aISO)",
+      "zitat": "Der zweite Parameter aISO besteht aus mehreren Einflussgrößen, welche in einem mehrschrittigen Prozess bestimmt und miteinander verrechnet werden, um verschiedene Betriebsbedingungen zu dieser Rechengröße aISO zusammenzufassen und somit in die Berechnung einfließen zu lassen. Sie setzt sich zusammen aus der Betriebstemperatur, der Nenn-, Bezugs- und Betriebsviskosität des Schmierfettes, dem mittleren Lagerdurchmesser, der Ermüdungsgrenzbelastung und dem sogenannten Verunreinigungsbeiwert.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "In der klassischen Wälzlagerberechnung nach L10 wurde für Wälzlagerstahl keine Dauerfestigkeitsgrenze angesetzt; praktische Erfahrungen und DIN ISO 281 zeigen jedoch, dass bei niedrig belasteten Lagern aus hochwertigem Wälzlagerstahl unter einem voll tragenden, sauberen Schmierfilm unterhalb einer Grenzspannung (1,5 GPa bzw. 1 500 MPa) praktisch keine Überrollermüdung mehr auftritt. Um dies in der erweiterten modifizierten Lebensdauerberechnung Lnm = a1 · aISO · L10 abzubilden, wird für jedes Lager die lagerspezifische Ermüdungsgrenzbelastung Cu (in kN, bei SKF Pu) angegeben bzw. bei fehlenden Katalogwerten über die statische Tragzahl C0 angenähert (NTN Wälzlagerwissen, HS Anhalt, eAssistant, SKF, Findling).",
+  "ausnahmen": "Hinweise und Abgrenzungen aus den Quellen: (1) Dauerfestigkeit unterhalb Cu gilt nur unter idealen Bedingungen, d. h. bei vollständig trennendem Schmierfilm und sauberen Laufbahnen ohne Partikeleindrückungen oder Handhabungsschäden (NTN Wälzlagerwissen, SKF); Verunreinigungen (ec < 1 bzw. ηc < 1) und Mischreibung (kleines κ) setzen die ertragbare Dauerbelastung herab, und für die erweiterte Lebensdauerberechnung nennt NTN Wälzlagerwissen die Grenzen aISO <= 50, κ > 4 wird auf κ = 4 begrenzt und für κ < 0,1 ist der Ansatz ungültig. (2) Cu hängt von Lagertyp, Innengeometrie, Fertigungsqualität und Werkstofffestigkeit ab (NTN Wälzlagerwissen); die pauschalen ISO-281-Näherungen (Cur ≈ C0r / 27 für Kugellager, C0r / 8,2 für Rollenlager) gelten laut eAssistant nur für Lagergrößen Dpw < 150 mm, wenn kein Herstellerwert vorliegt. (3) Abweichende Bezeichnung und Einheit in Katalogen: Während DIN ISO 281, NTN und eAssistant Cu und die Einheit kN verwenden, bezeichnet SKF die Größe im Katalog als Pu (ebenfalls in kN) und Findling gibt im ABEG-Xspeed-Katalog Cu(N) in Newton an.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_dynamische_tragzahl_c"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_statische_tragzahl_c0"
+    }
+  ]
+}

@@ -260,6 +260,19 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
         de_active = de_gl
     gl = {**en_gl, **de_active}
     concepts: List[List[Tuple[str, float]]] = []
+    # glossary keys made only of stop words ("back out", "backing out") never survive the stop filter above: find them in
+    # the unfiltered word sequence, while the words stay stop words elsewhere ("work out the stress" must not turn into
+    # a rare, heavily weighted "out") (#354)
+    words = [t.replace(",", ".") for t in _TOKEN.findall(_join_hyphens(normalize(question)))]
+    for n in (3, 2):
+        for j in range(len(words) - n + 1):
+            ph = " ".join(words[j:j + n])
+            if ph in gl and all(t in _STOP for t in words[j:j + n]):
+                members = [(t, GLOSSAR_EN_RAW_FACTOR if ph in en_gl else 1.0) for t in words[j:j + n]]
+                tgt_w = GLOSSAR_EN_FACTOR if ph in en_gl else GLOSSAR_FACTOR
+                for target in gl[ph]:
+                    members.extend((t, tgt_w) for t in target)
+                concepts.append(members)
     i = 0
     while i < len(toks):
         # longest glossary phrase starting here (up to four words)
@@ -344,6 +357,17 @@ def _passes(entry: Dict[str, Any], key: str, want: Optional[str]) -> bool:
 _INDEX: Dict[int, Index] = {}
 
 
+def _freeze(val: Any) -> Any:
+    """Convert nested JSON-like values in `geltungsbereich` into hashable tuples for cache keys."""
+    if isinstance(val, list):
+        return tuple(_freeze(x) for x in val)
+    if isinstance(val, dict):
+        return tuple((str(k), _freeze(v)) for k, v in sorted(val.items(), key=lambda kv: str(kv[0])))
+    if isinstance(val, (set, frozenset)):
+        return frozenset(_freeze(x) for x in val)
+    return val
+
+
 def _entries_sig(entries: List[Dict[str, Any]]) -> int:
     """Content signature over indexed fields so repeated katalog.load() calls reuse the cached Index."""
     parts = []
@@ -354,7 +378,7 @@ def _entries_sig(entries: List[Dict[str, Any]]) -> int:
             e.get("aussage", ""),
             e.get("begruendung", "") or "",
             e.get("ausnahmen", "") or "",
-            tuple((k, tuple(v) if isinstance(v, list) else v) for k, v in sorted(gb.items())),
+            _freeze(gb),
             tuple((str(w.get("name", "")), str(w.get("einheit", ""))) for w in (e.get("werte") or [])),
             tuple(str(q.get("stelle", "")) for q in (e.get("quellen") or [])),
         ))

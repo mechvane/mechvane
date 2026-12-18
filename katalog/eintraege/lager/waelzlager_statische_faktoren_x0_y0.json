@@ -1,0 +1,193 @@
+{
+  "id": "waelzlager_statische_faktoren_x0_y0",
+  "aussage": "In die statische äquivalente Lagerbelastung P0 = X0 · Fr + Y0 · Fa nach DIN ISO 76 gehen der dimensionslose statische Radialfaktor X0 (Gewichtung der Radialkraft Fr) und der dimensionslose statische Axialfaktor Y0 (Gewichtung der Axialkraft Fa) ein; bei Radiallagern gilt stets mindestens P0 = Fr (falls X0 · Fr + Y0 · Fa < Fr). X0 und Y0 hängen von der Wälzlagerbauart, dem Berührungs- bzw. Druckwinkel α, der Lageranordnung (Einzellager/Tandemanordnung gegenüber paarweiser O- oder X-Anordnung bzw. zweireihiger Ausführung) sowie bei Bauarten wie Pendelkugellagern, Pendelrollenlagern, Kegelrollenlagern und Axial-Pendelrollenlagern von der konkreten Lagerreihe bzw. -größe in der Produkttabelle des Herstellers ab. Typische Kennwerte: Einreihige Rillenkugellager (und Y-Lager) einzeln/Tandem X0 = 0,6, Y0 = 0,5 (O-/X-Paar nach SKF: X0 = 1, Y0 = 1,7); Radial-Zylinderrollenlager (ohne axial tragende Borde) und Nadellager X0 = 1, Y0 = 0 (P0 = Fr); einreihige Schrägkugellager einzeln/Tandem X0 = 0,5 (O-/X-Anordnung X0 = 1) mit Y0 je nach Druckwinkel 0,46 / 0,92 bei 15° (IBC), 0,38 / 0,76 bei 25° (SKF AC / IBC), 0,33 / 0,66 bei 30° (KRW 708–719) und 0,26 / 0,52 bei 40° (SKF B / KRW 72B–74B); zweireihige Schrägkugellager X0 = 1 mit Y0 = 0,66 (Serie 32 A, 33 A) bzw. Y0 = 0,44 (Serie 33 D); Axial-Kugellager und Axial-Zylinderrollenlager X0 = 0, Y0 = 1 (P0 = Fa); Axial-Pendelrollenlager (P0 = Fa + X0 · Fr) je nach Baureihe X0 = 2,5 (292), X0 = 2,7 (293, auch Pauschalwert bei HS Anhalt) und X0 = 2,9 (294).",
+  "werte": [
+    {
+      "name": "Statisch äquivalente Lagerbelastung P0 (Radiallager, DIN ISO 76)",
+      "wert": "max(X0 · Fr + Y0 · Fa, Fr)",
+      "einheit": "kN / N"
+    },
+    {
+      "name": "Rillenkugellager (Einzellager / Tandem, SKF): statischer Radialfaktor X0",
+      "wert": 0.6,
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager (Einzellager / Tandem, SKF): statischer Axialfaktor Y0",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager (O-/X-Lagerpaar, SKF): statischer Radialfaktor X0",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Rillenkugellager (O-/X-Lagerpaar, SKF): statischer Axialfaktor Y0",
+      "wert": 1.7,
+      "einheit": ""
+    },
+    {
+      "name": "Radial-Zylinderrollen- und Nadellager (ohne Axialbord): Radialfaktor X0",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Radial-Zylinderrollen- und Nadellager (ohne Axialbord): Axialfaktor Y0",
+      "wert": 0,
+      "einheit": ""
+    },
+    {
+      "name": "Einreihige Schrägkugellager und Kegelrollenlager (Einzellager / Tandem): Radialfaktor X0",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Einreihige Schrägkugellager und Kegelrollenlager (O-/X-Anordnung): Radialfaktor X0",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 15° (Einzellager / Tandem, IBC): Axialfaktor Y0",
+      "wert": 0.46,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 15° (O-/X-Anordnung, IBC): Axialfaktor Y0",
+      "wert": 0.92,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 25° (Einzellager / Tandem, SKF AC / IBC): Axialfaktor Y0",
+      "wert": 0.38,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 25° (O-/X-Anordnung, SKF AC / IBC): Axialfaktor Y0",
+      "wert": 0.76,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 30° (KRW Baureihen 708–719, Einzellager / Tandem): Axialfaktor Y0",
+      "wert": 0.33,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 30° (KRW Baureihen 708–719, O-/X-Anordnung): Axialfaktor Y0",
+      "wert": 0.66,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 40° (SKF Nachsetzzeichen B / KRW 72B–74B, Einzellager / Tandem): Axialfaktor Y0",
+      "wert": 0.26,
+      "einheit": ""
+    },
+    {
+      "name": "Schrägkugellager 40° (SKF Nachsetzzeichen B / KRW 72B–74B, O-/X-Anordnung): Axialfaktor Y0",
+      "wert": 0.52,
+      "einheit": ""
+    },
+    {
+      "name": "Zweireihige Schrägkugellager Serie 32 A / 33 A (SKF): Axialfaktor Y0",
+      "wert": 0.66,
+      "einheit": ""
+    },
+    {
+      "name": "Zweireihige Schrägkugellager Serie 33 D (SKF): Axialfaktor Y0",
+      "wert": 0.44,
+      "einheit": ""
+    },
+    {
+      "name": "Axial-Kugellager und Axial-Zylinderrollenlager: Radialfaktor X0",
+      "wert": 0,
+      "einheit": ""
+    },
+    {
+      "name": "Axial-Kugellager und Axial-Zylinderrollenlager: Axialfaktor Y0",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Axial-Pendelrollenlager (SKF Reihen 292 bis 294): Radialfaktor X0",
+      "bereich": [2.5, 2.9],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Rillenkugellager",
+      "Schrägkugellager",
+      "Kegelrollenlager",
+      "Pendelrollenlager",
+      "Axial-Pendelrollenlager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Equivalent static bearing load (S. 105) und Deep groove ball bearings (S. 254)",
+      "zitat": "Single bearings and bearing pairs arranged in tandem: P0 = 0,6 Fr + 0,5 Fa",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Deep groove ball bearings back-to-back/face-to-face (S. 254) und Angular contact ball bearings (S. 398, 400)",
+      "zitat": "Single bearings or bearing pairs arranged in tandem Suffix B 1,4 0,35 – 0,57 0,26 Suffix AC 0,68 0,41 – 0,87 0,38",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Spherical roller thrust bearings (S. 916, X0 je Baureihe 292/293/294)",
+      "zitat": "X0 calculation factor = 2,5 for 292 series = 2,7 for 293 series = 2,9 for 294 series",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.ibc-waelzlager.com/files/Lebensdauerberechnung.pdf",
+      "stelle": "IBC Wälzlager – Lebensdauerberechnung, Abschnitt Bestimmung der Axial- und Radialfaktoren und Tab. 5.1a/5.1b (15° und 25°)",
+      "zitat": "Die erforderliche statische Tragzahl C0 berechnet sich aus der äquivalenten statischen Lagerbelastung P0, die noch mit der statischen Tragsicherheit s0 gewichtet wird.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.krw.de/produkte/kugellager/schraegkugellager-einreihig-metrisch/",
+      "stelle": "KRW Leipzig – Einreihige metrische Schrägkugellager, Abschnitt Statische Tragfähigkeit (Einzellager/Tandem und X-/O-Anordnung, Baureihen 708–719 und 72B–74B)",
+      "zitat": "Für statisch beanspruchte einreihige oder tandemangeordnete Schrägkugellager gelten folgende Zusammenhänge:",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folien 6–8",
+      "zitat": "Radialfaktor des Lagers bei statischer Belastung Abhängig von der Lagerbauart",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.normion.de/waelzlager/lebensdauer-berechnen/",
+      "stelle": "Normion – Lebensdauer von Wälzlagern berechnen, Abschnitt Statische Tragfähigkeit",
+      "zitat": "Die statische Kennzahl lautet s0 = C0 / P0 mit P0 = X0 · Fr + Y0 · Fa.",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Die statische Tragzahl C0 ist für eine rein zentrische Referenzbelastung definiert (rein radial bei Radiallagern, rein axial bei Axiallagern). Um kombinierte statische Belastungen aus Radialkraft Fr und Axialkraft Fa auf dieselbe maximale Wälzkörperpressung abzubilden und mit C0 vergleichen zu können, wichtet DIN ISO 76 die Kraftkomponenten mit den bauart-, druckwinkel- und anordnungsabhängigen Faktoren X0 und Y0 zur statisch äquivalenten Lagerbelastung P0 = X0 · Fr + Y0 · Fa (SKF, IBC, HS Anhalt, Normion).",
+  "ausnahmen": "(1) Mindestwert bei Radiallagern: Ergibt die Gleichung P0 = X0 · Fr + Y0 · Fa einen kleineren Wert als Fr, so ist für Radiallager (Rillenkugel-, Schrägkugel- und Kegelrollenlager) P0 = Fr anzusetzen (SKF S. 254, 398, 694). (2) Quellenabweichung bei Axial-Pendelrollenlagern: HS Anhalt (Folie 8) nennt für Axial-Pendelrollenlager pauschal P0 = F0a + 2,7 · F0r (für F0r <= 0,37 · F0a), während der SKF-Katalog (S. 916, Fr <= 0,55 · Fa) nach Baureihe differenziert: X0 = 2,5 (Reihe 292), X0 = 2,7 (Reihe 293) und X0 = 2,9 (Reihe 294). (3) Bei Axial-Schrägkugellagern gilt nach HS Anhalt (Folie 8) P0 = F0a + 2,3 · F0r · tan α für F0r < 0,44 · F0a · cot α. (4) Bei Pendelkugel-, Pendelrollen- und Kegelrollenlagern sind die konkreten Werte von Y0 jeweils der Produkttabelle des gewählten Lagers zu entnehmen (SKF S. 105, 450, 694, 792; KRW).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_statische_tragzahl_c0"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_radialfaktor_x_axialfaktor_y"
+    }
+  ]
+}

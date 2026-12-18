@@ -1,0 +1,196 @@
+{
+  "id": "schweissnaehte_bewertungsgruppen_iso5817",
+  "aussage": "DIN EN ISO 5817 legt für Schmelzschweißverbindungen an Stahl, Nickel, Titan und deren Legierungen (ohne Strahlschweißen) ab einer Werkstückdicke von 0,5 mm drei Bewertungsgruppen für Unregelmäßigkeiten fest: B (höchste Anforderungen, z. B. hoch- oder schwingbeanspruchte Bauteile / EXC3 im Stahlbau), C (mittlere Anforderungen / EXC2) und D (niedrige Anforderungen / EXC1). Risse (ISO 6520-1 Nr. 100/104), oberflächenoffene Bindefehler (401), unvollständige Durchschweißung (4013), Durchbrand (510) und Kupfereinschluss (3042) sind in allen drei Gruppen unzulässig. Für Blechdicken über 3 mm gelten (nach StahlNorm / Sombroek bzw. Therness) folgende Grenzmaße: Oberflächenporen (2017) sind in B nicht zulässig, in C bis d <= 0,2·s (max. 2 mm) und in D bis d <= 0,3·s (max. 3 mm); Einzelporen (2011, Therness) sind in B bis d <= 0,5 mm oder 0,05·t, in C bis d <= 0,5 mm oder 0,1·t und in D bis d <= 0,5 mm oder 0,2·t (max. 3 mm) sowie Porenfelder (2012) bis 2 % / 4 % / 8 % Querschnittsfläche zulässig. Einbrandkerben (5011/5012) sind in B auf h <= 0,05·t (max. 0,5 mm) begrenzt; in C nennen StahlNorm und Sombroek h <= 0,1·t (max. 0,5 mm) und in D h <= 0,2·t (max. 1 mm), während Therness für durchlaufende Einbrandkerben (5011) in C max. 1 mm und in D max. 2 mm angibt. Für Kantenversatz an Stumpfnähten (507) nennt Therness B: h <= 0,05·t (max. 2 mm), C: h <= 0,1·t (max. 3 mm) und D: h <= 0,15·t (max. 4 mm).",
+  "werte": [
+    {
+      "name": "Mindestwerkstückdicke Anwendungsbereich DIN EN ISO 5817",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenpore (Nr. 2017, t > 3 mm) Gruppe C: Formel",
+      "wert": "d <= 0,2 · s, max. 2 mm",
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenpore (Nr. 2017, t > 3 mm) Gruppe C: max. Porendurchmesser",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenpore (Nr. 2017, t > 3 mm) Gruppe D: Formel",
+      "wert": "d <= 0,3 · s, max. 3 mm",
+      "einheit": "mm"
+    },
+    {
+      "name": "Oberflächenpore (Nr. 2017, t > 3 mm) Gruppe D: max. Porendurchmesser",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Einzelpore (Nr. 2011, Therness) Gruppe B: Formel",
+      "wert": "d <= 0,5 mm oder 0,05 · t",
+      "einheit": "mm"
+    },
+    {
+      "name": "Einzelpore (Nr. 2011, Therness) Gruppe C: Formel",
+      "wert": "d <= 0,5 mm oder 0,1 · t",
+      "einheit": "mm"
+    },
+    {
+      "name": "Einzelpore (Nr. 2011, Therness) Gruppe D: Formel",
+      "wert": "d <= 0,5 mm oder 0,2 · t, max. 3 mm",
+      "einheit": "mm"
+    },
+    {
+      "name": "Porenfeld (Nr. 2012, Therness) Gruppe B: max. Querschnittsflächenanteil",
+      "wert": 2,
+      "einheit": "%"
+    },
+    {
+      "name": "Porenfeld (Nr. 2012, Therness) Gruppe C: max. Querschnittsflächenanteil",
+      "wert": 4,
+      "einheit": "%"
+    },
+    {
+      "name": "Porenfeld (Nr. 2012, Therness) Gruppe D: max. Querschnittsflächenanteil",
+      "wert": 8,
+      "einheit": "%"
+    },
+    {
+      "name": "Einbrandkerbe (Nr. 5011/5012, t > 3 mm) Gruppe B: Formel",
+      "wert": "h <= 0,05 · t, max. 0,5 mm",
+      "einheit": "mm"
+    },
+    {
+      "name": "Einbrandkerbe (Nr. 5011/5012, t > 3 mm) Gruppe B: max. Tiefe",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Einbrandkerbe (Nr. 5011/5012, t > 3 mm) Gruppe C: max. Tiefe (StahlNorm / Sombroek)",
+      "wert": 0.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Durchlaufende Einbrandkerbe (Nr. 5011) Gruppe C: max. Tiefe (Therness)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Einbrandkerbe (Nr. 5011/5012, t > 3 mm) Gruppe D: max. Tiefe (StahlNorm / Sombroek)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Durchlaufende Einbrandkerbe (Nr. 5011) Gruppe D: max. Tiefe (Therness)",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Kantenversatz Stumpfnaht (Nr. 507, Therness) Gruppe B: Formel",
+      "wert": "h <= 0,05 · t, max. 2 mm",
+      "einheit": "mm"
+    },
+    {
+      "name": "Kantenversatz Stumpfnaht (Nr. 507, Therness) Gruppe B: max. Versatz",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Kantenversatz Stumpfnaht (Nr. 507, Therness) Gruppe C: Formel",
+      "wert": "h <= 0,1 · t, max. 3 mm",
+      "einheit": "mm"
+    },
+    {
+      "name": "Kantenversatz Stumpfnaht (Nr. 507, Therness) Gruppe C: max. Versatz",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Kantenversatz Stumpfnaht (Nr. 507, Therness) Gruppe D: Formel",
+      "wert": "h <= 0,15 · t, max. 4 mm",
+      "einheit": "mm"
+    },
+    {
+      "name": "Kantenversatz Stumpfnaht (Nr. 507, Therness) Gruppe D: max. Versatz",
+      "wert": 4,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Nickel",
+      "Titan"
+    ],
+    "verfahren": [
+      "Schmelzschweißen",
+      "Lichtbogenschweißen",
+      "Sichtprüfung"
+    ],
+    "feature": [
+      "Schweißnaht",
+      "Stumpfnaht",
+      "Kehlnaht",
+      "Bewertungsgruppe"
+    ],
+    "groesse": [
+      "t >= 0,5 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://stahlnorm.de/normen/iso-5817",
+      "stelle": "StahlNorm – DIN EN ISO 5817: Bewertungsgruppen B, C und D (Anwendungsbereich, Gruppen B/C/D und Tabelle 1 Auszug t > 3 mm)",
+      "zitat": "Schmelzschweißverbindungen an Stahl, Nickel, Titan und deren Legierungen Werkstückdicken ab 0,5 mm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://stahlnorm.de/normen/iso-5817",
+      "stelle": "StahlNorm – DIN EN ISO 5817, Tabelle 1 Auszug (Oberflächenpore 2017 und Einbrandkerbe 5011/5012, Blechdicken über 3 mm)",
+      "zitat": "OberflächenporeNr. 2017 d ≤ 0,3 s max. 3 mm d ≤ 0,2 s max. 2 mm nicht zulässig EinbrandkerbeNr. 5011 / 5012 h ≤ 0,2 t max. 1 mm h ≤ 0,1 t max. 0,5 mm h ≤ 0,05 t max. 0,5 mm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://stahlnorm.de/normen/iso-5817",
+      "stelle": "StahlNorm – DIN EN ISO 5817, Irrtümer (Riss, Endkraterriss, oberflächenoffener Bindefehler, Kupfereinschluss) und Bezugsnorm-Prinzip",
+      "zitat": "Riss (100) und Endkraterriss (104) sind in allen drei Bewertungsgruppen nicht zulässig — auch in D. Dasselbe gilt für den oberflächenoffenen Bindefehler (401) und den Kupfereinschluss (3042).",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://sombroekwe.com/de/iso-5817-bewertungsgruppen-b-c-d/",
+      "stelle": "Sombroek Welding Engineering – ISO 5817: Bewertungsgruppen B, C und D erklärt (Einbrandkerben 5011/5012 und Zuordnung zu EN 1090-2)",
+      "zitat": "Bei Einbrandkerben (5011/5012) und Werkstoffen über 3 mm Dicke beträgt die zulässige Tiefe 0,2 × t (max. 1 mm) in Gruppe D, 0,1 × t (max. 0,5 mm) in Gruppe C und 0,05 × t (max. 0,5 mm) in Gruppe B.",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.therness.com/blog/iso-5817-level-b-vs-c-vs-d-weld-quality-comparison/",
+      "stelle": "Therness – ISO 5817 Level B vs C vs D: Weld Quality Comparison 2026 (Acceptance limits table: 5011, 5013, 507, 2011, 2012, 100, 401, 4013)",
+      "zitat": "Linear misalignment (butt) 507 h ≤ 0.05t, max 2 mm h ≤ 0.1t, max 3 mm h ≤ 0.15t, max 4 mm",
+      "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://www.therness.com/blog/iso-5817-level-b-vs-c-vs-d-weld-quality-comparison/",
+      "stelle": "Therness – ISO 5817 Level B vs C vs D (Porosity 2011/2012 und Undercut 5011)",
+      "zitat": "Porosity (single pore) 2011 d ≤ 0.5 mm or 0.05t d ≤ 0.5 mm or 0.1t d ≤ 0.5 mm or 0.2t, max 3 mm Porosity (field of pores) 2012 Max 2% cross-section area Max 4% Max 8%",
+      "abgerufen": "2026-12-17"
+    }
+  ],
+  "begruendung": "Schweißnahtunregelmäßigkeiten wie Poren schwächen den tragenden Nahtquerschnitt, während Einbrandkerben am Nahtübergang und Kantenversatz an Stumpfnähten ausgeprägte Kerbwirkungen bzw. örtliche Zusatzbiegespannungen erzeugen und insbesondere unter schwingender Belastung die Ermüdungslebensdauer herabsetzen (StahlNorm, Sombroek, Therness). Um Fertigungsaufwand und Beanspruchung aufeinander abzustimmen, staffelt DIN EN ISO 5817 die zulässigen Grenzmaße in die drei Sätze B (strengste Anforderungen), C (mittel) und D (geringste Anforderungen), während rissartige und flächige Trennungen wie Risse und Bindefehler durchgängig unzulässig bleiben (StahlNorm, Therness).",
+  "ausnahmen": "(1) Quellenabweichung bei Einbrandkerben (5011/5012, t > 3 mm): StahlNorm und Sombroek geben übereinstimmend Gruppe B h <= 0,05·t (max. 0,5 mm), Gruppe C h <= 0,1·t (max. 0,5 mm) und Gruppe D h <= 0,2·t (max. 1 mm) an; Therness nennt für durchlaufende Einbrandkerben (5011) dagegen in Gruppe C max. 1 mm und in Gruppe D max. 2 mm (sowie für nicht durchlaufende Einbrandkerben B max. 1 mm, C/D max. 2 mm) und weist darauf hin, dass die Werte Richtwerte sind und gegen die gültige Normausgabe zu prüfen sind. (2) Anwendungsnorm und Ausführungsklasse: ISO 5817 ist eine Bezugsnorm und legt nicht selbst fest, welche Gruppe für ein Bauteil gilt; dies bestimmt die Anwendungsnorm bzw. Ausführungsspezifikation vor Fertigungsbeginn (im Stahlbau EN 1090-2 §7.6.1: EXC1 -> D, EXC2 -> C mit Ausnahmen D für 506, 601, 2025, EXC3 -> B, EXC4 -> mindestens wie EXC3 mit Zusatzanforderungen; für unterschiedliche Nähte am selben Bauteil können verschiedene Gruppen gelten; StahlNorm, Sombroek, Therness). (3) Nicht erfasst sind Strahlschweißen (dafür ISO 13919-1) sowie Aluminium (dafür ISO 10042 laut Therness); zudem verweist EN 1090-2:2018+A1:2024 noch auf ISO 5817:2014, während aktuell DIN EN ISO 5817:2023-07 gilt (StahlNorm).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweisskonstruktionen_allgemeintoleranzen_iso13920"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    }
+  ]
+}
