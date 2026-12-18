@@ -7,6 +7,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-18
+
+### Added
+
+- Plugin workflow: upload `mechvane-checks.zip` built on Linux as a workflow artifact, verify `plugin check`, `plugin.inspect` and `plugin.install` dry-run against the pinned SolidCraft CLI, and automatically attach `mechvane-checks-<version>.zip` with its SHA256 checksum to the GitHub release on `v*` tags.
+- `docs/installation.md`: added a Plugin section describing how to download the release ZIP and install it via `plugin.install` without a Rust toolchain.
+
+### Changed
+
+- Built and tested with **SolidCraft 0.67.0** (unchanged from 0.1.4).
+- Checks plugin (#372): the thread depth rule follows the material like the Python checks do (argument `material`, else the material saved in the part file, else the material assigned to the bodies) and names it in the message. The material table, its aliases and the ISO tap-drill table now live once in `mechvane/data/thread_engagement.json`, read by Python and embedded in the plugin. The plugin additionally asks for `component.metadata` and `inspect.measure`, so SolidCraft shows a new approval prompt after the update.
+
+### Fixed
+
+- Catalog search (#354): the `back out` and `backing out` glossary phrases match again (phrases made only of stop words are found in the unfiltered word sequence; `out` stays a stop word, so questions with "work out" or "find out" keep their hits), and nested lists and dicts inside `geltungsbereich` no longer raise `TypeError` in `_entries_sig`.
+- Catalog search (#354): remove question-derived phrases from `mechvane/data/katalog_glossar.json` and derive missing English glossary entries from the catalog side. The earlier published holdout hit rate (`en` 0.944) was too high because of this; the corrected value on h01–h44 is `en` 0.833. A new small holdout (`h45`–`h68`, written after the glossary was frozen) gives `en` 0.900, `de` 1.000; `fragen.jsonl` `en` 0.900, `de` 0.935.
+
 ## [0.1.4] - 2026-12-17
 
 ### Added
