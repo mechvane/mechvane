@@ -1,0 +1,183 @@
+{
+  "id": "waelzlager_lebensdauerfaktor_fl",
+  "aussage": "Der dimensionslose Lebensdauerfaktor fL (in deutschen Hochschul- und Herstellerunterlagen auch dynamische Kennzahl fL) verknüpft in der Wälzlager-Vorauswahl die geforderte nominelle Lebensdauer L10h (in Stunden, bei 10 % Ausfallwahrscheinlichkeit nach DIN ISO 281) mit der dynamischen Tragzahl C und der dynamisch äquivalenten Lagerbelastung P. Er ist bezogen auf eine Bezugs-Prüfdauer von 500 h (entsprechend 10⁶ Umdrehungen bei der Bezugsdrehzahl n = 100/3 min⁻¹ ≈ 33,33 min⁻¹) definiert als fL = (L10h / 500)^(1/p), wobei der Lebensdauerexponent p = 3 für Kugellager und p = 10/3 für Rollenlager beträgt. Umgekehrt folgt L10h = 500 h · fL^p (für Kugellager nach UKF: Lh = 500 h · fL³). Zusammen mit dem Drehzahlfaktor fn = (100 / (3 · n))^(1/p) gilt fL = (C / P) · fn bzw. für die erforderliche dynamische Tragzahl Cerf = P · (fL / fn). Für Spindel- und Schrägkugellager nennt UKF Richtwerte von fL = 2,0–3,0 (Kreissägen), 2,5–3,0 (Zentrifugen), 2,5–3,5 (Schleifspindeln), 3,0–4,0 (Bohrspindeln), 3,0–4,5 (Dreh- und Frässpindeln) sowie 3,5–4,5 (Werkstückspindeln); tabellarisch entspricht fL = 1,00 einer Lebensdauer von 500 h, fL = 2,00 von 4000 h, fL = 2,71 von 10000 h, fL = 3,42 von 20000 h und fL = 4,64 von 50000 h.",
+  "werte": [
+    {
+      "name": "Lebensdauerfaktor / dynamische Kennzahl fL aus L10h",
+      "wert": "(L10h / 500)^(1/p)",
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerfaktor fL aus Tragzahl C, Belastung P und Drehzahlfaktor fn",
+      "wert": "(C / P) · fn",
+      "einheit": ""
+    },
+    {
+      "name": "Nominelle Lebensdauer L10h aus Lebensdauerfaktor fL",
+      "wert": "500 · fL^p",
+      "einheit": "h"
+    },
+    {
+      "name": "Erforderliche dynamische Tragzahl Cerf aus fL und fn",
+      "wert": "P · (fL / fn)",
+      "einheit": "N / kN"
+    },
+    {
+      "name": "Bezugs-Prüfdauer für fL = 1 (DIN ISO 281 / HS Anhalt / UKF)",
+      "wert": 500,
+      "einheit": "h"
+    },
+    {
+      "name": "Bezugsdrehzahl für fn = 1 bei 500 h und 10^6 Umdrehungen (HS Anhalt)",
+      "wert": "100/3",
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Lebensdauerexponent p für Kugellager",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerexponent p für Rollenlager",
+      "wert": "10/3",
+      "einheit": ""
+    },
+    {
+      "name": "Nominelle Lebensdauer Lh für Kugellager bei fL = 1,00 (UKF)",
+      "wert": 500,
+      "einheit": "h"
+    },
+    {
+      "name": "Nominelle Lebensdauer Lh für Kugellager bei fL = 2,00 (UKF)",
+      "wert": 4000,
+      "einheit": "h"
+    },
+    {
+      "name": "Nominelle Lebensdauer Lh für Kugellager bei fL = 2,71 (UKF)",
+      "wert": 10000,
+      "einheit": "h"
+    },
+    {
+      "name": "Nominelle Lebensdauer Lh für Kugellager bei fL = 3,42 (UKF)",
+      "wert": 20000,
+      "einheit": "h"
+    },
+    {
+      "name": "Nominelle Lebensdauer Lh für Kugellager bei fL = 4,64 (UKF)",
+      "wert": 50000,
+      "einheit": "h"
+    },
+    {
+      "name": "Richtwertbereich fL für Dreh- und Frässpindeln (UKF)",
+      "bereich": [3.0, 4.5],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwertbereich fL für Bohrspindeln (UKF)",
+      "bereich": [3.0, 4.0],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwertbereich fL für Schleifspindeln (UKF)",
+      "bereich": [2.5, 3.5],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwertbereich fL für Kreissägen (UKF)",
+      "bereich": [2.0, 3.0],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Kugellager",
+      "Rollenlager",
+      "Spindellager",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 28 (Dynamische Kennzahl fL und Drehzahlfaktor fn)",
+      "zitat": "Lagervorauswahl anhand von Erfahrungswerten für bereits ausgeführte Lagerungen (Bezugsdrehzahl 100/3 min−1 , Prüfdauer 500 h, 106 Umdrehungen)",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 3 (Statische Beanspruchung)",
+      "zitat": "mit einer Drehzahl 𝑛𝑛 < 10 min−1 läuft oder [...] große Stoßbelastungen aufnehmen muss [...] gilt als statisch beansprucht.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.ukf.de/files/content/downloads/Lagerkatalog_2014_engl.pdf",
+      "stelle": "UKF Spindellager-Katalog – Calculation Principles, Nominal bearing life Lh (S. 60)",
+      "zitat": "the value of the dynamic load, fL, must first be calculated.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.ukf.de/files/content/downloads/Lagerkatalog_2014_engl.pdf",
+      "stelle": "UKF Spindellager-Katalog – Calculation Principles, Tabelle Nominal bearing life Lh und Gleichung Lh = 500 h · fL^3 (S. 60)",
+      "zitat": "With the calculated value for fL, the nominal bearing life Lh in hours can be determined from the table below. This is in accordance with the International Standard (DIN ISO 281) for a bearing failure rate probability of 10 %.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.ukf.de/files/content/downloads/Lagerkatalog_2014_engl.pdf",
+      "stelle": "UKF Spindellager-Katalog – Calculation Principles, Zwischenwerte (S. 60)",
+      "zitat": "Intermediate values can be found with the following equation: Lh = 500 h · fL3",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.ukf.de/files/content/downloads/Lagerkatalog_2014_engl.pdf",
+      "stelle": "UKF Spindellager-Katalog – Calculation Principles, fL-Richtwerte für Spindel- und Schrägkugellager (S. 60)",
+      "zitat": "The fL-values are based on many years of experience, and are meant [...] to serve as a guideline for new designs.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.ukf.de/files/content/downloads/Lagerkatalog_2014_engl.pdf",
+      "stelle": "UKF Spindellager-Katalog – Calculation Principles, Einfluss realer Betriebsbedingungen (S. 60)",
+      "zitat": "The actual length of services of a bearing, i. e., the running time in [...] condition, e. g., flawless lubrication and prevention of any contamination, [...] including coolants or debris.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/rechner/waelzlagerberechnung/",
+      "stelle": "DI Johannes Strommer – Rechner für Kugellager & Rollenlager (Wälzlager), Abschnitte „Lebensdauer-Exponent p“ und „Hinweis“",
+      "zitat": "Für den Lebensdauer-Exponenten p gelten folgende Werte: p = 3 für Kugellager p = 10/3 für Rollenlager",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.johannes-strommer.com/rechner/waelzlagerberechnung/",
+      "stelle": "DI Johannes Strommer – Rechner für Kugellager & Rollenlager (Wälzlager), Abschnitt „Hintergrundwissen und Formel“",
+      "zitat": "Oftmals werden die beiden Faktoren a1 und aISO gleich 1 gesetzt. Man spricht dann von einer nominellen Lebensdauer.",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "begruendung": "Die Stundengleichung L10h = (10⁶ / (60 · n)) · (C / P)^p wird auf die Bezugsprüfdauer von 500 h bei 100/3 min⁻¹ (10⁶ Umdrehungen) normiert und in den drehzahlabhängigen Faktor fn = (100 / (3 · n))^(1/p) sowie den Lebensdauerfaktor fL = (L10h / 500)^(1/p) aufgespalten (HS Anhalt). Dadurch lassen sich Neukonstruktionen direkt über tabellierte Erfahrungswerte für fL vorauslegen (Cerf = P · fL / fn), ohne die Potenzrechnung bei jedem Entwurfsschritt durchzuführen (HS Anhalt, UKF).",
+  "ausnahmen": "(1) Lagerbauart beim Exponenten p: UKF gibt Lh = 500 h · fL³ sowie die Zahlentabelle für Spindel- und Schrägkugellager (Kugellager mit p = 3) an; bei Rollenlagern gilt dagegen p = 10/3 (HS Anhalt, Johannes Strommer), sodass dieselben fL-Werte nicht 1:1 dieselbe Stundenzahl liefern. (2) Betriebsbedingungen und Zuverlässigkeit: Die fL-Umrechnung beschreibt die nominelle Lebensdauer L10h bei 10 % Ausfallwahrscheinlichkeit (a1 = 1, aISO = 1); mangelhafte Schmierung, Verunreinigung oder Montagefehler verkürzen die tatsächliche Gebrauchsdauer deutlich (UKF, Johannes Strommer). (3) Statische Beanspruchung: Bei sehr niedrigen Drehzahlen n < 10 min⁻¹ oder großen Stoßbelastungen ist das Lager nach statischer Tragzahl C0 statt über fL zu bemessen (HS Anhalt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_drehzahlfaktor_fn"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_dynamische_tragzahl_c"
+    }
+  ]
+}

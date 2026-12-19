@@ -49,15 +49,20 @@ fn material_of(name: &str) -> Result<Material, PluginError> {
     })
 }
 
+/// `design_rules.saved_rules`: the `rules` object saved in the part file (profile, material; `save_rules`), Null for none. Read through `component.metadata` of the design itself;
+/// this layer's entry under the current or the legacy key (mechvane.read_metadata).
+pub fn saved_rules() -> Result<Value, PluginError> {
+    let meta = run("component.metadata", json!({"component": 0}))?;
+    let ours = &meta["metadata"];
+    let entry = [&ours["dev.mechvane"], &ours["io.github.nilsgollub.inventa"]].into_iter().find(|e| truthy(e)).cloned().unwrap_or(Value::Null);
+    Ok(entry["rules"].clone())
+}
+
 /// design_rules.check's material choice: the argument, else `rules.material` of the part file's metadata (save_rules; `component.metadata` of the design itself, `document.metadata` is an edit command for the host),
 /// else the one material assigned to the bodies (Default and unknown groups do not count). None leaves the profile's factor.
 pub fn resolve_material(params: &Value) -> Result<Option<Material>, PluginError> {
     if let Some(m) = params["material"].as_str().filter(|m| !m.is_empty()) { return material_of(m).map(Some) }
-    let meta = run("component.metadata", json!({"component": 0}))?;
-    let ours = &meta["metadata"];
-    // this layer's entry under the current or the legacy key (mechvane.read_metadata)
-    let entry = [&ours["dev.mechvane"], &ours["io.github.nilsgollub.inventa"]].into_iter().find(|e| truthy(e)).cloned().unwrap_or(Value::Null);
-    if let Some(m) = entry["rules"]["material"].as_str().filter(|m| !m.is_empty()) { return material_of(m).map(Some) }
+    if let Some(m) = saved_rules()?["material"].as_str().filter(|m| !m.is_empty()) { return material_of(m).map(Some) }
     let measured = run("inspect.measure", json!({}))?;
     let names: std::collections::BTreeSet<String> = measured["bodies"].as_array().into_iter().flatten()
         .filter_map(|b| b["material"].as_str()).filter(|m| *m != "Default").map(str::to_string).collect();

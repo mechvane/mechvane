@@ -1,0 +1,197 @@
+{
+  "id": "schleifen_rauheit_ra_verfahren_schleifkorn",
+  "aussage": "Durch Schleifen werden in der industriellen Praxis je nach Verfahren, Schleifkorn und Prozessparametern typischerweise Mittenrauwerte von Ra 0,1 bis 1,6 µm erreicht (Feinst- und Polierschleifen bis Ra 0,012 µm; grobes Schleifen bis Ra 6,3 µm). Im Einzelnen liegen mittlere Werkstattwerte beim Rund-Längsschleifen und Rund-Einstechschleifen bei Ra 0,2–0,8 µm (fein bis 0,012 bzw. 0,1 µm; grob 6,3 bzw. 1,6 µm), beim Rund-Planschleifen bei Ra 0,2–1,6 µm und beim Flach-Umfangs- sowie Flach-Stirnschleifen bei Ra 0,4–1,6 µm (fein 0,13 µm; grob 6,3 µm); in optimierter Serienfertigung gibt TDT für Außenrundschleifen und Spitzenlosschleifen Ra 0,1–0,4 µm, für Flachschleifen Ra 0,1–0,8 µm und für Innenrundschleifen Ra 0,2–0,8 µm an. Die erreichbare Rauheit sinkt mit feinerer Schleifkorngröße (höhere Körnungszahl bzw. kleinere µm-Körnung nach FEPA): Bei Edelstahlbändern/-rohren fallen die Ra-Richtwerte von ca. 2,5–3,5 µm (Korn 60) über 1,0–1,6 µm (Korn 120) und 0,4–0,7 µm (Korn 240) bis 0,15–0,3 µm (Korn 600) und ca. 0,1 µm bzw. darunter (Korn 1200); bei Diamant- und CBN-Scheiben ordnet Action Super Abrasive den Körnungen D7 (N1) Ra 0,025 µm, D15/B15 (N3) Ra 0,12 µm, D46/B46 (N5) Ra 0,5 µm und D252/B252 (N8) Ra 3,2 µm zu (TDT empfiehlt mindestens D30/B30 für Ra < 0,4 µm und ab D15/B15 für Ra < 0,2 µm). Zudem ermöglicht der Kornwerkstoff CBN bzw. Diamant wegen höherer Schneidkanten-Formstabilität und bei CBN höherer Schnittgeschwindigkeit (80–120 m/s gegenüber 25–35 m/s bei konventionellem Korund/SiC) und Wärmeleitfähigkeit geringere und über die Standzeit konstantere Ra-Werte.",
+  "werte": [
+    {
+      "name": "Ra Rund-Längsschleifen mittel (technisches-zeichnen.net)",
+      "bereich": [0.2, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Rund-Längsschleifen fein (technisches-zeichnen.net)",
+      "wert": 0.012,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Rund-Längsschleifen grob (technisches-zeichnen.net)",
+      "wert": 6.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Rund-Planschleifen mittel (technisches-zeichnen.net)",
+      "bereich": [0.2, 1.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Außenrundschleifen Serienfertigung (TDT)",
+      "bereich": [0.1, 0.4],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Spitzenlosschleifen Serienfertigung (TDT)",
+      "bereich": [0.1, 0.4],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Innenrundschleifen Serienfertigung (TDT)",
+      "bereich": [0.2, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Flachschleifen Serienfertigung (TDT)",
+      "bereich": [0.1, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Flach-Umfangs- und Flach-Stirnschleifen mittel (technisches-zeichnen.net)",
+      "bereich": [0.4, 1.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Flach-Umfangs- und Flach-Stirnschleifen fein (technisches-zeichnen.net)",
+      "wert": 0.13,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Polierschleifen mittel (technisches-zeichnen.net)",
+      "bereich": [0.05, 0.1],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Polierschleifen fein (technisches-zeichnen.net)",
+      "wert": 0.012,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Edelstahl Korn 60 (EHI)",
+      "bereich": [2.5, 3.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Edelstahl Korn 120 (EHI)",
+      "bereich": [1.0, 1.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Edelstahl Korn 240 (EHI)",
+      "bereich": [0.4, 0.7],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Edelstahl Korn 600 (EHI)",
+      "bereich": [0.15, 0.3],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Richtwert Diamant D7 (N1, Action Super Abrasive)",
+      "wert": 0.025,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Richtwert Diamant D15 / CBN B15 (N3, Action Super Abrasive)",
+      "wert": 0.12,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Richtwert Diamant D46 / CBN B46 (N5, Action Super Abrasive)",
+      "wert": 0.5,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Richtwert Diamant D252 / CBN B252 (N8, Action Super Abrasive)",
+      "wert": 3.2,
+      "einheit": "µm"
+    },
+    {
+      "name": "Schnittgeschwindigkeit konventionelles Schleifen (TDT)",
+      "bereich": [25, 35],
+      "einheit": "m/s"
+    },
+    {
+      "name": "Schnittgeschwindigkeit CBN-Schleifscheiben (TDT)",
+      "bereich": [80, 120],
+      "einheit": "m/s"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Gehärteter Stahl",
+      "Nichteisenmetalle",
+      "Keramik"
+    ],
+    "verfahren": [
+      "Schleifen",
+      "Flachschleifen",
+      "Rundschleifen",
+      "Innenrundschleifen",
+      "Spitzenlosschleifen",
+      "Polierschleifen"
+    ],
+    "feature": [
+      "Oberflächenrauheit",
+      "Funktionsfläche",
+      "Passung",
+      "Lagerstelle",
+      "Dichtfläche"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.tdt-vertrieb.de/oberflaechenrauheit-schleifen/",
+      "stelle": "TDT Vertrieb – Oberflächenrauheit beim Schleifen: Ra-Werte gezielt erreichen, Abschnitte 1. Körnung der Schleifscheibe, 4. Prozessparameter und Tabelle Typische Ra-Werte nach Schleifverfahren",
+      "zitat": "Die Korngröße ist der dominanteste Einflussfaktor auf die Oberflächenrauheit. Je feiner die Körnung, desto geringer die kinematische Rautiefe. Für Schlichtbearbeitungen mit Ra-Anforderungen unter 0,2 µm werden Körnungen ab D15 (Diamant) bzw. B15 (CBN) eingesetzt.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.tdt-vertrieb.de/oberflaechenrauheit-schleifen/",
+      "stelle": "TDT Vertrieb – Abschnitt Warum Diamant- und CBN-Schleifscheiben bessere Oberflächen liefern",
+      "zitat": "Diamant und CBN behalten ihre Korngeometrie über lange Standzeiten. Konventionelle Körner brechen häufiger unkontrolliert und erzeugen wechselnde Schneidenbedingungen.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.tdt-vertrieb.de/oberflaechenrauheit-schleifen/",
+      "stelle": "TDT Vertrieb – Abschnitt 4. Prozessparameter (Schnittgeschwindigkeit und Ausfunkzeit)",
+      "zitat": "Höhere Schnittgeschwindigkeiten reduzieren die Einzelspandicke und verbessern die Oberfläche. Typische Werte liegen bei 25–35 m/s für konventionelle und 80–120 m/s für CBN-Scheiben.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.technisches-zeichnen.net/technisches-zeichnen/diverses/rauheit-fertigungsverfahren.php",
+      "stelle": "technisches-zeichnen.net – Oberfläche: Rauheit & Fertigungsverfahren, Tabelle Fertigungsverfahren und erreichbare Oberflächenrauhigkeit",
+      "zitat": "Zielt man auf eine Rauheit von z.B. Ra 0,1 ab, ist dies mit dem Fertigungsverfahren Drehen nicht mehr zu erreichen. Somit wird eine anschließende Schleifbearbeitung erforderlich.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://ehi-edelstahl.de/ratgeber-k240-k800-rauheit",
+      "stelle": "EHI Edelstahl – Edelstahl schleifen: Korn 60 bis Korn 1200 und Ra erklärt, Abschnitt Was bedeutet die Körnung? und Richtwerttabelle",
+      "zitat": "Eine höhere Körnungszahl steht grundsätzlich für feinere Schleifmittel. Aus der Körnung allein lässt sich kein allgemein verbindlicher Rauheitswert ableiten, weil Ausgangsmaterial, Bearbeitungsfolge, Werkzeugzustand und Messverfahren das Ergebnis beeinflussen.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.actionsuper.ch/de/schleifscheiben/schleifkorn",
+      "stelle": "Action Super Abrasive (ASA) – Schleifkorn, Härte und Konzentration, Abschnitte Diamant, Borazon (CBN) und Tabelle Oberflächenrauheit",
+      "zitat": "Kubisches Bornitrid (CBN) wird in Schleifscheiben zur Bearbeitung gehärteter eisenhaltiger Werkstoffe und Superlegierungen eingesetzt.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.actionsuper.ch/de/schleifscheiben/schleifkorn",
+      "stelle": "Action Super Abrasive (ASA) – Abschnitt Diamant (Werkstoffeignung)",
+      "zitat": "Diamant wird in Schleifscheiben zur Schleifen von Nichteisenmetallen, nichtmetallischen Werkstoffen und Verbundwerkstoffen eingesetzt.",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "begruendung": "Beim Schleifen entsteht die Rauheit durch die kinematische Überlagerung der Schneideneingriffe einzelner Schleifkörner (TDT Vertrieb). Feinere Körnungen erhöhen die Schneidendichte und verringern die kinematische Rautiefe; höhere Schnittgeschwindigkeiten (z. B. 80–120 m/s bei CBN gegenüber 25–35 m/s konventionell) reduzieren die Einzelspandicke, geringe Schlichtzustellungen und Ausfunkumdrehungen bauen elastische Verformungen ab, und formstabile Superabrasive (CBN, Diamant) halten die Scheibentopografie länger konstant als konventionelle Körner (TDT Vertrieb).",
+  "ausnahmen": "(1) Körnung allein bestimmt Ra nicht eindeutig: Ausgangsoberfläche, Werkstoff, Bindung (keramisch, Kunstharz, galvanisch), Abrichtvorschub, Kühlschmierstoff und Maschinensteifigkeit beeinflussen den erreichbaren Ra-Wert erheblich (EHI Edelstahl, TDT Vertrieb, Action Super Abrasive). (2) Verfahrensgrenzen: Beim Innenrundschleifen begrenzt Werkzeugdurchbiegung die erreichbare Güte auf typisch Ra 0,2–0,8 µm (TDT Vertrieb). (3) Werkstoffeignung des Schleifkorns: CBN eignet sich für gehärtete eisenhaltige Werkstoffe und Superlegierungen, Diamant für Nichteisenmetalle, nichtmetallische Werkstoffe und Verbundwerkstoffe (Action Super Abrasive).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_passungen_gleit_press_dicht"
+    }
+  ]
+}

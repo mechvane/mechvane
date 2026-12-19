@@ -99,22 +99,28 @@
       "id": "f11",
       "frage": "Welcher Reibwert wird für das Fügen eines Stahl-auf-Stahl-Pressverbands üblicherweise angesetzt, und in welchem Bereich liegt er bei trockenem bzw. geschmiertem Fügen?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "pressverband_stahl_stahl_haftbeiwert_reibwert"
+      ]
     },
     {
       "id": "f12",
       "frage": "Welcher Ra-Wert in µm ist durch Schleifen typischerweise erreichbar, und wie hängt er von Schleifverfahren und Schleifkorn ab?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schleifen_rauheit_ra_verfahren_schleifkorn"
+      ]
     },
     {
       "id": "f13",
       "frage": "Welcher Rz-Richtwert in µm ist für eine statische Dichtfläche bei O-Ring-Abdichtung üblich?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "oring_dichtflaeche_statisch_oberflaechenrauheit_rz"
+      ]
     },
     {
       "id": "f14",
@@ -177,6 +183,13 @@
     {
       "id": "f22",
       "frage": "Welcher Ra-Wert in µm ist durch Drehen von Stahl typischerweise erreichbar, und welche Vorschub- und Radiusgrößen bestimmen ihn?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f23",
+      "frage": "Welche Haftbeiwerte gelten nach DIN 7190 für Pressverbände mit Mischpaarungen wie Stahl–Gusseisen, Stahl–Aluminiumlegierung oder Stahl–Kupferlegierung im trockenen bzw. geschmierten Zustand?",
       "art": "wert",
       "status": "offen",
       "eintraege": []

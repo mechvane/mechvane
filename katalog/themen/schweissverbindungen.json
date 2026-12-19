@@ -142,22 +142,27 @@
       "id": "f16",
       "frage": "Welche Maßnahmen begrenzen den Verzug geschweißter Bauteile, etwa durch Wärmeeinbringung, Nahtfolge und symmetrische Anordnung?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schweissverzug_begrenzung_waerme_nahtfolge_symmetrie"
+      ]
     },
     {
       "id": "f17",
       "frage": "Welche Bauform ist im Bauformenkatalog der DVS 1612 welcher Kerbfallgruppe zuzuordnen, und nach welchen Merkmalen wird dabei unterschieden?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "DVS 1612 ist ein urheberrechtlich geschütztes, kostenpflichtiges Regelwerk (DVS Media / DIN Media) und auch Roloff/Matek TB 6-11 ist kostenpflichtig; frei zugängliche Quellen (dvs-regelwerk.de, schweissnaht-nachweis.de, limit-fatigue.com, iwis-fem.de, isatec-aachen.de, 2025.help.altair.com, sdcverifier.com) erläutern nur Nennspannungskonzept, MKJ-Kurven, Nahtarten und CP-Klassen nach EN 15085-3, veröffentlichen aber weder den Bauformenkatalog (Anhang B) noch dessen Zuordnung zu Kerbfallgruppen."
     },
     {
       "id": "f18",
       "frage": "Welche Berechnungstemperatur ist für Druckbehälter nach AD 2000-Merkblatt B0 anzusetzen, abhängig von Betriebs- und Auslegungsbedingungen?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "ad2000_b0_berechnungstemperatur_druckbehaelter"
+      ]
     },
     {
       "id": "f19",

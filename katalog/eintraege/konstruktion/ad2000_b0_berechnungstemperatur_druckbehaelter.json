@@ -1,0 +1,140 @@
+{
+  "id": "ad2000_b0_berechnungstemperatur_druckbehaelter",
+  "aussage": "Im Druckbehälterbau nach AD 2000-Merkblatt B 0 (Abschn. 5) ist für Werkstoffauswahl und Festigkeitskennwert K die höchste beim jeweiligen maximal zulässigen Druck PS zu erwartende Berechnungstemperatur T maßgebend; sie muss mindestens so groß sein wie die erwartete tatsächliche Wandtemperatur (oder die bekannte mittlere Wandtemperatur über die Wanddicke). Bei unbeheizten Wandungen gilt T = TSmax = T_Fluid(max) + T_delta (mit Sicherheitszuschlag T_delta für Störungen, Stillstände und Messunsicherheiten). Bei beheizten Bauteilen gilt T = TSmax + T_Zuschlag: Für Beheizung durch Gase, Dämpfe oder Flüssigkeiten beträgt T_Zuschlag = 0 K (maßgebend ist die höchste Heizmitteltemperatur); für Feuer-, Abgas- oder elektrische Heizung beträgt T_Zuschlag = 20 K bei abgedeckter Wand und 50 K bei unmittelbar berührter Wand. Im Wasser-/Dampf- und Heißwasserbereich gelten differenzierte Zuschläge auf Sättigungs- bzw. Heißdampftemperatur (unbeheizte Heißdampfbauteile 15 K bzw. 5 K bei geregelter Temperaturbegrenzung; überwiegend strahlungsbeheizt 50 K bzw. bei Sammlern (30 + s_e) K, mind. 50 K; überwiegend berührungsbeheizt 35 K bzw. (12 + s_e) K, max. 50 K; gegen Strahlung abgedeckt 20 K).",
+  "werte": [
+    {
+      "name": "Berechnungstemperatur bei unbeheizten Wandungen (AD 2000-B0)",
+      "wert": "T_Fluid(max) + T_delta",
+      "einheit": "°C"
+    },
+    {
+      "name": "Berechnungstemperatur bei beheizten Wandungen (AD 2000-B0)",
+      "wert": "T_Fluid(max) + T_delta + T_Zuschlag",
+      "einheit": "°C"
+    },
+    {
+      "name": "Temperaturzuschlag T_Zuschlag bei Beheizung durch Gase, Dämpfe oder Flüssigkeiten (AD 2000-B0)",
+      "wert": 0,
+      "einheit": "K"
+    },
+    {
+      "name": "Temperaturzuschlag T_Zuschlag bei Feuer-, Abgas- oder elektrischer Heizung, abgedeckte Wand (AD 2000-B0)",
+      "wert": 20,
+      "einheit": "K"
+    },
+    {
+      "name": "Temperaturzuschlag T_Zuschlag bei Feuer-, Abgas- oder elektrischer Heizung, unmittelbar berührte Wand (AD 2000-B0)",
+      "wert": 50,
+      "einheit": "K"
+    },
+    {
+      "name": "Temperaturzuschlag Wasser-/Dampfgemisch, überwiegend durch Strahlung beheizt (AD 2000)",
+      "wert": 50,
+      "einheit": "K"
+    },
+    {
+      "name": "Temperaturzuschlag Wasser-/Dampfgemisch, gegen Strahlung abgedeckt (AD 2000)",
+      "wert": 20,
+      "einheit": "K"
+    },
+    {
+      "name": "Temperaturzuschlag Heißdampf, unbeheizte Bauteile (AD 2000)",
+      "wert": 15,
+      "einheit": "K"
+    },
+    {
+      "name": "Temperaturzuschlag Heißdampf, unbeheizt mit Temperaturregelung oder Kühl-/Mischstelle (Messtoleranz)",
+      "wert": 5,
+      "einheit": "K"
+    },
+    {
+      "name": "Temperaturzuschlag Heißdampf, überwiegend durch Berührung beheizt (AD 2000)",
+      "wert": 35,
+      "einheit": "K"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Druckbehälterstahl",
+      "Stahl",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Druckbehälterbau",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Druckbehälter",
+      "Behältermantel",
+      "Boden",
+      "Sammler"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://druckgeraete-online.de/fachbeitraege/wie-ermittelt-man-die-berechnungstemperatur-ts-bei-der-auslegung-von-druckgeraeten/",
+      "stelle": "druckgeraete-online.de – Wie ermittelt man die Berechnungstemperatur von Druckgeräten?, Abschnitte 1, 2.1 und 2.2",
+      "zitat": "Für die Auswahl der Werkstoffe und für die Festlegung des Festigkeitskennwertes ist die höchste bei dem jeweiligen max. zul. Druck PS zu erwartende Berechnungstemperatur maßgebend, die mindestens so groß sein muss wie die zu erwartende tatsächliche Wandtemperatur des jeweiligen Bauteils oder falls die Temperaturänderung über die Wanddicke bekannt ist, die mittlere Wandtemperatur",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://druckgeraete-online.de/fachbeitraege/wie-ermittelt-man-die-berechnungstemperatur-ts-bei-der-auslegung-von-druckgeraeten/",
+      "stelle": "druckgeraete-online.de – Abschnitt 2.2 Ohne Beheizung",
+      "zitat": "Bei unbeheizten Wandungen kann für die Berechnungstemperatur die zulässige max. Temperatur TSmax eingesetzt werden. Der dabei zu berücksichtigende Temperaturzuschlag (Tdelta) für außergewöhnliche Betriebsbedingungen und/oder für Messunsicherheiten bei der Temperaturmessung muss vom Hersteller ermittelt und festgelegt werden und ggf. zur Fluidtemperatur TFluid(max) hinzu addiert werden.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://druckgeraete-online.de/fachbeitraege/wie-ermittelt-man-die-berechnungstemperatur-ts-bei-der-auslegung-von-druckgeraeten/",
+      "stelle": "druckgeraete-online.de – Abschnitt 2.3.1 Zuschläge für beheizte Druckgeräte nach AD 2000-Regelwerk (Tabelle 1)",
+      "zitat": "Gemäß AD 2000-Merkblatt B 0 sind für beheizte Druckgeräte/Bauteile nachstehende Temperaturzuschläge zu berücksichtigen: Beheizungsart T Zuschlag durch Gase, Dämpfe und Flüssigkeiten 0 K Feuer-, Abgas oder elektrischer Heizung bei abdedeckter Wand 20 K bei unmittelbar berührter Wand 50 K",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://druckgeraete-online.de/fachbeitraege/wie-ermittelt-man-die-berechnungstemperatur-ts-bei-der-auslegung-von-druckgeraeten/",
+      "stelle": "druckgeraete-online.de – Abschnitt 2.3.2 Zuschläge Wasser-/Dampf- und Heißwasserbereich nach AD 2000-Regelwerk (Tabelle 2)",
+      "zitat": "Wasser- bzw. Wasserdampf- gemisch Sättigungstemperatur beim max. zul. Druck PS (einschl. hydrostatischer Druck)) 0 K 50 K bei Sammlern3);(30+se) K mind. 50 K (12+se) K, höchstens 50 K 20 K Heißdampf Heißdampf 15 K4) 50 K 35 K 20 K",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://druckgeraete-online.de/fachbeitraege/wie-ermittelt-man-die-berechnungstemperatur-ts-bei-der-auslegung-von-druckgeraeten/",
+      "stelle": "druckgeraete-online.de – Anmerkung 1, Fußnote 4 und Abschnitt 2.4 Sonderfälle",
+      "zitat": "Wird mit der Berechnungstemperatur die Grenztemperatur des Zeitstandsbereiches für den jeweiligen Werkstoff erreicht oder überschritten, so sind die jeweiligen Anwendungsregeln für den Zeitstandsbereich anzuwenden z. B. AD 2000-Merkblatt S 6.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://druckgeraete-online.de/fachbeitraege/wie-ermittelt-man-die-berechnungstemperatur-ts-bei-der-auslegung-von-druckgeraeten/",
+      "stelle": "druckgeraete-online.de – Fußnote 4 (Verminderung Heißdampf-Zuschlag) und Abschnitt 2.4 Sonderfälle",
+      "zitat": "Bei unbeheizten heißdampfführenden Bauteilen kann der Temperaturzuschlag von 15 K auf 5 K (Messtoleranz) vermindert werden, wenn sichergestellt ist, dass die bei der Auslegung vorgesehene Heißdampftemperatur nicht überschritten werden kann.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://druckgeraete-online.de/fachbeitraege/wie-ermittelt-man-die-berechnungstemperatur-ts-bei-der-auslegung-von-druckgeraeten/",
+      "stelle": "druckgeraete-online.de – Abschnitt 2.4 Sonderfälle",
+      "zitat": "Bei Sonderfällen z. B. Ausmauerung ist die Berechnungstemperatur rechnerisch oder durch Messungen zu bestimmen.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/helpdat/rohr/help_ad2000.php",
+      "stelle": "schweizer-fn.de – AD 2000 Info, Tabelle Berechnungstemperatur nach Beheizungsart",
+      "zitat": "Berechnungstemperatur Beheizungsart Berechnungstemperatur durch Gase, Dämpfe oder Flüssigkeiten die höchste Temperatur des Heizmittels Feuer-, Abgas- oder elektrische Beheizung bei abgedeckter Wand die höchste Betriebstemperatur zuzüglich 20 K bei unmittelbar berührter Wand die höchste Betriebstemperatur zuzüglich 50 K",
+      "abgerufen": "2026-12-19"
+    }
+  ],
+  "begruendung": "Um Überlastungen durch überhöhte Werkstofftemperaturen auch bei Störungen, Stillständen oder direkter Beheizung zu vermeiden, koppelt AD 2000-Merkblatt B 0 die Werkstoffauswahl und den Festigkeitskennwert K an die höchste bei PS zu erwartende Wandtemperatur (bzw. mittlere Wandtemperatur). Da bei Feuer-, Abgas-, elektrischer oder Strahlungsbeheizung die Wand heißer werden kann als das Medium, verlangt das Regelwerk feste Temperaturzuschläge auf die Fluid- bzw. Betriebstemperatur (druckgeraete-online.de, schweizer-fn.de).",
+  "ausnahmen": "Hinweise und Grenzen aus den Quellen: (1) Zeitstandbereich: Erreicht oder überschreitet die Berechnungstemperatur die Grenztemperatur des Zeitstandbereichs des Werkstoffs, sind die Regeln für den Zeitstandbereich (z. B. AD 2000-Merkblatt S 6) anzuwenden (druckgeraete-online.de). (2) Sonderfälle wie Ausmauerungen erfordern eine rechnerische oder messtechnische Bestimmung der Berechnungstemperatur (druckgeraete-online.de). (3) Bei unbeheizten heißdampfführenden Bauteilen darf der Zuschlag von 15 K auf 5 K (Messtoleranz) vermindert werden, wenn Temperaturregelung, Kühl-/Mischstellen oder schaltungstechnische Maßnahmen eine Überschreitung der Heißdampftemperatur sicher ausschließen (druckgeraete-online.de). (4) Angaben zur Festlegung tiefster Berechnungstemperaturen (Tieftemperaturbereich) enthält die frei zugängliche Sekundärliteratur zu AD 2000-B0 nicht beziffert (nicht belegt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_festigkeitskennwert_k_erhoehte_temperatur"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_b0_sicherheitsbeiwerte_streckgrenze_zeitstandfestigkeit"
+    }
+  ]
+}

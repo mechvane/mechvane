@@ -1,0 +1,215 @@
+{
+  "id": "waelzlager_richtwerte_lebensdauer_l10h",
+  "aussage": "Die anzustrebende nominelle Lebensdauer L10h nach ISO 281 (90 % Überlebenswahrscheinlichkeit) richtet sich nach Maschinenart, täglicher Betriebsdauer, Auslastung und Sicherheitsanforderungen. Nach SKF-Richtwerten (Tabelle 9) gelten: Haushaltsgeräte, Landmaschinen, Instrumente und Medizintechnik 300–3 000 h; kurzzeitiger/unterbrochener Betrieb (Elektrohandwerkzeuge, Montagekrane, Baumaschinen) 3 000–8 000 h; kurzzeitiger Betrieb mit hoher Zuverlässigkeit (Aufzüge, Stückgutkrane) 8 000–12 000 h; 8-Stunden-Betrieb ohne stete Vollauslastung (allgemeine Zahnradantriebe, ortsfeste Elektromotoren, Kreiselbrecher) 10 000–25 000 h; 8-Stunden-Betrieb mit Vollauslastung (Werkzeugmaschinen, Holzbearbeitungsmaschinen, Gebläse, Förderbandrollen, Druckmaschinen, Zentrifugen) 20 000–30 000 h; 24-Stunden-Dauerbetrieb (Walzwerksgetriebe, mittelschwere Elektromaschinen, Kompressoren, Pumpen, Textilmaschinen) 40 000–50 000 h; Windenergieanlagen 30 000–100 000 h; Wasserwerke, Drehöfen, Hochseeschiff-Getriebe 60 000–100 000 h; große Elektromaschinen, Kraftanlagen, Grubenpumpen/-gebläse und Schiffslaufwellen > 100 000 h. Schaeffler (HR 1, Abschn. 1.10) unterscheidet nach Einbaustelle zwischen Kugel- und Rollenlagern (z. B. Universalgetriebe 4 000–14 000 h vs. 5 000–20 000 h; Kreiselpumpen 14 000–46 000 h vs. 20 000–75 000 h; Druckmaschinen 32 000–46 000 h vs. 50 000–75 000 h) sowie praxisüblicher Gebrauchsdauer.",
+  "werte": [
+    {
+      "name": "Haushaltsgeräte, landwirtschaftliche Maschinen, Instrumente, Medizintechnik: L10h-Richtwert (SKF / Ranieri)",
+      "bereich": [
+        300,
+        3000
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Kurzzeitiger/unterbrochener Betrieb (Elektrohandwerkzeuge, Montagekrane, Baumaschinen): L10h-Richtwert (SKF / Ranieri)",
+      "bereich": [
+        3000,
+        8000
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Kurzzeitiger Betrieb mit hoher Zuverlässigkeit (Aufzüge, Stückgutkrane): L10h-Richtwert (SKF)",
+      "bereich": [
+        "8 000",
+        "12 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Achtstündiger Betrieb, nicht stets voll ausgelastet (allgemeine Getriebe, ortsfeste Elektromotoren, Kreiselbrecher): L10h-Richtwert (SKF)",
+      "bereich": [
+        "10 000",
+        "25 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Achtstündiger Betrieb, voll ausgelastet (Werkzeugmaschinen, Gebläse, Förderbandrollen, Druckmaschinen, Zentrifugen): L10h-Richtwert (SKF)",
+      "bereich": [
+        "20 000",
+        "30 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Tag- und Nachtbetrieb (Walzwerksgetriebe, mittelschwere Elektromaschinen, Kompressoren, Pumpen, Textilmaschinen): L10h-Richtwert (SKF)",
+      "bereich": [
+        "40 000",
+        "50 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Wasserwerke, Drehöfen, Hochseeschiff-Getriebe: L10h-Richtwert (SKF)",
+      "bereich": [
+        "60 000",
+        "100 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Große Elektromaschinen, Kraftanlagen, Grubenpumpen/-gebläse, Schiffslaufwellen: L10h-Richtwert (SKF)",
+      "wert": "> 100 000",
+      "einheit": "h"
+    },
+    {
+      "name": "Universalgetriebe / Getriebemotoren: empfohlene Lebensdauer Kugellager (Schaeffler HR 1)",
+      "bereich": [
+        "4 000",
+        "14 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Universalgetriebe / Getriebemotoren: empfohlene Lebensdauer Rollenlager (Schaeffler HR 1)",
+      "bereich": [
+        "5 000",
+        "20 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Kreiselpumpen: empfohlene Lebensdauer Kugellager (Schaeffler HR 1)",
+      "bereich": [
+        "14 000",
+        "46 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Kreiselpumpen: empfohlene Lebensdauer Rollenlager (Schaeffler HR 1)",
+      "bereich": [
+        "20 000",
+        "75 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Druckmaschinen: empfohlene Lebensdauer Kugellager (Schaeffler HR 1)",
+      "bereich": [
+        "32 000",
+        "46 000"
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Druckmaschinen: empfohlene Lebensdauer Rollenlager (Schaeffler HR 1)",
+      "bereich": [
+        "50 000",
+        "75 000"
+      ],
+      "einheit": "h"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "100Cr6"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Kugellager",
+      "Rollenlager",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d1968035fe76/pdf_preview_medium/0901d1968035fe76_pdf_preview_medium.pdf",
+      "stelle": "SKF Hauptkatalog Wälzlager PUB BU/P1 10000/2 DE, Tabelle 9 Richtwerte für die erforderliche Lebensdauer, S. 83",
+      "zitat": "Haushaltsgeräte, landwirtschaftliche Maschinen, Instrumente, medizintechnische Geräte 300 … 3 000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d1968035fe76/pdf_preview_medium/0901d1968035fe76_pdf_preview_medium.pdf",
+      "stelle": "SKF Hauptkatalog Wälzlager PUB BU/P1 10000/2 DE, Tabelle 9, S. 83 (achtstündiger Betrieb)",
+      "zitat": "Maschinen für täglich achtstündigen Betrieb, die nicht stets voll ausgelastet werden: Zahnradantriebe für allgemeine Anwendungsfälle, ortsfeste Elektromotoren, Kreiselbrecher 10 000 … 25 000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d1968035fe76/pdf_preview_medium/0901d1968035fe76_pdf_preview_medium.pdf",
+      "stelle": "SKF Hauptkatalog Wälzlager PUB BU/P1 10000/2 DE, Tabelle 9, S. 83 (achtstündiger Vollbetrieb)",
+      "zitat": "Maschinen für täglich achtstündigen Betrieb, die voll ausgelastet werden: Werkzeugmaschinen, Holzbearbeitungsmaschinen, Maschinen für Fabrikationsbetriebe, Kräne für Massengüter, Gebläse, Förderbandrollen, Druckmaschinen, Separatoren und Zentrifugen 20 000 … 30 000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d1968035fe76/pdf_preview_medium/0901d1968035fe76_pdf_preview_medium.pdf",
+      "stelle": "SKF Hauptkatalog Wälzlager PUB BU/P1 10000/2 DE, Tabelle 9, S. 83 (Tag- und Nachtbetrieb / Großanlagen)",
+      "zitat": "Maschinen für Tag- und Nachtbetrieb: Walzwerksgetriebe, mittelschwere Elektromaschinen, Kompressoren, Grubenaufzüge, Pumpen, Textilmaschinen 40 000 … 50 000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d1968035fe76/pdf_preview_medium/0901d1968035fe76_pdf_preview_medium.pdf",
+      "stelle": "SKF Hauptkatalog Wälzlager PUB BU/P1 10000/2 DE, Tabelle 9, S. 83 (Großanlagen)",
+      "zitat": "Große Elektromaschinen, Kraftanlagen, Grubenpumpen und -gebläse, Laufwellen für Hochseeschiffe > 100 000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 Wälzlager, Abschn. 1.10 Anhaltswerte für die Dimensionierung, S. 45",
+      "zitat": "Die Werte für die empfohlene Lebensdauer sind Anhaltswerte für übliche Betriebsbedingungen u45|e6 bis u49|e22. Zusätzlich sind in den Tabellen die Gebrauchsdauern angegeben, die an verschiedenen Einbaustellen in der Praxis gewöhnlich erreicht werden. Lager nicht überdimensionieren, da sonst die erforderliche Mindestbelastung nicht eingehalten werden kann.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 Wälzlager, Tabelle e15 Getriebe im allgemeinen Maschinenbau, S. 47",
+      "zitat": "Universalgetriebe 4 000 14 000 5 000 20 000 5 000 20 000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 Wälzlager, Tabelle e17 Pumpen, Gebläse, Kompressoren, S. 48",
+      "zitat": "Kreiselpumpen 14 000 46 000 20 000 75 000 20 000 50 000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 Wälzlager, Tabelle e22 Papier- und Druckmaschinen, S. 49",
+      "zitat": "Druckmaschinen 32 000 46 000 50 000 75 000 30 000 60 000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.normion.de/waelzlager/lebensdauer-berechnen/",
+      "stelle": "NORMION – Lebensdauer von Wälzlagern berechnen (ISO 281 und SKF-Richtwerte)",
+      "zitat": "Die nominelle Lebensdauer L10 nach ISO 281 ist die Ermüdungslebensdauer, die 90 % einer ausreichend großen Gruppe scheinbar gleicher Lager erreichen oder überschreiten.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.ranieritech.com/en/strumenti/scelta-cuscinetti-durata-iso-281/",
+      "stelle": "Ranieri Engineering – Rolling bearing selection and verification, Abschnitt Required life by machine type",
+      "zitat": "Reference values for the specification life, used as a starting point in manufacturers' catalogues: Household appliances, instruments, agricultural machinery: 300–3000 hours Machines for intermittent use (portable tools, hoists, construction machinery): 3000–8000 hours",
+      "abgerufen": "2026-12-19"
+    }
+  ],
+  "begruendung": "Da die Ermüdungslebensdauer eines einzelnen Wälzlagers stark streut, definiert ISO 281 die nominelle Lebensdauer L10h als 90-%-Überlebensquantil in Betriebsstunden bei konstanter Drehzahl (NORMION). Die Hersteller-Richtwerte (SKF, Schaeffler HR 1) skalieren die geforderte Stundenzahl entsprechend der jährlichen Laufzeit, Auslastung und den Ausfallfolgen von 300–3 000 h bei sporadisch genutzten Geräten bis über 100 000 h bei Kraftwerks- und Dauerlaufanlagen.",
+  "ausnahmen": "Hinweise und Abweichungen zwischen den Quellen: (1) Schaeffler HR 1 weist für Kugel- und Rollenlager getrennte empfohlene Lebensdauern aus (Rollenlager liegen z. B. bei Universalgetrieben mit 5 000–20 000 h und bei Kreiselpumpen mit 20 000–75 000 h höher als Kugellager mit 4 000–14 000 h bzw. 14 000–46 000 h) und stellt ihnen die in der Praxis erreichten Gebrauchsdauern gegenüber; SKF fasst in Tabelle 9 dagegen allgemeine Spannen je Maschinenkategorie zusammen. (2) Schaeffler HR 1 warnt ausdrücklich davor, Lager überzudimensionieren, weil sonst die erforderliche Mindestbelastung nicht eingehalten werden kann. (3) Für Radsatzlager von Schienenfahrzeugen geben sowohl SKF (Tabelle 10) als auch Schaeffler (Tabelle e7) die Lebensdauer nicht in Betriebsstunden, sondern in Millionen Laufkilometern an.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_lebensdauerfaktor_fl"
+    }
+  ]
+}

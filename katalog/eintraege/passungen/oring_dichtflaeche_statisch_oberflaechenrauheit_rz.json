@@ -1,0 +1,116 @@
+{
+  "id": "oring_dichtflaeche_statisch_oberflaechenrauheit_rz",
+  "aussage": "Für eine statische Dichtfläche (Gegen-/Kontaktfläche) bei O-Ring-Abdichtung ist üblicherweise eine gemittelte Rautiefe von höchstens Rz = 6,3 µm (entsprechend Ra <= 1,6 µm) vorzusehen; beide Dichtungshersteller-Quellen (COG O-Ring 1x1 und O-Ring-Stocks) nennen Rz <= 6,3 µm für die statische Dichtfläche. Für den Nutgrund und die Nutflanken empfiehlt COG ebenfalls Rz <= 6,3 µm (Ra <= 1,6 µm), während O-Ring-Stocks bis zu Rz <= 10 µm (Ra <= 3,2 µm) am Nutgrund und Rz <= 12,5 µm (Ra <= 6,3 µm) an den Nutflanken zulässt. Für statische Vakuumabdichtungen wird die Dichtfläche strenger auf Rz <= 1,6 µm (Ra <= 0,8 µm) begrenzt.",
+  "werte": [
+    {
+      "name": "Statische O-Ring-Dichtfläche: maximale gemittelte Rautiefe Rz (COG / O-Ring-Stocks)",
+      "wert": 6.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Statische O-Ring-Dichtfläche: maximaler Mittenrauwert Ra (COG / O-Ring-Stocks)",
+      "wert": 1.6,
+      "einheit": "µm"
+    },
+    {
+      "name": "Statischer O-Ring-Nutgrund: maximale Rautiefe Rz (COG 6,3 µm vs. O-Ring-Stocks 10 µm)",
+      "bereich": [
+        6.3,
+        10
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Statischer O-Ring-Nutgrund: maximaler Mittenrauwert Ra (COG 1,6 µm vs. O-Ring-Stocks 3,2 µm)",
+      "bereich": [
+        1.6,
+        3.2
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Statische O-Ring-Nutflanken: maximale Rautiefe Rz (COG 6,3 µm vs. O-Ring-Stocks 12,5 µm)",
+      "bereich": [
+        6.3,
+        12.5
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Statische O-Ring-Vakuumdichtfläche: maximale Rautiefe Rz (O-Ring-Stocks)",
+      "wert": 1.6,
+      "einheit": "µm"
+    },
+    {
+      "name": "Statische O-Ring-Vakuumdichtfläche: maximaler Mittenrauwert Ra (O-Ring-Stocks)",
+      "wert": 0.8,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Fräsen",
+      "Schleifen"
+    ],
+    "feature": [
+      "O-Ring-Nut",
+      "Dichtfläche",
+      "Oberflächenrauheit"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.cog.de/fileadmin/downloads/COG_O-Ring_1x1.pdf",
+      "stelle": "C. Otto Gehrckens (COG) – Das O-Ring 1x1, S. 25, Abschnitt Oberflächenrauheiten",
+      "zitat": "Die Anforderungen an die Oberflächen hängen vor allem von den Einsatzgebieten ab, so dass sich keine allgemein gültigen Grenzwerte für die Rauheitswerte angeben lassen. In unten stehender Tabelle sind Werte für die Oberflächenrauheit angegeben, die den Großteil an möglichen Dichtungsanwendungen abdecken. Die Werte sind lediglich als Empfehlungen zu betrachten.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.cog.de/fileadmin/downloads/COG_O-Ring_1x1.pdf",
+      "stelle": "C. Otto Gehrckens (COG) – Das O-Ring 1x1, S. 25, Tabelle Werte für die Oberflächenrauheit",
+      "zitat": "Oberfläche Anwendung Rz (µm) Ra (µm) Nutgrund (B) statisch 6,3 1,6 Nutflanken (B) statisch 6,3 1,6 Dichtfläche (A) statisch 6,3 1,6",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.o-ring-stocks.eu/de/wissensbasis/o-ring-nuten/o-ring-nut-statisch/",
+      "stelle": "O-Ring-Stocks – Wissensbasis O-Ring-Nut Statisch, Abschnitt Oberflächenbearbeitung",
+      "zitat": "Die Oberflächenqualität der Dichtfläche ist direkt entscheidend für die Dichtheit, besonders bei niedrigen Betriebsdrücken, bei denen der Kontaktdruck des Rings begrenzt ist. Eine einzige Drehrille oder ein Kratzer reicht für einen kontinuierlichen Leckpfad entlang des Rings aus. Für Vakuum gelten strengere Werte.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.o-ring-stocks.eu/de/wissensbasis/o-ring-nuten/o-ring-nut-statisch/",
+      "stelle": "O-Ring-Stocks – Wissensbasis O-Ring-Nut Statisch, Tabelle Oberflächenbearbeitung",
+      "zitat": "Oberfläche Ra max. (µm) Rz max. (µm) Rmax (µm) Dichtfläche 1,6 6,3 10 Nutgrund 3,2 10 12,5 Nutflanken 6,3 12,5 16 Vakuum: Dichtfläche 0,8 1,6 3,2",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.vogel-gruppe.de/fileadmin/user_upload/Produktinformationen_Parker/O-Ringe/Parker_O-Ringe_Handbuch_Pdf_ODE5705.pdf",
+      "stelle": "Parker Hannifin – O-Ring Handbuch ODE 5705, Kap. 6.15 Rauheit von Dichtflächen, S. 118",
+      "zitat": "Dabei sind die Anforderungen an die jeweils ruhende Dichtfläche mit Rt ≤ 6.3 µm (alt: Rauheit DIN 3141; neu: √Rt6,3 Rauheit DIN IS0 1302) geringer als die an bewegten Flächen.",
+      "abgerufen": "2026-12-19"
+    }
+  ],
+  "begruendung": "Die Oberflächenrauheit der statischen Dichtfläche ist unmittelbar für die Dichtheit verantwortlich, insbesondere bei geringen Betriebsdrücken mit begrenztem Anpressdruck des Elastomers; schon eine einzelne Drehrille oder ein Kratzer kann einen durchgehenden Leckagepfad entlang des O-Rings bilden (O-Ring-Stocks).",
+  "ausnahmen": "Hinweise und Abweichungen zwischen den Quellen: (1) Die genannten Werte sind Empfehlungen für den Großteil der Einsatzfälle, nicht starr allgemeingültig (COG). (2) Abweichung bei Nutgrund und Nutflanken: COG empfiehlt einheitlich Rz <= 6,3 µm (Ra <= 1,6 µm), während O-Ring-Stocks am Nutgrund bis Rz <= 10 µm (Ra <= 3,2 µm) und an den Nutflanken bis Rz <= 12,5 µm (Ra <= 6,3 µm) angibt. (3) Vakuumanwendungen erfordern auf der Dichtfläche strengere Werte von Rz <= 1,6 µm bzw. Ra <= 0,8 µm (O-Ring-Stocks). (4) Parker O-Ring Handbuch ODE 5705 spezifiziert für ruhende Dichtflächen alternativ Rt <= 6,3 µm (Kap. 6.15) statt Rz.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oring_oberflaechenrauheit_statisch"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_passungen_gleit_press_dicht"
+    }
+  ]
+}

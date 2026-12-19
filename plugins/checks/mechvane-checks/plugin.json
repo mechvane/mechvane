@@ -36,12 +36,11 @@
             },
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "fdm_0.4"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -78,12 +77,11 @@
           "properties": {
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "fdm_0.4"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -115,12 +113,11 @@
           "properties": {
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "fdm_0.4"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -152,12 +149,11 @@
           "properties": {
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "fdm_0.4"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -189,12 +185,11 @@
           "properties": {
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "fdm_0.4"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -230,12 +225,11 @@
           "properties": {
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "fdm_0.4"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -282,12 +276,11 @@
           "properties": {
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "fdm_0.4"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -319,12 +312,11 @@
           "properties": {
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "cnc_alu"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -356,12 +348,11 @@
           "properties": {
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "cnc_alu"
+              ]
             },
             "build_direction": {
               "type": "string",
@@ -399,12 +390,11 @@
             },
             "profile": {
               "type": "string",
-              "title": "Profile",
+              "title": "Profile (empty: the one saved in the part, else the default of the entry)",
               "enum": [
                 "fdm_0.4",
                 "cnc_alu"
-              ],
-              "default": "fdm_0.4"
+              ]
             },
             "build_direction": {
               "type": "string",

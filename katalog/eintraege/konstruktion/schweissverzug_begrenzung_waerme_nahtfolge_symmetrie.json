@@ -1,0 +1,156 @@
+{
+  "id": "schweissverzug_begrenzung_waerme_nahtfolge_symmetrie",
+  "aussage": "Schweißverzug (Querschrumpfung, Längsschrumpfung, Winkelverzug sowie Beulen bei Blechen unter etwa 4 mm) lässt sich konstruktiv und fertigungstechnisch durch vier Ansatzpunkte begrenzen: (1) Wärmeeinbringung und Nahtvolumen minimieren: Das a-Maß nach statischer Erfordernis wählen (im Maschinenbau reichen oft a = 3 bis 4 mm; das Kehlnahtvolumen wächst quadratisch mit a, sodass a = 4 mm statt a = 3 mm rund 78 % mehr Schweißgut und Schrumpfkraft erzeugt), unterbrochene Nähte statt Durchgangsnähten nutzen wo keine Dichtheit gefordert ist, kreuzende Nähte vermeiden (oder Ausnehmungen vorsehen), dünne Querschnitte wählen bzw. dicke Querschnitte vorwärmen und bei dünnen Bauteilen energiearme bzw. hochkonzentrierte Verfahren (z. B. Laserhandschweißen oder angepasstes WIG) einsetzen; (2) Symmetrische Anordnung: Schweißnähte möglichst paarig/symmetrisch zur Schwerachse anordnen und bei zweiseitigen Anschlüssen abwechselnd von beiden Seiten schweißen, damit sich die Schrumpfkräfte gegenseitig aufheben; (3) Geplante Nahtfolge: Bauteile im Schweißfolgeplan möglichst frei beweglich halten, von der Mitte nach außen heften, kurze Nähte in einem Zug durchschweißen und lange Nähte im Pilgerschrittverfahren (in kurzen Abschnitten von der Mitte zum Rand hin bzw. entgegen der Gesamtrichtung) ausführen, um Querschrumpfungen gleichmäßig zu verteilen und Längsschrumpfungen sowie Wärmestau abzumindern; (4) Vorspannen, Einspannen und Nacharbeit: Entgegengesetztes Vorhalten/Vorspannen bzw. Vorknicken kompensiert erwarteten Winkelverzug; steife Spannvorrichtungen begrenzen zwar die Formänderung, erhöhen aber die Eigenspannungen, weshalb vor Präzisionsbearbeitung (übliche Bearbeitungszugabe 3 bis 5 mm an Funktionsflächen) Spannungsarmglühen bei 550 bis 620 °C (Faustwert rund 2 min/mm Wanddicke) oder ggf. Flammrichten bei 550 bis 700 °C eingesetzt wird.",
+  "werte": [
+    {
+      "name": "Blechdicke unterhalb derer Schrumpfspannungen verstärkt zum Beulen führen",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Übliches Kehlnaht-a-Maß für viele Maschinenbau-Anschlüsse (Statik maßgebend)",
+      "bereich": [3, 4],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mehrvolumen Schweißgut einer Kehlnaht bei a = 4 mm gegenüber a = 3 mm",
+      "wert": 78,
+      "einheit": "%"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient Baustahl (Verzugsvergleich)",
+      "wert": 12,
+      "einheit": "µm/(m·K)"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient austenitischer Edelstahl (Verzugsvergleich)",
+      "wert": 16,
+      "einheit": "µm/(m·K)"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient Aluminium (Verzugsvergleich)",
+      "wert": 23,
+      "einheit": "µm/(m·K)"
+    },
+    {
+      "name": "Übliche Bearbeitungszugabe an Funktionsflächen von Schweißkonstruktionen",
+      "bereich": [3, 5],
+      "einheit": "mm"
+    },
+    {
+      "name": "Temperaturbereich Spannungsarmglühen vor Zerspanung",
+      "bereich": [550, 620],
+      "einheit": "°C"
+    },
+    {
+      "name": "Haltezeit-Faustwert beim Spannungsarmglühen je Millimeter Wanddicke",
+      "wert": 2,
+      "einheit": "min/mm"
+    },
+    {
+      "name": "Lokale Erwärmungstemperatur auf der Gegenseite beim Flammrichten",
+      "bereich": [550, 700],
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "Stahl",
+      "austenitischer Edelstahl",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Schweißen",
+      "MAG-Schweißen",
+      "WIG-Schweißen",
+      "Laserhandschweißen"
+    ],
+    "feature": [
+      "Schweißkonstruktion",
+      "Kehlnaht",
+      "Stumpfnaht",
+      "Schweißfolgeplan",
+      "Pilgerschrittverfahren"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweissaufsicht-kompakt.de/schweissnaehte/",
+      "stelle": "Schweißaufsicht kompakt (Dipl.-Ing. (FH) Reinhard Örtl) – Anforderungen an die Schweißnaht, Abschnitt „Maßnahmen gegen Schrumpfungen und Schrumpfspannungen“ und „Schweißfolgeplan“",
+      "zitat": "Der Schweißnahtquerschnitt (Nahtvolumen) ist möglichst gering zu bemessen (aber Mindestdicke beachten). Das heißt, es sind keine dickeren Nähte als rechnerisch erforderlich zu wählen.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.schweissaufsicht-kompakt.de/schweissnaehte/",
+      "stelle": "Schweißaufsicht kompakt – Anforderungen an die Schweißnaht, Abschnitt „Schweißfolgeplan“",
+      "zitat": "Lange Nähte sind im Pilgerschritt auszuführen. Die Schweißung erfolgt dabei von der Mitte zum Rand hin. Hierdurch werden die Querschrumpfungen auf die gesamte Nahtlänge gleichmäßig verteilt und die Längsschrumpfungen werden abgemindert.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.schweissaufsicht-kompakt.de/schweissnaehte/",
+      "stelle": "Schweißaufsicht kompakt – Anforderungen an die Schweißnaht, Abschnitt „Konstruktive Maßnahmen“ und „Schrumpfungsrichtungen“",
+      "zitat": "Eine Behinderung des Schweißverzugs kann durch steife Einspannung erfolgen; dies hat aber höhere Schweißeigenspannungen zur Folge.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.schweissaufsicht-kompakt.de/schweissnaehte/",
+      "stelle": "Schweißaufsicht kompakt – Anforderungen an die Schweißnaht, Abschnitt „Konstruktive Maßnahmen“ (Vorspannen, unterbrochene und kreuzende Nähte)",
+      "zitat": "entgegengesetztes Vorspannen bei zu erwartenden Krümmungen bzw. Vorknicken bei Winkelschrumpfungen",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.fries-gmbh.de/wissen/verzug-beim-schweissen/",
+      "stelle": "Fries GmbH – Verzug beim Schweißen: Ursachen und Gegenmaßnahmen, Abschnitt „Welche Faktoren verstärken den Verzug?“",
+      "zitat": "Das Volumen einer Kehlnaht wächst mit dem Quadrat des a-Maßes. Eine Naht mit a = 4 statt a = 3 bedeutet rund 78 Prozent mehr aufgeschmolzenes Material und entsprechend mehr Schrumpf.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.fries-gmbh.de/wissen/verzug-beim-schweissen/",
+      "stelle": "Fries GmbH – Verzug beim Schweißen: Ursachen und Gegenmaßnahmen, Abschnitt „Was kann die Konstruktion gegen Verzug tun?“",
+      "zitat": "Symmetrisch anordnen. Nähte möglichst paarig zur Schwerachse des Bauteils legen, damit sich Schrumpfkräfte gegenseitig aufheben.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.fries-gmbh.de/wissen/verzug-beim-schweissen/",
+      "stelle": "Fries GmbH – Verzug beim Schweißen: Ursachen und Gegenmaßnahmen, Abschnitt „Welche Maßnahmen helfen in der Fertigung?“",
+      "zitat": "Geheftet wird von der Mitte nach außen, geschweißt in einer geplanten Folge, die das Bauteil abwechselnd von beiden Seiten belastet. Beim Pilgerschrittverfahren wird die Naht in kurzen Abschnitten entgegen der Gesamtrichtung geschweißt, damit sich Wärme nicht vor der Naht aufstaut.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.fries-gmbh.de/wissen/verzug-beim-schweissen/",
+      "stelle": "Fries GmbH – Verzug beim Schweißen: Ursachen und Gegenmaßnahmen, Abschnitte „Was tun, wenn das Bauteil schon verzogen ist?“ und „Häufige Fragen“",
+      "zitat": "Spannungsarmglühen bei 550 bis 620 °C (Haltezeit als Faustwert rund 2 Minuten je Millimeter Wanddicke) baut Eigenspannungen ab und verhindert, dass sich ein Bauteil bei der späteren Zerspanung erneut verzieht",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.fries-gmbh.de/wissen/verzug-beim-schweissen/",
+      "stelle": "Fries GmbH – Verzug beim Schweißen: Ursachen und Gegenmaßnahmen, Abschnitt „Welche Faktoren verstärken den Verzug?“ (Werkstoff und Blechdicke)",
+      "zitat": "Austenitischer Edelstahl dehnt sich mit rund 16 µm/(m·K) etwa ein Drittel stärker aus als Baustahl mit rund 12 µm/(m·K) und leitet Wärme schlechter ab.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "http://www.peterknoedel.de/papers/2006_Konstruieren.pdf",
+      "stelle": "Dr.-Ing. Peter Knödel (DVS-SL Eslohe, 2006) – Schweißgerechtes Konstruieren an ausgewählten Beispielen, Kap. 3.6, S. 11",
+      "zitat": "Beim Schweißen entstehen Eigenspannungen, wenn sich die erhitzten Bereiche des Werkstoffes beim Abkühlen nicht ungehindert verformen können. Je mehr ich an einem Bauteil „herumschweiße“, desto mehr Eigenspannungen erzeuge ich.",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "begruendung": "Durch die lokale Wärmezufuhr entstehen im Bauteil Ausdehnungen, die vom kalten Umfeld behindert werden und zu plastischen Stauchungen führen; beim Abkühlen schrumpft das Schweißgut gegen den Widerstand des angrenzenden Werkstoffs, wodurch Verzug und Eigenspannungen entstehen (Schweißaufsicht kompakt, Fries GmbH, Knödel). Kleinere Nahtquerschnitte und geringere Streckenenergie verkleinern das schrumpfende Schmelzvolumen, symmetrische Nahtanordnung sowie wechselnde/pilgerschrittartige Nahtfolgen gleichen Schrumpfkräfte aus und verhindern Wärmestau, und freie Beweglichkeit während des Schweißens vermeidet unnötig hohe Eigenspannungen (Schweißaufsicht kompakt, Fries GmbH).",
+  "ausnahmen": "(1) Vollständige Vermeidbarkeit: Ungleichmäßige Erwärmung und Schrumpfung sind physikalisch unvermeidbar; Verzug lässt sich daher begrenzen, aber nicht vollständig verhindern (Fries GmbH). (2) Steife Einspannung vs. Eigenspannungen: Steifes Einspannen reduziert zwar sichtbaren Verzug während des Schweißens, erhöht aber die verbleibenden Schweißeigenspannungen, die sich bei fehlender Zähigkeit als Schrumpfrisse (Schweißaufsicht kompakt) oder beim späteren Zerspanen als nachträglicher Verzug äußern können, weshalb vor präziser Zerspanung oft Spannungsarmglühen erforderlich ist (Fries GmbH). (3) Unterbrochene Nähte und Laserhandschweißen: Unterbrochene Nähte dürfen nur eingesetzt werden, wenn Dichtheit keine Rolle spielt, und bei tragenden Konstruktionen mit großen Blechdicken bleibt MAG gegenüber Laserhandschweißen das Verfahren der Wahl (Fries GmbH). (4) Werkstoffeinfluss: Austenitischer Edelstahl (16 µm/(m·K), schlechtere Wärmeleitung) und Aluminium (23 µm/(m·K)) verziehen sich spürbar stärker als Baustahl (12 µm/(m·K)) (Fries GmbH).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweisskonstruktionen_allgemeintoleranzen_iso13920"
+    }
+  ]
+}

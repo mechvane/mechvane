@@ -27,12 +27,18 @@ mod undercut;
 
 struct Plugin;
 
-/// The profile an entry runs with (`fdm_0.4` unless given) and its build direction.
+/// The profile an entry runs with and its build direction.
 fn profile_of(params: &Value) -> Result<common::Profile, PluginError> { profile_or(params, "fdm_0.4") }
 
-/// The same with the default of the entry: the CNC rules default to `cnc_alu`, as their schema says.
+/// Name of the profile as `design_rules.check` chooses it: the parameter, else the profile saved in the part file (`save_rules`),
+/// else the default of the entry (`fdm_0.4`; the CNC rules default to `cnc_alu`, as their schema says).
+fn profile_name(params: &Value, default: &str) -> Result<String, PluginError> {
+    if let Some(p) = params["profile"].as_str() { return Ok(p.to_string()) }
+    Ok(thread_depth::saved_rules()?["profile"].as_str().filter(|p| !p.is_empty()).unwrap_or(default).to_string())
+}
+
 fn profile_or(params: &Value, default: &str) -> Result<common::Profile, PluginError> {
-    common::load_profile(params["profile"].as_str().unwrap_or(default), params["build_direction"].as_str())
+    common::load_profile(&profile_name(params, default)?, params["build_direction"].as_str())
 }
 
 fn edge_distance(design: &common::Design, params: &Value, profile: &common::Profile) -> Result<Value, PluginError> {
@@ -42,9 +48,8 @@ fn edge_distance(design: &common::Design, params: &Value, profile: &common::Prof
 }
 
 /// Every rule ported so far, results merged under the rule names (the shape of `design_rules.check` "rules").
-fn all_rules(design: &common::Design, params: &Value) -> Result<Value, PluginError> {
+fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile) -> Result<Value, PluginError> {
     let design = design;
-    let profile = profile_of(params)?;
     let mut out = serde_json::Map::new();
     let ed = edge_distance(&design, params, &profile)?;
     out.insert(edge_distance::RULE.into(), ed[edge_distance::RULE].clone());
@@ -59,7 +64,36 @@ fn all_rules(design: &common::Design, params: &Value) -> Result<Value, PluginErr
     out.insert(printability::RULE.into(), printability::check(&design, &profile));
     out.insert(pocket_corner_radius::RULE.into(), pocket_corner_radius::check(&design, &profile));
     out.insert(undercut::RULE.into(), undercut::check(&design, &profile));
+    // each rule says how many of its findings passed, as `ok_count` of `design_rules.check` (the findings themselves stay in the list)
+    for (_, r) in out.iter_mut().filter(|(k, _)| k.as_str() != "debug") {
+        let ok = r["findings"].as_array().map_or(0, |f| f.iter().filter(|f| f["status"] == "ok").count());
+        r["ok_count"] = json!(ok);
+    }
     Ok(Value::Object(out))
+}
+
+/// The overall verdict and summary beside the rules, worded as `design_rules.check` does (`status`, `verdict`, `profile`, `summary`).
+/// A part without solid bodies is no pass.
+fn add_verdict(out: &mut Value, design: &common::Design, profile: &str) {
+    // in the order of `design_rules.check` (the JSON map is sorted by name)
+    const ORDER: [&str; 10] = ["min_wall_thickness", "hole_edge_distance", "thread_depth", "printability", "countersink_clearance",
+        "horizontal_hole", "heat_set_insert", "pocket_corner_radius", "hole_depth_ratio", "undercut"];
+    let rules: Vec<(String, String)> = ORDER.iter()
+        .filter_map(|k| Some((k.to_string(), out[*k]["status"].as_str()?.to_string()))).collect();
+    let names = |st: &str| rules.iter().filter(|(_, s)| s == st).map(|(k, _)| k.as_str()).collect::<Vec<_>>().join(", ");
+    let (verdict, summary) = if design.bodies.is_empty() {
+        ("warn", format!("Design check ({profile}): WARN - the part has no solid bodies"))
+    } else if !names("fail").is_empty() {
+        ("fail", format!("Design check ({profile}): FAIL - failed rules: {}", names("fail")))
+    } else if !names("warn").is_empty() {
+        ("warn", format!("Design check ({profile}): WARN - warnings in: {}", names("warn")))
+    } else {
+        ("ok", format!("Design check ({profile}): OK - all rules passed"))
+    };
+    out["status"] = json!(verdict);
+    out["verdict"] = json!(verdict);
+    out["profile"] = json!(profile);
+    out["summary"] = json!(summary);
 }
 
 impl Guest for Plugin {
@@ -81,10 +115,15 @@ impl Guest for Plugin {
             "heat-set-insert" => json!({heat_set_insert::RULE: heat_set_insert::check(&common::load_design()?, &profile_of(&params)?)}),
             "all-rules" => {
                 let design = common::load_design()?;
-                let out = all_rules(&design, &params)?;
+                // the profile is chosen once: `component.metadata` is asked once, and the summary names the profile the rules ran with
+                let name = profile_name(&params, "fdm_0.4")?;
+                let profile = common::load_profile(&name, params["build_direction"].as_str())?;
+                let mut out = all_rules(&design, &params, &profile)?;
                 // The findings panel is a side effect: the returned JSON is the same with or without it, and a host that
                 // refuses the panel calls (headless run, older host) must not turn a good check into an error; it is logged.
                 if let Err(e) = panel::publish(&out, &design) { craft::plugin::log::log(craft::plugin::log::Level::Warn, &format!("findings panel not updated: {e:?}")) }
+                // verdict and summary come after the panel, which reads the rules only
+                add_verdict(&mut out, &design, &name);
                 out
             }
             panel::SELECT_ENTRY => panel::select(&params),

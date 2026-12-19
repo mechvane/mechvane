@@ -7,7 +7,7 @@ name: Plugin
   push:
     branches: [main]
     tags: ["v*"]
-    paths: ["plugins/**", "mechvane/design_rules.py", "mechvane/geometry.py", "mechvane/data/design_profiles.json", "katalog/eintraege/**",
+    paths: ["plugins/**", "mechvane/design_rules.py", "mechvane/geometry.py", "mechvane/data/design_profiles.json", "mechvane/data/thread_engagement.json", "mechvane/hole_tables.py", "katalog/eintraege/**",
             "tests/reference/**"]
   release:
     types: [published]

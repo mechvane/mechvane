@@ -1,0 +1,132 @@
+{
+  "id": "pressverband_stahl_stahl_haftbeiwert_reibwert",
+  "aussage": "Für zylindrische Stahl-auf-Stahl-Pressverbände liegen die Richtwerte des Haftbeiwerts (Reibungszahl ν bzw. μ) nach DIN 7190 je nach Fügeverfahren, Oberflächenzustand und Schmierung zwischen 0,06 und 0,20 (konservativer Standard-Rechenwert ohne eigene Versuchsdaten nach baouch.fr: μ = 0,1). Im geschmierten Zustand gelten für Längspressverbände (zügige Beanspruchung, Innenteil X 210 Cr W12, nach etwa 24 h Ablagerung) für St 60-2 / E 335 und GS-60 / GE 300 ν_ll = 0,08 (Lösen) bzw. ν_rl = 0,07 (Rutschen) sowie für RSt37-2 / S 235JRG2 ν_ll = 0,07 bzw. ν_rl = 0,06; für mit Mineralöl normal gefügte Druckölverbände (Querpressverband) gilt ν = 0,12 (mit Glyzerin bei entfetteten Pressflächen ν = 0,18). Im trockenen Zustand gelten für Längspressverbände bei E 335 / GE 300 ν_ll = 0,11 (Lösen) bzw. ν_rl = 0,08 (Rutschen) und bei S 235JRG2 ν_ll = 0,10 bzw. ν_rl = 0,09; bei Querpressverbänden (Schrumpfverband nach Erwärmung des Außenteils bis 300 °C im Elektroofen) beträgt der Haftbeiwert normal ν = 0,14 und bei entfetteten Pressflächen ν = 0,20. Allgemeine Haftreibungstabellen ohne Pressverband-Normbezug (schweizer-fn.de) nennen für Stahl–Stahl trocken 0,15 bis 0,30 (ungehärtet Rz 25–40 µm: 0,15–0,20; gehärtet Rz 4–8 µm: 0,08–0,12) und geschmiert 0,10 bis 0,12 (bzw. 0,07–0,12 für Stahl–Stahl/Stahlguss).",
+  "werte": [
+    {
+      "name": "Konservativer Auslegungs-Reibwert μ Stahl auf Stahl ohne eigene Versuchsdaten (baouch.fr)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert-Bereich Stahl-Stahl nach DIN 7190 gesamt (Längs- und Querpressverband)",
+      "bereich": [0.06, 0.2],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl-Stahl trocken (E 335 / GE 300: Rutschen 0,08, Lösen 0,11; S 235: 0,09 / 0,10)",
+      "bereich": [0.08, 0.11],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl-Stahl geschmiert (E 335 / GE 300: 0,07 / 0,08; S 235: 0,06 / 0,07)",
+      "bereich": [0.06, 0.08],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Querpressverband Druckölverband normal mit Mineralöl (DIN 7190)",
+      "wert": 0.12,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Querpressverband Druckölverband entfettet mit Glyzerin (DIN 7190)",
+      "wert": 0.18,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Querpressverband Schrumpfverband normal bis 300 °C im Elektroofen (DIN 7190)",
+      "wert": 0.14,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Querpressverband Schrumpfverband entfettet bis 300 °C im Elektroofen (DIN 7190)",
+      "wert": 0.2,
+      "einheit": ""
+    },
+    {
+      "name": "Erforderliche Ablagerungszeit nach Längseinpressen bis zum Erreichen der Tabellen-Haftbeiwerte",
+      "wert": 24,
+      "einheit": "h"
+    },
+    {
+      "name": "Allgemeine Haftreibungszahl Stahl–Stahl trocken (schweizer-fn.de, nicht pressverbandspezifisch)",
+      "bereich": [0.15, 0.3],
+      "einheit": ""
+    },
+    {
+      "name": "Allgemeine Haftreibungszahl Stahl–Stahl geschmiert (schweizer-fn.de, nicht pressverbandspezifisch)",
+      "bereich": [0.1, 0.12],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "E 335",
+      "GE 300",
+      "S 235JRG2",
+      "X 210 Cr W12"
+    ],
+    "verfahren": [
+      "Längspressen",
+      "Aufschrumpfen",
+      "Druckölverband",
+      "Querpressverband"
+    ],
+    "feature": [
+      "Pressverband",
+      "Welle-Nabe-Verbindung",
+      "Übermaßpassung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.8 „Reibfaktoren“ – Tabellen „Haftbeiwerte bei Querpressverbänden“ und „Haftbeiwerte von Längspressverbänden bei zügiger Beanspruchung“ (gemäß DIN 7190)",
+      "zitat": "Richtwerte für Haftbeiwerte/Reibfaktoren von Querpressverbänden nach DIN 7190 sind in der nachfolgenden Tabelle aufgeführt. Die Werte liegen auf der sicheren Seite und können sowohl für Rutschen in Umfangs- als auch in Längsrichtung angewendet werden.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.8 „Reibfaktoren“ – Einflussgrößen und statistische Schwankungen",
+      "zitat": "Infolge der Reibvorgänge in der Fuge unterliegen die Haftbeiwerte statistischen Schwankungen. Die in den aufgeführten Tabellen angegebenen Haftbeiwerte stellen deshalb Richtwerte dar. Sie liegen auf der sicheren Seite. Sie können gemäß DIN 7190 durch experimentell bestimmte Werte ersetzt werden.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.8 – Gültigkeitsbedingungen für Längspressverbände (DIN 7190)",
+      "zitat": "Die Werte gelten für zügige Beanspruchung. Sie sind für Innenteile aus dem Werkstoff X 210 Cr W12 ermittelt und gelten für Stahl. Die Pressverbände sollen nach dem Fügen vor der ersten Belastung etwa 24 Stunden abgelagert werden.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/ajustement-serre-frettage-calcul/",
+      "stelle": "Baouch Engineering Blog – Interference fit and shrink fit calculation, Section 4 und FAQ „What coefficient of friction should you use for a shrink fit?“",
+      "zitat": "Published values for steel on steel range from about 0.1 to over 0.2 depending on surface condition, lubrication and assembly method. Without data for your own case, a low value such as 0.1 gives a safe torque; your standard or your company's tests take precedence.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/05_Zylindrische_Pressverbaende_DIN_7190.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Zylindrische Pressverbände nach DIN 7190, Aufgaben 1 und 2 (ν = 0,07 bzw. ν = 0,2)",
+      "zitat": "Ein Pressverband soll in der Fuge bei einem Haftbeiwert von ν = 0,2 eine wechselnd wirkende Betriebskraft F = 180 kN übertragen.",
+      "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/stoff/reibwerte/reibwerte.php",
+      "stelle": "Schweizer-FN – Reibwerte von verschiedenen Materialien, Tabelle „Haftreibung – Metallwerkstoffe“",
+      "zitat": "Diese Tabellen sind eine Übersicht von Reibwerten, aus verschiedenen Literaturangaben. Es werden auch Werte von gleichen Materialpaarungen mehrfach angeben, um die Bandbreite der Reibwertstreuung aufzuzeigen.",
+      "abgerufen": "2026-12-18"
+    }
+  ],
+  "begruendung": "In einem Pressverband hängt der Haftbeiwert von der Werkstoffpaarung, der Rauheit der Fügeflächen, dem Schmierzustand vor dem Fügen (geschmiert vs. trocken/entfettet), dem Fügeverfahren (Längspressen vs. Schrumpfen oder Druckölverband) sowie der Beanspruchungsart (elastisch vs. elastisch-plastisch) ab (eAssistant Kap. 15.8). Weil Reibvorgänge in der Fuge statistischen Schwankungen unterliegen, legt DIN 7190 konservative, auf der sicheren Seite liegende Richtwerte fest (eAssistant Kap. 15.8; baouch.fr).",
+  "ausnahmen": "(1) Abgrenzung allgemeiner Reibwerttabellen zu DIN 7190: Allgemeine Haftreibungstabellen (z. B. schweizer-fn.de mit 0,15–0,30 trocken für Stahl–Stahl) gelten für freie Kontaktflächen und nicht spezifisch für Pressverbände; für Fugen von Pressverbänden nennt DIN 7190 (eAssistant) mit 0,06–0,11 (Längspressverband) bzw. 0,12–0,20 (Querpressverband) deutlich niedrigere bzw. verfahrensabhängige Werte auf der sicheren Seite. (2) Ablagerungszeit und Belastungsart bei Längspressverbänden: Die DIN-7190-Werte für Längspressverbände gelten für zügige Beanspruchung mit Innenteil X 210 Cr W12 und setzen etwa 24 h Ablagerung vor der ersten Belastung voraus (eAssistant). (3) Werkseigene Versuchsdaten haben Vorrang: Nach DIN 7190 und baouch.fr dürfen und sollten experimentell bestimmte Reibwerte vor allgemeinen Tabellenwerten verwendet werden, wenn Versuchsdaten vorliegen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    }
+  ]
+}

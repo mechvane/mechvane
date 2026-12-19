@@ -81,22 +81,28 @@
       "id": "f9",
       "frage": "Welcher Lebensdauerfaktor fL wird zur Umrechnung zwischen geforderter Lebensdauer und Tragzahl verwendet, und wie wird er bestimmt?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_lebensdauerfaktor_fl"
+      ]
     },
     {
       "id": "f10",
       "frage": "Welcher Härteeinflussfaktor fH ist anzusetzen, wenn Lagerringe oder Wellenlaufbahnen unter der Sollhärte liegen?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_haerteeinflussfaktor_fh"
+      ]
     },
     {
       "id": "f11",
       "frage": "Welche Richtwerte für die anzustrebende nominelle Lebensdauer L10h gelten je nach Anwendung von Wälzlagerungen?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_richtwerte_lebensdauer_l10h"
+      ]
     },
     {
       "id": "f12",

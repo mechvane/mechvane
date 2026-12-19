@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-19
+
+### Added
+
+- The checks plugin's `all-rules` entry returns the overall `verdict`, `summary`, `profile` and each rule's `ok_count` like `mechvane check`, and uses the profile saved in the part file when no `profile` is given.
+
 ## [0.1.5] - 2026-12-18
 
 ### Added

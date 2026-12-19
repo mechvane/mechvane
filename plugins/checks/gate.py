@@ -98,8 +98,9 @@ def run_plugin(session, folder, profile, entry="all-rules", build_direction=None
     res = out.get("result", out)
     if isinstance(res, str):
         res = json.loads(res)
+    run_plugin.last_raw = res
     return {r: {"status": v["status"], "findings": sorted((dict(f, face=where(f)) for f in v["findings"]), key=key)}
-            for r, v in res.items() if r in RULES}, ms  # a "debug" key beside the rules is ignored
+            for r, v in res.items() if r in RULES}, ms  # keys beside the rules (debug, verdict, summary ...) are ignored
 
 
 def same_as_baseline(exp, got):
@@ -146,6 +147,71 @@ def python_rules(session, profile, build_direction=None, material=None):
             items.append(item)
         out[rule] = {"status": r["status"], "findings": sorted(items, key=key)}
     return out
+
+
+def verdict_runs(s, folder, profile, direction, raw):
+    """The overall result beside the rules (#221): verdict, status, profile, summary and each rule's `ok_count` equal design_rules.check."""
+    msgs = []
+    ref = design_rules.check(s, profile, build_direction=direction, verbose=True)
+    for k in ("verdict", "status", "profile", "summary"):
+        if raw.get(k) != ref[k]:
+            msgs.append(f"{k}: plugin {raw.get(k)!r} / check {ref[k]!r}")
+    for rule in RULES:
+        if raw[rule].get("ok_count") != ref["rules"][rule]["ok_count"]:
+            msgs.append(f"{rule}: ok_count plugin {raw[rule].get('ok_count')} / check {ref['rules'][rule]['ok_count']}")
+    return msgs
+
+
+def saved_profile_runs(s, folder, label):
+    """A profile saved in the part file (`save_rules`, key dev.mechvane) applies without the parameter, as in design_rules.check;
+    the parameter wins over it. Run on a part whose findings differ between the profiles (flaechenregeln): the whole result of all-rules
+    equals design_rules.check with that profile, and a single entry whose own default differs (undercut: cnc_alu) follows the saved one.
+    The metadata is emptied afterwards."""
+    msgs = []
+    insp = s.cmd("plugin.inspect", {"path": str(folder)})
+
+    def run(params, entry="all-rules"):
+        out = s.cmd("plugin.run", {"path": str(folder), "approval": insp["approval"], "entry": entry, "params": params})
+        res = out.get("result", out)
+        return json.loads(res) if isinstance(res, str) else res
+
+    def same(case, res, profile):
+        # a bare session has no saved rules (design_rules.saved_rules), so the reference is the check with the profile given
+        ref = python_rules(s, profile)
+        for rule in RULES:
+            got = {"status": res[rule]["status"], "findings": sorted((dict(f, face=where(f)) for f in res[rule]["findings"]), key=key)}
+            live = [{k: v for k, v in c.items() if k != "face"} for c in ref[rule]["findings"]]
+            if got["status"] != ref[rule]["status"] or not same_as_check(live, got["findings"]):
+                msgs.append(f"{label} saved profile, {case}: {rule} differs from design_rules.check({profile})")
+        return ref
+
+    try:
+        for saved, other in (("cnc_alu", "fdm_0.4"), ("fdm_0.4", "cnc_alu")):
+            s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {"rules": {"profile": saved}}})
+            res = run({})
+            same(f"saved {saved}", res, saved)
+            ref_summary = design_rules.check(s, saved, verbose=True)["summary"]
+            if res["profile"] != saved or res["summary"] != ref_summary:
+                msgs.append(f"{label} saved profile {saved}: plugin {res.get('profile')} {res.get('summary')!r} / check {ref_summary!r}")
+            same(f"parameter {other} over saved {saved}", run({"profile": other}), other)
+            # the single entry follows the saved profile, though its own default is cnc_alu
+            one = run({}, "undercut")["undercut"]
+            ref_u = python_rules(s, saved)["undercut"]
+            live = [{k: v for k, v in c.items() if k != "face"} for c in ref_u["findings"]]
+            got_f = sorted((dict(f, face=where(f)) for f in one["findings"]), key=key)
+            if one["status"] != ref_u["status"] or not same_as_check(live, got_f):
+                msgs.append(f"{label} saved profile {saved}: entry undercut differs from design_rules.check({saved})")
+        # a saved profile the plugin does not know is refused, not replaced by the default
+        s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {"rules": {"profile": "nope"}}})
+        try:
+            run({})
+            msgs.append(f"{label} saved profile: an unknown saved profile was not refused")
+        except Exception as e:  # noqa: BLE001
+            if "unknown profile" not in str(e):
+                msgs.append(f"{label} saved profile: unexpected refusal {e}")
+    finally:
+        s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {}})
+    return msgs
 
 
 def material_runs(s, folder, profile, label):
@@ -220,6 +286,7 @@ def main(parts):
                 runs = [(p, None) for p in PROFILES] + [(p, d) for pt, p, d in DIRECTIONS if pt == part]
                 for profile, direction in runs:
                     got, ms = run_plugin(s, str(folder), profile, build_direction=direction)
+                    raw = run_plugin.last_raw  # the whole result of all-rules, before the single-rule runs below
                     ref = python_rules(s, profile, build_direction=direction)
                     msgs = []
                     for rule in RULES:
@@ -240,6 +307,9 @@ def main(parts):
                         one = run_plugin(s, str(folder), profile, single, build_direction=direction)[0][rule]
                         if one != g_:
                             msgs.append(f"entry {single} differs from all-rules")
+                    msgs += verdict_runs(s, folder, profile, direction, raw)
+                    if part == "flaechenregeln" and direction is None and profile == PROFILES[0]:
+                        msgs += saved_profile_runs(s, folder, part)
                     if part == "gewinde" and direction is None:
                         msgs += material_runs(s, folder, profile, f"{part} {profile}")
                     n = "/".join(str(len(got[r]["findings"])) for r in RULES)
