@@ -1,14 +1,14 @@
 {
   "id": "waelzlager_wellenpassung_umfangslast",
-  "aussage": "Für Wellendurchmesser bis 40 mm unter normaler Radialbelastung ist die Welle mit j6 (j5) zu tolerieren (für normale und hohe Belastung bis 100 mm: k6 (k5)).",
+  "aussage": "Für Kugellager mit Umfangslast am Innenring ist bei Wellendurchmessern bis 40 mm unter normaler Radialbelastung die Welle mit j6 (j5) zu tolerieren (für normale und hohe Belastung bis 100 mm: k6 (k5); bei kleiner Belastung bis 100 mm j6 (j5)).",
   "werte": [
     {
-      "name": "Wellentoleranz normale Belastung bis 40 mm",
+      "name": "Wellentoleranz Kugellager, Umfangslast am Innenring, normale Belastung bis 40 mm",
       "wert": "j6",
       "einheit": ""
     },
     {
-      "name": "Wellentoleranz hohe Belastung bis 100 mm",
+      "name": "Wellentoleranz Kugellager, Umfangslast am Innenring, normale und hohe Belastung bis 100 mm",
       "wert": "k6",
       "einheit": ""
     }
@@ -24,7 +24,9 @@
     "feature": [
       "Welle",
       "Wälzlagersitz",
-      "Innenring"
+      "Innenring",
+      "Kugellager",
+      "Umfangslast"
     ],
     "groesse": [
       "<=40 mm",
@@ -42,7 +44,7 @@
     }
   ],
   "begruendung": "Die umlaufende Radialkraft hebt den Innenring lokal mikroskopisch vom Wellenzapfen ab; bei Spielpassungen wandert der Ring relativ zur Welle („Rundwandern“), was binnen kurzer Betriebsdauer Passungsrost und Zapfenverschleiß erzeugt.",
-  "ausnahmen": "",
+  "ausnahmen": "Gilt für Kugellager mit Umfangslast am Innenring. Für Rollen- und Nadellager nennt die Quelle bis 60 mm bereits bei normaler und hoher Belastung k6 (k5), bei kleiner Belastung j6 (j5).",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [

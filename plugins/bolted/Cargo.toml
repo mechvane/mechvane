@@ -1,0 +1,19 @@
+[package]
+name = "mechvane-bolted"
+version = "0.1.0"
+edition = "2024"
+
+# A crate of its own (#222), not part of any workspace.
+[workspace]
+
+[dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }
+wit-bindgen = "0.63"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

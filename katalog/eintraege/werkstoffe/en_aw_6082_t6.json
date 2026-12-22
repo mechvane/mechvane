@@ -3,6 +3,11 @@
   "aussage": "Aluminium-Strukturknetlegierung EN AW-6082 (AlSi1MgMn / 3.2315) im Zustand T6 nach DIN EN 755-2 / DIN EN 485-2.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.33,
+      "einheit": ""
+    },
+    {
       "name": "Dichte bei 20 °C",
       "wert": 2.7,
       "einheit": "kg/dm³"
@@ -18,27 +23,28 @@
       "einheit": "MPa"
     },
     {
-      "name": "Querkontraktionszahl",
-      "wert": 0.33,
-      "einheit": ""
+      "name": "Dehngrenze Rp0,2 min. (Platten T6/T651 12,5 bis 100 mm 240; gezogene Stangen D <= 80 mm 255)",
+      "einheit": "N/mm²",
+      "bereich": [
+        240,
+        255
+      ]
     },
     {
-      "name": "Dehngrenze Rp0,2 min. (t <= 5 mm)",
-      "wert": 255,
-      "einheit": "N/mm²"
+      "name": "Zugfestigkeit Rm min. (Platten T6/T651 12,5 bis 100 mm 295; gezogene Stangen D <= 80 mm 310)",
+      "einheit": "N/mm²",
+      "bereich": [
+        295,
+        310
+      ]
     },
     {
-      "name": "Zugfestigkeit Rm min.",
-      "wert": 310,
-      "einheit": "N/mm²"
-    },
-    {
-      "name": "Bruchdehnung A min.",
+      "name": "Bruchdehnung A min. (gezogene Stangen D <= 80 mm)",
       "wert": 10,
       "einheit": "%"
     },
     {
-      "name": "Brinellhaerte",
+      "name": "Brinellhaerte (gezogene Stangen D <= 80 mm)",
       "wert": 95,
       "einheit": "HBW"
     },
@@ -56,13 +62,8 @@
       "einheit": "10^-6/K"
     },
     {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 100,
-      "einheit": "°C"
-    },
-    {
       "name": "Scherfestigkeit τ_B",
-      "wert": 186,
+      "wert": 177,
       "einheit": "MPa"
     }
   ],
@@ -86,7 +87,7 @@
       "Platte"
     ],
     "groesse": [
-      "t <= 5 mm"
+      "D <= 80 mm (gezogene Stangen)"
     ],
     "festigkeitsklasse": [
       "T6",
@@ -114,8 +115,8 @@
       "abgerufen": "2026-10-29"
     }
   ],
-  "begruendung": "Höchstfeste aushärtbare Legierung der 6000er-Gruppe mit Mangan-Zusatz zur Steuerung der Kornstruktur. Standard für tragende Konstruktionen im Fahrzeug-, Schiffs- und Maschinenbau.",
-  "ausnahmen": "Dekorative Eloxierung ist wegen des Silizium- und Mangangehalts nur eingeschränkt möglich (graue Verfärbung). Rissgefahr bei scharfen Kantungen im Zustand T6.",
+  "begruendung": "Aushärtbare Legierung der 6000er-Gruppe mit mittleren Festigkeitswerten und Mangan-Zusatz zur Steuerung der Kornstruktur. Anwendung zum Beispiel in Architektur sowie Automobil- und Schienenfahrzeugindustrie.",
+  "ausnahmen": "Beim dekorativen Anodisieren widersprechen sich die Quellen (thyssenkrupp: nicht geeignet, Gemmel: ja). Die Kennwerte in werte gelten für gezogene Stangen T6 bis 80 mm (Rp0,2 255, Rm 310, A 10 %, 95 HBW); Bleche und Platten T6/T651 über 12,5 bis 100 mm: nur Rp0,2 >= 240, Rm >= 295, A >= 7 bis 8 % (siehe dickenbereiche; die Karte führt deshalb 240/295, Scherfestigkeit 0,6 x 295); für Rohre t <= 5 mm nennt das Datenblatt A >= 8 %. Querkontraktion 0,33: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [],

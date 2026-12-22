@@ -1,6 +1,6 @@
 {
   "id": "kleben_beanspruchungsarten_delo",
-  "aussage": "Klebeverbindungen müssen so gestaltet werden, dass sie vorrangig auf Druck-, Zug- oder Scherbeanspruchung beansprucht werden. Schäl- und Biegebeanspruchungen müssen konstruktiv vermieden werden (z. B. durch Nut-Feder-Verbindungen). Kräfte sollten stets zentral eingeleitet werden.",
+  "aussage": "Klebeverbindungen sollen bevorzugt auf Druck-, Zug- oder Scherbeanspruchung beansprucht werden. Schäl- und Biegebeanspruchungen sind konstruktiv zu vermeiden (z. B. durch Nut-Feder-Verbindungen). Kräfte sollten möglichst zentral eingeleitet werden.",
   "werte": [],
   "geltungsbereich": {
     "werkstoff": [
@@ -28,7 +28,7 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Schälbeanspruchungen erzeugen an den Fugenrändern extreme, linienförmige Spannungsspitzen. Da Klebstoffe im Vergleich zu Metallen eine begrenzte Schälfestigkeit aufweisen, reißt die Klebefuge unter Schälung bereits bei minimalen Gesamtkräften ein.",
+  "begruendung": "Spannungsspitzen sind zu vermeiden: Ein gelungenes Design verteilt Kräfte gleichmäßig über die Klebefläche (DELO).",
   "ausnahmen": "",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",

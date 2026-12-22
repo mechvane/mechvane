@@ -1,0 +1,146 @@
+{
+  "id": "waelzlager_modifizierte_lebensdauer_lnm_berechnung",
+  "aussage": "Die erweiterte modifizierte Lebensdauer L_nm (in 10^6 Umdrehungen) nach DIN ISO 281 wird gebildet, indem die nominelle Lebensdauer L10 = (C / P)^p mit dem Lebensdauerbeiwert a1 für eine von 90 % abweichende Überlebenswahrscheinlichkeit und dem Lebensdauerbeiwert a_ISO (bei SKF a_SKF) für die Betriebsbedingungen (Schmierung κ, Schmierstoffsauberkeit e_c und Ermüdungsgrenzbelastung C_u / P) multipliziert wird: L_nm = a1 · a_ISO · L10 = a1 · a_ISO · (C / P)^p (HS Anhalt Folie 30–31, NTN Wälzlagerwissen, SKF). In Betriebsstunden bei konstanter Drehzahl n [min^-1] gilt L_nmh = (10^6 / (60 · n)) · L_nm = a1 · a_ISO · L10h (HS Anhalt, NTN). Der Index n bezeichnet die Ausfallwahrscheinlichkeit in Prozent (z. B. L_5m für 95 % Überlebenswahrscheinlichkeit; HS Anhalt, SKF). Für den Beiwert a1 besteht zwischen den frei zugänglichen Quellen eine Normstand-Abweichung: SKF (nach ISO 281:2007, Table 3) nennt für 90 / 95 / 96 / 97 / 98 / 99 % Überlebenswahrscheinlichkeit die Werte a1 = 1 / 0,64 / 0,55 / 0,47 / 0,37 / 0,25, während NTN Wälzlagerwissen (nach früherer ISO 281:1990 bzw. der Weibull-Beziehung a1 = [ln(1 / P_Ü) / ln(1 / 0,9)]^(1 / e) mit e = 1,5 nach HS Anhalt Folie 32) für dieselben Stufen a1 = 1,00 / 0,62 / 0,53 / 0,44 / 0,33 / 0,21 angibt. Für a_ISO gilt die Begrenzung a_ISO <= 50 bei κ > 0,1 (mit Kappung κ = 4 für κ > 4; HS Anhalt Folie 39, NTN).",
+  "werte": [
+    {
+      "name": "Erweiterte modifizierte Lebensdauer L_nm (DIN ISO 281)",
+      "wert": "a1 · a_ISO · L10 = a1 · a_ISO · (C / P)^p",
+      "einheit": "10^6 Umdrehungen"
+    },
+    {
+      "name": "Erweiterte modifizierte Lebensdauer L_nmh in Betriebsstunden bei konstanter Drehzahl n [min^-1]",
+      "wert": "(10^6 / (60 · n)) · L_nm = a1 · a_ISO · L10h",
+      "einheit": "h"
+    },
+    {
+      "name": "Lebensdauerbeiwert a1 aus Überlebenswahrscheinlichkeit P_Ü (Weibull-Näherung e = 1,5; HS Anhalt)",
+      "wert": "(ln(1 / P_Ü) / ln(1 / 0,9))^(1 / e)",
+      "einheit": ""
+    },
+    {
+      "name": "Weibull-Steigung e für a1-Formel (HS Anhalt)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerbeiwert a1 bei 90 % Überlebenswahrscheinlichkeit L_10m (SKF / NTN)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerbeiwert a1 bei 95 % Überlebenswahrscheinlichkeit L_5m (SKF / ISO 281:2007 vs. NTN)",
+      "bereich": [0.62, 0.64],
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerbeiwert a1 bei 96 % Überlebenswahrscheinlichkeit L_4m (SKF / ISO 281:2007 vs. NTN)",
+      "bereich": [0.53, 0.55],
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerbeiwert a1 bei 97 % Überlebenswahrscheinlichkeit L_3m (SKF / ISO 281:2007 vs. NTN)",
+      "bereich": [0.44, 0.47],
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerbeiwert a1 bei 98 % Überlebenswahrscheinlichkeit L_2m (SKF / ISO 281:2007 vs. NTN)",
+      "bereich": [0.33, 0.37],
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerbeiwert a1 bei 99 % Überlebenswahrscheinlichkeit L_1m (SKF / ISO 281:2007 vs. NTN)",
+      "bereich": [0.21, 0.25],
+      "einheit": ""
+    },
+    {
+      "name": "Gültigkeitsbereich Viskositätsverhältnis κ für a_ISO (ab κ > 4 mit κ = 4; NTN / HS Anhalt)",
+      "bereich": [0.1, 4],
+      "einheit": ""
+    },
+    {
+      "name": "Obergrenze Lebensdauerbeiwert a_ISO / a_SKF (DIN ISO 281 / NTN / HS Anhalt)",
+      "wert": 50,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "100Cr6"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Kugellager",
+      "Rollenlager",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folien 30–32 und 39",
+      "zitat": "Darum ist die erweiterte bzw. modifizierte Lebensdauer Lnm eingeführt worden, die neben alternativen Ausfallwahrscheinlichkeiten auch wesentliche Betriebseinflüsse berücksichtigt.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Folie 32 (Weibull-Formel für a1 und Anwendungsbeispiele)",
+      "zitat": "Dabei ist 𝑃𝑃Ü die erforderliche Überlebenswahrscheinlichkeit und 𝑒𝑒 = 1,5 die Weibull-Steigung (Parameter der angewendeten Weibull-Verteilung) [...] Beispiele für Ausfallwahrscheinlichkeiten: • Kernkraftwerke 𝑃𝑃A = 0,03 • Hüttenwesen 𝑃𝑃A = 0,01",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Folie 39 (Gültigkeitsgrenzen für κ und a_SKF/a_DIN)",
+      "zitat": "Gleichung gilt für κ > 0,1 und κmax = 4 (auch wenn κ > 4) − Grundsätzlich ist aSKF bzw. aDIN auf den Wert 50 zu begrenzen.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Abschnitt Die erweiterte modifizierte Lebensdauer Lnm bzw. Lnmh",
+      "zitat": "Formel 3 Lnm = a1 x aISO x L10 Lnmh = a1 x aISO x L10h [...] 90 % L10 1,00 95 % L5 0,62 96 % L4 0,53 97 % L3 0,44 98 % L2 0,33 99 % L1 0,21 Der Zuverlässigkeitsbeiwert a1 sinkt bei höherer prozentualer Zuverlässigkeit der Lebensdauerangabe.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Gültigkeitsgrenzen des a_ISO-Modells",
+      "zitat": "Die Verwendung der Abbildung unterliegt den Einschränkungen, dass der Lebensdauerbeiwert auf aISO ≤ 50 begrenzt ist und bei κ > 4 der Wert von κ = 4 anzunehmen ist. Der Ansatz ist zudem nicht gültig für κ < 0,1.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, SKF rating life, S. 88–90",
+      "zitat": "Lnm = a1 aSKF L10 [...] a1 = life adjustment factor for reliability",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3, Table 3 (Values for life adjustment factor a1), S. 90",
+      "zitat": "Values for life adjustment factor a1 [...] 90 10 L10m 1 [...] 95 5 L5m 0,64 [...] 96 4 L4m 0,55 [...] 97 3 L3m 0,47 [...] 98 2 L2m 0,37 [...] 99 1 L1m 0,25",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Tatsächlich erreichbare Wälzlagerlebensdauern weichen bei günstigem Schmierfilm, hoher Sauberkeit und geringer Belastung unterhalb der Ermüdungsgrenze Cu teilweise erheblich nach oben von der rein lastabhängigen nominellen Lebensdauer L10 ab, während Mangelschmierung und Partikelverschmutzung sie stark verkürzen (HS Anhalt Folie 30, NTN). Zudem fordern manche Einsatzfälle (z. B. Kraftwerke oder Hüttenwesen; HS Anhalt Folie 32) eine geringere Ausfallwahrscheinlichkeit als 10 %. Die multiplikative Verknüpfung L_nm = a1 · a_ISO · L10 trennt den statistischen Zuverlässigkeitsanteil (a1) vom tribologisch-werkstoffkundlichen Betriebszustand (a_ISO bzw. a_SKF).",
+  "ausnahmen": "(1) Abweichende Tabellenwerte für a1 zwischen Quellen: SKF Table 3 (nach ISO 281:2007) gibt für 95 / 96 / 97 / 98 / 99 % Überlebenswahrscheinlichkeit die höheren Werte a1 = 0,64 / 0,55 / 0,47 / 0,37 / 0,25 an, während NTN Wälzlagerwissen (wie auch die zweiparametrige Weibull-Formel mit e = 1,5 nach HS Anhalt Folie 32) a1 = 0,62 / 0,53 / 0,44 / 0,33 / 0,21 aufführt. (2) Gültigkeitsgrenzen von a_ISO: Für ein Viskositätsverhältnis κ < 0,1 ist das Verfahren nicht gültig; für κ > 4 wird κ = 4 angesetzt und der Beiwert auf a_ISO <= 50 begrenzt (NTN, HS Anhalt Folie 39). (3) Weitere Einflüsse außerhalb von a_ISO: Fehlstellungen, Betriebsspiel und interne Lastverteilung werden von L_nm nicht direkt erfasst (hierfür dient die erweiterte Berechnung nach ISO/TS 16281; SKF, NTN in waelzlager_lebensdauerbeiwert_aiso_iso281).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10h_berechnung"
+    },
+    {
+      "typ": "leitet_ab",
+      "ziel": "waelzlager_lebensdauerbeiwert_aiso_iso281"
+    }
+  ]
+}

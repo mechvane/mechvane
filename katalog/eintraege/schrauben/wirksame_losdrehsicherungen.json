@@ -1,6 +1,6 @@
 {
   "id": "wirksame_losdrehsicherungen",
-  "aussage": "Als wirksame Losdrehsicherungen unter dynamischer Querbeanspruchung gelten mechanische Verriegelungen an der Auflagefläche sowie stoffschlüssige Verklebungen im Gewinde.",
+  "aussage": "Als wirksame Losdrehsicherungen unter dynamischer Belastung gelten Verriegelungen an der Auflage (Verriegelungszähne oder Sicherungsrippen) sowie Verklebungen im Gewinde.",
   "werte": [],
   "geltungsbereich": {
     "werkstoff": ["Stahl", "Edelstahl"],
@@ -12,13 +12,13 @@
   "herkunft": "hersteller",
   "quellen": [
     {
-      "url": "https://www.wuerth-industrie.com/web/media/downloads/brochures/de_wis/dino-technik.pdf",
-      "stelle": "Kapitel 7.4.3 (Losdrehsicherungen)",
-      "zitat": "Losdrehsicherungen verhindern unter dynamischen Belas- [...] tung, wirkungsvoll das selbsttätige Losdrehen. Bis auf ge- [...] ringe unvermeidliche Setzbeträge bleibt die Vorspannkraft [...] in der Verbindung erhalten [...] Verriegelung an der Auflage [...] Verklebung im Gewinde",
-      "abgerufen": "2026-10-21"
+      "url": "https://www.wuerth-industrie.com/web/media/pictures/wuerthindustrie/technikportal/Schraubensicherung_Sicherungselemente.pdf",
+      "stelle": "Kapitel 7.4.3 (Losdrehsicherungen), Seite 1803",
+      "zitat": "Losdrehsicherungen verhindern unter dynamischen Belas- tung, wirkungsvoll das selbsttätige Losdrehen. Bis auf ge- ringe unvermeidliche Setzbeträge bleibt die Vorspannkraft in der Verbindung erhalten. Bei den Losdrehverbindungen unterscheidet man das Sichern durch • Verriegelung an der Auflage • Verklebung im Gewinde",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Im Unterschied zu bloßen Verliersicherungen (z. B. Muttern mit Polyamidring), die nach Vorspannkraftverlust lediglich das Abfallen verhindern, halten Verriegelungselemente (z. B. Keilsicherungsscheiben oder Sperrverzahnungen) und anaerobe Klebstoffe die Vorspannkraft aufrecht.",
+  "begruendung": "Im Unterschied zu bloßen Verliersicherungen (z. B. Muttern mit Polyamid-Ringeinlage), die nach einem unbestimmt großen Vorspannkraftverlust lediglich ein vollkommenes Losdrehen verhindern, bleibt bei Losdrehsicherungen die Vorspannkraft bis auf geringe Setzbeträge erhalten (Verriegelungszähne oder Sicherungsrippen an der Auflage, anaerob aushärtender Flüssigkunststoff oder mikroverkapselte Klebstoffe im Gewinde).",
   "ausnahmen": "",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",

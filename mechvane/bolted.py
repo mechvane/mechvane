@@ -84,13 +84,17 @@ def _backup_files(paths) -> tuple[Path, dict]:
     return backup_dir, copies
 
 
-def _restore_backup(ws, doc, copies: dict) -> None:
-    """Restore backed-up files and reopen them in their live sessions."""
+def _restore_backup(ws, doc, copies: dict, unsaved=()) -> None:
+    """Restore backed-up files and reopen them in their live sessions; a document in `unsaved` (document, checkpoint)
+    goes back to its checkpoint instead, with the work its file does not hold."""
+    checkpoints = {id(d): cp for d, cp in unsaved}
+    put_back = set()
     # 1. Restore all files on disk first so sessions reload restored contents
     for fpath, src in copies.items():
         if fpath.exists() and filecmp.cmp(src, fpath, shallow=False):
             continue  # never written by the failed attempt: nothing to restore, no window to reload (#190)
         shutil.copy2(src, fpath)
+        put_back.add(fpath)
         reload_windows(fpath)  # a window showing the file must not keep the failed attempt (#191)
     # 2. Reopen live sessions (parts first, assembly last)
     doc_resolved = doc.path.resolve()
@@ -100,7 +104,19 @@ def _restore_backup(ws, doc, copies: dict) -> None:
         live = _find_live_doc(ws, doc, fpath)
         if live is not None:
             try:
-                live.session.tool("open", {"path": str(fpath)})
+                back = False
+                if id(live) in checkpoints:
+                    try:
+                        live.session.cmd("edit.restore_checkpoint", {"checkpoint": checkpoints[id(live)]})
+                        back = True
+                    except Exception:
+                        pass
+                if back and fpath not in put_back:
+                    continue  # its file was never written here: a change by someone else is still caught by the next save
+                if back:
+                    live.file_put_back = True
+                else:
+                    live.session.tool("open", {"path": str(fpath)})
                 live.mtime = live.disk_mtime()  # copy2 put the old mtime back: this copy is the file again
             except Exception:
                 pass
@@ -184,6 +200,74 @@ def _rotate_vector_around_axis(v: list[float], u: list[float], ang: float) -> li
     ]
 
 
+# The fields each kind of input knows. An unknown one is refused: ignored, `count_x: 2` built one screw instead of two (#390).
+_PLACEMENT_FIELDS = {
+    "point": ("type", "position", "direction"),
+    "concentric": ("type", "occurrence", "face", "direction"),
+}
+_PATTERN_FIELDS = {
+    "circular": ("type", "count", "axis_point", "axis", "angle"),
+    "rectangular": ("type", "count", "spacing", "directions"),
+}
+_FASTENER_FIELDS = ("washer_head", "washer_nut", "length_override")
+_PLACEMENT_HELP = ("a point in assembly coordinates {'position': [x, y, z], 'direction': [0, 0, -1]} or an existing hole "
+                   "{'occurrence': 'Lid:1', 'face'?: 'F2:side', 'direction'?: [0, 0, -1]}")
+_PATTERN_HELP = ("{'type': 'rectangular', 'count': [2, 2], 'spacing': [44, 24], 'directions'?: [[1, 0, 0], [0, 1, 0]]} or "
+                 "{'type': 'circular', 'count': 4, 'axis_point': [0, 0, 0], 'axis': [0, 0, 1], 'angle'?: 360}")
+
+
+def _placement_kind(placement: dict) -> str:
+    kind = placement.get("type")
+    if kind is None:
+        return "point" if "position" in placement else "concentric"
+    return {"linear": "point", "hole": "concentric"}.get(kind, kind)
+
+
+def _pattern_kind(pattern: dict) -> str:
+    kind = (pattern.get("type") or "").strip().lower()
+    return {"circle": "circular", "grid": "rectangular"}.get(kind, kind)
+
+
+def _known_fields(value: dict | None, fields: tuple | None) -> dict | None:
+    """`value` without fields that never had an effect: an older file may have stored them, editing it must still work."""
+    if not value or fields is None:
+        return value
+    return {k: v for k, v in value.items() if k in fields or k.endswith("_local")}
+
+
+def _occurrence_name(name: str, names: list[str]) -> str:
+    """The occurrence called `name`; a part name without its instance number counts when only one instance has it."""
+    if name in names:
+        return name
+    same = [n for n in names if n.rsplit(":", 1)[0] == str(name)]
+    if len(same) == 1:
+        return same[0]
+    raise ValueError(f"occurrence {name!r} not found in assembly" + (" by that name alone" if same else "")
+                     + f" (available: {', '.join(same or names) or 'none'})")
+
+
+def _checked_input(doc, placement: dict, pattern: dict | None, fasteners: dict | None) -> dict:
+    """Refuse unknown fields in placement, pattern and fasteners; returns the placement with the full occurrence name."""
+    def refuse(what, value, fields, help_text):
+        unknown = [k for k in value if k not in fields and not k.endswith("_local")]
+        if unknown:
+            raise ValueError(f"unknown field(s) in {what}: {', '.join(map(repr, unknown))}; use {help_text}")
+
+    kind = _placement_kind(placement)
+    if kind in _PLACEMENT_FIELDS:
+        refuse("placement", placement, _PLACEMENT_FIELDS[kind], _PLACEMENT_HELP)
+    if kind == "concentric" and not placement.get("occurrence"):
+        raise ValueError(f"concentric/hole placement requires 'occurrence', a point placement 'position'; use {_PLACEMENT_HELP}")
+    if pattern and _pattern_kind(pattern) in _PATTERN_FIELDS:
+        refuse("pattern", pattern, _PATTERN_FIELDS[_pattern_kind(pattern)], _PATTERN_HELP)
+    refuse("fasteners", fasteners or {}, _FASTENER_FIELDS,
+           "{'washer_head'?: bool, 'washer_nut'?: bool, 'length_override'?: length in mm}")
+    if kind == "concentric":
+        names = [o["name"] for o in links._occurrences(doc.session).values()]
+        placement = dict(placement, occurrence=_occurrence_name(placement["occurrence"], names))
+    return placement
+
+
 def _generate_pattern_rays(p0: list[float], dir_w: list[float], pattern: dict | None) -> list[tuple[list[float], list[float]]]:
     """Generate (position, direction) rays for each instance in a pattern starting from (p0, dir_w)."""
     if not pattern:
@@ -227,6 +311,9 @@ def _generate_pattern_rays(p0: list[float], dir_w: list[float], pattern: dict | 
         if isinstance(spacing, (int, float)):
             spacing = [float(spacing), float(spacing)]
         dx, dy = float(spacing[0]), float(spacing[1])
+        if (nx > 1 and abs(dx) < 1e-3) or (ny > 1 and abs(dy) < 1e-3):
+            raise ValueError(f"rectangular pattern with count {[nx, ny]} needs a spacing in mm for each direction with more than one "
+                             f"screw, got {spacing}: all screws would sit on the same point")
         dirs = pattern.get("directions", [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
         dir1, dir2 = dirs[0], dirs[1]
         if g.norm(dir1) < 1e-6 or g.norm(dir2) < 1e-6:
@@ -241,7 +328,7 @@ def _generate_pattern_rays(p0: list[float], dir_w: list[float], pattern: dict | 
                 rays.append((pk, list(dir_w)))
         return rays
 
-    raise ValueError(f"unsupported pattern type: {pattern.get('type')!r} (must be 'circular' or 'rectangular')")
+    raise ValueError(f"unsupported pattern type: {pattern.get('type')!r} (must be 'circular' or 'rectangular'); use {_PATTERN_HELP}")
 
 
 def _rotation_to_dir(target_dir: list[float]) -> dict | None:
@@ -313,7 +400,8 @@ def _parse_placement(ws_or_doc, doc_or_placement, placement: dict | None = None)
 
         cyls = [f for f in faces if f.get("cylinder")]
         if not cyls:
-            raise ValueError(f"no cylindrical hole found in {occ_name!r}")
+            raise ValueError(f"no cylindrical hole found in {occ_name!r}: without a hole give a point placement, "
+                             "{'position': [x, y, z], 'direction': [0, 0, -1]} in assembly coordinates")
 
         want_face = placement.get("face")
         selected_cyl = None
@@ -690,7 +778,8 @@ def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penet
         "local_pos": [round(x, 6) for x in p_loc],
         "local_dir": [round(x, 6) for x in d_loc],
         "offset": [round(x, 6) for x in g.sub(p_loc, f.get("centroid", p_loc))] if f else [0, 0, 0],
-        "recorded_pos": [round(x, 6) for x in ray_pos],
+        # the point on the face, as _resolve_anchor returns it: a start point above the plate is no movement (#399)
+        "recorded_pos": [round(x, 6) for x in g.apply_point(t_occ, p_loc)],
         "recorded_dir": [round(x, 6) for x in ray_dir],
     }
 
@@ -899,6 +988,39 @@ def _check_part_collisions(doc, penetrated: list[dict]) -> None:
         )
 
 
+STACK_GAP = 0.05  # mm between two plates still taken as touching
+
+
+def _check_stack(ws, doc, p0, dir_w, penetrated, parts, head_room=0.0) -> list[str]:
+    """Warnings about a stack the screw may not clamp (#399): an air gap between two plates (it counts to the grip length),
+    or a plate in front of the start point that covers the screw head (`head_room`: its height above the first plate)."""
+    notes = []
+    for a, b in zip(penetrated, penetrated[1:]):
+        gap = b["s_entry"] - a["s_exit"]
+        if gap > STACK_GAP:
+            notes.append(f"air gap of {gap:.2f} mm between {a['occurrence']['name']} and {b['occurrence']['name']}: it counts to the "
+                         "screw length, and tightening bends the plates; move them together or add a spacer part")
+    if parts:
+        return notes  # the caller chose the plates
+    names = {p["occurrence"]["name"] for p in penetrated}
+    back = 10_000.0
+    for p in _find_penetrations(ws, doc, g.sub(p0, g.scale(dir_w, back)), dir_w):
+        if p["occurrence"]["name"] not in names and p["s_entry"] - back < penetrated[0]["s_entry"] - STACK_GAP \
+                and p["s_exit"] - back > penetrated[0]["s_entry"] - STACK_GAP - head_room:
+            notes.append(f"{p['occurrence']['name']} lies in front of the start point, on or close to {penetrated[0]['occurrence']['name']}: it is "
+                         "not drilled and covers the screw head; to bolt it too, start the placement on or above it")
+    return notes
+
+
+def _screw_length(size: str, required: float, norm: str, notes: list[str]) -> float:
+    """The preferred length; when there is none, an air gap that made the grip long is part of the reason."""
+    try:
+        return hole_tables.preferred_screw_length(size, required, norm=norm)
+    except ValueError as e:
+        gaps = [n for n in notes if n.startswith("air gap")]
+        raise ValueError("; ".join([str(e), *gaps])) from None
+
+
 def preview_bolted_connection(
     ws,
     assembly: str,
@@ -916,6 +1038,7 @@ def preview_bolted_connection(
 ) -> dict:
     """Analyze geometry, grip length, fastener stack and hole dimensions without modifying files."""
     doc = ws.get(assembly, ASSEMBLY)
+    placement = _checked_input(doc, placement, pattern, fasteners)
     canon_size = hole_tables.normalize_size(size)
     sc_fit, _ = hole_tables.normalize_fit(fit)
     fasteners = fasteners or {}
@@ -959,6 +1082,9 @@ def preview_bolted_connection(
 
     # Collision check: reject penetrating bodies in the bolted stack before proceeding
     _check_part_collisions(doc, penetrated)
+
+    stack_notes = _check_stack(ws, doc, rays[0][0], rays[0][1], penetrated, parts,
+                               head_room=0.0 if counterbore or is_countersunk else float(canon_size[1:]))
 
     # Validate all pattern positions for uniform penetration
     for k in range(1, len(rays)):
@@ -1025,7 +1151,8 @@ def preview_bolted_connection(
             )
 
     h_head_w = standard_parts.ISO_7089[canon_size]["h"] if washer_head else 0.0
-    grip_length = clamped_thickness - cb_depth + h_head_w
+    gaps = sum(max(0.0, b["s_entry"] - a["s_exit"]) for a, b in zip(penetrated, penetrated[1:]))
+    grip_length = clamped_thickness + (gaps if gaps > STACK_GAP else 0.0) - cb_depth + h_head_w
 
     blind_info = None
     insert_info = None
@@ -1043,7 +1170,7 @@ def preview_bolted_connection(
                 )
         else:
             try:
-                screw_length = hole_tables.preferred_screw_length(canon_size, req_length, norm=screw_norm)
+                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes)
             except ValueError as e:
                 if parts is None:
                     pen_names = [p["occurrence"]["name"] for p in penetrated]
@@ -1073,7 +1200,7 @@ def preview_bolted_connection(
                 )
         else:
             try:
-                screw_length = hole_tables.preferred_screw_length(canon_size, req_length, norm=screw_norm)
+                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes)
             except ValueError as e:
                 if parts is None:
                     pen_names = [p["occurrence"]["name"] for p in penetrated]
@@ -1115,7 +1242,7 @@ def preview_bolted_connection(
                 )
         else:
             try:
-                screw_length = hole_tables.preferred_screw_length(canon_size, req_length, norm=screw_norm)
+                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes)
             except ValueError as e:
                 if parts is None:
                     pen_names = [p["occurrence"]["name"] for p in penetrated]
@@ -1177,6 +1304,7 @@ def preview_bolted_connection(
         "size": canon_size,
         "fit": sc_fit,
         "clearance_diameter": clearance_d,
+        "warnings": stack_notes,
         "stack_thickness": round(clamped_thickness, 4),
         "total_thickness": round(total_thickness, 4),
         "grip_length": round(grip_length, 4),
@@ -1258,8 +1386,16 @@ def _assembly_backup_paths(doc, extra_paths=()) -> list:
 class _RollbackScope:
     """Tracks backed-up files and newly created standard parts for one bolted operation (including nested repairs)."""
 
-    def __init__(self, initial_paths):
+    def __init__(self, ws, doc, initial_paths):
         self.backup_dir, self.copies = _backup_files(initial_paths)
+        # open documents with unsaved work: their file does not hold it, so a rollback takes them back in the session (#399)
+        self.unsaved = []
+        for live in {id(d): d for d in (doc, *ws.file_docs())}.values():
+            if live is doc or (live.path.resolve() in self.copies and live.dirty()):
+                try:
+                    self.unsaved.append((live, live.session.cmd("edit.checkpoint")["checkpoint"]))
+                except Exception:
+                    pass  # no checkpoint: the file is reopened, as for a saved document
         self.created_files: list[Path] = []
         self._created_set: set[Path] = set()
 
@@ -1282,16 +1418,21 @@ class _RollbackScope:
 
     def rollback(self, ws, doc) -> None:
         _discard_created_files(ws, self.created_files)
-        _restore_backup(ws, doc, self.copies)
+        _restore_backup(ws, doc, self.copies, self.unsaved)
 
     def cleanup(self) -> None:
+        for live, cp in self.unsaved:
+            try:
+                live.session.cmd("edit.restore_checkpoint", {"checkpoint": cp, "forget": True})
+            except Exception:
+                pass  # closed, or already gone with a reopened file
         shutil.rmtree(self.backup_dir, ignore_errors=True)
 
 
 @contextlib.contextmanager
 def _rollback_guard(ws, doc, initial_paths):
     """Back up `initial_paths` plus any dynamically touched standard parts; roll back on error."""
-    scope = _RollbackScope(initial_paths)
+    scope = _RollbackScope(ws, doc, initial_paths)
     token = _ACTIVE_SCOPES.set(_ACTIVE_SCOPES.get() + (scope,))
     try:
         yield scope
@@ -1322,6 +1463,7 @@ def bolted_connection(
     """Execute a complete bolted connection across files: drill holes, create standard parts,
     insert into assembly, and connect with joints. Supports optional circular and rectangular patterns.
     Rolls back automatically on failure."""
+    placement = _checked_input(ws.get(assembly, ASSEMBLY), placement, pattern, fasteners)
     prev = preview_bolted_connection(
         ws, assembly, placement, size, fasteners=fasteners, fit=fit,
         counterbore=counterbore, connection_type=connection_type,
@@ -1476,6 +1618,9 @@ def bolted_connection(
             part_doc.save()
             parts_meta.append({
                 "occurrence": occ["name"],
+                "local_pos": [round(x, 6) for x in all_penetrations[0][idx]["entry_loc"]],
+                "depth": round(all_penetrations[0][idx]["s_entry"] - all_penetrations[0][0]["s_entry"], 6),
+                **({"pattern_pos": [[round(x, 6) for x in pen[idx]["entry_loc"]] for pen in all_penetrations]} if N > 1 else {}),
                 "hole_feature": created_hole_feats[0],
                 "hole_features": created_hole_feats,
                 "file": str(file_path),
@@ -1508,6 +1653,12 @@ def bolted_connection(
         used_joints = existing_joints | meta_joints
 
         if name:
+            # only the joint names this run makes: "Lid" beside a connection "Lid_1" is no conflict, a pattern "Lid" is
+            made = [f"{p}_{kind}Joint" for p in ([name] if N == 1 else [f"{name}_{k + 1}" for k in range(N)])
+                    for kind in ("Screw", "HeadWasher", "Washer", "Nut", "Insert")]
+            if name in conns or used_joints.intersection(made):
+                raise ValueError(f"a bolted connection named {name!r} already exists in {doc.name!r}: choose another name, or change it "
+                                 "with edit_bolted_connection")
             conn_id = name
             prefix = name
         else:
@@ -1792,7 +1943,7 @@ def bolted_connection(
         doc.set_metadata(curr_meta)
         doc.save()
 
-        warnings = list(links_res.get("warnings", []))
+        warnings = prev["warnings"] + list(links_res.get("warnings", []))
         warnings += moved_parts_warnings(poses_before, links._occurrences(s), "the bolted connection", session=s)
         return dict(conn_record, warnings=warnings)
 
@@ -1809,14 +1960,11 @@ def list_bolted_connections(ws, assembly: str) -> dict:
 
 def delete_bolted_connection(ws, assembly: str, id: str) -> dict:
     """Delete a bolted connection from an assembly: removes fastener parts, joints and hole features
-    from penetrated components, then saves the assembly and components."""
+    from penetrated components, then saves the assembly and components. Everything is as before when it fails."""
     doc = ws.get(assembly, ASSEMBLY)
-    s = doc.session
-    meta = doc.metadata()
-    conns = meta.get("bolted_connections", {})
-    if id not in conns:
+    conn = doc.metadata().get("bolted_connections", {}).get(id)
+    if conn is None:
         raise KeyError(f"no bolted connection {id!r} in assembly {assembly!r}")
-    conn = conns[id]
     # every file this writes, checked before the first change: no half-deleted connection when one is refused (#190).
     # Only parts that get a hole removed are written; an open copy of one that was saved elsewhere since it was
     # loaded is reloaded here (or refused, with unsaved changes) rather than in the middle of the deletion
@@ -1826,10 +1974,28 @@ def delete_bolted_connection(ws, assembly: str, id: str) -> dict:
         check_windows_writable(p_info["file"])
         _open_part_doc(ws, p_info["file"])  # an open copy is read again here, or refused with unsaved changes
     check_windows_writable(doc.path)
+    for p_info in conn.get("parts", []):
+        # a part without a hole of this connection is not written: its file may be gone
+        has_hole = p_info.get("hole_features") or p_info.get("hole_feature")
+        if has_hole and p_info.get("file") and not Path(p_info["file"]).is_file():
+            raise FileNotFoundError(f"part file {p_info['file']!r} of {id!r} not found: put it back before deleting, nothing was changed")
+    with _rollback_guard(ws, doc, _assembly_backup_paths(doc)):
+        return _delete_bolted_connection(ws, assembly, id)
+
+
+def _delete_bolted_connection(ws, assembly: str, id: str) -> dict:
+    doc = ws.get(assembly, ASSEMBLY)
+    s = doc.session
+    meta = doc.metadata()
+    conns = meta.get("bolted_connections", {})
+    if id not in conns:
+        raise KeyError(f"no bolted connection {id!r} in assembly {assembly!r}")
+    conn = conns[id]
 
     removed_joints = []
     removed_components = []
     removed_holes = {}
+    missing_holes = {}
 
     # 1. Delete joints
     for j in conn.get("joints", []):
@@ -1882,7 +2048,7 @@ def delete_bolted_connection(ws, assembly: str, id: str) -> dict:
         feats = list(p_info.get("hole_features", []))
         if not feats and "hole_feature" in p_info:
             feats = [p_info["hole_feature"]]
-        deleted_for_part = []
+        deleted_for_part, missing = [], []
         for feat in reversed(feats):
             try:
                 sketch_rule.delete_with_owned(part_doc.session, feat)
@@ -1892,7 +2058,9 @@ def delete_bolted_connection(ws, assembly: str, id: str) -> dict:
                     part_doc.session.cmd("timeline.delete", {"features": [feat]})
                     deleted_for_part.append(feat)
                 except Exception:
-                    pass
+                    missing.append(feat)
+        if missing:
+            missing_holes[part_name] = missing
         if deleted_for_part:
             sketch_rule.enforce(part_doc.session)
             part_doc.save()
@@ -1913,13 +2081,25 @@ def delete_bolted_connection(ws, assembly: str, id: str) -> dict:
         "removed_joints": removed_joints,
         "removed_components": removed_components,
         "removed_holes": removed_holes,
-        "warnings": list(links_res.get("warnings", [])),
+        "missing_holes": missing_holes,
+        "warnings": list(links_res.get("warnings", [])) + ([_missing_text(missing_holes)] if missing_holes else []),
     }
+
+
+def _missing_text(missing: dict) -> str:
+    feats = ", ".join(f"{f!r} in {part}" for part, names in missing.items() for f in names)
+    return f"hole feature {feats} was not found (renamed or deleted by hand?): if the hole is still there, delete it in the part"
 
 
 def edit_bolted_connection(ws, assembly: str, id: str, **changes) -> dict:
     """Edit an existing bolted connection by applying changes (e.g. size, length, fit, counterbore).
     Implemented as delete + recreate with the same positions; old state is fully restored on error."""
+    return _edit_bolted_connection(ws, assembly, id, changes)
+
+
+def _edit_bolted_connection(ws, assembly: str, id: str, changes: dict, keep_parts: bool = False) -> dict:
+    """`keep_parts`: the caller chose the position, not the user, so a plate of the old connection that the new one
+    would miss is an error, not a choice (#399)."""
     doc = ws.get(assembly, ASSEMBLY)
     meta = doc.metadata()
     conns = meta.get("bolted_connections", {})
@@ -1948,6 +2128,11 @@ def edit_bolted_connection(ws, assembly: str, id: str, **changes) -> dict:
         }
     if "head" not in old_params:
         old_params["head"] = old_conn.get("head", "cap")
+    if old_params.get("placement"):
+        old_params["placement"] = _known_fields(old_params["placement"], _PLACEMENT_FIELDS.get(_placement_kind(old_params["placement"])))
+    if old_params.get("pattern"):
+        old_params["pattern"] = _known_fields(old_params["pattern"], _PATTERN_FIELDS.get(_pattern_kind(old_params["pattern"])))
+    old_params["fasteners"] = _known_fields(old_params.get("fasteners"), _FASTENER_FIELDS)
 
     new_params = dict(old_params)
     for k, v in changes.items():
@@ -1958,6 +2143,19 @@ def edit_bolted_connection(ws, assembly: str, id: str, **changes) -> dict:
         else:
             new_params[k] = v
     new_params["name"] = id
+
+    if not changes.get("placement") and old_conn.get("anchor"):
+        # the stored placement is a world position: after a move it would drill beside the old hole (#399)
+        places = {}
+        state = next((r for r in check_and_update_bolted_connections(ws, doc, places=places) if r["id"] == id), {})
+        if state.get("displaced"):
+            raise ValueError(f"the parts of {id!r} have moved against each other since it was made: call update_links with repair=True "
+                             "first, or pass a new placement")
+        if state.get("status") == "moved":  # all plates together, or the face the screw starts on: follow it
+            new_params["placement"], pattern = places[id]
+            if "pattern" not in changes:
+                new_params["pattern"] = pattern
+            keep_parts = keep_parts or "parts" not in changes
 
     # Pre-validate size / fit / material / head if provided
     if "size" in new_params and new_params["size"]:
@@ -1979,18 +2177,29 @@ def edit_bolted_connection(ws, assembly: str, id: str, **changes) -> dict:
         _assembly_backup_paths(doc, [p_info["file"] for p_info in old_conn.get("parts", []) if p_info.get("file")]),
     ):
         # 1. Delete old connection
-        delete_bolted_connection(ws, assembly, id)
+        gone = delete_bolted_connection(ws, assembly, id)
+        if gone["missing_holes"]:
+            raise ValueError(f"cannot edit {id!r}: {_missing_text(gone['missing_holes'])}; rename the feature back, or delete the "
+                             "connection and make a new one")
 
         # 2. Recreate with new_params
         new_conn = bolted_connection(ws, assembly, **new_params)
+        if keep_parts:
+            # by file, as a component can have been renamed; every plate of a stack has its own
+            now = {Path(p["file"]).resolve() for p in new_conn["parts"]}
+            lost = [p["occurrence"] for p in old_conn.get("parts", []) if Path(p["file"]).resolve() not in now]
+            if lost:
+                raise ValueError(f"{', '.join(lost)} no longer lies on the screw axis of {id!r}, the connection would lose it: move it "
+                                 "back, or pass a new placement to edit_bolted_connection")
         return new_conn
 
 
-def check_and_update_bolted_connections(ws, doc, repair: bool = False) -> list[dict]:
+def check_and_update_bolted_connections(ws, doc, repair: bool = False, places: dict | None = None) -> list[dict]:
     """Check every recorded bolted connection in `doc` against its anchor.
     If an anchor has moved (> 1e-3 mm), rebuilds it via edit_bolted_connection when repair=True.
     When repair=False, reports 'moved' without modifying files.
     Lost anchors are reported as 'anchor_lost' without guessing.
+    `places` takes {id: (placement, pattern)} at the present position of each moved connection.
     Returns: [{'id': id, 'status': 'ok'|'moved'|'moved_repaired'|'anchor_lost'|'failed',
                'shifted_by': [dx, dy, dz], 'error'?: str}]"""
     meta = doc.metadata()
@@ -2068,7 +2277,23 @@ def check_and_update_bolted_connections(ws, doc, repair: bool = False) -> list[d
                     if g.norm(g.sub(cur_d, pattern_params.get("direction", [1, 0, 0]))) > 1e-3:
                         pattern_changed = True
 
-        if not has_moved and not pattern_changed:
+        # the plates: their holes must still lie on the screw axis, at the same distance from the plate that holds the
+        # anchor, and in a pattern each hole over its counterpart there (#399)
+        plates = [(p, occs[p["occurrence"]]["transform"]) for p in conn_meta.get("parts", [])
+                  if p.get("local_pos") and p.get("occurrence") in occs]
+        ref, ref_t = next((x for x in plates if x[0]["occurrence"] == anchor.get("occurrence")), plates[0] if plates else (None, None))
+        displaced, start = [], 0.0
+        for p_info, t in plates:
+            at = g.apply_point(t, p_info["local_pos"])
+            start = min(start, g.dot(g.sub(at, new_pos), new_dir))
+            step = g.dot(g.sub(at, g.apply_point(ref_t, ref["local_pos"])), new_dir)
+            off = g.dist_to_line(at, new_pos, new_dir) > 1e-2 or abs(step - p_info.get("depth", 0.0) + ref.get("depth", 0.0)) > 1e-2
+            for mine, there in zip(p_info.get("pattern_pos") or (), ref.get("pattern_pos") or ()):
+                off = off or g.dist_to_line(g.apply_point(t, mine), g.apply_point(ref_t, there), new_dir) > 1e-2
+            if off:
+                displaced.append(p_info["occurrence"])
+
+        if not has_moved and not pattern_changed and not displaced:
             results.append({
                 "id": conn_id,
                 "status": "ok",
@@ -2076,73 +2301,72 @@ def check_and_update_bolted_connections(ws, doc, repair: bool = False) -> list[d
             })
             continue
 
+        # a point placement whatever the old one was: `occurrence` and `face` of a hole placement do not belong to it
+        # `start` (0 or less) lies before a plate that was lifted off the others
+        new_placement = {"type": "point", "position": [round(x, 6) for x in g.add(new_pos, g.scale(new_dir, start))],
+                         "direction": [round(x, 6) for x in new_dir]}
+
+        if pattern_params:
+            p_type = (pattern_params.get("type") or "").strip().lower()
+            if p_type in ("circular", "circle"):
+                if t_occ and ("axis_local" in pattern_params or "axis_point_local" in pattern_params):
+                    if "axis_local" in pattern_params:
+                        new_axis = g.unit(g.apply_dir(t_occ, pattern_params["axis_local"]))
+                        pattern_params["axis"] = [round(x, 6) for x in new_axis]
+                    if "axis_point_local" in pattern_params:
+                        new_ap = g.apply_point(t_occ, pattern_params["axis_point_local"])
+                        pattern_params["axis_point"] = [round(x, 6) for x in new_ap]
+                    elif "axis_point" in pattern_params:
+                        old_ap = pattern_params["axis_point"]
+                        pattern_params["axis_point"] = [
+                            round(old_ap[i] + shifted_by[i], 6) for i in range(3)
+                        ]
+                else:
+                    # Legacy behavior: axis remains unchanged, axis_point is shifted by shifted_by
+                    if "axis_point" in pattern_params:
+                        old_ap = pattern_params["axis_point"]
+                        pattern_params["axis_point"] = [
+                            round(old_ap[i] + shifted_by[i], 6) for i in range(3)
+                        ]
+            elif p_type in ("rectangular", "grid"):
+                if t_occ and ("directions_local" in pattern_params or "direction_local" in pattern_params):
+                    if "directions_local" in pattern_params:
+                        new_dirs = [g.unit(g.apply_dir(t_occ, d)) for d in pattern_params["directions_local"]]
+                        pattern_params["directions"] = [[round(x, 6) for x in d] for d in new_dirs]
+                    if "direction_local" in pattern_params:
+                        new_d = g.unit(g.apply_dir(t_occ, pattern_params["direction_local"]))
+                        pattern_params["direction"] = [round(x, 6) for x in new_d]
+                # Legacy behavior: directions unchanged
+            elif p_type in ("linear", "line"):
+                if t_occ and ("direction_local" in pattern_params or "directions_local" in pattern_params):
+                    if "direction_local" in pattern_params:
+                        new_d = g.unit(g.apply_dir(t_occ, pattern_params["direction_local"]))
+                        pattern_params["direction"] = [round(x, 6) for x in new_d]
+                    if "directions_local" in pattern_params:
+                        new_dirs = [g.unit(g.apply_dir(t_occ, d)) for d in pattern_params["directions_local"]]
+                        pattern_params["directions"] = [[round(x, 6) for x in d] for d in new_dirs]
+                # Legacy behavior: directions unchanged
+        new_pattern = _known_fields(pattern_params, _PATTERN_FIELDS.get(_pattern_kind(pattern_params))) if pattern_params else pattern_params
+        if places is not None:
+            places[conn_id] = (new_placement, new_pattern)
+
         if not repair:
             results.append({
                 "id": conn_id,
                 "status": "moved",
                 "shifted_by": shifted_by,
+                **({"displaced": displaced} if displaced else {}),
             })
             continue
 
         try:
-            old_placement = dict(old_params.get("placement") or {})
-            new_placement = dict(old_placement)
-            new_placement["position"] = [round(x, 6) for x in new_pos]
-            new_placement["direction"] = [round(x, 6) for x in new_dir]
-            new_placement["type"] = "point"
-
-            if pattern_params:
-                p_type = (pattern_params.get("type") or "").strip().lower()
-                if p_type in ("circular", "circle"):
-                    if t_occ and ("axis_local" in pattern_params or "axis_point_local" in pattern_params):
-                        if "axis_local" in pattern_params:
-                            new_axis = g.unit(g.apply_dir(t_occ, pattern_params["axis_local"]))
-                            pattern_params["axis"] = [round(x, 6) for x in new_axis]
-                        if "axis_point_local" in pattern_params:
-                            new_ap = g.apply_point(t_occ, pattern_params["axis_point_local"])
-                            pattern_params["axis_point"] = [round(x, 6) for x in new_ap]
-                        elif "axis_point" in pattern_params:
-                            old_ap = pattern_params["axis_point"]
-                            pattern_params["axis_point"] = [
-                                round(old_ap[i] + shifted_by[i], 6) for i in range(3)
-                            ]
-                    else:
-                        # Legacy behavior: axis remains unchanged, axis_point is shifted by shifted_by
-                        if "axis_point" in pattern_params:
-                            old_ap = pattern_params["axis_point"]
-                            pattern_params["axis_point"] = [
-                                round(old_ap[i] + shifted_by[i], 6) for i in range(3)
-                            ]
-                elif p_type in ("rectangular", "grid"):
-                    if t_occ and ("directions_local" in pattern_params or "direction_local" in pattern_params):
-                        if "directions_local" in pattern_params:
-                            new_dirs = [g.unit(g.apply_dir(t_occ, d)) for d in pattern_params["directions_local"]]
-                            pattern_params["directions"] = [[round(x, 6) for x in d] for d in new_dirs]
-                        if "direction_local" in pattern_params:
-                            new_d = g.unit(g.apply_dir(t_occ, pattern_params["direction_local"]))
-                            pattern_params["direction"] = [round(x, 6) for x in new_d]
-                    # Legacy behavior: directions unchanged
-                elif p_type in ("linear", "line"):
-                    if t_occ and ("direction_local" in pattern_params or "directions_local" in pattern_params):
-                        if "direction_local" in pattern_params:
-                            new_d = g.unit(g.apply_dir(t_occ, pattern_params["direction_local"]))
-                            pattern_params["direction"] = [round(x, 6) for x in new_d]
-                        if "directions_local" in pattern_params:
-                            new_dirs = [g.unit(g.apply_dir(t_occ, d)) for d in pattern_params["directions_local"]]
-                            pattern_params["directions"] = [[round(x, 6) for x in d] for d in new_dirs]
-                    # Legacy behavior: directions unchanged
-
-            edit_bolted_connection(
-                ws,
-                doc.name,
-                conn_id,
-                placement=new_placement,
-                pattern=pattern_params,
-            )
+            new_conn = _edit_bolted_connection(ws, doc.name, conn_id, {"placement": new_placement, "pattern": new_pattern}, keep_parts=True)
+            notes = [w for w in new_conn["warnings"] if isinstance(w, str)]
             results.append({
                 "id": conn_id,
                 "status": "moved_repaired",
                 "shifted_by": shifted_by,
+                **({"warnings": notes} if notes else {}),
             })
         except Exception as e:
             results.append({

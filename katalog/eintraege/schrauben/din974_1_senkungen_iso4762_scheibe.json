@@ -1,6 +1,6 @@
 {
   "id": "din974_1_senkungen_iso4762_scheibe",
-  "aussage": "Senkdurchmesser d1 und Senktiefen nach DIN 974-1 für Zylinderschrauben ISO 4762 mit Unterlegscheibe nach ISO 7089 (Reihe 5, Standard) und kleiner Scheibe ISO 7092 (Reihe 4) für M3 bis M12.",
+  "aussage": "Senkdurchmesser d1 nach DIN 974-1 für Zylinderschrauben ISO 4762 mit Unterlegscheibe nach ISO 7089 (Reihe 5, Standard) und kleiner Scheibe ISO 7092 (Reihe 4) für M3 bis M12.",
   "werte": [
     {
       "name": "M3 Durchgangsloch dh",
@@ -146,7 +146,7 @@
       "abgerufen": "2026-11-27"
     }
   ],
-  "begruendung": "Flachsenkung zum bündigen Versenken von Zylinderschrauben mit Unterlegscheibe. Die Senktiefe errechnet sich konstruktiv aus Schraubenkopfhöhe k + Scheibendicke h.",
+  "begruendung": "Flachsenkung für Zylinderschrauben mit Unterlegscheibe. Senktiefen legt die Norm nicht fest, sie gibt nur eine Empfehlung mit Berechnungsbeispiel.",
   "ausnahmen": "Senkung ohne Scheibe (Reihe 1 mit kleinerem Senkdurchmesser: M3=6,5; M4=8; M5=10; M6=11; M8=15 mm).",
   "haerte": "fehler",
   "pruefstatus": "offen",

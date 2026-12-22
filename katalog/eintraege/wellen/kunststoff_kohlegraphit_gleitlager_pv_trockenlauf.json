@@ -63,7 +63,7 @@
       "einheit": "psi · fpm"
     },
     {
-      "name": "Limiting PV gefülltes PTFE (PTFE-Compounds) trocken (Alro Fluorosint / QBC)",
+      "name": "Limiting PV gefülltes PTFE trocken (Alro Fluorosint 207 mit 4:1-Sicherheit: 8.000; QBC gefülltes PTFE: 10.000)",
       "bereich": [8000, 10000],
       "einheit": "psi · fpm"
     },
@@ -93,9 +93,14 @@
       "einheit": "N/mm² · m/s"
     },
     {
-      "name": "Zulässige Grenzwerte p und v Kohlegraphit Dauer-Trockenlauf (Morgan: p <= 1,4 N/mm², v <= 1,25 m/s)",
-      "bereich": [1.25, 1.4],
-      "einheit": "m/s bzw. N/mm²"
+      "name": "Maximale Flächenpressung p Kohlegraphit Dauer-Trockenlauf (Morgan: p sollte etwa 1,4 N/mm² nicht übersteigen)",
+      "wert": 1.4,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Gleitgeschwindigkeit v Kohlegraphit Dauer-Trockenlauf (Morgan: v sollte etwa 1,25 m/s nicht übersteigen)",
+      "wert": 1.25,
+      "einheit": "m/s"
     },
     {
       "name": "Zulässige Flächenpressung SIGRAFINE Kohlegraphit im Trockenlauf (v <= 1 bzw. <= 0,1 m/s, SGL Carbon)",

@@ -1,6 +1,6 @@
 {
   "id": "din76_1_gewindeauslauf_freistich",
-  "aussage": "Genormte Gewindefreistiche und Gewindeausläufe nach DIN 76-1 für Regelgewinde M3 bis M12: Freistichdurchmesser dg, Radius r, Breite g2 max (Form A) sowie Innengewindefreistich Form C (dG, g max) und Auslauf x1 (außen) / e1 (innen).",
+  "aussage": "Genormte Gewindefreistiche und Gewindeausläufe nach DIN 76-1 für Regelgewinde M3 bis M12: Freistichdurchmesser dg, Breite g2 max (Form A) und Auslauf x1 (außen) / e1 (innen).",
   "werte": [
     {
       "name": "M3 Auslauf x1 außen",

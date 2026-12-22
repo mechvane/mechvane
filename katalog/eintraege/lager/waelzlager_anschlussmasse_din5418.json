@@ -1,0 +1,257 @@
+{
+  "id": "waelzlager_anschlussmasse_din5418",
+  "aussage": "DIN 5418 („Wälzlager – Maße für den Einbau“) regelt die konstruktiven Anschlussmaße von Wellen- und Gehäuseschultern für Wälzlagersitze, damit die Lagerringe plan und vollflächig an der Schulter anliegen und nicht auf der Übergangsrundung aufsitzen: (1) Der Übergangsradius (Hohlkehle r_g bzw. r_a max) an Welle und Gehäuse muss kleiner oder gleich dem kleinsten Kantenabstand des Lagers (r_s min bzw. r_1,2 min) sein; alternativ ist ein Freistich (z. B. nach DIN 509) zulässig, wobei Anlagefläche und Kerbwirkung zu beachten sind (ASKUBAL, KRW, Schaeffler MH1, GRW). (2) Die Schulterhöhe h der Gegenstücke muss so groß sein, dass auch beim größten Kantenabstand des Lagers eine ausreichende Anlagefläche verbleibt (ASKUBAL); die konkreten Schulterhöhen und Radien hängen vom Kantenabstand und der Lagerbauart ab (z. B. unterschiedliche Schulterhöhen an den Anlageflächen bei Kegelrollen- und Schrägkugellagern) und sind den jeweiligen Lagertabellen zu entnehmen (KRW). (3) Der Wellenschulterdurchmesser darf nicht kleiner als der kleinste Anlagedurchmesser d_a min und der Gehäuseschulterdurchmesser muss kleiner bzw. kleiner gleich D_a max sein (GRW, SKF). Für Rillenkugellager nennt der GRW-Katalog konkrete Anschlussmaße nach DIN 5418: z. B. 608 (d_a min = 10,0 mm, D_a max = 20,0 mm, r_s min = 0,3 mm), 6000 (12,4 / 23,6 / 0,3 mm), 6200 (14,2 / 25,8 / 0,6 mm), 6001 (14,0 / 26,0 / 0,3 mm), 6002 (17,0 / 30,0 / 0,3 mm), 6003 (19,0 / 33,0 / 0,3 mm), 6203 (21,2 / 35,8 / 0,6 mm), 6303 (22,6 / 41,4 / 1,0 mm), 6004 (24,6 / 37,4 / 1,0 mm), 6204 (25,6 / 41,4 / 1,0 mm) und 6005 (28,2 / 43,8 / 0,6 mm); bei einzelnen Größen weicht der SKF-Katalog ab (z. B. 6000: 12 / 24 / 0,3 mm; 6004: 23,2 / 38,8 / 0,6 mm).",
+  "werte": [
+    {
+      "name": "608 Wellenschulterdurchmesser da min nach DIN 5418 (GRW / SKF)",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "608 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW / SKF)",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "608 max. zulässiger Übergangsradius ra max <= rs min (GRW / SKF)",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "6000 Wellenschulterdurchmesser da min nach DIN 5418 (GRW; SKF 12 mm)",
+      "wert": 12.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "6000 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW; SKF 24 mm)",
+      "wert": 23.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "6200 Wellenschulterdurchmesser da min nach DIN 5418 (GRW)",
+      "wert": 14.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "6200 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW)",
+      "wert": 25.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "6200 max. zulässiger Übergangsradius ra max <= rs min (GRW)",
+      "wert": 0.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "6001 Wellenschulterdurchmesser da min nach DIN 5418 (GRW / SKF)",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "6001 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW / SKF)",
+      "wert": 26,
+      "einheit": "mm"
+    },
+    {
+      "name": "6002 Wellenschulterdurchmesser da min nach DIN 5418 (GRW / SKF)",
+      "wert": 17,
+      "einheit": "mm"
+    },
+    {
+      "name": "6002 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW / SKF)",
+      "wert": 30,
+      "einheit": "mm"
+    },
+    {
+      "name": "6003 Wellenschulterdurchmesser da min nach DIN 5418 (GRW / SKF)",
+      "wert": 19,
+      "einheit": "mm"
+    },
+    {
+      "name": "6003 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW / SKF)",
+      "wert": 33,
+      "einheit": "mm"
+    },
+    {
+      "name": "6203 Wellenschulterdurchmesser da min nach DIN 5418 (GRW)",
+      "wert": 21.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "6203 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW)",
+      "wert": 35.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "6303 Wellenschulterdurchmesser da min nach DIN 5418 (GRW / SKF)",
+      "wert": 22.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "6303 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW / SKF)",
+      "wert": 41.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "6303 max. zulässiger Übergangsradius ra max <= rs min (GRW / SKF)",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "6004 Wellenschulterdurchmesser da min nach DIN 5418 (GRW; SKF 23,2 mm)",
+      "wert": 24.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "6004 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW; SKF 38,8 mm)",
+      "wert": 37.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "6204 Wellenschulterdurchmesser da min nach DIN 5418 (GRW / SKF)",
+      "wert": 25.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "6204 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW / SKF)",
+      "wert": 41.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "6005 Wellenschulterdurchmesser da min nach DIN 5418 (GRW / SKF)",
+      "wert": 28.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "6005 Gehäuseschulterdurchmesser Da max nach DIN 5418 (GRW / SKF)",
+      "wert": 43.8,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Gusseisen",
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Schleifen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Lagersitz",
+      "Wellenabsatz",
+      "Gehäuseschulter",
+      "Übergangsradius",
+      "Freistich"
+    ],
+    "groesse": [
+      "608",
+      "6000",
+      "6200",
+      "6001",
+      "6002",
+      "6003",
+      "6203",
+      "6303",
+      "6004",
+      "6204",
+      "6005"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.askubal.de/de/wissen/waelzlager/",
+      "stelle": "ASKUBAL – Wissen Wälzlager, Abschnitt Einbaumaße (DIN 5418)",
+      "zitat": "Die Lagerringe dürfen nur an der Wellen- oder Gehäuseschulter, nicht in der Hohlkehle anliegen.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.askubal.de/de/wissen/waelzlager/",
+      "stelle": "ASKUBAL – Wissen Wälzlager, Abschnitt Einbaumaße (DIN 5418)",
+      "zitat": "Die Schulterhöhe h der Gegenstücke muss so groß sein, dass auch bei größtem Kantenabstand des Lagers eine ausreichende Anlagefläche verbleibt.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.krw.de/produkte/waelzlagergrundlagen/anschlusskonstruktion-und-einbau-von-waelzlagern/",
+      "stelle": "KRW Leipzig – Anschlusskonstruktion und Einbau von Wälzlagern, Abschnitt Einbaubedingungen",
+      "zitat": "Bei der Auslegung und konstruktiven Umsetzung der Anschlusskonstruktionen können die Vorgaben der DIN 5418 zur Hilfe genommen werden. Hierbei spielen die Einbaumaße eine wichtige Rolle.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.krw.de/produkte/waelzlagergrundlagen/anschlusskonstruktion-und-einbau-von-waelzlagern/",
+      "stelle": "KRW Leipzig – Anschlusskonstruktion und Einbau von Wälzlagern, Abschnitt Radien an den Anlageflächen",
+      "zitat": "Die Anlagefläche (Schulter) ist ebenfalls nach Vorgabe der DIN 5418 zu konstruieren. Besonders wichtig ist dabei die richtige Dimensionierung der Schulterhöhe, denn sie gewährleistet eine ordnungsgemäße Kraftübertragung.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.krw.de/produkte/waelzlagergrundlagen/anschlusskonstruktion-und-einbau-von-waelzlagern/",
+      "stelle": "KRW Leipzig – Anschlusskonstruktion und Einbau von Wälzlagern, Abschnitt Radien an den Anlageflächen",
+      "zitat": "Die jeweiligen Radien und Mindesthöhen richten sich nach dem Radius bzw. der Fase des entsprechenden Lagerringes und können nicht pauschal angegeben werden.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.krw.de/produkte/waelzlagergrundlagen/anschlusskonstruktion-und-einbau-von-waelzlagern/",
+      "stelle": "KRW Leipzig – Anschlusskonstruktion und Einbau von Wälzlagern, Abschnitt Einbaubedingungen (Freistich)",
+      "zitat": "Alternativ zu einem Radius kann ein Freistich in die Welle eingearbeitet werden, wobei die Anlagefläche sichergestellt werden muss. Hierbei sollte im Vorfeld die Kerbwirkung beachtet werden.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.krw.de/produkte/waelzlagergrundlagen/anschlusskonstruktion-und-einbau-von-waelzlagern/",
+      "stelle": "KRW Leipzig – Anschlusskonstruktion und Einbau von Wälzlagern, Abschnitt Radien an den Anlageflächen (Kegelrollen- und Schrägkugellager)",
+      "zitat": "Eine besondere Stellung nimmt das Kegelrollenlager bzw. das Schrägkugellager ein. Hier sind die Schulterhöhen an den Anlageflächen unterschiedlich.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.ozevren.com/wp-content/uploads/marka-pdf/schaeffler/Mounting-Handbook-mh1_de_en.pdf",
+      "stelle": "Schaeffler Mounting Handbook MH1, Abschnitt Axial location of bearing rings",
+      "zitat": "The transition from the bearing seat to the abutment shoulder must be designed with rounding to DIN 5418 or an undercut to DIN 509. The minimum values for the chamfer dimensions r in the dimension tables must be observed.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.grw.de/files/grw/FINALE%20BILDDATEN/INFOTHEK/DOWNLOADS/BROSCHUEREN/EN/GRW_catalog.pdf",
+      "stelle": "GRW High-Precision Ball Bearings Catalog, Note (1) S. 30–49 (Mounting dimensions acc. to DIN 5418)",
+      "zitat": "rs min = minimum single bearing chamfer or maximum permissible shaft or housing fillet radius",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.grw.de/files/grw/FINALE%20BILDDATEN/INFOTHEK/DOWNLOADS/BROSCHUEREN/EN/GRW_catalog.pdf",
+      "stelle": "GRW High-Precision Ball Bearings Catalog, Tabelle S. 42 (6000 acc. to DIN 5418)",
+      "zitat": "6000 10.00 26.00 8.00 8.80 28.00 2.00 8.00 8.80 28.00 2.00 0.30 12.40 23.60 4698 1982 X X 35000 1900",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.grw.de/files/grw/FINALE%20BILDDATEN/INFOTHEK/DOWNLOADS/BROSCHUEREN/EN/GRW_catalog.pdf",
+      "stelle": "GRW High-Precision Ball Bearings Catalog, Tabelle S. 48 (6204 acc. to DIN 5418)",
+      "zitat": "6204 20.00 47.00 14.00 – – – 14.00 – – – 1.00 25.60 41.40 10910 5360 X X 17000 10000",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter 1.1 Single row deep groove ball bearings, S. 262–273 (Abutment and fillet dimensions)",
+      "zitat": "Abutment and fillet dimensions",
+      "abgerufen": "2026-12-19"
+    }
+  ],
+  "begruendung": "Lagerringe müssen mit ihrer planen Stirnfläche vollständig an der Wellen- oder Gehäuseschulter anliegen und dürfen nicht in der Hohlkehle aufsitzen, damit die axiale Kraftübertragung ohne Kantenpressung gesichert bleibt (ASKUBAL, KRW). Deshalb begrenzt DIN 5418 den maximal zulässigen Übergangsradius auf den minimalen Kantenabstand des Lagers (r_a max <= r_s min) bzw. lässt alternativ einen Freistich nach DIN 509 zu, während die Schulterhöhe h auch bei größtem Kantenabstand noch genügend Anlagefläche garantieren muss (ASKUBAL, Schaeffler MH1, GRW).",
+  "ausnahmen": "Abweichungen und Einschränkungen: (1) Radien und Mindesthöhen von Anschlussschultern können nicht pauschal für alle Wälzlager angegeben werden, sondern hängen vom jeweiligen Kantenabstand und der Lagerbauart ab; insbesondere bei Kegelrollen- und Schrägkugellagern sind die Schulterhöhen an den Anlageflächen unterschiedlich (KRW). (2) Beim Einsatz eines Freistichs (z. B. nach DIN 509) anstelle eines Übergangsradius müssen die verbleibende Anlagefläche sowie die Kerbwirkung vorab geprüft werden (KRW, Schaeffler MH1). (3) Abweichung zwischen GRW (DIN 5418) und SKF-Katalog: Für 6000 nennt GRW d_a min = 12,4 mm und D_a max = 23,6 mm (SKF: 12 mm und 24 mm) sowie für 6004 r_s min = 1,0 mm, d_a min = 24,6 mm, D_a max = 37,4 mm (SKF: r_1,2 min = 0,6 mm, d_a min = 23,2 mm, D_a max = 38,8 mm, r_a max = 0,6 mm).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_schulter_uebergangsradius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din625_rillenkugellager_hauptabmessungen"
+    }
+  ]
+}

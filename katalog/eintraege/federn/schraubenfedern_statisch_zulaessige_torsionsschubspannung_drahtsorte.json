@@ -1,6 +1,6 @@
 {
   "id": "schraubenfedern_statisch_zulaessige_torsionsschubspannung_drahtsorte",
-  "aussage": "Bei statisch oder quasistatisch belasteten zylindrischen Schraubenfedern aus patentiert gezogenem, unlegiertem Federstahldraht nach EN 10270-1 (früher DIN 17223) wird die zulässige Torsionsschubspannung τ_zul nicht als fester Tabellenwert, sondern als Bruchteil der durchmesser- und sortenabhängigen Mindestzugfestigkeit R_m angesetzt: Gutekunst nennt für Schraubendruckfedern im Betrieb τ_zul = 0,5 · R_m und bei Belastung bis auf Blocklänge τ_czul = 0,56 · R_m sowie für Schraubenzugfedern τ_zul = 0,45 · R_m (mit Empfehlung, im Betrieb gegen Relaxation nur 80 % des maximalen Federwegs s_n auszunutzen); PYT Parts gibt für Druckfedern nach DIN EN 13906-1 als statischen Richtwert etwa 50 % von R_m bei Blocklänge (mit unkorrigierter Nennspannung τ) an. Die Abhängigkeit von der Drahtsorte wirkt über R_m: EN 10270-1 unterscheidet nach Beanspruchungsart (S = statisch bzw. selten dynamisch, D = dynamisch) und Festigkeitsklasse (L = niedrig, M = mittel, H = hoch) die fünf Sorten SL (ehemals DIN Klasse A), SM (ehemals Klasse B), SH (ehemals Klasse C), DM und DH (ehemals Klasse D). Bei gleichem Drahtdurchmesser steigt R_m – und damit proportional auch τ_zul – von SL über SM/DM auf SH/DH deutlich an (z. B. nach Metalle Schmidt bei 0,95 < d ≤ 1,00 mm: SL 1720–1970 MPa, SM/DM 1980–2220 MPa, SH/DH 2230–2470 MPa; im praktischen Federbau werden meist SH und DH eingesetzt).",
+  "aussage": "Bei statisch oder quasistatisch belasteten zylindrischen Schraubenfedern aus patentiert gezogenem, unlegiertem Federstahldraht nach EN 10270-1 (früher DIN 17223) wird die zulässige Torsionsschubspannung τ_zul nicht als fester Tabellenwert, sondern als Bruchteil der durchmesser- und sortenabhängigen Mindestzugfestigkeit R_m angesetzt: Gutekunst nennt für Schraubendruckfedern im Betrieb τ_zul = 0,5 · R_m und bei Belastung bis auf Blocklänge τ_czul = 0,56 · R_m sowie für Schraubenzugfedern τ_zul = 0,45 · R_m (mit Empfehlung, im Betrieb gegen Relaxation nur 80 % des maximalen Federwegs s_n auszunutzen); PYT Parts gibt für Druckfedern nach DIN EN 13906-1 als statischen Richtwert etwa 50 % von R_m bei Blocklänge (mit unkorrigierter Nennspannung τ) an. Die Abhängigkeit von der Drahtsorte wirkt über R_m: EN 10270-1 unterscheidet nach Beanspruchungsart (S = statisch bzw. selten dynamisch, D = dynamisch) und Festigkeitsklasse (L = niedrig, M = mittel, H = hoch) die fünf Sorten SL (ehemals DIN Klasse A), SM (ehemals Klasse B), SH (ehemals Klasse C), DH (ehemals Klasse D) und DM (ohne frühere DIN-Sorte). Bei gleichem Drahtdurchmesser steigt R_m – und damit proportional auch τ_zul – von SL über SM/DM auf SH/DH deutlich an (z. B. nach Metalle Schmidt bei 0,95 < d ≤ 1,00 mm: SL 1720–1970 MPa, SM/DM 1980–2220 MPa, SH/DH 2230–2470 MPa; im praktischen Federbau werden meist SH und DH eingesetzt).",
   "werte": [
     {
       "name": "Faktor zulässige Torsionsschubspannung Druckfeder im Betrieb τ_zul / R_m (Gutekunst)",
@@ -33,12 +33,12 @@
       "einheit": "MPa (= N/mm²)"
     },
     {
-      "name": "Zugfestigkeitsbereich R_m EN 10270-1 Sorten SM / DM (ehem. Klasse B) bei 0,95 < d ≤ 1,00 mm",
+      "name": "Zugfestigkeitsbereich R_m EN 10270-1 Sorten SM (ehem. Klasse B) und DM (ohne frühere DIN-Sorte) bei 0,95 < d ≤ 1,00 mm",
       "bereich": [1980, 2220],
       "einheit": "MPa (= N/mm²)"
     },
     {
-      "name": "Zugfestigkeitsbereich R_m EN 10270-1 Sorten SH / DH (ehem. Klasse C/D) bei 0,95 < d ≤ 1,00 mm",
+      "name": "Zugfestigkeitsbereich R_m EN 10270-1 Sorten SH (ehem. Klasse C) und DH (ehem. Klasse D) bei 0,95 < d ≤ 1,00 mm",
       "bereich": [2230, 2470],
       "einheit": "MPa (= N/mm²)"
     }

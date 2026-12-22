@@ -1,10 +1,13 @@
 {
   "id": "spannstifte_kerbstifte_nichtrostend_mindestscherkraft",
-  "aussage": "Bei Spann- und Kerbstiften aus nichtrostendem Stahl unterscheiden sich die genormten zweischnittigen Mindest-Abscherkräfte (in kN) grundlegend nach Werkstoffgruppe (martensitisch vs. austenitisch) und Stiftbauart: (1) Spiralspannstifte (ISO 8748 schwer, ISO 8750 Regelausführung, ISO 8751 leicht): Martensitischer nichtrostender Stahl (z. B. 1.4021 / AISI 420, wärmebehandelt) erreicht exakt die vollen Mindest-Abscherkräfte von unlegiertem Federstahl (Spalte a), während austenitischer nichtrostender Stahl (z. B. A2 / AISI 302 / 1.4310, kaltverfestigt) deutlich niedrigere genormte Werte (Spalte b, rund 69 bis 81 % der Federstahlwerte; größere Durchmesser ab d = 14 mm in ISO 8748/8750 nicht normiert) aufweist: Nach DIN EN ISO 8748 (schwere Ausführung, d = 1,5..12 mm) betragen die Werte für Austenit 1,45 kN (vs. 1,9 kN Feder-/Martensitstahl bei d = 1,5 mm), 2,5 kN (vs. 3,5 kN bei d = 2 mm), 3,8 kN (vs. 5,5 kN bei d = 2,5 mm), 5,7 kN (vs. 7,6 kN bei d = 3 mm), 7,6 kN (vs. 10 kN bei d = 3,5 mm), 10 kN (vs. 13,5 kN bei d = 4 mm), 15,5 kN (vs. 20 kN bei d = 5 mm), 23 kN (vs. 30 kN bei d = 6 mm), 41 kN (vs. 53 kN bei d = 8 mm), 64 kN (vs. 84 kN bei d = 10 mm) und 91 kN (vs. 120 kN bei d = 12 mm). Nach DIN EN ISO 8750 (Regelausführung, d = 0,8..12 mm) gelten für Austenit 0,3 kN (vs. 0,4 kN bei d = 0,8 mm), 0,45 kN (vs. 0,6 kN bei d = 1 mm), 0,65 kN (vs. 0,9 kN bei d = 1,2 mm), 1,05 kN (vs. 1,45 kN bei d = 1,5 mm), 1,9 kN (vs. 2,5 kN bei d = 2 mm), 2,9 kN (vs. 3,9 kN bei d = 2,5 mm), 4,2 kN (vs. 5,5 kN bei d = 3 mm), 5,7 kN (vs. 7,5 kN bei d = 3,5 mm), 7,6 kN (vs. 9,6 kN bei d = 4 mm), 11,5 kN (vs. 15 kN bei d = 5 mm), 16,8 kN (vs. 22 kN bei d = 6 mm), 30 kN (vs. 39 kN bei d = 8 mm), 48 kN (vs. 62 kN bei d = 10 mm) und 67 kN (vs. 89 kN bei d = 12 mm). Nach DIN EN ISO 8751 (leichte Ausführung, d = 1,5..8 mm) gelten für Austenit 0,65 kN (vs. 0,8 kN bei d = 1,5 mm), 1,1 kN (vs. 1,5 kN bei d = 2 mm), 1,8 kN (vs. 2,3 kN bei d = 2,5 mm), 2,5 kN (vs. 3,3 kN bei d = 3 mm), 3,4 kN (vs. 4,5 kN bei d = 3,5 mm), 4,4 kN (vs. 5,7 kN bei d = 4 mm), 7 kN (vs. 9 kN bei d = 5 mm), 10 kN (vs. 13 kN bei d = 6 mm) und 18 kN (vs. 23 kN bei d = 8 mm). (2) Geschlitzte Spannstifte (ISO 8752 / DIN 1481 schwer und ISO 13337 / DIN 7346 leicht): Die genormten zweischnittigen Mindest-Abscherkräfte (z. B. ISO 8752: 0,7 bis 1068 kN für d = 1..40 mm) gelten ausdrücklich nur für Federstahl und martensitischen nichtrostenden Stahl; für geschlitzte Spannhülsen aus austenitischem nichtrostendem Stahl (z. B. A2 / 1.4310) legen ISO 8752 und ISO 13337 keine genormten Abscherkräfte fest. (3) Kerbstifte (ISO 8740–8745 / DIN 1471–1475): Obwohl Kerbstifte regulär auch in austenitischem nichtrostendem Stahl (typisch A1 / 1.4305, auch A2) gefertigt werden, beziehen sich die genormten Tabellenwerte (z. B. ISO 8740/8744: 1,6 bis 101,8 kN für d = 1,5..12 mm) auf unlegierten Stahl; eigene genormte Abscherkräfte für A1/A2 sind in den Produktnormen bzw. Katalogtabellen nicht gesondert ausgewiesen und müssen bei Bedarf nach ISO 8749 herstellerspezifisch geprüft oder vereinbart werden.",
+  "aussage": "Bei Spann- und Kerbstiften aus nichtrostendem Stahl unterscheiden sich die genormten zweischnittigen Mindest-Abscherkräfte (in kN) grundlegend nach Werkstoffgruppe (martensitisch vs. austenitisch) und Stiftbauart: (1) Spiralspannstifte (ISO 8748 schwer, ISO 8750 Regelausführung, ISO 8751 leicht): Für Stahl und martensitischen nichtrostenden Stahl gelten die Mindest-Abscherkräfte der Spalte a, für austenitischen nichtrostenden Stahl niedrigere genormte Werte die deutlich niedrigeren Werte der Spalte b (rund 69 bis 81 % der Werte der Spalte a; größere Durchmesser ab d = 14 mm in ISO 8748/8750 nicht normiert) aufweist: Nach DIN EN ISO 8748 (schwere Ausführung, d = 1,5..12 mm) betragen die Werte für Austenit 1,45 kN (vs. 1,9 kN Feder-/Martensitstahl bei d = 1,5 mm), 2,5 kN (vs. 3,5 kN bei d = 2 mm), 3,8 kN (vs. 5,5 kN bei d = 2,5 mm), 5,7 kN (vs. 7,6 kN bei d = 3 mm), 7,6 kN (vs. 10 kN bei d = 3,5 mm), 10 kN (vs. 13,5 kN bei d = 4 mm), 15,5 kN (vs. 20 kN bei d = 5 mm), 23 kN (vs. 30 kN bei d = 6 mm), 41 kN (vs. 53 kN bei d = 8 mm), 64 kN (vs. 84 kN bei d = 10 mm) und 91 kN (vs. 120 kN bei d = 12 mm). Nach DIN EN ISO 8750 (Regelausführung, d = 0,8..12 mm) gelten für Austenit 0,3 kN (vs. 0,4 kN bei d = 0,8 mm), 0,45 kN (vs. 0,6 kN bei d = 1 mm), 0,65 kN (vs. 0,9 kN bei d = 1,2 mm), 1,05 kN (vs. 1,45 kN bei d = 1,5 mm), 1,9 kN (vs. 2,5 kN bei d = 2 mm), 2,9 kN (vs. 3,9 kN bei d = 2,5 mm), 4,2 kN (vs. 5,5 kN bei d = 3 mm), 5,7 kN (vs. 7,5 kN bei d = 3,5 mm), 7,6 kN (vs. 9,6 kN bei d = 4 mm), 11,5 kN (vs. 15 kN bei d = 5 mm), 16,8 kN (vs. 22 kN bei d = 6 mm), 30 kN (vs. 39 kN bei d = 8 mm), 48 kN (vs. 62 kN bei d = 10 mm) und 67 kN (vs. 89 kN bei d = 12 mm). Nach DIN EN ISO 8751 (leichte Ausführung, d = 1,5..8 mm) gelten für Austenit 0,65 kN (vs. 0,8 kN bei d = 1,5 mm), 1,1 kN (vs. 1,5 kN bei d = 2 mm), 1,8 kN (vs. 2,3 kN bei d = 2,5 mm), 2,5 kN (vs. 3,3 kN bei d = 3 mm), 3,4 kN (vs. 4,5 kN bei d = 3,5 mm), 4,4 kN (vs. 5,7 kN bei d = 4 mm), 7 kN (vs. 9 kN bei d = 5 mm), 10 kN (vs. 13 kN bei d = 6 mm) und 18 kN (vs. 23 kN bei d = 8 mm). (2) Geschlitzte Spannstifte (ISO 8752 / DIN 1481 schwer und ISO 13337 / DIN 7346 leicht): Die genormten zweischnittigen Mindest-Abscherkräfte (z. B. ISO 8752: 0,7 bis 1068 kN für d = 1..40 mm) gelten ausdrücklich nur für Federstahl und martensitischen nichtrostenden Stahl; für geschlitzte Spannhülsen aus austenitischem nichtrostendem Stahl legen ISO 8752 und ISO 13337 keine genormten Abscherkräfte fest. (3) Kerbstifte (ISO 8740–8745 / DIN 1471–1475): fasten.it nennt ISO 8740 ausdrücklich auch für austenitischen nichtrostenden Stahl; die Tabellenwerte (z. B. ISO 8740/8744: 1,6 bis 101,8 kN für d = 1,5..12 mm, Reyher) sind als zweischnittige Mindestkraft in kN angegeben, ohne dass die Quellen sie ausdrücklich einer Werkstoffgruppe zuordnen; eigene Abscherkräfte für nichtrostende Kerbstifte sind in den Quellen nicht gesondert ausgewiesen.",
   "werte": [
     {
       "name": "ISO 8748 (schwere Spiralspannstifte, austenitischer Edelstahl) zweischnittige Mindestscherkraft Bereich d = 1,5..12 mm",
-      "bereich": [1.45, 91],
+      "bereich": [
+        1.45,
+        91
+      ],
       "einheit": "kN"
     },
     {
@@ -49,7 +52,10 @@
     },
     {
       "name": "ISO 8750 (Spiralspannstifte Regelausführung, austenitischer Edelstahl) zweischnittige Mindestscherkraft Bereich d = 0,8..12 mm",
-      "bereich": [0.3, 67],
+      "bereich": [
+        0.3,
+        67
+      ],
       "einheit": "kN"
     },
     {
@@ -99,7 +105,10 @@
     },
     {
       "name": "ISO 8751 (leichte Spiralspannstifte, austenitischer Edelstahl) zweischnittige Mindestscherkraft Bereich d = 1,5..8 mm",
-      "bereich": [0.65, 18],
+      "bereich": [
+        0.65,
+        18
+      ],
       "einheit": "kN"
     },
     {
@@ -234,8 +243,8 @@
       "abgerufen": "2026-12-14"
     }
   ],
-  "begruendung": "Unlegierter Federstahl und martensitischer nichtrostender Stahl lassen sich durch Vergüten bzw. Anlassen auf hohe Härte und Festigkeit einstellen, sodass martensitische Spiral- und geschlitzte Spannstifte dieselben zweischnittigen Mindest-Abscherkräfte erreichen wie Federstahl. Austenitische nichtrostende Stähle (wie A1 / 1.4305 bei Kerbstiften oder A2 / 1.4310 bzw. AISI 302 bei Spannstiften) sind hingegen nicht durch Wärmebehandlung härtbar, sondern beziehen ihre Festigkeit aus der Kaltverfestigung; daher sinkt die genormte Mindest-Abscherkraft bei austenitischen Spiralspannstiften (ISO 8748/8750/8751) um rund 20 bis 30 % gegenüber Federstahl, und bei geschlitzten Spannstiften (ISO 8752/13337) sowie Kerbstiften (ISO 8740–8745) weisen die Normtabellen für Austenit keine verbindlichen Mindest-Abscherkräfte aus.",
-  "ausnahmen": "Wird bei nichtrostender Ausführung sowohl Korrosionsschutz als auch volle Federstahl-Abscherkraft benötigt, bietet sich bei Spiral- und geschlitzten Spannstiften martensitischer nichtrostender Stahl (z. B. 1.4021 / AISI 420) an, sofern dessen geringere Korrosionsbeständigkeit gegenüber austenitischem A2/A4 ausreicht. Für geschlitzte Spannhülsen aus 1.4310 (A2) und Kerbstifte aus A1 (1.4305) dürfen die Feder- bzw. unlegierten Stahlwerte nicht ungeprüft angesetzt werden; hier sind Herstellerzeugnisse bzw. Scherversuche nach ISO 8749 heranzuziehen. Bei ISO 8748 und ISO 8750 sind austenitische Werte oberhalb d = 12 mm (d = 14, 16, 20 mm) normativ nicht belegt (Strich „-“ in der Normtabelle). Bei ISO 13337 enthält die Webseite fasten.it für d = 4 mm einen offensichtlichen Zahlendreher („48“ statt 8 kN wie bei Reyher/Schrauben-Lexikon).",
+  "begruendung": "Die Normtabellen (fasten.it, Reyher) weisen für ISO 8748/8750/8751 in Spalte a Stahl und martensitischen nichtrostenden Stahl und in Spalte b austenitischen nichtrostenden Stahl mit niedrigeren zweischnittigen Mindest-Abscherkräften aus (rund 69 bis 81 % der Werte der Spalte a). Bei ISO 8752/13337 gelten die Tabellenwerte nur für Stahl und martensitischen nichtrostenden Stahl; für Austenit werden keine Werte ausgewiesen.",
+  "ausnahmen": "Für geschlitzte Spannhülsen aus austenitischem nichtrostendem Stahl und für nichtrostende Kerbstifte dürfen die Feder- bzw. unlegierten Stahlwerte nicht ungeprüft angesetzt werden; hier sind Herstellerzeugnisse bzw. Scherversuche nach ISO 8749 heranzuziehen. Bei ISO 8748 und ISO 8750 sind austenitische Werte oberhalb d = 12 mm (d = 14, 16, 20 mm) normativ nicht belegt (Strich „-“ in der Normtabelle). Bei ISO 13337 enthält die Webseite fasten.it für d = 4 mm einen offensichtlichen Zahlendreher („48“ statt 8 kN wie bei Reyher/Schrauben-Lexikon).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

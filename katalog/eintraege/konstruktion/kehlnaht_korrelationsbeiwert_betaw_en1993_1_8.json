@@ -1,6 +1,6 @@
 {
   "id": "kehlnaht_korrelationsbeiwert_betaw_en1993_1_8",
-  "aussage": "Der Korrelationsbeiwert β_w für Kehlnähte nach DIN EN 1993-1-8 (Eurocode 3 Teil 1-8, Tabelle 4.1 bzw. DIN EN 1993-1-8/NA) richtet sich nach der Stahlsorte des Grundwerkstoffs (bei unterschiedlichen Werkstoffen gilt der Wert des schwächeren der angeschlossenen Bauteile, nicht der des Schweißzusatzes) und geht im richtungsbezogenen Verfahren (σ_w,v = sqrt(σ_⊥² + 3 · (τ_⊥² + τ_∥²)) <= f_u / (β_w · γ_M2)) sowie im vereinfachten Verfahren (f_vw,d = (f_u / sqrt(3)) / (β_w · γ_M2)) in die Tragfähigkeit ein. Für die Stahlsorten S235, S275 und S355 stimmen Basisnorm und Nationaler Anhang überein: S235 besitzt β_w = 0,80 (f_u = 360 N/mm²), S275 besitzt β_w = 0,85 (f_u = 430 N/mm²) und S355 besitzt β_w = 0,90 (f_u = 490 N/mm²). Bei den höherfesten Baustählen S420 und S460 weichen Eurocode-Basisnorm und deutscher Nationaler Anhang voneinander ab: Nach EN 1993-1-8:2005 Tabelle 4.1 (Jönköping University, Civilaxis) gilt für S420 und S460 jeweils β_w = 1,00; nach dem deutschen Nationalen Anhang DIN EN 1993-1-8/NA Abs. 2.2(2) (Baustatik-Wiki HS Wismar, Tafel 8.63) gelten abweichend β_w = 0,88 für S420 (f_u = 520 N/mm²) und β_w = 0,85 für S460 (f_u = 540 N/mm²). Für nicht in der Tabelle aufgeführte Stahlsorten setzt IDEA StatiCa konservativ den jeweiligen Tabellenhöchstwert an (β_w = 1,00 nach EN 1993-1-8:2005 bzw. β_w = 1,10 nach EN 1993-1-8:2024).",
+  "aussage": "Der Korrelationsbeiwert β_w für Kehlnähte nach DIN EN 1993-1-8 (Eurocode 3 Teil 1-8, Tabelle 4.1 bzw. DIN EN 1993-1-8/NA) richtet sich nach der Stahlsorte des Grundwerkstoffs (bei unterschiedlichen Werkstoffen gilt der Wert des schwächeren der angeschlossenen Bauteile, nicht der des Schweißzusatzes) und geht im richtungsbezogenen Verfahren (σ_w,v = sqrt(σ_⊥² + 3 · (τ_⊥² + τ_∥²)) <= f_u / (β_w · γ_M2)) sowie im vereinfachten Verfahren (f_vw,d = (f_u / sqrt(3)) / (β_w · γ_M2)) in die Tragfähigkeit ein. Für die Stahlsorten S235, S275 und S355 stimmen Basisnorm und Nationaler Anhang überein: S235 besitzt β_w = 0,80 (f_u = 360 N/mm²), S275 besitzt β_w = 0,85 (f_u = 430 N/mm²) und S355 besitzt β_w = 0,90 (f_u = 490 N/mm²). Bei den höherfesten Baustählen S420 und S460 weichen Eurocode-Basisnorm und deutscher Nationaler Anhang voneinander ab: Nach EN 1993-1-8:2005 Tabelle 4.1 (Jönköping University, Civilaxis) gilt für S420 und S460 jeweils β_w = 1,00; nach dem deutschen Nationalen Anhang DIN EN 1993-1-8/NA zu 2.2(2) (Ungermann/Schneider; Baustatik-Wiki HS Wismar, Tafel 8.63) gelten abweichend β_w = 0,88 für S420 (f_u = 520 N/mm²) und β_w = 0,85 für S460 (f_u = 540 N/mm²), jeweils zusammen mit γ_M2 = 1,25. Für nicht in der Tabelle aufgeführte Stahlsorten setzt IDEA StatiCa konservativ den jeweiligen Tabellenhöchstwert an (β_w = 1,00 nach EN 1993-1-8:2005 bzw. β_w = 1,10 nach EN 1993-1-8:2024).",
   "werte": [
     {
       "name": "Korrelationsbeiwert β_w für S235 (EN 1993-1-8 Tab. 4.1 und DIN EN 1993-1-8/NA)",
@@ -23,7 +23,7 @@
       "einheit": ""
     },
     {
-      "name": "Korrelationsbeiwert β_w für S420 nach DIN EN 1993-1-8/NA Abs. 2.2(2) (Baustatik-Wiki)",
+      "name": "Korrelationsbeiwert β_w für S420 nach DIN EN 1993-1-8/NA zu 2.2(2), mit γ_M2 = 1,25",
       "wert": 0.88,
       "einheit": ""
     },
@@ -33,7 +33,7 @@
       "einheit": ""
     },
     {
-      "name": "Korrelationsbeiwert β_w für S460 nach DIN EN 1993-1-8/NA Abs. 2.2(2) (Baustatik-Wiki)",
+      "name": "Korrelationsbeiwert β_w für S460 nach DIN EN 1993-1-8/NA zu 2.2(2), mit γ_M2 = 1,25",
       "wert": 0.85,
       "einheit": ""
     },
@@ -74,6 +74,12 @@
       "abgerufen": "2026-12-15"
     },
     {
+      "url": "https://application.wiley-vch.de/books/sample/3433031045_c01.pdf",
+      "stelle": "Ungermann/Schneider, Stahlbaunormen DIN EN 1993-1-8: Bemessung von Anschlüssen (Leseprobe Ernst & Sohn), Abschnitt 2.2, S. 14",
+      "zitat": "unter Verwendung von βw = 0,88 statt",
+      "abgerufen": "2026-12-22"
+    },
+    {
       "url": "https://mechanics.ju.se/MachineElements/permanent-joints.html",
       "stelle": "Jönköping University – Machine Elements, Chapter 10.22 Welded joints (EN 1993-1-8 Table 4.1)",
       "zitat": "0.8 for S235, 0.85 for S275, 0.9 for S355 and 1.0 for S420 and S460 (its Table 4.1).",
@@ -98,8 +104,8 @@
       "abgerufen": "2026-12-15"
     }
   ],
-  "begruendung": "Der Korrelationsbeiwert β_w kalibriert die rechnerische Kehlnahttragfähigkeit auf Versuchsergebnisse und berücksichtigt, dass das Schweißgut je nach Festigkeit des Grundwerkstoffs unterschiedlich stark ausgenutzt werden darf (Jönköping University; NahtNorm). Im Eurocode-Basismodell steigt β_w mit der Grundwerkstofffestigkeit, sodass die zulässige Nahtspannung unterproportional zur Zugfestigkeit f_u anwächst.",
-  "ausnahmen": "Für die höherfesten Stähle S420 und S460 weicht der deutsche Nationale Anhang DIN EN 1993-1-8/NA Abs. 2.2(2) (β_w = 0,88 bzw. 0,85 laut Baustatik-Wiki) von der Eurocode-3-Basisnorm EN 1993-1-8:2005 (β_w = 1,00) ab; maßgeblich ist jeweils der am Bauort gültige Nationale Anhang (NahtNorm). Bei unterschiedlichen Grundwerkstoffen und bei gleicher Zugfestigkeit verschiedener Stahlsorten ist der konservative Wert (niedrigeres f_u, höheres β_w) anzusetzen (IDEA StatiCa). Für voll durchgeschweißte Stumpfnähte mit artgleichem Schweißzusatz gilt nicht das Kehlnaht-Verfahren mit β_w, sondern die Tragfähigkeit des schwächeren Bauteils (Civilaxis, NahtNorm); beim alternativen Hochfest-Stahl-Nachweis nach EN 1993-1-8:2024 für Sorten ab S460 mit gelisteten Schweißzusätzen (Tabelle 6.2) gilt eine modifizierte Formel (IDEA StatiCa). Bei schwingender Beanspruchung tritt zusätzlich der Ermüdungsnachweis nach EN 1993-1-9 hinzu (NahtNorm).",
+  "begruendung": "Der Korrelationsbeiwert β_w kalibriert die rechnerische Kehlnahttragfähigkeit auf Versuchsergebnisse und berücksichtigt, dass das Schweißgut je nach Festigkeit des Grundwerkstoffs unterschiedlich stark ausgenutzt werden darf (Jönköping University; NahtNorm). In der Basisnorm steigt β_w mit der Grundwerkstofffestigkeit, sodass die zulässige Nahtspannung unterproportional zur Zugfestigkeit f_u anwächst. Der deutsche Nationale Anhang folgt dem für S420 und S460 nicht und lässt dort kleinere Werte als für S355 zu.",
+  "ausnahmen": "Für die höherfesten Stähle S420 und S460 weicht der deutsche Nationale Anhang DIN EN 1993-1-8/NA Abs. 2.2(2) (β_w = 0,88 bzw. 0,85, nur zusammen mit γ_M2 = 1,25) von der Eurocode-3-Basisnorm EN 1993-1-8:2005 (β_w = 1,00) ab; maßgeblich ist jeweils der am Bauort gültige Nationale Anhang (NahtNorm). Bei unterschiedlichen Grundwerkstoffen und bei gleicher Zugfestigkeit verschiedener Stahlsorten ist der konservative Wert (niedrigeres f_u, höheres β_w) anzusetzen (IDEA StatiCa). Für voll durchgeschweißte Stumpfnähte mit artgleichem Schweißzusatz gilt nicht das Kehlnaht-Verfahren mit β_w, sondern die Tragfähigkeit des schwächeren Bauteils (Civilaxis, NahtNorm); beim alternativen Hochfest-Stahl-Nachweis nach EN 1993-1-8:2024 für Sorten ab S460 mit gelisteten Schweißzusätzen (Tabelle 6.2) gilt eine modifizierte Formel (IDEA StatiCa). Bei schwingender Beanspruchung tritt zusätzlich der Ermüdungsnachweis nach EN 1993-1-9 hinzu (NahtNorm).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

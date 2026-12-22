@@ -1,7 +1,12 @@
 {
   "id": "pa12_sls",
-  "aussage": "Polyamid 12 fuer das selektive Lasersintern (SLS) und Multi Jet Fusion (MJF) nach ISO 527 fuer isotrope Funktionsprototypen und Kleinserien.",
+  "aussage": "Polyamid 12 fuer das selektive Lasersintern (SLS) und Multi Jet Fusion (MJF) nach ISO 527 (EOS) bzw. ASTM D638 (HP) fuer isotrope Funktionsprototypen und Kleinserien.",
   "werte": [
+    {
+      "name": "Querkontraktionszahl",
+      "wert": 0.38,
+      "einheit": ""
+    },
     {
       "name": "Dichte",
       "bereich": [
@@ -19,11 +24,6 @@
       "name": "Elastizitaetsmodul (Z-Druckrichtung)",
       "wert": 1800,
       "einheit": "MPa"
-    },
-    {
-      "name": "Querkontraktionszahl",
-      "wert": 0.38,
-      "einheit": ""
     },
     {
       "name": "Zugfestigkeit Rm (XY-Druckrichtung)",
@@ -54,27 +54,9 @@
       "einheit": "Shore D"
     },
     {
-      "name": "Waermeformbestaendigkeit HDT (0.45 MPa)",
-      "bereich": [
-        163,
-        171
-      ],
+      "name": "Vicat-Erweichungstemperatur B/50 (EN ISO 306)",
+      "wert": 163,
       "einheit": "°C"
-    },
-    {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 80,
-      "einheit": "°C"
-    },
-    {
-      "name": "Waermeleitfaehigkeit",
-      "wert": 0.22,
-      "einheit": "W/(m*K)"
-    },
-    {
-      "name": "Scherfestigkeit τ_B",
-      "wert": 28,
-      "einheit": "MPa"
     }
   ],
   "geltungsbereich": {
@@ -117,8 +99,8 @@
       "abgerufen": "2026-10-30"
     }
   ],
-  "begruendung": "Pulverbettverfahren erreichen hohe Isotropie (Zugfestigkeit 48 MPa in XY und Z) ohne Stützstrukturen. Geringe Feuchtigkeitsaufnahme sichert hohe Maßhaltigkeit.",
-  "ausnahmen": "Oberflächenrauheit des Pulverbetts (Ra ca. 8–15 µm) erfordert bei Dichtsitzen oder Gleitflächen spanende Nachbearbeitung oder Gleitschleifen.",
+  "begruendung": "Pulverbettverfahren erreichen hohe Isotropie (Zugfestigkeit 48 MPa in XY und Z) ohne Stützstrukturen.",
+  "ausnahmen": "Leichte Anisotropie in den Quellen: E-Modul 1700 MPa (XY) gegenüber 1800 MPa (Z), Bruchdehnung 20 % (XY) gegenüber 15 % (Z). HP nennt nach ASTM D648 Test Method A 175 °C (zweimal) sowie 95 °C und 106 °C; Prüflast und Richtung sind im lesbaren Text nicht angegeben, für belastete Teile mit 95 °C rechnen. Querkontraktion 0,38: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

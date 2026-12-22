@@ -1,9 +1,9 @@
 {
   "id": "einschraubtiefe_werkstoffgruppen",
-  "aussage": "Erforderliche Mindesteinschraubtiefe je Werkstoff (Schraubenklasse 8.8, metrisches Regelgewinde): Allgemeiner CNC-Mindestwert ohne Werkstoffangabe 1,5 × d (Hubs; empfohlen 3 × d). Nach Bossard-Versuchswerten (Blatt 052): Baustahl S235 1,0 × d, Grauguss GJL 250 1,0 × d, weiches Aluminium AlMg3 F18 2,0 × d (VDI 2230: 3,0 × d), höherfestes Knetaluminium AlMgSi1 F32 1,4 × d. Für Messing nennen Online-Richtwerttabellen (EcomFasteners, Tameson) 1,5 × d (bis 2,0 × d).",
+  "aussage": "Erforderliche Mindesteinschraubtiefe je Werkstoff (Schraubenklasse 8.8, metrisches Regelgewinde): Allgemeine Gewindelänge bei CNC-Teilen ohne Werkstoffangabe und ohne Bezug zur Schraubenklasse: mindestens 1,5 × d, empfohlen 3 × d (Hubs). Nach Bossard-Versuchswerten (Blatt 052): Baustahl S235 1,0 × d, Grauguss GJL 250 1,0 × d, weiches Aluminium AlMg3 F18 2,0 × d (VDI 2230: 3,0 × d), höherfestes Knetaluminium AlMgSi1 F32 1,4 × d. Für Messing nennt die Online-Richtwerttabelle von EcomFasteners 1,5 × d.",
   "werte": [
     {
-      "name": "Mindest-Gewindelänge CNC allgemein (Hubs)",
+      "name": "Mindest-Gewindelänge CNC allgemein, ohne Schraubenklasse (Hubs)",
       "wert": 1.5,
       "einheit": "x Nenndurchmesser"
     },
@@ -92,7 +92,7 @@
     }
   ],
   "begruendung": "Die Mindesteinschraubtiefe stellt Bruchgleichheit sicher: Bei Überlastung muss die Schraube im freien Gewinde reißen, bevor das Mutterngewinde des Bauteils durch Abscheren ausreißt. Werkstoffe mit geringerer Scherfestigkeit erfordern entsprechend größere Einschraubtiefen.",
-  "ausnahmen": "Für direktverschraubte Thermoplaste und 3D-gedruckte Bauteile sind gewindefurchende Schrauben oder Einschmelz-Gewindeeinsätze vorzusehen; bei Aluguss mit niedriger Festigkeit ggf. Drahtgewindeeinsätze (HELICOIL).",
+  "ausnahmen": "Die Bossard-Versuchswerte gelten für M6 bis M16; für M3 bis M5 nur die Richtwerte von Hubs und EcomFasteners. Für direktverschraubte Thermoplaste und 3D-gedruckte Bauteile sind gewindefurchende Schrauben oder Einschmelz-Gewindeeinsätze vorzusehen; bei Aluguss mit niedriger Festigkeit ggf. Drahtgewindeeinsätze (HELICOIL).",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": [

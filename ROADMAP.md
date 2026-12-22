@@ -33,6 +33,7 @@ Mechvane builds on SolidCraft, an open parametric CAD kernel and app where every
 - **Moves to SolidCraft 0.41** (Available): Mechvane switches to SolidCraft 0.41 (with the new solid kernel since 0.40), so offset, shell and loft cases that fail today work in your parts.
 - **Moves to SolidCraft 0.43** (Available): Mechvane follows SolidCraft to 0.43, with view tabs, new sketch and solid commands and file verification available to you and your agent.
 - **Moves to SolidCraft 0.66** (Available): Mechvane follows SolidCraft to 0.66, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.
+- **Moves to SolidCraft 0.68** (Available): Mechvane follows SolidCraft to 0.68; every check and the checks plugin run on it.
 - **Moves to SolidCraft 0.67** (Available): Mechvane follows SolidCraft to 0.67, which adds a code mode: your agent can run a whole build as one script that checks itself and rolls back on a wrong step, through the new run_script tool.
 - **Keeps pace with SolidCraft** (Available): A weekly check lists new SolidCraft releases, new commands and fixed upstream issues, and shows which of them Mechvane already offers.
 - **Open files from other CAD systems** (Planned): Parts and assemblies from Inventor, SolidWorks, CATIA, NX, Creo, Solid Edge, Fusion and FreeCAD, rebuilt as SolidCraft features with their history, sketches and parameters, so your earlier work comes along fully editable, nothing left behind. Inventor comes first. Features that cannot be rebuilt directly stay as placeholders until your agent or a later version rebuilds them.
@@ -85,6 +86,7 @@ Loaded only when a document needs them. Delivered as SolidCraft plugins or as co
 - **Slicer module** (Planned): Slice and send parts to your 3D printer from Mechvane.
 - **Print check for your agent** (Planned): A quick slice in the background shows your agent where support, bridges or too thin walls would appear.
 - **Rule-based configuration** (Planned): Parameter rules and configuration tables for families of parts. One small table per property (length, material, fastening) instead of one large variant table.
+- **Bolted connection inside SolidCraft** (Available): Pick a face, a sketch point or a flange rim, and a plugin drills the parts, seats screw, washers and nut from SolidCraft's parts library and joins them: one step for you and your agent, one undo.
 - **Your own features as code** (Planned): Write a feature such as a bolted connection once; it sits in the model browser as one feature, recomputes on change, and you and your agent use it the same way.
 - **Welding** (Planned): Weld seams as features (fillet and butt welds), weldments and ISO 2553 weld symbols in drawings.
 - **Strength check** (Planned): A quick linear stress check right on the model, loads and supports picked on faces; CalculiX for contact, plasticity and vibration.

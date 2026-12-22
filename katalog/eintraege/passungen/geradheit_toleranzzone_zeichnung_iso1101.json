@@ -1,0 +1,112 @@
+{
+  "id": "geradheit_toleranzzone_zeichnung_iso1101",
+  "aussage": "Die Geradheit nach DIN EN ISO 1101 ist eine reine Formtoleranz für einzelne lineare Geometrieelemente (Linie, Kante, Mantellinie oder Achse) und erfordert im Toleranzrahmen kein Bezugselement (Hochschule München, Keyence). Die Gestalt der Toleranzzone hängt davon ab, ob eine Kante/Mantellinie oder eine Achse toleriert wird und ob vor dem Toleranzwert ein Durchmesserzeichen (∅) steht (Messtec, Hochschule München, Keyence): (1) Kante oder Mantellinie (Angabe ohne ∅): Die Toleranzzone ist ebenflächig begrenzt – in der Messebene durch zwei parallele gerade Linien im Abstand t (bzw. im Raum durch zwei parallele Ebenen im Abstand t). Der Toleranzpfeil zeigt direkt auf die Konturlinie oder eine Maßhilfslinie (bei realen Geometrieelementen mindestens 4 mm vom Maßpfeil entfernt, Messtec Leitregel 5.1) und steht rechtwinklig zur gemessenen Toleranzzone. (2) Achse oder Mittellinie (Angabe mit ∅): Steht vor dem Toleranzwert im zweiten Feld des Toleranzrahmens das Durchmesserzeichen (z. B. ∅0,03 mm), ist die Toleranzzone ein Kreiszylinder vom Durchmesser t, innerhalb dessen die Ist-Achse liegen muss. Hierfür wird der Toleranzpfeil unmittelbar in Verlängerung der Maßlinie (auf dem Maßpfeil) des Durchmessers bzw. Zylinders angetragen (Messtec, Hochschule München). Im Toleranzrahmen stehen links das Geradheitssymbol und im zweiten Feld der Toleranzwert in mm (ggf. mit ∅); nachrangige Zusatzangaben wie CZ (gemeinsame Toleranzzone) oder eine Längenbegrenzung je Abschnitt (z. B. 0,1/100 für 0,1 mm auf beliebigen 100 mm Länge) schränken Ausdehnung oder Kopplung ein (Messtec, Keyence).",
+  "werte": [
+    {
+      "name": "Toleranzzone Kante / Mantellinie (Angabe ohne ∅)",
+      "wert": "zwei parallele gerade Linien (Abstand t) bzw. zwei parallele Ebenen",
+      "einheit": ""
+    },
+    {
+      "name": "Toleranzzone Achse / Mittellinie (Angabe mit ∅)",
+      "wert": "kreiszylindrische Toleranzzone (Durchmesser ∅ t)",
+      "einheit": ""
+    },
+    {
+      "name": "Mindestabstand Toleranzpfeil zu Maßpfeil bei realem Geometrieelement (Kante/Fläche, Messtec Leitregel 5.1)",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Bezugselement im Toleranzrahmen bei Geradheit (Formtoleranz)",
+      "wert": "keines erforderlich",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Technisches Zeichnen",
+      "CNC-Drehen",
+      "CNC-Fräsen",
+      "Schleifen",
+      "Koordinatenmesstechnik"
+    ],
+    "feature": [
+      "Geradheit",
+      "Achse",
+      "Kante",
+      "Mantellinie",
+      "Zylinder",
+      "Toleranzrahmen"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Kap. 4.2.1 Minimum-Bedingung (S. 20) und Kap. 5.3 Beschreibung der Toleranzzone (S. 27)",
+      "zitat": "Geradheit ⇒ zwei parallele Geraden mit minimalem Abstand bzw. der Raum innerhalb eines Zylinders",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Kap. 5.3.1 Form und Lage der Toleranzzone (S. 27)",
+      "zitat": "Form der Toleranzzone: Wie aus Abbildung 5.5 zu sehen ist, bedeutet die Angabe des Toleranzmaßes mit ∅ eine kreiszylindrische Toleranzzone. Die Angabe der Toleranz ohne ∅ ergibt eine ebenflächig begrenzte Toleranzzone.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Leitregel 5.1 Zeichnungseintragung von realen und abgeleiteten Geometrieelementen (S. 25–26)",
+      "zitat": "steht der Toleranzpfeil mindestens 4mm vom Maßpfeil entfernt [...] Reale Geometrieelemente sind Kanten und Flächen. Abgeleitetes Geometrieelement: Wenn ein abgeleitetes Geometrieelement toleriert wird, steht der Toleranzpfeil unmittelbar auf dem Maßpfeil (d.h. in der Verlängerung des Maßpfeils). [...] Abgeleitete Geometrieelemente sind Achsen, Symmetrieebenen o.Ä.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Kap. 5.3.3 Ausdehnung der Toleranzzone (S. 29)",
+      "zitat": "Eine Toleranzzone gilt immer nur für ein Geometrieelement und erstreckt sich über die ganze Ausdehnung des Geometrieelementes. Die Ausdehnung kann aber durch zusätzliche Angaben eingeschränkt werden.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://anzinger-online.de/prof/pdf/tz_skript_6-8.pdf",
+      "stelle": "Hochschule München (Prof. Manfred Anzinger) – Technisches Zeichnen, Teil 2: Toleranzen, Oberflächen, Werkstoffe, S. 6.9–6.10",
+      "zitat": "Wird der Bezugspfeil in Verlängerung der Maßlinie gezeichnet, bezieht sich die Toleranz auf die Achse oder die Mittellinie des bemaßten Elementes. Bei einem Versatz zwischen Maßlinie und Bezugspfeil wird die Linie oder Fläche toleriert.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://anzinger-online.de/prof/pdf/tz_skript_6-8.pdf",
+      "stelle": "Hochschule München (Prof. Manfred Anzinger) – Technisches Zeichnen, Teil 2, Beispiel Formtoleranz Geradheit, S. 6.10",
+      "zitat": "Formtoleranz: Geradheit [...] Die Achse des Zylinders Ø20 muss in [...] einer zylindrischen Toleranzzone mit [...] Ø0,03 mm liegen. [...] Formtoleranzen begrenzen die [...] zulässige Abweichung eines Elements [...] von seiner geometrisch idealen Form. [...] (Hier kein Bezugselement notwendig.)",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.keyence.de/ss/products/measure-sys/gd-and-t/type/form-tolerance.jsp",
+      "stelle": "Keyence – Grundlagen Form- und Lagetoleranzen: Formtoleranz (Formabweichung), Abschnitt Geradheit",
+      "zitat": "Die Geradheitsanforderung gibt vor, wie perfekt gerade ein Messobjekt sein muss. Sie wird auf Linien und nicht auf Ebenen angewendet und stellt eine Kurve in der Mittellinie oder der Mantellinie dar. Daher wird die Geradheit verwendet, um die Verzugstoleranz von langen Objekten anzugeben.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.keyence.de/ss/products/measure-sys/gd-and-t/basic/tolerance-entry-frame.jsp",
+      "stelle": "Keyence – Grundlagen Form- und Lagetoleranzen: Toleranzrahmen",
+      "zitat": "Fläche innerhalb eines Zylinders im dreidimensionalen Raum: Geradheit, Parallelität, Rechtwinkligkeit, Winkligkeit, Position, Koaxialität",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Nach dem Unabhängigkeitsprinzip begrenzen Maßtoleranzen (Zweipunktmessung) keine Formabweichungen wie Biegung oder Verzug; soll eine Welle, Stange, Kante oder Mantellinie ausreichend gerade bleiben, muss eine eigene Geradheitstoleranz angegeben werden (Messtec, Keyence). Die Stellung des Toleranzpfeils (versetzt auf die Körperkante bzw. Mantellinie gegenüber in Verlängerung der Maßlinie) und das Durchmessersymbol ∅ unterscheiden eindeutig zwischen linienhafter Flächen-/Kantentolerierung und räumlicher Achsentolerierung (Messtec, Hochschule München).",
+  "ausnahmen": "Hinweise aus den Quellen: (1) Beim Hüllprinzip nach DIN 7167 (bzw. Symbol E) dürfen Formabweichungen den Betrag der Maßtoleranz bereits nicht überschreiten; eine zusätzliche engere Geradheitstoleranz ist dann nur nötig, wenn das Hüllmaß zu groß ist (Messtec). (2) Ohne Zusatzangabe erstreckt sich die Toleranzzone über die gesamte Elementlänge; über Angaben wie 0,1/100 oder CZ (gemeinsame Toleranzzone) lässt sich die Ausdehnung auf Teilabschnitte oder mehrere Einzelelemente anpassen (Messtec, Keyence). (3) Den Toleranzpfeil unmittelbar auf eine Mittellinie oder Achse zu setzen, sollte wegen fehlender Eindeutigkeit vermieden werden und war bereits im Neuentwurf zu ISO 1101 E von 1995 nicht mehr zulässig (Messtec). (4) Angaben zur quaderförmigen Toleranzzone bei Geradheit einer Achse in zwei zueinander senkrechten Richtungen (t1 × t2) sind in diesen vier erreichten Quellen nicht enthalten (nicht belegt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "allgemeintoleranz_iso_2768_m"
+    }
+  ]
+}

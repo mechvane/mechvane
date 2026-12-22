@@ -1,0 +1,71 @@
+{
+ "comment": "Bent sheet with two holes in the base profile (#391): the bend is neither slot end nor hole, the holes go through",
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "S"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     0,
+     -15
+    ],
+    "p1": [
+     40,
+     15
+    ]
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     12,
+     -6
+    ],
+    "radius": 2.25
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     12,
+     7
+    ],
+    "radius": 2.1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "sheet.flange",
+   "params": {
+    "type": "base",
+    "sketch": "S"
+   }
+  },
+  {
+   "command": "sheet.flange",
+   "params": {
+    "type": "edge",
+    "edges": [
+     [
+      40,
+      0,
+      2
+     ]
+    ],
+    "height": 25,
+    "angle": 90
+   }
+  }
+ ]
+}

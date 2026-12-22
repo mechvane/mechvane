@@ -168,34 +168,91 @@
       "id": "f19",
       "frage": "Wie wird die Tragfähigkeit einer Kehlnaht nach DIN EN 1993-1-8 mit dem Korrelationsbeiwert βw nachgewiesen, und welche Schnittgrößen und Nahtspannungen gehen dabei ein?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "kehlnaht_tragfaehigkeit_en1993_1_8"
+      ]
     },
     {
       "id": "f20",
       "frage": "Wie wird der Dauerfestigkeitsnachweis einer Schweißverbindung nach DVS 1612 geführt, mit Nennspannung, Dickenbeiwert und Sicherheitsbeiwert?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "DVS 1612 ist ein urheberrechtlich geschütztes, kostenpflichtiges Regelwerk (DVS Media / DIN Media); frei zugängliche Quellen (limit-fatigue.com, schweissnaht-nachweis.de, sdcverifier.com, isatec-aachen.de, help.altair.com) erläutern nur Nennspannungskonzept, MKJ-Diagramme, Auswerteabstand (1 bis 1,5 × Blechdicke) und getrennten/kombinierten Nachweis, enthalten aber weder die konkrete Nachweisgleichung noch die Formeln oder Werte für Dickenbeiwert und Sicherheitsbeiwert."
     },
     {
       "id": "f21",
       "frage": "Wie wird die erforderliche Wanddicke eines zylindrischen Druckbehälters nach AD 2000 bestimmt, mit Festigkeitskennwert, Sicherheitsbeiwert und Schweißnahtfaktor?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "ad2000_b1_zylinderschale_wanddicke"
+      ]
     },
     {
       "id": "f22",
       "frage": "Wie wird der Knicknachweis eines geschweißten Druckstabs nach DIN EN 1993-1-1 geführt, mit Abminderungsfaktor χ aus der Knicklinie und dem Schlankheitsgrad?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "knicknachweis_druckstab_en1993_1_1"
+      ]
     },
     {
       "id": "f23",
       "frage": "Welchen Knicklinien sind geschweißte I-Profile und geschweißte Kastenquerschnitte nach DIN EN 1993-1-1 Tabelle 6.2 abhängig von Blechdicke und Knickachse zuzuordnen?",
       "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "knicklinien_geschweisste_profile_en1993_1_1"
+      ]
+    },
+    {
+      "id": "f24",
+      "frage": "Wie wird die erforderliche Wanddicke von Kugelschalen und gewölbten Böden im Scheitelbereich nach AD 2000 bestimmt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "ad2000_kugelschale_gewoelbter_boden_scheitelbereich_wanddicke"
+      ]
+    },
+    {
+      "id": "f25",
+      "frage": "Wann greift bei Zylinderschalen unter Außendruck oder Vakuum die Beulstabilität nach AD 2000-Merkblatt B6 statt der Kesselformel nach B1, und wie wird der Nachweis geführt?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "ad2000_b6_zylinderschale_aussendruck_beulstabilitaet"
+      ]
+    },
+    {
+      "id": "f26",
+      "frage": "Welchen Biegedrillknicklinien sind gewalzte und geschweißte I-Profile nach DIN EN 1993-1-1 (Abschnitt 6.3.2) abhängig vom Höhen-Breiten-Verhältnis h/b zuzuordnen?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "biegedrillknicklinien_i_profile_en1993_1_1"
+      ]
+    },
+    {
+      "id": "f27",
+      "frage": "Wie wird die erforderliche Wanddicke von Kegelschalen (kegelförmigen Mänteln) unter innerem Überdruck nach AD 2000-Merkblatt B2 bestimmt?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f28",
+      "frage": "Wie werden Abstand und erforderliches Flächenträgheitsmoment von Versteifungsringen bei Zylinderschalen unter äußerem Überdruck nach AD 2000-Merkblatt B6 festgelegt?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f29",
+      "frage": "Wie wird der Abminderungsfaktor χLT für das Biegedrillknicken und das Biegedrillknickmoment Mb,Rd eines I-Profils nach DIN EN 1993-1-1 Abschnitt 6.3.2 berechnet?",
+      "art": "berechnung",
       "status": "offen",
       "eintraege": []
     }

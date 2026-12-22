@@ -1,6 +1,6 @@
 {
   "id": "gleitlagerzapfen_mischreibung_oberflaechenrauheit_ra_rz",
-  "aussage": "Im Mischreibungsbetrieb (Anlauf, Auslauf, oszillierende Schwenkbewegung oder Grenzreibung) darf der Wellenzapfen weder zu rau noch zu glatt sein: Zu große Rauheitsspitzen durchstoßen den Schmierfilm bzw. wirken auf weiche Lagermetalle, PTFE-/POM-Schichten, Kunststoffe und Kohlegraphit abrasiv wie eine Feile; zu glatte Oberflächen (Adhäsion bzw. fehlender Transferfilm) können Schmierstoff schlecht halten oder PTFE-Einlauftransfer behindern. Richtwerte für die maximal zulässige bzw. empfohlene Oberflächenrauheit des Gleitlagerzapfens (Ra bzw. Rz in µm) nach THN, AMTAG, GLT Bearings, FLURO, igus, Morgan, SGL Carbon und Oiltech Bearings: (1) Ölgetränkte Sinterbronze: Ra < 0,8 µm (THN) bzw. Ra <= 0,6 µm (AMTAG für AMS-B). (2) Ölgetränktes Sintereisen: Ra < 0,8 µm (THN) bzw. strenger Ra <= 0,3 µm (AMTAG für AMS-E); MoS2-Sinterlager: Ra < 0,8 µm (THN). (3) Gerollte Massivbronze (CuSn8): Ra <= 0,8 µm (THN). (4) Gegossene Massivbronze und Bronze mit Festschmierstoff-Einsätzen: Ra <= 1,0 µm (THN) bzw. Rz <= 6,3 µm (GLT Bearings BRO-MAS). (5) Metall-Polymer-Verbundlager (PTFE- bzw. POM-Verbund): Ra <= 0,4 µm (THN für PTFE- und POM-Verbund) bzw. Rz <= 4 µm (GLT Bearings COM-KU/S und < Rz 4 µm für COM-KU/X); für hochbelastete zylindrische PTFE-Gleitbuchsen (GB...ZW) fordert FLURO Rz <= 1 µm (für wartungsfreie Gelenklager max. Rz 10 µm). (6) Faserverbundgleitlager: Ra <= 0,8 µm (THN). (7) Vollkunststoff-Gleitlager (iglidur): Empfohlene Zapfenrauheit Ra = 0,20 µm (andere Hersteller Ra = 0,3 µm bzw. Rz = 2 µm; igus). (8) Kohlegraphit-Lager (Trockenlauf / Mischreibung): 0,25 bis 0,5 µm für schwere Belastung (Feindrehen 2 µm nur für leichte Trockenanwendungen, Morgan) bzw. Rz = 0,5 bis 0,8 µm (SGL Carbon SIGRAFINE). (9) Weißmetall-Gleitlager (Babbitt): Zapfenoberfläche typisch ca. Ra = 0,4 µm (Oiltech Bearings; Drucklagerscheibe 0,3 bis 0,4 µm Ra).",
+  "aussage": "Im Mischreibungsbetrieb (Anlauf, Auslauf, oszillierende Schwenkbewegung oder Grenzreibung) darf der Wellenzapfen weder zu rau noch zu glatt sein: Zu große Rauheitsspitzen durchstoßen den Schmierfilm bzw. wirken auf weiche Lagermetalle, PTFE-/POM-Schichten, Kunststoffe und Kohlegraphit abrasiv wie eine Feile; zu glatte Oberflächen (Adhäsion bzw. fehlender Transferfilm) können Schmierstoff schlecht halten oder PTFE-Einlauftransfer behindern. Richtwerte für die maximal zulässige bzw. empfohlene Oberflächenrauheit des Gleitlagerzapfens (Ra bzw. Rz in µm) nach THN, AMTAG, GLT Bearings, FLURO, igus, Morgan, SGL Carbon und Oiltech Bearings: (1) Ölgetränkte Sinterbronze: Ra < 0,8 µm (THN) bzw. Ra <= 0,6 µm (AMTAG für AMS-B). (2) Ölgetränktes Sintereisen: Ra < 0,8 µm (THN) bzw. strenger Ra <= 0,3 µm (AMTAG für AMS-E); MoS2-Sinterlager: Ra < 0,8 µm (THN). (3) Gerollte Massivbronze (CuSn8): Ra <= 0,8 µm (THN). (4) Gegossene Massivbronze und Bronze mit Festschmierstoff-Einsätzen: Ra <= 1,0 µm (THN) bzw. Rz <= 6,3 µm (GLT Bearings BRO-MAS). (5) Metall-Polymer-Verbundlager (PTFE- bzw. POM-Verbund): Ra <= 0,4 µm (THN für PTFE- und POM-Verbund) bzw. Rz <= 4 µm (GLT Bearings COM-KU/S und < Rz 4 µm für COM-KU/X); für hochbelastete zylindrische PTFE-Gleitbuchsen (GB...ZW) fordert FLURO Rz <= 1 µm (für wartungsfreie Gelenklager max. Rz 10 µm). (6) Faserverbundgleitlager: Ra <= 0,8 µm (THN). (7) Vollkunststoff-Gleitlager (iglidur): Empfohlene Zapfenrauheit Ra = 0,20 µm (andere Hersteller Ra = 0,3 µm bzw. Rz = 2 µm; igus). (8) Kohlegraphit-Lager (Trockenlauf / Mischreibung): 0,25 bis 0,5 µm für schwere Belastung (Feindrehen 2 µm nur für leichte Trockenanwendungen, Morgan) bzw. Rz = 0,5 bis 0,8 µm (SGL Carbon SIGRAFINE). (9) Weißmetall-Gleitlager (Babbitt): Zapfenoberfläche typisch ca. Ra = 0,4 µm (Oiltech Bearings; Drucklagerscheibe 0,3 bis 0,4 µm Ra); dies ist eine Faustregel für hydrodynamische Radial- und Axiallager bei 100 mm Durchmesser, nur als Orientierung (\"Screening Reference\"), kein Mischreibungs-Richtwert.",
   "werte": [
     {
       "name": "Maximale Zapfenrauheit Ra bei Sinterbronze, Sintereisen und MoS2-Sinterlagern (THN: Ra < 0,8 µm)",
@@ -68,7 +68,7 @@
       "einheit": "µm"
     },
     {
-      "name": "Richtwert Zapfenrauheit Ra bei Weißmetall-Gleitlagern / Babbitt (Oiltech Bearings; Druckring 0,3–0,4 µm)",
+      "name": "Orientierungswert Zapfenrauheit Ra bei hydrodynamischen Weißmetall-Gleitlagern / Babbitt bei d = 100 mm (Oiltech Bearings; Druckring 0,3–0,4 µm)",
       "wert": 0.4,
       "einheit": "µm"
     }
@@ -97,7 +97,9 @@
       "Lagerstelle",
       "Oberflächenrauheit"
     ],
-    "groesse": [],
+    "groesse": [
+      "Weißmetall-Wert (Oiltech): d = 100 mm, hydrodynamisch"
+    ],
     "festigkeitsklasse": []
   },
   "herkunft": "hersteller",

@@ -115,7 +115,7 @@
   "quellen": [
     {
       "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
-      "stelle": "Reyher Technische Informationen, S. 117–118 (Maße für Stifte: Kerbstifte ISO 8744/DIN 1471, ISO 8740/DIN 1473, ISO 8741/DIN 1474, ISO 8745/DIN 1472, ISO 8742/DIN 1475)",
+      "stelle": "Reyher Technische Informationen, S. TI-118 bis TI-119 (Maße für Stifte: Kerbstifte ISO 8744/DIN 1471, ISO 8740/DIN 1473, ISO 8741/DIN 1474, ISO 8745/DIN 1472, ISO 8742/DIN 1475)",
       "zitat": "zweischnittige Mindestkraft in kN",
       "abgerufen": "2026-12-08"
     },
@@ -132,8 +132,8 @@
       "abgerufen": "2026-12-08"
     }
   ],
-  "begruendung": "Kerbstifte werden durch eingepresste Längskerben mit aufgeworfenen Wulsten (d₂ > d₁) kraft- und formschlüssig in ungehärteten bzw. gebohrten Passbohrungen verankert. Da die Kerben und deren unterschiedliche Länge (durchgehend bei ISO 8740/8744 vs. Teilbereich bei ISO 8741/8742/8745) den Querschnitt lokal verformen, normieren die Produktnormen die zweischnittige Mindestbruchkraft direkt je Durchmesser in kN. Bei identischem Nenndurchmesser liegt die zweischnittige Mindestscherkraft von ISO-Kerbstiften aus Stahl (z. B. 25,4 kN bei d = 6 mm, 70,4 kN bei d = 10 mm) in derselben Größenordnung wie bei schweren geschlitzten Spannstiften nach ISO 8752 (26,04 kN bzw. 70,16 kN).",
-  "ausnahmen": "Die Werte gelten ausschließlich für unlegierte Stahl-Kerbstifte im zweischnittigen Scherversuch bis zum Bruch (ohne Betriebssicherheitsbeiwert); für die Auslegung auf Betriebs- oder Stoßlasten ist ein angemessener Sicherheitsfaktor sowie die Lochleibungsfestigkeit der gefügten Teile zu berücksichtigen, und bei einschnittiger Belastung halbiert sich die übertragbare Scherkraft näherungsweise. Für Kerbstifte aus nichtrostendem Stahl (A1/A2/A4) oder Nichteisenmetallen gelten geringere Werte. Abweichung zwischen ISO und früherer DIN: Reyher weist für alle fünf Kerbstiftnormen (ISO 8740–8745) die höheren ISO-Werte (z. B. d = 12 mm: 101,8 kN) neben den älteren DIN-Werten (91 kN) aus; Fuller Fasteners führt auf den DIN-1471/1473-Datenblättern noch die älteren DIN-Werte sowie zusätzliche Durchmesser außerhalb d = 1,5..12 mm (DIN 1473 ab d = 0,8 mm: 0,45 kN bis d = 25 mm: 370,1 kN).",
+  "begruendung": "Die zweischnittige Mindest-Abscherkraft ist je Durchmesser in kN angegeben (Reyher TI-118 und TI-119, Fuller Fasteners DIN 1471/1473).",
+  "ausnahmen": "Die Werte gelten ausschließlich für unlegierte Stahl-Kerbstifte im zweischnittigen Scherversuch bis zum Bruch (ohne Betriebssicherheitsbeiwert); für die Auslegung auf Betriebs- oder Stoßlasten ist ein angemessener Sicherheitsfaktor sowie die Lochleibungsfestigkeit der gefügten Teile zu berücksichtigen, und bei einschnittiger Belastung halbiert sich die übertragbare Scherkraft näherungsweise. Abweichung zwischen ISO und früherer DIN: Reyher weist für alle fünf Kerbstiftnormen (ISO 8740–8745) die höheren ISO-Werte (z. B. d = 12 mm: 101,8 kN) neben den älteren DIN-Werten (91 kN) aus; Fuller Fasteners führt auf den DIN-1471/1473-Datenblättern noch die älteren DIN-Werte sowie zusätzliche Durchmesser außerhalb d = 1,5..12 mm (DIN 1473 ab d = 0,8 mm: 0,45 kN bis d = 25 mm: 370,1 kN).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

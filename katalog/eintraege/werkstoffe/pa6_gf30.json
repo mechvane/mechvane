@@ -3,6 +3,11 @@
   "aussage": "Glasfaserverstaerktes Polyamid 6 mit 30 % Glasfaseranteil nach ISO 1874 fuer dimensionsstabile und mechanisch hochbelastete Bauteile.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
       "name": "Dichte",
       "bereich": [
         1.35,
@@ -19,11 +24,6 @@
       "einheit": "MPa"
     },
     {
-      "name": "Querkontraktionszahl",
-      "wert": 0.35,
-      "einheit": ""
-    },
-    {
       "name": "Zugfestigkeit Rm",
       "bereich": [
         85,
@@ -33,10 +33,7 @@
     },
     {
       "name": "Bruchdehnung",
-      "bereich": [
-        4,
-        5
-      ],
+      "wert": 5,
       "einheit": "%"
     },
     {
@@ -49,8 +46,11 @@
     },
     {
       "name": "Waermeleitfaehigkeit",
-      "wert": 0.41,
-      "einheit": "W/(m*K)"
+      "einheit": "W/(m*K)",
+      "bereich": [
+        0.28,
+        0.41
+      ]
     },
     {
       "name": "Waermeausdehnungskoeffizient",
@@ -58,24 +58,22 @@
       "einheit": "10^-6/K"
     },
     {
-      "name": "Waermeformbestaendigkeit HDT",
-      "wert": 200,
+      "name": "Waermeformbestaendigkeit HDT (ISO 75 Verf. A, Roechling)",
+      "wert": 140,
       "einheit": "°C"
     },
     {
       "name": "Dauergebrauchstemperatur",
-      "wert": 100,
-      "einheit": "°C"
+      "einheit": "°C",
+      "bereich": [
+        100,
+        110
+      ]
     },
     {
       "name": "Kurzzeitgebrauchstemperatur max.",
       "wert": 180,
       "einheit": "°C"
-    },
-    {
-      "name": "Scherfestigkeit τ_B",
-      "wert": 65,
-      "einheit": "MPa"
     }
   ],
   "geltungsbereich": {
@@ -119,7 +117,7 @@
     }
   ],
   "begruendung": "30 % Glasfasern steigern Zugfestigkeit, Steifigkeit und Kriechfestigkeit erheblich bei gleichzeitiger Halbierung des Wärmeausdehnungskoeffizienten gegenüber unverstärktem PA6.",
-  "ausnahmen": "Geringere Bruchdehnung und höhere Abrasivität gegenüber metallischen Gegenlaufpartnern. Feuchtigkeitskonditionierung führt wie bei allen Polyamiden zu Modulabfall.",
+  "ausnahmen": "Geringere Bruchdehnung und höhere Abrasivität gegenüber metallischen Gegenlaufpartnern. Feuchtigkeitskonditionierung führt wie bei allen Polyamiden zu Modulabfall. Querkontraktion 0,35: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

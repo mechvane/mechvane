@@ -1,6 +1,6 @@
 {
   "id": "oring_einfuehrschraege_radial",
-  "aussage": "An Zylinder- oder Wellenenden für radiale O-Ring-Dichtungen muss eine Einführschräge mit einem Winkel von 15° bis 20° und verrundeten Kanten (R >= 0,3 mm) angebracht werden.",
+  "aussage": "An Zylinder- oder Wellenenden für radiale O-Ring-Dichtungen muss eine Einführschräge mit einem Winkel von 15° bis 20° angebracht werden; scharfe Kanten sind zu brechen.",
   "werte": [
     {
       "name": "Einführschrägenwinkel",
@@ -9,11 +9,6 @@
         20
       ],
       "einheit": "°"
-    },
-    {
-      "name": "Mindestkantenverrundung",
-      "wert": 0.3,
-      "einheit": "mm"
     }
   ],
   "geltungsbereich": {
@@ -38,13 +33,13 @@
   "quellen": [
     {
       "url": "https://nianticseal.com/wp-content/uploads/2024/04/ORD-5700.pdf",
-      "stelle": "S. 10-4",
+      "stelle": "S. 10-5 (Bild 10-6); Bild 3-4 auf S. 3-8",
       "zitat": "Provide a 20° lead-in chamfer.",
       "abgerufen": "2026-10-21"
     }
   ],
   "begruendung": "Scharfe Kanten führen beim Einschieben zum Abscheren von Elastomerteilen an der Ringaußenseite, was zu sofortigem Lecken führt.",
-  "ausnahmen": "",
+  "ausnahmen": "Mindestverrundung der Kanten (früher R >= 0,3 mm): in der Quelle nicht belegt, die Quelle nennt nur „Break all sharp edges“. Bild 3-4 derselben Quelle nennt für den Einführwinkel 10° bis 20°, Bild 10-6 nennt 15° bis 20°.",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": []

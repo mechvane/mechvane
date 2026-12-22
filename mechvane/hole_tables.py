@@ -217,6 +217,12 @@ def normalize_material(material: str | None) -> str:
     return canon
 
 
+def no_engagement_value(material: str) -> str:
+    """Why a thread in this material is not checked, for a design check finding (the same text in the Rust plugin)."""
+    hint = "; use a heat-set insert or a thread-forming screw" if material.strip().lower() in ("pla", "petg", "abs", "asa") else ""
+    return f"no engagement value for material '{material}'{hint}"
+
+
 def thread_engagement_depth(size: str, material: str = "steel") -> float:
     """Return minimum thread engagement depth s_einschraub in mm for `size` and `material`."""
     canon_size = normalize_size(size)

@@ -18,22 +18,28 @@
       "id": "f2",
       "frage": "Welche zulässige Flächenpressung in N/mm² wird für Passfederverbindungen bei ruhender und bei schwingender Belastung abhängig vom Nabenwerkstoff angesetzt?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "passfeder_nabennut_zulaessige_flaechenpressung_zweitquelle"
+      ]
     },
     {
       "id": "f3",
       "frage": "Wie wird die tragende Länge einer Passfeder aus dem übertragbaren Moment, dem Wellendurchmesser und der Nuttiefe ermittelt und auf Flächenpressung nachgewiesen?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "passfeder_tragende_laenge_flaechenpressung_nachweis"
+      ]
     },
     {
       "id": "f4",
       "frage": "Welche Nutbreiten und Nuttiefen (Wellen- und Nabennut) gehören zu einem Passfederquerschnitt in Abhängigkeit vom Wellendurchmesser, und in welcher Norm sind sie festgelegt?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "passfeder_nutbreite_nuttiefe_din6885"
+      ]
     },
     {
       "id": "f5",

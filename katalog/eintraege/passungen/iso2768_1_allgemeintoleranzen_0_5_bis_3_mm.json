@@ -1,6 +1,6 @@
 {
   "id": "iso2768_1_allgemeintoleranzen_0_5_bis_3_mm",
-  "aussage": "Nach DIN ISO 2768-1 (Tabelle 1, Grenzabmaße für Längenmaße) gelten im Nennmaßbereich von 0,5 bis 3 mm folgende Allgemeintoleranzen: ±0,05 mm in Toleranzklasse f (fein), ±0,1 mm in Toleranzklasse m (mittel) und ±0,15 mm in Toleranzklasse c bzw. g (grob).",
+  "aussage": "Nach DIN ISO 2768-1 (Tabelle 1, Grenzabmaße für Längenmaße) gelten im Nennmaßbereich von 0,5 bis 3 mm folgende Allgemeintoleranzen: ±0,05 mm in Toleranzklasse f (fein), ±0,1 mm in Toleranzklasse m (mittel) und ±0,2 mm in Toleranzklasse c (grob).",
   "werte": [
     {
       "name": "Grenzabmaß (±) ISO 2768-1 Klasse f (fein), 0,5 bis 3 mm",
@@ -13,8 +13,8 @@
       "einheit": "mm"
     },
     {
-      "name": "Grenzabmaß (±) ISO 2768-1 Klasse c/g (grob), 0,5 bis 3 mm",
-      "wert": 0.15,
+      "name": "Grenzabmaß (±) ISO 2768-1 Klasse c (grob), 0,5 bis 3 mm",
+      "wert": 0.2,
       "einheit": "mm"
     }
   ],
@@ -22,8 +22,7 @@
     "werkstoff": [
       "Metalle",
       "Stahl",
-      "Aluminium",
-      "Kunststoffe"
+      "Aluminium"
     ],
     "verfahren": [
       "CNC-Fräsen",
@@ -52,10 +51,22 @@
       "stelle": "Erich Uhe GmbH – Allgemeintoleranzen nach DIN ISO 2768-1, Tabelle 1 (Grenzabmaße für Längenmaße)",
       "zitat": "f (fein) ± 0,05 ± 0,05 ± 0,10 ± 0,15 ± 0,2 ± 0,3 ± 0,5 - - m (mittel) siehe ± 0,10 ± 0,10 ± 0,20 ± 0,30 ± 0,5 ± 0,8 ± 1,2 ±2 ±3 g (grob ) unten ± 0,15 ± 0,20 ± 0,50 ± 0,80 ± 1,2 ± 2,0 ± 3,0 ±4 ±5",
       "abgerufen": "2026-12-17"
+    },
+    {
+      "url": "https://taupitz.com/wiki/allgemeintoleranzen/",
+      "stelle": "Taupitz Wiki – Allgemeintoleranzen nach ISO 2768-1:1989, Tabelle Längenmaße",
+      "zitat": "Nennmaßbereich (mm) ffein mmittel cgrob vsehr grob 0,5 bis 3 ±0,05 ±0,1 ±0,2 –",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.csl-imt.ch/wissen/iso-2768-toleranztabellen/",
+      "stelle": "ISO 2768-1: Grenzabmasse für Längenmasse",
+      "zitat": "0.5 bis 3 ±0.05 ±0.1 ±0.2 —",
+      "abgerufen": "2026-12-22"
     }
   ],
   "begruendung": "Allgemeintoleranzen nach DIN ISO 2768-1 dienen zur Vereinfachung technischer Zeichnungen und berücksichtigen durch die Wahl der Toleranzklasse die jeweils werkstattübliche Genauigkeit (Messtec, Erich Uhe).",
-  "ausnahmen": "Bei Nennmaßen unter 0,5 mm sind die Grenzabmaße direkt am Nennmaß anzugeben; für die Toleranzklasse v bzw. sg (sehr grob) gibt es im Nennmaßbereich 0,5 bis 3 mm keinen Tabellenwert (-). Ist für ein einzelnes Nennmaß eine kleinere Toleranz erforderlich oder eine größere wirtschaftlich, wird diese direkt neben dem Nennmaß angegeben (Messtec, Erich Uhe). Die dritte Klasse wird in den Quellen unterschiedlich mit c (grob) bei Messtec und g (grob) bei Erich Uhe bezeichnet, bei identischem Zahlenwert ±0,15 mm.",
+  "ausnahmen": "Bei Nennmaßen unter 0,5 mm sind die Grenzabmaße direkt am Nennmaß anzugeben; für die Toleranzklasse v bzw. sg (sehr grob) gibt es im Nennmaßbereich 0,5 bis 3 mm keinen Tabellenwert (-). Ist für ein einzelnes Nennmaß eine kleinere Toleranz erforderlich oder eine größere wirtschaftlich, wird diese direkt neben dem Nennmaß angegeben (Messtec, Erich Uhe). Messtec und Erich Uhe zeigen für die Klasse grob (Uhe: „g“, Messtec: „c“) ±0,15 mm; das sind Werte der alten DIN 7168 (g/sg), nicht von ISO 2768-1:1989. Für Klasse c wurden sie nicht als Beleg genommen: Taupitz und CSL-IMT nennen für c im Bereich 0,5 bis 3 mm ±0,2 mm. Eine Klasse „g“ gibt es in ISO 2768-1 nicht.",
   "haerte": "fehler",
   "pruefstatus": "offen",
   "beziehungen": [

@@ -1,6 +1,6 @@
 {
   "id": "din336_kernlochbohrer_regelgewinde",
-  "aussage": "Genormte Spiralbohrerdurchmesser für Kernlochbohrungen metrischer ISO-Regelgewinde nach DIN 336-1 (ISO 2306) für Gewindebohren von M2.5 bis M12.",
+  "aussage": "Übliche Spiralbohrerdurchmesser für Kernlochbohrungen metrischer ISO-Regelgewinde für Gewindebohren von M2.5 bis M12 (Tabelle metrisches ISO-Gewinde, Steigung P und Kernlochbohrer-Ø).",
   "werte": [
     {
       "name": "M2.5 Steigung P",

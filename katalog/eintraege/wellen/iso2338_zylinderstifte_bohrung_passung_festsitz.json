@@ -1,6 +1,6 @@
 {
   "id": "iso2338_zylinderstifte_bohrung_passung_festsitz",
-  "aussage": "Ungehärtete Zylinderstifte nach DIN EN ISO 2338 (Nachfolger von DIN 7) werden im Stiftdurchmesser üblicherweise in den Toleranzfeldern m6 (Form A, leicht über Nennmaß für Festsitz/Presspassung) oder h8 (Form B, auf oder unter Nennmaß für lösbare Schiebe-/Führungspassungen; daneben Form C mit u8) gefertigt. Damit der Stift in der Aufnahmebohrung festsitzt, wird im System Einheitsbohrung standardmäßig eine geriebene Bohrung im Toleranzfeld H7 mit einem Zylinderstift im Toleranzfeld m6 gepaart (Passung H7/m6): Nach ISO 286 entsteht ein fester Treibsitz (Übergangspassung mit überwiegendem Übermaß, z. B. bei Ø 6 mm von 0,008 mm Spiel bis 0,012 mm Übermaß), der mit Schonhammer oder Presse montiert wird. Ein Stift im Toleranzfeld h8 in einer H7-Bohrung hat hingegen niemals Übermaß (z. B. bei Ø 6 mm bis zu 0,030 mm Spiel) und eignet sich nicht für einen Festsitz. Soll ein garantierter Festsitz ohne mögliches Grenzspiel (reine Presspassung) erzielt werden, ist bei einem m6-Stift eine Bohrung im Toleranzfeld M7 (Gegenstück zu m6 im System Einheitswelle, z. B. bei Ø 10 mm Bohrung 9,985–10,000 mm gegen Stift 10,006–10,015 mm) oder für noch festere Sitze eine Bohrung N7 bzw. R7 (mit h6-Welle/Stift) vorzusehen. Passbohrungen dürfen wegen der engen Toleranz (H7 bei Ø 6 mm nur 0,012 mm breit) nicht nur gebohrt, sondern müssen vorgebohrt und gerieben werden.",
+  "aussage": "Ungehärtete Zylinderstifte nach DIN EN ISO 2338 (Nachfolger von DIN 7) werden im Stiftdurchmesser üblicherweise in den Toleranzfeldern m6 (Form A, leicht über Nennmaß für Festsitz/Presspassung) oder h8 (Form B, auf oder unter Nennmaß für lösbare Schiebe-/Führungspassungen) gefertigt. Damit der Stift in der Aufnahmebohrung festsitzt, wird im System Einheitsbohrung standardmäßig eine geriebene Bohrung im Toleranzfeld H7 mit einem Zylinderstift im Toleranzfeld m6 gepaart (Passung H7/m6): Nach ISO 286 entsteht ein fester Treibsitz (Übergangspassung mit überwiegendem Übermaß, z. B. bei Ø 6 mm von 0,008 mm Spiel bis 0,012 mm Übermaß), der mit Schonhammer oder Presse montiert wird. Ein Stift im Toleranzfeld h8 in einer H7-Bohrung hat hingegen niemals Übermaß (z. B. bei Ø 6 mm bis zu 0,030 mm Spiel) und eignet sich nicht für einen Festsitz. Soll ein garantierter Festsitz ohne mögliches Grenzspiel (reine Presspassung) erzielt werden, ist bei einem m6-Stift eine Bohrung im Toleranzfeld M7 (Gegenstück zu m6 im System Einheitswelle, z. B. bei Ø 10 mm Bohrung 9,985–10,000 mm gegen Stift 10,006–10,015 mm; Mindestübermaß 6 µm) vorzusehen. Passbohrungen dürfen wegen der engen Toleranz (H7 bei Ø 6 mm nur 0,012 mm breit) nicht nur gebohrt, sondern müssen vorgebohrt und gerieben werden.",
   "werte": [
     {
       "name": "Standard-Bohrungstoleranzfeld (Einheitsbohrung) für Festsitz mit Stift ISO 2338 m6",
@@ -15,11 +15,6 @@
     {
       "name": "Bohrungstoleranzfeld im System Einheitswelle für reinen Presssitz mit Stift m6",
       "wert": "M7",
-      "einheit": ""
-    },
-    {
-      "name": "Bohrungstoleranzfeld für festen Presssitz (z. B. mit h6-Stift, hoher Fügedruck)",
-      "wert": "N7 (bzw. R7)",
       "einheit": ""
     },
     {
@@ -88,16 +83,10 @@
       "stelle": "Abschnitt Warum reicht ein normaler Bohrer nicht?",
       "zitat": "Eine nur gebohrte Bohrung trifft das enge Toleranzfeld dafür nicht sicher; in der Praxis gilt: reiben, nicht nur bohren. Das Toleranzfeld H7 ist bei 6 mm nur 0,012 mm breit (ISO 286-2).",
       "abgerufen": "2026-12-08"
-    },
-    {
-      "url": "https://wwwpub.zih.tu-dresden.de/~tschoen/konstr/chapter03/tables/passung.pdf",
-      "stelle": "Tabelle Kennzeichen und Anwendungsbeispiele wichtiger Passungen (DIN 7154/7155/7157: H7/m6, N7/h6, R7/h6)",
-      "zitat": "H7/m6 M7/h6 Treibsitzteile unter ... mit Handhammer ... gen, Zylinderstifte,",
-      "abgerufen": "2026-12-08"
     }
   ],
-  "begruendung": "Im System Einheitsbohrung wird mit genormten H7-Reibahlen gefertigt; die Paarung mit der Stifttoleranz m6 ergibt nach ISO 286 eine überwiegend übermaßbehaftete Übergangspassung (Treibsitz), die den Stift kraftschlüssig fixiert, ohne dass extrem hohe Fügekräfte oder Stauchungen am ungehärteten Stift auftreten. Nur ein h8-Stift bleibt stets auf oder unter Nennmaß und erzeugt mit H7 ausschließlich Spiel. Für reine Übermaßsitze ohne mögliches Grenzspiel verschieben Bohrungsfelder wie M7, N7 oder R7 die Bohrungstoleranz unter das Nennmaß.",
-  "ausnahmen": "Da Zylinderstifte nach DIN EN ISO 2338 ungehärtet sind, können sie sich bei zu starkem Übermaß (z. B. Bohrung N7/R7 mit m6-Stift) beim Einpressen stauchen oder fressen, besonders in weicheren Werkstoffen wie Aluminium; für hochbeanspruchte Presssitze, gehärtete Bauteile oder häufiges Lösen und Wiedereinsetzen sind durchgehärtete Passstifte nach DIN EN ISO 8734 (ehemals DIN 6325) vorzuziehen. Bei Sacklochbohrungen muss Luft beim Einpressen entweichen können (Entlüftungsbohrung oder abgeflachte Stifte). Wenn ein Bauteil leicht abnehmbar bleiben soll (Steckstift in einem von zwei Teilen), erhält nur ein Teil die Festsitzpassung H7/m6 und das Gegenstück bei ISO 2338 Form A eine Spielbohrung oder einen Stift Form B (h8) in H7.",
+  "begruendung": "Im System Einheitsbohrung wird mit genormten H7-Reibahlen gefertigt; die Paarung mit der Stifttoleranz m6 ergibt nach ISO 286 eine überwiegend übermaßbehaftete Übergangspassung (Treibsitz), die den Stift kraftschlüssig fixiert, ohne dass extrem hohe Fügekräfte oder Stauchungen am ungehärteten Stift auftreten. Nur ein h8-Stift bleibt stets auf oder unter Nennmaß und erzeugt mit H7 ausschließlich Spiel. Für reine Übermaßsitze ohne mögliches Grenzspiel verschieben Bohrungsfelder wie M7 die Bohrungstoleranz unter das Nennmaß.",
+  "ausnahmen": "Da Zylinderstifte nach DIN EN ISO 2338 ungehärtet sind, können sie sich bei zu starkem Übermaß beim Einpressen stauchen oder fressen, besonders in weicheren Werkstoffen wie Aluminium; für hochbeanspruchte Presssitze, gehärtete Bauteile oder häufiges Lösen und Wiedereinsetzen sind durchgehärtete Passstifte nach DIN EN ISO 8734 (ehemals DIN 6325) vorzuziehen. Bei Sacklochbohrungen muss Luft beim Einpressen entweichen können (Entlüftungsbohrung oder abgeflachte Stifte). Wenn ein Bauteil leicht abnehmbar bleiben soll (Steckstift in einem von zwei Teilen), erhält nur ein Teil die Festsitzpassung H7/m6 und das Gegenstück bei ISO 2338 Form A eine Spielbohrung oder einen Stift Form B (h8) in H7.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

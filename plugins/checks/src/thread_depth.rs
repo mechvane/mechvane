@@ -8,8 +8,8 @@
 // hole's axis) the designation comes from the hole feature's `thread` field, else from the tap-drill table.
 
 use crate::common::*;
+use crate::hole_distances::longest_run;
 use crate::craft::plugin::types::PluginError;
-use crate::invalid;
 use serde_json::{Value, json};
 
 const CATALOG_ENTRY: &str = include_str!("../../../katalog/eintraege/schrauben/einschraubtiefe_werkstoffgruppen.json");
@@ -23,29 +23,32 @@ fn table() -> &'static Value {
     T.get_or_init(|| serde_json::from_str(TABLE).expect("thread_engagement.json is valid JSON"))
 }
 
-/// The material the factor comes from: its factor and the message suffix (` in alu`, plus `, unverified value`).
-pub struct Material { pub factor: f64, pub basis: String }
+/// The material the factor comes from: its factor and the message suffix (` in alu`, plus `, unverified value`), or why there is no factor.
+pub struct Material { pub factor: f64, pub basis: String, pub unknown: Option<String> }
 
-/// hole_tables.normalize_material: the canonical key of the engagement table, or the reason it has none.
-fn normalize_material(material: &str) -> Result<String, String> {
+/// hole_tables.no_engagement_value: a named material without a value leaves the threads unchecked, the other rules run (#391).
+fn without_value(material: &str) -> Material {
+    let plastic = matches!(material.trim().to_lowercase().as_str(), "pla" | "petg" | "abs" | "asa");
+    let hint = if plastic { "; use a heat-set insert or a thread-forming screw" } else { "" };
+    Material { factor: 1.5, basis: String::new(), unknown: Some(format!("no engagement value for material '{material}'{hint}")) }
+}
+
+/// hole_tables.normalize_material: the canonical key of the engagement table, None when it has none.
+fn normalize_material(material: &str) -> Option<String> {
     let t = table();
     let raw = material.trim().to_lowercase().replace('-', "_").replace(' ', "_");
     let canon = t["aliases"][raw.as_str()].as_str().unwrap_or(&raw).to_string();
-    if t["engagement_depths"].get(&canon).is_some() { return Ok(canon) }
-    let avail = t["engagement_depths"].as_object().map(|o| o.keys().cloned().collect::<Vec<_>>().join(", ")).unwrap_or_default();
-    if matches!(raw.as_str(), "pla" | "petg" | "abs" | "asa") {
-        return Err(format!("unsupported blind material '{material}': direct metric threads in 3D-printed plastics ({}) have no verified thread engagement depth; recommend heat-set inserts (use_insert=True) or thread-forming screws instead (available: {avail})", raw.to_uppercase()));
-    }
-    Err(format!("unsupported blind material '{material}' (available: {avail})"))
+    t["engagement_depths"].get(&canon).map(|_| canon)
 }
 
-fn material_of(name: &str) -> Result<Material, PluginError> {
-    let canon = normalize_material(name).map_err(|e| invalid("material", e))?;
+fn material_of(name: &str) -> Option<Material> {
+    let canon = normalize_material(name)?;
     let entry = &table()["engagement_depths"][canon.as_str()];
     let verified = entry["verified"].as_bool().unwrap_or(false);
-    Ok(Material {
+    Some(Material {
         factor: entry["factor"].as_f64().unwrap_or(1.0),
         basis: format!(" in {canon}{}", if verified { "" } else { ", unverified value" }),
+        unknown: None,
     })
 }
 
@@ -61,14 +64,14 @@ pub fn saved_rules() -> Result<Value, PluginError> {
 /// design_rules.check's material choice: the argument, else `rules.material` of the part file's metadata (save_rules; `component.metadata` of the design itself, `document.metadata` is an edit command for the host),
 /// else the one material assigned to the bodies (Default and unknown groups do not count). None leaves the profile's factor.
 pub fn resolve_material(params: &Value) -> Result<Option<Material>, PluginError> {
-    if let Some(m) = params["material"].as_str().filter(|m| !m.is_empty()) { return material_of(m).map(Some) }
-    if let Some(m) = saved_rules()?["material"].as_str().filter(|m| !m.is_empty()) { return material_of(m).map(Some) }
+    if let Some(m) = params["material"].as_str().filter(|m| !m.is_empty()) { return Ok(Some(material_of(m).unwrap_or_else(|| without_value(m)))) }
+    if let Some(m) = saved_rules()?["material"].as_str().filter(|m| !m.is_empty()) { return Ok(Some(material_of(m).unwrap_or_else(|| without_value(m)))) }
     let measured = run("inspect.measure", json!({}))?;
     let names: std::collections::BTreeSet<String> = measured["bodies"].as_array().into_iter().flatten()
         .filter_map(|b| b["material"].as_str()).filter(|m| *m != "Default").map(str::to_string).collect();
     if names.len() != 1 { return Ok(None) }
     // an unknown group is not an error here: the body's SolidCraft material may simply not be in the table
-    Ok(names.iter().next().and_then(|n| material_of(n).ok()))
+    Ok(names.iter().next().and_then(|n| material_of(n)))
 }
 
 /// design_rules.match_iso_tap_drill: the thread whose tap drill is within ±0.15 mm of the diameter, as (nominal, tap drill).
@@ -88,9 +91,10 @@ fn nominal_diameter(spec: &str) -> Option<f64> {
 pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) -> Value {
     let factor = material.map(|m| m.factor).or(profile.cfg["thread_depth_factor"].as_f64()).unwrap_or(1.5);
     let basis = material.map(|m| m.basis.as_str()).unwrap_or("");
+    let unknown = material.and_then(|m| m.unknown.as_deref());
     let src = profile_source(CATALOG_ENTRY, RULE, profile);
     let mut findings = Vec::new();
-    for (_, ex) in &design.bodies {
+    for (body, ex) in &design.bodies {
         for h in &ex.holes {
             // counterbores are bolt head recesses, never threaded
             if h.has_cbore() { continue }
@@ -116,18 +120,42 @@ pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) ->
             };
             // a matched thread gives the engagement as its own length
             let engaged = || th.map(|t| (t["end"].as_f64().unwrap_or(0.0) - t["start"].as_f64().unwrap_or(0.0)).abs());
+            // a screw holds in one lug at a time
+            let run = || {
+                // SolidCraft lists a thread per piece of the hole: together they reach from the first to the last
+                let mut span: Option<(f64, f64)> = None;
+                for x in design.threads.iter().filter(|x| th.is_some_and(|t| x["internal"] == true && x["body"] == t["body"])) {
+                    let Some(p) = v(&x["axis_point"]) else { continue };
+                    if dist_to_line(p, h.center, h.axis) >= 0.05 { continue }
+                    let ta = dot(v(&x["axis"]).map(unit).unwrap_or(h.axis), h.axis);
+                    for k in ["start", "end"] {
+                        let t = dot(p, h.axis) + ta * x[k].as_f64().unwrap_or(0.0);
+                        span = Some(span.map_or((t, t), |(a, b)| (a.min(t), b.max(t))));
+                    }
+                }
+                longest_run(body, h, &ex.edges, span)
+            };
             let loc = json!({"point": h.point, "face": h.faces[0]});
             if let Some(nom) = nom_d {
                 let req = factor * nom;
                 let act = engaged().unwrap_or_else(depth);
+                let act = run().map_or(act, |r| if th.is_some() { r } else { act.min(r) });
                 let spec = spec.unwrap_or_default();
+                if let Some(why) = unknown {
+                    findings.push(finding(json!({
+                        "rule": RULE, "status": "warn", "location": loc,
+                        "message": format!("Thread engagement depth {act:.1} mm for {spec} not checked: {why}"),
+                        "value": round4(act), "threshold": null,
+                    }), &src));
+                    continue;
+                }
                 let (status, rel) = if act < req - 1e-4 { ("fail", "<") } else { ("ok", ">=") };
                 findings.push(finding(json!({
                     "rule": RULE, "status": status, "location": loc,
                     "message": format!("Thread engagement depth {act:.1} mm {rel} {req:.1} mm ({factor:.1} × d for {spec}{basis})"),
                     "value": round4(act), "threshold": round4(req),
                 }), &src));
-            } else if h.is_blind {
+            } else if h.is_blind && unknown.is_none() {
                 let req = factor * h.diameter();
                 let act = depth();
                 if act < req - 1e-4 {

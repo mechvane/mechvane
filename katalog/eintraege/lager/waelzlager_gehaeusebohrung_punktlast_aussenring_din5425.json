@@ -1,0 +1,175 @@
+{
+  "id": "waelzlager_gehaeusebohrung_punktlast_aussenring_din5425",
+  "aussage": "Bei Punktlast am Außenring eines Wälzlagers (Außenring steht relativ zur Lastrichtung still, d. h. keine Gefahr des Ringwanderns) sind für Gehäusebohrungen nach DIN 5425-1 bzw. den darauf abgestützten Herstellerangaben (Schaeffler HR 1, SKF) grundsätzlich Spiel- oder enge Übergangspassungen vorgesehen, die sich nach Verschiebbarkeit, Gehäusebauart (ungeteilt vs. geteilt), Laufgenauigkeit und Wärmezufuhr richten: (1) Leicht verschiebbarer Außenring (Loslager) im ungeteilten Gehäuse: Standardmäßig H7 (bzw. H6 bei erhöhter Laufgenauigkeit; Gerd Litty nach DIN 5425 T1 nennt H7, Schaeffler HR 1 Tabelle e4 nennt H7 (H6), SKF Tabelle 8 nennt H7 für alle Belastungen und H8 für leichte bis normale Lasten P <= 0,1 C bei einfachen Bedingungen, Georg Rutz nennt H6 für Elektromotoren mit Kugellagern). (2) Leicht verschiebbarer Außenring im geteilten Gehäuse: H8 bzw. H7 bei höherer Laufgenauigkeit (Schaeffler HR 1: H8 (H7)). (3) Leicht verschiebbarer Außenring bei Wärmezufuhr von der Welle (bzw. axialer Wärmedehnung): G7 (DIN 5425 T1 nach Gerd Litty, Schaeffler HR 1, SKF Tabelle 8). (4) Schwer verschiebbarer Außenring (ohne axiale Verschiebung): im ungeteilten Gehäuse H6 bzw. J6 (hohe Laufgenauigkeit), im geteilten Gehäuse (z. B. Schrägkugellager und Kegelrollenlager mit angestelltem Außenring bei normaler Laufgenauigkeit) H7 bzw. J7 (Schaeffler HR 1). (5) Bei Großlagern oder Temperaturdifferenz > 10 K zwischen Außenring und Gehäuse rückt das Toleranzfeld um eine Lage weiter ins Spiel: H7 -> G7 (ab D > 250 mm laut SKF und Schaeffler GG-Gehäuse) bzw. G7 -> F7 (ab D > 250 mm in Grauguss laut Schaeffler HR 1 bzw. ab D > 500 mm laut SKF). Für alle Toleranzklassen gilt die Hüllbedingung (ISO 14405-1); SKF nennt als Richtwerte für Radiallager-Gehäusesitze Gesamtrundlauf IT6/2, Gesamtplanlauf IT6 und Ra 3,2 µm (6,3 µm für D > 500 mm). Für Axiallager mit Punktlast an der Gehäusescheibe nennt Gerd Litty (Auszug nach DIN 5425 T1) allgemein H7; Schaeffler HR 1 Tabelle e5 und SKF Tabelle 9 nennen H7 nur bei kombinierter Radial-/Axialbelastung (z. B. Axial-Pendelrollenlager), bei reiner Axiallast gilt für Axial-Rillenkugellager H8 (SKF) bzw. E8 (normale Laufgenauigkeit) oder H6 (hohe Laufgenauigkeit) (Schaeffler).",
+  "werte": [
+    {
+      "name": "Gehäusebohrung Punktlast Außenring, leicht verschiebbar, ungeteilt (DIN 5425 T1 / Schaeffler / SKF)",
+      "wert": "H7 (H6 bei hoher Laufgenauigkeit)",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusebohrung Punktlast Außenring, leicht verschiebbar, einfache Bedingungen P <= 0,1 C (SKF)",
+      "wert": "H8",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusebohrung Punktlast Außenring, leicht verschiebbar, geteiltes Gehäuse (Schaeffler HR 1)",
+      "wert": "H8 (H7)",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusebohrung Punktlast Außenring, schwer verschiebbar, ungeteilt (Schaeffler HR 1)",
+      "wert": "H6 (J6)",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusebohrung Punktlast Außenring, schwer verschiebbar, geteilt / angestellte Lager (Schaeffler HR 1)",
+      "wert": "H7 (J7)",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusebohrung Punktlast Außenring, Wärmezufuhr von der Welle (DIN 5425 T1 / Schaeffler / SKF)",
+      "wert": "G7",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusebohrung Ersatz statt H7 bei D > 250 mm oder Temperaturdifferenz > 10 K (Schaeffler / SKF)",
+      "wert": "G7",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusebohrung Ersatz statt G7 bei Großlagern oder Temperaturdifferenz > 10 K (Schaeffler D > 250 mm GG / SKF D > 500 mm)",
+      "wert": "F7",
+      "einheit": ""
+    },
+    {
+      "name": "Gehäusescheibe Axiallager, Punktlast (Gerd Litty nach DIN 5425 T1; Schaeffler HR 1 / SKF nur bei kombinierter Belastung)",
+      "wert": "H7",
+      "einheit": ""
+    },
+    {
+      "name": "Temperaturdifferenz-Schwelle Außenring–Gehäuse für Aufweitung auf G7 bzw. F7",
+      "wert": 10,
+      "einheit": "K"
+    },
+    {
+      "name": "Durchmesserschwelle für Wechsel H7 -> G7 (Schaeffler GG / SKF)",
+      "wert": 250,
+      "einheit": "mm"
+    },
+    {
+      "name": "Durchmesserschwelle für Wechsel G7 -> F7 nach SKF (Schaeffler HR 1 nennt 250 mm für GG)",
+      "wert": 500,
+      "einheit": "mm"
+    },
+    {
+      "name": "Gesamtrundlauftoleranz Gehäusebohrung Radiallager (SKF Table 8)",
+      "wert": "IT6/2",
+      "einheit": ""
+    },
+    {
+      "name": "Gesamtplanlauftoleranz Gehäusebohrung Radiallager (SKF Table 8)",
+      "wert": "IT6",
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene Oberflächenrauheit Ra Gehäusebohrung Radiallager bis D = 500 mm (SKF Table 8)",
+      "wert": 3.2,
+      "einheit": "µm"
+    },
+    {
+      "name": "Empfohlene Oberflächenrauheit Ra Gehäusebohrung Radiallager für D > 500 mm (SKF Table 8)",
+      "wert": 6.3,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Gusseisen",
+      "Grauguss"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Feindrehen",
+      "Bohren",
+      "Reiben",
+      "Schleifen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Gehäusebohrung",
+      "Wälzlagersitz",
+      "Loslager",
+      "Außenring",
+      "Passung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.gerd-litty.de/normcatalog/Tol_einbau_waelzlager.pdf",
+      "stelle": "Gerd Litty – Toleranzen für den Einbau von Wälzlagern (Auszug nach DIN 5425 T1), Tabelle Gehäusetoleranzen",
+      "zitat": "Toleranzen für den Einbau von Wälzlagern Auszug nach DIN 5425 T1",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.gerd-litty.de/normcatalog/Tol_einbau_waelzlager.pdf",
+      "stelle": "Gerd Litty – Toleranzen für den Einbau von Wälzlagern (Auszug nach DIN 5425 T1), Zeilen Radiallager Punktlast für den Außenring",
+      "zitat": "Loslager mit leicht verschiebbarem Außenring H7 Punktlast für den Außenring Loslager bei Wärmezufuhr von der Welle G7",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Wälzlagerkatalog HR 1, S. 143, Abschnitt Umlaufverhältnisse",
+      "zitat": "Steht der Lagerring relativ zur Belastungsrichtung still (Punktlast für den Ring), dann treten keine Kräfte auf, die den Ring zum Wandern veranlassen.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Wälzlagerkatalog HR 1, S. 146, Tabelle e4 Toleranzklassen für Lagersitze in Gehäusen (Radiallager) und Tabelle e5 (Axiallager)",
+      "zitat": "Toleranzklassen für Lagersitze in Gehäusen (Radiallager)",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.6 Bearing interfaces, Table 8 S. 151 (Tolerances for cast iron and steel housings – seats for radial bearings, Stationary outer ring load) und Fußnoten 2–4, 6",
+      "zitat": "For large bearings (D > 250 mm), or temperature differences between the outer ring and housing > 10 °C (18 °F), tolerance class G7",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.6 Bearing interfaces, Table 8 S. 151, Fußnote 4",
+      "zitat": "For large bearings (D > 500 mm), or temperature differences between the outer ring and housing > 10 °C (18 °F), tolerance class F7",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.georg-rutz.ch/de/blog/passungen/",
+      "stelle": "Georg Rutz AG – Passungen, Tabelle Empfohlene Toleranzen der Lagersitze für Kugellager",
+      "zitat": "Umfangslast am Innenring, Punktlast am Aussenring",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.6 Bearing interfaces, Table 9 S. 152 (Tolerances for cast iron and steel housings – seats for thrust bearings)",
+      "zitat": "Thrust ball bearings H8",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Steht der Außenring relativ zur Lastrichtung still (Punktlast für den Außenring), wirken keine Kräfte, die den Ring zum Wandern auf der Sitzfläche veranlassen; eine feste Presspassung ist daher nicht nötig, sodass eine Spiel- oder enge Übergangspassung gewählt werden kann (Schaeffler HR 1). Diese erlaubt dem Loslager die axiale Verschiebung zum Ausgleich thermischer Längenänderungen der Welle; bei gezielter Wärmezufuhr von der Welle, großen Durchmessern oder Temperaturdifferenzen > 10 K ist mit G7 bzw. F7 mehr Spiel vorzusehen, damit sich das Lager im Gehäuse nicht verspannt (Schaeffler HR 1, SKF).",
+  "ausnahmen": "(1) Abweichende Schwellwerte zwischen Quellen für den Übergang von G7 auf F7: Schaeffler HR 1 (Tabelle e4, Fußnote 4) setzt F7 bei Graugussgehäusen ab D > 250 mm und Temperaturdifferenz > 10 K an, während SKF (Table 8, Fußnote 4) F7 ab D > 500 mm oder Temperaturdifferenz > 10 °C empfiehlt. (2) Für Kugellager in Elektromotoren empfiehlt Georg Rutz AG enger H6 statt H7. (3) Bei Umfangslast oder unbestimmter Lastrichtung am Außenring sowie bei Nadelhülsen, Spannlagern oder kombinierten Nadellagern gelten diese Punktlast-Toleranzen nicht; ebenso gelten für Gehäuse aus Leichtmetall oder dünnwandige Gehäuse gesonderte Auslegungsregeln der Lagerhersteller (SKF, Schaeffler HR 1).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_gehaeusepassung_loslager"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    }
+  ]
+}

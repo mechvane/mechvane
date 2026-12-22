@@ -3,6 +3,11 @@
   "aussage": "Carbonfaserverstaerktes Polyamid (PA-CF / PA6-CF / PA11-CF) fuer den FDM-3D-Druck nach ISO 527 fuer steife hochfeste Funktionsteile.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
       "name": "Dichte",
       "bereich": [
         1.09,
@@ -27,12 +32,7 @@
       "einheit": "MPa"
     },
     {
-      "name": "Querkontraktionszahl",
-      "wert": 0.35,
-      "einheit": ""
-    },
-    {
-      "name": "Zugfestigkeit Rm (XY-Druckrichtung)",
+      "name": "Zugfestigkeit Rm (XY-Druckrichtung; 42 Prusa PA11-CF yield, 102 Bambu PA6-CF Bruch)",
       "bereich": [
         42,
         102
@@ -40,7 +40,7 @@
       "einheit": "MPa"
     },
     {
-      "name": "Zugfestigkeit Rm (Z-Druckrichtung)",
+      "name": "Zugfestigkeit Rm (Z-Druckrichtung; 49 Prusa PA11-CF yield, 48 Bambu PA6-CF Bruch)",
       "bereich": [
         48,
         49
@@ -49,18 +49,12 @@
     },
     {
       "name": "Bruchdehnung (XY-Druckrichtung)",
-      "bereich": [
-        3.3,
-        5.8
-      ],
+      "wert": 5.8,
       "einheit": "%"
     },
     {
       "name": "Bruchdehnung (Z-Druckrichtung)",
-      "bereich": [
-        2.6,
-        3.7
-      ],
+      "wert": 3.7,
       "einheit": "%"
     },
     {
@@ -75,21 +69,6 @@
         192
       ],
       "einheit": "°C"
-    },
-    {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 120,
-      "einheit": "°C"
-    },
-    {
-      "name": "Waermeleitfaehigkeit",
-      "wert": 0.35,
-      "einheit": "W/(m*K)"
-    },
-    {
-      "name": "Scherfestigkeit τ_B",
-      "wert": 30,
-      "einheit": "MPa"
     }
   ],
   "geltungsbereich": {
@@ -133,8 +112,8 @@
       "abgerufen": "2026-10-30"
     }
   ],
-  "begruendung": "Carbon-Kurzfasern erhöhen Zugfestigkeit und Biegemodul (bis über 4400 MPa) dramatisch, verringern das Druck-Warping und heben die Wärmeformbeständigkeit auf über 180 °C.",
-  "ausnahmen": "Erfordert gehärtete Düsen (Stahl, NozzleX oder Rubin) wegen stark abrasiver Kohlenstofffasern. Filament muss vor dem Drucken getrocknet werden (Hygroskopie).",
+  "begruendung": "Carbon-Kurzfasern erhöhen Zugfestigkeit und Zugmodul (bis ca. 4400 MPa) dramatisch, verringern das Druck-Warping und heben die Wärmeformbeständigkeit auf über 180 °C.",
+  "ausnahmen": "Erfordert gehärtete Düsen (Stahl, NozzleX oder Rubin) wegen stark abrasiver Kohlenstofffasern. Filament muss vor dem Drucken getrocknet werden (Hygroskopie). Querkontraktion 0,35: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

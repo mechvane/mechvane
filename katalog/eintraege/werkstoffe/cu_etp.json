@@ -3,38 +3,29 @@
   "aussage": "Elektrolytisch zähgepoltes Reinkupfer Cu-ETP (Werkstoffnummer CW004A / 2.0065) nach DIN EN 13601 mit hoher elektrischer und thermischer Leitfähigkeit.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.34,
+      "einheit": ""
+    },
+    {
       "name": "Dichte",
       "wert": 8.93,
       "einheit": "g/cm³"
     },
     {
       "name": "Elastizitaetsmodul",
-      "bereich": [
-        110,
-        127
-      ],
+      "wert": 127,
       "einheit": "GPa"
     },
     {
-      "name": "Querkontraktionszahl",
-      "wert": 0.34,
-      "einheit": ""
-    },
-    {
-      "name": "Dehngrenze Rp0,2",
-      "bereich": [
-        120,
-        200
-      ],
+      "name": "Dehngrenze Rp0,2 min. (Stangen R250: d > 10 bis 140 mm 180, d 2 bis 10 mm 200)",
+      "wert": 180,
       "einheit": "MPa"
     },
     {
-      "name": "Zugfestigkeit Rm",
-      "bereich": [
-        200,
-        300
-      ],
-      "einheit": "MPa"
+      "name": "Zugfestigkeit Rm min. (R250)",
+      "einheit": "MPa",
+      "wert": 250
     },
     {
       "name": "Bruchdehnung A",
@@ -48,27 +39,19 @@
       "name": "Haerte",
       "bereich": [
         35,
-        95
+        90
       ],
       "einheit": "HBW"
     },
     {
-      "name": "Waermeleitfaehigkeit bei 20 °C",
-      "bereich": [
-        385,
-        394
-      ],
+      "name": "Waermeleitfaehigkeit bei 20 °C (Wieland: > 385)",
+      "wert": 385,
       "einheit": "W/(m*K)"
     },
     {
-      "name": "Waermeausdehnungskoeffizient (20-100 °C)",
+      "name": "Waermeausdehnungskoeffizient (0-300 °C)",
       "wert": 17.7,
       "einheit": "10^-6/K"
-    },
-    {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 150,
-      "einheit": "°C"
     },
     {
       "name": "Scherfestigkeit τ_B",
@@ -97,10 +80,9 @@
       "Stange"
     ],
     "groesse": [
-      "d <= 160 mm"
+      "d <= 140 mm"
     ],
     "festigkeitsklasse": [
-      "R200",
       "R250"
     ]
   },
@@ -111,16 +93,10 @@
       "stelle": "Seite 1-2, Physical and Mechanical properties",
       "zitat": "K18/K32 is a copper with a low oxygen content. It exhibits good",
       "abgerufen": "2026-10-30"
-    },
-    {
-      "url": "https://ucpcdn.thyssenkrupp.com/_binary/UCPthyssenkruppBAMMaterialsSchulte/c7d04687-2eee-4b99-b612-bbf2cff12534/Werkstoffdatenblatt-CW004A.pdf",
-      "stelle": "Seite 1-3, Physikalische und mechanische Eigenschaften",
-      "zitat": "Anhaltsangaben für einige physikalische Eigenschaften",
-      "abgerufen": "2026-10-30"
     }
   ],
-  "begruendung": "Standard-Kupferwerkstoff für Elektrotechnik und Wärmetauscher mit garantierter elektrischer Leitfähigkeit von min. 57 MS/m (100 % IACS). Hervorragende Kaltumformbarkeit.",
-  "ausnahmen": "Nicht für Schweiß- oder Hartlötungen in reduzierenden (wasserstoffhaltigen) Atmosphären bei Temperaturen über 300 °C geeignet (Gefahr der Wasserstoffversprödung).",
+  "begruendung": "Standard-Kupferwerkstoff für Elektrotechnik und Wärmetauscher mit garantierter elektrischer Leitfähigkeit von min. 57 MS/m (98 % IACS). Hervorragende Kaltumformbarkeit.",
+  "ausnahmen": "Nicht für Schweiß- oder Hartlötungen in reduzierenden (wasserstoffhaltigen) Atmosphären bei Temperaturen über 300 °C geeignet (Gefahr der Wasserstoffversprödung). Rp0,2 min. nur für Zustand R250 (Stangen: 200 MPa bei 2 bis 10 mm, 180 MPa über 10 bis 140 mm; Rohre 150 MPa). Weiches R200: Rm min. 200 MPa, Rp0,2 höchstens 120 MPa, kein Mindestwert. Querkontraktion 0,34: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

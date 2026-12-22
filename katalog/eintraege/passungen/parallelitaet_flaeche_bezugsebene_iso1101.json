@@ -1,0 +1,125 @@
+{
+  "id": "parallelitaet_flaeche_bezugsebene_iso1101",
+  "aussage": "Die Parallelitätstoleranz nach DIN EN ISO 1101 ist eine Richtungstoleranz (Ausrichtungstoleranz) und erfordert im Toleranzrahmen stets ein Bezugselement (z. B. Großbuchstabe A im dritten Feld, am Werkstück mit einem ausgefüllten Bezugsdreieck gekennzeichnet) (AUKOM, Keyence, Hochschule München). Zwischen zwei ebenen Flächen bzw. zwischen einer tolerierten Fläche und einer Bezugsebene ist die Toleranzzone (ohne besonderen Modifikator) der Raum zwischen zwei parallelen Ebenen im Abstand des Toleranzwerts t, die exakt parallel zur Bezugsebene ausgerichtet sind; die gesamte reale (extrahierte integrale) Fläche muss vollständig zwischen diesen beiden Ebenen liegen (AUKOM Beispiel 7, CSL-IMT, Hochschule München). Bei linienweiser Tolerierung einer Fläche (z. B. einzelne Mantellinien) ist die Toleranzzone in der jeweiligen Messebene durch zwei zur Bezugsfläche parallele gerade Linien im Abstand t begrenzt (AUKOM). Weil alle Punkte der realen Fläche innerhalb der beiden bezugsparallelen Ebenen liegen müssen, begrenzt die direkte Flächenparallelität sowohl die Ausrichtung zur Bezugsebene als auch die Formabweichung (Ebenheit) der Fläche selbst; der ermittelte Parallelitätswert ist bei gleicher Filterung mindestens so groß wie der Ebenheitswert (CSL-IMT). Soll eine reale Fläche toleriert werden, steht der Toleranzpfeil mindestens 4 mm vom Maßpfeil entfernt (Messtec Leitregel 5.1).",
+  "werte": [
+    {
+      "name": "Toleranzart nach DIN EN ISO 1101",
+      "wert": "Richtungstoleranz (Ausrichtungstoleranz), Bezugselement erforderlich",
+      "einheit": ""
+    },
+    {
+      "name": "Toleranzzone Fläche zu Bezugsebene (ohne Modifikator)",
+      "wert": "Raum zwischen zwei zur Bezugsebene parallelen Ebenen vom Abstand t",
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzzone Mantellinie einer Fläche zu Bezugsebene (in Messebene)",
+      "wert": "zwei zur Bezugsebene parallele gerade Linien vom Abstand t",
+      "einheit": "mm"
+    },
+    {
+      "name": "Mitbegrenzte Abweichung bei direkter Flächenparallelität",
+      "wert": "Form (Ebenheit) und Ausrichtung zur Bezugsebene gemeinsam (Parallelität >= Ebenheit)",
+      "einheit": ""
+    },
+    {
+      "name": "Mindestabstand Toleranzpfeil zu Maßpfeil bei realem Geometrieelement (Fläche, Messtec Leitregel 5.1)",
+      "wert": 4,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Technisches Zeichnen",
+      "CNC-Fräsen",
+      "CNC-Drehen",
+      "Flachschleifen",
+      "Koordinatenmesstechnik"
+    ],
+    "feature": [
+      "Parallelität",
+      "Planfläche",
+      "Bezugsebene",
+      "Toleranzrahmen"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.aukom.info/fileadmin/Webdata/el/deutsch/elearning/E1FormLage/ful_Parallelitaet.html",
+      "stelle": "AUKOM E-Learning Stufe 1 – Form- und Lagetoleranzen: Parallelitätstoleranz (Definition und Beispiele 1 und 7)",
+      "zitat": "Norm: DIN ISO 1101 Toleranzart: Richtungstoleranz Tolerierte Elemente: Gerade, Achse, Ebene Bezug: Gerade, Achse, Ebene",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.aukom.info/fileadmin/Webdata/el/deutsch/elearning/E1FormLage/ful_Parallelitaet.html",
+      "stelle": "AUKOM E-Learning Stufe 1 – Parallelitätstoleranz, Beispiel 7 (Fläche zu Bezugsfläche)",
+      "zitat": "Beispiel 7: Die tolerierte Fläche muss zwischen zwei zur Bezugsfläche parallele Ebenen vom Abstand 0,01 mm liegen. Die Toleranzzone wird begrenzt durch zwei zur Bezugsfläche parallele Ebenen vom Abstand t.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.aukom.info/fileadmin/Webdata/el/deutsch/elearning/E1FormLage/ful_Parallelitaet.html",
+      "stelle": "AUKOM E-Learning Stufe 1 – Parallelitätstoleranz, Definition Linienparallelität auf Fläche",
+      "zitat": "Beispiel: Jede Mantellinie der tolerierten Fläche muss zwischen zwei geraden Linien vom Abstand 0,1 mm liegen, die zur Bezugsfläche A parallel sind.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.csl-imt.ch/wissen/iso-gps-tangentialelement/",
+      "stelle": "CSL-IMT – ISO-GPS Wissen: Parallelität mit Tangentialelement, Abschnitt „Was eine normale Flächenparallelität fordert“",
+      "zitat": "Ohne besonderen Modifikator gilt die Parallelitätsspezifikation für die extrahierte integrale Fläche selbst. Bei einer ebenen Fläche zu einer Bezugsebene muss diese Fläche vollständig zwischen zwei zur Bezugsebene parallelen Ebenen liegen. Deren Abstand entspricht dem Toleranzwert.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.csl-imt.ch/wissen/iso-gps-tangentialelement/",
+      "stelle": "CSL-IMT – ISO-GPS Wissen: Zusammenhang zwischen Parallelität und Ebenheit",
+      "zitat": "Bei identischer extrahierter Fläche, identischem Flächenumfang, identischer Filterung und einer vergleichbaren Minimum-Zone-Auswertung ist der ermittelte Wert der Flächenparallelität mindestens so gross wie der Ebenheitswert. Die Parallelität begrenzt also zugleich die Form und zusätzlich die Ausrichtung zur Bezugsebene. Diese Aussage gilt für die direkte Flächenparallelität ohne Tangentialelement.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://anzinger-online.de/prof/pdf/tz_skript_6-8.pdf",
+      "stelle": "Hochschule München (Prof. Manfred Anzinger) – Technisches Zeichnen, Teil 2: Toleranzen, Oberflächen, Werkstoffe, S. 6.10–6.11",
+      "zitat": "Die linke Fläche ist innerhalb zweier [...] Toleranzebenen mit 0,1 mm Abstand [...] parallel zur rechten Ebene. Die beiden [...] Toleranzebenen sind ideal parallel zur [...] Bezugsfläche.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://anzinger-online.de/prof/pdf/tz_skript_6-8.pdf",
+      "stelle": "Hochschule München (Prof. Manfred Anzinger) – Technisches Zeichnen, Teil 2: Aufbau Toleranzrahmen und Bezugselement, S. 6.11",
+      "zitat": "Bezug: meist durch Großbuchstaben (A,B,C,...) im dritten Feld des [...] Toleranzrahmens gekennzeichnet. [...] Die Definition des Bezugselements erfolgt mit einem ausgefüllten Bezugsdreieck,",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.keyence.de/ss/products/measure-sys/gd-and-t/type/orientation-tolerance.jsp",
+      "stelle": "Keyence – Grundlagen Form- und Lagetoleranzen: Ausrichtungstoleranz, Abschnitt Parallelität",
+      "zitat": "Die Ausrichtungstoleranz bestimmt die Ausrichtung der Form in Bezug auf eine Referenz. Ein Bezugspunkt ist immer notwendig, um die Ausrichtungstoleranz anzugeben.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Leitregel 5.1 (S. 25–26)",
+      "zitat": "steht der Toleranzpfeil mindestens 4mm vom Maßpfeil entfernt [...] Reale Geometrieelemente sind Kanten und Flächen.",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Eine reine Maßtoleranz zwischen zwei gegenüberliegenden Flächen prüft über Zweipunktmessungen lediglich lokale Abstände, erlaubt aber Schiefstellungen und Formabweichungen innerhalb des Maßintervalls; erst eine Richtungstoleranz (Parallelität) gegenüber einer festgelegten Bezugsebene richtet die gesamte tolerierte Fläche geometrisch eindeutig an der Referenz aus (Keyence, CSL-IMT). Da beide begrenzenden Toleranzebenen ideal parallel zum Bezug liegen, umschließen sie die gesamte Ist-Fläche und koppeln damit Ausrichtung und Ebenheit (AUKOM, CSL-IMT, Hochschule München).",
+  "ausnahmen": "Hinweise und Modifikatoren aus den Quellen: (1) Modifikator Tangentialelement nach ISO 1101: Wird das Tangentialelement-Symbol im Toleranzrahmen angegeben, wird nicht mehr die gesamte extrahierte Fläche, sondern nur eine nach der Methode der kleinsten Quadrate (L2-Norm) auf der materialfreien Seite anliegende ideale Tangentialebene auf Parallelität zum Bezug bewertet; lokale Vertiefungen müssen dann nicht in der Toleranzzone liegen, wobei die Form der Fläche dadurch nicht direkt begrenzt wird (CSL-IMT). (2) Bezugswahl zwischen zwei Flächen: Auch wenn umgangssprachlich die Parallelität zweier Flächen zueinander gemeint ist, muss in der Zeichnung nach ISO 1101 stets eine der Flächen als Bezug (z. B. A) definiert und die andere relativ dazu toleriert werden (AUKOM, Keyence). (3) Achsen und andere Elemente: Für tolerierte Achsen gegenüber einer Bezugsachse oder Bezugsebene gelten abweichende Toleranzzonen (zwei parallele Ebenen, zwei parallele Geraden in einer Richtung, ein Zylinder vom Durchmesser t bei vorangestelltem ∅ oder ein Quader t1 × t2 bei Angabe in zwei senkrechten Ebenen; AUKOM).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "geradheit_toleranzzone_zeichnung_iso1101"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "allgemeintoleranz_iso_2768_m"
+    }
+  ]
+}

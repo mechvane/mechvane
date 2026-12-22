@@ -1,6 +1,6 @@
 {
   "id": "welle_festigkeitsnachweis_vergleichsspannung_fliessen",
-  "aussage": "Der statische Festigkeitsnachweis einer Welle gegen bleibende Verformung (Fließen) fasst an der höchstbelasteten Stelle (bzw. den kritischen Querschnittsübergängen) den mehrachsigen Spannungszustand aus Normalspannungen (Biegung σ_b = M_b / W_b und Zug/Druck σ_zd = F_zd / A) sowie Torsionsschubspannung (τ_t = M_t / W_t) für zähe Stahlwerkstoffe nach der Gestaltänderungshypothese (GEH, von Mises) zu einer einachsigen Vergleichsspannung σ_v = sqrt(σ^2 + 3 · τ^2) zusammen. Bei ungleichartigem zeitlichem Verlauf von Biegung und Torsion (z. B. umlaufende Wechselbiegung bei ruhender Torsion) wird in der Überschlagsrechnung das Anstrengungsverhältnis α_0 = σ_zul / (φ · τ_zul) mit dem GEH-Hypothesenfaktor φ ≈ sqrt(3) ≈ 1,73 berücksichtigt: σ_v = sqrt(σ_b^2 + 3 · (α_0 · τ_t)^2), mit α_0 = 0,7 für Stahl allgemein (0,63 für Vergütungsstahl, 0,77 für Einsatzstahl) bei wechselnder Biegung und ruhender Torsion sowie α_0 = 1,0 bei gleichartiger Belastungsart. Daraus ergibt sich die Sicherheit gegen Fließen im Vergleich zur Streckgrenze R_e bzw. Dehngrenze R_p0,2 zu S_F = R_e / σ_v (üblicher Material-Sicherheitsfaktor bei Metallen ca. 1,1 bis 2,1). Im genormten Wellennachweis nach DIN 743 wird der Nachweis gegen bleibende Verformung mit den Maximalnennspannungen (σ_zdmax, σ_bmax, τ_tmax) gegenüber den jeweiligen Bauteilfließgrenzen σ_zd,bFK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B) und τ_tFK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B) / sqrt(3) geführt; die Gesamtsicherheit gegen Fließen beträgt S_F = 1 / sqrt((σ_zdmax/σ_zdFK + σ_bmax/σ_bFK)^2 + (τ_tmax/τ_tFK)^2) = 1 / sqrt((1/S_b,F)^2 + (1/S_t,F)^2) und muss mindestens S_min = 1,2 einhalten.",
+  "aussage": "Der statische Festigkeitsnachweis einer Welle gegen bleibende Verformung (Fließen) fasst an der höchstbelasteten Stelle (bzw. den kritischen Querschnittsübergängen) den mehrachsigen Spannungszustand aus Normalspannungen (Biegung σ_b = M_b / W_b und Zug/Druck σ_zd = F_zd / A) sowie Torsionsschubspannung (τ_t = M_t / W_t) für zähe Stahlwerkstoffe nach der Gestaltänderungshypothese (GEH, von Mises) zu einer einachsigen Vergleichsspannung σ_v = sqrt(σ^2 + 3 · τ^2) zusammen. Bei ungleichartigem zeitlichem Verlauf von Biegung und Torsion (z. B. umlaufende Wechselbiegung bei ruhender Torsion) wird in der Überschlagsrechnung das Anstrengungsverhältnis α_0 = σ_zul / (φ · τ_zul) mit dem GEH-Hypothesenfaktor φ ≈ sqrt(3) ≈ 1,73 berücksichtigt: σ_v = sqrt(σ_b^2 + 3 · (α_0 · τ_t)^2), mit α_0 = 0,7 für Baustahl (0,63 für Vergütungsstahl, 0,77 für Einsatzstahl) bei wechselnder Biegung und ruhender Torsion, α_0 = 1,6 bei ruhender Biegung und wechselnder Torsion sowie α_0 = 1,0 bei gleichartiger Belastungsart. Daraus ergibt sich die Sicherheit gegen Fließen im Vergleich zur Streckgrenze R_e bzw. Dehngrenze R_p0,2 zu S_F = R_e / σ_v (üblicher Material-Sicherheitsfaktor bei Metallen ca. 1,1 bis 2,1). Im genormten Wellennachweis nach DIN 743 wird der Nachweis gegen bleibende Verformung mit den Maximalnennspannungen (σ_zdmax, σ_bmax, τ_tmax) gegenüber den jeweiligen Bauteilfließgrenzen σ_zd,bFK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B) und τ_tFK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B) / sqrt(3) geführt; die Gesamtsicherheit gegen Fließen beträgt S_F = 1 / sqrt((σ_zdmax/σ_zdFK + σ_bmax/σ_bFK)^2 + (τ_tmax/τ_tFK)^2) = 1 / sqrt((1/S_b,F)^2 + (1/S_t,F)^2) und muss mindestens S_min = 1,2 einhalten.",
   "werte": [
     {
       "name": "Mindestsicherheit gegen bleibende Verformung (Fließen) nach DIN 743 (S_min)",
@@ -23,13 +23,18 @@
       "einheit": ""
     },
     {
-      "name": "Anstrengungsverhältnis α_0 für Stahl allgemein (Biegung wechselnd, Torsion ruhend)",
+      "name": "Anstrengungsverhältnis α_0 für Baustahl (Biegung wechselnd, Torsion ruhend)",
       "wert": 0.7,
       "einheit": ""
     },
     {
       "name": "Anstrengungsverhältnis α_0 für Einsatzstahl (Biegung wechselnd, Torsion ruhend)",
       "wert": 0.77,
+      "einheit": ""
+    },
+    {
+      "name": "Anstrengungsverhältnis α_0 bei ruhender Biegung und wechselnder Torsion (schweizer-fn.de)",
+      "wert": 1.6,
       "einheit": ""
     },
     {
@@ -128,7 +133,7 @@
     }
   ],
   "begruendung": "Wellen unterliegen im Betrieb nahezu immer einer kombinierten Beanspruchung aus Umlaufbiegung und Torsion (häufig ergänzt durch Axialkräfte). Die einachsige Streckgrenze aus dem Zugversuch lässt sich nicht direkt auf einen mehrachsigen Spannungszustand übertragen; die Gestaltänderungshypothese (GEH) verknüpft Normal- und Schubspannungen über die Gestaltänderungsenergie und bildet das Fließverhalten duktiler metallischer Werkstoffe realistisch ab. Da duktile Stähle lokale Kerbspitzen durch begrenztes örtliches Fließen umlagern können, rechnet DIN 743 den Nachweis gegen bleibende Verformung mit Maximalnennspannungen gegen die durch technologischen Größeneinfluss (K_1), statische Stützwirkung (K_2F) und Mehrachsigkeitsfaktor (γ_F) bestimmte Bauteilfließgrenze.",
-  "ausnahmen": "Für spröde Werkstoffe (z. B. Grauguss) gilt nicht die Gestaltänderungshypothese, sondern die Normalspannungshypothese (NH) gegen Trennbruch. Bei hochfesten Stählen (Zugfestigkeit über 1300 N/mm²) mit geringer Duktilität sowie bei Wellen mit harten Randschichten (z. B. einsatzgehärtet) genügt der reine Nennspannungs-Fließnachweis nach DIN 743 nicht: Es ist zusätzlich ein örtlicher Nachweis gegen Anriss oder Gewaltbruch mit den Kerbformzahlen (α_σzd, α_σb, α_τ) zu führen. Der statische Fließnachweis ersetzt zudem nicht den Nachweis gegen Dauerbruch (Ermüdung) und den Verformungsnachweis (Durchbiegung, Neigung, kritische Drehzahl). Abweichung bei den Sicherheiten: DIN 743 fordert für Stahlwellen rechnerisch mindestens S_min = 1,2 gegen bleibende Verformung; bei unsicheren Lastannahmen oder hohen Schadensfolgen werden in der Praxis höhere Sicherheiten (ca. 1,5 bis 2,1) gewählt.",
+  "ausnahmen": "Für spröde Werkstoffe (z. B. Grauguss) gilt nicht die Gestaltänderungshypothese, sondern die Normalspannungshypothese (NH) gegen Trennbruch. Bei hochfesten Stählen (Zugfestigkeit über 1300 N/mm²) mit geringer Duktilität sowie bei Wellen mit harten Randschichten (z. B. einsatzgehärtet) genügt der reine Nennspannungs-Fließnachweis nach DIN 743 nicht: Es ist zusätzlich ein örtlicher Nachweis gegen Anriss oder Gewaltbruch mit den Kerbformzahlen (α_σzd, α_σb, α_τ) zu führen. Der statische Fließnachweis ersetzt zudem nicht den Nachweis gegen Dauerbruch (Ermüdung) und den Verformungsnachweis (Durchbiegung, Neigung, kritische Drehzahl). Sicherheit: DIN 743 fordert für Stahlwellen rechnerisch mindestens S_min = 1,2 gegen bleibende Verformung.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

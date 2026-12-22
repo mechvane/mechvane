@@ -1,0 +1,165 @@
+{
+  "id": "ad2000_kugelschale_gewoelbter_boden_scheitelbereich_wanddicke",
+  "aussage": "Die erforderliche Wanddicke s einer dünnwandigen Kugelschale sowie eines gewölbten Bodens im kugelförmigen Scheitelbereich (Kalotte) unter reinem innerem Überdruck nach AD 2000 wird analog zur Kesselformel bestimmt, wobei im Nenner der Faktor 40 statt 20 (wie beim zylindrischen Mantel) steht, da eine Kugel denselben Druck mit etwa der halben Wanddicke trägt: s = (Da · p) / (40 · (K / S) · v + p) + c1 + c2 (BOLZ INTEC). Darin sind Da der Außendurchmesser (mm), p der Berechnungsdruck (bar Überdruck), K der Werkstoff-Festigkeitskennwert bei Berechnungstemperatur (N/mm²), S der Sicherheitsbeiwert, v der Schweißnahtfaktor, c1 der Zuschlag für zulässige Wanddickenunterschreitung (mm) und c2 der Abnutzungs- bzw. Korrosionszuschlag (mm) (BOLZ INTEC, schweizer-fn.de). Für den Schweißnahtfaktor gelten nach BOLZ INTEC v = 1,0 (vollständig durchstrahlte Nähte), v = 0,85 (stichprobenartige Prüfung) und v = 0,7 (ohne zerstörungsfreie Prüfung); für den Sicherheitsbeiwert nennt AD 2000-B0 bei Walz- und Schmiedestählen S = 1,5 im Betriebszustand und S' = 1,05 im Prüfzustand (schweizer-fn.de; BOLZ INTEC nennt im Prüfzustand abweichend S = 1,1). Gewölbte Böden nach AD 2000-Merkblatt B3 (wie Klöpperboden nach DIN 28011 mit r1 = Da und r2 = 0,1 · Da oder Korbbogenboden) müssen sowohl im Kalotten- als auch im Krempenbereich nachgewiesen werden; allgemein wird die maßgebende Bodenwanddicke durch die höhere Beanspruchung in der Krempe bestimmt (Wikipedia, Wegener/Architekturverzeichnis). Zudem fordert AD 2000-Merkblatt B3 Ziffer 4.4 für den Nachweis des Kalottenteils gegen plastische Instabilität einen Mindestsicherheitsbeiwert von S = 2,4 im Betriebszustand (Wegener/Architekturverzeichnis).",
+  "werte": [
+    {
+      "name": "Erforderliche Wanddicke Kugelschale / gewölbter Boden im Scheitelbereich s (AD 2000, p in bar)",
+      "wert": "(Da · p) / (40 · (K / S) · v + p) + c1 + c2",
+      "einheit": "mm"
+    },
+    {
+      "name": "Gültigkeitsgrenze Dünnwandigkeit Wanddickenverhältnis s / Da (BOLZ INTEC)",
+      "wert": 5,
+      "einheit": "%"
+    },
+    {
+      "name": "Scheitelbereich-Abgrenzung für Ausschnitte bei Klöpper- und Korbbogenböden (AD 2000-B3)",
+      "wert": "0,6 · Da",
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestsicherheitsbeiwert S im Betriebszustand gegen plastische Instabilität des Kalottenteils (AD 2000-B3 Ziff. 4.4)",
+      "wert": 2.4,
+      "einheit": ""
+    },
+    {
+      "name": "Wölbungsradius Kalotte r1 beim Klöpperboden (DIN 28011)",
+      "wert": "Da",
+      "einheit": "mm"
+    },
+    {
+      "name": "Krempenradius r2 beim Klöpperboden (DIN 28011)",
+      "wert": "0,1 · Da",
+      "einheit": "mm"
+    },
+    {
+      "name": "Schweißnahtfaktor v bei vollständig durchstrahlten Nähten (BOLZ INTEC)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Schweißnahtfaktor v bei stichprobenartiger Prüfung (BOLZ INTEC)",
+      "wert": 0.85,
+      "einheit": ""
+    },
+    {
+      "name": "Schweißnahtfaktor v ohne zerstörungsfreie Prüfung (BOLZ INTEC)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsbeiwert S im Betriebszustand (Regelfall Walz- und Schmiedestähle, AD 2000-B0)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsbeiwert S' im Prüfzustand nach AD 2000-B0 (schweizer-fn.de)",
+      "wert": 1.05,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsbeiwert S im Prüfzustand (BOLZ INTEC, abweichende Angabe)",
+      "wert": 1.1,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Druckbehälterstahl",
+      "Walz- und Schmiedestähle",
+      "Austenitische Stähle"
+    ],
+    "verfahren": [
+      "Druckbehälterbau",
+      "Schweißkonstruktion",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Druckbehälter",
+      "Kugelschale",
+      "Gewölbter Boden",
+      "Klöpperboden",
+      "Korbbogenboden",
+      "Halbkugelboden"
+    ],
+    "groesse": [
+      "s/Da <= 5 %"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://bolz-intec.de/en/kesselformel-rechner/",
+      "stelle": "BOLZ INTEC GmbH – Kesselformel-Rechner: Abschnitte „Die Formel“, „Die Größen im Einzelnen“, „Wo die Kesselformel endet“ und FAQ",
+      "zitat": "Für den zylindrischen Mantel unter Innendruck gilt: s = (Da · p) / (20 · K/S · v + p) + c1 + c2 Für Kugelschalen und gewölbte Böden im Scheitelbereich steht im Nenner der Faktor 40 statt 20 — eine Kugel trägt denselben Druck mit etwa der halben Wanddicke.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://bolz-intec.de/en/kesselformel-rechner/",
+      "stelle": "BOLZ INTEC GmbH – Kesselformel-Rechner: Abschnitt „Die Größen im Einzelnen“",
+      "zitat": "v — Schweißnahtfaktor: 1,0 bei vollständig durchstrahlten Nähten, 0,85 bei stichprobenartiger Prüfung, 0,7 ohne zerstörungsfreie Prüfung. c1 — Zuschlag für die zulässige Wanddickenunterschreitung des Blechs nach Lieferbedingung. c2 — Abnutzungszuschlag für Korrosion und Abrasion. Bei austenitischem Edelstahl in neutralen Medien üblicherweise 0.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://bolz-intec.de/en/kesselformel-rechner/",
+      "stelle": "BOLZ INTEC GmbH – Kesselformel-Rechner: Abschnitt „Wo die Kesselformel endet“ und FAQ Sicherheitsbeiwert",
+      "zitat": "Die Formel gilt für dünnwandige Bauteile unter reinem Innendruck. Nicht abgedeckt sind: Ausschnitte und Stutzen — jeder Durchbruch schwächt die Wand und braucht einen eigenen Verstärkungsnachweis. Außendruck und Vakuum — hier ist nicht die Festigkeit maßgeblich, sondern die Beulstabilität. Ein Behälter, der 6 bar Innendruck hält, kann bei Vakuum kollabieren. Zusatzlasten aus Eigengewicht, Füllung, Rührwerk, Wind und Erdbeben. Dickwandige Bauteile mit s/Da über etwa 5 %.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://bolz-intec.de/en/kesselformel-rechner/",
+      "stelle": "BOLZ INTEC GmbH – Kesselformel-Rechner: FAQ „Welcher Sicherheitsbeiwert S gilt nach AD 2000?“",
+      "zitat": "Nach AD 2000 gilt für den Betriebszustand üblicherweise S = 1,5, für den Prüfzustand S = 1,1. Bei besonderen Werkstoffen oder Betriebsbedingungen können abweichende Beiwerte gefordert sein.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/rohr/festigkeit/festigkeit.php",
+      "stelle": "Schweizer-FN – Spannungsberechnung von Behältern und Rohrleitungen: Abschnitte „Wanddickenberechnung von kugeligen Behältern“ und „Sicherheitswerte von Druckbehältern nach AD 2000 Merkblatt B0“",
+      "zitat": "Wanddickenberechnung von kugeligen Behältern Bei kugeligen Behältern gibt es keine Tangentialspannung, deshalb halbiert sich die Wanddicke.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/rohr/festigkeit/festigkeit.php",
+      "stelle": "Schweizer-FN – Sicherheitswerte von Druckbehältern nach AD 2000 Merkblatt B0",
+      "zitat": "Sicherheitswerte gegen Streck-, Dehngrenze oder Zeitstandsfestigkeit Werkstoff Sicherheit S bei Berechnungstemperatur Sicherheit S' beim Prüfdruck Walz- und Schmiedestähle 1,5 1,05",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "http://architekturverzeichnis.blogspot.com/2011/04/berechnung-gewolbter-boden-klopperboden.html",
+      "stelle": "Architekturverzeichnis (nach E. Wegener, Festigkeitsberechnung Verfahrenstechnischer Apparate) – Berechnung gewölbter Böden / AD 2000-Merkblatt B3",
+      "zitat": "Gewölbte Böden sind im Kalotten- und im Krempenbereich nachzweisen, allgemein wird die Wanddicke durch die Krempenbeanspruchung bestimmt, die Lage von Schweißnähten und Ausschnitten ist zu berücksichtigen.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "http://architekturverzeichnis.blogspot.com/2011/04/berechnung-gewolbter-boden-klopperboden.html",
+      "stelle": "Architekturverzeichnis – Gewölbte Böden mit Ausschnitten und AD 2000-Merkblatt B3 Ziffer 4.4",
+      "zitat": "Liegen Ausschnitte im Bereich 0,6 * Da, muß deren Verstärkung nach AD-Merkblatt B 9 genügen [...] AD 2000-Merkblatt B3 Ziffer 4.4 Der Nachweis des Kalottenteils gegen plastische Instabilität wird mit dem Sicherheitsbeiwert S nach Abschnitt 4.3 geführt; jedoch ist ein Mindestwert von 2.4 einzusetzen.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Gew%C3%B6lbter_Boden",
+      "stelle": "Wikipedia – Gewölbter Boden: Grundlagen und Abschnitt Klöpperboden",
+      "zitat": "Ein Boden setzt sich zusammen aus der mittleren kugelförmigen Kalotte (r1), den außen liegenden Krempen (r2) sowie dem sich daran anschließenden kurzen zylindrischen Teil, der als Bord (h) bezeichnet wird. [...] Beim Klöpperboden nach DIN 28011 ist r1 = Da und r2 = 0,1 * Da",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Bei einer kugelförmigen Schale und im kugelförmigen Scheitelbereich (Kalotte) eines gewölbten Bodens wirkt die Membranspannung gleichmäßig in beiden Hauptrichtungen; eine gegenüber dem Zylinder erhöhte Umfangs- bzw. Tangentialspannung tritt nicht auf, sodass die Kugel Denselben Innendruck bei gleicher zulässiger Spannung K/S mit etwa der halben Wanddicke trägt und im Nenner der Faktor 40 statt 20 steht (BOLZ INTEC, schweizer-fn.de). Im Unterschied zur reinen Kugelschale weist ein gewölbter Boden jedoch zusätzlich einen stärker gekrümmten Krempenbereich auf, der in der Regel die größere Beanspruchung erfährt und daher gesondert nachzuweisen ist (Wegener/Architekturverzeichnis, Wikipedia).",
+  "ausnahmen": "Hinweise, Abgrenzungen und nicht frei belegte Details aus den Quellen: (1) Geltungsbereich: Die vereinfachte Scheitelbereich- bzw. Kesselformel gilt nur für dünnwandige Bauteile (s/Da bis etwa 5 %) unter reinem Innendruck; Ausschnitte und Stutzen (innerhalb 0,6 · Da Verstärkungsnachweis nach AD 2000-B9 erforderlich), Außendruck bzw. Vakuum (Beulstabilität maßgebend) sowie Zusatzlasten sind nicht abgedeckt (BOLZ INTEC, Wegener/Architekturverzeichnis). (2) Krempenbereich und Diagrammbeiwerte: Bei gewölbten Böden bestimmt allgemein die Krempenbeanspruchung mit dem Beiwert β aus Bild 7 bzw. Bild 8 des AD 2000-Merkblatts B3 die erforderliche Bodenwanddicke; die konkreten Diagrammwerte bzw. geschlossenen Formelansätze aus AD 2000-B3 (einschließlich der Kalotten-Einzelformel bei vom Außendurchmesser Da abweichendem Wölbungsradius wie beim Korbbogenboden) liegen im kostenpflichtigen Regelwerk und sind in diesen frei zugänglichen Quellen nicht vollständig wiedergegeben (nicht belegt). (3) Sicherheitsbeiwert: Gegen plastische Instabilität des Kalottenteils verlangt AD 2000-B3 Ziff. 4.4 mindestens S = 2,4 (im Artikel wird auf eine Anregung von S' = 2,0 für den Prüfzustand verwiesen; Wegener/Architekturverzeichnis). Im regulären Druckbehälter-Prüfzustand nennt schweizer-fn.de nach AD 2000-B0 für Walz- und Schmiedestähle S' = 1,05, BOLZ INTEC dagegen pauschal S = 1,1.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_b1_zylinderschale_wanddicke"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_b0_sicherheitsbeiwerte_streckgrenze_zeitstandfestigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_festigkeitskennwert_k_erhoehte_temperatur"
+    }
+  ]
+}

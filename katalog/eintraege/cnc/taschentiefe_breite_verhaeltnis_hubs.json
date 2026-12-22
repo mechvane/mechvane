@@ -1,22 +1,28 @@
 {
   "id": "taschentiefe_breite_verhaeltnis_hubs",
-  "aussage": "Die empfohlene Tiefe einer Frästasche beträgt maximal das 4-fache der Taschenbreite (Kavitätstiefe sollte 3 bis 5 mal die Breite nicht überschreiten).",
+  "aussage": "Die empfohlene Tiefe einer Frästasche beträgt das 4-fache der Taschenbreite (Hubs: Begrenzung der Kavitätstiefe auf das Vierfache der Breite).",
   "werte": [
     {
       "name": "Empfohlene maximale Kavitätstiefe zu Breite",
       "wert": 4.0,
       "einheit": "x Breite"
-    },
-    {
-      "name": "Typischer Bereich Tiefe zu Breite",
-      "bereich": [3.0, 5.0],
-      "einheit": "x Breite"
     }
   ],
   "geltungsbereich": {
-    "werkstoff": ["Metalle", "Aluminium", "Stahl", "Kunststoffe"],
-    "verfahren": ["CNC-Fräsen"],
-    "feature": ["Tasche", "Kavität", "Vertiefung"],
+    "werkstoff": [
+      "Metalle",
+      "Aluminium",
+      "Stahl",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "CNC-Fräsen"
+    ],
+    "feature": [
+      "Tasche",
+      "Kavität",
+      "Vertiefung"
+    ],
     "groesse": [],
     "festigkeitsklasse": []
   },
@@ -30,7 +36,7 @@
     }
   ],
   "begruendung": "Bei tieferen Taschen treten Werkzeugabdrängung (Deflection), schlechte Spanabfuhr und starke Vibrationen auf, die zu unzureichender Maßhaltigkeit führen.",
-  "ausnahmen": "Stufenkonstruktionen oder Sonderfräser mit Freischliff.",
+  "ausnahmen": "Für größere Tiefen variable (gestufte) Taschentiefe vorsehen; mit Spezialwerkzeug sind Tiefen bis zum 30-fachen des Werkzeugdurchmessers möglich (Hubs, höchstens 35 cm).",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

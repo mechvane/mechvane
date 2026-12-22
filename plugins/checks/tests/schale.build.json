@@ -1,0 +1,59 @@
+{
+ "comment": "A shell of 0.5 mm and a rib of 0.6 mm, walls without any hole (#397)",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 20,
+    "name": "Box"
+   }
+  },
+  {
+   "command": "solid.shell",
+   "params": {
+    "thickness": 0.5,
+    "faces": [
+     [
+      30,
+      20,
+      20
+     ]
+    ],
+    "name": "Shell"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 50,
+    "width": 40,
+    "height": 3,
+    "corner": [
+     100,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Base",
+    "body_name": "Ribbed"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 0.6,
+    "width": 40,
+    "height": 15,
+    "corner": [
+     120,
+     0,
+     3
+    ],
+    "operation": "join",
+    "name": "Rib"
+   }
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 {
   "id": "senkung_freiraum_nachbarwand",
-  "aussage": "Eine Senkung benötigt freien Werkzeugzugang über ihren gesamten Außendurchmesser (Major Diameter). Steht eine Nachbarwand oder ein Steg zu nah an der Bohrungsachse, schneidet das Senkwerkzeug in die Wand ein oder kollidiert mit ihr; der Freiraum ist vom größten Senkdurchmesser aus zu bemessen (TZR empfiehlt zur Kante mindestens 1,5 × Senkdurchmesser).",
+  "aussage": "Der Freiraum einer Senkung ist vom größten Durchmesser (Major Diameter) aus zu bemessen, nicht von der Bohrungsmitte (Protolabs: bei der Kantenabstandsprüfung den größten Durchmesser inkl. Senkungen nehmen). Als Faustregel nennt TZR (Blech) für den Abstand von der Teilekante zur Senkungsmitte mindestens 1,5 × Senkdurchmesser; zu nah an der Biegelinie trifft der Senker den senkrechten Flansch. Eine Zahl für den Freiraum zu einer Nachbarwand nennt keine Quelle.",
   "werte": [
     {
-      "name": "Mindestabstand Senkungsmitte zu Kante (TZR)",
+      "name": "Mindestabstand Teilekante zu Senkungsmitte, Blech (TZR)",
       "wert": 1.5,
       "einheit": "x Senkdurchmesser"
     }
@@ -45,8 +45,8 @@
       "abgerufen": "2026-11-18"
     }
   ],
-  "begruendung": "Kegelsenker besitzen an ihrer Oberkante einen deutlich größeren Durchmesser als das Kern- oder Durchgangsloch. Reicht eine Nachbarwand in den Bereich des Senkkegels hinein, wird sie beim Senken angekerbt, der Schraubenkopf liegt nicht bündig auf oder das Senkwerkzeug kollidiert mit dem Bauteil.",
-  "ausnahmen": "Bohrung von der Wand wegrücken, Schraubendurchmesser verkleinern oder auf eine zylindrische Flachsenkung mit kleinerem Kopfdurchmesser ausweichen.",
+  "begruendung": "TZR: Ein zu geringer Kantenabstand lässt dem umgebenden Material zu wenig Raum, die radiale Aufweitung beim Senken aufzunehmen; nahe der Biegelinie kollidiert der Senker mit dem Flansch.",
+  "ausnahmen": "",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": [

@@ -25,7 +25,8 @@ from mechvane.solidcraft import Session  # noqa: E402
 
 PARTS = ("flansch", "gehaeuse", "rippenplatte", "fehlerplatte")
 # counter-tests without a baseline, only compared with design_rules.check (plugins/checks/tests/)
-EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2", "gewinde")
+EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2", "gewinde", "blech", "dom",
+         "ecken", "zapfen", "schale", "gabel", "kerbe", "rundungen", "unauffaellig")
 PROFILES = ("fdm_0.4", "cnc_alu")
 # extra runs with an explicit build_direction: (part, profile, build_direction)
 DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), ("flaechenregeln", "cnc_alu", "+X"))
@@ -33,11 +34,20 @@ DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), 
 RULES = ("min_wall_thickness", "hole_edge_distance", "horizontal_hole", "hole_depth_ratio", "countersink_clearance", "printability",
          "pocket_corner_radius", "undercut", "thread_depth", "heat_set_insert")
 # findings a counter-test must give, so that an empty list on both sides cannot pass: (part, profile, rule) -> count
-MUST = {("lochregeln", "fdm_0.4", "horizontal_hole"): 1, ("lochregeln", "cnc_alu", "hole_depth_ratio"): 1,
+MUST = {# rundungen (#397): the lying cylinder and the bottom rounding (warnings) and the flat ceilings of two forks; four 1 mm pocket corners
+        # drawn in the sketch; the three M6 holes of the forks hold in one lug at a time
+        ("rundungen", "fdm_0.4", "printability"): 4, ("rundungen", "cnc_alu", "pocket_corner_radius"): 4, ("rundungen", "fdm_0.4", "thread_depth"): 3,
+        ("lochregeln", "fdm_0.4", "horizontal_hole"): 1, ("lochregeln", "cnc_alu", "hole_depth_ratio"): 1,
         ("lochregeln", "fdm_0.4", "hole_depth_ratio"): 0, ("lochregeln", "cnc_alu", "horizontal_hole"): 0,
         # wandstaerke: five walls to the edge (two holes, the counterbored hole with bore and recess, the dome bore), the wall
-        # between the two close holes and the shim's thickness (cnc_alu has one finding less, the counts come from Python)
-        ("wandstaerke", "fdm_0.4", "min_wall_thickness"): 7, ("wandstaerke", "cnc_alu", "min_wall_thickness"): 6,
+        # between the two close holes, the shim's thickness and two thin floors between flat faces (cnc_alu has two findings less)
+        ("wandstaerke", "fdm_0.4", "min_wall_thickness"): 9, ("wandstaerke", "cnc_alu", "min_wall_thickness"): 7,
+        # schale (#397): four walls and the floor of the shell, the rib
+        ("schale", "fdm_0.4", "min_wall_thickness"): 6, ("schale", "cnc_alu", "min_wall_thickness"): 6,
+        # zapfen: the ring cut is one hole, not two; the three tubes (plain, flanged, tilted) have a wall and no edge distance
+        ("zapfen", "fdm_0.4", "min_wall_thickness"): 5, ("zapfen", "cnc_alu", "hole_edge_distance"): 2,
+        # gabel: the forked eye fails to the side of the arm, the hole behind the grooved corner to the groove
+        ("gabel", "fdm_0.4", "hole_edge_distance"): 2, ("gabel", "cnc_alu", "hole_edge_distance"): 2,
         # printability: the flange underside, the countersink's downward face and the 1.5 mm hole; pocket_corner_radius: four
         # sharp pocket corners and four 0.8 mm corner blends; undercut: the flange underside and the countersink's face
         ("flaechenregeln", "fdm_0.4", "printability"): 3, ("flaechenregeln", "cnc_alu", "pocket_corner_radius"): 8,
@@ -54,6 +64,10 @@ MUST = {("lochregeln", "fdm_0.4", "horizontal_hole"): 1, ("lochregeln", "cnc_alu
         # hole too small, two blind holes too shallow; cnc_alu has no insert check
         ("gewinde", "fdm_0.4", "thread_depth"): 7, ("gewinde", "cnc_alu", "thread_depth"): 7,
         ("gewinde", "fdm_0.4", "heat_set_insert"): 3, ("gewinde", "cnc_alu", "heat_set_insert"): 0,
+        # blech: the bend gives nothing, the two profile holes go through (no blind-hole warning, no M5 tap drill)
+        ("blech", "fdm_0.4", "thread_depth"): 0, ("blech", "cnc_alu", "thread_depth"): 0,
+        # dom: the hole of a boss set on a plate is blind though its floor is the plate's: too short for M5 and for the insert
+        ("dom", "fdm_0.4", "thread_depth"): 1, ("dom", "fdm_0.4", "heat_set_insert"): 1, ("dom", "cnc_alu", "heat_set_insert"): 0,
         # build_direction +X: on lochregeln the vertical Ø8 hole becomes horizontal and the side hole's base overhangs; on flaechenregeln pocket corners and undercuts change
         ("lochregeln", "fdm_0.4", "horizontal_hole", "+X"): 1, ("lochregeln", "fdm_0.4", "printability", "+X"): 1,
         ("lochregeln", "fdm_0.4", "hole_depth_ratio", "+X"): 0, ("lochregeln", "cnc_alu", "horizontal_hole", "+X"): 0,
@@ -122,12 +136,12 @@ def same_as_check(ref, got):
         # the same keys, and a face stays a face and an edge an edge (pocket_corner_radius reports edges)
         if set(a) != set(b) or set(a["location"]) != set(b["location"]) or where(a) != where(b):
             return False
-        if not close(a["location"]["point"], b["location"]["point"]):
+        if not close(a["location"].get("point", 0), b["location"].get("point", 0)):
             return False
         if any(a[k] != b[k] for k in ("rule", "status", "message", "source")):
             return False
         # undercut, overhang and countersink findings carry no value or threshold
-        if any(abs(a[k] - b[k]) > TOL for k in ("value", "threshold") if k in a):
+        if any((a[k] is None) != (b[k] is None) or a[k] is not None and abs(a[k] - b[k]) > TOL for k in ("value", "threshold") if k in a):
             return False
     return True
 
@@ -236,13 +250,9 @@ def material_runs(s, folder, profile, label):
         got = compare(f"argument {m}", m, m, " in " + m.lower().replace(" ", "_"))
     if got["thread_depth"] == base["thread_depth"]:
         msgs.append(f"{label}: the material changed nothing")
-    bad = None
-    try:
-        run_plugin(s, str(folder), profile, "thread-depth", material="pla")
-    except Exception as e:  # noqa: BLE001
-        bad = str(e)
-    if not bad or "heat-set" not in bad:
-        msgs.append(f"{label}: an unsupported material is not refused with the hint ({bad})")
+    # a material without a value leaves the threads unchecked and says so (#391)
+    compare("argument pla", "pla", "pla", "not checked: no engagement value for material 'pla'; use a heat-set insert")
+    compare("argument Copper", "Copper", "Copper", "not checked: no engagement value for material 'Copper'")
     # saved in the part file: the same key as `design_rules.save_rules` (dev.mechvane, rules.material)
     s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {"rules": {"material": "alu"}}})
     compare("saved alu", None, "alu", " in alu")
@@ -252,6 +262,9 @@ def material_runs(s, folder, profile, label):
     s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {}})
     compare("saved under the legacy key", None, "brass", " in brass")
     s.cmd("document.metadata.set", {"key": "io.github.nilsgollub.inventa", "value": {}})
+    s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {"rules": {"material": "Copper"}}})
+    compare("saved Copper", None, "Copper", "not checked: no engagement value")
+    s.cmd("document.metadata.set", {"key": "dev.mechvane", "value": {}})
     # assigned to the bodies: Python reads it from the session, the plugin from inspect.measure
     names = [b["name"] for b in s.cmd("inspect.measure", {}).get("bodies", [])]
     s.cmd("material.assign", {"bodies": names, "material": "Steel"})

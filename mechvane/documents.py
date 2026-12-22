@@ -113,9 +113,16 @@ class Document:
         cur = self.disk_mtime()
         if self.mtime is not None and cur is not None and cur != self.mtime:
             raise ValueError(f"{self.path.name} changed on disk since {self.name!r} was loaded here (saved in the "
-                             "SolidCraft app?): close_document it and open it again, so that change is not lost")
+                             "SolidCraft app?): close_document it and open it again, so that change is not lost, or keep the "
+                             "changes made here in a new file with save_document(document, path=...)")
         check_windows_writable(self.path)
-        self.session.tool("save", {"path": str(self.path)})
+        # `file_put_back`: a rollback restored this file under the session, which SolidCraft takes for a change by another
+        # program; anyone else's change is still caught by the check above (#399)
+        params = {"path": str(self.path)}
+        if getattr(self, "file_put_back", False):
+            params["overwrite"] = True
+        self.session.tool("save", params)
+        self.file_put_back = False
         self.mtime = self.disk_mtime()
         reload_windows(self.path)  # checks for unsaved work in the window once more, right before the reload
 
@@ -277,6 +284,36 @@ class Workspace:
             s.close()
             raise
 
+    def save_as(self, name, path):
+        """Save the open document to a new file and go on there; its old file is not touched. Works without the reload check
+        of `get`: it is the way out when that file changed on disk under unsaved changes (#395)."""
+        doc = self.docs.get(name) or self.get(name)
+        if getattr(doc, "window", False):
+            doc.save()  # refuses: the user saves in the app
+        if not str(path).strip():
+            raise ValueError("give a non-empty file path")
+        p = self._path(None, path)
+        if not p.suffix:
+            p = p.with_name(p.name + ".solidcraft")
+        if p.suffix.lower() not in (".solidcraft", ".sc"):
+            raise ValueError(f"a design file ends with .solidcraft or .sc, got {str(path)!r}")
+        if p.exists():
+            raise FileExistsError(f"document file {str(p)!r} already exists on disk; give a new file name")
+        old, old_mtime = doc.path, doc.mtime
+        meta = doc.metadata()  # part files as absolute paths, before the folder they are relative to changes
+        p.parent.mkdir(parents=True, exist_ok=True)
+        doc.path, doc.mtime = p, None
+        try:
+            if meta:
+                doc.set_metadata(meta)
+            doc.save()
+        except Exception:
+            doc.path, doc.mtime = old, old_mtime
+            if meta:
+                doc.set_metadata(meta)
+            raise
+        return doc
+
     def open(self, path, name=None):
         p = self._path(name, path)
         for doc in self.docs.values():
@@ -355,7 +392,8 @@ class Workspace:
             return doc
         if doc.dirty():
             raise ValueError(f"{doc.name!r} changed on disk and has unsaved changes here: "
-                             f"save it to keep these changes, or close it with discard=True to load the file")
+                             f"save_document({doc.name!r}, path='<new file>') keeps them in a new file, "
+                             f"close_document({doc.name!r}, discard=True) and open_document load the changed file")
         doc.session.tool("open", {"path": str(doc.path)})
         doc.mtime = cur
         return doc

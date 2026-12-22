@@ -6,7 +6,7 @@
     (downloaded once into build/canary/<version>/, SHA256 checked by tools/sc_canary.py): new, removed and changed
     commands, and commands that went from "planned" to available. For listed commands: whether mechvane/ or plugins/ mentions them.
     For changed commands used in mechvane/ or plugins/: parameter-level diff (added, removed, required, type, default) via
-    `describe_command` schemas (falling back to the `params` summary string when no schema is present).
+    `engine.describe` schemas (falling back to the `params` summary string when no schema is present).
 (3) Watched upstream issues (tools/upstream_watched.json): reports the ones that are closed, with the place in the
     repository to update.
 (4) Optional canary run (`--canary`): runs `tests/reference/check.py` and `tests/reference/check_design_rules.py`
@@ -273,7 +273,7 @@ def _schema_default_str(pdef: dict, defs: dict) -> str | None:
 
 
 def param_specs_from_schema(schema: dict) -> dict[str, dict]:
-    """Extract {param_name: {required, type, default}} from a `describe_command` JSON Schema."""
+    """Extract {param_name: {required, type, default}} from an `engine.describe` JSON Schema."""
     if not isinstance(schema, dict):
         return {}
     defs = schema.get("$defs") or schema.get("definitions") or {}
@@ -900,13 +900,15 @@ def commands_of(cli: str) -> dict[str, dict]:
     from mechvane.solidcraft import Session
     s = Session(executable=cli, timeout=120.0)
     try:
-        return snapshot_from_list(s.tool("list_commands", {}))
+        # without a filter SolidCraft 0.68 lists only the ids unless `compact` is off; 0.67 takes the argument too (#385)
+        return snapshot_from_list(s.tool("list_commands", {"compact": False}))
     finally:
         s.close()
 
 
 def describe_param_specs(cli: str, ids: list[str]) -> dict[str, tuple[dict[str, dict] | None, str]]:
-    """Query `describe_command` for the given command ids in one CLI session."""
+    """The JSON Schema of the given command ids from one CLI session. `engine.describe`, not the MCP tool `describe_command`:
+    since SolidCraft 0.68 that one answers with a short type text unless asked for `schemas` (#385)."""
     if not ids:
         return {}
     from mechvane.solidcraft import Session
@@ -915,7 +917,7 @@ def describe_param_specs(cli: str, ids: list[str]) -> dict[str, tuple[dict[str, 
     try:
         for cid in ids:
             try:
-                d = s.tool("describe_command", {"id": cid})
+                d = s.cmd("engine.describe", {"command": cid})
             except Exception:
                 continue
             inp = d.get("input") if isinstance(d, dict) else None
@@ -930,7 +932,7 @@ def describe_param_specs(cli: str, ids: list[str]) -> dict[str, tuple[dict[str, 
 
 def ensure_param_specs(version: str, snap: dict[str, dict], cli: str | None, wanted_ids: list[str],
                        save: bool = True) -> dict[str, dict]:
-    """Populate `param_specs` on `snap` for any `wanted_ids` that lack them, using `describe_command`."""
+    """Populate `param_specs` on `snap` for any `wanted_ids` that lack them, using `engine.describe`."""
     missing = [cid for cid in sorted(set(wanted_ids)) if cid in snap and "param_specs" not in snap[cid]]
     if not missing or cli is None:
         return snap
@@ -974,7 +976,10 @@ def find_canary_cli(version: str) -> str | None:
 def load_snapshot(version: str, cli: str | None, save: bool = True) -> dict[str, dict] | None:
     path = STATE_DIR / f"commands-{version}.json"
     if path.is_file():
-        return json.loads(path.read_text(encoding="utf-8"))
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        # a list of bare ids (SolidCraft 0.68 before #385) would make every command look changed: read it again
+        if any(c.get("label") for c in saved.values()):
+            return saved
     if cli is None:
         return None
     snap = commands_of(cli)

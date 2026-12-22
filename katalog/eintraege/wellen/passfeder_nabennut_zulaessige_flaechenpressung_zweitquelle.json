@@ -1,0 +1,188 @@
+{
+  "id": "passfeder_nabennut_zulaessige_flaechenpressung_zweitquelle",
+  "aussage": "Die zulässige Flächenpressung p_zul [N/mm² bzw. MPa] für Passfederverbindungen richtet sich nach dem schwächeren Kontaktpartner (häufig der Nabe), dem Nabenwerkstoff und der Beanspruchungsart (ruhend gegenüber schwingend/wechselnd bzw. stoßartig). In der tabellarischen Grundpressungs-Auslegung (Schweizer-FN) werden für Nabenwerkstoffe Grundpressungswerte p_0 angesetzt: Stahl 150 N/mm², Temperguss 110 N/mm², ausgehärtete AlCuMg-Legierung 100 N/mm², Grauguss 90 N/mm², ausgehärtete AlMg-/AlMn-Legierung 90 N/mm², AlSi-/AlSiMg-Gusslegierung 70 N/mm² sowie Bronze/Messing 50 N/mm². Zur Berücksichtigung von Belastungsart und Stößen wird p_0 abgemindert: einseitig ruhend p_zul = 0,8 · p_0 (entspricht 120 N/mm² für Stahl, 88 für Temperguss, 80 für AlCuMg, 72 für Grauguss und AlMg/AlMn, 56 für AlSi-Guss, 40 für Bronze/Messing), einseitig mit leichten Stößen 0,7 · p_0, einseitig mit starken Stößen 0,6 · p_0, wechselnd (schwingend mit Lastrichtungswechsel) mit leichten Stößen 0,45 · p_0 (z. B. 67,5 N/mm² für Stahl, 40,5 N/mm² für Grauguss) und wechselnd mit starken Stößen 0,25 · p_0 (beide Wechselfälle für Passfedern nicht zu empfehlen). Alternativ erfolgt die Auslegung festigkeitsbasiert über die Werkstoffstreckgrenze R_e bzw. R_p0,2 oder Zugfestigkeit R_m: p_zul = R_p0,2 / S_F mit S_F = 1,1 bis 1,5 (Schweizer-FN; baouch.fr allgemein R_e / S) bzw. für Grauguss p_zul = R_m / S_B mit S_B = 1,5 bis 2,0; vericon.online nennt als Richtwert für Baustahl-Naben 90 bis 120 N/mm² (Stahl/Stahl 120 N/mm²) und deutlich niedrigere Werte für Grauguss oder Aluminium. Nach DIN 6892 (eAssistant Kap. 16) gilt p_zul = f_S · f_H · R_e (duktil, mit Naben-Stützfaktor f_S = 1,5 und f_H = 1,0 bzw. 1,15 bei Einsatzhärtung) bzw. p_zul = f_S · R_m (spröde, f_S = 2,0 für Grauguss mit Lamellengraphit), wobei Lastrichtungswechsel über f_W <= 1 (abhängig von N_W) und einzelne Lastspitzen über f_L = 1,3 bis 1,5 erfasst werden.",
+  "werte": [
+    {
+      "name": "Grundpressungswert p_0 Nabennut Stahl (Schweizer-FN)",
+      "wert": 150,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut Temperguss (Schweizer-FN)",
+      "wert": 110,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut AlCuMg-Legierung ausgehärtet (Schweizer-FN)",
+      "wert": 100,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut Grauguss (Schweizer-FN)",
+      "wert": 90,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut AlMg-/AlMn-Legierung ausgehärtet (Schweizer-FN)",
+      "wert": 90,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut AlSi-/AlSiMg-Gusslegierung (Schweizer-FN)",
+      "wert": 70,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Grundpressungswert p_0 Nabennut Bronze/Messing (Schweizer-FN)",
+      "wert": 50,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Abminderungsformel p_zul aus Grundpressungswert p_0 nach Belastungsart (Schweizer-FN)",
+      "wert": "p_zul = 0,8·p_0 (einseitig ruhend); 0,7·p_0 (einseitig leichte Stöße); 0,6·p_0 (einseitig starke Stöße); 0,45·p_0 (wechselnd leichte Stöße); 0,25·p_0 (wechselnd starke Stöße)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Richtwert zulässige Flächenpressung Baustahl-Nabe (vericon.online)",
+      "bereich": [90, 120],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Richtwert zulässige Flächenpressung Stahl/Stahl (vericon.online)",
+      "wert": 120,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Sicherheitsfaktor S_F Fließgrenze Stahl/Grauguss bei p_zul = R_p0,2 / S_F (Schweizer-FN)",
+      "bereich": [1.1, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsfaktor S_B Bruchgrenze Grauguss bei p_zul = R_m / S_B (Schweizer-FN)",
+      "bereich": [1.5, 2.0],
+      "einheit": ""
+    },
+    {
+      "name": "Naben-Stützfaktor f_S für duktile Nabenwerkstoffe nach DIN 6892 (eAssistant)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Naben-Stützfaktor f_S für Grauguss mit Lamellengraphit nach DIN 6892 (eAssistant)",
+      "wert": 2.0,
+      "einheit": ""
+    },
+    {
+      "name": "Lastspitzenfaktor f_L gegenüber dauernd ertragbarer Flächenpressung (DIN 6892 / eAssistant)",
+      "bereich": [1.3, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Festigkeitsbasierte Berechnungsformel p_zul nach DIN 6892 (eAssistant) bzw. klassisch (baouch.fr / Schweizer-FN)",
+      "wert": "p_zul = f_S · f_H · R_e (duktil) bzw. f_S · R_m (spröde) nach DIN 6892; klassisch R_p0,2 / S_F bzw. R_m / S_B",
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Vergütungsstahl",
+      "Stahlguss",
+      "Grauguss",
+      "Temperguss",
+      "Aluminium",
+      "AlCuMg",
+      "AlMg",
+      "AlSi",
+      "Bronze",
+      "Messing"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Passfeder",
+      "Nabennut",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Schweizer-FN – Passfeder, Abschnitt Zulässige Pressung nach [2] (Grundpressungswert p0 bei Naben)",
+      "zitat": "Grundpressungswert p 0 bei Naben Stahl = 150 N/mm² Grauguss = 90 N/mm² Temperguss = 110 N/mm² Bronze, Messing = 50 N/mm² AlCuMg-Leg., ausgehärtet = 100 N/mm² AlMg-, AlMn-Leg. ausgehärtet = 90 N/mm² AlSi-Gussleg., AlSiMg-Gussleg. = 70 N/mm²",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Schweizer-FN – Passfeder, Abschnitt Zulässige Pressung p_zul bei verschiedenen Beanspruchungen",
+      "zitat": "Zulässige Pressung p zul bei verschiedenen Beanspruchungen einseitig ruhend = 0,8 * p 0 einseitig, leichte Stöße = 0,7 * p 0 einseitig, starke Stöße = 0,6 * p 0 wechselnd, leichte Stöße = 0,45 * p 0 (* wechselnd, starke Stöße = 0,25 * p 0 (* (* für Passfeder nicht zu empfehlen",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 16.1 Allgemeines (Passfeder nach DIN 6892)",
+      "zitat": "Der hauptsächliche Einsatzzweck für Passfederverbindungen ist das Übertragen von statischen/quasistatischen Drehmomenten. Die Passfederverbindung wird mit Einschränkungen auch bei schwellenden und wechselnden Drehmomenten eingesetzt.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 16.1 Allgemeines – Schwingungsverschleiß",
+      "zitat": "Der in zahlreichen Dauerversuchen mit Passfederverbindungen nachgewiesene Schwingungsverschleiß infolge Umlaufbiegung und/oder schwingender Torsion ist meist der entscheidende Schädigungsmechanismus, der zum Versagen der Welle-Nabe-Verbindung führt.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 16.11 und 16.12 (Lastspitzenhäufigkeitsfaktor und Stützfaktor)",
+      "zitat": "Für einzelne Lastspitzen ist je nach Duktilität des Werkstoffes das 1,3- bis 1,5-fache der dauernd ertragbaren Flächenpressung zulässig.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 16.12 Stützfaktor und Härteeinflussfaktor",
+      "zitat": "Über den Stützfaktor \\(f_{S}\\) kann eine Stützwirkung berücksichtigt werden, die bei druckbeanspruchten Bauteilen auftritt. Aufgrund des höher beanspruchten Werkstoffvolumens ist die Stützwirkung bei der Nabe höher als bei Wellen und Passfedern.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://vericon.online/passfeder-rechner",
+      "stelle": "VERICON Tool-Box – Passfeder-Rechner, Rechenbeispiel und Häufige Fragen",
+      "zitat": "Für eine Nabe aus Baustahl mit einer zulässigen Pressung um 90 bis 120 N/mm² ist das ausreichend. Bei einer Nabe aus Grauguss oder Aluminium läge der zulässige Wert deutlich niedriger und die Feder müsste länger werden.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://vericon.online/passfeder-rechner",
+      "stelle": "VERICON Tool-Box – Passfeder-Rechner, Passung für die Nut",
+      "zitat": "Bei wechselnder Lastrichtung oder Stoßbetrieb wird enger gewählt, weil jedes Spiel in der Verbindung zu Schlagbeanspruchung führt und die Nutflanken schnell ausschlägt.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/calcul-clavette-cisaillement-matage/",
+      "stelle": "Baouch Engineering Blog – Shaft key calculation, FAQ What crushing stress is allowable?",
+      "zitat": "The classical method compares the pressure with the yield strength of the weaker part, divided by a safety factor chosen from how well the loads are known and how serious a failure would be. Published allowable values vary between references, materials (cast iron allows less than steel) and load types: use those of your own design standard.",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Wegen des größeren umgebenden Werkstoffvolumens stützt die Nabe Druckbeanspruchungen ab (Stützfaktor f_S = 1,5 bzw. 2,0; eAssistant Kap. 16.12). Bei schwingender Torsion, Umlaufbiegung oder wechselnder Lastrichtung führt jedoch Flankenspiel zu Schlagbeanspruchung und Schwingungsverschleiß (Ausschlagen der Nutflanken), weshalb Passfederverbindungen primär für statische/quasistatische Drehmomente ausgelegt werden und die zulässige Flächenpressung bei Wechsel- und Stoßlast stark herabgesetzt wird (eAssistant Kap. 16.1, vericon.online, Schweizer-FN).",
+  "ausnahmen": "(1) Abweichende Berechnungsmodelle in der Literatur: Während tabellarische Faustwerte feste Grundpressungen p_0 mit pauschalen Lastfaktoren (0,8 bis 0,25) abmindern (Schweizer-FN) und vereinfachte Nachweise p_zul = R_e / S ohne Stützfaktor ansetzen (baouch.fr, Schweizer-FN nach [1]), rechnet DIN 6892 (eAssistant Kap. 16) über den Stützfaktor f_S > 1, den Härteeinflussfaktor f_H, den Anwendungsfaktor K_A, den Lastrichtungswechselfaktor f_W und den Lastspitzenfaktor f_L. (2) Ungeeignetheit bei Wechsel- und Stoßbetrieb: Wechselnde Beanspruchungen mit Stößen sind für Passfedern laut Schweizer-FN nicht zu empfehlen; bei solchen Lastkollektiven empfiehlt vericon.online einen engeren Nutensitz oder einen Pressverband, wobei nach eAssistant Kap. 16.9/16.10 für spröde Werkstoffe wie Grauguss keine Übermaßpassung zulässig ist.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfeder_nabennut_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_belastungsarten_festigkeitsnachweis"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_toleranzfelder_din6885"
+    }
+  ]
+}

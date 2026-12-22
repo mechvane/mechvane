@@ -204,6 +204,13 @@ def same_mat(a, b, tol=1e-6):
     return all(abs(a[c][r] - b[c][r]) < tol for c in range(4) for r in range(4))
 
 
+def known_fields(value: dict, fields, what: str) -> None:
+    """Refuse a dict with a field nobody reads: a misspelt one would be ignored without a word (#390, #396)."""
+    unknown = [k for k in value if k not in fields]
+    if unknown:
+        raise ValueError(f"unknown field {', '.join(map(repr, unknown))} in {what}; valid: {', '.join(fields)}")
+
+
 def move_params(m):
     """occurrence.move parameters that set an occurrence's local transform to `m`."""
     t = m[3][:3]
@@ -305,6 +312,73 @@ def cylinder_group_closed_side(grp: list[dict]) -> list[float] | None:
     v = sub(cen, c["origin"])
     radial = sub(v, scale(axis, dot(v, axis)))
     return unit(radial)
+
+
+def cylinder_group_arcs(grp: list[dict]) -> list[tuple[list[float], float]] | None:
+    """Per face of an open round: its middle direction (from the axis) and half its opening angle in radians; None when the faces
+    close the circle. Face by face, as a round can be left in separate pieces: their common centroid says nothing (#397).
+    The centroid of an arc of half angle a lies r * sin(a) / a off the axis."""
+    arcs = []
+    for f in grp:
+        side = cylinder_group_closed_side([f])
+        if side is None:
+            return None
+        c = f["cylinder"]
+        ratio = dist_to_line(f["centroid"], c["origin"], unit(c["axis"])) / c["radius"]
+        lo, hi = 1e-6, math.pi
+        for _ in range(50):
+            mid = (lo + hi) / 2.0
+            if math.sin(mid) / mid > ratio:
+                lo = mid
+            else:
+                hi = mid
+        arcs.append((side, (lo + hi) / 2.0))
+    # closed only where the arcs together go round: pieces above each other (a fork, a groove) cover the same angles
+    axis, u = unit(grp[0]["cylinder"]["axis"]), arcs[0][0]
+    w = cross(axis, u)
+    spans = []
+    for side, half in arcs:
+        mid = math.atan2(dot(side, w), dot(side, u))
+        spans += [(mid + 2 * math.pi * k - half, mid + 2 * math.pi * k + half) for k in (-1, 0, 1, 2)]
+    reach = 0.0
+    for start, end in sorted(spans):
+        if start <= reach + 2e-2:
+            reach = max(reach, end)
+    return None if reach >= 2 * math.pi - 2e-2 else arcs
+
+
+def arcs_face(arcs: list[tuple[list[float], float]] | None, point: list[float], origin: list[float], axis: list[float]) -> bool:
+    """Whether the point of the circle nearest to `point` lies on one of the arcs. Where it does not (a hole behind a rounded
+    outer corner), the arc's ends are nearest, and those belong to the neighbouring faces, measured on their own (#397)."""
+    if arcs is None:
+        return True
+    rel = sub(point, origin)
+    radial = sub(rel, scale(axis, dot(rel, axis)))
+    if norm(radial) < 1e-9:
+        return True
+    u = unit(radial)
+    return any(math.acos(max(-1.0, min(1.0, dot(u, side)))) <= half + 1e-2 for side, half in arcs)
+
+
+def is_bend_face(name: str) -> bool:
+    """A cylinder of a sheet metal bend (`F3:bend.inner:...`, `F3:bend.outer:...`): neither hole nor slot end (#391)."""
+    return ":bend." in name
+
+
+def has_floor(faces: list[dict], feat_id: int | None, center: list[float], axis: list[float], radius: float,
+              length: float) -> bool:
+    """Whether a face lies inside the hole, its floor. A hole drawn in the profile of a plate shares the feature with the
+    plate's top and bottom, which lie around it: those are no floor, the hole goes through (#391). The floor may belong
+    to another feature (a screw boss set on a plate), then it must lie at the hole's end; the hole's own feature may
+    leave it further away (a drill cone, a bore shortened by a cross hole)."""
+    for f in faces:
+        pt = f.get("point")  # on the face; the centroid of a plate around a central hole lies in the hole
+        if f.get("cylinder") or not pt or dist_to_line(pt, center, axis) >= radius - 1e-3:
+            continue
+        own = feat_id is not None and f["name"].startswith(f"F{feat_id}:")
+        if own or abs(dot(sub(pt, center), axis)) <= length / 2.0 + 0.05:
+            return True
+    return False
 
 
 def cylinder_group_is_open(grp: list[dict], tol: float = 0.3) -> bool:
@@ -531,10 +605,10 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
                 break
         feat_info = timeline_map.get(feat_id, {})
 
-        # Ignore edge fillets, chamfers, blend faces, and pattern/mirror copies of blends
+        # Ignore edge fillets, chamfers, blend faces, sheet metal bends, and pattern/mirror copies of blends
         # whose ':blend(...)' name was dropped by SolidCraft (#229)
         if (feat_info.get("type") in ("FilletFeature", "ChamferFeature")
-                or any(blend_parts(f["name"]) is not None for f in grp)
+                or any(blend_parts(f["name"]) is not None or is_bend_face(f["name"]) for f in grp)
                 or _is_copied_blend_group(grp, feat_id, groups, timeline_map, session=session)):
             is_hole[idx] = False
             continue
@@ -548,9 +622,6 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
         # feature that breaks out over an edge stays a hole above, the edge-distance rule should catch it
         if not keep_open and cylinder_group_is_open(grp):
             is_hole[idx] = False
-            continue
-        if op == "cut":
-            is_hole[idx] = True
             continue
         if any(":bore:" in f["name"] or ":cut:" in f["name"] for f in grp):
             is_hole[idx] = True
@@ -580,6 +651,7 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
                     is_hole[idx] = False
                     continue
 
+        # a cut leaves holes and pins alike (a ring cut around a pin): the side of the material decides (#397)
         ambiguous.append((idx, feat_info, op))
 
     handled = set()
@@ -630,7 +702,9 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
                     elif other_c["radius"] < r - 1e-3:
                         smaller_coaxial = True
 
-            if larger_coaxial:
+            if op == "cut":
+                is_hole[idx] = True
+            elif larger_coaxial:
                 # Inside another cylinder on the same axis (e.g. standoff bore inside standoff boss)
                 is_hole[idx] = True
             elif smaller_coaxial:

@@ -1,16 +1,14 @@
 {
   "id": "waelzlager_einfuehrfase_3ddruck",
-  "aussage": "An der Öffnung eines 3D-gedruckten Lagersitzes muss eine Fase von mindestens 0,5 mm x 45° angebracht sein.",
+  "aussage": "An der Öffnung eines 3D-gedruckten Lagersitzes sollte eine kleine Fase (Kantenbruch) angebracht sein, damit der Lagerring gerade ansetzt; 0,3 bis 0,5 mm gelten als üblicher Startwert (je nach Düse, Schichthöhe und Drucker).",
   "werte": [
     {
-      "name": "Mindestfase Lagersitz 3D-Druck",
-      "wert": 0.5,
+      "name": "Fase (Kantenbruch) am Lagersitz 3D-Druck, üblicher Startwert",
+      "bereich": [
+        0.3,
+        0.5
+      ],
       "einheit": "mm"
-    },
-    {
-      "name": "Fasenwinkel",
-      "wert": 45,
-      "einheit": "°"
     }
   ],
   "geltungsbereich": {
@@ -37,15 +35,15 @@
   "herkunft": "hersteller",
   "quellen": [
     {
-      "url": "https://familymake.com",
-      "stelle": "FDM Press Fit Guide",
-      "zitat": "",
-      "abgerufen": "2026-10-21"
+      "url": "https://www.sovol3d.com/blogs/news/3d-printing-bearing-housings-how-to-design-and-fit-bearings-in-fdm-parts",
+      "stelle": "Sovol – 3D Printing Bearing Housings, Abschnitt zur Fase am Lagersitz",
+      "zitat": "a light 0.3 to 0.5 mm edge break is a common starting point",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Ungefaste Öffnungen führen beim Ansetzen des harten Stahlaußenrings zum Verkanten und Abscheren der Deckschicht entlang der Drucklayer.",
-  "ausnahmen": "",
+  "begruendung": "Eine Fase an der Öffnung erleichtert das gerade Ansetzen des Lagerrings.",
+  "ausnahmen": "Fasenwinkel (45°) und die Begründung mit Abscheren der Deckschicht: in den Quellen dieses Eintrags nicht belegt, gestrichen. Der Wert ist ein Startwert, den es zu erproben gilt.",
   "haerte": "fehler",
-  "pruefstatus": "nicht_belegt",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

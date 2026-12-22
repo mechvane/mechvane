@@ -132,6 +132,47 @@ pub fn group_closed_side(grp: &[Cyl]) -> Option<V> {
     Some(unit(sub(vv, scale(axis, dot(vv, axis)))))
 }
 
+/// geometry.cylinder_group_arcs: per face its middle direction and half opening angle, None when the faces close the circle
+pub fn group_arcs(grp: &[Cyl]) -> Option<Vec<(V, f64)>> {
+    let mut arcs = Vec::new();
+    for i in 0..grp.len() {
+        let one = &grp[i..=i];
+        let side = group_closed_side(one)?;
+        let c = &one[0];
+        let ratio = dist_to_line(group_centroid(one)?, c.origin, unit(c.axis)) / c.radius;
+        let (mut lo, mut hi) = (1e-6, std::f64::consts::PI);
+        for _ in 0..50 {
+            let mid: f64 = (lo + hi) / 2.0;
+            if mid.sin() / mid > ratio { lo = mid } else { hi = mid }
+        }
+        arcs.push((side, (lo + hi) / 2.0));
+    }
+    // closed only where the arcs together go round: pieces above each other (a fork, a groove) cover the same angles
+    let tau = 2.0 * std::f64::consts::PI;
+    let (axis, u) = (unit(grp[0].axis), arcs.first()?.0);
+    let w = cross(axis, u);
+    let mut spans: Vec<(f64, f64)> = arcs.iter().flat_map(|&(side, half)| {
+        let mid = dot(side, w).atan2(dot(side, u));
+        [-1.0, 0.0, 1.0, 2.0].map(|k| (mid + tau * k - half, mid + tau * k + half))
+    }).collect();
+    spans.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let mut reach: f64 = 0.0;
+    for (start, end) in spans {
+        if start <= reach + 2e-2 { reach = reach.max(end) }
+    }
+    if reach >= tau - 2e-2 { None } else { Some(arcs) }
+}
+
+/// geometry.arcs_face: whether the point of the circle nearest to `point` lies on one of the arcs
+pub fn arcs_face(arcs: &Option<Vec<(V, f64)>>, point: V, origin: V, axis: V) -> bool {
+    let Some(arcs) = arcs else { return true };
+    let rel = sub(point, origin);
+    let radial = sub(rel, scale(axis, dot(rel, axis)));
+    if norm(radial) < 1e-9 { return true }
+    let u = unit(radial);
+    arcs.iter().any(|(side, half)| dot(u, *side).clamp(-1.0, 1.0).acos() <= half + 1e-2)
+}
+
 /// geometry.cylinder_group_length
 pub fn group_length(grp: &[Cyl]) -> f64 {
     let c = &grp[0];
@@ -215,14 +256,13 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
     for (idx, grp) in groups.iter().enumerate() {
         let feat = group_feature(grp).and_then(|id| timeline.get(&id.to_string())).cloned().unwrap_or(Value::Null);
         let ftype = feat["type"].as_str().unwrap_or("");
-        if matches!(ftype, "FilletFeature" | "ChamferFeature") || grp.iter().any(|f| is_blend(&f.name))
+        if matches!(ftype, "FilletFeature" | "ChamferFeature") || grp.iter().any(|f| is_blend(&f.name) || f.name.contains(":bend."))
             || is_copied_blend_group(grp, group_feature(grp), groups, timeline) {
             continue;
         }
         let op = feat["definition"]["operation"].as_str().or_else(|| feat["operation"].as_str()).unwrap_or("");
         if ftype == "HoleFeature" { is_hole[idx] = true; continue }
         // keep_open: an open round is classified like any other group
-        if op == "cut" { is_hole[idx] = true; continue }
         if grp.iter().any(|f| f.name.contains(":bore:") || f.name.contains(":cut:")) { is_hole[idx] = true; continue }
         if grp.iter().any(|f| f.name.to_lowercase().contains("hole")) { is_hole[idx] = true; continue }
         let (p0, axis) = (grp[0].origin, unit(grp[0].axis));
@@ -237,6 +277,7 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
             if s < -1e-4 { is_hole[idx] = true; continue }
             if s > 1e-4 { continue }
         }
+        // a cut leaves holes and pins alike: the side of the material decides
         ambiguous.push((idx, op.to_string()));
     }
     // Probe: the point just outside the cylinder wall, in material or not (Python's probe sphere centre)
@@ -277,7 +318,7 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
                 if oc.radius > r + 1e-3 { larger = true } else if oc.radius < r - 1e-3 { smaller = true }
             }
         }
-        is_hole[idx] = if larger {
+        is_hole[idx] = if op == "cut" || larger {
             true
         } else if smaller || matches!(op.as_str(), "join" | "new_body" | "new") {
             false
@@ -301,6 +342,8 @@ pub struct Hole {
     pub center: V,
     pub length: f64,
     pub closed_side: Option<V>,
+    /// external cylinders only: `group_arcs`
+    pub arcs: Option<Vec<(V, f64)>>,
     /// the timeline entry of the feature that made it (`{}` when unknown)
     pub feature: Value,
     /// `_extract_holes` "is_blind": the feature left an end cap face (the floor of a counterbore or countersink does not count)
@@ -363,18 +406,25 @@ pub fn truthy(x: &Value) -> bool {
 
 /// The blind-hole test of `_extract_holes`: a hole feature with a `depth` (and no `to`) is blind when it has an end cap face
 /// (not the floor of a counterbore or countersink); any other feature is blind when it has a non-cylindrical face.
-fn blind_hole(faces: &[Value], fid: Option<i64>, feature: &Value) -> bool {
-    let Some(id) = fid else { return false };
-    let prefix = format!("F{id}:");
-    let mut caps = faces.iter().filter(|f| f["name"].as_str().is_some_and(|n| n.starts_with(&prefix)) && !truthy(&f["cylinder"]));
+/// Sheet metal bends (`:bend.inner:`) are no holes, see geometry.is_bend_face; a profile hole of a plate is no blind hole, see geometry.has_floor (#391).
+fn blind_hole(faces: &[Value], fid: Option<i64>, feature: &Value, center: V, axis: V, radius: f64, length: f64) -> bool {
+    let prefix = fid.map(|id| format!("F{id}:"));
+    let own = |f: &Value| prefix.as_ref().is_some_and(|p| f["name"].as_str().is_some_and(|n| n.starts_with(p)));
     if feature["type"].as_str() == Some("HoleFeature") {
         let defn = &feature["definition"];
         if defn.get("depth").is_some() && defn.get("to").is_none() {
-            return caps.any(|f| { let n = f["name"].as_str().unwrap_or(""); !n.contains(":cbore:") && !n.contains(":csink:") });
+            return faces.iter().filter(|f| own(f) && !truthy(&f["cylinder"])).any(|f| { let n = f["name"].as_str().unwrap_or(""); !n.contains(":cbore:") && !n.contains(":csink:") });
         }
         false
     } else {
-        caps.next().is_some()
+        faces.iter().filter(|f| !truthy(&f["cylinder"])).any(|f| {
+            // on the face; the centroid of a plate around a central hole lies in the hole
+            let Ok(p) = serde_json::from_value::<V>(f["point"].clone()) else { return false };
+            let v = sub(p, center);
+            let t = dot(v, axis);
+            let radial = sub(v, scale(axis, t));
+            dot(radial, radial).sqrt() < radius - 1e-3 && (own(f) || t.abs() <= length / 2.0 + 0.05)
+        })
     }
 }
 
@@ -421,7 +471,7 @@ pub fn extract_holes(body: &Value, timeline: &Map<String, Value>, threads: &[Val
         let closed_side = if hole { group_closed_side(grp) } else { None };
         let fid = group_feature(grp);
         let feature = fid.and_then(|id| timeline.get(&id.to_string()).cloned()).unwrap_or_else(|| json!({}));
-        let is_blind = hole && blind_hole(&faces, fid, &feature);
+        let is_blind = hole && blind_hole(&faces, fid, &feature, center, axis, c.radius, group_length(grp));
         let round = Hole {
             faces: grp.iter().map(|f| f.name.clone()).collect(),
             point: if hole { rep(c.point) } else { rep(c.point.or(c.centroid)) },
@@ -431,6 +481,7 @@ pub fn extract_holes(body: &Value, timeline: &Map<String, Value>, threads: &[Val
             center,
             length: group_length(grp),
             closed_side,
+            arcs: if hole { None } else { group_arcs(grp) },
             feature,
             is_blind,
             thread: None,
@@ -442,9 +493,16 @@ pub fn extract_holes(body: &Value, timeline: &Map<String, Value>, threads: &[Val
     Ok(Extracted { faces, edges, holes, open_rounds, ext, debug })
 }
 
+/// First line of a command's error, as the Python checks show it.
+pub fn reason(e: &PluginError) -> String {
+    format!("{e:?}").lines().next().unwrap_or_default().chars().take(200).collect()
+}
+
 /// The open design as the rules read it: every body with its holes, and the timeline by feature id.
 pub struct Design {
     pub bodies: Vec<(Value, Extracted)>,
+    pub timeline: Map<String, Value>,
+    pub threads: Vec<Value>,
 }
 
 /// document.inspect plus, per body, `extract_holes`. `model.threads` is refused to a read entry up to SolidCraft 0.60 (not marked
@@ -473,7 +531,7 @@ pub fn load_design() -> Result<Design, PluginError> {
         let ex = extract_holes(&body, &timeline, &threads)?;
         bodies.push((body, ex));
     }
-    Ok(Design { bodies })
+    Ok(Design { bodies, timeline, threads })
 }
 
 /// geometry.eval_length without the command: a number as it is, a string as "<number>" or "<number> mm", else `default`.

@@ -1,20 +1,22 @@
 {
   "id": "oring_statisch_verpressung",
-  "aussage": "Die elastische Querschnittsverpressung eines O-Rings im statischen Einbau muss zwischen 15 % und 30 % (optimal 20 % bis 25 %) der Schnurstärke d2 liegen.",
+  "aussage": "Die elastische Querschnittsverpressung eines O-Rings im statischen Einbau soll für die meisten Elastomere höchstens 30 % der Schnurstärke d2 betragen; die Mindestverpressung sollte unabhängig vom Querschnitt etwa 0,2 mm sein. Die Nutmaße im Parker-Handbuch (Tabelle 4-2, S. 4-9) ergeben für statische Industriedichtungen 15 bis 32 % (22–32 % bei 1,78 mm, 15–20 % bei 6,99 mm Schnurstärke); 0,2 mm ist nur die absolute Untergrenze.",
   "werte": [
     {
-      "name": "Zulässige Querschnittsverpressung",
-      "bereich": [
-        15,
-        30
-      ],
+      "name": "Maximale Querschnittsverpressung statisch",
+      "wert": 30,
       "einheit": "%"
     },
     {
-      "name": "Optimale Querschnittsverpressung",
+      "name": "Mindestverpressung absolut (unabhängig vom Querschnitt)",
+      "wert": 0.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Verpressung statisch nach Nutmaßen Parker Tabelle 4-2",
       "bereich": [
-        20,
-        25
+        15,
+        32
       ],
       "einheit": "%"
     }
@@ -44,13 +46,19 @@
   "quellen": [
     {
       "url": "https://nianticseal.com/wp-content/uploads/2024/04/ORD-5700.pdf",
-      "stelle": "S. 3-10",
+      "stelle": "S. 3-9",
       "zitat": "When used as a static seal, the maximum recommended [...] squeeze for most elastomers is 30%",
       "abgerufen": "2026-10-21"
+    },
+    {
+      "url": "https://nianticseal.com/wp-content/uploads/2024/04/ORD-5700.pdf",
+      "stelle": "S. 4-9, Design Chart 4-2 Industrial O-Ring Static Seal Glands, Spalte Squeeze % (1,78 mm: 22–32; 2,62 mm: 17–24; 3,53 mm: 16–23; 5,33 mm: 15–21; 6,99 mm: 15–20)",
+      "zitat": "Industrial O-Ring Static Seal Glands",
+      "abgerufen": "2026-12-22"
     }
   ],
-  "begruendung": "Unter 15 % reicht die Flächenpressung bei Kältekontraktion nicht aus; über 30 % versagt der Werkstoff durch Druckverformungsrest und Montageschäden.",
-  "ausnahmen": "Vakuumdichtungen (bis zu 35 % Verpressung zulässig).",
+  "begruendung": "Die Quelle (Parker-O-Ring-Handbuch, S. 3-9) nennt 30 % als empfohlene Höchstverpressung für die meisten Elastomere und warnt vor deutlich mehr; als Mindestverpressung nennt sie etwa 0,2 mm für alle Dichtungen, unabhängig vom Querschnitt.",
+  "ausnahmen": "Etwas mehr als 30 % Verpressung kann verwendet werden, wenn die Dichtung weder hohen Temperaturen noch Fluiden ausgesetzt ist, die das Elastomer angreifen (Quelle S. 3-9). Ein optimaler Bereich von 20–25 % ist in der Quelle nicht belegt (freie Quelle nach zwei Suchversuchen nicht gefunden) und wurde gestrichen; die Untergrenze 15 % folgt aus den Nutmaßen in Tabelle 4-2.",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": []

@@ -1,40 +1,10 @@
 {
   "id": "din74_iso15065_senkungen_senkschrauben",
-  "aussage": "Senkungsmaße für Senkschrauben nach DIN 74 Form F (speziell für Innensechskant-Senkschrauben ISO 10642), DIN 74 Form A und ISO 15065 für M3 bis M12 bei 90°-Senkwinkel.",
+  "aussage": "Senkungsmaße (Senkdurchmesser Dc) für Senkschrauben nach ISO 15065 für M3 bis M10 bei 90°-Senkwinkel. ISO 15065 gilt nur für Senkschrauben mit Kopf nach ISO 7721 (DIN EN 27721), nicht für Innensechskant-Senkschrauben ISO 10642; für diese gilt DIN 74 Form F (größerer Senkdurchmesser, Werte im Eintrag buehler_ifanger_iso273_din74_din974_1). Die Maße der DIN 74 (Form F und Form A) sind hier nicht enthalten.",
   "werte": [
-    {
-      "name": "M3 Form F Senk-Ø d2",
-      "wert": 6.94,
-      "einheit": "mm"
-    },
-    {
-      "name": "M3 Form F Tiefe t1",
-      "wert": 1.8,
-      "einheit": "mm"
-    },
-    {
-      "name": "M3 Form A Senk-Ø d2",
-      "wert": 6.5,
-      "einheit": "mm"
-    },
     {
       "name": "M3 ISO 15065 Senk-Ø Dc",
       "wert": 6.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "M4 Form F Senk-Ø d2",
-      "wert": 9.18,
-      "einheit": "mm"
-    },
-    {
-      "name": "M4 Form F Tiefe t1",
-      "wert": 2.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "M4 Form A Senk-Ø d2",
-      "wert": 8.6,
       "einheit": "mm"
     },
     {
@@ -43,38 +13,8 @@
       "einheit": "mm"
     },
     {
-      "name": "M5 Form F Senk-Ø d2",
-      "wert": 11.47,
-      "einheit": "mm"
-    },
-    {
-      "name": "M5 Form F Tiefe t1",
-      "wert": 3.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M5 Form A Senk-Ø d2",
-      "wert": 10.4,
-      "einheit": "mm"
-    },
-    {
       "name": "M5 ISO 15065 Senk-Ø Dc",
       "wert": 10.4,
-      "einheit": "mm"
-    },
-    {
-      "name": "M6 Form F Senk-Ø d2",
-      "wert": 13.71,
-      "einheit": "mm"
-    },
-    {
-      "name": "M6 Form F Tiefe t1",
-      "wert": 3.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "M6 Form A Senk-Ø d2",
-      "wert": 12.4,
       "einheit": "mm"
     },
     {
@@ -83,48 +23,13 @@
       "einheit": "mm"
     },
     {
-      "name": "M8 Form F Senk-Ø d2",
-      "wert": 18.25,
-      "einheit": "mm"
-    },
-    {
-      "name": "M8 Form F Tiefe t1",
-      "wert": 4.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "M8 Form A Senk-Ø d2",
-      "wert": 16.4,
-      "einheit": "mm"
-    },
-    {
       "name": "M8 ISO 15065 Senk-Ø Dc",
       "wert": 17.3,
       "einheit": "mm"
     },
     {
-      "name": "M10 Form F Senk-Ø d2",
-      "wert": 22.73,
-      "einheit": "mm"
-    },
-    {
-      "name": "M10 Form F Tiefe t1",
-      "wert": 5.9,
-      "einheit": "mm"
-    },
-    {
       "name": "M10 ISO 15065 Senk-Ø Dc",
       "wert": 20.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M12 Form F Senk-Ø d2",
-      "wert": 27.21,
-      "einheit": "mm"
-    },
-    {
-      "name": "M12 Form F Tiefe t1",
-      "wert": 6.9,
       "einheit": "mm"
     }
   ],
@@ -151,8 +56,7 @@
       "M5",
       "M6",
       "M8",
-      "M10",
-      "M12"
+      "M10"
     ],
     "festigkeitsklasse": []
   },
@@ -171,9 +75,14 @@
       "abgerufen": "2026-11-27"
     }
   ],
-  "begruendung": "DIN 74 Form F ist speziell auf ISO 10642 abgestimmt. DIN 74 Form A ist für Schlitzsenkschrauben genormt und besitzt kleinere Senkdurchmesser, sodass ISO 10642 Schrauben in Form-A-Senkungen überstehen. Nicht belegt (2026-11-27): Die Werte von Form A und Form F nach DIN 74:2003-04 stammen nur aus einer Kopie der Norm auf einer Dokumentenplattform, die hier nicht als Quelle angegeben wird; die freie Ausgabe DIN 74-1:2000-11 nennt für Form F andere Werte. Belegt sind nur die ISO-15065-Werte.",
-  "ausnahmen": "DIN 74 Form A ist ab M10 in der Norm nicht mehr enthalten.",
+  "begruendung": "Die Werte von DIN 74 Form A und Form F stehen in keiner der angegebenen Quellen und werden hier nicht geführt; für Form F (Innensechskant-Senkschrauben ISO 10642) siehe buehler_ifanger_iso273_din74_din974_1. Belegt sind nur die ISO-15065-Werte (Tabelle 1, M3 bis M10; die Norm kennt kein M12). Sie gelten für Köpfe nach ISO 7721 (Beispiel: M6 ISO 10642 hat dk theoretisch 13,44 mm gegen Dc 12,6 mm der ISO 15065, der Kopf stünde über).",
+  "ausnahmen": "Nicht für Innensechskant-Senkschrauben ISO 10642: ISO 15065 gilt nur für Köpfe nach ISO 7721 (ISO 7721 gegen ISO 10642). DIN-74-Werte (Form F und Form A) sind nicht enthalten, weil hier nicht belegt.",
   "haerte": "fehler",
-  "pruefstatus": "nicht_belegt",
-  "beziehungen": []
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "buehler_ifanger_iso273_din74_din974_1"
+    }
+  ]
 }

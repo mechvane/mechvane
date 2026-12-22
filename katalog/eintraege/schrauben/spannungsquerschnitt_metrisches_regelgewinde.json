@@ -1,6 +1,6 @@
 {
   "id": "spannungsquerschnitt_metrisches_regelgewinde",
-  "aussage": "Für die Berechnung der Zugspannung (σz = F / As), Zugfestigkeit (Rm = F / As) und Prüfkraft (Fp = As · Sp) eines metrischen ISO-Regelgewindes ist der Nenn-Spannungsquerschnitt As anzusetzen. Er entspricht einer fiktiven Kreisfläche mit dem mittleren Spannungsdurchmesser ds = (d2 + d3) / 2 zwischen dem Flankendurchmesser d2 (Nennmaß, d2 = d - 0,6495 · P) und dem Kerndurchmesser des Fertigungsprofils d3 (Nennmaß, d3 = d1 - H / 6 = d - 1,22687 · P) gemäß As = (π / 4) · ((d2 + d3) / 2)² = (d2 + d3)² · π / 16 (bei Flankenwinkel 60°). Für metrische ISO-Regelgewinde nach DIN EN ISO 898-1 (übereinstimmend bei Würth und Schrauben-Lexikon) beträgt As in mm²: M3 = 5,03; M4 = 8,78; M5 = 14,2; M6 = 20,1; M8 = 36,6; M10 = 58,0; M12 = 84,3; M14 = 115; M16 = 157; M18 = 192; M20 = 245; M22 = 303; M24 = 353.",
+  "aussage": "Für die Berechnung der Zugspannung (σz = F / As), Zugfestigkeit (Rm = F / As) und Prüfkraft (Fp = As · Sp) eines metrischen ISO-Regelgewindes ist der Nenn-Spannungsquerschnitt As anzusetzen. Er entspricht einer fiktiven Kreisfläche mit dem mittleren Spannungsdurchmesser ds = (d2 + d3) / 2 zwischen dem Flankendurchmesser d2 (Nennmaß, d2 = d - 0,6495 · P) und dem Kerndurchmesser des Fertigungsprofils d3 (Nennmaß, d3 = d1 - H / 6 = d - 1,22687 · P) gemäß As = (π / 4) · ((d2 + d3) / 2)² = (d2 + d3)² · π / 16 (bei Flankenwinkel 60°). Für metrische ISO-Regelgewinde nach DIN EN ISO 898-1 (laut Schrauben-Lexikon, Tabelle 23) beträgt As in mm²: M3 = 5,03; M4 = 8,78; M5 = 14,2; M6 = 20,1; M8 = 36,6; M10 = 58,0; M12 = 84,3; M14 = 115; M16 = 157; M18 = 192; M20 = 245; M22 = 303; M24 = 353.",
   "werte": [
     {
       "name": "Spannungsquerschnitt As Regelgewinde M3 (P = 0,5 mm)",
@@ -117,12 +117,6 @@
   },
   "herkunft": "norm_sekundaer",
   "quellen": [
-    {
-      "url": "https://www.wuerth-industrie.com/web/media/downloads/brochures/de_wis/dino-technik.pdf",
-      "stelle": "Seiten 1747 (Kap. 1.2.2), 1752 (Tabelle As, nom / Prüfkraft Fp) und 1754 (Kap. 1.4 Formel Nenn-Spannungsquerschnitt)",
-      "zitat": "Der Nenn-Spannungsquerschnitt wird wie folgt berechnet:",
-      "abgerufen": "2026-12-04"
-    },
     {
       "url": "https://www.schrauben-lexikon.de/download/pdf/TechnischeDaten.pdf",
       "stelle": "Tabelle 23: Mindestbruchkräfte für metrisches ISO-Regelgewinde (Spalte Nenn-Spannungsquerschnitt As)",

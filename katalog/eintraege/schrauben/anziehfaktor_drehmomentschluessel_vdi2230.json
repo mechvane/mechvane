@@ -1,6 +1,6 @@
 {
   "id": "anziehfaktor_drehmomentschluessel_vdi2230",
-  "aussage": "Der Anziehfaktor αA (teilweise auch als kA bezeichnet) ist das Verhältnis von maximaler zu minimaler Montagevorspannkraft (αA = FM,max / FM,min) und berücksichtigt beim Anziehen mit Drehmomentschlüssel die Streuung der Reibungszahlen in Gewinde und Auflage, Werkzeugtoleranzen sowie Bedienunterschiede. Nach VDI 2230 (Würth, Schweizer-FN, Hanke, Bossard) gelten für drehmomentgesteuertes Anziehen mit Drehmomentschlüssel folgende Richtwerte: (1) bei versuchsmäßiger Bestimmung des Sollanziehmoments am Originalteil (z. B. rund 20 Einstellversuche, Momentstreuung ±5 %) αA = 1,4 bis 1,6 (Vorspannkraftstreuung ±17 % bis ±23 %); (2) bei geschätzter Reibungszahl in Reibungszahlklasse B (leicht geölt / Anlieferungszustand) αA = 1,6 bis 2,0 (Streuung ±23 % bis ±33 %; Hanke nennt pauschal 1,6 bis 2,0, Bossard im Beispiel 2,0 bei signalgebendem Schlüssel bzw. 1,8 bei kurzer, steifer Schraubverbindung); (3) bei geschätzter Reibungszahl in Reibungszahlklasse A (niedrige Reibwerte, Festschmierstoffe) αA = 1,7 bis 2,5 (Streuung ±26 % bis ±43 %). Niedrigere Werte innerhalb des Bereichs gelten für messende Drehmomentschlüssel bei gleichmäßigem Anziehen, relativ steife Verbindungen (kleine Drehwinkel) sowie geschmierte bzw. phosphatierte Gegenlagen ohne Fressneigung; höhere Werte gelten für signalgebende oder ausknickende Drehmomentschlüssel, Feingewinde (große Drehwinkel/Nachgiebigkeit) und raue Oberflächen mit großer Härte der Gegenlage.",
+  "aussage": "Der Anziehfaktor αA (teilweise auch als kA bezeichnet) ist das Verhältnis von maximaler zu minimaler Montagevorspannkraft (αA = FM,max / FM,min) und berücksichtigt beim Anziehen mit Drehmomentschlüssel die Streuung der Reibungszahlen in Gewinde und Auflage, Werkzeugtoleranzen sowie Bedienunterschiede. Nach VDI 2230 (Schweizer-FN, Hanke, Bossard) gelten für drehmomentgesteuertes Anziehen mit Drehmomentschlüssel folgende Richtwerte: (1) bei Sollanziehdrehmoment am Originalteil durch Längenmessung αA = 1,4 bis 1,6 (Vorspannkraftstreuung ±17 % bis ±23 %); (2) bei Sollanziehdrehmoment durch Schätzen der Reibungszahl, Reibungszahlklasse B, αA = 1,6 bis 2,0 (Streuung ±23 % bis ±33 %; Hanke nennt pauschal 1,6 bis 2,0, Bossard im Beispiel 2,0 bei signalgebendem Schlüssel bzw. 1,8 bei kurzer, steifer Schraubverbindung mit kleinem Drehwinkel); (3) bei Sollanziehdrehmoment durch Schätzen der Reibungszahl, Reibungszahlklasse A, αA = 1,7 bis 2,5 (Streuung ±26 % bis ±43 %).",
   "werte": [
     {
       "name": "Anziehfaktor αA Drehmomentschlüssel mit Versuch am Originalteil",
@@ -54,12 +54,6 @@
   },
   "herkunft": "norm_sekundaer",
   "quellen": [
-    {
-      "url": "https://www.wuerth-industrie.com/web/media/downloads/brochures/de_wis/dino-technik.pdf",
-      "stelle": "Kapitel 6.2, Seiten 1788–1789 (Richtwerte für den Anziehfaktor αA)",
-      "zitat": "Alle Anziehverfahren sind mehr oder weniger genau. Verursacht wird dies durch:",
-      "abgerufen": "2026-12-04"
-    },
     {
       "url": "https://www.schweizer-fn.de/maschinenelemente/schraube/schraubenverbindung.php",
       "stelle": "Abschnitt Vorspannkraft / Anziehfaktoren (Auszug aus VDI 2230)",

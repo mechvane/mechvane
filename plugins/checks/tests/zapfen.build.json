@@ -1,0 +1,254 @@
+{
+ "comment": "A ring cut that leaves a pin; a tube, a flanged bush and a tilted tube: the pin is no hole, tubes have a wall but no edge distance ; a tilted plate with a boss keeps its flat edge (#397)",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 40,
+    "height": 20,
+    "corner": [
+     -20,
+     -20,
+     0
+    ],
+    "name": "Block"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Ring"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "radius": 12
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     0,
+     0
+    ],
+    "radius": 5
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Ring",
+    "profiles": [
+     {
+      "point": [
+       8,
+       0
+      ]
+     }
+    ],
+    "distance": 12,
+    "operation": "cut",
+    "name": "RingCut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16,
+    "height": 20,
+    "base": [
+     60,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Tube",
+    "body_name": "Tube"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     60,
+     0,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 10,
+    "name": "Bore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16,
+    "height": 20,
+    "base": [
+     100,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Shaft",
+    "body_name": "Bush"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 26,
+    "height": 4,
+    "base": [
+     100,
+     0,
+     0
+    ],
+    "operation": "join",
+    "name": "Flange"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     100,
+     0,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 10,
+    "name": "BushBore"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16,
+    "height": 20,
+    "base": [
+     150,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Tilted",
+    "body_name": "Tilted"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     150,
+     0,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 10,
+    "name": "TiltedBore"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Tilted"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": 30,
+    "name": "Tilt"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 80,
+    "width": 60,
+    "height": 3,
+    "corner": [
+     200,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Plate",
+    "body_name": "Plate"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 14,
+    "height": 5,
+    "base": [
+     210,
+     30,
+     0
+    ],
+    "operation": "join",
+    "name": "Boss"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     210,
+     30,
+     5
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8,
+    "name": "BossBore"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Plate"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": 29,
+    "name": "TiltPlate"
+   }
+  }
+ ]
+}

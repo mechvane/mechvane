@@ -28,10 +28,9 @@
    "verified": true
   },
   "brass": {
-   "factor": 1.2,
-   "source": "Roloff-Matek Maschinenelemente (Kupferlegierungen / Messing CuZn39Pb3)",
-   "verified": false,
-   "note": "UNVERIFIED: Richtwert Literatur, abhängig von Legierung und Härte"
+   "factor": 1.5,
+   "source": "EcomFasteners, Thread Engagement Chart (https://www.ecomfasteners.com/pages/thread-engagement-chart): about 1.5x in cast iron, brass or bronze; a rule of thumb without a property class",
+   "verified": true
   },
   "plastic": {
    "factor": 2.5,

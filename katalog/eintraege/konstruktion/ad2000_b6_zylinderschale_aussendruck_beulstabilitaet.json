@@ -1,0 +1,117 @@
+{
+  "id": "ad2000_b6_zylinderschale_aussendruck_beulstabilitaet",
+  "aussage": "Bei Zylinderschalen und Rohren unter äußerem Überdruck oder Vakuum (innerem Unterdruck) greift statt der reinen Innendruck-Festigkeitsrechnung nach der Kesselformel (AD 2000-Merkblatt B1) der Stabilitätsnachweis gegen Einbeulen nach AD 2000-Merkblatt B6 („Zylinderschalen unter äußerem Überdruck“) (BOLZ INTEC, schweizer-fn.de, Mußmann-Übersicht, BGE). Während die Kesselformel nach B1 nur dünnwandige Bauteile unter reinem Innendruck abdeckt, ist unter Außendruck oder Vakuum nicht die Werkstoff-Zugfestigkeit, sondern die Beulstabilität maßgebend; ein Behälter, der etwa 6 bar Innendruck standhält, kann unter Vakuum kollabieren (BOLZ INTEC). Laut der Beschreibung eines B6-Rechners (Palatschew) umfasst der Nachweis die Stabilität gegen elastisches Einbeulen (abhängig vom Elastizitätsmodul bei Berechnungstemperatur) und gegen plastisches Fließen (abhängig von der Warmstreckgrenze), auf Wunsch mit Versteifungsringen. Unabhängig von B6 gibt schweizer-fn.de allgemeine Beulformeln für dünnwandige Rohre mit dem Sicherheitsbeiwert S = 3 im elastischen Spannungszustand an und verweist für Weiterführendes auf B6; ob B6 denselben Wert ansetzt, belegen die Quellen nicht. Als empfohlene Geometrieabgrenzung für AD 2000-B6 nennt der BGE-Bericht das Durchmesserverhältnis Da/Di < 1,2.",
+  "werte": [
+    {
+      "name": "Versagens- und Nachweismechanismus unter Außendruck / Vakuum (AD 2000-B6 statt B1)",
+      "wert": "Stabilitätsnachweis gegen elastisches Einbeulen und plastisches Fließen statt reiner Innendruck-Kesselformel",
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlenes Durchmesserverhältnis Da / Di für AD 2000-Merkblatt B6 (BGE)",
+      "wert": 1.2,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsbeiwert S gegen elastisches Einbeulen dünnwandiger Rohre, allgemeine Formel, nicht B6 (schweizer-fn.de)",
+      "wert": 3,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Druckbehälterstahl",
+      "Baustahl"
+    ],
+    "verfahren": [
+      "Druckbehälterbau",
+      "Apparatebau",
+      "Rohrleitungsbau",
+      "Stabilitätsnachweis"
+    ],
+    "feature": [
+      "Zylinderschale",
+      "Behältermantel",
+      "Vakuumbehälter",
+      "Rohr",
+      "Versteifungsring"
+    ],
+    "groesse": [
+      "Da/Di < 1,2"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://bolz-intec.de/en/kesselformel-rechner/",
+      "stelle": "BOLZ INTEC GmbH – Kesselformel-Rechner: Abschnitt „Wo die Kesselformel endet“",
+      "zitat": "Die Formel gilt für dünnwandige Bauteile unter reinem Innendruck. Nicht abgedeckt sind: Ausschnitte und Stutzen — jeder Durchbruch schwächt die Wand und braucht einen eigenen Verstärkungsnachweis. Außendruck und Vakuum — hier ist nicht die Festigkeit maßgeblich, sondern die Beulstabilität. Ein Behälter, der 6 bar Innendruck hält, kann bei Vakuum kollabieren.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/rohr/festigkeit/festigkeit.php",
+      "stelle": "Schweizer-FN – Spannungsberechnung von Behältern und Rohrleitungen: Abschnitt „Einbeulen von dünnwandigen Rohren bei Außendruckbelastung“",
+      "zitat": "Bei dünnwandigen Rohren bei Außendruckbelastung oder innerem Unterdruck ist die Beul Gefahr zu berücksichtigen. Die Theorie über das Beulen von dünnwandigen Rohren ist sehr komplex. Hier sind nur die allgemein gültigen Formeln zum Beulen aufgeführt. Weiterführende Formel finden Sie in den AD Merkblättern 2000 - B6.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/rohr/festigkeit/festigkeit.php",
+      "stelle": "Schweizer-FN – Einbeulen von dünnwandigen Rohren bei Außendruckbelastung: Legende zum Sicherheitsbeiwert",
+      "zitat": "S = Sicherheit (-) elast. Spannungszustand S = 3",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.palatschew.de/druckgeräte/ad-2000-b6-rechner",
+      "stelle": "Dipl.-Ing. Alexey Palatschew – AD 2000 B6 Rechner (Projektbeschreibung)",
+      "zitat": "Diese Anwendung ermoeglicht die praezise Stabilitaetsberechnung gegen elastisches Einbeulen und plastisches Fliessen fuer zylindrische Schalen, Kugelschalen, Halbkugeln, Kegelschalen sowie gewoelbte Boeden wie Kloepperboeden nach DIN 28011 und Korbbogenboeden nach DIN 28013. Das Berechnungsprogramm basiert auf dem deutschen Regelwerk AD 2000 Merkblatt B6, AD 2000 Merkblatt B3, AD 2000 Merkblatt B2 und AD 2000 HP 1 zur Toleranzpruefung der Unrundheit.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.palatschew.de/druckgeräte/ad-2000-b6-rechner",
+      "stelle": "Dipl.-Ing. Alexey Palatschew – AD 2000 B6 Rechner (Werkstoffkennwerte und Versteifungsringe)",
+      "zitat": "mit automatischer Temperaturinterpolation fuer Elastizitaetsmodul und Warmstreckgrenze, eine Traegerdatenbank fuer Versteifungsringe",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.mussmann.org/wp-content/uploads/2026/08/Uebersicht-AD2000-Regelwerk__2026-08.pdf",
+      "stelle": "Mußmann – Übersicht AD 2000-Regelwerk, Abschnitt Reihe B (Berechnung), S. 1",
+      "zitat": "B1 Zylinder- und Kugelschalen unter innerem Überdruck 2000-10",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.mussmann.org/wp-content/uploads/2026/08/Uebersicht-AD2000-Regelwerk__2026-08.pdf",
+      "stelle": "Mußmann – Übersicht AD 2000-Regelwerk, Abschnitt Reihe B (Berechnung), S. 1",
+      "zitat": "B6 Zylinderschalen unter äußerem Überdruck 2020-01",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.bge-technology.de/fileadmin/user_upload/FuE_Berichte/CHRISTA/CHRISTA-II_Analysen-zur-Integritaet-geotechnischer-Barrieren.pdf",
+      "stelle": "BGE TECHNOLOGY – CHRISTA-II Abschlussbericht, Kap. 3.1 und 3.2.2 Beulsicherheit, S. 18 und 24",
+      "zitat": "Ein Beispiel davon sind die AD 2000 Regelwerke, insbesondere das Merkblatt B6 der Arbeitsgemeinschaft Druckbehälter (AD, 2020). Hierbei handelt es sich um die Rechengrundlage für Zylinderschalen unter äußerem Überdruck. Unser betrachteter Behälter (Abb. 3.1) hat einen Durchmesser von 440 mm. Nach den empfohlenen Angaben dieses Merkblatts ist das Durchmesserverhältnis von Da/Di < 1,2",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.bge-technology.de/fileadmin/user_upload/FuE_Berichte/CHRISTA/CHRISTA-II_Analysen-zur-Integritaet-geotechnischer-Barrieren.pdf",
+      "stelle": "BGE TECHNOLOGY – CHRISTA-II Abschlussbericht, Kap. 3.2.2 Beulsicherheit, S. 24",
+      "zitat": "Im Gegensatz dazu findet bei zylindrischen Tragwerken infolge der geringen Biegesteifigkeit der Wandung keine Stabilisierung statt. Es tritt unmittelbar nach dem Beulen ein Versagen auf.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.bge-technology.de/fileadmin/user_upload/FuE_Berichte/CHRISTA/CHRISTA-II_Analysen-zur-Integritaet-geotechnischer-Barrieren.pdf",
+      "stelle": "BGE TECHNOLOGY – CHRISTA-II Abschlussbericht, Kap. 3.2.2 Beulsicherheit, S. 24",
+      "zitat": "Die Beultragfähigkeit solcher Strukturen wird dabei durch geometrische Imperfektionen (Vorbeulen) und Eigenspannungen vermindert (Petersen, 1982).",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Unter äußerem Überdruck oder Vakuum treten in der Zylinderwand Druckspannungen in Umfangsrichtung auf; infolge der geringen Biegesteifigkeit dünner Schalen findet anders als bei ebenen Platten im Nachbeulzustand keine Stabilisierung statt, sodass unmittelbar nach Erreichen der kritischen Beullast ein schlagartiges Stabilitätsversagen (Kollaps) auftritt (BGE, BOLZ INTEC). Geometrische Imperfektionen wie fertigungsbedingte Unrundheiten (Vorbeulen) sowie Eigenspannungen setzen die Beultragfähigkeit zusätzlich herab und müssen deshalb im Nachweis berücksichtigt werden (BGE, Palatschew).",
+  "ausnahmen": "Hinweise und nicht frei belegte Einzelheiten: (1) Das AD 2000-Merkblatt B6:2020-01 ist ein kostenpflichtiges Regelwerk (DIN Media); die vollständigen geschlossenen Nachweisgleichungen für elastisches Einbeulen (einschließlich Stützlängeneinfluss und Beulwellenzahl n) und plastische Verformung, die anzusetzenden Unrundheitsparameter sowie der vollständige Satz an Sicherheitsbeiwerten für alle Lastfälle und Versteifungsringe sind in den frei zugänglichen Quellen nicht veröffentlicht (nicht belegt). (2) Bei anderen Schalengeometrien unter Außendruck greifen die jeweiligen Nachbar-Merkblätter: AD 2000-B2 für kegelförmige Mäntel sowie AD 2000-B3 für gewölbte Böden unter innerem und äußerem Überdruck (Mußmann-Übersicht, Palatschew). (3) Bei Durchmesserverhältnissen Da/Di >= 1,2 ist die empfohlene Grenze des Merkblatts B6 überschritten (BGE).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_b1_zylinderschale_wanddicke"
+    }
+  ]
+}

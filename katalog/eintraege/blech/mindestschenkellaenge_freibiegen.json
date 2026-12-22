@@ -1,15 +1,65 @@
 {
   "id": "mindestschenkellaenge_freibiegen",
-  "aussage": "Die Mindestschenkellänge eines gebogenen Flansches muss mindestens Flansch_min >= 3,5 * t + r (Stahl/Edelstahl) bzw. 3,0 * t + r (Aluminium) betragen.",
+  "aussage": "Die Mindestschenkellänge eines gebogenen Flansches hängt nach Protolabs von Werkstoff, Blechdicke und Biegeradius ab: Flansch_min >= Faktor * t + r. Für 0,6 bis 1,3 mm (.024-.050 in): Aluminium/Kupfer 3,0, Stahl (CRS, verzinkt) 3,5, Edelstahl 3,5; für 1,5 bis 2,3 mm (.060-.090 in): 2,5 / 2,75 / 2,75; für 2,5 bis 3,4 mm (.100-.134 in): 2,5 für alle drei; ab 4 mm (.160+ in): 3,0 / 3,5 / 4,0.",
   "werte": [
     {
-      "name": "Mindestflanschfaktor Stahl",
+      "name": "Mindestflanschfaktor Aluminium/Kupfer .024-.050 in (0,6-1,3 mm)",
+      "wert": 3.0,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Stahl (CRS, verzinkt) .024-.050 in (0,6-1,3 mm)",
       "wert": 3.5,
       "einheit": "x Blechdicke + Radius"
     },
     {
-      "name": "Mindestflanschfaktor Aluminium",
+      "name": "Mindestflanschfaktor Edelstahl .024-.050 in (0,6-1,3 mm)",
+      "wert": 3.5,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Aluminium/Kupfer .060-.090 in (1,5-2,3 mm)",
+      "wert": 2.5,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Stahl (CRS, verzinkt) .060-.090 in (1,5-2,3 mm)",
+      "wert": 2.75,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Edelstahl .060-.090 in (1,5-2,3 mm)",
+      "wert": 2.75,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Aluminium/Kupfer .100-.134 in (2,5-3,4 mm)",
+      "wert": 2.5,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Stahl (CRS, verzinkt) .100-.134 in (2,5-3,4 mm)",
+      "wert": 2.5,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Edelstahl .100-.134 in (2,5-3,4 mm)",
+      "wert": 2.5,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Aluminium/Kupfer .160+ in (ab 4 mm)",
       "wert": 3.0,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Stahl (CRS, verzinkt) .160+ in (ab 4 mm)",
+      "wert": 3.5,
+      "einheit": "x Blechdicke + Radius"
+    },
+    {
+      "name": "Mindestflanschfaktor Edelstahl .160+ in (ab 4 mm)",
+      "wert": 4.0,
       "einheit": "x Blechdicke + Radius"
     }
   ],
@@ -17,7 +67,8 @@
     "werkstoff": [
       "Stahl",
       "Edelstahl",
-      "Aluminium"
+      "Aluminium",
+      "Kupfer"
     ],
     "verfahren": [
       "Gesenkbiegen",
@@ -37,12 +88,12 @@
   "quellen": [
     {
       "url": "https://www.protolabs.com/resources/design-for-sheet-metal-fabrication-toolkit/",
-      "stelle": "Toolkit",
-      "zitat": "Minimum flange lengths are required to hold a workpiece between the top and bottom die in the press brake.",
-      "abgerufen": "2026-10-21"
+      "stelle": "Abschnitt Minimum Flange Lengths, Tabelle nach Materialdicke und Werkstoff",
+      "zitat": "Minimum flange lengths are required to hold a workpiece between the top and bottom die in the press brake. The necessary flange length for forming is dependent on material type, material thickness, and bend radius.",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Schenkel, die kleiner als die Auflagebreite der Gesenkschulter sind, rutschen während des Biegehubs in die V-Nut ab. Dies führt zu unkontrolliertem Winkelversatz oder Ausschuss.",
+  "begruendung": "Mindestschenkellängen sind erforderlich, um das Werkstück zwischen Ober- und Untergesenk der Abkantpresse zu halten (Protolabs).",
   "ausnahmen": "",
   "haerte": "fehler",
   "pruefstatus": "automatisch",

@@ -1,6 +1,6 @@
 {
   "id": "stift_presssitz_einpresskraft_abschaetzung",
-  "aussage": "Die axiale Einpresskraft F_e eines zylindrischen Vollstifts mit Presssitz (z. B. Passstift H7/m6 oder Presspassung H7/p6, H7/r6, H7/s6) wird wie ein Längspressverband nach DIN 7190 bzw. den Lamé-Gleichungen über den Fugendruck und die Reibung in der Mantelfläche abgeschätzt: F_e = π · D_F · l_F · ν_ll · p_max (bzw. F_e = μ · P · π · d · l mit Fügefläche A_F = π · d · l). Der maximale Fugendruck p_max (N/mm²) ergibt sich aus dem wirksamen Größtübermaß δ bzw. U_wg (Nennübermaß abzüglich Rauheitsglättung; nach gepelemek sinkt die Oberflächenrauheit beim Kaltpressen um ca. 60 %, nach DIN 7190 je nach Ausgabe um 0,8 bzw. 0,4 · (RzA + RzI)) und den Lamé-Nachgiebigkeiten von Vollstift und Bohrungsteil: P = δ / (d · (C_hub / E_hub + C_shaft / E_shaft)). Für den Längs-Haftbeiwert ν_ll (Lösen/Einpressen) nennt DIN 7190 (eAssistant Tab. 15.8) je nach Werkstoff und Schmierung Richtwerte von 0,10 bis 0,11 für Stahl/Stahl (S 235 / E 335) trocken und 0,07 bis 0,08 geschmiert sowie 0,07 (trocken) bzw. 0,05 (geschmiert) für G-AlSi12; RivCut gibt für Reibungskoeffizienten μ allgemein 0,10 (geschmiert) bis 0,30 (Stahl auf Stahl trocken) an (gepelemek nennt für ungeschmierte bis geschmierte Kaltpressverbindungen 0,22 bis 0,5). Zur Vermeidung von Schaben und Fressen sind eine Einführfase (DIN 7190 max. 5° am Längspressverband bzw. 10 bis 15° konisches Stiftende laut gepelemek), eine leichte Schmierung (bei elastisch-plastischen Stahlpaarungen) und eine kontrollierte Einpressgeschwindigkeit (HS Anhalt / gepelemek: ≤ 2 mm/s; eAssistant gegen Stick-Slip bei leicht geölten Flächen: ca. 50 mm/s) einzuhalten; bei schlanken Stiften ist die Einpresskraft zusätzlich gegen Ausknicken zu prüfen. Im Gegensatz zu massiven Zylinderstiften werden geschlitzte Spannstifte beim Einpressen elastisch im Durchmesser zusammengedrückt und Kerbstifte verformen die Bohrungswand lokal an ihren Längskerben, sodass deren Einpresskraft nicht rein elastisch nach Lamé berechnet, sondern Hersteller- und Normtabellen entnommen wird.",
+  "aussage": "Die axiale Einpresskraft F_e eines zylindrischen Vollstifts mit Presssitz (z. B. Passstift H7/m6 oder Presspassung H7/p6, H7/r6, H7/s6) wird wie ein Längspressverband nach DIN 7190 bzw. den Lamé-Gleichungen über den Fugendruck und die Reibung in der Mantelfläche abgeschätzt: F_e = π · D_F · l_F · ν_ll · p_max (bzw. F_e = μ · P · π · d · l mit Fügefläche A_F = π · d · l). Der maximale Fugendruck p_max (N/mm²) ergibt sich aus dem wirksamen Größtübermaß δ bzw. U_wg (Nennübermaß abzüglich Rauheitsglättung; nach gepelemek sinkt die Oberflächenrauheit beim Kaltpressen um ca. 60 %, nach DIN 7190 laut eAssistant um 0,8 · (RzA + RzI)) und den Lamé-Nachgiebigkeiten von Vollstift und Bohrungsteil: P = δ / (d · (C_hub / E_hub + C_shaft / E_shaft)). Für den Längs-Haftbeiwert ν_ll (Lösen/Einpressen) nennt DIN 7190 (eAssistant Tab. 15.8) je nach Werkstoff und Schmierung Richtwerte von 0,10 bis 0,11 für Stahl/Stahl (S 235 / E 335) trocken und 0,07 bis 0,08 geschmiert sowie 0,07 (trocken) bzw. 0,05 (geschmiert) für G-AlSi12; RivCut gibt für Reibungskoeffizienten μ allgemein 0,10 (geschmiert) bis 0,30 (Stahl auf Stahl trocken) an (gepelemek nennt für Kaltpressverbindungen den Bereich 0,5 ... 0,22). Zur Vermeidung von Schaben und Fressen sind eine Einführfase (DIN 7190 max. 5° am Längspressverband bzw. 10 bis 15° konisches Stiftende laut gepelemek), eine leichte Schmierung (bei elastisch-plastischen Stahlpaarungen) und eine kontrollierte Einpressgeschwindigkeit (HS Anhalt / gepelemek: ≤ 2 mm/s; eAssistant gegen Stick-Slip bei leicht geölten Flächen: ca. 50 mm/s) einzuhalten.",
   "werte": [
     {
       "name": "Formel axiale Einpresskraft Längspressverband / Passstift (eAssistant / HS Anhalt)",
@@ -49,12 +49,18 @@
     },
     {
       "name": "Reibungskoeffizient μ Einpressen geschmiert bis Stahl trocken (RivCut)",
-      "bereich": [0.1, 0.3],
+      "bereich": [
+        0.1,
+        0.3
+      ],
       "einheit": ""
     },
     {
-      "name": "Reibungskoeffizient μ Kaltpressen je nach Schmierung/Oberfläche (gepelemek)",
-      "bereich": [0.22, 0.5],
+      "name": "Reibungskoeffizient μ Kaltpressverbindung, Bereich 0,5 ... 0,22 (gepelemek)",
+      "bereich": [
+        0.22,
+        0.5
+      ],
       "einheit": ""
     },
     {
@@ -74,7 +80,10 @@
     },
     {
       "name": "Konisches Einführungsende Kaltpressen Fasenwinkel (gepelemek)",
-      "bereich": [10, 15],
+      "bereich": [
+        10,
+        15
+      ],
       "einheit": "°"
     }
   ],
@@ -136,7 +145,7 @@
     }
   ],
   "begruendung": "Beim Einpressen eines übermaßbehafteten Vollstifts (Zylinder-/Passstift) weitet sich die Bohrungswand elastisch auf und der Stift wird radial gestaucht. Der nach Lamé aus dem wirksamen Übermaß (abzüglich Rauheitsglättung) berechnete Fugendruck p erzeugt über die zylindrische Kontaktfläche A = π · d · l und den Längs-Reibungsbeiwert ν_ll bzw. μ die axiale Einpresskraft. Weil das reale Übermaß zwischen Kleinst- und Größtübermaß stark streut (z. B. H7/m6 von leichtem Spiel bis Übermaß; H7/p6 bzw. H7/r6 reiner Presssitz) und die Reibungszahl stark von Schmierung und Rauheit abhängt, muss für die Auslegung der Presse stets mit dem Größtübermaß und dem oberen Reibwert gerechnet werden, während für die spätere Haltekraft das Kleinstübermaß und der untere Haftbeiwert maßgebend sind.",
-  "ausnahmen": "Abweichungen zwischen Quellen: (1) Für den Reibwert im Längspressverband nennt DIN 7190 (eAssistant) konservative Haftbeiwerte ν_ll von 0,05 bis 0,11 (auf der sicheren Seite für Rutsch-/Auspressberechnungen), während RivCut für die Einpresskraft-Abschätzung μ = 0,10 (geschmiert) bis 0,30 (trocken Stahl-Stahl) und gepelemek 0,22 bis 0,50 angeben. (2) Für die Einpressgeschwindigkeit empfiehlt HS Anhalt / gepelemek ≤ 2 mm/s, eAssistant gegen Stick-Slip bei leicht geöltem Fügen etwa 50 mm/s. (3) Geschlitzte Spannstifte (ISO 8752 / 13337), Spiralspannstifte (ISO 8750) und Kerbstifte (ISO 8740–8745) folgen nicht der rein elastischen Lamé-Gleichung, weil sie sich radial federnd zusammendrücken bzw. die Kerbwulste plastisch in die Bohrungswand eingraben; dort sind Herstellerangaben oder Versuche heranzuziehen. (4) Bei ungehärteten Stiften in engen Passungen (z. B. N7/m6) oder dünnwandigen Naben begrenzen Stauchung, Knickung des Stifts und Naben-Fließgrenze (Vergleichsspannung) das zulässige Übermaß.",
+  "ausnahmen": "Abweichungen zwischen Quellen: (1) Für den Reibwert im Längspressverband nennt DIN 7190 (eAssistant) konservative Haftbeiwerte ν_ll von 0,05 bis 0,11 (auf der sicheren Seite für Rutsch-/Auspressberechnungen), während RivCut für die Einpresskraft-Abschätzung μ = 0,10 (geschmiert) bis 0,30 (trocken Stahl-Stahl) und gepelemek den Bereich 0,5 ... 0,22 angibt. (2) Für die Einpressgeschwindigkeit empfiehlt HS Anhalt / gepelemek ≤ 2 mm/s, eAssistant gegen Stick-Slip bei leicht geöltem Fügen etwa 50 mm/s. (3) Die Rechnung gilt für zylindrische Vollstifte. Spannstifte werden beim Einpressen elastisch im Durchmesser verkleinert, Kerbstifte verformen die Bohrungswand (Wikipedia).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

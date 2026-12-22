@@ -1,0 +1,168 @@
+{
+  "id": "waelzlager_statische_sicherheit_c0_pruefung",
+  "aussage": "Die Prüfung der statischen Sicherheit eines Wälzlagers gegen die statische Tragzahl C0 nach DIN ISO 76 bewertet die Sicherheit gegen unzulässige bleibende (plastische) Verformungen an Wälzkörpern und Laufbahnen (0,01 % des Wälzkörperdurchmessers bei C0) in vier Schritten: (1) Ermitteln der maximal gleichzeitig auftretenden Radialkraft Fr und Axialkraft Fa bzw. der ungünstigsten Lastkombination (SKF S. 105). (2) Berechnen der statisch äquivalenten Lagerbelastung P0 = X0 · Fr + Y0 · Fa (bei Radiallagern mindestens P0 = Fr; SKF, IBC, Normion). (3) Ablesen der Katalogtragzahl C0 (in derselben Krafteinheit wie P0, z. B. kN bei SKF oder N bei IBC) und Berechnen der statischen Tragsicherheit s0 = C0 / P0 (bei HS Anhalt als fS bezeichnet, bei myonic als S0) bzw. der erforderlichen statischen Tragzahl C0,erf = P0 · s0,erf (SKF S. 106, IBC Gl. 5.3). (4) Nachweis s0 >= s0,erf (bzw. C0 >= C0,erf) anhand der geforderten Laufruhe, Lastsicherheit und Stoßbeanspruchung; bei kombinierten Präzisionslagern sind radialer und axialer Lagerteil getrennt zu prüfen (myonic). Richtwerte nach SKF (Tab. 7/8): für Kugellager bei hoher Lastsicherheit und laufendem Betrieb s0 = 0,5 / 1 / 2 (je nach akzeptierter / teilweiser / keiner bleibenden Verformung) und bei seltener Bewegung s0 = 0,4, bei unsicherer Last bzw. Spitzenlast mindestens s0 >= 1,5 bis 2 (selten >= 1); für Rollenlager bei hoher Lastsicherheit und laufendem Betrieb s0 = 1 / 1,5 / 3 (selten 0,8), bei Spitzenlast mindestens s0 >= 2,5 bis 4 (selten >= 2); für Axial-Pendelrollenlager s0 >= 4. IBC nennt für Hochpräzisions-Schrägkugellager mindestens s0 = 1 und für Hochpräzisions-Rollenlager s0 = 1,5 (bei hohen Laufruheanforderungen verdoppeln, bei stoßartiger Belastung zusätzlich Faktor 1,5); myonic fordert für Werkzeugmaschinenlager S0 >= 4.",
+  "werte": [
+    {
+      "name": "Statische Tragsicherheit s0 (bzw. fS / S0)",
+      "wert": "s0 = C0 / P0",
+      "einheit": ""
+    },
+    {
+      "name": "Erforderliche statische Tragzahl C0,erf",
+      "wert": "C0,erf = P0 · s0,erf",
+      "einheit": "kN / N"
+    },
+    {
+      "name": "Statisch äquivalente Lagerbelastung P0 (Radiallager)",
+      "wert": "P0 = max(X0 · Fr + Y0 · Fa, Fr)",
+      "einheit": "kN / N"
+    },
+    {
+      "name": "Richtwert s0 Kugellager bei laufendem Betrieb und hoher Lastsicherheit (akzeptierte bis keine bleibende Verformung; SKF Tab. 7)",
+      "bereich": [0.5, 2],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert s0 Kugellager bei seltener Bewegung und hoher Lastsicherheit (bleibende Verformung akzeptiert; SKF Tab. 7)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Mindestrichtwert s0 Kugellager bei laufendem Betrieb und unsicherer Last / Spitzenlast (SKF Tab. 7)",
+      "bereich": [1.5, 2],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert s0 Rollenlager bei laufendem Betrieb und hoher Lastsicherheit (akzeptierte bis keine bleibende Verformung; SKF Tab. 8)",
+      "bereich": [1, 3],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert s0 Rollenlager bei seltener Bewegung und hoher Lastsicherheit (bleibende Verformung akzeptiert; SKF Tab. 8)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Mindestrichtwert s0 Rollenlager bei laufendem Betrieb und unsicherer Last / Spitzenlast (SKF Tab. 8)",
+      "bereich": [2.5, 4],
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Tragsicherheit s0 für Axial-Pendelrollenlager (SKF Tab. 8 Fn. 1)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Tragsicherheit S0 für Werkzeugmaschinenlager (myonic)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Tragsicherheit s0 für Hochpräzisions-Schrägkugellager (IBC Grundwert; bei hoher Laufruhe verdoppeln)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Tragsicherheit s0 für Hochpräzisions-Rollenlager (IBC Grundwert; bei hoher Laufruhe verdoppeln)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Zusätzlicher Erhöhungsfaktor für s0 bei stoßartiger Beanspruchung (IBC)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Tatsächliche Belastbarkeit bis zum Bruch bezogen auf C0 (HS Anhalt Folie 9)",
+      "bereich": [5, 8],
+      "einheit": "× C0"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Tragfähigkeitsnachweis"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Kugellager",
+      "Rollenlager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, Table 7 (ball bearings, S. 106)",
+      "zitat": "Guideline values for the static safety factor s0 – for continuous and/or occasional loads – ball bearings",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, Table 8 (roller bearings, S. 107)",
+      "zitat": "Guideline values for the static safety factor s0 – for continuous and/or occasional loads – roller bearings1)",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.ibc-waelzlager.com/files/Lebensdauerberechnung.pdf",
+      "stelle": "IBC Wälzlager – Lebensdauerberechnung, Abschnitt Statische äquivalente Lagerbelastung (Gl. 5.3) und Statische Tragfähigkeit dynamisch ausgelegter Wälzlager",
+      "zitat": "Die erforderliche statische Tragzahl C0 berechnet sich aus der äquivalenten statischen Lagerbelastung P0, die noch mit der statischen Tragsicherheit s0 gewichtet wird.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.ibc-waelzlager.com/files/Lebensdauerberechnung.pdf",
+      "stelle": "IBC Wälzlager – Lebensdauerberechnung, Richtwerte statische Tragsicherheit s0",
+      "zitat": "Eine ausreichende statische Tragsicherheit ist von der Betriebsweise der Wälzlager und von der Anforderung an deren Laufruhe abhängig. Hochpräzisions-Schrägkugellager erfordern mindestens eine einfache statische Sicherheit und Hochpräzisions-Rollenlager mindestens eine 1,5-fache statische Sicherheit.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.ibc-waelzlager.com/files/Lebensdauerberechnung.pdf",
+      "stelle": "IBC Wälzlager – Lebensdauerberechnung, Zuschlag für Laufruhe und Stoß",
+      "zitat": "Bei hohen Anforderungen an die Laufruhe der Wälzlagerung sind die vorgenannten Werte der statischen Tragsicherheit zu ver- doppeln. Stoßartige Beanspruchungen der Wälzlagerung erfordern eine zusätzliche Erhöhung der statischen Tragsicherheit um den Faktor 1,5.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folien 9 und 11",
+      "zitat": "Die statische Tragsicherheit ist als „Sicherheit gegen zu große örtliche Verformung“ aufzufassen.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 11 (Prüfpflicht auch bei n > 10 min⁻¹)",
+      "zitat": "Ein Lager ist hinsichtlich der Lebensdauer (d.h. auf Basis der dynamischen Tragfähigkeit) auszuwählen, wenn es mit einer Drehzahl 𝑛𝑛 > 10 min−1 unter Belastung umläuft. Zusätzlich ist jedoch auch immer die statische Tragsicherheit zu prüfen.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.normion.de/waelzlager/lebensdauer-berechnen/",
+      "stelle": "Normion – Lebensdauer von Wälzlagern berechnen, Abschnitt Statische Tragfähigkeit",
+      "zitat": "Die statische Kennzahl lautet s0 = C0 / P0 mit P0 = X0 · Fr + Y0 · Fa. Richtwerte für s0 reichen bei Kugellagern von 0,4 bis mindestens 2, abhängig von Laufruhe, Sicherheit der Lastannahme und akzeptierter Verformung.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://product-myonic.com/tragfaehigkeit-und-lebensdauer-technische-grundlagen-werkzeugmaschinenlager-2/",
+      "stelle": "myonic – Technische Grundlagen Werkzeugmaschinenlager, Abschnitt Statische Tragsicherheit S0",
+      "zitat": "Die Berechnung der statischen Tragsicherheit muss für den radialen und axialen Lagerteil separat durchgeführt werden. Die statische Tragsicherheit sollte für Werkzeugmaschinenanwendung S0 ≥ 4 betragen, um bleibende plastische Verformungen im Lager zu vermeiden.",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Die statische Tragsicherheit s0 = C0 / P0 ist keine Bruchsicherheit (die tatsächliche Bruchlast liegt laut HS Anhalt bei ca. 5 bis 8 · C0), sondern eine Sicherheit gegen zu große örtliche plastische Eindrückungen an den Wälzkontakten (HS Anhalt). Schon geringe bleibende Verformungen erzeugen im laufenden Betrieb spürbare Reibungsspitzen, Laufgeräusche, Vibrationen sowie eine verringerte Ermüdungslebensdauer (SKF, myonic). Deshalb steigen die erforderlichen s0-Richtwerte mit der Anforderung an Laufruhe und Genauigkeit sowie bei unsicherer Lastkenntnis oder Stoßlasten deutlich an und sind auch bei dynamisch ausgelegten Lagern (n > 10 min⁻¹) gegen Spitzenlasten gegenzuprüfen (HS Anhalt, IBC, Normion).",
+  "ausnahmen": "(1) Abweichende Formelzeichen je Quelle: SKF, IBC und Normion verwenden s0, die HS Anhalt verwendet fS und myonic verwendet S0 für denselben Quotienten C0 / P0. (2) Unterschiedliche Mindestwerte je Bauart und Einsatzfeld: Rollenlager verlangen gegenüber Kugellagern höhere s0-Werte (z. B. SKF Tab. 8 bis >= 4 statt >= 2; IBC 1,5 statt 1 im Grundwert), und für Axial-Pendelrollenlager (SKF Tab. 8 Fn. 1) sowie Werkzeugmaschinenlager (myonic) gilt generell mindestens s0 >= 4. (3) Bei Hochpräzisions-Schrägkugel- und -Rollenlagern mit hoher Laufruhevorgabe verdoppelt IBC die Grundwerte (auf 2 bzw. 3) und multipliziert bei Stoßbelastung zusätzlich mit 1,5 (auf 3 bzw. 4,5). (4) Kombinierte Radiallager mit kleinem Axialanteil: Bei Radiallagern darf P0 nicht kleiner als Fr angesetzt werden (vgl. waelzlager_statische_faktoren_x0_y0).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_statische_tragzahl_c0"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_statische_faktoren_x0_y0"
+    }
+  ]
+}

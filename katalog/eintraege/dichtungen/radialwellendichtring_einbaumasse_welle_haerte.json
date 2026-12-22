@@ -1,6 +1,6 @@
 {
   "id": "radialwellendichtring_einbaumasse_welle_haerte",
-  "aussage": "Für die betriebssichere Funktion von Radialwellendichtringen (RWDR nach DIN 3760 / DIN 3761) müssen Welle und Aufnahmebohrung definierte Toleranzen, Rauheiten, Fasen und Mindesthärten einhalten. Die Welle erhält auf der Lauffläche die Durchmessertoleranz ISO h11 (Rundheit IT 8) und wird drallfrei (vorzugsweise durch Einstichschleifen) auf Ra = 0,2–0,8 µm, Rz = 1–4 µm und Rmax <= 6,3 µm bearbeitet (ttv Tech-Info 10/2023 empfiehlt enger Ra = 0,3–0,5 µm, Rz = 2–3 µm; VR Dichtungen nennt Ra = 0,1–0,8 µm, Rz = 1–5 µm); zu glatte Oberflächen (Rz < 1 µm bzw. Ra < 0,2 µm) verhindern den Schmierfilm und führen zu Verbrennung der Dichtlippe. Die Wellenhärte beträgt standardmäßig mindestens 45 HRC (bei v < 4 m/s), 55 HRC (v = 4–10 m/s oder starker Schmutz) bzw. 60 HRC (v > 10 m/s) bei mindestens 0,3 mm Einhärtetiefe (Pflicht bei FPM/FKM); für reibungsarme Membran-Dichtungen gibt VR Dichtungen abweichend 25–30 HRC (einfach), mind. 40 HRC (normal) und mind. 55 HRC (Schmutz) an. Die Aufnahmebohrung im Gehäuse erhält ISO H8, eine Einführfase (ttv: 10°–20°, VR: mind. 15°), gratfreie Übergänge, einen maximalen Eckenradius r1 = 0,5–0,7 mm (VR: r2 <= 0,7 mm), eine Bohrungstiefe t1 >= b + 0,5 bis b + 1,5 mm (VR: t1 >= B × 0,85, t2 >= B + 0,3 mm) sowie eine angepasste Rauheit (Gummisitz nach DIN: Ra = 1,6–6,3 µm / Rz = 10–25 µm, ttv-Empfehlung Rz = 8–15 µm; Metallsitz: Ra = 0,8–3,2 µm / Rz = 6,3–16 µm).",
+  "aussage": "Für die betriebssichere Funktion von Radialwellendichtringen (RWDR nach DIN 3760 / DIN 3761) müssen Welle und Aufnahmebohrung definierte Toleranzen, Rauheiten, Fasen und Mindesthärten einhalten. Die Welle erhält auf der Lauffläche die Durchmessertoleranz ISO h11 (Rundheit IT 8) und wird drallfrei (vorzugsweise durch Einstichschleifen) auf Ra = 0,2–0,8 µm, Rz = 1–4 µm und Rmax <= 6,3 µm bearbeitet (ttv Tech-Info 10/2023 empfiehlt enger Ra = 0,3–0,5 µm, Rz = 2–3 µm; VR Dichtungen nennt Ra = 0,1–0,8 µm, Rz = 1–5 µm); zu glatte Oberflächen (Rz < 1 µm bzw. Ra < 0,2 µm) verhindern den Schmierfilm und führen zu Verbrennung der Dichtlippe. Der Wellenrand erhält nach ttv einen Radius R von mindestens 0,6 mm (Form A/B) bzw. 1,0 mm (Form AS/BS); VR Dichtungen nennt eine Einführfase der Welle von 1–2 mm unter 30°. Die Wellenhärte beträgt standardmäßig mindestens 45 HRC (bei v < 4 m/s), 55 HRC (v = 4–10 m/s oder starker Schmutz) bzw. 60 HRC (v > 10 m/s) bei mindestens 0,3 mm Einhärtetiefe (Pflicht bei FPM/FKM); für reibungsarme Membran-Dichtungen gibt VR Dichtungen abweichend 25–30 HRC (einfach), mind. 40 HRC (normal) und mind. 55 HRC (Schmutz) an. Die Aufnahmebohrung im Gehäuse erhält ISO H8, eine Einführfase (ttv: 10°–20°, VR: mind. 15°), gratfreie Übergänge, einen maximalen Eckenradius r1 = 0,5–0,7 mm (VR: r2 <= 0,7 mm), eine Bohrungstiefe t1 >= b + 0,5 bis b + 1,5 mm (VR: t1 >= B × 0,85, t2 >= B + 0,3 mm) sowie eine angepasste Rauheit (Gummisitz nach DIN: Ra = 1,6–6,3 µm / Rz = 10–25 µm, ttv-Empfehlung Rz = 8–15 µm; Metallsitz: Ra = 0,8–3,2 µm / Rz = 6,3–16 µm).",
   "werte": [
     {
       "name": "Welle Durchmessertoleranz Lauffläche",
@@ -63,8 +63,18 @@
       "einheit": "mm"
     },
     {
-      "name": "Welle Rundungs-/Einführfase Form A/B bzw. AS/BS (ttv)",
-      "bereich": [0.6, 1],
+      "name": "Welle Mindestradius R Form A/B (ttv)",
+      "wert": 0.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Welle Mindestradius R Form AS/BS (ttv)",
+      "wert": 1.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Welle Einführfase unter 30° (VR Dichtungen)",
+      "bereich": [1, 2],
       "einheit": "mm"
     },
     {

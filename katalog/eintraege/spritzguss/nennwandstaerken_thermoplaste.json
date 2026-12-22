@@ -1,11 +1,11 @@
 {
   "id": "nennwandstaerken_thermoplaste",
-  "aussage": "Die Nennwandstärken von Spritzgussbauteilen müssen innerhalb der werkstoffspezifischen Mindest- und Maximalgrenzen liegen (PP: 0,64 ... 3,81 mm, ABS: 1,14 ... 3,56 mm, PA6: 0,76 ... 2,92 mm, PC: 1,02 ... 3,81 mm, POM: 0,76 ... 3,05 mm).",
+  "aussage": "Die Nennwandstärken von Spritzgussbauteilen müssen innerhalb der werkstoffspezifischen Mindest- und Maximalgrenzen liegen (PP: 0,635 ... 3,81 mm, ABS: 1,143 ... 3,556 mm, Nylon/PA: 0,762 ... 2,921 mm, PC: 1,016 ... 3,81 mm, Acetal/POM: 0,762 ... 3,048 mm; Protolabs, empfohlen).",
   "werte": [
     {
       "name": "Wandstärkenbereich PP",
       "bereich": [
-        0.64,
+        0.635,
         3.81
       ],
       "einheit": "mm"
@@ -13,23 +13,23 @@
     {
       "name": "Wandstärkenbereich ABS",
       "bereich": [
-        1.14,
-        3.56
+        1.143,
+        3.556
       ],
       "einheit": "mm"
     },
     {
       "name": "Wandstärkenbereich PA6",
       "bereich": [
-        0.76,
-        2.92
+        0.762,
+        2.921
       ],
       "einheit": "mm"
     },
     {
       "name": "Wandstärkenbereich PC",
       "bereich": [
-        1.02,
+        1.016,
         3.81
       ],
       "einheit": "mm"
@@ -37,8 +37,8 @@
     {
       "name": "Wandstärkenbereich POM",
       "bereich": [
-        0.76,
-        3.05
+        0.762,
+        3.048
       ],
       "einheit": "mm"
     }
@@ -71,6 +71,12 @@
       "stelle": "Design Tips - Wall Thickness",
       "zitat": "Keep wall thickness consistent: Thick sections cool more slowly than thin sections, which can lead to sink, voids, and warping",
       "abgerufen": "2026-10-21"
+    },
+    {
+      "url": "https://www.protolabs.com/resources/design-tips/solving-wall-thickness-issues-in-molded-parts/",
+      "stelle": "Tabelle empfohlene Wandstärken je Harz",
+      "zitat": "ABS 0.045 in.-0.140 in. (1.143-3.556mm)",
+      "abgerufen": "2026-12-21"
     }
   ],
   "begruendung": "Zu dünne Wände lassen sich aufgrund des Druckabfalls in der Kavität nicht vollständig füllen (Short Shots). Zu dicke Wände führen zu extrem langen Kühlzeiten, Lunkern und Verzug.",

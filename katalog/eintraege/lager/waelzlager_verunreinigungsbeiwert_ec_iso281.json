@@ -1,0 +1,129 @@
+{
+  "id": "waelzlager_verunreinigungsbeiwert_ec_iso281",
+  "aussage": "Der Verunreinigungsbeiwert e_c nach DIN ISO 281 (bei SKF als η_c bezeichnet) bewertet den Einfluss fester Verunreinigungspartikel im Schmierstoff auf die Ermüdungslebensdauer über den Lebensdauerbeiwert a_ISO = f(e_c · C_u / P, κ). Feste Partikel ab etwa 10 µm hinterlassen beim Überrollen bleibende Eindrückungen in den Laufbahnen, die örtliche Spannungsspitzen erzeugen und die Lebensdauer verkürzen (HS Anhalt; NTN nennt Vertiefungen durch harte Partikel ohne Größenangabe). Die Anhaltswerte nach DIN ISO 281 (übereinstimmend bei NTN/Wälzlagerwissen und SKF Table 6) richten sich nach dem Sauberkeitsgrad und der Lagergröße (mittlerer Lagerdurchmesser bzw. Teilkreisdurchmesser D_pw / d_m < 100 mm gegenüber >= 100 mm): höchste Sauberkeit (Partikelgröße in Größenordnung der Schmierfilmdicke, Laborbedingungen) e_c = 1 für beide Bereiche; hohe Sauberkeit (extrem feine Ölfilterung; lebensdauergeschmierte Lager mit Dichtscheiben) 0,6 bis 0,8 (D_pw < 100 mm) bzw. 0,8 bis 0,9 (D_pw >= 100 mm); normale Sauberkeit (Feinfilter; lebensdauergeschmierte Lager mit Deckscheiben) 0,5 bis 0,6 bzw. 0,6 bis 0,8; leichte Verunreinigung (Lager ohne integrierte Dichtungen, grobe Filterung, Verschleißpartikel) 0,3 bis 0,5 bzw. 0,4 bis 0,6; typische Verunreinigung (grobe Filterung, Kontamination aus der Umgebung) 0,1 bis 0,3 bzw. 0,2 bis 0,4; starke Verunreinigung (unzureichende/beschädigte Abdichtung) 0 bis 0,1 für beide Bereiche; sehr starke Verunreinigung e_c = 0 für beide Bereiche.",
+  "werte": [
+    {
+      "name": "Grenz-Lagerdurchmesser D_pw / d_m für Richtwerttabelle e_c",
+      "wert": 100,
+      "einheit": "mm"
+    },
+    {
+      "name": "Partikelgröße ab der bleibende Laufbahneindrückungen entstehen (HS Anhalt)",
+      "wert": 10,
+      "einheit": "µm"
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei höchster Sauberkeit (D_pw < 100 mm und >= 100 mm)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei hoher Sauberkeit (D_pw < 100 mm)",
+      "bereich": [0.6, 0.8],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei hoher Sauberkeit (D_pw >= 100 mm)",
+      "bereich": [0.8, 0.9],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei normaler Sauberkeit (D_pw < 100 mm)",
+      "bereich": [0.5, 0.6],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei normaler Sauberkeit (D_pw >= 100 mm)",
+      "bereich": [0.6, 0.8],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei leichter Verunreinigung (D_pw < 100 mm)",
+      "bereich": [0.3, 0.5],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei leichter Verunreinigung (D_pw >= 100 mm)",
+      "bereich": [0.4, 0.6],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei typischer Verunreinigung (D_pw < 100 mm)",
+      "bereich": [0.1, 0.3],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei typischer Verunreinigung (D_pw >= 100 mm)",
+      "bereich": [0.2, 0.4],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei starker Verunreinigung (D_pw < 100 mm und >= 100 mm)",
+      "bereich": [0, 0.1],
+      "einheit": ""
+    },
+    {
+      "name": "Verunreinigungsbeiwert e_c bei sehr starker Verunreinigung (D_pw < 100 mm und >= 100 mm)",
+      "wert": 0,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Schmierungsauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Lebensdauerberechnung",
+      "Abdichtung"
+    ],
+    "groesse": [
+      "D_pw < 100 mm",
+      "D_pw >= 100 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Tabelle Verunreinigungsbeiwert eC (DIN ISO 281:2007)",
+      "zitat": "Verunreinigungen durch harte Partikel im Schmierstoff können zu Vertiefungen auf der Laufbahnoberfläche führen, die in oberflächenbedingten Schäden und einer Verkürzung der Lagerlebensdauer resultieren. Der Verunreinigungsbeiwert eC berücksichtigt dies und hängt vom Verschmutzungsgrad, der Lagergröße und der Schmierstoffviskosität (Schmierfilmdicke) ab.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, Table 6 Guideline values for factor ηc for different level of contamination, S. 104–105",
+      "zitat": "The scale for η refers only to typical solid contaminants. Contamination by water or other fluids detrimental to bearing life is not included. Because of strong abrasive wear in highly contaminated environments (ηc = 0), the useful life of the bearing can be significantly shorter than the rating life.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 36 (Grad der Verunreinigung im Lager mittels Beiwert ηC)",
+      "zitat": "Feste Partikel im Schmierstoff ab einer Größe von ca. 10 µm können beim Überrollen bleibende Eindrücke in den Laufbahnen hinterlassen (bei entsprechender Härte und Festigkeit).",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Harte Feststoffpartikel im Schmierstoff werden im Wälzkontakt überrollt und prägen plastische Eindrückungen in die Laufbahnen ein, an deren Rändern örtliche Spannungsspitzen entstehen und zu vorzeitiger Oberflächenermüdung führen (HS Anhalt, NTN).",
+  "ausnahmen": "Anwendungsgrenzen aus den Quellen: (1) Die Skala für e_c bzw. η_c gilt ausschließlich für typische feste Verunreinigungen; Kontamination durch Wasser oder andere lebensdauerschädigende Flüssigkeiten ist darin nicht erfasst (SKF Table 6 Footnote 1). (2) Bei starker bis sehr starker Verunreinigung (e_c = 0) kann die tatsächliche Gebrauchsdauer durch starken abrasiven Verschleiß deutlich kürzer ausfallen als die rechnerische Ermüdungslebensdauer (SKF). (3) Bei κ < 1 und Einsatz empfohlener EP-/AW-Additive unter 80 °C setzt eine lebensdauerverlängernde Additivwirkung bei SKF einen Beiwert η_c > 0,2 voraus (siehe waelzlager_viskositaetsverhaeltnis_kappa_mischreibung).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_ermuedungsgrenzbelastung_cu"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_viskositaetsverhaeltnis_kappa_mischreibung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    }
+  ]
+}

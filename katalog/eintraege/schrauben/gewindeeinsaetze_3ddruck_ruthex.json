@@ -161,9 +161,9 @@
     }
   ],
   "begruendung": "Die gerändelte Messing-Außenkontur verankert sich durch thermisches Plastifizieren im thermoplastischen Schichtgefüge und verhindert Auszug und Durchdrehen.",
-  "ausnahmen": "",
+  "ausnahmen": "Einsatzlängen und Vorlochdurchmesser stehen in keiner abrufbaren Quelle (Ruthex-Seite HTTP 429, CNC-Kitchen-Text ohne Tabelle): nicht belegt. Nur die Regel Sacklochtiefe = Einsatzlänge + ca. 1 mm ist belegt (CNC Kitchen).",
   "haerte": "hinweis",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "nicht_belegt",
   "beziehungen": [
     {
       "typ": "widerspricht",

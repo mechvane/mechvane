@@ -7,6 +7,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+### Added
+
+- New SolidCraft plugin **Bolted connection** (`mechvane-bolted`): pick a face, a sketch point or the rim of a flange and get the whole connection in one step. It drills every part of the stack, seats screw, washers and nut from SolidCraft's own parts library, joins them, picks the screw length for the stack and, for a blind thread, the engagement for the material with its source. One undo takes it all back, and a connection that would clash with a neighbour is not built. Bolt circles, countersunk screws and tapped holes included; your agent runs the same entry.
+- Tightening torque and preload for M5, M14, M16 and M20 (8.8, 10.9, 12.9; friction 0.14) in the knowledge catalog.
+- Design checks name curved faces that overhang (a cone, a lying cylinder, a rounded bottom edge) as a warning, and inside corner radii drawn in a sketch as they do fillets. The plugin asks for `inspect.overhang.report`, read-only, too.
+- Design checks find thin walls without a hole, such as a shell or a rib, measured by SolidCraft between flat faces. The same in the SolidCraft plugin, which asks for one more read-only command (`inspect.machinability`).
+
+### Changed
+
+- The knowledge search says what a hit does not cover: each hit lists the words of your question it does not contain (`missing`, instead of `matched`), and an answer that is probably a gap is marked `weak`. So your agent can see that a neighbouring entry is no answer and report the gap. The ranking is tuned anew on a larger set of questions.
+- Built and tested with **SolidCraft 0.68.0** (was 0.67.0); `mechvane setup` fetches it and the plugin workflow builds against it.
+- Replies too long for an agent are shortened with advice on how to ask for less: a wide `list_commands` filter gives ids and labels, long query replies in `run` and `command` are cut. What a change returns is never cut.
+- The checks plugin now reports the version of the release it ships with (it said 0.1.0 before); the package check fails if `plugin.json` and `pyproject.toml` disagree. The plugin approval hash includes the manifest version, so each plugin update asks for approval again.
+
+### Fixed
+
+- **Knowledge catalog checked entry by entry:** every entry was read against its sources and the corrections were checked a second time. Wrong formulas and values are fixed (minimum weld throat, equivalent moment of shafts, spring clearance, ISO 2768-1 coarse class, zinc coating thickness, plastic bearing clearance and others), statements no source carries are gone or marked, and several materials now state the strength that holds for the product form named.
+- Thread engagement in brass is 1.5 × d (was 1.2 × d, unverified), now with its source; a shorter thread in brass is reported.
+- Bolted connections refuse unknown fields in `placement`, `pattern` and `fasteners` and name the valid ones. Before, a misnamed field such as `count_x` was ignored and only one screw was built.
+- The design check no longer takes a through hole drawn in the profile of a plate for a blind hole, nor the bend of a sheet metal part for a slot. A material without a thread depth (copper, PETG) leaves only the threads unchecked, with a warning, instead of stopping the whole check. The same in the SolidCraft plugin.
+- Your work is safer: `run` and `command` no longer put another design into an open document or save it under another name unnoticed; `save_document(path)` saves to a new file, also when the old one was changed elsewhere; a joint that cannot be repaired stays; `export_gltf` writes only `.gltf` files in the workspace.
+- Inputs that were ignored without a word are refused with the valid fields named: filters of `find`, the `rotate` of `insert_part`, fields and double names of joints and constraints, the section of `verify_view`. `find` gives the total number of matches, a failed `insert_part` leaves nothing behind, and `measure` and `check_design` warn while the end of the part is rolled back.
+- Design checks: a hole behind a rounded outer corner is no longer said to have no wall, a pin left by a ring cut is no hole, and a tube is judged by its wall only. `find` calls holes drawn in a profile through holes.
+- Design checks: a thread through a fork counts the longest lug, not the sum of both.
+- The bill of materials no longer shows a mass that does not belong to the named material (it says what to assign instead) and lists components modelled in the assembly itself. ISO 286 tolerance M6 for 250 to 315 mm is -9/-41 µm.
+- Bolted connections: an air gap between the plates counts to the screw length and is reported, as is a plate that covers the screw head; a pattern without spacing and a name already used are refused. A failure keeps unsaved work, a plate that left the screw axis is reported, and a hole that could not be found is named.
+- Bolted connections: two connections named `Lid` and `Lid_1` no longer block each other, and repair never drops a plate that left the stack: it stops and names it.
+- Bill of materials: parts modelled inside a subassembly, loose bodies and missing part files are named instead of left out without a word, and the CSV has a column with the reason for a missing mass.
+
 ## [0.1.6] - 2026-12-19
 
 ### Added

@@ -1,6 +1,6 @@
 {
   "id": "waelzlager_haerteeinflussfaktor_fh",
-  "aussage": "Liegen Laufbahnen von Lagerringen, Wellen oder Führungen unter der für Wälzlagerstahl geforderten Sollhärte von 670 HV bzw. 58 HRC (typisch 58–64 HRC nach Schaeffler; Basiswert 654 HV10 nach MITCalc), sinken sowohl die dynamische als auch die statische Tragfähigkeit. Die wirksamen Tragzahlen werden mit dem dynamischen Härtefaktor fH und dem statischen Härtefaktor fH0 korrigiert: CH = fH · C und C0H = fH0 · C0 (Schaeffler MAI 56); in der Auslegung von Linear-Kugelbuchsen geht fH analog in die Lebensdauerformel L = ((fH · fc · fT / fw) · (C / Fm))³ · 5 · 10⁴ m und in den statischen Sicherheitsfaktor fs = (fH · fT · fC · C0) / Fmax ein (lineartechniklernen.de). Ab der Sollhärte (>= 58 HRC bzw. >= 670 HV; bei einigen Linearführungen Bezugswert 60 HRC) beträgt fH = 1,0, und eine weitere Härtesteigerung liefert keinen Tragzahlzuschlag (MITCalc). Unterhalb der Sollhärte fällt fH stark ab und variiert hersteller- und bauartabhängig (z. B. SBN/PM Längsführungen: 57 HRC -> 0,96; 56 HRC -> 0,89; 55 HRC -> 0,81; 54 HRC -> 0,75; 52 HRC -> 0,67; 50 HRC -> 0,60; 40 HRC -> 0,3; 30 HRC -> 0,2; 20 HRC -> 0,1; 10 HRC -> 0,07; dagegen Dr. Tretter / NB Kugelbuchsen: 56 HRC -> 0,9; 55 HRC -> 0,8; 54 HRC -> 0,7; 52 HRC -> 0,6; 49 HRC -> 0,5; 46 HRC -> 0,4; 42 HRC -> 0,3; 33 HRC -> 0,2; 20 HRC -> 0,1).",
+  "aussage": "Liegen Laufbahnen von Lagerringen, Wellen oder Führungen unter der für Wälzlagerstahl geforderten Sollhärte von 58 HRC (rund 653 HV nach SBN/PM; Schaeffler HR 1 S. 178 fordert für Laufbahnen bei Direktlagerung 670 bis 840 HV; typisch 58–64 HRC nach Schaeffler MAI 56; Basiswert 654 HV10 nach MITCalc). Die Kernhärte der Nadelrollen (mindestens 670 HV, Schaeffler HR 1 S. 1089) ist davon getrennt und keine Laufbahnangabe, sinken sowohl die dynamische als auch die statische Tragfähigkeit. Die wirksamen Tragzahlen werden mit dem dynamischen Härtefaktor fH und dem statischen Härtefaktor fH0 korrigiert: CH = fH · C und C0H = fH0 · C0 (Schaeffler MAI 56); in der Auslegung von Linear-Kugelbuchsen geht fH analog in die Lebensdauerformel L = ((fH · fc · fT / fw) · (C / Fm))³ · 5 · 10⁴ m und in den statischen Sicherheitsfaktor fs = (fH · fT · fC · C0) / Fmax ein (lineartechniklernen.de). Ab der Sollhärte (>= 58 HRC bzw. rund 653 HV; bei Schaeffler-Direktlagerung mindestens 670 HV nach HR 1 S. 178; bei einigen Linearführungen Bezugswert 60 HRC) beträgt fH = 1,0, und eine weitere Härtesteigerung liefert keinen Tragzahlzuschlag (MITCalc). Unterhalb der Sollhärte fällt fH stark ab und variiert hersteller- und bauartabhängig (z. B. SBN/PM Längsführungen: 57 HRC -> 0,96; 56 HRC -> 0,89; 55 HRC -> 0,81; 54 HRC -> 0,75; 52 HRC -> 0,67; 50 HRC -> 0,60; 40 HRC -> 0,3; 30 HRC -> 0,2; 20 HRC -> 0,1; 10 HRC -> 0,07; dagegen Dr. Tretter / NB Kugelbuchsen: 56 HRC -> 0,9; 55 HRC -> 0,8; 54 HRC -> 0,7; 52 HRC -> 0,6; 49 HRC -> 0,5; 46 HRC -> 0,4; 42 HRC -> 0,3; 33 HRC -> 0,2; 20 HRC -> 0,1).",
   "werte": [
     {
       "name": "Wirksame dynamische Tragzahl bei Minderhärte (Schaeffler MAI 56)",
@@ -18,7 +18,12 @@
       "einheit": "HRC"
     },
     {
-      "name": "Mindest-Oberflächenhärte der Laufbahn für fH = 1 in Vickers (Schaeffler HR 1 / MAI 56)",
+      "name": "Mindest-Oberflächenhärte Laufbahn bei Direktlagerung (Schaeffler HR 1, S. 178; Forderung 670 bis 840 HV)",
+      "wert": 670,
+      "einheit": "HV"
+    },
+    {
+      "name": "Kernhärte der Nadelrollen, getrennt von der Laufbahnhärte (Schaeffler HR 1, S. 1089, Axial-Nadellager; Mindestwert)",
       "wert": 670,
       "einheit": "HV"
     },
@@ -28,7 +33,7 @@
       "einheit": "HV10"
     },
     {
-      "name": "Härtefaktor fH bei Sollhärte (>= 58 HRC / >= 670 HV)",
+      "name": "Härtefaktor fH bei Sollhärte (>= 58 HRC / rund 653 HV)",
       "wert": 1,
       "einheit": ""
     },
@@ -152,9 +157,21 @@
       "stelle": "lineartechniklernen.de – Berechnungsgrundlagen Kugelbuchsen, Abschnitt Statischer Sicherheitsfaktor fs",
       "zitat": "Der Härtefaktor fH verändert die statische Tragzahl, [...] nicht dieselbe Härte wie Wälzlagerstahl erreicht. Dies gilt zum Beispiel für rostfreien Stahl.",
       "abgerufen": "2026-12-18"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Wälzlagerkatalog HR 1, S. 178 (Laufbahnen bei Direktlagerung, Oberflächenhärte und Härtetiefe)",
+      "zitat": "Bei einsatz-, flamm- oder induktionsgehärteten Stählen sind eine Oberflächenhärte von 670 HV bis 840 HV und eine ausreichende Härtetiefe CHD oder SHD sicherzustellen.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Wälzlagerkatalog HR 1, S. 1089 (Axial-Nadellager, Nadelrollen)",
+      "zitat": "Sie haben eine Härte von mindestens 670 HV",
+      "abgerufen": "2026-12-22"
     }
   ],
-  "begruendung": "Standard-Tragzahlen von Wälzlagern und Wälzführungen setzen gehärtete Laufbahnen mit 58–64 HRC bzw. mindestens 670 HV voraus (Schaeffler MAI 56, SBN). Bei geringerer Laufbahnhärte sinken die zulässige Beanspruchung gegen Wälzermüdung sowie gegen plastische Verformung, weshalb die dynamische Tragzahl C mit fH und die statische Tragzahl C0 mit fH0 abgemindert werden; zusätzlich steigt bei abnehmender Härte der Laufbahnverschleiß als lebensdauerbegrenzender Faktor (Schaeffler MAI 56).",
+  "begruendung": "Standard-Tragzahlen von Wälzlagern und Wälzführungen setzen gehärtete Laufbahnen mit 58–64 HRC bzw. rund 653 HV voraus (Schaeffler MAI 56, SBN). Bei geringerer Laufbahnhärte sinken die zulässige Beanspruchung gegen Wälzermüdung sowie gegen plastische Verformung, weshalb die dynamische Tragzahl C mit fH und die statische Tragzahl C0 mit fH0 abgemindert werden; zusätzlich steigt bei abnehmender Härte der Laufbahnverschleiß als lebensdauerbegrenzender Faktor (Schaeffler MAI 56).",
   "ausnahmen": "(1) Werkstoffbeschränkung: Die Härtefaktoren gelten nur für Wälzlagerstähle oder ähnlich legierte Stähle mit entsprechendem Reinheitsgrad und Gefüge (MITCalc nennt Stahlkugeln oder ähnliche Stahllegierungen); für Guss, unlegierte Stähle und Nichteisenmetalle dürfen sie nicht angewandt werden (Schaeffler MAI 56). (2) Keine Erhöhung über 1,0: Eine Härtesteigerung über den Basiswert (z. B. 654 HV10 bzw. >= 58–60 HRC) erhöht fH nicht (MITCalc). (3) Abweichungen zwischen Herstellern, Bauarten und fH/fH0: Je nach Bauart und Herstellerkurve weichen die Faktoren leicht ab (z. B. bei 54 HRC: fH = 0,70 bei NB/Dr. Tretter gegenüber 0,75 bei SBN/PM; bei 56 HRC: 0,9 vs. 0,89); zudem unterscheiden Kataloge wie Schaeffler MAI 56 zwischen dem dynamischen Faktor fH und dem statischen Faktor fH0, wobei fH0 im Diagramm bei gleicher Minderhärte kleiner ist als fH.",
   "haerte": "hinweis",
   "pruefstatus": "offen",

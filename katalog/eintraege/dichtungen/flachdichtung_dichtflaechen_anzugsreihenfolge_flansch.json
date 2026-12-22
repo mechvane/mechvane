@@ -1,6 +1,6 @@
 {
   "id": "flachdichtung_dichtflaechen_anzugsreihenfolge_flansch",
-  "aussage": "Flachdichtungen dichten statisch zwischen zwei planparallelen Flanschflächen ab, indem die Schraubenvorspannkraft eine ausreichende Flächenpressung erzeugt, die über dem Fluiddruck liegt, die Rauheitstäler schließt (Einbau-Flächenpressung Qmin(L) bzw. Restpressung nach Entlastung Qsmin(L) nach DIN EN 13555) und unterhalb der zulässigen Grenzpressung bleibt. Für die Oberflächenrauheit der Dichtflächen nach EN 1092-1 gelten (Trelleborg FlatSeal Guide 6): glatte Dichtflächen (Form A), Dichtleisten (Form B1) sowie Vor-/Rücksprung (Form E, F) Ra = 3,2–12,5 µm (Rz = 12,5–50 µm); feinere Dichtleisten (Form B2) sowie Nut und Feder (Form C, D) für hohe Druckstufen und Metalldichtungen Ra = 0,8–3,2 µm (Rz = 3,2–12,5 µm), wobei gefräste Flächen eher niedrigere und konzentrisch gedrehte Flächen eher größere Rauheiten bevorzugen. Bei der Flanschmontage muss die Flachdichtung trocken (ohne Gleitmittel auf der Dichtung), sauber und zentriert eingelegt und die geschmierten Schrauben müssen mit kalibriertem Drehmomentschlüssel gleichmäßig über Kreuz in mindestens 4 Stufen angezogen werden (KLINGER / VCI): zuerst handfest, dann über Kreuz auf 30 %, 60 % und 100 % des Zieldrehmoments, gefolgt von einem abschließenden umlaufenden Kontrollrundgang mit 100 % (beim VCI-Verfahren ggf. wiederholt, bis kein Setzen mehr feststellbar ist).",
+  "aussage": "Flachdichtungen dichten statisch zwischen zwei planparallelen Flanschflächen ab, indem die Schraubenvorspannkraft eine ausreichende Flächenpressung erzeugt, die die Rauheitstäler schließt (Einbau-Flächenpressung Qmin(L) bzw. Restpressung nach Entlastung Qsmin(L) nach DIN EN 13555) und unterhalb der zulässigen Grenzpressung bleibt. Für die Oberflächenrauheit der Dichtflächen nach EN 1092-1 gelten (Trelleborg FlatSeal Guide 6): glatte Dichtflächen (Form A), Dichtleisten (Form B1) sowie Vor-/Rücksprung (Form E, F) Ra = 3,2–12,5 µm (Rz = 12,5–50 µm); feinere Dichtleisten (Form B2) sowie Nut und Feder (Form C, D) für hohe Druckstufen und Metalldichtungen Ra = 0,8–3,2 µm (Rz = 3,2–12,5 µm), wobei gefräste Flächen eher niedrigere und konzentrisch gedrehte Flächen eher größere Rauheiten bevorzugen. Bei der Flanschmontage muss die Flachdichtung trocken (ohne Gleitmittel auf der Dichtung), sauber und zentriert eingelegt und die geschmierten Schrauben müssen mit kalibriertem Drehmomentschlüssel gleichmäßig über Kreuz in mindestens 4 Stufen angezogen werden (KLINGER / VCI): zuerst handfest, dann über Kreuz auf 30 %, 60 % und 100 % des Zieldrehmoments, gefolgt von einem abschließenden umlaufenden Kontrollrundgang mit 100 % (KLINGER; beim VCI-Verfahren folgt auf die Stufen 30/60/100 % ein umlaufendes Nachziehen, bis kein Setzen mehr feststellbar ist).",
   "werte": [
     {
       "name": "Mittenrauwert Ra Dichtflächen Form A, B1, E, F (EN 1092-1 / Trelleborg)",
@@ -38,7 +38,7 @@
       "einheit": "%"
     },
     {
-      "name": "Drehmomentstufe 3 über Kreuz und abschließender Rundgang (KLINGER / VCI)",
+      "name": "Drehmomentstufe 3 über Kreuz (KLINGER / VCI); abschließender 100-%-Rundgang nur KLINGER",
       "wert": 100,
       "einheit": "%"
     }
@@ -93,12 +93,6 @@
       "url": "https://www.klinger-kempchen.de/wp-content/uploads/2020/07/Qmin-Erklaerung_deu.pdf",
       "stelle": "KLINGER Kempchen – Erklärung der Messwerte Qmin(L) und Qsmin(L) gemessen nach DIN EN 13555, S. 1",
       "zitat": "Qsmin(L) sind die Messwerte die die Leckageklassen bei der Entlastung (Flächenpressungsrücknahme) schneiden. Ausschlaggebend ist hier die zuvor aufgebrachte Flächenpressung (QA).",
-      "abgerufen": "2026-12-02"
-    },
-    {
-      "url": "https://de.wikipedia.org/wiki/Flachdichtung",
-      "stelle": "Wikipedia – Flachdichtung, Abschnitt „Grundlagen“",
-      "zitat": "Die Verbindung wird nach dem Einlegen der Dichtung verpresst. Der Pressdruck muss über dem Druck des Fluids in der Anlage liegen. Die Kraft zur Erzeugung der geforderten Flächenpressung wird meist mit Schraubverbindungen erzielt.",
       "abgerufen": "2026-12-02"
     }
   ],

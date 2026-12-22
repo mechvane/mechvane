@@ -1,16 +1,14 @@
 {
   "id": "unwirksame_sicherungselemente",
-  "aussage": "Federringe (DIN 127, DIN 128, DIN 6905, DIN 7980), Federscheiben (DIN 137, DIN 6904), Zahnscheiben (DIN 6797, DIN 6906) und Fächerscheiben (DIN 6798, DIN 6907) besitzen keinerlei Sicherungswirkung gegen Losdrehen oder Lockern. Von der Verwendung mit Schrauben der Festigkeitsklasse 8.8 oder höher muss abgeraten werden.",
-  "werte": [
-    {
-      "name": "Sicherungswirkung gegen Losdrehen",
-      "wert": 0,
-      "einheit": "%"
-    }
-  ],
+  "aussage": "Federringe (DIN 127, DIN 128, DIN 6905, DIN 7980), Federscheiben (DIN 137, DIN 6904), Zahnscheiben (DIN 6797, DIN 6906) und Fächerscheiben (DIN 6798, DIN 6907) haben in Verbindung mit vergüteten Schrauben (Festigkeitsklassen 8.8, 10.9, 12.9) keine Sicherungswirkung gegen selbsttätiges Losdrehen; bei niedrigfesten Schrauben (< 8.8) eignen sie sich als Setzsicherung meist nur ungenügend. Bei Neukonstruktionen wird empfohlen, auf derartige Unterlegelemente zu verzichten. Würth: keinerlei Sicherungswirkung, weder gegen Lockern noch gegen Losdrehen; von der Verwendung mit Schrauben der Festigkeitsklasse >= 8.8 muss abgeraten werden.",
+  "werte": [],
   "geltungsbereich": {
-    "werkstoff": ["Stahl"],
-    "verfahren": ["Schraubverbindung"],
+    "werkstoff": [
+      "Stahl"
+    ],
+    "verfahren": [
+      "Schraubverbindung"
+    ],
     "feature": [
       "Federring",
       "Federscheibe",
@@ -19,20 +17,30 @@
       "Schraubensicherung"
     ],
     "groesse": [],
-    "festigkeitsklasse": ["8.8", "10.9", "12.9"]
+    "festigkeitsklasse": [
+      "8.8",
+      "10.9",
+      "12.9"
+    ]
   },
   "herkunft": "norm_sekundaer",
   "quellen": [
     {
-      "url": "https://www.wuerth-industrie.com/web/media/downloads/brochures/de_wis/dino-technik.pdf",
-      "stelle": "Kapitel 7.4.1 (Unwirksame Sicherungselemente)",
-      "zitat": "Die nachfolgend aufgeführten Produkte besitzen keinerlei [...] Sicherungswirkung, weder in Bezug auf das Lockern [...] noch in Bezug auf das Losdrehen [...] Von einer Verwendung [...] mit Schrauben der Festigkeitsklasse ≥ 8.8 muss abgeraten [...] werden [...] Federringe DIN 127, DIN 128, DIN 6905, DIN 7980 [...] Federscheiben DIN 137, DIN 6904 [...] Zahnscheiben DIN 6797, DIN 6906 [...] Fächerscheiben DIN 6798, DIN 6907",
-      "abgerufen": "2026-10-21"
+      "url": "https://www.wuerth-industrie.ch/web/media/downloads/pdf/exclude/2018_Broschuere_Connect_Band_V.pdf",
+      "stelle": "Kapitel 6.2 Unwirksame Sicherungselemente",
+      "zitat": "Die in Tabelle 6 aufgeführten Unterlegelemente haben in Verbindung mit vergüteten Schrauben (Festigkeitsklassen 8.8, 10.9, 12.9) keine Sicherungswirkung gegen selbsttätiges Losdrehen.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.wuerth-industrie.com/web/media/pictures/wuerthindustrie/technikportal/Schraubensicherung_Sicherungselemente.pdf",
+      "stelle": "Kapitel 7.4.1 (Unwirksame Sicherungselemente), Seite 1803",
+      "zitat": "Die nachfolgend aufgeführten Produkte besitzen keinerlei Sicherungswirkung, weder in Bezug auf das Lockern, noch in Bezug auf das Losdrehen. Von einer Verwendung mit Schrauben der Festigkeitsklasse ≥ 8.8 muss abgeraten werden.",
+      "abgerufen": "2026-12-22"
     }
   ],
-  "begruendung": "Diese federnden Elemente sind bereits bei geringen Vorspannkräften vollständig flachgedrückt. Unter dynamischer Querbelastung federn sie nicht nach und können den Setzbetrag hochfester Schrauben nicht ausgleichen. Die entsprechenden DIN-Normen wurden vom Deutschen Institut für Normung (DIN) offiziell zurückgezogen.",
-  "ausnahmen": "Keine bei Schrauben der Festigkeitsklasse >= 8.8.",
+  "begruendung": "Die entsprechenden Normen wurden laut Quelle schon vor längerer Zeit ersatzlos zurückgezogen.",
+  "ausnahmen": "Bei Schrauben der Festigkeitsklasse < 8.8 ist die Wirkung als Setzsicherung laut Quelle meist nur ungenügend, nicht ausgeschlossen.",
   "haerte": "fehler",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

@@ -14,9 +14,10 @@ from .solidcraft import Session
 class QueryList(list):
     """A list of query results supporting dict-like access for compatibility."""
 
-    def __init__(self, items, what):
-        super().__init__(items)
+    def __init__(self, items, what, limit=None):
+        super().__init__(items if limit is None else items[:limit])
         self.what = what
+        self.total = len(items)  # matches before `limit` cut them
 
     def get(self, key, default=None):
         if key in ("items", self.what):
@@ -245,7 +246,7 @@ def _transform_edge(e, m):
     return e
 
 
-def _query_faces(doc, targets, where, limit, tl_map, tl_by_name):
+def _query_faces(doc, targets, where, tl_map, tl_by_name):
     items = []
     want_type = where.get("type") if where else None
     want_normal = _parse_normal(where.get("normal")) if (where and "normal" in where) else None
@@ -273,10 +274,10 @@ def _query_faces(doc, targets, where, limit, tl_map, tl_by_name):
 
             cyl = f.get("cylinder")
             diam = (2.0 * cyl["radius"]) if cyl else None
-            if want_diam and (diam is None or not _match_num(diam, want_diam)):
+            if want_diam is not None and (diam is None or not _match_num(diam, want_diam)):
                 continue
 
-            if want_area and not _match_num(f.get("area"), want_area):
+            if want_area is not None and not _match_num(f.get("area"), want_area):
                 continue
 
             pick = f.get("point") or f.get("centroid")
@@ -305,15 +306,14 @@ def _query_faces(doc, targets, where, limit, tl_map, tl_by_name):
                 item["origin"] = [round(x, 4) for x in cyl["origin"]]
 
             items.append(item)
-            if len(items) >= limit:
-                return items
     return items
 
 
-def _query_edges(doc, targets, where, limit, tl_map, tl_by_name):
+def _query_edges(doc, targets, where, tl_map, tl_by_name):
     items = []
     want_edge = where.get("edge") or where.get("type") if where else None
     want_len = where.get("length") if where else None
+    want_diam = where.get("diameter") if where else None
     want_near = where.get("near") if where else None
     within = where.get("within", 1.0) if where else 1.0
     want_feature = where.get("feature") if where else None
@@ -355,8 +355,13 @@ def _query_edges(doc, targets, where, limit, tl_map, tl_by_name):
                     continue
                 if w_e == "line" and etype != "line":
                     continue
+                if w_e == "other" and etype != "other":
+                    continue
 
-            if want_len and not _match_num(e["length"], want_len):
+            if want_len is not None and not _match_num(e["length"], want_len):
+                continue
+
+            if want_diam is not None and not _match_num(diameter, want_diam):
                 continue
 
             pick = e["mid"]
@@ -385,12 +390,10 @@ def _query_edges(doc, targets, where, limit, tl_map, tl_by_name):
                     item["center"] = [round(x, 4) for x in center]
 
             items.append(item)
-            if len(items) >= limit:
-                return items
     return items
 
 
-def _query_holes(doc, targets, where, limit, tl_map, tl_by_name):
+def _query_holes(doc, targets, where, tl_map, tl_by_name):
     items = []
     want_diam = where.get("diameter") if where else None
     want_through = where.get("through") if where else None
@@ -481,9 +484,7 @@ def _query_holes(doc, targets, where, limit, tl_map, tl_by_name):
                     if end_caps:
                         is_through = False
             elif feat_id is not None:
-                end_caps = [f for f in faces if _is_end_cap(f, feat_id)]
-                if end_caps:
-                    is_through = False
+                is_through = not g.has_floor(faces, feat_id, center, axis, r, meas_len)
 
             # Pick point: opening at the top / entry side along axis
             half_d = depth / 2.0
@@ -491,13 +492,13 @@ def _query_holes(doc, targets, where, limit, tl_map, tl_by_name):
             end2 = g.add(center, g.scale(axis, -half_d))
             pick = end1 if end1[2] >= end2[2] else end2
 
-            if want_diam and not _match_num(d, want_diam):
+            if want_diam is not None and not _match_num(d, want_diam):
                 continue
 
             if want_through is not None and bool(want_through) != is_through:
                 continue
 
-            if want_depth and not _match_num(depth, want_depth):
+            if want_depth is not None and not _match_num(depth, want_depth):
                 continue
 
             if want_near and not (_match_near(pick, want_near, within) or _match_near(center, want_near, within)):
@@ -525,13 +526,44 @@ def _query_holes(doc, targets, where, limit, tl_map, tl_by_name):
                 item["occurrence"] = bt["occurrence"]
 
             items.append(item)
-            if len(items) >= limit:
-                return items
     return items
 
 
 def s_feat_match(name, query):
     return str(query).lower() in name.lower()
+
+
+_WHERE_FIELDS = {
+    "faces": ("type", "normal", "diameter", "area"),
+    "edges": ("type", "edge", "length", "diameter"),
+    "holes": ("diameter", "depth", "through"),
+}
+_WHERE_TYPES = {
+    "faces": ("plane", "planar", "cylinder", "cylindrical", "other"),
+    "edges": ("line", "circle", "arc", "other"),
+}
+
+
+def _check_where(what: str, where: dict, kind: str) -> None:
+    """Refuse a filter that would be ignored: the picks found go straight into fillets and holes (#396)."""
+    common = ("body", "feature", "near", "within") + (("occurrence",) if kind == "assembly" else ())
+    g.known_fields(where, _WHERE_FIELDS[what] + common, f"`where` for {what}")
+    if where.get("type") is not None and where.get("edge") is not None:
+        raise ValueError("give `type` or `edge` (the same filter), not both")
+    for k in ("type", "edge"):
+        if where.get(k) is not None and str(where[k]).lower() not in _WHERE_TYPES[what]:
+            raise ValueError(f"unknown {k} {where[k]!r} for {what}; valid: {', '.join(_WHERE_TYPES[what])}")
+    if where.get("normal") is not None and _parse_normal(where["normal"]) is None:
+        raise ValueError(f"normal must be '+X' to '-Z' or a vector [x, y, z], got {where['normal']!r}")
+    if where.get("within") is not None and not where.get("near"):
+        raise ValueError("`within` needs `near` [x, y, z]")
+    for k in ("diameter", "area", "length", "depth"):
+        v = where.get(k)
+        ok = v is None or (isinstance(v, (int, float)) and not isinstance(v, bool)) or (
+            isinstance(v, (list, tuple)) and len(v) == 2 and isinstance(v[1], (int, float))
+            and (isinstance(v[0], (int, float)) or v[0] in (">", ">=", "<", "<=", "==", "=")))
+        if not ok:
+            raise ValueError(f"{k} takes a number, a range [min, max] or an operator like ['>', 5], got {v!r}")
 
 
 def find(document_or_doc, what: str, where: dict | None = None, limit: int = 50, ws=None):
@@ -549,19 +581,22 @@ def find(document_or_doc, what: str, where: dict | None = None, limit: int = 50,
         raise ValueError(f"unknown query type {what!r}, must be 'faces', 'edges', or 'holes'")
 
     where = where or {}
+    _check_where(what, where, target_doc.kind)
+    if limit < 1:
+        raise ValueError("limit must be at least 1")
     targets = _collect_bodies(target_doc, where)
     tl, tl_map, tl_by_name = _get_timeline_info(target_doc.session)
 
     if what == "faces":
-        res = _query_faces(target_doc, targets, where, limit, tl_map, tl_by_name)
+        res = _query_faces(target_doc, targets, where, tl_map, tl_by_name)
     elif what == "edges":
-        res = _query_edges(target_doc, targets, where, limit, tl_map, tl_by_name)
+        res = _query_edges(target_doc, targets, where, tl_map, tl_by_name)
     elif target_doc.kind == "assembly":
-        res = _assembly_holes(target_doc, targets, where, limit)
+        res = _assembly_holes(target_doc, targets, where)
     else:
-        res = _query_holes(target_doc, targets, where, limit, tl_map, tl_by_name)
+        res = _query_holes(target_doc, targets, where, tl_map, tl_by_name)
 
-    return QueryList(res, what)
+    return QueryList(res, what, limit)
 
 
 class _PartView:
@@ -572,7 +607,7 @@ class _PartView:
         self.session = session
 
 
-def _assembly_holes(doc, targets, where, limit):
+def _assembly_holes(doc, targets, where):
     """Holes of an assembly: queried in each linked part file, where the hole features live
     (the assembly timeline only knows the insert features), then moved into world coordinates."""
     part_where = {k: v for k, v in where.items() if k not in ("near", "within", "occurrence", "body")}
@@ -583,7 +618,7 @@ def _assembly_holes(doc, targets, where, limit):
     unlinked = [bt for bt in targets if bt.get("component") not in links_by_comp]
     if unlinked:
         _, tl_map, tl_by_name = _get_timeline_info(doc.session)
-        items.extend(_query_holes(doc, unlinked, where, limit, tl_map, tl_by_name))
+        items.extend(_query_holes(doc, unlinked, where, tl_map, tl_by_name))
     seen = set()
     try:
         for bt in targets:
@@ -601,7 +636,7 @@ def _assembly_holes(doc, targets, where, limit):
             part_targets = _collect_bodies(view, {})
             _, tl_map, tl_by_name = _get_timeline_info(view.session)
             m = bt["transform"]
-            for h in _query_holes(view, part_targets, part_where, 10_000, tl_map, tl_by_name):
+            for h in _query_holes(view, part_targets, part_where, tl_map, tl_by_name):
                 h = dict(h)
                 h["pick"] = [round(x, 4) for x in g.apply_point(m, h["pick"])]
                 h["center"] = [round(x, 4) for x in g.apply_point(m, h["center"])]
@@ -614,8 +649,6 @@ def _assembly_holes(doc, targets, where, limit):
                 if near and not (_match_near(h["pick"], near, within) or _match_near(h["center"], near, within)):
                     continue
                 items.append(h)
-                if len(items) >= limit:
-                    return items
     finally:
         for r in readers.values():
             r.close()

@@ -70,7 +70,7 @@
     }
   ],
   "begruendung": "Abrupte Querschnittssprünge stören den gleichmäßigen Kraftfluss, verdichten die Kraftlinien am Übergang und erzeugen einen mehrachsigen Zugspannungszustand im Kerbgrund, der bei dynamischer Beanspruchung (insbesondere Umlaufbiegung) Ermüdungsrisse einleitet. Große Übergangsradien, ausgerundete Freistiche (DIN 509 Form H), eine strömungsgünstige Konturführung und gezielt gesetzte Entlastungskerben lenken den Kraftfluss weicher um und bauen die Spitzenspannung σmax = αk · σn ab; das Entkoppeln verschiedener Kerben verhindert deren gegenseitige Verstärkung.",
-  "ausnahmen": "Entlastungskerben erhöhen zwangsläufig die Spannungen in benachbarten, zuvor weniger belasteten Querschnitten (Einbock Akademie) und müssen daher geometrisch passend (Nuttiefe, Abstand) ausgelegt werden. Große Übergangsradien dürfen an Lagersitzen oder Nabenanschlägen nicht mit der Fase des Gegenbauteils kollidieren (Aufreiten); dort sind genormte Freistiche (DIN 509) oder Übergangsradien r_a < r_s,min vorzusehen.",
+  "ausnahmen": "Entlastungskerben beteiligen laut Einbock Akademie andere Bereiche stärker an der Lastübertragung, dort steigt die Spannung, und müssen daher geometrisch passend (Nuttiefe, Abstand) ausgelegt werden. An Lagersitzen kann eine Verrundung das Anschlagen des Gegenbauteils verhindern; dort einen Freistich vorsehen (maschinenbau-wissen.de).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

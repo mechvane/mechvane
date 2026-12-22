@@ -1,6 +1,6 @@
 {
   "id": "stiftschrauben_einschraubende_leichtmetall_din835_din940",
-  "aussage": "Genormte Einschraubenden b1 für Stiftschrauben in Leichtmetalle und Aluminiumlegierungen: DIN 835: Einschraubende e ≈ 2,0 * d; DIN 940: Einschraubende e ≈ 2,5 * d.",
+  "aussage": "Genormte Einschraubenden b1 für Stiftschrauben: DIN 835: Einschraubende e ≈ 2,0 * d (Reyher, M6 bis M16); DIN 940: Einschraubende e ≈ 2,5 * d (M4 bis M24, laut DIN-Media-Abstract hauptsächlich für Leichtmetalle geringer Festigkeit).",
   "werte": [
     {
       "name": "Einschraubende DIN 835",
@@ -15,11 +15,7 @@
   ],
   "geltungsbereich": {
     "werkstoff": [
-      "Aluminium",
-      "Leichtmetall",
-      "AlMg3",
-      "AlSi10Mg",
-      "Alu"
+      "Leichtmetall"
     ],
     "verfahren": [
       "Schraubmontage",
@@ -37,23 +33,30 @@
       "M6",
       "M8",
       "M10",
-      "M12"
+      "M12",
+      "M16",
+      "M20",
+      "M24"
     ],
-    "festigkeitsklasse": [
-      "8.8"
-    ]
+    "festigkeitsklasse": []
   },
   "herkunft": "norm_sekundaer",
   "quellen": [
     {
       "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
-      "stelle": "Seite TI-20 (DIN 835, DIN 940)",
-      "zitat": "Stiftschrauben [...] DIN 835 [...] Einschraubende ≈ 2 d",
+      "stelle": "Seite TI-18 (DIN 835)",
+      "zitat": "DIN 835 [...] Einschraubende ≈ 2 d",
       "abgerufen": "2026-10-21"
+    },
+    {
+      "url": "https://www.dinmedia.de/en/standard/din-940/392484462",
+      "stelle": "DIN Media, Abstract DIN 940:2025-08",
+      "zitat": "with a thread length bm at the stud end of approximately 2,5d, of product grade A. Studs complying with this document are intended for use mainly in light metals of low strength.",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Genormte Bemessung des Einschraubendes stellt sicher, dass Stiftschrauben in Leichtmetallen mit geringerer Scherfestigkeit beim Anziehen der Mutter nicht ausreißen.",
-  "ausnahmen": "",
+  "begruendung": "DIN 940 ist laut Abstract hauptsächlich für Leichtmetalle geringer Festigkeit vorgesehen.",
+  "ausnahmen": "Eine Eignung von DIN 835 für Leichtmetalle nennt die Quelle nicht.",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": []

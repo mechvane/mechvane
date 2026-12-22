@@ -1,9 +1,9 @@
 {
   "id": "direktverschraubung_thermoplaste_ecosyn_plast",
-  "aussage": "Werkstoffspezifische Einschraubtiefen für gewindefurchende Direktverschraubung nach Bossard ecosyn-plast: ABS/POM/PP: 2,00 * d1; PA 6 / PA 6.6: 1,70 * d1; PA 6-GF30: 1,90 * d1; PC (Polycarbonat): 2,20 * d1.",
+  "aussage": "Werkstoffspezifische Einschraubtiefen für gewindefurchende Direktverschraubung nach Bossard ecosyn-plast: ABS/PC-Blend / POM / PP: 2,00 * d1; PA 6 / PA 6.6: 1,70 * d1; PA 6-GF30: 1,90 * d1; PC (Polycarbonat): 2,20 * d1.",
   "werte": [
     {
-      "name": "Einschraubtiefe ABS / POM / PP",
+      "name": "Einschraubtiefe ABS/PC-Blend / POM / PP",
       "wert": 2.0,
       "einheit": "x Nenndurchmesser"
     },
@@ -25,7 +25,7 @@
   ],
   "geltungsbereich": {
     "werkstoff": [
-      "ABS",
+      "ABS/PC-Blend",
       "POM",
       "PP",
       "PA6",

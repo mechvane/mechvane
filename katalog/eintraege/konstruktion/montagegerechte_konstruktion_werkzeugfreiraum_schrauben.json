@@ -1,15 +1,10 @@
 {
   "id": "montagegerechte_konstruktion_werkzeugfreiraum_schrauben",
-  "aussage": "Montagegerechte Schraubverbindungen benötigen ausreichend axialen und radialen Werkzeugfreiraum sowie eindeutige Zugänglichkeit, damit Montage- und Prüfwerkzeuge kollisionsfrei angesetzt und betätigt werden können (Protolabs: Bohrungen in tiefen Taschen oder dicht an hohen Wänden erfordern lange, wenig steife Werkzeuge; Zugangswege möglichst frei halten). Maßgeblich für die Raumauslegung sind nicht der Gewinde- oder Schraubenkopfdurchmesser allein, sondern der Außendurchmesser des Steckschlüssels bzw. Ringschlüssels, der Schwenkbereich von Maul- und Ringschlüsseln sowie der Mindestabstand benachbarter Schrauben (Min P nach RoyMech z. B. 14 mm bei M3, 24 mm bei M6, 30 mm bei M8, 37 mm bei M10, 42 mm bei M12, 50 mm bei M16, 60 mm bei M20). Standard-Maulschlüssel besitzen ein um 15° (auch 75°) abgewinkeltes Maul für beengte Bauräume; Steckschlüsseleinsätze (Antriebsvierkante nach DIN 3120 / ISO 1174-1: 6,3 mm = 1/4\", 10 mm = 3/8\", 12,5 mm = 1/2\", 20 mm = 3/4\", 25 mm = 1\") benötigen nach konservativen RoyMech-Richtwerten bei M6–M12 Freiraumdurchmesser H von 26 bis 29 mm (M16: 42 mm, M20: 47 mm), während 12-Kant-Werkzeuge alle 30° angreifen können. Für Sechskantschrauben und -muttern sind die Schlüsselweiten nach ISO 272 / EN ISO 4014/4017/4032 vorzusehen (z. B. M3: 5,5 mm, M4: 7 mm, M5: 8 mm, M6: 10 mm, M8: 13 mm, M10: 16 mm, M12: 18 mm, M16: 24 mm, M20: 30 mm, M24: 36 mm); ältere DIN-931/933/934-Teile nutzen teils größere Schlüsselweiten (M10: 17 mm, M12: 19 mm, M14: 22 mm bzw. M22: 32 mm).",
+  "aussage": "Montagegerechte Schraubverbindungen benötigen ausreichend axialen und radialen Werkzeugfreiraum sowie eindeutige Zugänglichkeit, damit Montage- und Prüfwerkzeuge kollisionsfrei angesetzt und betätigt werden können (Protolabs: Bohrungen in tiefen Taschen oder dicht an hohen Wänden erfordern lange, wenig steife Werkzeuge; Zugangswege möglichst frei halten). Maßgeblich für die Raumauslegung sind nicht der Gewinde- oder Schraubenkopfdurchmesser allein, sondern der Außendurchmesser des Steckschlüssels bzw. Ringschlüssels, der Schwenkbereich von Maul- und Ringschlüsseln sowie der Mindestabstand benachbarter Schrauben (Min P nach RoyMech z. B. 14 mm bei M3, 24 mm bei M6, 30 mm bei M8, 37 mm bei M10, 42 mm bei M12, 50 mm bei M16, 60 mm bei M20). Standard-Maulschlüssel besitzen ein um 15° (auch 75°) abgewinkeltes Maul für beengte Bauräume; Steckschlüsseleinsätze (Antriebsvierkante nach DIN 3120 / ISO 1174-1: 6,3 mm = 1/4\", 10 mm = 3/8\", 12,5 mm = 1/2\", 20 mm = 3/4\", 25 mm = 1\") benötigen nach konservativen RoyMech-Richtwerten bei M6–M12 Freiraumdurchmesser H von 26 bis 29 mm (M16: 42 mm, M20: 47 mm). Für Sechskantschrauben und -muttern sind die Schlüsselweiten nach ISO 272 / EN ISO 4014/4017/4032 vorzusehen (z. B. M3: 5,5 mm, M4: 7 mm, M5: 8 mm, M6: 10 mm, M8: 13 mm, M10: 16 mm, M12: 18 mm, M16: 24 mm, M20: 30 mm, M24: 36 mm); ältere DIN-931/933/934-Teile nutzen teils größere Schlüsselweiten (M10: 17 mm, M12: 19 mm, M14: 22 mm bzw. M22: 32 mm).",
   "werte": [
     {
       "name": "Maulschlüssel-Abwinklung Standard (Wikipedia)",
       "wert": 15,
-      "einheit": "°"
-    },
-    {
-      "name": "Eingriffswinkel 12-Kant-Ringschlüssel bzw. -Stecknuss (Wikipedia)",
-      "wert": 30,
       "einheit": "°"
     },
     {

@@ -337,6 +337,7 @@ def _extract_holes(session, body_name: str, faces: list[dict], bbox: dict,
                 "origin": p0,
                 "center": center,
                 "length": length,
+                "arcs": g.cylinder_group_arcs(grp),
             })
             continue
 
@@ -359,11 +360,8 @@ def _extract_holes(session, body_name: str, faces: list[dict], bbox: dict,
                             and ":cbore:" not in f["name"] and ":csink:" not in f["name"]] if feat_id is not None else []
                 if end_caps:
                     is_blind = True
-        elif feat_id is not None:
-            # End cap faces belonging to this feature
-            end_caps = [f for f in faces if f["name"].startswith(f"F{feat_id}:") and not f.get("cylinder")]
-            if end_caps:
-                is_blind = True
+        else:
+            is_blind = g.has_floor(faces, feat_id, center, axis, r, length)
 
         closed_side = g.cylinder_group_closed_side(grp)
         (open_rounds if closed_side else holes).append({
@@ -419,6 +417,53 @@ def _extract_holes(session, body_name: str, faces: list[dict], bbox: dict,
             used_threads.add(th_idx)
 
     return holes, ext_cylinders, open_rounds
+
+
+OVERHANG_TOL = 0.5  # degrees: a 45 degree chamfer, the usual cure for an overhang, lies on the limit and not beyond it
+
+
+def _longest_run(session, body: str, hole: dict, edges: list[dict], span: tuple[float, float] | None = None) -> float | None:
+    """How much of a hole one lug holds, where it crosses separate lugs (a fork): its longest piece, within `span` along
+    its axis if given. Pieces with material beside the gap on two opposite sides (a channel crossing the hole, not the web of
+    a fork) belong together, without the gap.
+    None if the hole is in one piece or a face has no edges to tell (#397)."""
+    axis, ranges = hole["axis"], []
+    for name in hole["faces"]:
+        ts = [g.dot(p, axis) for e in edges if g.edge_touches(e.get("name", ""), name) for p in (e["start"], e["end"])]
+        if not ts:
+            return None
+        ranges.append([min(ts), max(ts)])
+    runs = []
+    for lo, hi in sorted(ranges):
+        if runs and lo <= runs[-1][1] + 0.05:
+            runs[-1][1] = max(runs[-1][1], hi)
+        else:
+            runs.append([lo, hi])
+    if len(runs) < 2:
+        return None
+    u = g.unit(g.cross(axis, [1.0, 0.0, 0.0] if abs(axis[0]) < 0.9 else [0.0, 1.0, 0.0]))
+    w = g.cross(axis, u)
+    base = g.sub(hole["center"], g.scale(axis, g.dot(hole["center"], axis)))
+    probes = []  # in the middle of each gap, eight points around the hole at one, two and three diameters off its axis
+    for a, b in zip(runs, runs[1:]):
+        mid = g.add(base, g.scale(axis, (a[1] + b[0]) / 2.0))
+        probes += [g.add(mid, g.add(g.scale(u, m * hole["diameter"] * math.cos(k * math.pi / 4)),
+                                    g.scale(w, m * hole["diameter"] * math.sin(k * math.pi / 4)))) for m in (1, 2, 3) for k in range(8)]
+    try:
+        inside = [r.get("class") == "inside" for r in session.cmd("inspect.classify_points", {"body": body, "points": probes})["results"]]
+    except Exception:  # an older SolidCraft or a mesh body: take the lugs as separate
+        inside = []
+    if span:
+        runs = [[max(lo, min(span)), min(hi, max(span))] for lo, hi in runs]
+    held = [max(0.0, runs[0][1] - runs[0][0])]
+    for i, (lo, hi) in enumerate(runs[1:]):
+        length = max(0.0, hi - lo)
+        at = inside[24 * i:24 * i + 24]
+        if any(at[8 * m + k] and at[8 * m + k + 4] for m in range(3) for k in range(4) if at):
+            held[-1] += length
+        else:
+            held.append(length)
+    return max(held)
 
 
 def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cfg: dict) -> dict:
@@ -481,7 +526,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
         h["t_range"] = (t_h_min, t_h_max)
 
         side_faces = [f for f in faces if f.get("plane_normal") and abs(g.dot(f["plane_normal"], axis)) < 0.1]
-        dist_faces = []
+        dist_faces, corners = [], []  # corners: edges beside the hole, (vector from the hole across its axis, face)
         for sf in side_faces:
             n = sf["plane_normal"]
             v_to_plane = g.sub(sf["point"], c)
@@ -500,17 +545,32 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 if overlap < 1e-3:
                     continue
 
-                # Face must cover the hole in the transverse direction perpendicular to axis and normal
+                # Beside the hole in the transverse direction (the corner of a notch): the face's nearest edge counts (#397)
                 u_trans = g.unit(g.cross(axis, n))
                 u_hole = g.dot(c, u_trans)
                 u_sf_min = min(g.dot(pt, u_trans) for pt in sf_pts)
                 u_sf_max = max(g.dot(pt, u_trans) for pt in sf_pts)
                 if u_hole < u_sf_min - r - 1e-4 or u_hole > u_sf_max + r + 1e-4:
+                    aside = u_sf_min - u_hole if u_hole < u_sf_min else u_sf_max - u_hole
+                    corners.append((g.add(g.scale(n, signed_dist), g.scale(u_trans, aside)), sf["name"]))
                     continue
 
             dist = abs(signed_dist)
             dist_faces.append((dist, sf["name"]))
 
+        def _overlaps(ec) -> bool:
+            """Whether the cylinder and the hole share a stretch along the hole's axis."""
+            ec_edges = [e for e in edges if any(g.edge_touches(e.get("name", ""), fn) for fn in ec["faces"])]
+            if ec_edges:
+                ts = [g.dot(pt, axis) for e in ec_edges for pt in (e["start"], e["end"])]
+                t0, t1 = min(ts), max(ts)
+            else:
+                mid = g.dot(ec["center"], axis)
+                t0, t1 = mid - ec.get("length", 0.0) / 2.0, mid + ec.get("length", 0.0) / 2.0
+            return min(t1, t_h_max) - max(t0, t_h_min) >= 1e-3
+
+        around = 0.0  # radius of the widest outer cylinder on the same axis: a tube, a bush, a boss
+        own_round = False  # such a round, also where it does not go all the way round (a boss in a corner, a lug)
         # Non-coaxial external cylindrical walls contribute to edge distance
         for ec in ext_cyls:
             if not g.parallel(axis, ec["axis"], tol=1e-3):
@@ -518,8 +578,13 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
             d_axes = g.dist_to_line(c, ec["origin"], ec["axis"])
             if d_axes < 0.05:
                 # Coaxial cylinder (Dom): handled in wall thickness check below
+                if ec["arcs"] is None and ec["radius"] > r + 1e-4 and _overlaps(ec):  # not a pin standing in the hole
+                    around = max(around, ec["radius"])
+                if ec["radius"] > r + 1e-4 and _overlaps(ec):
+                    own_round = True
                 continue
-            if not towards_wall(g.unit(g.sub(g.sub(ec["center"], c), g.scale(axis, g.dot(g.sub(ec["center"], c), axis))))):
+            facing = g.arcs_face(ec["arcs"], c, ec["origin"], ec["axis"])
+            if facing and not towards_wall(g.unit(g.sub(g.sub(ec["center"], c), g.scale(axis, g.dot(g.sub(ec["center"], c), axis))))):
                 continue
             ec_edges = [e for e in edges if any(g.edge_touches(e.get("name", ""), fn) for fn in ec["faces"])]
             if ec_edges:
@@ -535,11 +600,19 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
             if overlap < 1e-3:
                 continue
 
+            if not facing:
+                if ec_edges:  # the round looks away from the hole: its ends count
+                    corners += [(g.sub(g.sub(p, c), g.scale(axis, g.dot(g.sub(p, c), axis))), ec["faces"][0]) for p in ec_pts]
+                continue
             if d_axes + r <= ec["radius"] + 1e-4:
                 dist = ec["radius"] - d_axes
             else:
                 dist = d_axes - ec["radius"]
             dist_faces.append((dist, ec["faces"][0]))
+
+        # a hole in a boss or lug is judged by its round and the flat faces; where that round meets a wall is no edge beside it
+        if not own_round:
+            dist_faces += [(g.norm(p), name) for p, name in corners if g.norm(p) > r + 1e-3 and towards_wall(g.unit(p))]
 
         # Distance to bounding box only along lateral axes orthogonal to cylinder axis
         d_box = []
@@ -553,34 +626,42 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                     d_box.append(min(sides))
         dist_bbox = min(d_box) if d_box else float("inf")
 
+        # a tube, bush or boss: the bounding box touches the round itself or, across a tilted axis, means nothing. The round is no
+        # edge a screw could break out to, only its wall counts (#397); flat faces count as ever
+        tube = around > 0 and (dist_bbox <= around + 1e-3 or max(map(abs, axis)) < 0.9999)
+        if tube:
+            dist_bbox = around
         if dist_faces:
-            min_dist, nearest_face = min(dist_faces, key=lambda x: x[0])
-            min_dist = min(min_dist, dist_bbox)
+            face_dist, nearest_face = min(dist_faces, key=lambda x: x[0])
+            min_dist = min(face_dist, dist_bbox)
         else:
-            min_dist, nearest_face = dist_bbox, "bbox"
+            face_dist, min_dist, nearest_face = float("inf"), dist_bbox, "bbox"
+        edge_dist = face_dist if tube else min_dist
 
         req_edge = edge_factor * d
         if min_dist == float("inf"):
             continue  # an open round with no wall in reach of the check (nothing on its closed side)
         if any(":cbore:" in fn for fn in h["faces"]):
             pass  # a counterbore is the head recess of its bore: the bore's own edge distance and the wall count
-        elif min_dist < req_edge - 1e-4:
+        elif edge_dist == float("inf"):
+            pass  # a tube without a flat face beside the hole
+        elif edge_dist < req_edge - 1e-4:
             rules["hole_edge_distance"]["status"] = "fail"
             rules["hole_edge_distance"]["findings"].append({
                 "status": "fail",
                 "location": {"point": h["representative_point"], "face": h["faces"][0]},
-                "message": (f"{'Slot end' if closed else 'Hole'} edge distance {min_dist:.2f} mm < {req_edge:.2f} mm "
+                "message": (f"{'Slot end' if closed else 'Hole'} edge distance {edge_dist:.2f} mm < {req_edge:.2f} mm "
                             f"({edge_factor:.1f} × d for Ø {d:.1f} mm) to face {nearest_face}"),
-                "value": round(min_dist, 4),
+                "value": round(edge_dist, 4),
                 "threshold": round(req_edge, 4),
             })
         else:
             rules["hole_edge_distance"]["findings"].append({
                 "status": "ok",
                 "location": {"point": h["representative_point"], "face": h["faces"][0]},
-                "message": (f"{'Slot end' if closed else 'Hole'} edge distance {min_dist:.2f} mm >= {req_edge:.2f} mm "
+                "message": (f"{'Slot end' if closed else 'Hole'} edge distance {edge_dist:.2f} mm >= {req_edge:.2f} mm "
                             f"({edge_factor:.1f} × d for Ø {d:.1f} mm)"),
-                "value": round(min_dist, 4),
+                "value": round(edge_dist, 4),
                 "threshold": round(req_edge, 4),
             })
 
@@ -608,6 +689,10 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
 
             if d_axes >= 0.05 and not towards_wall(g.unit(g.sub(g.sub(ec["center"], c), g.scale(axis, g.dot(g.sub(ec["center"], c), axis))))):
                 continue
+            if d_axes >= 0.05 and not g.arcs_face(ec["arcs"], c, ec["origin"], ec["axis"]):
+                continue
+            if d_axes < 0.05 and ec["radius"] <= r + 1e-4:
+                continue  # a pin standing in the hole
             if d_axes < 0.05:
                 # Coaxial hollow cylinder / Dom: wall = R_outer - r_inner
                 w_cyl = max(0.0, ec["radius"] - r)
@@ -681,6 +766,35 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
             "threshold": round(min_wall, 4),
         })
 
+    # Walls without a hole (shell, rib): SolidCraft measures between opposite planar faces and changes nothing (#397)
+    try:
+        report = session.cmd("inspect.machinability", {"body": body["name"], "min_wall_mm": min_wall})
+        unmeasured = None if report.get("thin_walls_checked", True) else "the body has too many faces"
+    except Exception as e:  # an older SolidCraft or a mesh body
+        report, unmeasured = {}, str(e).strip().split("\n")[0][:200]
+    if unmeasured:
+        if rules["min_wall_thickness"]["status"] == "ok":
+            rules["min_wall_thickness"]["status"] = "warn"
+        rules["min_wall_thickness"]["findings"].append({
+            "status": "warn",
+            "location": {"body": body["name"]},
+            "message": f"Walls without a hole were not measured: {unmeasured}",
+            "value": None,
+            "threshold": round(min_wall, 4),
+        })
+    for issue in report.get("issues", []):
+        w = issue.get("measured_mm")
+        if issue.get("kind") != "thin_wall" or w is None or w >= min_wall - 1e-4 or abs(w - min_dim) < 1e-3:
+            continue  # the last one is the body's smallest dimension, reported above
+        rules["min_wall_thickness"]["status"] = "fail"
+        rules["min_wall_thickness"]["findings"].append({
+            "status": "fail",
+            "location": {"point": issue.get("location"), "body": body["name"]},
+            "message": f"Wall between two flat faces is {w:.2f} mm < {min_wall:.2f} mm",
+            "value": round(w, 4),
+            "threshold": round(min_wall, 4),
+        })
+
     # 2. Thread engagement depth
     thread_factor = cfg["thread_depth_factor"]
     for h in holes:
@@ -711,10 +825,32 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
             req_depth = thread_factor * nom_d
             if th:
                 act_depth = abs(th["end"] - th["start"])
+                # SolidCraft lists a thread per piece of the hole: together they reach from the first to the last
+                ts = []
+                for x in threads:
+                    if x.get("internal") and x.get("body") == th.get("body") and g.dist_to_line(x["axis_point"], h["center"], h["axis"]) < 0.05:
+                        t0, ta = g.dot(x["axis_point"], h["axis"]), g.dot(g.unit(x.get("axis") or h["axis"]), h["axis"])
+                        ts += [t0 + ta * x["start"], t0 + ta * x["end"]]
+                run = _longest_run(session, body["name"], h, edges, (min(ts), max(ts)) if ts else None)
             else:
                 depth_val = _eval_length(session, feat_defn.get("depth"), default=h["length"])
                 act_depth = min(depth_val, h["length"]) if depth_val else h["length"]
-            if act_depth < req_depth - 1e-4:
+                run = _longest_run(session, body["name"], h, edges)
+            if run is not None:  # a screw holds in one lug at a time
+                act_depth = run if th else min(act_depth, run)
+            if cfg.get("thread_depth_unknown"):
+                # no number to compare with: say so, a pass or fail would come from another material
+                if rules["thread_depth"]["status"] != "fail":
+                    rules["thread_depth"]["status"] = "warn"
+                rules["thread_depth"]["findings"].append({
+                    "status": "warn",
+                    "location": {"point": h["representative_point"], "face": h["faces"][0]},
+                    "message": (f"Thread engagement depth {act_depth:.1f} mm for {thread_spec} not checked: "
+                                f"{cfg['thread_depth_unknown']}"),
+                    "value": round(act_depth, 4),
+                    "threshold": None,
+                })
+            elif act_depth < req_depth - 1e-4:
                 rules["thread_depth"]["status"] = "fail"
                 rules["thread_depth"]["findings"].append({
                     "status": "fail",
@@ -733,7 +869,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                     "value": round(act_depth, 4),
                     "threshold": round(req_depth, 4),
                 })
-        elif h["is_blind"]:
+        elif h["is_blind"] and not cfg.get("thread_depth_unknown"):
             req_depth = thread_factor * h["diameter"]
             depth_val = _eval_length(session, feat_defn.get("depth"), default=h["length"])
             act_depth = min(depth_val, h["length"]) if depth_val else h["length"]
@@ -757,7 +893,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
         lo, hi = bbox["min"], bbox["max"]
         corners = [[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
         h_min = min(g.dot(c, d) for c in corners)
-        sin_limit = math.sin(math.radians(max_oh))
+        sin_limit = math.sin(math.radians(min(90.0, max_oh + OVERHANG_TOL)))
         for f in faces:
             n = f.get("plane_normal")
             if not n:
@@ -778,6 +914,54 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                     "message": (f"Unsupported overhang on face {f['name']} (normal {n}, centroid {f['centroid']}) "
                                 f"exceeds {max_oh:.0f}° limit in build direction {dir_label}"),
                 })
+
+        # Curved faces (cone, lying cylinder, bottom rounding): measured by SolidCraft; holes have their own rules (#397)
+        hole_faces = {n for h in holes for n in h["faces"]}
+
+        def of_hole(name: str) -> bool:
+            fid = name.split(":")[0][1:]
+            return name in hole_faces or (fid.isdigit() and timeline_map.get(int(fid), {}).get("type") == "HoleFeature")
+
+        curved = [f for f in faces if not f.get("plane_normal") and not of_hole(f["name"])]
+        if curved:
+            names = {f["name"] for f in curved}
+            try:
+                report = session.cmd("inspect.overhang.report", {"body": body["name"], "direction": d, "angle": max_oh,
+                                                                    "angle_tolerance_deg": OVERHANG_TOL})
+                left = [faces[u["face"]] for u in report.get("unchecked", []) if u.get("face") is not None and u["face"] < len(faces)]
+                left = [f for f in left if f["name"] in names]
+                if left:  # a corner that looks up at its sample point is no overhang
+                    try:
+                        look = session.cmd("inspect.classify_points", {"body": body["name"], "points": [f["point"] for f in left]})["results"]
+                    except Exception:
+                        look = [{}] * len(left)
+                    left = [f for f, r in zip(left, look) if not r.get("normal") or g.dot(r["normal"], d) < 0.1]
+                unmeasured = f"SolidCraft could not measure {', '.join(f['name'] for f in left)}" if left else None
+            except Exception as e:  # an older SolidCraft or a mesh body
+                report, unmeasured = {}, str(e).strip().split("\n")[0][:200]
+            found = []
+            for o in report.get("faces", []):
+                name = faces[o["face"]]["name"] if o["face"] < len(faces) else None
+                if name in names:
+                    found.append({
+                        "status": "warn",
+                        "location": {"point": o["steepest_point_mm"], "face": name},
+                        "message": (f"Curved face {name} overhangs up to {o['steepest_angle_deg']:.0f}° from the build direction "
+                                    f"{dir_label} (limit {max_oh:.0f}°, {o['area_mm2']:.0f} mm² beyond it): support or another orientation"),
+                        "value": round(o["steepest_angle_deg"], 4),
+                        "threshold": round(max_oh, 4),
+                    })
+            if unmeasured:
+                found.append({
+                    "status": "warn",
+                    "location": {"body": body["name"]},
+                    "message": f"Curved faces were not all checked for overhang: {unmeasured}",
+                    "value": None,
+                    "threshold": round(max_oh, 4),
+                })
+            if found and rules["printability"]["status"] != "fail":
+                rules["printability"]["status"] = "warn"
+            rules["printability"]["findings"].extend(found)
 
     min_hole_d = cfg.get("min_hole_diameter", 0)
     for h in holes:
@@ -956,6 +1140,43 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                             "source": src_pcr,
                         })
 
+        # Rounds that are no fillet between two flat walls (drawn in the sketch, slot ends): SolidCraft says which are inside (#397)
+        known = {n for h in holes for n in h["faces"]} | {x["location"].get("face") for x in rules["pocket_corner_radius"]["findings"]}
+        small = {f["name"] for f in faces if f.get("cylinder") and f["name"] not in known
+                 and f["cylinder"]["radius"] < min_corner_r - 1e-4 and abs(g.dot(f["cylinder"]["axis"], tool_dir)) > 0.9}
+        if small:
+            try:
+                report, unmeasured = session.cmd("inspect.machinability", {"body": body["name"], "setups": [tool_dir],
+                                                                           "min_internal_radius_mm": min_corner_r}), None
+            except Exception as e:
+                report, unmeasured = {}, str(e).strip().split("\n")[0][:200]
+            inside = {i.get("face") for i in report.get("issues", []) if i.get("kind") == "small_internal_radius"}
+            for idx, f in enumerate(faces):
+                if idx not in inside or f["name"] not in small:
+                    continue
+                r_round = f["cylinder"]["radius"]
+                rules["pocket_corner_radius"]["status"] = "fail"
+                rules["pocket_corner_radius"]["findings"].append({
+                    "status": "fail",
+                    "location": {"point": f.get("point") or f.get("centroid"), "face": f["name"]},
+                    "message": (f"Internal pocket corner radius {r_round:.2f} mm < {min_corner_r:.2f} mm: "
+                                "smaller than common CNC milling cutter radius (Hubs CNC guide)"),
+                    "value": round(r_round, 4),
+                    "threshold": round(min_corner_r, 4),
+                    "source": src_pcr,
+                })
+            if unmeasured:
+                if rules["pocket_corner_radius"]["status"] == "ok":
+                    rules["pocket_corner_radius"]["status"] = "warn"
+                rules["pocket_corner_radius"]["findings"].append({
+                    "status": "warn",
+                    "location": {"body": body["name"]},
+                    "message": f"Corner radii drawn in a sketch were not checked: {unmeasured}",
+                    "value": None,
+                    "threshold": round(min_corner_r, 4),
+                    "source": src_pcr,
+                })
+
         for e in edges:
             p1, p2 = e["start"], e["end"]
             edge_vec = g.sub(p2, p1)
@@ -1072,7 +1293,10 @@ def save_rules(doc, profile: str | None = None, material: str | None = None) -> 
         rules["profile"] = profile
     if material is not None:
         if material:
-            rules["material"] = hole_tables.normalize_material(material)
+            try:
+                rules["material"] = hole_tables.normalize_material(material)
+            except ValueError:  # no thread depth for it, but still the part's material (check says so)
+                rules["material"] = material.strip()
         else:
             rules.pop("material", None)
     meta = doc.metadata()
@@ -1091,7 +1315,8 @@ def check(session_or_doc, profile: str | dict | None = None,
     material: the part's material (steel, cast_iron, alu, alu_wrought, brass, ...): the thread depth
     then follows the engagement table in hole_tables instead of the profile's flat factor. Without it
     the material saved in the part file applies, then the material assigned to the bodies in
-    SolidCraft, if the table knows it.
+    SolidCraft, if the table knows it. A material without a value in the table leaves threads unchecked
+    (a warning per thread and `material_note`); all other rules run.
     verbose: by default, passing ('ok') checks are only counted in each rule's `ok_count` and full
     findings and `source` are included only for rules with warnings or failures; pass `verbose=True`
     to include `ok` findings and their rule sources as well."""
@@ -1106,11 +1331,18 @@ def check(session_or_doc, profile: str | dict | None = None,
     if not material:
         material = body_material(session)
         material_source = "body" if material else None
+    material_note = None
     if material:
-        mat = hole_tables.normalize_material(material)
-        entry = hole_tables.MATERIAL_ENGAGEMENT_DEPTHS[mat]
-        cfg["thread_depth_factor"] = entry["factor"]
-        cfg["thread_depth_basis"] = f" in {mat}" + ("" if entry.get("verified") else ", unverified value")
+        try:
+            mat = hole_tables.normalize_material(material)
+        except ValueError as e:
+            # only the thread depth depends on the material: the other rules still apply (#391)
+            cfg["thread_depth_unknown"] = hole_tables.no_engagement_value(material)
+            material_note = f"thread depth not checked: {e}"
+        else:
+            entry = hole_tables.MATERIAL_ENGAGEMENT_DEPTHS[mat]
+            cfg["thread_depth_factor"] = entry["factor"]
+            cfg["thread_depth_basis"] = f" in {mat}" + ("" if entry.get("verified") else ", unverified value")
     profile_name = profile if isinstance(profile, str) else cfg.get("name", "custom")
 
     doc_info = session.cmd("document.inspect", {"measure": True})
@@ -1203,6 +1435,7 @@ def check(session_or_doc, profile: str | dict | None = None,
         "profile": profile_name,
         "material": material,
         "material_source": material_source,
+        **({"material_note": material_note} if material_note else {}),
         "rules": all_rules,
         "summary": summary,
     }

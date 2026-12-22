@@ -56,7 +56,7 @@
       "einheit": "°C"
     },
     {
-      "name": "Scherfestigkeit τ_B",
+      "name": "Scherfestigkeit τ_B (abgeleitet: 0,8 x Rm_min 500, Hoffmann-Verhältnis Austenit lösungsgeglüht)",
       "wert": 400,
       "einheit": "MPa"
     }
@@ -109,7 +109,7 @@
     }
   ],
   "begruendung": "Sulfidische Einschlüsse (Schwefelgehalt 0,15–0,35 %) sorgen für optimalen Spanbruch und verringern den Werkzeugverschleiß bei automatisierter spanender Serienfertigung.",
-  "ausnahmen": "Wegen Heißrissgefahr ungeeignet für Schweißkonstruktionen. Eingeschränkte Korrosionsbeständigkeit gegenüber chlorid- und säurehaltigen Medien im Vergleich zu 1.4301.",
+  "ausnahmen": "Querkontraktionszahl 0,3 ist in keiner Quelle des Eintrags belegt (allgemeiner Annahmewert). Wegen Heißrissgefahr ungeeignet für Schweißkonstruktionen. Eingeschränkte Korrosionsbeständigkeit gegenüber chlorid- und säurehaltigen Medien im Vergleich zu 1.4301.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [],

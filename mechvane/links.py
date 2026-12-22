@@ -408,6 +408,22 @@ def _recreate_sub_joint(ws, doc, j, u_meta, occ_map, occs, t_sub, sub_name, pref
 
 def _move_params(occ, translate=None, rotate=None):
     """occurrence.move parameters for placing an occurrence with optional translation and rotation."""
+    def matrix(rows):
+        if len(rows) == 16:
+            rows = [rows[i * 4:(i + 1) * 4] for i in range(4)]
+        mat = [[float(x) for x in r] for r in rows]
+        if [len(r) for r in mat] != [4] * 4:
+            raise ValueError("a rotate matrix has 4 rows of 4 numbers")
+        if any(abs(mat[i][3]) > 1e-9 for i in range(3)) or abs(mat[3][3] - 1.0) > 1e-9:
+            raise ValueError("a rotate matrix takes the translation in its last row, [x, y, z, 1], and its last column is 0, 0, 0, 1: "
+                             "transpose it")
+        if any(abs(g.dot(mat[i][:3], mat[j][:3]) - (i == j)) > 2e-3 for i in range(3) for j in range(3)) \
+                or g.dot(g.cross(mat[0][:3], mat[1][:3]), mat[2][:3]) < 0:
+            raise ValueError("a rotate matrix must be a pure rotation (no scale, no mirror)")
+        return mat
+
+    if translate is not None and (not isinstance(translate, (list, tuple)) or len(translate) != 3):
+        raise ValueError(f"translate must be [x, y, z] in mm, got {translate!r}")
     params = {"occurrence": occ, "space": "local"}
     if not rotate:
         if translate:
@@ -415,10 +431,7 @@ def _move_params(occ, translate=None, rotate=None):
         return params
 
     if isinstance(rotate, (list, tuple)) and len(rotate) in (4, 16):
-        if len(rotate) == 16:
-            mat = [list(rotate[i * 4:(i + 1) * 4]) for i in range(4)]
-        else:
-            mat = [list(r) for r in rotate]
+        mat = matrix(rotate)
         if translate:
             mat[3][:3] = list(translate[:3])
         mp = g.move_params(mat)
@@ -426,19 +439,18 @@ def _move_params(occ, translate=None, rotate=None):
         return mp
 
     if isinstance(rotate, dict):
+        g.known_fields(rotate, ("matrix",) if "matrix" in rotate else ("axis", "angle", "origin"), "rotate")
         if "matrix" in rotate:
-            m = rotate["matrix"]
-            if len(m) == 16:
-                mat = [list(m[i * 4:(i + 1) * 4]) for i in range(4)]
-            else:
-                mat = [list(r) for r in m]
+            mat = matrix(rotate["matrix"])
             if translate:
                 mat[3][:3] = list(translate[:3])
             mp = g.move_params(mat)
             mp["occurrence"] = occ
             return mp
         axis = rotate.get("axis", [0, 0, 1])
-        angle = rotate.get("angle", 0)
+        if "angle" not in rotate:
+            raise ValueError("rotate needs an angle in degrees: {axis: [x, y, z], angle: deg, origin?: [x, y, z]}")
+        angle = rotate["angle"]
         origin = rotate.get("origin")
     elif isinstance(rotate, (list, tuple)):
         axis = rotate[0]
@@ -459,6 +471,27 @@ def _move_params(occ, translate=None, rotate=None):
     return params
 
 
+def insert_all_or_nothing(ws, doc, part_path, **kw):
+    """`insert`, with the assembly as before when a step after the insertion fails (#396)."""
+    s = doc.session
+    cp = s.cmd("edit.checkpoint").get("checkpoint")
+    try:
+        return insert(ws, doc, part_path, **kw)
+    except Exception as e:
+        if cp is not None:
+            try:
+                s.cmd("edit.restore_checkpoint", {"checkpoint": cp})
+            except Exception as undo:  # the session is gone: say both, the first is the cause
+                raise SolidCraftError(f"{e} (the assembly could not be put back: {undo})") from e
+        raise
+    finally:
+        if cp is not None:
+            try:
+                s.cmd("edit.restore_checkpoint", {"checkpoint": cp, "forget": True})
+            except Exception:
+                pass  # tidying up must not hide why the insertion failed
+
+
 def insert(ws, doc, part_path, name=None, translate=None, rotate=None, grounded=None, parent=None):
     """Place a part or subassembly file in an assembly. A subassembly becomes a parent component
     whose parts are linked underneath it and whose joints are recreated in the outer assembly.
@@ -470,6 +503,7 @@ def insert(ws, doc, part_path, name=None, translate=None, rotate=None, grounded=
         raise SolidCraftError(f"{p}: file not found")
     if p.resolve() == doc.path.resolve():
         raise SolidCraftError(f"{p}: a design can't be linked into itself")
+    _move_params(0, translate=translate, rotate=rotate)  # a wrong placement is refused before anything is inserted (#396)
     if grounded is None:
         comps = s.cmd("component.list").get("components", [])
         grounded = not any(c.get("parent") is not None for c in comps)
@@ -662,7 +696,7 @@ def _sync_subassemblies(ws, doc):
         sub_occ = occs_by_name.get(sub_info.get("occurrence")) or next((o for o in occs.values() if o["component"] == comp["id"]), None)
         t_sub_world = g.mat_mul(sub_occ["transform"], t_frame) if sub_occ else t_frame
 
-        added, removed, moved = [], [], []
+        added, removed, moved, not_removed = [], [], [], []
         joints_changed = False
 
         # 1. Delete removed or modified subassembly joints first so old joints cannot pull moved
@@ -691,11 +725,19 @@ def _sync_subassemblies(ws, doc):
         for u_oname in list(old_parts):
             if u_oname not in u_parts:
                 p_old = old_parts.pop(u_oname)
-                if not any(other["component"] == p_old["component"] for other in old_parts.values()):
-                    try:
+                gone = [o["id"] for o in _occurrences(s).values() if o["name"] == p_old["occurrence"]]
+                try:
+                    if not gone:
+                        pass  # already deleted here by hand
+                    elif any(other["component"] == p_old["component"] for other in old_parts.values()):
+                        # another copy of the component stays: only this occurrence goes (#399)
+                        s.cmd("selection.delete", {"occurrences": gone})
+                    else:
                         s.cmd("component.delete", {"component": p_old["component"]})
-                    except SolidCraftError:
-                        pass
+                except SolidCraftError as e:
+                    old_parts[u_oname] = p_old  # still there: tried again by the next update
+                    not_removed.append({"part": p_old["occurrence"], "status": "not_removed", "error": str(e)})
+                    continue
                 removed.append(p_old["occurrence"])
                 meta_changed = True
 
@@ -769,6 +811,7 @@ def _sync_subassemblies(ws, doc):
             "added": added,
             "removed": removed,
             "moved": moved,
+            **({"not_removed": not_removed} if not_removed else {}),
         })
 
     if meta_changed:
@@ -913,10 +956,20 @@ def repair(ws, doc, joint):
             for r in res:
                 r["warnings"] = repair_warnings
         return res
-    s.cmd("joint.delete", {"joint": joint})
-    s.cmd("joint.create", params)
-    if live.get("suppressed"):
-        s.cmd("joint.edit", {"joint": joint, "suppressed": True})
+    # delete and create as one here too: a refused create must not lose the joint (#395)
+    cp = s.cmd("edit.checkpoint").get("checkpoint")
+    try:
+        s.cmd("joint.delete", {"joint": joint})
+        s.cmd("joint.create", params)
+        if live.get("suppressed"):
+            s.cmd("joint.edit", {"joint": joint, "suppressed": True})
+    except Exception as e:
+        if cp is not None:
+            s.cmd("edit.restore_checkpoint", {"checkpoint": cp})
+        raise ValueError(f"joint {joint!r} could not be repaired and is unchanged: {e} (when a part file changed, call update_links "
+                         "first: the assembly may still show the old part)") from e
+    if cp is not None:
+        s.cmd("edit.restore_checkpoint", {"checkpoint": cp, "forget": True})
     record(ws, doc, joint, params)
     res = [r for r in check(ws, doc) if r["joint"] == joint]
     if repair_warnings:
@@ -1038,7 +1091,8 @@ def update_links(ws, doc, repair_moved=False):
         report = check(ws, doc)
 
     bolted_warnings = [
-        {"joint": None, "connection": b["id"], "status": b["status"], "shifted_by": b.get("shifted_by")}
+        {"joint": None, "connection": b["id"], "status": b["status"], "shifted_by": b.get("shifted_by"),
+         **{k: b[k] for k in ("displaced", "error") if b.get(k)}}
         for b in bolted_report if b.get("status") not in ("ok", "moved_repaired")
     ]
 
@@ -1047,8 +1101,9 @@ def update_links(ws, doc, repair_moved=False):
          "error": b["error"]}
         for b in blocked
     ]
+    left = [{"joint": None, "connection": None, "subassembly": sub["subassembly"], **n} for sub in subs for n in sub.get("not_removed", ())]
     all_warnings = ([r for r in report if r["status"] not in ("ok", "unverifiable")] + repair_warnings + bolted_warnings
-                    + blocked_warnings)
+                    + blocked_warnings + left)
     return {"update": result, "subassemblies": subs, "joints": report, "repaired": repaired,
             "bolted_connections": bolted_report, "warnings": all_warnings}
 

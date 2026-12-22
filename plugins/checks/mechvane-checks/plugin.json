@@ -1,7 +1,7 @@
 {
   "id": "mechvane-checks",
   "name": "Mechvane: Design checks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mechvane design rules as Inspect entries, with their catalog sources: wall thickness, edge distance, holes, countersink, thread depth, heat-set inserts, printability, pocket corners, undercuts. The entry all-rules runs them all.",
   "capabilities": [
     "commands@0.2",
@@ -18,6 +18,8 @@
       "timeline.inspect",
       "model.threads",
       "inspect.classify_points",
+      "inspect.machinability",
+      "inspect.overhang.report",
       "select.set",
       "view.fit"
     ],

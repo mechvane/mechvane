@@ -1,0 +1,166 @@
+{
+  "id": "pressverband_mischpaarungen_haftbeiwert_din7190",
+  "aussage": "Für zylindrische Pressverbände mit Mischpaarungen (Stahl-Innenteil gegen Naben aus Gusseisen, Aluminium- oder Kupferlegierungen) nennt DIN 7190 (wiedergegeben im eAssistant-Handbuch Kap. 15.8) auf der sicheren Seite liegende Haftbeiwerte (Reibfaktoren ν) getrennt nach Quer- und Längspressverbänden sowie trockenem/entfettetem und geschmiertem Zustand. Bei Querpressverbänden (gültig für Rutschen in Längs- und Umfangsrichtung) gelten für Stahl–Gusseisen bei Druckölverbänden mit Mineralöl ν = 0,10 und mit entfetteten Pressflächen ν = 0,16; für Stahl–MgAl-Paarung trocken ν = 0,10 bis 0,25 sowie für Stahl–CuZn-Paarung trocken ν = 0,17 bis 0,25. Bei Längspressverbänden unter zügiger Beanspruchung (ermittelt für Innenteile aus X 210 Cr W12 und Stahl nach etwa 24 h Ablagerung vor erster Belastung; ν_ll = Lösen, ν_rl = Rutschen) gelten: (1) GG-25 / EN-GJL-250 trocken ν_ll = 0,12 und ν_rl = 0,11, geschmiert ν_ll = 0,06 und ν_rl = 0,05; (2) GGG-60 / EN-GJS-600-3 trocken ν_ll = 0,10 und ν_rl = 0,09, geschmiert ν_ll = 0,06 und ν_rl = 0,05; (3) G-AlSi12 (Cu) / EN AB-44000 ff. trocken ν_ll = 0,07 und ν_rl = 0,06, geschmiert ν_ll = 0,05 und ν_rl = 0,04; (4) G-CuPb10Sn / CB495K trocken ν_ll = 0,07 und ν_rl = 0,06 (geschmiert nicht bekannt); (5) TiAl6V4 geschmiert ν_ll = 0,05 (trocken und ν_rl nicht bekannt). Allgemeine Haftreibungstabellen ohne Pressverband-Normbezug (schweizer-fn.de) zeigen breitere Literaturstreuungen, z. B. Stahl–Grauguss trocken 0,12–0,24 und geschmiert 0,06–0,10 (bzw. 0,10–0,20), Stahl–Aluminiumlegierung trocken 0,1–0,28 und geschmiert 0,05–0,18 sowie Stahl–Bronze trocken 0,18–0,25 und geschmiert 0,10–0,20 (Stahl–Kupferlegierung trocken 0,07).",
+  "werte": [
+    {
+      "name": "Haftbeiwert Querpressverband Stahl–Gusseisen Druckölverband mit Mineralöl (DIN 7190 / eAssistant)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Querpressverband Stahl–Gusseisen Druckölverband entfettete Pressflächen (DIN 7190 / eAssistant)",
+      "wert": 0.16,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Querpressverband Stahl–MgAl-Paarung trocken (DIN 7190 / eAssistant)",
+      "bereich": [0.1, 0.25],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Querpressverband Stahl–CuZn-Paarung trocken (DIN 7190 / eAssistant)",
+      "bereich": [0.17, 0.25],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl–GG-25 (EN-GJL-250) trocken (Rutschen 0,11; Lösen 0,12)",
+      "bereich": [0.11, 0.12],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl–GG-25 (EN-GJL-250) geschmiert (Rutschen 0,05; Lösen 0,06)",
+      "bereich": [0.05, 0.06],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl–GGG-60 (EN-GJS-600-3) trocken (Rutschen 0,09; Lösen 0,10)",
+      "bereich": [0.09, 0.1],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl–GGG-60 (EN-GJS-600-3) geschmiert (Rutschen 0,05; Lösen 0,06)",
+      "bereich": [0.05, 0.06],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl–G-AlSi12 (Cu) trocken (Rutschen 0,06; Lösen 0,07)",
+      "bereich": [0.06, 0.07],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl–G-AlSi12 (Cu) geschmiert (Rutschen 0,04; Lösen 0,05)",
+      "bereich": [0.04, 0.05],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl–G-CuPb10Sn (CB495K) trocken (Rutschen 0,06; Lösen 0,07)",
+      "bereich": [0.06, 0.07],
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert Längspressverband Stahl–TiAl6V4 geschmiert (Lösen ν_ll)",
+      "wert": 0.05,
+      "einheit": ""
+    },
+    {
+      "name": "Erforderliche Ablagerungszeit nach Längseinpressen bis zum Erreichen der Tabellen-Haftbeiwerte (eAssistant)",
+      "wert": 24,
+      "einheit": "h"
+    },
+    {
+      "name": "Allgemeine Haftreibungszahl Stahl–Grauguss trocken nach Literaturübersicht (schweizer-fn.de)",
+      "bereich": [0.12, 0.24],
+      "einheit": ""
+    },
+    {
+      "name": "Allgemeine Haftreibungszahl Stahl–Aluminiumlegierung trocken nach Literaturübersicht (schweizer-fn.de)",
+      "bereich": [0.1, 0.28],
+      "einheit": ""
+    },
+    {
+      "name": "Allgemeine Haftreibungszahl Stahl–Aluminiumlegierung geschmiert nach Literaturübersicht (schweizer-fn.de)",
+      "bereich": [0.05, 0.18],
+      "einheit": ""
+    },
+    {
+      "name": "Allgemeine Haftreibungszahl Stahl–Bronze trocken nach Literaturübersicht (schweizer-fn.de)",
+      "bereich": [0.18, 0.25],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "X 210 Cr W12",
+      "Gusseisen",
+      "EN-GJL-250",
+      "EN-GJS-600-3",
+      "Aluminiumlegierung",
+      "G-AlSi12",
+      "MgAl",
+      "Kupferlegierung",
+      "CuZn",
+      "G-CuPb10Sn",
+      "TiAl6V4"
+    ],
+    "verfahren": [
+      "Längspressen",
+      "Querpressverband",
+      "Druckölverband"
+    ],
+    "feature": [
+      "Pressverband",
+      "Welle-Nabe-Verbindung",
+      "Übermaßpassung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.8 „Reibfaktoren“ – Tabelle „Haftbeiwerte bei Querpressverbänden in Längs- und Umfangsrichtung beim Rutschen“ (DIN 7190)",
+      "zitat": "Richtwerte für Haftbeiwerte/Reibfaktoren von Querpressverbänden nach DIN 7190 sind in der nachfolgenden Tabelle aufgeführt. Die Werte liegen auf der sicheren Seite und können sowohl für Rutschen in Umfangs- als auch in Längsrichtung angewendet werden.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.8 „Reibfaktoren“ – Tabelle „Haftbeiwerte von Längspressverbänden bei zügiger Beanspruchung“ (DIN 7190)",
+      "zitat": "Die Werte gelten für zügige Beanspruchung. Sie sind für Innenteile aus dem Werkstoff X 210 Cr W12 ermittelt und gelten für Stahl. Die Pressverbände sollen nach dem Fügen vor der ersten Belastung etwa 24 Stunden abgelagert werden.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.8 „Reibfaktoren“ – Einflussgrößen auf Haftbeiwerte",
+      "zitat": "Die Haftbeiwerte / Reibfaktoren hängen von folgenden Einflussgrößen ab: Werkstoffpaarung von Innen- und Außenteil, Rauheiten der Fügeflächen, Zustand der Fügeflächen vor dem Fügen (geschmiert, ungeschmiert), Beanspruchung von Innen- und Außenteil (rein elastisch oder elastisch-plastisch).",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.8 „Reibfaktoren“ – Statistische Schwankungen und Versuchsdaten",
+      "zitat": "Infolge der Reibvorgänge in der Fuge unterliegen die Haftbeiwerte statistischen Schwankungen. Die in den aufgeführten Tabellen angegebenen Haftbeiwerte stellen deshalb Richtwerte dar. Sie liegen auf der sicheren Seite. Sie können gemäß DIN 7190 durch experimentell bestimmte Werte ersetzt werden.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/stoff/reibwerte/reibwerte.php",
+      "stelle": "Schweizer-FN – Reibwerte von verschiedenen Materialien, Tabelle „Haftreibung – Metallwerkstoffe“",
+      "zitat": "Diese Tabellen sind eine Übersicht von Reibwerten, aus verschiedenen Literaturangaben. Es werden auch Werte von gleichen Materialpaarungen mehrfach angeben, um die Bandbreite der Reibwertstreuung aufzuzeigen.",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Haftbeiwerte in Pressverbänden hängen von der Werkstoffpaarung von Innen- und Außenteil, den Rauheiten der Fügeflächen, dem Schmierzustand vor dem Fügen (geschmiert gegenüber trocken/entfettet) sowie der rein elastischen oder elastisch-plastischen Beanspruchung ab (eAssistant Kap. 15.8). Weil die Reibvorgänge in der Fuge statistischen Schwankungen unterliegen, gibt DIN 7190 (wiedergegeben in eAssistant Kap. 15.8) konservative, auf der sicheren Seite liegende Richtwerte an.",
+  "ausnahmen": "(1) Abgrenzung allgemeiner Reibwerttabellen: Allgemeine Literaturtabellen für Haftreibung an freien Kontaktflächen (schweizer-fn.de) nennen bei Mischpaarungen wie Stahl–Grauguss (0,12–0,24 trocken) oder Stahl–Aluminiumlegierung (0,1–0,28 trocken) teils deutlich höhere Spannen als die konservativen DIN-7190-Pressverbandswerte (z. B. 0,06–0,07 für G-AlSi12 längs trocken). (2) Gültigkeit der Längspressverband-Tabelle: Die Werte gelten laut eAssistant Kap. 15.8 nur für zügige Beanspruchung mit Innenteilen aus X 210 Cr W12 und Stahl nach etwa 24 h Ablagerung vor der ersten Belastung; für geschmierte Paarungen mit G-CuPb10Sn sowie trockene bzw. Rutsch-Werte von TiAl6V4 liegen in der Tabelle keine Werte vor. (3) Vorrang eigener Versuchsdaten: Experimentell ermittelte Haftbeiwerte dürfen gemäß DIN 7190 (eAssistant Kap. 15.8) die Tabellenrichtwerte ersetzen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverband_stahl_stahl_haftbeiwert_reibwert"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    }
+  ]
+}

@@ -27,22 +27,19 @@
       "Innengewinde"
     ],
     "groesse": [
-      "M4",
       "M5",
       "M6",
       "M8",
       "M10",
       "M12"
     ],
-    "festigkeitsklasse": [
-      "8.8"
-    ]
+    "festigkeitsklasse": []
   },
   "herkunft": "norm_sekundaer",
   "quellen": [
     {
       "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
-      "stelle": "Seite TI-20 (DIN 938, DIN 939)",
+      "stelle": "Seite TI-18 (DIN 938, DIN 939)",
       "zitat": "DIN 938 = mit Einschraubende ≈ 1 d [...] DIN 939 = mit Einschraubende ≈ 1,25 d",
       "abgerufen": "2026-10-21"
     }

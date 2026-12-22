@@ -1,0 +1,180 @@
+{
+  "id": "oberflaechenrauheit_rz_ra_zuordnung_it_grad",
+  "aussage": "Maßtoleranz (ISO-Grundtoleranzgrad IT nach ISO 286) und Oberflächenrauheit (Ra, Rz) sind aufeinander abzustimmen: Eine raue Oberfläche wird beim Fügen eingeebnet (Verlust an wirksamem Übermaß s = 0,8 · (RzA + RzI) nach DIN 7190) und lässt sich bei engen Toleranzen im Mikrometerbereich weder zuverlässig herstellen noch messen; der IT-Grad legt daher indirekt das erforderliche spanende Bearbeitungsverfahren und die passende Rauheit fest. Für allgemeine spanend bearbeitete Passflächen nennt InstaWerk Richtwerte für Ra je IT-Gradgruppe: IT5–IT6 (Feindrehen, Schleifen, Feinbohren, Honen) Ra 0,4–0,8 µm; IT7–IT8 (Reiben, Feinbohren, Schlichtdrehen) Ra 0,8–1,6 µm; IT9–IT11 (Standard-Fräsen und -Drehen) Ra 1,6–3,2 µm; IT12 und gröber (Standardbearbeitung) Ra 3,2 µm. Für geschliffene Wälzlagersitze differenzieren Schaeffler (HR 1, Tabelle e11) und SKF (Tabelle 4) nach Nenndurchmesser und IT-Qualität: bis 80 mm IT7 Ra max 1,6 µm, IT6 Ra max 0,8 µm, IT5 Ra max 0,4 µm, IT4 Ra max 0,2 µm; über 80 bis 500 mm IT7 und IT6 Ra max 1,6 µm, IT5 Ra max 0,8 µm, IT4 Ra max 0,4 µm; über 500 bis 1 250 mm IT7 Ra max 3,2 µm (1,6 µm bei Hydraulikeinbau), IT6 und IT5 Ra max 1,6 µm, IT4 Ra max 0,8 µm. Da es keine genormte mathematische Umrechnung zwischen Ra und Rz gibt, werden Rz-Richtwerte über die verfahrensabhängige Faustspanne Rz ≈ 4 bis 7 × Ra (zencnc, Baouch) bzw. über Zuordnungsstufen abgeleitet: Bei Rz = 4–7 × Ra entsprechen Ra 0,4 µm etwa Rz 1,6–2,8 µm, Ra 0,8 µm etwa Rz 3,2–5,6 µm, Ra 1,6 µm etwa Rz 6,4–11 µm und Ra 3,2 µm etwa Rz 13–22 µm; DIN 7190 (eAssistant) nennt als Mittelwerte Ra 0,8 -> Rz 6,3 µm (3,15–10 µm), Ra 1,6 -> Rz 12,5 µm (6,3–20 µm) und Ra 3,2 -> Rz 20 µm (12,5–31,5 µm).",
+  "werte": [
+    {
+      "name": "Passende Rauheit Ra für IT5 bis IT6 (Feindrehen, Schleifen, Feinbohren, Honen; InstaWerk)",
+      "bereich": [0.4, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Passende Rauheit Ra für IT7 bis IT8 (Reiben, Feinbohren, Schlichtdrehen; InstaWerk)",
+      "bereich": [0.8, 1.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Passende Rauheit Ra für IT9 bis IT11 (Standard-Fräsen und -Drehen; InstaWerk)",
+      "bereich": [1.6, 3.2],
+      "einheit": "µm"
+    },
+    {
+      "name": "Passende Rauheit Ra für IT12 und gröber (Standardbearbeitung; InstaWerk)",
+      "wert": 3.2,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra max geschliffener Lagersitz d <= 80 mm bei IT7 / IT6 / IT5 / IT4 (Schaeffler HR1 / SKF)",
+      "wert": "1,6 / 0,8 / 0,4 / 0,2",
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra max geschliffener Lagersitz 80 < d <= 500 mm bei IT7 / IT6 / IT5 / IT4 (Schaeffler HR1 / SKF)",
+      "wert": "1,6 / 1,6 / 0,8 / 0,4",
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra max geschliffener Lagersitz 500 < d <= 1250 mm bei IT7 / IT6 / IT5 / IT4 (Schaeffler HR1 / SKF)",
+      "wert": "3,2 (1,6 Hydraulik) / 1,6 / 1,6 / 0,8",
+      "einheit": "µm"
+    },
+    {
+      "name": "Näherungsfaktor Rz / Ra für spanende Bearbeitung (zencnc / Baouch)",
+      "bereich": [4, 7],
+      "einheit": ""
+    },
+    {
+      "name": "Rz-Näherung bei Ra 0,4 µm nach Rz = 4–7 × Ra (zencnc)",
+      "bereich": [1.6, 2.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Rz-Näherung bei Ra 0,8 µm nach Rz = 4–7 × Ra (zencnc)",
+      "bereich": [3.2, 5.6],
+      "einheit": "µm"
+    },
+    {
+      "name": "Rz-Mittelwert bei Ra 0,8 µm nach DIN 7190 (Spanne 3,15–10 µm, eAssistant) bzw. InstaWerk",
+      "wert": 6.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Rz-Näherung bei Ra 1,6 µm nach Rz = 4–7 × Ra (zencnc)",
+      "bereich": [6.4, 11],
+      "einheit": "µm"
+    },
+    {
+      "name": "Rz-Mittelwert bei Ra 1,6 µm nach DIN 7190 (Spanne 6,3–20 µm, eAssistant)",
+      "wert": 12.5,
+      "einheit": "µm"
+    },
+    {
+      "name": "Rz-Näherung bei Ra 3,2 µm nach Rz = 4–7 × Ra (zencnc)",
+      "bereich": [13, 22],
+      "einheit": "µm"
+    },
+    {
+      "name": "Rz-Mittelwert bei Ra 3,2 µm nach DIN 7190 (Spanne 12,5–31,5 µm, eAssistant)",
+      "wert": 20,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Gusseisen"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Feindrehen",
+      "Fräsen",
+      "Reiben",
+      "Feinbohren",
+      "Schleifen",
+      "Honen",
+      "Zerspanung"
+    ],
+    "feature": [
+      "Oberflächenrauheit",
+      "Passung",
+      "Grundtoleranz",
+      "Lagersitz",
+      "Welle",
+      "Bohrung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://instawerk.de/wissen/online-passungsrechner-nach-iso-286-grenzmasse-passungen",
+      "stelle": "InstaWerk – Passungsrechner nach ISO 286, Abschnitt Von der Passung zur Bestellung und FAQ Was ist der Unterschied zwischen Maßtoleranz und Oberflächenrauheit?",
+      "zitat": "Die Maßtoleranz begrenzt, wie groß ein Durchmesser sein darf. Die Rauheit beschreibt die Feingestalt der Oberfläche. Beide hängen zusammen: Eine raue Oberfläche wird beim Fügen eingeebnet und verringert so das wirksame Übermaß.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://instawerk.de/wissen/online-passungsrechner-nach-iso-286-grenzmasse-passungen",
+      "stelle": "InstaWerk – Passungsrechner nach ISO 286, Tabelle Toleranzgrad / Typische Bearbeitung / Passende Rauheit",
+      "zitat": "IT5 bis IT6 Feindrehen, Schleifen, Feinbohren, Honen Passung über die Zeichnung Grenzlehren, Koordinatenmesstechnik; Messprotokoll empfohlen Ra 0,4 bis 0,8",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://instawerk.de/wissen/oberflaechenrauheit-ra-rz-n-rechner",
+      "stelle": "InstaWerk – Rauheitsrechner Ra, Rz und N, FAQ und Tabelle Ra/Rz-Stufen",
+      "zitat": "Die Online-Stufen koppeln jeden Ra-Wert mit einem festen Rz-Wert aus diesem Bereich: Ra 3,2 mit Rz 16, Ra 1,6 mit Rz 10 und Ra 0,8 mit Rz 6,3.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://zencnc.com/fachwissen/oberflaechenrauheit/",
+      "stelle": "zencnc – Oberflächenrauheit, Tabelle Richtwerte der Hersteller von Wälzlagern und Dichtungen",
+      "zitat": "Wälzlagersitz auf der Welle, Nenndurchmesser bis 80 mm Ra 0,4 bei IT5, Ra 0,8 bei IT6, Ra 1,6 bei IT7 Geschliffene Sitze, Richtwerte nach DIN 5425-1",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://zencnc.com/tools/ra-rz-rechner/",
+      "stelle": "zencnc – Ra-Rz-Rechner, Abschnitt Ra in Rz umrechnen und Tabelle (Faustregel Rz = 4 bis 7 × Ra)",
+      "zitat": "In der Praxis bewegt sich das Verhältnis Rz zu Ra häufig in einem Bereich zwischen etwa 4 und 7, je nach Bearbeitungsverfahren und Werkstoff.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Wälzlagerkatalog HR 1, S. 167–168, Abschnitt Rauheit der Lagersitze und Tabelle e11 (Rauheitswerte für zylindrische Lagersitzflächen – Richtwerte)",
+      "zitat": "Die Rauheit der Lagersitze ist auf die Toleranzklasse der Lager abzustimmen. Der Mittenrauwert Ra darf nicht zu groß werden, damit der Übermaßverlust in Grenzen bleibt.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.6 Bearing interfaces, Table 4 S. 147 (Surface roughness of bearing seats)",
+      "zitat": "Surface roughness of bearing seats",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/rugosite-ra-tableau-classes-procedes/",
+      "stelle": "Baouch – Surface roughness Ra, Section 2 (Which Ra to specify for each function)",
+      "zitat": "Roughness must stay consistent with the tolerance: a dimension toleranced to a few micrometres on an Ra 6.3 surface can be neither made nor measured.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kapitel 15.10 Setzung/Oberflächenglättung, Tabelle Vergleich Ra und Rz nach DIN 7190",
+      "zitat": "Infolge von Glättung der Rauheitsspitzen beim Fügen steht im gefügten Zustand nur noch das wirksame Übermaß",
+      "abgerufen": "2026-12-19"
+    }
+  ],
+  "begruendung": "Ein Bauteilmaß mit einem Toleranzfeld von wenigen Mikrometern lässt sich auf einer zu rauen Oberfläche weder zuverlässig fertigen noch messen (Baouch), und beim Fügen von Passflächen werden Rauheitsspitzen eingeebnet, wodurch das wirksame Übermaß um s = 0,8 · (RzA + RzI) abnimmt (InstaWerk, Schaeffler HR 1, eAssistant nach DIN 7190). Der Toleranzgrad bestimmt daher das notwendige Bearbeitungsverfahren und begrenzt die zulässige Rauheit nach oben (InstaWerk).",
+  "ausnahmen": "(1) Keine eindeutige Umrechnung zwischen Ra und Rz: Ra mittelt über die gesamte Messstrecke, während Rz die Spanne zwischen Profilspitzen und -tälern erfasst; eine genormte Umrechnung existiert nicht, da das Verhältnis Rz/Ra vom Bearbeitungsverfahren und Werkstoff abhängt (zencnc, InstaWerk, Baouch). Daher weichen die Rz-Werte je Quelle ab: zencnc rechnet mit Rz = 4–7 × Ra (z. B. Ra 1,6 -> Rz 6,4–11 µm; Ra 3,2 -> Rz 13–22 µm), DIN 7190 (eAssistant) nennt als Mittelwerte Ra 0,8 -> Rz 6,3 µm (3,15–10 µm), Ra 1,6 -> Rz 12,5 µm (6,3–20 µm) und Ra 3,2 -> Rz 20 µm (12,5–31,5 µm), und die Online-Fertigungsstufen bei InstaWerk koppeln Ra 0,8 mit Rz 6,3 µm, Ra 1,6 mit Rz 10 µm und Ra 3,2 mit Rz 16 µm (bei Rechner-Spanne 12–35 µm für Ra 3,2). (2) Allgemeine Tabellen aus zurückgezogenen Normen oder Lehrbüchern (z. B. pauschale Rz-Grenzen je IT-Grad oder feste Bruchteilsformeln Rz <= k · T) liegen in den geprüften frei zugänglichen Quellen nicht vor (nicht belegt); die dokumentierte Zuordnung stützt sich auf verfahrensbezogene Ra-Richtwerte je IT-Klasse (InstaWerk), geschliffene Lagersitze (Schaeffler HR 1, SKF, zencnc) und die genannten Ra-Rz-Näherungen. Ist in einer Zeichnung ausdrücklich Rz vorgegeben, muss Rz direkt gemessen werden (zencnc).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "it_toleranzgrade_auswahl_fein_maschinenbau_grob"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_passungen_gleit_press_dicht"
+    }
+  ]
+}

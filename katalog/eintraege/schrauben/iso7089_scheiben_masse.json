@@ -161,7 +161,7 @@
     }
   ],
   "begruendung": "Verteilung der Kopf- und Mutterauflagekraft auf dem verspannten Bauteil zur Vermeidung von Oberflächeneingrabungen.",
-  "ausnahmen": "Senkschrauben oder Zylinderschrauben in engen Senkungen nach DIN 974-1 Reihe 4 (dort Scheiben nach ISO 7092 erforderlich).",
+  "ausnahmen": "",
   "haerte": "fehler",
   "pruefstatus": "offen",
   "beziehungen": []

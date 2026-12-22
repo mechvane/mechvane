@@ -68,6 +68,11 @@
       "einheit": "N/mm²"
     },
     {
+      "name": "Dehngrenze Rp0,2 Klasse 12.9 bei +250 °C",
+      "wert": 875,
+      "einheit": "N/mm²"
+    },
+    {
       "name": "Dehngrenze Rp0,2 Klasse 12.9 bei +300 °C",
       "wert": 825,
       "einheit": "N/mm²"
@@ -199,7 +204,7 @@
     }
   ],
   "begruendung": "Mit steigender Temperatur nimmt die thermische Atombewegung zu, wodurch Versetzungsbewegungen erleichtert werden: Sowohl der Elastizitätsmodul als auch die Streckgrenze bzw. Dehngrenze sinken. Oberhalb von rund 40 bis 50 % der absoluten Schmelztemperatur bzw. etwa 50 % der Rekristallisationstemperatur (bei Schraubenstählen oberhalb von 240–250 °C) aktiviert thermisch unterstütztes Versetzungskriechen eine zeitabhängige plastische Verformung, die bei eingespannter Schraube als Spannungsrelaxation die Vorspannkraft dauerhaft abbaut.",
-  "ausnahmen": "Die temperaturabhängigen Dehngrenzen nach ISO 898-1 Anhang A sind Richtwerte und dürfen nicht als Abnahme- oder Prüfwerte verwendet werden. Für Dauerbetriebstemperaturen über +300 °C sind Standard-Vergütungsstähle (5.6 bis 12.9) nicht mehr geeignet; hier müssen warmfeste bzw. hochwarmfeste Werkstoffe nach DIN EN 10269 / DIN 267-13 (z. B. 25CrMo4, 21CrMoV5-7) verwendet werden. Bei verspannten Leichtmetall- oder Kunststoffbauteilen (z. B. Aluminium) tritt Kriechen der Gegenlage bereits deutlich unterhalb von 240 °C auf.",
+  "ausnahmen": "Die temperaturabhängigen Dehngrenzen nach ISO 898-1 Anhang A sind Richtwerte und dürfen nicht als Abnahme- oder Prüfwerte verwendet werden. Für Anwendungstemperaturen über +300 °C nennt Bossard eine gesonderte Werkstoffübersicht warmfester Stähle.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

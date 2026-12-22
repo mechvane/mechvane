@@ -45,6 +45,13 @@ def main(argv):
         sys.exit(f"archive sha256 mismatch: dry_run={dry.get('archive')} vs file={zip_sha}")
 
     manifest = insp.get("manifest") or {}
+    # the plugin carries the version of the release (pyproject.toml): bump both together, else the installed plugin names an old one
+    pyproject = Path(__file__).resolve().parents[2] / "pyproject.toml"
+    if pyproject.is_file():
+        import tomllib
+        want = tomllib.loads(pyproject.read_text(encoding="utf-8"))["project"]["version"]
+        if manifest.get("version") != want:
+            sys.exit(f"plugin.json version {manifest.get('version')} differs from pyproject.toml {want}: bump both for a release")
     print(f"plugin.check/inspect ok: id={manifest.get('id')} version={manifest.get('version')} approval={approval} archive={zip_sha}")
 
 

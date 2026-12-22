@@ -1,0 +1,161 @@
+{
+  "id": "toleranzkette_mittelwertverschiebung_six_sigma_ausschuss",
+  "aussage": "In einer statistisch berechneten linearen Toleranzkette (M0 = ∑ αi · Mi) verschieben systematische Mittelwertabweichungen der Einzelmaße die Lage des Schließmaßmittelwerts μ0 (bei nichtlinearen Maßketten beeinflussen sie zusätzlich die Schließmaßtoleranzbreite; HAW Hamburg). Im Maschinenbau wird für die statistische Toleranzrechnung klassisch ein zentrierter ±3σ-Prozess (Cp = (USL − LSL) / (6 · σ) = 1,00) mit 99,73 % Prozessausbeute bzw. 2 700 ppm (0,27 %) Ausschuss angesetzt (MITcalc, NIST). Durch langfristige Einflüsse in der Serienfertigung (Einrichtfehler, Werkzeug- und Vorrichtungsabnutzung, Temperatureinflüsse) driftet der Mittelwert typischerweise um 1,5 · σ vom Soll-Mittelwert (MITcalc, REFA). Bei einem 3σ-Prozess (Cp = 1,00) sinkt dadurch der Abstand zur näheren Spezifikationsgrenze auf u = 3 − 1,5 = 1,5 · σ, sodass der einseitige Überschreitungsanteil auf 0,066807 (6,68 %; Bosch Tab. 6.1) bzw. der Ausschussanteil von 2 700 ppm auf ca. 67 000 ppm steigt (MITcalc). Der Six-Sigma-Ansatz plant diesen 1,5 · σ-Drift direkt ein und fordert im zentrierten Idealfall einen Grenzabstand von ±6 · σ (Cp = 2,00; zentrierter Ausschuss 0,002 ppm bei MITcalc bzw. 2 ppb bei NIST): Mit der Mittelwertverschiebung von 1,5 · σ (normierter Verschiebungsfaktor k = |m − μ| / ((USL − LSL) / 2) = 0,25) verbleiben Cpk = Cp · (1 − k) = 1,5 und ein effektiver Grenzabstand von 4,5 · σ, was einer Prozessausbeute von 99,99966 % bzw. 3,4 ppm (DPMO) Ausschuss entspricht (MITcalc, REFA, NIST).",
+  "werte": [
+    {
+      "name": "Prozessfähigkeitsindex Cp (zentrierte Streubreite)",
+      "wert": "Cp = (USL - LSL) / (6 · σ)",
+      "einheit": ""
+    },
+    {
+      "name": "Kleinster Prozessfähigkeitsindex Cpk (mit Mittelwertverschiebung)",
+      "wert": "Cpk = min[(USL - μ) / (3 · σ), (μ - LSL) / (3 · σ)] = Cp · (1 - k)",
+      "einheit": ""
+    },
+    {
+      "name": "Normierter Verschiebungsfaktor k der Prozessmittellage",
+      "wert": "k = |m - μ| / ((USL - LSL) / 2)",
+      "einheit": ""
+    },
+    {
+      "name": "Typische langfristige Mittelwertverschiebung im Six-Sigma-Ansatz (MITcalc / REFA)",
+      "wert": 1.5,
+      "einheit": "σ"
+    },
+    {
+      "name": "Prozessausbeute bei zentriertem ±3s-Prozess ohne Mittelwertverschiebung (Cp = 1; MITcalc)",
+      "wert": 99.73,
+      "einheit": "%"
+    },
+    {
+      "name": "Ausschussanteil bei zentriertem ±3s-Prozess ohne Mittelwertverschiebung (Cp = 1; MITcalc)",
+      "wert": 2700,
+      "einheit": "ppm"
+    },
+    {
+      "name": "Ausschussanteil bei 3s-Prozess mit 1,5·s Mittelwertverschiebung (MITcalc)",
+      "wert": 67000,
+      "einheit": "ppm"
+    },
+    {
+      "name": "Einseitiger Überschreitungsanteil der Standardnormalverteilung bei u = 1,50 (Bosch Tab. 6.1)",
+      "wert": 0.066807,
+      "einheit": ""
+    },
+    {
+      "name": "Effektiver Abstand zur Spezifikationsgrenze beim 6-Sigma-Prozess nach 1,5·σ Drift (REFA)",
+      "wert": 4.5,
+      "einheit": "σ"
+    },
+    {
+      "name": "Prozessausbeute beim 6-Sigma-Prozess nach 1,5·σ Drift (REFA)",
+      "wert": 99.99966,
+      "einheit": "%"
+    },
+    {
+      "name": "Ausschussanteil beim 6-Sigma-Prozess nach 1,5·σ Drift (MITcalc / REFA)",
+      "wert": 3.4,
+      "einheit": "ppm"
+    },
+    {
+      "name": "Verschiebungsfaktor k bei 6-Sigma-Prozess (Cp = 2) mit 1,5·s Mittelwertverschiebung (MITcalc)",
+      "wert": 0.25,
+      "einheit": ""
+    },
+    {
+      "name": "Fähigkeitsindex Cpk bei 6-Sigma-Prozess (Cp = 2) mit 1,5·s Mittelwertverschiebung (MITcalc)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Zentrierter Ausschussanteil bei 8σ (Cp = 1,33) ohne Mittelwertverschiebung (NIST)",
+      "wert": 64,
+      "einheit": "ppm"
+    },
+    {
+      "name": "Zentrierter Ausschussanteil bei 12σ (Cp = 2,00) ohne Mittelwertverschiebung (MITcalc)",
+      "wert": 0.002,
+      "einheit": "ppm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Großserienfertigung",
+      "Massenfertigung",
+      "Statistische Prozesslenkung"
+    ],
+    "feature": [
+      "Toleranzkette",
+      "Maßkette",
+      "Schließmaß"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.mitcalc.com/doc/tolanalysis1d/help/de/tolanalysis1d.htm",
+      "stelle": "MITcalc – Toleranzanalyse linearer Maßketten, Abschnitt „Methode \"6 Sigma\"“ und Tabelle „Prozessausbeute“",
+      "zitat": "Durch den Einfluss verschiedener Faktoren (falsche Einstellung, Abnutzung der Werkzeuge und Vorrichtungen, Temperatureinflüsse usw.) kommt es bei großen Produktionsvolumina im laufe der Zeit zu einer Verschiebung des Erwartungswertes der Prozesscharakteristik. Üblich ist eine Verschiebung um 1.5s vom Idealwert. Das bedeutet bei traditionell gefassten Prozessen mit dem Qualitätslevel 3s eine Erhöhung des Anteiles von ungeeigneten Erzeugnissen auf ca. 67000 von einer Million erzeugter.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/tolanalysis1d/help/de/tolanalysis1d.htm",
+      "stelle": "MITcalc – Toleranzanalyse linearer Maßketten, Abschnitt „Methode \"6 Sigma\"“ (Cp, Cpk, k und 3.4 ppm)",
+      "zitat": "Das Konzept dieser Methode ist die Erreichung des Zieles, dass der Erwartungswert der Prozesscharakteristik um 6s von beiden Grenzabmaßen entfernt ist. Für so beschaffenen Produktionsprozess beträgt, auch bei vorausgesetzter Verschiebung des Erwartungswertes um 1.5s, der Anteil ungeeigneter Produkte nur 3.4 pro Million hergestellter Teile.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/tolanalysis1d/help/de/tolanalysis1d.htm",
+      "stelle": "MITcalc – Toleranzanalyse linearer Maßketten, Abschnitt „Methode \"6 Sigma\"“ (k = 0,25 und Cpk = 1.5)",
+      "zitat": "Bei einer üblichen Verschiebung des Erwartungswertes der Prozesscharakteristik um 1.5s wird dann der Prozess mit der Qualität \"6 Sigma\" den Verschiebungsfaktor k=0,25 und den Fähigkeitsindex Cpk=1.5 haben.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.refa.de/service/refa-lexikon/six-sigma",
+      "stelle": "REFA-Lexikon – Six Sigma",
+      "zitat": "Das Konzept Six Sigma berücksichtigt beim Mittelwert daher eine in der Praxis vielfach beobachtbare und übliche Abweichung von bis zu 1,5 σ vom Soll-Wert. Damit wird auf einem Sigma-Level von 6 tatsächlich nur eine Qualität von 4,5 σ, also 99,99966 Prozent, gefordert – das heißt: 3,4 Fehler auf 1.000.000 Vorgänge werden toleriert.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://assets.bosch.com/media/global/bosch_group/purchasing_and_logistics/information_for_business_partners/downloads/quality_docs/general_regulations/bosch_publications/booklet-no05-statistische-tolerierung_DE.pdf",
+      "stelle": "Robert Bosch GmbH – Booklet Nr. 5: Statistische Tolerierung (02.2022), Kap. 2.7 (Cpk) und Anhang Tab. 6.1 (u = 1,50, S. 42)",
+      "zitat": "Kann bei einem Gesamtmerkmal der Prozessfähigkeitskennwert Cpk nicht eingehalten werden, dann müssen in der Regel die Mittelwerte der Einzelmerkmale verschoben werden.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm",
+      "stelle": "NIST/SEMATECH e-Handbook of Statistical Methods – Section 6.1.6 What is Process Capability?",
+      "zitat": "The estimator for \\(C_{pk}\\) can also be expressed as \\(C_{pk} = C_p(1-k)\\), where \\(k\\) is a scaled distance between the midpoint of the specification range, \\(m\\), and the process mean, \\(\\mu\\).",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 5.2 (Mittelwert eines Einzelmaßes, S. 54–55)",
+      "zitat": "Die Mittelwerte der Einzelmaße beeinflussen bei den zumeist auftretenden linearen Maßketten lediglich die Lage des Mittelwerts des Schließmaßes.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 5.2 (Nichtlineare Maßketten, S. 55)",
+      "zitat": "Bei nichtlinearen Maßketten haben die Mittelwerte der Einzelmaße dagegen einen Einfluss auf die Lage wie auch die Toleranzfeldbreite des Schließmaßes.",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Wegen der steilen exponentiellen Abnahme der Normalverteilungsdichte in den Ausläufern führt bereits eine systematische Mittelwertverschiebung um 1,5 · σ dazu, dass sich der Abstand zur näheren Spezifikationsgrenze um 1,5 · σ verringert und der einseitige Ausschussanteil stark anwächst (bei einem 3σ-Prozess von zentrierten 2 700 ppm auf ca. 67 000 ppm, entsprechend 1 − Φ(1,50) = 0,066807 auf der verschobenen Seite; MITcalc, Bosch Tab. 6.1). Da reale Großserienprozesse durch Werkzeugverschleiß, Fehleinstellungen und Temperatureinflüsse langfristig driften, plant die 6-Sigma-Toleranzanalyse über Cp und Cpk diese 1,5 · σ-Verschiebung ein, sodass bei Cp = 2,00 (k = 0,25, Cpk = 1,5, Restabstand 4,5 · σ) weiterhin nur 3,4 ppm Ausschuss entstehen (MITcalc, REFA, NIST). Wird Cpk am Schließmaß unterschritten, müssen in der Regel die Mittelwerte der Einzelmaße nachgestellt werden (Bosch).",
+  "ausnahmen": "(1) Lineare vs. nichtlineare Toleranzketten: In linearen Maßketten verschieben Mittelwertabweichungen der Einzelmaße ausschließlich die Lage des Schließmaßmittelwerts, während in nichtlinearen Maßketten über das allgemeine Abweichungsfortpflanzungsgesetz auch die Schließmaßtoleranzbreite beeinflusst wird (HAW Hamburg S. 54–55). (2) Angabe von Ausschusswerten bei einseitiger vs. zweiseitiger Betrachtung: Bei 1,5 · σ Verschiebung eines 3σ-Prozesses liegt der Abstand zur nahen Grenze bei 1,5 · σ (0,066807 = 66 807 ppm einseitig nach Bosch Tab. 6.1; zur fernen Grenze 4,5 · σ), was MITcalc gerundet als ca. 67 000 ppm angibt. (3) Voraussetzung Normalverteilung: Die Indizes Cp und Cpk sowie die Umrechnung in ppm gelten für normalverteilte, statistisch stabile Prozesse (NIST; mindestens ca. 50 unabhängige Messwerte für belastbare Schätzer).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "toleranzkette_schliessmass_standardabweichung_quadratisch"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "toleranzketten_worst_case_statistisch"
+    }
+  ]
+}

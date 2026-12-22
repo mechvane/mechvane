@@ -33,6 +33,49 @@ def _rel_file_str(p: Path | None, base_dir: Path) -> str:
         return str(p)
 
 
+def _mass_and_material(bodies: list[dict[str, Any]], remembered: str | None = None) -> dict[str, Any]:
+    """Material and mass of a row. SolidCraft weighs a body without a material with a default density: that mass must not
+    stand beside a material it does not belong to (#398)."""
+    named = {b.get("material") for b in bodies} - {None, "Default"}
+    bare = [b for b in bodies if b.get("material") in (None, "Default")]
+    material = ", ".join(sorted(named)) or remembered
+    mass = round(sum(float(b.get("mass_g") or 0.0) for b in bodies), 2) if bodies else 0.0
+    note = None
+    if bare and material:
+        mass, note = None, "mass left out: assign the material to every body in SolidCraft (material.assign)"
+    elif bare:
+        note = "no material assigned: mass from SolidCraft's default density"
+    return {"werkstoff": material, "masse": mass, "note": note}
+
+
+def _own_component_info(comp: dict[str, Any], measured: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Row data of a component modelled in the assembly itself, without a part file (#398)."""
+    bodies = [measured[b] for b in comp.get("bodies", []) if b in measured]
+    return {"benennung": comp.get("name") or "", "norm": None, "groesse": None, **_mass_and_material(bodies)}
+
+
+def _own_geometry(session: Any) -> list[str]:
+    """Names of components and loose bodies modelled in an assembly itself. Inserting it elsewhere takes only its linked parts
+    along, so a list made there lacks them (#404)."""
+    comps = session.cmd("component.list")["components"]
+    linked = {l["component"] for l in session.cmd("component.links").get("links", [])}
+    names: list[str] = []
+    for c in comps:
+        if c["id"] not in linked and c.get("bodies"):
+            names += c["bodies"] if c["parent"] is None else [c["name"]]
+    return names
+
+
+def _loose_body_rows(root: dict[str, Any], measured: dict[str, dict[str, Any]], first: int) -> list[dict[str, Any]]:
+    """A row for each body that lies in the assembly itself, in no component (#404)."""
+    rows = []
+    for i, name in enumerate(root.get("bodies") or []):
+        info = _mass_and_material([measured[name]] if name in measured else [])
+        note = "; ".join(x for x in ("body of the assembly itself, in no component", info["note"]) if x)
+        rows.append(_make_row(first + i, name, 1, "", info["werkstoff"], info["masse"], note=note))
+    return rows
+
+
 def _get_part_cache_info(ws: Workspace, file_path: Path, cache: dict[str, dict[str, Any]]) -> dict[str, Any]:
     canon_key = str(file_path.resolve())
     if canon_key in cache:
@@ -44,7 +87,8 @@ def _get_part_cache_info(ws: Workspace, file_path: Path, cache: dict[str, dict[s
     def unusable(why: str) -> dict[str, Any]:
         # a part file that is gone or unreadable is a row of its own, not the end of the whole list (review 2026-11-16)
         info = {"benennung": f"{file_path.stem} ({why})", "werkstoff": None, "masse": None, "norm": None,
-                "groesse": None, "length": None, "std": None, "problem": why}
+                "groesse": None, "length": None, "std": None, "problem": why,
+                "note": f"part {why}: no mass or material"}
         cache[canon_key] = info
         return info
 
@@ -69,16 +113,7 @@ def _get_part_cache_info(ws: Workspace, file_path: Path, cache: dict[str, dict[s
             return unusable("unreadable")
 
     bodies = meas.get("bodies", [])
-    materials = {b.get("material") for b in bodies} - {None, "Default"}
-    if materials:
-        material = ", ".join(sorted(materials))
-    elif meta.get("rules", {}).get("material"):
-        material = meta["rules"]["material"]
-    else:
-        material = None
-
-    total_mass = sum(float(b.get("mass_g") or 0.0) for b in bodies)
-    masse = round(total_mass, 2) if bodies else 0.0
+    weight = _mass_and_material(bodies, meta.get("rules", {}).get("material"))
 
     std = meta.get("standard")
     if std and isinstance(std, dict):
@@ -95,8 +130,7 @@ def _get_part_cache_info(ws: Workspace, file_path: Path, cache: dict[str, dict[s
 
     info = {
         "benennung": benennung,
-        "werkstoff": material,
-        "masse": masse,
+        **weight,
         "norm": norm,
         "groesse": groesse,
         "length": length,
@@ -117,27 +151,39 @@ def _get_subassembly_info(
         return sub_cache[canon_key]
 
     open_doc = next((d for d in ws.file_docs() if d.path.resolve() == target_p), None)
+    own, note = [], None
     if open_doc is not None:
         meta = open_doc.metadata()
         doc_name = open_doc.name
+        own = _own_geometry(open_doc.session)
     elif target_p.is_file():
-        reader = ws.reader(target_p)
+        meta, doc_name = {}, target_p.stem
         try:
-            raw_meta = reader.cmd("document.metadata").get("metadata")
-            meta = files_on_disk(read_metadata(raw_meta), target_p.parent)
-            insp = reader.cmd("document.inspect")
-            doc_name = insp.get("name") or target_p.stem
-        finally:
-            reader.close()
+            reader = ws.reader(target_p)
+            try:
+                raw_meta = reader.cmd("document.metadata").get("metadata")
+                meta = files_on_disk(read_metadata(raw_meta), target_p.parent)
+                doc_name = reader.cmd("document.inspect").get("name") or target_p.stem
+                own = _own_geometry(reader)
+            finally:
+                reader.close()
+        except SolidCraftError:
+            note = "subassembly file unreadable: rows as last linked"
     else:
         meta = {}
         doc_name = target_p.stem
+        note = "subassembly file missing: rows as last linked"
+    if own:
+        note = (f"mass left out: {', '.join(own)} modelled in the subassembly itself, not part of this assembly; save it as a part file "
+                "and insert that")
 
     benennung = meta.get("description") or meta.get("benennung") or doc_name or target_p.stem
     info = {
         "benennung": benennung,
         "subassemblies": meta.get("subassemblies") or {},
         "dir": target_p.parent,
+        "note": note,
+        "own": own,
     }
     sub_cache[canon_key] = info
     return info
@@ -149,9 +195,10 @@ def _make_row(
     count: int,
     rel_datei: str,
     werkstoff: str | None,
-    masse: float,
+    masse: float | None,
     norm: str | None = None,
     groesse: str | None = None,
+    note: str | None = None,
     children: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     row: dict[str, Any] = {
@@ -176,6 +223,8 @@ def _make_row(
         "groesse": groesse,
         "size": groesse,
     }
+    if note:
+        row["note"] = note
     if children is not None:
         row["children"] = children
     return row
@@ -198,7 +247,7 @@ def _write_csv_row(writer: Any, r: dict[str, Any]) -> None:
     masse_str = f"{masse:.2f}" if isinstance(masse, (int, float)) else ("" if masse is None else str(masse))
     norm = _cell(r.get("norm", "") or "")
     size = _cell(r.get("groesse", "") or "")
-    writer.writerow([pos, name, count, file_, mat, masse_str, norm, size])
+    writer.writerow([pos, name, count, file_, mat, masse_str, norm, size, _cell(r.get("note") or "")])
     for ch in r.get("children", []):
         _write_csv_row(writer, ch)
 
@@ -208,7 +257,7 @@ def export_csv(rows: list[dict[str, Any]], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, delimiter=";")
-        writer.writerow(["Position", "Benennung", "Anzahl", "Datei", "Werkstoff", "Masse", "Norm", "Größe"])
+        writer.writerow(["Position", "Benennung", "Anzahl", "Datei", "Werkstoff", "Masse", "Norm", "Größe", "Hinweis"])
         for r in rows:
             _write_csv_row(writer, r)
 
@@ -312,9 +361,159 @@ def bill_of_materials(
             doc_subs_by_comp[info["component"]] = (k, info)
         doc_subs_by_name[k] = info
 
+    measured: dict[str, dict[str, Any]] = {}
+    if any(c["id"] not in links_map and c.get("bodies") for c in comps):
+        measured = {b["name"]: b for b in s.tool("measure", {}).get("bodies", [])}
     part_cache: dict[str, dict[str, Any]] = {}
     sub_cache: dict[str, dict[str, Any]] = {}
     assembly_dir = doc.base_dir if doc.base_dir is not None else Path.cwd()  # unsaved design in the window
+
+    warnings: list[str] = []
+
+    def build_structured(
+        comp_occurrences: list[dict[str, Any]],
+        parent_subs: dict[str, dict[str, Any]],
+        parent_dir: Path,
+        parent_prefixes: list[str],
+        pos_prefix: str = "",
+    ) -> list[dict[str, Any]]:
+        grouped: dict[str, dict[str, Any]] = {}
+        seen_order: list[str] = []
+
+        for o in comp_occurrences:
+            comp_id = o.get("component")
+            c = by_id.get(comp_id)
+            sub_info, sub_base_dir, sub_key = _match_subassembly_meta(
+                comp_id, c, doc_subs_by_comp, doc_subs_by_name,
+                parent_subs, parent_dir, parent_prefixes, assembly_dir,
+            )
+            is_sub = comp_id not in links_map and (
+                sub_info is not None
+                or (c is not None and bool(c.get("children")))
+            )
+
+            if is_sub:
+                sub_file = _resolve_sub_file(sub_info, sub_base_dir, comp_id, links_map)
+                if sub_file is not None:
+                    sinfo = _get_subassembly_info(ws, sub_file, sub_cache)
+                    sub_name = sinfo["benennung"]
+                    child_subs = sinfo["subassemblies"]
+                    child_dir = sinfo["dir"]
+                    sub_note, sub_own = sinfo["note"], bool(sinfo["own"])
+                    canon_key = f"sub:{sub_file.resolve()}"
+                else:
+                    sub_name = (c.get("name") if c else None) or o.get("name") or ""
+                    child_subs = {}
+                    child_dir = parent_dir
+                    sub_note, sub_own = None, False
+                    canon_key = f"sub_comp:{comp_id}"
+
+                if canon_key not in grouped:
+                    next_prefixes: list[str] = []
+                    if c and c.get("name"):
+                        next_prefixes.append(c["name"])
+                    if sub_key and sub_key not in next_prefixes:
+                        next_prefixes.append(sub_key)
+                    grouped[canon_key] = {
+                        "is_sub": True,
+                        "file": sub_file,
+                        "name": sub_name,
+                        "comp": c,
+                        "child_subs": child_subs,
+                        "child_dir": child_dir,
+                        "note": sub_note,
+                        "own": sub_own,
+                        "child_prefixes": next_prefixes,
+                        "count": 0,
+                    }
+                    seen_order.append(canon_key)
+                grouped[canon_key]["count"] += 1
+            else:
+                link = links_map.get(comp_id)
+                if link:
+                    p = _resolve_path(assembly_dir, link["file"])
+                    canon_key = f"part:{p.resolve()}"
+                    if canon_key not in grouped:
+                        grouped[canon_key] = {
+                            "is_sub": False,
+                            "file": p,
+                            "count": 0,
+                        }
+                        seen_order.append(canon_key)
+                    grouped[canon_key]["count"] += 1
+                elif c is not None and c.get("bodies"):
+                    canon_key = f"comp:{comp_id}"
+                    if canon_key not in grouped:
+                        grouped[canon_key] = {"is_sub": False, "file": None, "comp": c, "count": 0}
+                        seen_order.append(canon_key)
+                    grouped[canon_key]["count"] += 1
+
+        result_rows: list[dict[str, Any]] = []
+        for i, canon_key in enumerate(seen_order):
+            entry = grouped[canon_key]
+            pos: int | str = f"{pos_prefix}.{i + 1}" if pos_prefix else (i + 1)
+
+            if not entry["is_sub"]:
+                p = entry["file"]
+                item_count = entry["count"]
+                info = _get_part_cache_info(ws, p, part_cache) if p is not None else _own_component_info(entry["comp"], measured)
+                rel_datei = _rel_file_str(p, assembly_dir)
+                result_rows.append(
+                    _make_row(
+                        pos=pos,
+                        benennung=info["benennung"],
+                        count=item_count,
+                        rel_datei=rel_datei,
+                        werkstoff=info["werkstoff"],
+                        masse=info["masse"],
+                        norm=info["norm"],
+                        groesse=info["groesse"],
+                        note=info.get("note"),
+                    )
+                )
+            else:
+                c = entry["comp"]
+                child_rows = build_structured(
+                    c.get("children", []) if c else [],
+                    parent_subs=entry["child_subs"],
+                    parent_dir=entry["child_dir"],
+                    parent_prefixes=entry["child_prefixes"],
+                    pos_prefix=str(pos),
+                )
+                if entry["file"] is None and c is not None and c.get("bodies"):  # a component with its own bodies and parts in it (#404)
+                    info = _own_component_info(c, measured)
+                    child_rows.append(_make_row(f"{pos}.{len(child_rows) + 1}", info["benennung"], 1, "", info["werkstoff"], info["masse"],
+                                                note="; ".join(x for x in ("own bodies of this component", info["note"]) if x)))
+                sub_total_mass = sum(
+                    float(ch.get("total_mass") or 0.0) for ch in child_rows
+                )
+                # a child without a mass: the sum would be too small without a word
+                open_mass = [ch["name"] for ch in child_rows if ch.get("note") and ch.get("masse") is None]
+                sub_mass = None if open_mass or entry["own"] else round(sub_total_mass, 2)
+                notes = [entry["note"]] if entry["note"] else []
+                if open_mass:
+                    notes.append(f"mass left out: missing for {', '.join(open_mass)}")
+                if entry["note"]:
+                    warnings.append(f"{entry['name']}: {entry['note']}")
+                sub_rel = _rel_file_str(entry["file"], assembly_dir)
+                result_rows.append(
+                    _make_row(
+                        pos=pos,
+                        benennung=entry["name"],
+                        count=entry["count"],
+                        rel_datei=sub_rel,
+                        werkstoff=None,
+                        masse=sub_mass,
+                        norm=None,
+                        groesse=None,
+                        note="; ".join(notes) or None,
+                        children=child_rows,
+                    )
+                )
+        return result_rows
+
+    # also for the flat list: the subassemblies are gone from its rows, what they lack is not
+    structured = build_structured(root.get("children", []), parent_subs=subs_meta, parent_dir=assembly_dir, parent_prefixes=[])
 
     if flat:
         leaf_counts: dict[str, dict[str, Any]] = {}
@@ -329,16 +528,21 @@ def bill_of_materials(
                     or (c is not None and c.get("name") in doc_subs_by_name)
                     or (c is not None and bool(c.get("children")))
                 )
-                if is_sub:
-                    if c and c.get("children"):
-                        walk_flat(c["children"])
-                else:
+                if is_sub and c and c.get("children"):
+                    walk_flat(c["children"])
+                if not is_sub or (c and c.get("bodies")):  # a component may have bodies of its own beside its parts (#404)
                     link = links_map.get(comp_id)
                     if link:
                         p = _resolve_path(assembly_dir, link["file"])
                         canon_key = str(p.resolve())
                         if canon_key not in leaf_counts:
                             leaf_counts[canon_key] = {"path": p, "count": 0}
+                            first_seen_order.append(canon_key)
+                        leaf_counts[canon_key]["count"] += 1
+                    elif c is not None and c.get("bodies"):
+                        canon_key = f"comp:{comp_id}"
+                        if canon_key not in leaf_counts:
+                            leaf_counts[canon_key] = {"path": None, "comp": c, "count": 0}
                             first_seen_order.append(canon_key)
                         leaf_counts[canon_key]["count"] += 1
 
@@ -349,7 +553,7 @@ def bill_of_materials(
             entry = leaf_counts[canon_key]
             p = entry["path"]
             item_count = entry["count"]
-            info = _get_part_cache_info(ws, p, part_cache)
+            info = _get_part_cache_info(ws, p, part_cache) if p is not None else _own_component_info(entry["comp"], measured)
             rel_datei = _rel_file_str(p, assembly_dir)
             rows.append(
                 _make_row(
@@ -361,136 +565,13 @@ def bill_of_materials(
                     masse=info["masse"],
                     norm=info["norm"],
                     groesse=info["groesse"],
+                    note=info.get("note"),
                 )
             )
 
     else:
-        def build_structured(
-            comp_occurrences: list[dict[str, Any]],
-            parent_subs: dict[str, dict[str, Any]],
-            parent_dir: Path,
-            parent_prefixes: list[str],
-            pos_prefix: str = "",
-        ) -> list[dict[str, Any]]:
-            grouped: dict[str, dict[str, Any]] = {}
-            seen_order: list[str] = []
-
-            for o in comp_occurrences:
-                comp_id = o.get("component")
-                c = by_id.get(comp_id)
-                sub_info, sub_base_dir, sub_key = _match_subassembly_meta(
-                    comp_id, c, doc_subs_by_comp, doc_subs_by_name,
-                    parent_subs, parent_dir, parent_prefixes, assembly_dir,
-                )
-                is_sub = comp_id not in links_map and (
-                    sub_info is not None
-                    or (c is not None and bool(c.get("children")))
-                )
-
-                if is_sub:
-                    sub_file = _resolve_sub_file(sub_info, sub_base_dir, comp_id, links_map)
-                    if sub_file is not None:
-                        sinfo = _get_subassembly_info(ws, sub_file, sub_cache)
-                        sub_name = sinfo["benennung"]
-                        child_subs = sinfo["subassemblies"]
-                        child_dir = sinfo["dir"]
-                        canon_key = f"sub:{sub_file.resolve()}"
-                    else:
-                        sub_name = (c.get("name") if c else None) or o.get("name") or ""
-                        child_subs = {}
-                        child_dir = parent_dir
-                        canon_key = f"sub_comp:{comp_id}"
-
-                    if canon_key not in grouped:
-                        next_prefixes: list[str] = []
-                        if c and c.get("name"):
-                            next_prefixes.append(c["name"])
-                        if sub_key and sub_key not in next_prefixes:
-                            next_prefixes.append(sub_key)
-                        grouped[canon_key] = {
-                            "is_sub": True,
-                            "file": sub_file,
-                            "name": sub_name,
-                            "comp": c,
-                            "child_subs": child_subs,
-                            "child_dir": child_dir,
-                            "child_prefixes": next_prefixes,
-                            "count": 0,
-                        }
-                        seen_order.append(canon_key)
-                    grouped[canon_key]["count"] += 1
-                else:
-                    link = links_map.get(comp_id)
-                    if link:
-                        p = _resolve_path(assembly_dir, link["file"])
-                        canon_key = f"part:{p.resolve()}"
-                        if canon_key not in grouped:
-                            grouped[canon_key] = {
-                                "is_sub": False,
-                                "file": p,
-                                "count": 0,
-                            }
-                            seen_order.append(canon_key)
-                        grouped[canon_key]["count"] += 1
-
-            result_rows: list[dict[str, Any]] = []
-            for i, canon_key in enumerate(seen_order):
-                entry = grouped[canon_key]
-                pos: int | str = f"{pos_prefix}.{i + 1}" if pos_prefix else (i + 1)
-
-                if not entry["is_sub"]:
-                    p = entry["file"]
-                    item_count = entry["count"]
-                    info = _get_part_cache_info(ws, p, part_cache)
-                    rel_datei = _rel_file_str(p, assembly_dir)
-                    result_rows.append(
-                        _make_row(
-                            pos=pos,
-                            benennung=info["benennung"],
-                            count=item_count,
-                            rel_datei=rel_datei,
-                            werkstoff=info["werkstoff"],
-                            masse=info["masse"],
-                            norm=info["norm"],
-                            groesse=info["groesse"],
-                        )
-                    )
-                else:
-                    c = entry["comp"]
-                    child_rows = build_structured(
-                        c.get("children", []) if c else [],
-                        parent_subs=entry["child_subs"],
-                        parent_dir=entry["child_dir"],
-                        parent_prefixes=entry["child_prefixes"],
-                        pos_prefix=str(pos),
-                    )
-                    sub_total_mass = sum(
-                        float(ch.get("total_mass") or 0.0) for ch in child_rows
-                    )
-                    sub_mass = round(sub_total_mass, 2)
-                    sub_rel = _rel_file_str(entry["file"], assembly_dir)
-                    result_rows.append(
-                        _make_row(
-                            pos=pos,
-                            benennung=entry["name"],
-                            count=entry["count"],
-                            rel_datei=sub_rel,
-                            werkstoff=None,
-                            masse=sub_mass,
-                            norm=None,
-                            groesse=None,
-                            children=child_rows,
-                        )
-                    )
-            return result_rows
-
-        rows = build_structured(
-            root.get("children", []),
-            parent_subs=subs_meta,
-            parent_dir=assembly_dir,
-            parent_prefixes=[],
-            pos_prefix="",
-        )
+        rows = structured
+    rows += _loose_body_rows(root, measured, len(rows) + 1)
 
     out: dict[str, Any] = {
         "assembly": doc.name,
@@ -498,6 +579,7 @@ def bill_of_materials(
         "rows": rows,
         "bom": rows,
         "count": len(rows),
+        **({"warnings": list(dict.fromkeys(warnings))} if warnings else {}),
     }
 
     if path is not None:

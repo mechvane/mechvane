@@ -1,6 +1,6 @@
 {
   "id": "mindestbiegeradius_stahl_dc01_alu_5754",
-  "aussage": "Der innere Mindestbiegeradius beim Kaltbiegen quer zur Walzrichtung beträgt für unlegierten Stahl DC01 und Aluminium EN AW-5754 mindestens die einfache Blechdicke: r_min >= 1,0 * t (z. B. r_min = 2,0 mm bei 2 mm Blechdicke).",
+  "aussage": "Der innere Mindestbiegeradius beim Kaltbiegen quer zur Walzrichtung beträgt für unlegierten Stahl DC01 und weiches Aluminium EN AW-5754 (O / H111) mindestens die einfache Blechdicke: r_min >= 1,0 * t (bei DC01 und t <= 3 mm teils 0,8 * t; z. B. r_min = 2,0 mm bei 2 mm Blechdicke).",
   "werte": [
     {
       "name": "Mindestbiegeradiusfaktor DC01 / 5754",
@@ -34,23 +34,22 @@
       "Mindestbiegeradius"
     ],
     "groesse": [
-      "0.5-5.0 mm",
       "2 mm"
     ],
     "festigkeitsklasse": []
   },
-  "herkunft": "norm_sekundaer",
+  "herkunft": "hersteller",
   "quellen": [
     {
-      "url": "https://monami.hs-mittweida.de/files/2129/Bachelorarbeit_Rockhausen.pdf",
-      "stelle": "S. 12–15",
-      "zitat": "",
-      "abgerufen": "2026-10-21"
+      "url": "https://www.gresfoerder-lasertechnik.de/wissen/toleranzen-blechbearbeitung/",
+      "stelle": "Tabelle Mindest-Innenradius quer zur Walzrichtung",
+      "zitat": "Mindest-Innenradius quer zur Walzrichtung DC01, S235JR ≥ 1,0 × t (bei t ≤ 3 mm teils 0,8 × t) [...] EN AW-5754 weich (O / H111) ≥ 1,0 × t",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Ein Biegeradius r < 1,0 * t überschreitet die Randfaserdehnung der Außenschicht und führt zu sichtbaren Orangenhaut-Effekten und Anrissen.",
-  "ausnahmen": "",
+  "begruendung": "Der Mindestbiegeradius ist die untere Grenze, ab der das Material an der Außenseite reißt; quer zur Walzrichtung verträgt Blech deutlich kleinere Radien als längs.",
+  "ausnahmen": "Längs zur Walzrichtung den Radius um etwa den Faktor 1,5 bis 2 vergrößern; halbhartes EN AW-5754 (H22) braucht 1,5 bis 2,0 * t (Quelle).",
   "haerte": "fehler",
-  "pruefstatus": "nicht_belegt",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

@@ -11,7 +11,8 @@
   "geltungsbereich": {
     "werkstoff": [],
     "verfahren": [
-      "Schraubverbindung"
+      "Schraubverbindung",
+      "Raumfahrt (NASA-STD-5020B)"
     ],
     "feature": [
       "Schraubensicherung",
@@ -29,7 +30,7 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Vibrationen und Schockbelastungen beim Start können zum Lockern oder Setzen führen; eine primär durch Reibung wirkende Verbindung verliert bei Setzbeträgen ihre Sicherung, wenn kein formschlüssiges oder stoffschlüssiges Sekundärsicherungselement vorhanden ist.",
+  "begruendung": "Laut Rationale der Norm waren frühere Raumfahrtmissionen von Befestigungssystemen betroffen, die sich lösten und freigesetzt wurden (Verlust der Verbindungsintegrität oder Fremdkörper).",
   "ausnahmen": "",
   "haerte": "fehler",
   "pruefstatus": "automatisch",

@@ -1,15 +1,15 @@
 {
   "id": "passung_h7_m6_zylinderstifte",
-  "aussage": "Bohrung H7 (0/+15 µm) gepaart mit Stift m6 (+6/+15 µm) für Ø 10 mm ergibt -15 µm bis 0 µm Übermaß (Treibsitz).",
+  "aussage": "Bohrung H7 (0/+15 µm) gepaart mit Stift m6 (+6/+15 µm) für Ø 10 mm ergibt als Übergangspassung ein Höchstspiel von 9 µm und ein Höchstübermaß von 15 µm.",
   "werte": [
     {
-      "name": "Mindestübermaß",
-      "wert": 0,
+      "name": "Höchstspiel",
+      "wert": 9,
       "einheit": "µm"
     },
     {
       "name": "Höchstübermaß",
-      "wert": -15,
+      "wert": 15,
       "einheit": "µm"
     },
     {
@@ -49,9 +49,21 @@
       "stelle": "S. TI-115",
       "zitat": "ISO 2338 [...] ersetzt DIN 7 [...] Toleranzfeld m6",
       "abgerufen": "2026-10-21"
+    },
+    {
+      "url": "https://nurb44.com/tools/iso-toleranzen/m6",
+      "stelle": "ISO-Toleranz m6, Zeile Ø 10",
+      "zitat": "10 m6 +15 / +6 µm",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/ajustements-iso-286-tableau-h7-g6/",
+      "stelle": "ISO-286-Tabelle, Spalte H7, Zeile 6 – 10 mm",
+      "zitat": "6 – 10 +15 / 0",
+      "abgerufen": "2026-12-22"
     }
   ],
-  "begruendung": "Garantiert spielfreie Zentrierung von zwei Gehäusehälften ohne Nachbearbeitung im montierten Zustand.",
+  "begruendung": "Weitgehend spielfreie Zentrierung (Übergangspassung, bis 9 µm Spiel bis 15 µm Übermaß) von zwei Gehäusehälften ohne Nachbearbeitung im montierten Zustand.",
   "ausnahmen": "",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",

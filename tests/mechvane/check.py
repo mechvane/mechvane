@@ -4,15 +4,18 @@
 Usage: python3 tests/mechvane/check.py   (needs solidcraft-cli on PATH, ~30 s)
 Exit code 0 when every check passes, 1 otherwise."""
 
+import csv
 import json
 import math
 import os
 import queue
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import threading
+import traceback
 import warnings
 from pathlib import Path
 
@@ -958,7 +961,7 @@ def design_rule_checks(ws):
        str(r_ok["summary"]))
     ws.close("rule_ok")
 
-    # 2b. #253: green flange with hub (14 ok checks) stays compact (< 3 KB), counts ok checks, and expands with verbose=True
+    # 2b. #253: green flange with hub (13 ok checks: the hub's bore is a tube, it has a wall and no edge distance) stays compact (< 3 KB), counts ok checks, and expands with verbose=True
     doc_hub = ws.new(PART, "rule_flange_hub")
     hub_cmds = [
         {"command": "solid.cylinder", "params": {"diameter": 80, "height": 8, "base": [0, 0, 0], "name": "Flange"}},
@@ -984,9 +987,9 @@ def design_rule_checks(ws):
     hub_pretty_bytes = len(json.dumps(r_hub, indent=2, ensure_ascii=False).encode("utf-8"))
     hub_ok_total = sum(r["ok_count"] for r in r_hub["rules"].values())
     hub_v_findings = sum(len(r["findings"]) for r in r_hub_v["rules"].values())
-    ok("design rules (#253): green flange with hub counts >= 14 ok checks and stays under 3 KB",
+    ok("design rules (#253): green flange with hub counts 13 ok checks and stays under 3 KB",
        r_hub["verdict"] == "ok" and "checks" not in r_hub
-       and hub_ok_total >= 14
+       and hub_ok_total == 13
        and all(r["findings"] == [] and "source" not in r for r in r_hub["rules"].values())
        and hub_bytes < 3072 and hub_pretty_bytes < 3072
        and hub_v_findings == hub_ok_total
@@ -1156,10 +1159,11 @@ def design_rule_checks(ws):
         {"command": "solid.hole", "params": {"position": [20, 20, 20], "direction": [0, 0, -1], "diameter": 5.0,
                                               "depth": 8.0, "thread": "M6x1", "name": "Tapped"}},
     ])
-    by_mat = {m: design_rules.check(doc_mat.session, material=m, verbose=True)["rules"]["thread_depth"] for m in (None, "steel", "alu", "brass")}
-    ok("design rules: thread depth by material (8 mm M6: 1.5 d fails, steel 1.0 d ok, alu 2.0 d fails, brass marked unverified)",
+    by_mat = {m: design_rules.check(doc_mat.session, material=m, verbose=True)["rules"]["thread_depth"] for m in (None, "steel", "alu", "brass", "alu_cast")}
+    ok("design rules: thread depth by material (8 mm M6: 1.5 d fails, steel 1.0 d ok, alu 2.0 d fails, brass 1.5 d fails, cast aluminium marked unverified)",
        by_mat[None]["status"] == "fail" and by_mat["steel"]["status"] == "ok" and by_mat["alu"]["status"] == "fail"
-       and "unverified" in by_mat["brass"]["findings"][0]["message"],
+       and by_mat["brass"]["status"] == "fail" and "unverified" not in by_mat["brass"]["findings"][0]["message"]
+       and "unverified" in by_mat["alu_cast"]["findings"][0]["message"],
        str({m: (r["status"], r["findings"][0]["message"]) for m, r in by_mat.items()}))
     body = doc_mat.session.cmd("document.inspect", {"measure": False})["bodies"][0]["name"]
     doc_mat.session.cmd("material.assign", {"bodies": [body], "material": "Steel"})
@@ -1986,6 +1990,13 @@ def bolted_connection_checks(ws):
 
 
 def bolted_review_fixes_checks(ws):
+    before = set(ws.docs)
+
+    def release():
+        """Close the finished finding's documents: 27 open sessions took over 5 GB (#387). The files stay for later findings."""
+        for name in set(ws.docs) - before - {"p1_rf", "p2_rf", "asm_rf"}:
+            ws.close(name)
+
     # Setup test plates for review findings
     p1 = ws.new(PART, "p1_rf")
     p1.session.cmd("solid.box", {"length": 60, "width": 60, "height": 10, "corner": [-30, -30, 0],
@@ -2080,6 +2091,7 @@ def bolted_review_fixes_checks(ws):
        and len(hole_feats_p1) == 2 and len(set(hole_feats_p1)) == 2,
        f"joints={len(joints_f3)}, meta={len(joints_meta_f3)}, conns={list(conns_f3.keys())}, holes={hole_feats_p1}")
 
+    release()
     # 4. Strahl als unendliche Gerade: Teile hinter p0 werden nicht mitgebohrt
     cov_f4 = ws.new(PART, "cov_f4")
     cov_f4.session.cmd("solid.box", {"length": 40, "width": 40, "height": 5, "corner": [-20, -20, 10], "body_name": "Cover", "name": "B1"})
@@ -2106,6 +2118,7 @@ def bolted_review_fixes_checks(ws):
        f4_part_occs == ["Top:1", "Bot:1"] and prev_f4["total_thickness"] == 18.0,
        f"parts={f4_part_occs}, thickness={prev_f4['total_thickness']}")
 
+    release()
     # 5. Bauteildicke aus echten Flächen statt Bounding-Box
     step_f5 = ws.new(PART, "step_f5")
     step_f5.session.cmd("solid.box", {"length": 40, "width": 40, "height": 10, "corner": [0, 0, 0], "name": "Base"})
@@ -2128,6 +2141,7 @@ def bolted_review_fixes_checks(ws):
        prev_f5["parts"][0]["thickness"] == 10.0 and prev_f5["selected_screw_length"] == 25.0,
        f"thickness={prev_f5['parts'][0]['thickness']}, screw={prev_f5['selected_screw_length']}")
 
+    release()
     # 6. Kernloch M8 und M12 weicht von DIN 336 ab
     p1_f6 = ws.new(PART, "p1_f6")
     p1_f6.session.cmd("solid.box", {"length": 40, "width": 40, "height": 10, "corner": [-20, -20, 0], "body_name": "P1", "name": "B1"})
@@ -2158,6 +2172,7 @@ def bolted_review_fixes_checks(ws):
        and hole_tables.tap_drill("M12") == 10.2,
        f"cyls={p2_f6_cyls}")
 
+    release()
     # 7. Bohrspitze bricht durch (drill_depth + point_depth > plate_thickness)
     p_base14 = ws.new(PART, "p_base14")
     p_base14.session.cmd("solid.box", {"length": 40, "width": 40, "height": 14, "corner": [-20, -20, 0], "body_name": "Base14", "name": "B14"})
@@ -2180,6 +2195,7 @@ def bolted_review_fixes_checks(ws):
         f7_ok = True
     ok("finding 7: preview rejects blind hole when drill tip breaks through bottom plate (14.46 > 14 mm)", f7_ok)
 
+    release()
     # 8. Gleiche Teildatei zweimal im Paket
     asm_f8 = ws.new(ASSEMBLY, "asm_f8")
     links.insert(ws, asm_f8, p1_f6.path, name="Plate1", grounded=True)
@@ -2197,6 +2213,7 @@ def bolted_review_fixes_checks(ws):
         f8_ok = True
     ok("finding 8: preview rejects duplicate component file in bolted connection stack", f8_ok)
 
+    release()
     # 9. Einsatz: Schraubenspitze hinter dem Aufnahmeloch
     p_lid17 = ws.new(PART, "p_lid17")
     p_lid17.session.cmd("solid.box", {"length": 40, "width": 40, "height": 17.35, "corner": [-20, -20, 0], "body_name": "Lid17", "name": "BLid"})
@@ -2221,6 +2238,7 @@ def bolted_review_fixes_checks(ws):
         f9_ok = True
     ok("finding 9: preview rejects screw tip penetrating beyond insert mounting hole depth", f9_ok)
 
+    release()
     # 10. Passung fit verhält sich anders als in SolidCraft
     f10_err_ok = False
     try:
@@ -2247,6 +2265,7 @@ def bolted_review_fixes_checks(ws):
     ok("finding 10: bolted_connection with close fit executes and produces 5.3 mm hole",
        any(abs(c["radius"] - 2.65) < 1e-4 for c in cyls_p1_f10))
 
+    release()
     # 11. Senkung tiefer als obere Platte
     p_thin = ws.new(PART, "p_thin")
     p_thin.session.cmd("solid.box", {"length": 40, "width": 40, "height": 4, "corner": [-20, -20, 0], "body_name": "Pthin", "name": "Bthin"})
@@ -2267,6 +2286,7 @@ def bolted_review_fixes_checks(ws):
         f11_ok = True
     ok("finding 11: preview rejects counterbore depth exceeding top plate thickness", f11_ok)
 
+    release()
     # 12. _parse_placement mit concentric
     cyl_part = ws.new(PART, "cyl_part")
     cyl_part.session.cmd("solid.cylinder", {"diameter": 30, "height": 10, "base": [0, 0, 0], "name": "Outer"})
@@ -2286,6 +2306,7 @@ def bolted_review_fixes_checks(ws):
     ok("finding 12: concentric placement selects hole cylinder not boss and connects plates",
        res_f12["size"] == "M5" and len(res_f12["joints"]) >= 1)
 
+    release()
     # 13. Vorhandene Normteil-Datei wird ungeprüft wiederverwendet
     doc_bad = ws.new(PART, "ISO_4762_M5x16_altered")
     sp_alt = standard_parts.spec("ISO 4762", "M5", length=30)
@@ -2307,6 +2328,7 @@ def bolted_review_fixes_checks(ws):
     ok("finding 13: _ensure_standard_part detects modified dimensions and recreates standard part",
        rec_doc.metadata().get("standard", {}).get("dimensions", {}).get("l") == 16.0)
 
+    release()
     # DIN 974-1:2008-02 Reihe 5 counterbore and washer_head bolted connection
     # M5 counterbore with washer: dia 13.0 mm, depth 6.4 mm (DIN 974-1:2008-02 Tab. 1 Reihe 5 & Tab. 2)
     cb_m5_washer = hole_tables.counterbore("M5", with_washer=True)
@@ -2325,6 +2347,7 @@ def bolted_review_fixes_checks(ws):
        res_wh["washer_head"] is True and len(res_wh["washers"]) == 2
        and len(res_wh["joints"]) == 4)
 
+    release()
     # Horizontal connection direction (+X)
     p1_x = ws.new(PART, "p1_x")
     p1_x.session.cmd("solid.box", {"length": 10, "width": 40, "height": 40, "corner": [0, -20, -20], "body_name": "P1", "name": "B1"})
@@ -3532,7 +3555,7 @@ def server_fixes_checks(tmp, ws):
         ws.close("f2_doc")
 
         # Finding 3: Failed new() and reader() do not leak subprocesses
-        pids_before = set(subprocess.check_output(["pgrep", "-P", str(os.getpid())]).decode().split())
+        pids_before = set(subprocess.run(["pgrep", "-P", str(os.getpid())], capture_output=True, text=True).stdout.split())
         try:
             ws.new(PART, "parts/nested_fail")
         except Exception:
@@ -3541,7 +3564,7 @@ def server_fixes_checks(tmp, ws):
             ws.reader(ws.root / "nonexistent_reader_file.solidcraft")
         except Exception:
             pass
-        pids_after = set(subprocess.check_output(["pgrep", "-P", str(os.getpid())]).decode().split())
+        pids_after = set(subprocess.run(["pgrep", "-P", str(os.getpid())], capture_output=True, text=True).stdout.split())
         leaked_f3 = pids_after - pids_before
         ok("finding 3: failed new() and reader() do not leak child processes",
            len(leaked_f3) == 0, f"leaked pids: {leaked_f3}")
@@ -3716,7 +3739,7 @@ def server_fixes_checks(tmp, ws):
         pid8 = _leak_session()
         gc.collect()
         time.sleep(0.05)
-        running_pids8 = subprocess.check_output(["pgrep", "-P", str(os.getpid())]).decode().split()
+        running_pids8 = subprocess.run(["pgrep", "-P", str(os.getpid())], capture_output=True, text=True).stdout.split()
         ok("finding 8: Session.__del__ terminates subprocess upon garbage collection",
            str(pid8) not in running_pids8)
         if str(pid8) in running_pids8:
@@ -5594,6 +5617,9 @@ def argon_review_findings_5_8_checks(ws):
     # Finding 5: hole edge distance to external cylindrical surface (outside cylinder).
     # Hand calculation:
     # Plate: 50 x 60 x 10 mm (x in [0, 50], y in [0, 60], z in [0, 10]).
+    # The hole lies in the plate, behind the boss: its round side faces away, the boss is no wall there (#397, this test
+    # expected 15 - 10 = 5 mm before); the nearest wall is where it meets the plate, (50, 20) and (50, 40): sqrt(15^2 + 10^2) = 18.028 mm.
+    # A second hole in the boss, 5 mm from its axis, has the round wall at 10 - 5 = 5 mm < 1.5 * 4 = 6 mm: fail.
     # Cylindrical Zapfen: joined at base [50, 30, 0], diameter 20 mm (R = 10 mm), height 10 mm.
     # Zapfen axis is at (x=50, y=30) along Z.
     # Hole: drilled at [35, 30, 10], depth 10 mm, diameter 4 mm (d = 4 mm, radius r = 2 mm).
@@ -5612,14 +5638,14 @@ def argon_review_findings_5_8_checks(ws):
                                                  "operation": "join", "name": "Zapfen"}},
         {"command": "solid.hole", "params": {"position": [35, 30, 10], "direction": [0, 0, -1],
                                              "diameter": 4, "depth": 10, "name": "Hole"}},
+        {"command": "solid.hole", "params": {"position": [55, 30, 10], "direction": [0, 0, -1],
+                                             "diameter": 4, "depth": 10, "name": "InBoss"}},
     ])
-    res5 = design_rules.check(p5.session)
+    res5 = design_rules.check(p5.session, verbose=True)
     edge_findings = res5["rules"]["hole_edge_distance"]["findings"]
-    f5 = edge_findings[0] if edge_findings else {}
-    ok("argon review 5: hole edge distance to external cylinder outside calculates d_axes - R from hole center",
-       f5.get("status") == "fail" and abs(f5.get("value", 0.0) - 5.0) < 1e-3
-       and abs(f5.get("threshold", 0.0) - 6.0) < 1e-3,
-       f"status={f5.get('status')} val={f5.get('value')} thresh={f5.get('threshold')} msg={f5.get('message')}")
+    got5 = [(f["status"], round(f["value"], 3)) for f in edge_findings]
+    ok("argon review 5: a boss is no wall for the hole behind it (18 mm to its ends), for the hole in it (5 mm) it is",
+       got5 == [("ok", 18.028), ("fail", 5.0)] and all(abs(f["threshold"] - 6.0) < 1e-3 for f in edge_findings), edge_findings)
     ws.close("argon_finding5")
 
     # Finding 8: two coaxial threaded holes (M6 depth 10 from top, M6 depth 16 from bottom)
@@ -6317,8 +6343,10 @@ def cli_check_checks(tmp):
     commands = json.loads(ref_build.read_text(encoding="utf-8"))["commands"]
     flansch_build = Path(__file__).resolve().parents[1] / "reference" / "flansch.build.json"
     flansch_commands = json.loads(flansch_build.read_text(encoding="utf-8"))["commands"]
-    gehaeuse_build = Path(__file__).resolve().parents[1] / "reference" / "gehaeuse.build.json"
-    gehaeuse_commands = json.loads(gehaeuse_build.read_text(encoding="utf-8"))["commands"]
+    # four holes 0.5 mm from the side walls: four findings per rule (the reference part `gehaeuse` passes since #397)
+    edge_holes_commands = [{"command": "solid.box", "params": {"length": 60, "width": 40, "height": 5, "name": "Plate"}}] + [
+        {"command": "solid.hole", "params": {"position": [x, y, 5], "direction": [0, 0, -1], "diameter": 6, "name": f"H{x}_{y}"}}
+        for x in (3.5, 56.5) for y in (12, 28)]
 
     w = Workspace(root)
     orig_ws = server.ws
@@ -6335,10 +6363,10 @@ def cli_check_checks(tmp):
         flansch.save()
         expected_flansch = server.check_design("flansch")
 
-        gehaeuse = w.new(PART, "gehaeuse")
-        gehaeuse.session.batch(gehaeuse_commands)
-        gehaeuse.save()
-        expected_gehaeuse = server.check_design("gehaeuse")
+        edge_holes = w.new(PART, "edge_holes")
+        edge_holes.session.batch(edge_holes_commands)
+        edge_holes.save()
+        expected_edge_holes = server.check_design("edge_holes")
 
         ok_part = w.new(PART, "ok_plate")
         ok_part.session.cmd("solid.box", {"length": 40, "width": 30, "height": 10, "corner": [0, 0, 0], "name": "Box"})
@@ -6356,7 +6384,7 @@ def cli_check_checks(tmp):
 
     plate_path = root / "fehlerplatte.solidcraft"
     flansch_path = root / "flansch.solidcraft"
-    gehaeuse_path = root / "gehaeuse.solidcraft"
+    edge_holes_path = root / "edge_holes.solidcraft"
     ok_path = root / "ok_plate.solidcraft"
     warn_path = root / "warn_plate.solidcraft"
     asm_path = root / "asm_check.solidcraft"
@@ -6565,12 +6593,12 @@ def cli_check_checks(tmp):
        f"synth_short={synth_short!r}")
 
     # 11. Issue #244: --short shows finding count (when > 1), location.face, and material line before verdict
-    rc_geh, out_geh, err_geh = run_cli(["check", str(gehaeuse_path), "--short"])
+    rc_geh, out_geh, err_geh = run_cli(["check", str(edge_holes_path), "--short"])
     geh_lines = [ln for ln in out_geh.splitlines() if ln.strip()]
     geh_wall = next((ln for ln in geh_lines[:-1] if "min_wall_thickness" in ln), "")
     geh_edge = next((ln for ln in geh_lines[:-1] if "hole_edge_distance" in ln), "")
-    geh_wall_face = cli._pick_short_finding(expected_gehaeuse["rules"]["min_wall_thickness"]["findings"])["location"]["face"]
-    geh_edge_face = cli._pick_short_finding(expected_gehaeuse["rules"]["hole_edge_distance"]["findings"])["location"]["face"]
+    geh_wall_face = cli._pick_short_finding(expected_edge_holes["rules"]["min_wall_thickness"]["findings"])["location"]["face"]
+    geh_edge_face = cli._pick_short_finding(expected_edge_holes["rules"]["hole_edge_distance"]["findings"])["location"]["face"]
     rc_mat_s, out_mat_s, err_mat_s = run_cli(["check", str(plate_path), "--profile", "cnc_alu", "--material", "steel", "--short"])
     mat_lines = [ln for ln in out_mat_s.splitlines() if ln.strip()]
     single_face_res = {
@@ -6598,7 +6626,7 @@ def cli_check_checks(tmp):
     ok("cli check: --short includes finding count (>1), location.face, and material line before verdict",
        rc_geh == 1 and not err_geh
        and len(geh_lines) == 3
-       and geh_lines[-1] == expected_gehaeuse["summary"]
+       and geh_lines[-1] == expected_edge_holes["summary"]
        and "(4 findings)" in geh_wall and f" at {geh_wall_face}" in geh_wall
        and "(4 findings)" in geh_edge and f" at {geh_edge_face}" in geh_edge
        and "material:" not in out_geh and "material:" not in out_short
@@ -7046,7 +7074,7 @@ def argon_review_finding_6_checks(ws):
     res_circ = bolted.bolted_connection(
         ws, "argon6_circ_asm",
         placement={"position": [15, 0, 35], "direction": [0, 0, -1]},
-        size="M3",
+        size="M5",  # the lid floats 20 mm above the base: too far for an M3 (#399)
         counterbore=False,
         pattern=circ_pat,
         parts=["Lid:1", "Dom:1"],
@@ -7102,7 +7130,7 @@ def argon_review_finding_6_checks(ws):
     res_rect = bolted.bolted_connection(
         ws, "argon6_rect_asm",
         placement={"position": [-10, -10, 10], "direction": [0, 0, -1]},
-        size="M3",
+        size="M5",  # same gap
         counterbore=False,
         pattern=rect_pat,
         parts=["Plate1:1", "Plate2:1"],
@@ -7159,7 +7187,7 @@ def argon_review_finding_6_checks(ws):
     res_leg = bolted.bolted_connection(
         ws, "argon6_leg_asm",
         placement={"position": [15, 0, 35], "direction": [0, 0, -1]},
-        size="M3",
+        size="M5",  # same gap
         counterbore=False,
         pattern={"type": "circular", "count": 3, "axis_point": [0, 0, 0], "axis": [0, 0, 1]},
         parts=["Lid:1", "Dom:1"],
@@ -8299,7 +8327,7 @@ def bill_of_materials_checks(ws):
         ok("BOM structured: CSV has 12 lines (header + 8 rows + 2 children + 1 grandchild)",
            len(reader_s) == 12, f"len={len(reader_s)}")
         ok("BOM structured: CSV header matches expected columns",
-           reader_s[0] == ["Position", "Benennung", "Anzahl", "Datei", "Werkstoff", "Masse", "Norm", "Größe"])
+           reader_s[0] == ["Position", "Benennung", "Anzahl", "Datei", "Werkstoff", "Masse", "Norm", "Größe", "Hinweis"])
 
         # 2. Flat BOM
         csv_flat_path = ws.root / "bom_flat.csv"
@@ -8323,7 +8351,7 @@ def bill_of_materials_checks(ws):
             reader_f = list(csv.reader(f, delimiter=";"))
         ok("BOM flat: CSV has 9 lines (header + 8 leaf rows)", len(reader_f) == 9, f"len={len(reader_f)}")
         ok("BOM flat: CSV header matches expected columns",
-           reader_f[0] == ["Position", "Benennung", "Anzahl", "Datei", "Werkstoff", "Masse", "Norm", "Größe"])
+           reader_f[0] == ["Position", "Benennung", "Anzahl", "Datei", "Werkstoff", "Masse", "Norm", "Größe", "Hinweis"])
 
         # Error cases: outside workspace path, non-.csv path, part document
         outside_err = False
@@ -9747,14 +9775,21 @@ def upstream_watch_checks():
                probe.returncode != 0 and "another heavy run held" in probe.stderr,
                probe.stdout[-200:] + probe.stderr[-200:])
 
+    # #385: SolidCraft 0.68 lists only ids unless asked for more; without labels and parameters every command looks changed
+    live_cli = os.environ.get("SOLIDCRAFT_CLI") or _shutil.which("solidcraft-cli")
+    if live_cli:
+        live_fillet = uw.commands_of(live_cli).get("solid.fillet") or {}
+        ok("upstream_watch: the live command list carries labels and parameter texts",
+           live_fillet.get("label") and "radius" in str(live_fillet.get("params")), str(live_fillet)[:200])
+
     # #340: live describe_param_specs extracts schema params on installed CLI and marks schema-less commands as text.
     live_cli = os.environ.get("SOLIDCRAFT_CLI") or _shutil.which("solidcraft-cli")
     if live_cli:
         live_desc = uw.describe_param_specs(live_cli, ["solid.fillet", "solid.hole"])
-        ok("upstream_watch: live describe_param_specs reads JSON Schema for solid.fillet and falls back on solid.hole",
+        ok("upstream_watch: live describe_param_specs reads the JSON Schema of solid.fillet and solid.hole",
            "solid.fillet" in live_desc and live_desc["solid.fillet"][1] == "schema"
            and "radius" in live_desc["solid.fillet"][0] and "edges" in live_desc["solid.fillet"][0]
-           and "solid.hole" in live_desc and live_desc["solid.hole"][1] in ("text", "schema"),
+           and "solid.hole" in live_desc and live_desc["solid.hole"][1] == "schema",
            str({k: (len(v[0]) if v[0] else None, v[1]) for k, v in live_desc.items()}))
 
 
@@ -9833,12 +9868,13 @@ def command_matrix_checks():
         def tool(self, name, args=None, timeout=None):
             if name == "list_commands":
                 return fixture_cmds
-            if name == "describe_command":
-                cid = args["id"]
-                if cid == "broken.cmd":
-                    raise RuntimeError("simulated timeout")
-                return fixture_schemas[cid]
             raise AssertionError(f"unexpected tool call: {name}")
+
+        def cmd(self, command, params=None, timeout=None):
+            assert command == "engine.describe", command  # not describe_command: a short text since SolidCraft 0.68 (#385)
+            if params["command"] == "broken.cmd":
+                raise RuntimeError("simulated timeout")
+            return fixture_schemas[params["command"]]
 
     res = cm.analyze_catalog(FakeSession())
     by_id = {c["id"]: c for c in res["commands"]}
@@ -9883,8 +9919,8 @@ def command_matrix_checks():
            and all("." in cid for cid in live_ids)
            and {"doc.recover", "config.row", "surface.patch", "solid.extrude"}.issubset(set(live_ids)),
            f"count={len(live_ids)}")
-        live_recover = live.tool("describe_command", {"id": "doc.recover"})["input"]
-        live_row = live.tool("describe_command", {"id": "config.row"})["input"]
+        live_recover = live.cmd("engine.describe", {"command": "doc.recover"})["input"]
+        live_row = live.cmd("engine.describe", {"command": "config.row"})["input"]
         ok("command_matrix: live CLI schemas for doc.recover.dir and config.row.name classify as Text",
            cm.classify_parameter("doc.recover", "dir", live_recover["properties"]["dir"], live_recover.get("$defs", {})) == ("Text", None)
            and cm.classify_parameter("config.row", "name", live_row["properties"]["name"], live_row.get("$defs", {})) == ("Text", None))
@@ -9933,6 +9969,8 @@ def gate_class_checks():
     gt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gt)
     cls = lambda *paths: gt.classify([(10, 0, p) for p in paths])[0]
+    ok("gate (#382): the search limits and question sets the gate judges by are class C",
+       all(cls(f"tests/knowledge/{n}") == "C" for n in ("eval.py", "fragen_holdout.jsonl", "fragen_unabhaengig_sonnet.jsonl")))
     ok("gate (#294): tools/agy_quota.py (runs unattended outside the sandbox) and .agents/* (agy reads it like .claude/*) are class C",
        cls("tools/agy_quota.py") == "C" and cls(".agents/skills.json") == "C")
     ok("gate: research, catalog entries, gallery and changelog snippets are class A",
@@ -10008,6 +10046,763 @@ def plugin_icon_checks():
        f"grouped {grouped}")
 
 
+def practice_findings_checks(tmp):
+    """Findings of the practice runs of 2026-12-22: silent input fields (#390), design check (#391), reply length (#392)."""
+    root = Path(tmp) / "practice"
+    root.mkdir()
+    ws = Workspace(root)
+
+    def refusal(call, *a, **kw):
+        try:
+            call(*a, **kw)
+        except ValueError as e:
+            return str(e)
+        return ""
+
+    try:
+        # --- #390: two plates, no hole yet
+        for name, h in (("lid", 8), ("block", 25)):
+            p = ws.new(PART, name)
+            p.session.cmd("solid.box", {"length": 60, "width": 40, "height": h, "corner": [-30, -20, 0], "operation": "new"})
+            p.save()
+        asm = ws.new(ASSEMBLY, "a")
+        links.insert(ws, asm, ws.get("block").path, name="Block", grounded=True)
+        links.insert(ws, asm, ws.get("lid").path, name="Lid", translate=[0, 0, 25], grounded=True)
+        asm.save()
+        at = {"position": [-22, -12, 33], "direction": [0, 0, -1]}
+        base = dict(size="M5", connection_type="blind", blind_material="brass")
+        good = {"type": "rectangular", "count": [2, 2], "spacing": [44, 24]}
+        agent = {"type": "rectangular", "count_x": 2, "count_y": 2, "spacing_x": 44, "spacing_y": 24}
+        r1 = refusal(bolted.preview_bolted_connection, ws, "a", placement=at, pattern=agent, **base)
+        r2 = refusal(bolted.bolted_connection, ws, "a", placement=at, pattern=agent, **base)
+        ok("bolted input (#390): unknown pattern fields are refused with the valid ones, nothing is built",
+           all("count_x" in r and "'count': [2, 2]" in r for r in (r1, r2)) and not bolted.list_bolted_connections(ws, "a")["connections"], (r1, r2))
+        r3 = refusal(bolted.preview_bolted_connection, ws, "a", placement={"point": [0, 0, 33]}, **base)
+        r4 = refusal(bolted.preview_bolted_connection, ws, "a", placement=at, fasteners={"length": 20}, **base)
+        ok("bolted input (#390): `point` and `length` are refused, the reply names `position` and `length_override`",
+           "'point'" in r3 and "'position'" in r3 and "length_override" in r4, (r3, r4))
+        r5 = refusal(bolted.preview_bolted_connection, ws, "a", placement={"occurrence": "Deckel"}, **base)
+        r6 = refusal(bolted.preview_bolted_connection, ws, "a", placement={"occurrence": "Lid"}, **base)
+        ok("bolted input (#390): an unknown occurrence lists the existing ones; `Lid` is Lid:1, which has no hole",
+           "Lid:1" in r5 and "Block:1" in r5 and "no cylindrical hole found in 'Lid:1'" in r6 and "'position'" in r6, (r5, r6))
+        bolted.bolted_connection(ws, "a", placement=at, pattern=good, name="B", **base)
+        n = len(bolted.list_bolted_connections(ws, "a")["connections"])
+        screws = [o for o in links._occurrences(asm.session).values() if "Screw" in o["name"]]
+        # a file from before the check may have stored such fields: editing it still works
+        meta = asm.metadata()
+        meta["bolted_connections"]["B"]["parameters"]["pattern"]["spacing_x"] = 1
+        asm.set_metadata(meta)
+        err = refusal(bolted.edit_bolted_connection, ws, "a", "B", fit="close")
+        bad = refusal(bolted.edit_bolted_connection, ws, "a", "B", pattern=agent)
+        ok("bolted input (#390): four screws from the right fields; an old stored field does not block an edit, a new one is refused",
+           n == 1 and len(screws) == 4 and not err and "count_x" in bad, (n, len(screws), err, bad))
+
+        # the repair of a moved connection: set on an existing hole, and with an old field in the pattern
+        def moved(name, placement, spoil):
+            for n, h, hole in ((f"{name}_top", 8, True), (f"{name}_base", 10, False)):
+                p = ws.new(PART, n)
+                p.session.cmd("solid.box", {"length": 80, "width": 40, "height": h, "corner": [-40, -20, 0], "operation": "new"})
+                if hole and "occurrence" in placement:
+                    p.session.cmd("solid.hole", {"position": [-22, -12, h], "direction": [0, 0, -1], "diameter": 5.5})
+                p.save()
+            a = ws.new(ASSEMBLY, name)
+            links.insert(ws, a, ws.get(f"{name}_base").path, name="Base", grounded=True)
+            links.insert(ws, a, ws.get(f"{name}_top").path, name="Top", translate=[0, 0, 10], grounded=True)
+            a.save()
+            bolted.bolted_connection(ws, name, placement=placement, size="M5", name="B", counterbore=False,
+                                     pattern={"type": "rectangular", "count": [2, 1], "spacing": [30, 0]} if spoil else None)
+            meta = a.metadata()
+            con = meta["bolted_connections"]["B"]
+            for pat in (con["parameters"].get("pattern"), con.get("pattern"), (con.get("anchor") or {}).get("pattern")):
+                if spoil and pat:
+                    pat["direction"] = [1, 0, 0]
+                    pat["spacing_x"] = 30
+            a.set_metadata(meta)
+            for o in links._occurrences(a.session).values():
+                if o["name"] in ("Top:1", "Base:1"):
+                    a.session.cmd("occurrence.ground", {"occurrence": o["id"], "grounded": False})
+                    a.session.cmd("occurrence.move", {"occurrence": o["id"], "translate": [1, 0, 0]})
+            return bolted.check_and_update_bolted_connections(ws, a, repair=True)
+
+        rep = {"hole": moved("mv_hole", {"occurrence": "Top:1"}, False), "pattern": moved("mv_pat", {"position": [-22, -12, 18]}, True)}
+        ok("bolted input (#390): a moved connection is repaired, also one set on a hole or with an old field in its pattern",
+           all([r["status"] for r in v] == ["moved_repaired"] for v in rep.values()), rep)
+
+        # --- #391
+        def part(name, commands):
+            d = ws.new(PART, name)
+            modeling.run_commands(d, commands)
+            return d
+
+        def plate(radius, cut=None, at=(20, 20)):
+            cmds = [{"command": "sketch.create", "params": {"plane": "XY", "name": "S"}},
+                    {"command": "sketch.line", "params": {"points": [[0, 0], [60, 0], [60, 40], [0, 40]], "closed": True}}]
+            if cut is None:
+                cmds.append({"command": "sketch.circle.center", "params": {"center": list(at), "radius": radius}})
+            cmds += [{"command": "sketch.finish", "params": {}}, {"command": "solid.extrude", "params": {"sketch": "S", "distance": 4, "name": "E"}}]
+            if cut is not None:
+                cmds += [{"command": "sketch.create", "params": {"plane": {"origin": [0, 0, 4], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, "name": "C"}},
+                         {"command": "sketch.circle.center", "params": {"center": [20, 20], "radius": radius}}, {"command": "sketch.finish", "params": {}},
+                         {"command": "solid.extrude", "params": {"sketch": "C", "distance": -cut, "operation": "cut", "name": "Cut"}}]
+            return cmds
+
+        through = part("through", plate(2.1))
+        blind = part("blind", plate(2.1, cut=3))
+        centred = part("centred", plate(2.1, at=(30, 20)))  # the plate's centroid lies in this hole
+        td = {n: design_rules.check(d, verbose=True)["rules"]["thread_depth"] for n, d in (("through", through), ("centred", centred), ("blind", blind))}
+        ok("design check (#391): a hole in the plate's own profile goes through; one cut 3 mm deep is still blind",
+           not td["through"]["findings"] and not td["centred"]["findings"] and td["blind"]["status"] == "fail" and td["blind"]["findings"][0]["value"] == 3.0, td)
+        dome = part("dome", json.loads((Path(__file__).resolve().parents[2] / "plugins/checks/tests/dom.build.json").read_text(encoding="utf-8"))["commands"])
+        dr = design_rules.check(dome)["rules"]
+        ok("design check (#391): the hole of a screw boss set on a plate is blind, its floor belongs to the plate",
+           dr["thread_depth"]["status"] == "fail" and dr["heat_set_insert"]["status"] == "fail", dr)
+        res = {m: design_rules.check(blind, material=m) for m in ("copper", "PETG")}
+        free = design_rules.check(through, material="copper")
+        ok("design check (#391): a material without engagement value leaves threads unchecked with a warning, the other rules run",
+           all(r["rules"]["thread_depth"]["status"] == "warn" and "not checked: no engagement value" in r["rules"]["thread_depth"]["findings"][0]["message"]
+               and "material_note" in r for r in res.values())
+           and "heat-set" in res["PETG"]["rules"]["thread_depth"]["findings"][0]["message"]
+           and free["verdict"] == "ok" and "copper" in free["material_note"] and "material_note" not in design_rules.check(through, material="steel"),
+           (res, free))
+        bent = part("bent", json.loads((Path(__file__).resolve().parents[2] / "plugins/checks/tests/blech.build.json").read_text(encoding="utf-8"))["commands"])
+        r = design_rules.check(bent, verbose=True)
+        faces = [f["location"].get("face", "") for k, v in r["rules"].items() if k != "printability" for f in v["findings"]]
+        down = [(f["status"], ":bend." in f["location"].get("face", "")) for f in r["rules"]["printability"]["findings"]]  # its round looks down (#397)
+        ok("design check (#391): a sheet metal bend is neither slot end nor hole; the two holes are still measured",
+           not any(":bend." in f for f in faces) and r["rules"]["hole_edge_distance"]["ok_count"] >= 2
+           and all(v["status"] == "ok" for k, v in r["rules"].items() if k != "printability") and down == [("warn", True)], r)
+
+        # --- #392
+        lists = {f: through.session.tool("list_commands", {"filter": f}) for f in ("sketch.", "solid.hole")}
+        short = {f: modeling.short_command_list({"commands": v}) for f, v in lists.items()}
+        ok("reply length (#392): a wide command filter gives ids and labels with a note, one command its parameters",
+           len(json.dumps(short["sketch."])) < 40_000 and len(short["sketch."]["commands"]) == len(lists["sketch."]) and "note" in short["sketch."]
+           and set(short["sketch."]["commands"][0]) == {"id", "label"} and "params" in short["solid.hole"]["commands"][0], str(short)[:400])
+        wide = modeling.short_command_list({"commands": through.session.tool("list_commands", {"filter": "."})})
+        ok("reply length (#392): even a filter that matches nearly everything stays below the limit",
+           len(json.dumps(wide)) < 40_000 and "solid.hole" in wide["commands"], len(json.dumps(wide)))
+        types = through.session.cmd("engine.script_types", {"commands": ["solid"]})
+        cut = modeling.short_queries([types, {"feature": 1}, types], ["engine.script_types", "solid.box", "solid.thread"])
+        few = [through.session.cmd("engine.script_types", {"commands": ["solid.hole"]})]
+        ok("reply length (#392): a long query is cut with its length and advice; a change's reply and a short query stay whole",
+           cut[0]["truncated"] and cut[0]["chars"] > 100_000 and "solid.hole" in cut[0]["note"] and cut[1] == {"feature": 1} and cut[2] is types
+           and len(json.dumps(cut[0])) < 5000 and modeling.short_queries(few, ["engine.script_types"]) == few, str(cut[0])[:300])
+    finally:
+        ws.close_all()
+
+
+def lost_work_checks(tmp):
+    """#395: another design in the session, save as, a file changed under unsaved work, repair_joint, export_gltf."""
+    root = Path(tmp) / "lost work ä"
+    root.mkdir()
+    ws = Workspace(root)
+    old_ws, server.ws = server.ws, ws
+
+    def refusal(call, *a, **kw):
+        try:
+            call(*a, **kw)
+        except Exception as e:  # noqa: BLE001
+            return str(e) or repr(e)
+        return ""
+
+    def height(name):
+        return max(b["bbox"]["max"][2] for b in ws.docs[name].session.cmd("inspect.measure", {})["bodies"])
+
+    def box(h, name="B"):
+        return {"command": "solid.box", "params": {"length": 60, "width": 30, "height": h, "name": name}}
+
+    try:
+        for n, h in (("A", 5), ("B", 9)):
+            server.new_part(n)
+            server.run(n, [box(h)])
+            server.save_document(n)
+        b_file = str(ws.docs["B"].path)
+        steps = [{"command": "open", "params": {"path": b_file}}, {"command": "doc.open", "params": {"path": b_file}}, {"command": "new_design"},
+                 {"command": "execute", "params": {"command": "doc.open", "params": {"path": b_file}}}, {"command": "file.revert_saved"}]
+        said = [refusal(server.run, "A", [s]) for s in steps] + [refusal(server.command, "A", "doc.open", {"path": b_file})]
+        ok("lost work (#395): a step that puts another design into the session is refused and names open_document",
+           all("open_document" in r for r in said) and height("A") == 5, said)
+
+        copy = root / "copy.solidcraft"
+        r1 = refusal(server.run, "A", [box(50, "Tall"), {"command": "save", "params": {"path": str(copy)}}])
+        r2 = refusal(server.command, "A", "file.save_as", {"path": str(copy)})
+        own = refusal(server.run, "A", [box(6, "Six"), {"command": "save", "params": {"path": str(ws.docs["A"].path)}}])
+        ok("lost work (#395): saving to another file inside run is refused and names save_document(path); the own file still works",
+           "save_document" in r1 and "save_document" in r2 and not copy.exists() and not own and height("A") == 6, (r1, r2, own))
+
+        server.command("A", "file.save_as", {"path": str(ws.docs["A"].path)})
+        server.run("A", [box(7, "Seven")])
+        again = refusal(server.save_document, "A")
+        ok("lost work (#395): a save through command is the document's own save, the next one is no conflict", not again, again)
+
+        # the file changes on disk under unsaved work
+        server.run("A", [box(12, "Twelve")])
+        a_file = ws.docs["A"].path
+        shutil.copy(b_file, a_file)
+        os.utime(a_file, ns=(1, ws.docs["A"].mtime + 10**9))
+        r3 = refusal(server.save_document, "A")
+        r4 = refusal(server.save_document, "A", "B.solidcraft")
+        r5 = refusal(server.save_document, "A", "../out.solidcraft")
+        r5b = [refusal(server.save_document, "A", p) for p in ("", " ", ".")]
+        kept = server.save_document("A", "kept/A2")
+        server.close_document("A")
+        server.open_document("kept/A2.solidcraft", "A2")
+        ok("lost work (#395): changes in a file changed elsewhere are kept by save_document(path), as the refusal says; never over a file or outside",
+           "path=" in r3 and "already exists" in r4 and "outside" in r5 and all(r5b) and Path(kept["path"]).name == "A2.solidcraft" and height("A2") == 12
+           and Path(b_file).read_bytes() == a_file.read_bytes(), (r3, r4, r5, kept))
+
+        # an assembly saved into a subfolder still finds its parts
+        hole = {"command": "solid.hole", "params": {"name": "H", "position": [10, 10, 5], "direction": [0, 0, -1], "diameter": 6}}
+        for n in ("P", "Q"):
+            server.new_part(n)
+            server.run(n, [box(5), hole])
+            server.save_document(n)
+        server.new_assembly("X")
+        server.insert_part("X", "P.solidcraft")
+        server.insert_part("X", "Q.solidcraft", translate=[0, 0, 5])
+        server.add_joint("X", {"type": "rigid", "name": "J", "a": {"occurrence": "P:1", "circle": [10, 10, 5]}, "b": {"occurrence": "Q:1", "circle": [10, 10, 5]}})
+        server.save_document("X")
+        server.save_document("X", "sub/X2.solidcraft")
+        server.close_document("X")
+        server.open_document("sub/X2.solidcraft", "X")
+        chk = server.check_joints("X")["joints"]
+        ok("lost work (#395): an assembly saved in another folder keeps its part files and joints", len(chk) == 2 and all(j["status"] == "ok" for j in chk), chk)
+
+        server.run("Q", [{"command": "timeline.edit", "params": {"feature": "H", "set": {"position": [40, 10, 5]}}}])
+        server.save_document("Q")
+        r6 = refusal(server.repair_joint, "X", "J")
+        left = [j["name"] for j in ws.docs["X"].session.cmd("joint.list")["joints"]]
+        ok("lost work (#395): a joint that cannot be repaired is still there, the reply names update_links",
+           left == ["J"] and "update_links" in r6, (r6, left))
+        server.update_links("X")
+        ok("lost work (#395): after update_links the joint is repaired", all(j["status"] == "ok" for j in server.check_joints("X")["joints"])
+           or not refusal(server.repair_joint, "X", "J"), server.check_joints("X"))
+
+        before = Path(b_file).read_bytes()
+        r7 = refusal(server.export_gltf, "B", "B.solidcraft")
+        r8 = refusal(server.export_gltf, "B", "../out.gltf")
+        good = server.export_gltf("B", "out/B.gltf")
+        ok("lost work (#395): export_gltf writes only .gltf files in the workspace",
+           ".gltf" in r7 and "outside" in r8 and Path(b_file).read_bytes() == before and not (root.parent / "out.gltf").exists() and Path(good["path"]).is_file(), (r7, r8))
+    finally:
+        server.ws = old_ws
+        ws.close_all()
+
+
+def bolted_review_checks(tmp):
+    """#399: air gap, unsaved work after a failure, renamed holes, moved plates, names, patterns, plates in front."""
+    from mechvane import bolted, links
+
+    at = {"position": [20, 20, 40], "direction": [0, 0, -1]}
+    n_ws = [0]
+
+    def make(*plates):
+        """A workspace with an assembly `asm` of 60 x 40 x 10 plates, given as (name, z)."""
+        n_ws[0] += 1
+        ws = Workspace(Path(tmp) / f"bolted review ä{n_ws[0]}")
+        asm = ws.new(ASSEMBLY, "asm")
+        docs = {}
+        for n, z in plates:
+            d = docs[n] = ws.new(PART, n)
+            d.session.cmd("solid.box", {"length": 60, "width": 40, "height": 10, "corner": [0, 0, 0], "body_name": n, "name": "Box"})
+            d.save()
+            links.insert(ws, asm, str(d.path), translate=[0, 0, z])
+        return ws, asm, docs
+
+    def bolt(ws, placement=at, **kw):
+        return bolted.bolted_connection(ws, "asm", placement, "M5", counterbore=False, **kw)
+
+    def refusal(call, *a, **kw):
+        try:
+            call(*a, **kw)
+        except Exception as e:  # noqa: BLE001
+            return str(e) or repr(e)
+        return ""
+
+    def occ_names(asm):
+        return sorted(o["name"] for o in links._occurrences(asm.session).values())
+
+    def feats(d):
+        return [t["name"] for t in d.session.cmd("document.inspect", {"measure": False})["timeline"]]
+
+    def shift(asm, name, by):
+        o = next(o for o in links._occurrences(asm.session).values() if o["name"] == name)
+        asm.session.cmd("occurrence.ground", {"occurrence": o["id"], "grounded": False})
+        asm.session.cmd("occurrence.move", {"occurrence": o["id"], "translate": by, "space": "local"})
+
+    ws, asm, d = make(("B", 0), ("A", 30))
+    try:
+        r = bolt(ws)
+        no = refusal(bolted.preview_bolted_connection, ws, "asm", at, "M3", counterbore=False)
+        ok("bolted review (#399): when no screw is long enough the gap is named as the reason", "air gap of 20.00 mm" in no, no)
+        z = {o["name"]: o["transform"][3][2] for o in links._occurrences(asm.session).values()}
+        tip = z[r["screw"]] - r["screw_length"]
+        ok("bolted review (#399): an air gap counts to the screw length, so the screw reaches through the nut; a warning names it",
+           any("air gap of 20.00 mm" in str(w) for w in r["warnings"]) and r["grip_length"] == 40 and tip <= z[r["nut"]] + 1e-6, (r["warnings"], tip, z))
+    finally:
+        ws.close_all()
+
+    ws, asm, d = make(("C", 0), ("B", 10), ("A", 20))
+    try:
+        d["B"].session.cmd("solid.hole", {"position": [20, 20, 10], "direction": [0, 0, -1], "diameter": 4, "name": "Pilot"})
+        d["B"].save()
+        links.update_links(ws, asm)
+        r = bolted.preview_bolted_connection(ws, "asm", {"occurrence": "B:1"}, "M5", counterbore=False)["warnings"]
+        chosen = bolt(ws, {"occurrence": "B:1"}, parts=["B", "C"])
+        ok("bolted review (#399): a warning names a plate in front of the start point; none when `parts` chose the plates",
+           len(r) == 1 and "A:1" in r[0] and [p["occurrence"] for p in chosen["parts"]] == ["B:1", "C:1"]
+           and not any("in front" in str(w) for w in chosen["warnings"]), (r, chosen["parts"], chosen["warnings"]))
+    finally:
+        ws.close_all()
+
+    ws, asm, d = make(("B", 0), ("A", 10))
+    try:
+        r = refusal(bolt, ws, pattern={"type": "rectangular", "count": [2, 1]})
+        ok("bolted review (#399): a rectangular pattern without spacing is refused", "spacing" in r and feats(d["A"]) == ["Box"], r)
+
+        # never saved assembly and an unsaved feature: both are there after a failure in the middle
+        d["A"].session.cmd("solid.box", {"length": 5, "width": 5, "height": 5, "corner": [50, 30, 10], "operation": "join", "name": "Unsaved"})
+        disk = d["A"].path.read_bytes()
+        real = links.update_links
+        links.update_links = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("injected"))
+        try:
+            r = refusal(bolt, ws)
+        finally:
+            links.update_links = real
+        ok("bolted review (#399): a failure in the middle keeps unsaved work in the assembly and the part, and the file on disk",
+           "injected" in r and occ_names(asm) == ["A:1", "B:1"] and feats(d["A"]) == ["Box", "Unsaved"] and d["A"].dirty()
+           and d["A"].path.read_bytes() == disk and feats(d["B"]) == ["Box"], (r, occ_names(asm), feats(d["A"]), feats(d["B"])))
+
+        c1 = bolt(ws, name="X")
+        before = occ_names(asm)
+        r = refusal(bolt, ws, dict(at, position=[40, 20, 40]), name="X")
+        ok("bolted review (#399): a name already used is refused, nothing changes", "already exists" in r and occ_names(asm) == before, r)
+        st = links.update_links(ws, asm)["bolted_connections"]
+        ok("bolted review (#399): a start point above the plate is no movement", [b["status"] for b in st] == ["ok"], st)
+
+        # the lower plate alone moves
+        shift(asm, "B:1", [5, 0, 0])
+        up = links.update_links(ws, asm)
+        r = refusal(bolted.edit_bolted_connection, ws, "asm", "X", size="M6")
+        ok("bolted review (#399): a plate that left the screw axis is reported; edit asks to repair first",
+           up["bolted_connections"][0]["status"] == "moved" and up["bolted_connections"][0]["displaced"] == ["B:1"]
+           and any(w.get("displaced") == ["B:1"] for w in up["warnings"]) and "repair" in r, (up["bolted_connections"], r))
+        rep = links.update_links(ws, asm, repair_moved=True)
+        again = links.update_links(ws, asm)["bolted_connections"]
+        ok("bolted review (#399): repair brings the plates back on one axis",
+           rep["bolted_connections"][0]["status"] == "moved_repaired" and again[0]["status"] == "ok", (rep["bolted_connections"], again))
+
+        shift(asm, "B:1", [0, 0, -3])
+        st = links.update_links(ws, asm)["bolted_connections"]
+        shift(asm, "B:1", [0, 0, 3])
+        back = links.update_links(ws, asm)["bolted_connections"]
+        ok("bolted review (#399): a plate moved along the screw is reported, and moved back it is fine",
+           st[0].get("displaced") == ["B:1"] and back[0]["status"] == "ok", (st, back))
+
+        # a renamed hole feature
+        hole = asm.metadata()["bolted_connections"]["X"]["parts"][0]["hole_feature"]
+        d["A"].session.cmd("timeline.rename", {"feature": hole, "name": "Mine"})
+        d["A"].save()
+        before = (occ_names(asm), feats(d["A"]), feats(d["B"]))
+        r = refusal(bolted.edit_bolted_connection, ws, "asm", "X", size="M6")
+        ok("bolted review (#399): edit refuses when a hole feature was renamed, and all is as before",
+           hole in r and (occ_names(asm), feats(d["A"]), feats(d["B"])) == before, (r, before, occ_names(asm), feats(d["A"])))
+        gone = bolted.delete_bolted_connection(ws, "asm", "X")
+        ok("bolted review (#399): delete reports a hole it did not find", gone["missing_holes"] == {"A": [hole]} and any(hole in str(w) for w in gone["warnings"]), gone)
+        ok("bolted review (#399): c1 was made as asked", c1["id"] == "X")
+
+        bolt(ws, dict(at, position=[40, 20, 40]), name="Y")
+        before = (occ_names(asm), feats(d["A"]))
+        ws.close("B")
+        d["B"].path.rename(d["B"].path.with_name("gone.solidcraft"))
+        r = refusal(bolted.delete_bolted_connection, ws, "asm", "Y")
+        ok("bolted review (#399): delete with a missing part file changes nothing", "not found" in r and (occ_names(asm), feats(d["A"])) == before, r)
+    finally:
+        ws.close_all()
+
+    # review of #401: names, a lost plate, a file changed by someone else, a thicker plate, a turned pattern
+    ws, asm, d = make(("B", 0), ("A", 10))
+    try:
+        bolt(ws, dict(at, position=[10, 20, 40]), name="Lid_1")
+        bolt(ws, dict(at, position=[30, 20, 40]), name="Lid")
+        r = refusal(bolted.edit_bolted_connection, ws, "asm", "Lid", fit="close")
+        ok("bolted review (#401): connections `Lid` and `Lid_1` stand side by side and can be edited", r == "", r)
+        no = refusal(bolt, ws, dict(at, position=[40, 20, 40]), name="Lid", pattern={"type": "rectangular", "count": [2, 1], "spacing": [10, 0]})
+        ok("bolted review (#401): a name in use is still refused for a pattern", "already exists" in no, no)
+
+        # C takes no part in the connection, has unsaved work, and its file was written by someone else
+        c = ws.new(PART, "C")
+        c.session.cmd("solid.box", {"length": 5, "width": 5, "height": 5, "name": "Box"})
+        c.save()
+        links.insert(ws, asm, str(c.path), translate=[200, 0, 0])
+        asm.save()
+        c.session.cmd("solid.box", {"length": 2, "width": 2, "height": 2, "corner": [0, 0, 5], "operation": "join", "name": "Unsaved"})
+        shutil.copy(d["A"].path, c.path)
+        os.utime(c.path, ns=(1, c.mtime + 10**9))
+        other = c.path.read_bytes()
+        real = links.record
+        links.record = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("injected"))
+        try:
+            r = refusal(bolted.edit_bolted_connection, ws, "asm", "Lid", size="M6")
+        finally:
+            links.record = real
+        no = refusal(c.save)
+        ok("bolted review (#401): a failed connection does not lift the guard on a file someone else changed",
+           "injected" in r and "changed on disk" in no and c.path.read_bytes() == other and feats(c) == ["Box", "Unsaved"], (r, no, feats(c)))
+        had, server.ws = server.ws, ws
+        try:
+            r = refusal(server.run, "A", [{"command": "save"}]) + refusal(server.command, "asm", "file.save")
+        finally:
+            server.ws = had
+        ok("bolted review (#401): a save step works after a rollback wrote the file back", r == "", r)
+    finally:
+        ws.close_all()
+
+    ws, asm, d = make(("C", 0), ("B", 10), ("A", 20))
+    try:
+        bolt(ws, name="X")
+        shift(asm, "C:1", [100, 0, 0])
+        before = (occ_names(asm), feats(d["C"]))
+        up = links.update_links(ws, asm, repair_moved=True)
+        kept = [p["occurrence"] for p in asm.metadata()["bolted_connections"]["X"]["parts"]]
+        ok("bolted review (#401): repair does not drop a plate that left the stack, it fails and names it",
+           up["bolted_connections"][0]["status"] == "failed" and any("C:1" in str(w.get("error")) for w in up["warnings"])
+           and kept == ["A:1", "B:1", "C:1"] and (occ_names(asm), feats(d["C"])) == before, (up["bolted_connections"], up["warnings"], kept))
+    finally:
+        ws.close_all()
+
+    ws, asm, d = make(("B", 10), ("A", 20))
+    try:
+        base = ws.new(PART, "Disc")
+        base.session.cmd("solid.cylinder", {"diameter": 30, "height": 10, "base": [20, 20, 0], "operation": "new", "body_name": "Disc", "name": "Cyl"})
+        base.save()
+        links.insert(ws, asm, str(base.path))
+        r = bolt(ws, name="X")
+        shift(asm, "A:1", [0, 0, 3])
+        st = links.update_links(ws, asm)["bolted_connections"][0]
+        rep = links.update_links(ws, asm, repair_moved=True)["bolted_connections"][0]
+        kept = [p["occurrence"] for p in asm.metadata()["bolted_connections"]["X"]["parts"]]
+        ok("bolted review (#401): a lifted top plate is the one named, and repair keeps it, with a warning about the gap",
+           r["anchor"]["occurrence"] == "Disc:1" and st.get("displaced") == ["A:1"] and rep["status"] == "moved_repaired"
+           and kept == ["A:1", "B:1", "Disc:1"] and any("air gap" in w for w in rep.get("warnings", [])), (r["anchor"], st, rep, kept))
+    finally:
+        ws.close_all()
+
+    ws, asm, d = make(("B", 0), ("A", 10))
+    try:
+        bolt(ws, name="X", fasteners={"length_override": 30})
+        d["A"].session.cmd("timeline.edit", {"feature": "Box", "set": {"height": 15}})
+        d["A"].save()
+        links.update_links(ws, asm)
+        r = refusal(bolted.edit_bolted_connection, ws, "asm", "X", fasteners={"length_override": 40})
+        st = links.update_links(ws, asm)["bolted_connections"]
+        ok("bolted review (#401): a plate made thicker can be answered with a longer screw", r == "" and st[0]["status"] == "ok", (r, st))
+        bolted.delete_bolted_connection(ws, "asm", "X")
+        bolt(ws, dict(at, position=[10, 20, 40]), name="P", pattern={"type": "rectangular", "count": [2, 1], "spacing": [30, 0]})
+        o = next(o for o in links._occurrences(asm.session).values() if o["name"] == "B:1")
+        asm.session.cmd("occurrence.ground", {"occurrence": o["id"], "grounded": False})
+        asm.session.cmd("occurrence.move", {"occurrence": o["id"], "axis": [0, 0, 1], "angle": 10, "origin": [10, 20, 0]})
+        st = links.update_links(ws, asm)["bolted_connections"]
+        ok("bolted review (#401): a plate turned about the first screw of a pattern is reported", st[0].get("displaced") == ["B:1"], st)
+    finally:
+        ws.close_all()
+
+    ws, asm, d = make(("B", 0), ("A", 10))
+    try:
+        bolt(ws, name="X")
+        comp = next(o["component"] for o in links._occurrences(asm.session).values() if o["name"] == "B:1")
+        asm.session.cmd("component.rename", {"component": comp, "name": "Base"})
+        shift(asm, "A:1", [5, 0, 0])
+        shift(asm, "Base:1", [5, 0, 0])
+        rep = links.update_links(ws, asm, repair_moved=True)["bolted_connections"][0]
+        ok("bolted review (#401): a plate whose component was renamed is not taken for a lost one", rep["status"] == "moved_repaired", rep)
+    finally:
+        ws.close_all()
+
+    # a copy removed from a subassembly goes at the top too
+    ws, sub, d = make(("B", 0), ("A", 10))
+    try:
+        o = next(o for o in links._occurrences(sub.session).values() if o["name"] == "A:1")
+        sub.session.cmd("occurrence.copy", {"occurrence": o["id"]})
+        sub.save()
+        top = ws.new(ASSEMBLY, "top")
+        links.insert(ws, top, str(sub.path))
+        had = occ_names(top)
+        by_hand = ws.new(ASSEMBLY, "by hand")
+        links.insert(ws, by_hand, str(sub.path))
+        o = next(o for o in links._occurrences(by_hand.session).values() if o["name"] == "A:2")
+        by_hand.session.cmd("selection.delete", {"occurrences": [o["id"]]})
+        o = next(o for o in links._occurrences(sub.session).values() if o["name"] == "A:2")
+        sub.session.cmd("selection.delete", {"occurrences": [o["id"]]})
+        sub.save()
+        res = links.update_links(ws, top)["subassemblies"][0]
+        ok("bolted review (#399): one copy deleted in a subassembly is deleted at the top, the other stays",
+           "A:2" in had and res["removed"] == ["A:2"] and "A:2" not in occ_names(top) and "A:1" in occ_names(top), (had, res, occ_names(top)))
+        res = links.update_links(ws, by_hand)["subassemblies"][0]
+        ok("bolted review (#401): a copy already deleted by hand counts as removed", "not_removed" not in res and res["removed"] == ["A:2"], res)
+    finally:
+        ws.close_all()
+
+
+def bom_review_checks(tmp):
+    """#398: a mass that does not belong to the named material, a component without a file; ISO 286 M6 exception."""
+    from mechvane import bom, iso286, links
+
+    ws = Workspace(Path(tmp) / "bom review")
+    try:
+        p = ws.new(PART, "cube")
+        p.session.cmd("solid.box", {"length": 10, "width": 10, "height": 10, "name": "B"})
+        meta = p.metadata()
+        meta["rules"] = {"material": "steel"}
+        p.set_metadata(meta)
+        p.save()
+        asm = ws.new(ASSEMBLY, "asm")
+        links.insert(ws, asm, str(p.path))
+        asm.session.batch([
+            {"command": "solid.cylinder", "params": {"diameter": 6, "height": 20, "base": [0, 50, 0], "operation": "new", "body_name": "PinBody"}},
+            {"command": "component.create", "params": {"name": "Pin", "parent": "root", "activate": False}},
+            {"command": "component.move_bodies", "params": {"bodies": ["PinBody"], "component": "Pin"}}])
+        for flat in (False, True):
+            rows = {r["name"]: r for r in bom.bill_of_materials(ws, "asm", flat=flat)["rows"]}
+            c = rows.get("cube", {})
+            ok(f"bom review (#398): a material without its density gives no mass and a note (flat={flat})",
+               c.get("material") == "steel" and c.get("mass_g") is None and c.get("total_mass") is None and "material.assign" in c.get("note", ""), c)
+            ok(f"bom review (#398): a component modelled in the assembly has its own row (flat={flat})",
+               rows.get("Pin", {}).get("count") == 1 and rows["Pin"]["file"] == "", list(rows))
+        # two levels up the mass is still open, not 0; two components may each hold a body of the same name
+        asm.save()
+        mid, top = ws.new(ASSEMBLY, "mid"), ws.new(ASSEMBLY, "top")
+        links.insert(ws, mid, str(asm.path))
+        mid.save()
+        links.insert(ws, top, str(mid.path))
+        r = bom.bill_of_materials(ws, "top")["rows"]
+        ok("bom review (#398): a missing mass stays missing through nested subassemblies, each row says why",
+           r[0]["mass_g"] is None and "mass left out" in r[0]["note"] and r[0]["children"][0]["mass_g"] is None, r)
+        p.session.cmd("material.assign", {"bodies": [p.session.cmd("document.inspect", {})["bodies"][0]["name"]], "material": "Steel"})
+        p.save()
+        c = bom.bill_of_materials(ws, "asm")["rows"][0]
+        ok("bom review (#398): with the material assigned the mass is right", c["material"] == "Steel" and abs(c["mass_g"] - 7.85) < 0.1 and "note" not in c, c)
+
+        # #404: what a list lacks is said: own geometry of a subassembly, loose bodies, a missing part file, the reason in the CSV
+        up = {flat: bom.bill_of_materials(ws, "mid", flat=flat) for flat in (False, True)}
+        row = up[False]["rows"][0]
+        ok("bom (#404): a component modelled in a subassembly is named, and its mass is not summed without it",
+           row["mass_g"] is None and "Pin" in row["note"] and all("Pin" in str(u.get("warnings")) for u in up.values()), (row, up[True].get("warnings")))
+        asm.session.cmd("solid.box", {"length": 5, "width": 5, "height": 5, "corner": [0, 90, 0], "operation": "new", "body_name": "Loose"})
+        rows = [{r["name"]: r for r in bom.bill_of_materials(ws, "asm", flat=flat)["rows"]} for flat in (False, True)]
+        ok("bom (#404): a body in no component has a row", all(abs((r.get("Loose") or {}).get("mass_g") or 0) > 0 and "no component" in r["Loose"]["note"] for r in rows), rows)
+        clean = ws.new(ASSEMBLY, "clean")
+        links.insert(ws, clean, str(p.path))
+        clean.save()
+        outer = ws.new(ASSEMBLY, "outer")
+        links.insert(ws, outer, str(clean.path))
+        r = bom.bill_of_materials(ws, "outer")
+        ok("bom (#404): a complete subassembly has its mass, no note and no warning",
+           abs(r["rows"][0]["mass_g"] - 7.85) < 0.1 and "note" not in r["rows"][0] and "warnings" not in r, r)
+        ws.close("cube")
+        p.path.rename(p.path.with_name("gone.solidcraft"))
+        r = bom.bill_of_materials(ws, "outer", path="outer.csv")
+        head, *lines = list(csv.reader((ws.root / "outer.csv").read_text(encoding="utf-8").splitlines(), delimiter=";"))
+        ok("bom (#404): a missing part file leaves the mass of the subassembly open, and the CSV gives the reason",
+           r["rows"][0]["mass_g"] is None and "missing" in r["rows"][0]["children"][0]["note"]
+           and head[-1] == "Hinweis" and all("missing" in x[-1] and x[5] == "" for x in lines), (r["rows"], lines))
+        brick = ws.new(PART, "brick")
+        brick.session.cmd("solid.box", {"length": 30, "width": 10, "height": 10})
+        brick.save()
+        frame = ws.new(ASSEMBLY, "framed")
+        made = frame.session.cmd("component.create", {"name": "Frame", "parent": "root", "activate": True})
+        frame.session.cmd("solid.box", {"length": 20, "width": 10, "height": 10, "body_name": "Rail"})
+        links._insert_design(frame.session, {"path": str(brick.path), "name": "brick", "parent": made["component"]})
+        frame.session.cmd("component.activate", {"component": "root"})
+        tree = bom.bill_of_materials(ws, "framed")["rows"]
+        flat = {r["name"]: r for r in bom.bill_of_materials(ws, "framed", flat=True)["rows"]}
+        ok("bill of materials (#404): a component with its own body and a part in it lists both",
+           len(tree) == 1 and [c["name"] for c in tree[0]["children"]] == ["brick", "Frame"] and tree[0]["mass"] == sum(c["mass"] for c in tree[0]["children"])
+           and set(flat) == {"brick", "Frame"}, (tree, flat))
+    finally:
+        ws.close_all()
+    got = [iso286.deviations(d, t) for d, t in ((250, "M6"), (251, "M6"), (280, "M6"), (315, "M6"), (316, "M6"), (280, "M7"))]
+    ok("iso286 (#398): M6 over 250 to 315 mm is -9/-41, its neighbours follow the rule",
+       got == [(-37, -8), (-41, -9), (-41, -9), (-41, -9), (-46, -10), (-52, 0)], got)
+
+
+def rule_verdict_checks(tmp):
+    """#397: rounded outer corners, a pin left by a ring cut, a tube, walls without a hole, profile holes in find."""
+    from mechvane import query
+
+    parts = Path(__file__).resolve().parents[2] / "plugins" / "checks" / "tests"
+    ws = Workspace(Path(tmp) / "verdicts")
+
+    def built(name):
+        d = ws.new(PART, name)
+        d.session.batch(json.loads((parts / f"{name}.build.json").read_text())["commands"])
+        return d
+
+    def values(d, rule, **kw):
+        """{face or body: (status, value)} of one rule."""
+        r = design_rules.check(d.session, profile="fdm_0.4", verbose=True, **kw)
+        return [(f["location"].get("face") or f["location"]["body"], f["status"], round(f["value"], 2)) for f in r["rules"][rule]["findings"]]
+
+    try:
+        d = built("ecken")
+        edge, wall = values(d, "hole_edge_distance"), values(d, "min_wall_thickness")
+        ok("rule verdicts (#397): the arc of a rounded outer corner is no wall for the hole behind it, one of two arcs is for the hole in it",
+           [e[2] for e in edge] == [10, 6, 3.5] and [w[2] for w in wall] == [7, 3, 0.5], (edge, wall))
+        d = built("zapfen")
+        edge, wall = values(d, "hole_edge_distance"), values(d, "min_wall_thickness")
+        ok("rule verdicts (#397): a pin left by a ring cut is no hole; a tube has a wall, no edge distance; a flat edge beside a boss counts, tilted too",
+           [e[1:] for e in edge] == [("fail", 20), ("fail", 10)] and sorted(w[2] for w in wall) == [3, 3, 3, 3, 8], (edge, wall))
+        d = built("gabel")
+        edge, wall = values(d, "hole_edge_distance"), values(d, "min_wall_thickness")
+        ok("rule verdicts (#397): arcs above each other close no circle: a forked eye is no tube, a grooved corner no wall",
+           [e[1:] for e in edge] == [("fail", 8), ("fail", 5)] and [w[1:] for w in wall] == [("ok", 4), ("ok", 3)], (edge, wall))
+        d = built("kerbe")
+        edge, wall = values(d, "hole_edge_distance"), values(d, "min_wall_thickness")
+        ok("rule verdicts (#397): the corner of a notch and the ends of a round nose beside a hole count",
+           [e[1:] for e in edge] == [("fail", 4.24)] * 2 and [w[2] for w in wall] == [2.24] * 2, (edge, wall))
+        d = built("schale")
+        wall = values(d, "min_wall_thickness")
+        before = d.session.cmd("document.inspect", {"measure": False}).get("revision")
+        design_rules.check(d.session, profile="fdm_0.4")
+        after = d.session.cmd("document.inspect", {"measure": False}).get("revision")
+        ok("rule verdicts (#397): a thin shell and a thin rib fail without any hole, the check changes nothing",
+           sorted(w[2] for w in wall) == [0.5] * 5 + [0.6] and all(w[1] == "fail" for w in wall) and before == after, (wall, before, after))
+        class Without:
+            """The session with `inspect.machinability` failing or giving up."""
+            def __init__(self, reply): self.reply = reply
+            def __getattr__(self, name): return getattr(d.session, name)
+            def cmd(self, name, params=None, **kw):
+                if name != "inspect.machinability":
+                    return d.session.cmd(name, params, **kw)
+                if self.reply is None:
+                    raise RuntimeError("unknown command")
+                return self.reply
+
+        got = [design_rules.check(Without(r), profile="fdm_0.4") for r in (None, {"issues": [], "thin_walls_checked": False})]
+        ok("rule verdicts (#397): walls that could not be measured are a warning, not a silent ok",
+           all(r["rules"]["min_wall_thickness"]["status"] == "warn" and "not measured" in r["rules"]["min_wall_thickness"]["findings"][0]["message"] for r in got), got)
+        d = built("rundungen")
+        rep = {p: design_rules.check(d.session, profile=p, verbose=True)["rules"] for p in ("fdm_0.4", "cnc_alu")}
+        curved = [(f["location"]["face"].split(":")[0], round(f["value"])) for f in rep["fdm_0.4"]["printability"]["findings"] if f["status"] == "warn"]
+        ok("rule verdicts (#397): a lying cylinder and a bottom rounding are named as overhangs", curved == [("F4", 90), ("F5", 90)], curved)
+        corners = rep["cnc_alu"]["pocket_corner_radius"]["findings"]
+        ok("rule verdicts (#397): a corner radius drawn in the sketch is checked like a fillet",
+           [(f["status"], f["value"]) for f in corners] == [("fail", 1.0)] * 4, corners)
+        depth = rep["fdm_0.4"]["thread_depth"]["findings"]
+        ok("rule verdicts (#397): a thread through a fork counts one lug, not both",
+           [(f["status"], f["value"]) for f in depth] == [("fail", 5.0)] * 3, depth)
+        quiet = built("unauffaellig")
+        q = {p: design_rules.check(quiet.session, profile=p, verbose=True)["rules"] for p in ("fdm_0.4", "cnc_alu")}
+        depth = q["fdm_0.4"]["thread_depth"]["findings"]
+        ok("rule verdicts (#397): 45 degree chamfers and inner corners that look up are no overhang, a channel across a thread takes only its gap",
+           not q["fdm_0.4"]["printability"]["findings"] and [f["status"] for f in depth] == ["ok"] * 2 and 14 < depth[0]["value"] < 15 and 10 < depth[1]["value"] < 12,
+           (q["fdm_0.4"]["printability"]["findings"], depth))
+
+        class Refusing:
+            """The session refusing the two measuring commands of SolidCraft."""
+            def __getattr__(self, name): return getattr(d.session, name)
+            def cmd(self, name, params=None, **kw):
+                if name in ("inspect.machinability", "inspect.overhang.report"):
+                    raise RuntimeError("unknown command")
+                return d.session.cmd(name, params, **kw)
+
+        got = [design_rules.check(Refusing(), profile=p)["rules"][r]["findings"] for p, r in (("fdm_0.4", "printability"), ("cnc_alu", "pocket_corner_radius"))]
+        ok("rule verdicts (#397): curved faces and sketch radii that could not be measured are named",
+           all(any("not " in f["message"] and "checked" in f["message"] and "unknown command" in f["message"] for f in fs) for fs in got), got)
+        d = built("blech")
+        found = query.find(d, "holes")
+        hs = found.get("matches") or found.get("holes") or found.get("results") or []
+        ok("rule verdicts (#397): find calls holes drawn in the profile through holes, as the check does",
+           len(hs) == 2 and all(h.get("through") for h in hs), found)
+    finally:
+        ws.close_all()
+
+
+def ignored_input_checks(tmp):
+    """#396: a field nobody reads, a double name, a cut list, a failed section and a rolled-back part are said, not swallowed."""
+    ws = Workspace(Path(tmp) / "ignored input")
+    had, server.ws = server.ws, ws
+
+    def refusal(call, *a, **kw):
+        try:
+            call(*a, **kw)
+        except Exception as e:  # noqa: BLE001
+            return str(e) or repr(e)
+        return ""
+
+    try:
+        p = ws.new(PART, "plate")
+        p.session.batch([{"command": "solid.box", "params": {"length": 60, "width": 40, "height": 10, "name": "Box"}}]
+                        + [{"command": "solid.hole", "params": {"position": [10 * i, 20, 10], "direction": [0, 0, -1], "diameter": 3 + i, "name": f"H{i}"}}
+                           for i in (1, 3, 5)])
+        p.save()
+        no = [refusal(server.find, "plate", w, f) for w, f in (
+            ("holes", {"diam": 8}), ("holes", {"area": 5}), ("edges", {"normal": "+Z"}), ("faces", {"normal": "up"}), ("edges", {"type": "round"}),
+            ("holes", {"occurrence": "plate:1"}), ("holes", {"within": 3}), ("holes", {"diameter": "8"}), ("edges", {"type": "line", "edge": "circle"}))]
+        ok("ignored input (#396): find refuses unknown and unfitting filters and names the valid ones",
+           all(no) and "'diam'" in no[0] and "diameter" in no[0], no)
+        r = server.find("plate", "holes", limit=2)
+        ok("ignored input (#396): find says how many match and that it cut", r["count"] == 2 and r["total"] == 3 and "2 of 3" in r["note"], r)
+        r = server.find("plate", "holes", {"diameter": 0})
+        ok("ignored input (#396): a filter for 0 is a filter", r["count"] == r["total"] == 0, r)
+        r = server.find("plate", "edges", {"diameter": 8})
+        ok("ignored input (#396): edges can be found by diameter", r["count"] == r["total"] == 2 and "note" not in r, r)
+
+        server.part_end("plate", before="H3")
+        m, c = server.measure("plate"), server.check_design("plate")
+        server.part_end("plate")
+        ok("ignored input (#396): measure and check_design warn at a rolled-back part end, and only there",
+           all("H3" in str(x.get("warnings")) for x in (m, c)) and "warnings" not in server.measure("plate")
+           and "Part end" not in str(server.check_design("plate").get("warnings")), (m.get("warnings"), c.get("warnings")))
+
+        asm = ws.new(ASSEMBLY, "asm")
+        path = str(p.path)
+        turn = [[0, 1, 0, 5], [-1, 0, 0, 6], [0, 0, 1, 7], [0, 0, 0, 1]]
+        no = [refusal(server.insert_part, "asm", path, **kw) for kw in (
+            {"rotate": {"axis": [0, 0, 1], "degrees": 90}}, {"rotate": {"axis": [0, 0, 1]}}, {"rotate": turn}, {"translate": [1, 2]},
+            {"rotate": {"axis": [0, 0, 0], "angle": 90}}, {"rotate": [[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 1]]})]
+        real = links.g.move_params
+        links.g.move_params = lambda m: {"translate": "x"}  # the move after the insertion fails in SolidCraft
+        try:
+            no.append(refusal(server.insert_part, "asm", path, rotate=[list(r) for r in g.IDENTITY]))
+        finally:
+            links.g.move_params = real
+        ok("ignored input (#396): insert_part refuses a wrong placement, and a failure leaves nothing behind",
+           all(no) and "last row" in no[2] and not [o for o in links._occurrences(asm.session).values() if o["name"].startswith("plate")], no)
+        server.insert_part("asm", path)
+        c = 0.707  # a matrix written with three digits is a rotation, a filter of null is none
+        links._move_params(1, rotate=[[c, c, 0, 0], [-c, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+        server.find("plate", "faces", {"normal": None})
+        server.insert_part("asm", path, translate=[0, 0, 10], rotate=[[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+        a, b = sorted(o["name"] for o in links._occurrences(asm.session).values() if o["name"].startswith("plate"))
+        side = {"a": {"occurrence": a, "circle": [10, 20, 10]}, "b": {"occurrence": b, "circle": [-20, 10, 10]}}
+        J = dict(side, type="rigid", name="J")
+        no = [refusal(server.add_joint, "asm", dict(J, offsett=3)), refusal(server.add_joint, "asm", dict(J, a={"occurrence": a, "cirle": [10, 20, 10]})),
+              refusal(server.add_constraint, "asm", dict(J, type="concentric", offsett=3))]
+        ok("ignored input (#396): joints and constraints refuse unknown fields, name the valid ones and create nothing",
+           all(no) and "offset_x" in no[0] and "circle" in no[1] and not asm.session.cmd("joint.list").get("joints"), no)
+        server.add_joint("asm", J)
+        server.add_joint("asm", {"type": "rigid", "a": a, "b": b, "name": "K"}, as_built=True)
+        no = [refusal(server.add_joint, "asm", J), refusal(server.add_constraint, "asm", dict(J, type="concentric")),
+              refusal(server.edit_joint, "asm", "K", {"name": "J"}), refusal(server.edit_joint, "asm", "J", {"ofset": 2})]
+        no.append(refusal(server.edit_constraint, "asm", "K", {"name": "J"}))
+        same = refusal(server.edit_joint, "asm", "J", {"name": "J", "flip": False})
+        names = sorted(j["name"] for j in asm.session.cmd("joint.list")["joints"])
+        ok("ignored input (#396): a name in use is refused for joints and constraints, also when renaming",
+           all("already exists" in x for x in no[:3] + no[4:]) and "ofset" in no[3] and same == "" and names == ["J", "K"], (no, same, names))
+        live = next(m for m in asm.session.tool("find_commands", {"query": "joint.create"})["matches"] if m["id"] == "joint.create")["types"]["JointOriginArg"]
+        # `y` stands there only as a coordinate of {x, y, z}
+        ok("ignored input (#396): the joint side fields are those of SolidCraft",
+           {k for k in re.findall(r"(\w+)\?:", live)} - {"y"} == set(modeling.JOINT_SIDE_FIELDS), live)
+
+        no = [refusal(server.verify_view, "plate", s) for s in ({"plane": "XQ"}, {"plane": "YZ", "att": 5})]
+        ok("ignored input (#396): a section that fails is an error, not another view", all(no) and "att" in no[1], no)
+        ok("ignored input (#396): a good section still renders", server.verify_view("plate", {"plane": "XZ", "at": 20}) is not None)
+    finally:
+        server.ws = had
+        ws.close_all()
+
+
 def thread_engagement_shared_checks():
     """#372: material table, aliases and ISO tap-drill table are one file that Python reads and the plugin embeds."""
     root = Path(__file__).resolve().parents[2]
@@ -10070,10 +10865,32 @@ def plugin_workflow_checks():
     else:
         ok("plugin workflow (#361): package_check.py reads id/version from the manifest (no built ZIP or CLI here)",
            "insp.get(\"manifest\")" in script.read_text(encoding="utf-8") and "insp['id']" not in script.read_text(encoding="utf-8"))
+    # the plugin names the release it ships with: a forgotten bump would only show in the tag run, after PyPI (review of PR #377)
+    import tomllib
+    pyproject_version = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    manifest_version = json.loads(manifest_file.read_text(encoding="utf-8")).get("version")
+    bolted_dir = root / "plugins" / "bolted"
+    bolted = json.loads((bolted_dir / "mechvane-bolted" / "plugin.json").read_text(encoding="utf-8"))
+    ok("plugin manifest version equals pyproject.toml (bump both plugins for a release)",
+       manifest_version == pyproject_version and bolted.get("version") == pyproject_version,
+       f"checks {manifest_version}, bolted {bolted.get('version')} / pyproject.toml {pyproject_version}")
+    # #222: the bolted plugin edits the design, so it is a package of its own: the checks plugin never asks for a modelling command
+    lib = (bolted_dir / "src" / "lib.rs").read_text(encoding="utf-8")
+    used = set(__import__("re").findall(r'run\("([a-z_.]+)"', lib + (bolted_dir / "src" / "material.rs").read_text(encoding="utf-8")))
+    checks_manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    ok("bolted plugin (#222): one edit entry, asks for exactly the commands it runs, reads the shared engagement table; the checks plugin has no modelling command",
+       [e["effect"] for e in bolted["runtime"]["entries"]] == ["edit"] and used == set(bolted["runtime"]["commands"])
+       and "mechvane/data/thread_engagement.json" in (bolted_dir / "src" / "material.rs").read_text(encoding="utf-8")
+       and not [c for c in checks_manifest["runtime"]["commands"] if c.split(".")[0] in ("solid", "parts", "joint", "sketch")], (used, bolted["runtime"]["commands"]))
+    ok("plugin workflow (#222): builds, checks and gates the bolted plugin too",
+       "plugins/bolted/build.sh" in checks_block and "plugins/bolted/gate.py" in checks_block and "plugins/bolted/mechvane-bolted.zip" in checks_block)
+    ok("plugin workflow runs when pyproject.toml changes (a version bump alone must reach the package check)",
+       '"pyproject.toml"' in header_block, "pyproject.toml missing from the paths filter")
     ok("plugin workflow (#361): release job checks pyproject.toml version and attaches mechvane-checks-<version>.zip + SHA256",
        "pyproject.toml" in release_block
        and "actions/download-artifact@v4" in release_block
-       and 'zip_name="mechvane-checks-${VERSION}.zip"' in release_block
+       and 'for plugin in mechvane-checks mechvane-bolted' in release_block
+       and 'zip_name="${plugin}-${VERSION}.zip"' in release_block
        and "sha256sum" in release_block
        and '"gh", "release", "upload"' in release_block,
        "missing version check, artifact download or release upload")
@@ -10517,6 +11334,27 @@ def audit_checks(tmp):
        "- agy-Reset Gemini Models: 21 % (2026-12-12T08:00); aktuell 53 % (nächster Reset 2026-12-19T08:00)" in t2
        and "- agy-Reset Claude and GPT models: kein Reset seit 2026-12-07 (aktuell 100 % (unbenutzt, kein Reset gestartet); letzter Reset 98 % am 2026-11-23)" in t2
        and "2026-12-20" not in t2, t2)
+
+    # #379: --today fixes the Erzeugt timestamp too, so the test never depends on the calendar day (e.g. 2026-12-20)
+    import contextlib, io
+    orig_dt = ai.datetime
+    class _FakeDec20(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 20, 12, 34, tzinfo=tz or dt.timezone.utc)
+    out_379 = Path(tmp) / "eingabe_379.md"
+    try:
+        ai.datetime = _FakeDec20
+        with contextlib.redirect_stdout(io.StringIO()):
+            ai.main(["--root", str(v2), "--offline", "--today", "2026-12-13", "--out", str(out_379)])
+        t_379_default = ai.build(v2, dt.date(2026, 12, 7), True, dt.date(2026, 12, 13))
+    finally:
+        ai.datetime = orig_dt
+    t_379 = out_379.read_text(encoding="utf-8") if out_379.is_file() else ""
+    ok("audit input (#379): --today freezes Erzeugt timestamp (green on 2026-12-20); default build keeps real now",
+       "Erzeugt 2026-12-13 00:00 UTC" in t2 and "Erzeugt 2026-12-13 00:00 UTC" in t_379
+       and "2026-12-20" not in t_379 and "Erzeugt 2026-12-20 12:34 UTC" in t_379_default,
+       (t_379[:200], t_379_default[:200]))
 
     # #339 offline fallback without status.json (events.jsonl + agy_quota_history.jsonl only) and v0.2 issue count
     fb = Path(tmp) / "audit_fb"
@@ -11162,10 +12000,19 @@ def queue_guard_checks(tmp):
     empty_wt = Path(tmp) / "empty_catalog_wt"
     (empty_wt / "katalog" / "eintraege").mkdir(parents=True)
     bad_ok, bad_note = gt.search_checks(empty_wt)
-    old_min = dict(gt.SEARCH_MIN)
-    gt.SEARCH_MIN.update({"de": 1.01, "en": 1.01})
-    low_ok, low_note = gt.search_checks(repo_root)
-    gt.SEARCH_MIN.update(old_min)
+    # #382: a catalog that only pushes the answers of an independent set out of the first five is red in the gate too:
+    # five valid decoys with the wording of the question for each of 12 answerable Sonnet questions (15th to 26th: these
+    # leave the other sets above their limits, so only the independent set turns the gate red)
+    low_wt = Path(tmp) / "decoy_catalog_wt"
+    shutil.copytree(repo_root / "katalog", low_wt / "katalog", ignore=shutil.ignore_patterns("backlog.md"))
+    donor = json.loads(sorted((low_wt / "katalog" / "eintraege" / "lager").glob("*.json"))[0].read_text(encoding="utf-8"))
+    sonnet = [json.loads(l) for l in (repo_root / "tests" / "knowledge" / "fragen_unabhaengig_sonnet.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    for q in [q for q in sonnet if q["erwartet"]][14:26]:
+        for i in range(5):
+            did = f"koeder_{q['id']}_{i}"
+            (low_wt / "katalog" / "eintraege" / "lager" / f"{did}.json").write_text(
+                json.dumps({**donor, "id": did, "aussage": q["frage"]}, ensure_ascii=False), encoding="utf-8")
+    low_ok, low_note = gt.search_checks(low_wt)
     old_bytes, gt.SEARCH_MAX_BYTES = gt.SEARCH_MAX_BYTES, 100
     big_ok, big_note = gt.search_checks(repo_root)
     gt.SEARCH_MAX_BYTES = old_bytes
@@ -11176,7 +12023,8 @@ def queue_guard_checks(tmp):
     warn_ok, warn_note = gt.search_checks(warn_wt)
     ok("gate (#336): the light search run is green on the real catalog, red without the expected entries and red below the hit@5 limits",
        sok and "hit@5" in snote and not bad_ok and "expected entries not in the catalog" in bad_note
-       and not low_ok and "Suchqualität unter der Grenze" in low_note
+       and not low_ok and "Suchqualität unter der Grenze" in low_note and "independent sonnet: all" in low_note
+       and low_note.split(" (")[0].count(" < ") == 1  # no other set is below its limit
        and not big_ok and "größte Antwort" in big_note and warn_ok, (sok, snote, bad_ok, bad_note, low_ok, low_note, big_note, warn_ok, warn_note))
     ok("gate (#336): a class-A branch with new entries runs the search check after the schema check",
        gate_src.count("ok, note = search_checks(wt)") == 1 and gate_src.index('check("Katalogschema"') < gate_src.index('check("Katalogsuche (leicht)"'))
@@ -12996,7 +13844,7 @@ def classify_points_checks():
         ("gehaeuse", "gehaeuse", {}, True),
         ("rippenplatte", "rippenplatte", {}, False),  # #229: patterned fillet copies are recognized as blends, no ambiguous cylinders
         ("rohrhalter", "rohrhalter", {}, True),
-        ("blechwinkel", "blechwinkel", {}, True),
+        ("blechwinkel", "blechwinkel", {}, False),  # its only ambiguous cylinders are bends, not probed since #391
         ("welle", "welle", {}, True),
         ("scharnier", "scharnier", {}, False),
     )
@@ -13566,20 +14414,24 @@ def katalog_suche_checks():
     ok("katalog_suche: knowledge_gap still lists weak related entries as candidates (min_score=0, follow-up of #332)",
        bool(gap_low) and gap_low[0]["id"] == raw_low[0]["id"] and out_low["hits"] == [], (gap_low[:1], raw_low[:1]))
 
-    # regression threshold on evaluation and holdout sets (#324: en >= 0.85 without loss on de)
-    res = keval.evaluate(ks.suche, keval.load_questions(), entries, 5)
-    res_hold = keval.evaluate(ks.suche, keval.load_questions(root / "tests" / "knowledge" / "fragen_holdout.jsonl"), entries, 5)
-    ok(f"katalog_suche: evaluation set hit@5 de >= 0.90 and en >= 0.85 (de {res['de']['hit']}, en {res['en']['hit']})",
-       res["de"]["hit"] >= 0.90 and res["en"]["hit"] >= 0.85, (res["de"], res["en"]))
-    ok(f"katalog_suche: holdout set hit@5 de >= 0.875 and en >= 0.85 (de {res_hold['de']['hit']}, en {res_hold['en']['hit']})",
-       res_hold["de"]["hit"] >= 0.875 and res_hold["en"]["hit"] >= 0.85, (res_hold["de"], res_hold["en"]))
-    fresh_hold = [q for q in keval.load_questions(root / "tests" / "knowledge" / "fragen_holdout.jsonl") if int(q["id"][1:]) >= 45]
-    res_fresh = keval.evaluate(ks.suche, fresh_hold, entries, 5)
-    ok(f"katalog_suche: fresh holdout (h45-h68, written after the glossary was frozen, small sample) hit@5 de >= 0.90 and en >= 0.85 (de {res_fresh['de']['hit']}, en {res_fresh['en']['hit']})",
-       res_fresh["de"]["hit"] >= 0.90 and res_fresh["en"]["hit"] >= 0.85, (res_fresh["de"], res_fresh["en"]))
-    ok(f"katalog_suche: evaluation and holdout empty_ok >= 0.5 for 'keine' questions (#324) (eval {res['all']['empty_ok']}, hold {res_hold['all']['empty_ok']})",
-       (res["all"]["empty_ok"] or 0.0) >= 0.5 and (res_hold["all"]["empty_ok"] or 0.0) >= 0.5,
-       (res["all"], res_hold["all"]))
+    # regression limits on all question sets, shared with the gate (tests/knowledge/eval.py LIMITS, #382)
+    for row in keval.regression(ks.suche, entries):
+        ok(f"katalog_suche: {row['label']} hit@5 within its limits ({row['hits']}, empty_ok {row['empty_ok']} reported only)",
+           not row["low"], row["low"])
+    # empty_ok is reported, not enforced: shared words cannot tell a missing size or material from an answer, 0.1 on both
+    # independent sets (#383, docs/research/2026-12-22-katalogsuche-luecken.md). Instead every hit says what it lacks:
+    npt = ks.search_tool("What taper does an NPT thread have?", entries, dossiers, limit=5)
+    ok("katalog_suche (#383): a hit names the words of the question it does not contain, the note asks for knowledge_gap",
+       npt["hits"] and all("npt" in h.get("missing", []) for h in npt["hits"]) and "knowledge_gap" in npt["note"]
+       and not any("matched" in h for h in npt["hits"]), npt)
+    cu = ks.suche("Mindestbiegeradius für Kupferblech?", entries, 5)
+    ti = ks.suche("What is the shear modulus of Ti-6Al-4V?", entries, 5)
+    ok("katalog_suche (#383): a part of a word or single digits do not hold it (blech for kupferblech, 6 and 4 for Ti-6Al-4V)",
+       cu and "kupferblech" in cu[0]["missing"] and ti and all(any("ti6" in m for m in h["missing"]) for h in ti if not h["id"].startswith("ti_6al")), (cu[:1], ti[:2]))
+    weak = ks.search_tool("Wie viel Umgebungsluft braucht eine Lackierkabine für die Endmontage der Gondel?", entries, dossiers, limit=5)
+    ok("katalog_suche (#383): a probable gap is marked weak or empty, never a plain list", not weak["hits"] or weak.get("weak"), weak)
+    full = ks.suche("Einschraubtiefe Aluminium", entries, 1)
+    ok("katalog_suche (#383): a hit that holds every word of the question lists nothing as missing", full and full[0]["missing"] == [], full)
 
     # #355: hyphenated glossary keys match both hyphenated and spaced queries even when the joined token is absent from index.df
     with tempfile.TemporaryDirectory() as td:
@@ -13669,129 +14521,158 @@ def katalog_suche_checks():
        not [ph for ph in lifted if ph in en_gl], [ph for ph in lifted if ph in en_gl])
 
 
-def main():
+def main(only=()):
+    """Run every block, or only those named (`check.py bolted_countersunk_checks`). A block that breaks off counts as a
+    failure and the next one runs (#387)."""
+    known = {n for n, f in globals().items() if callable(f)}
+    if set(only) - known:
+        sys.exit(f"no such check: {', '.join(sorted(set(only) - known))}")
+    ran = set()
+
+    def run(block, *args):
+        if only and block.__name__ not in only:
+            return
+        ran.add(block.__name__)
+        before = set(ws.docs)
+        try:
+            block(*args)
+        except Exception:  # noqa: BLE001
+            ok(f"{block.__name__}: ran to its end", False, " | ".join(traceback.format_exc().splitlines()[-6:]))
+        finally:
+            # each open document is a SolidCraft session of its own: left open, 20 of them ran along with every later block (#387)
+            for name in set(ws.docs) - before:
+                ws.close(name)
+
     with tempfile.TemporaryDirectory(prefix="Mechvane-check-") as tmp:
         ws = Workspace(tmp)
         try:
-            katalog_checks()
-            katalog_installed_layout_checks()
-            themen_checks()
-            katalog_suche_checks()
-            buch_checks()
-            iso286_checks()
-            legacy_metadata_checks(ws)
-            sketch_rule_and_browser(ws)
-            work_features(ws)
-            semantic_queries(ws)
-            design_rule_checks(ws)
-            verfahrensregeln_checks(ws)
-            finding_source_checks(ws)
-            joints_across_files(ws)
-            standard_parts_checks(ws)
-            subassemblies(ws)
-            insert_rotation_checks(ws)
-            insert_grounded_checks(ws)
-            bolted_connection_checks(ws)
-            bolted_review_fixes_checks(ws)
-            bolted_pattern_and_edit_checks(ws)
-            edit_in_place_checks(ws)
-            links_fixes_checks(ws)
-            server_fixes_checks(tmp, ws)
-            mcp_server(tmp)
-            praxistest_3_fixes_checks(ws)
-            praxistest_4_fixes_checks(ws)
-            praxistest_5_fixes_checks(ws)
-            praxistest_6_fixes_checks(ws)
-            bolted_anchor_associativity_checks(ws)
-            bolted_countersunk_checks(ws)
-            mesh_checks(ws)
-            hole_reference_and_face_name_checks(ws)
-            argon_review_findings_checks(ws)
-            argon_review_findings_5_8_checks(ws)
-            argon_review_findings_7_10_12_checks(ws)
-            argon_review_finding_6_checks(ws)
-            argon_review_findings_9_11_checks(ws)
-            install_checks(tmp)
-            cli_check_checks(tmp)
-            session_env_checks()
-            moved_project_checks(tmp)
-            empty_part_mesh_check(tmp)
-            split_face_name_check()
-            edge_touches_check()
-            documents_reload_checks(tmp)
-            delete_feature_keep_sketch_checks(tmp)
-            assembly_joint_edit_checks(tmp)
-            assembly_constraint_checks(tmp)
-            roadmap_json_checks()
-            bolted_gap_chamfer_check(tmp)
-            gltf_export_check(tmp)
-            state_delta_checks(ws)
-            connect_checks(tmp)
-            moved_parts_checks()
-            sc_errors_checks(ws)
-            design_intent_checks(ws)
-            concentric_hole_checks(ws)
-            profile_choice_checks(ws)
-            step_import_checks(tmp)
-            sc_errors_stage2_checks(ws)
-            sc_locate_checks(ws)
-            part_end_checks(ws)
-            bill_of_materials_checks(ws)
-            verify_view_checks(ws)
-            upstream_watch_checks()
+            run(katalog_checks)
+            run(katalog_installed_layout_checks)
+            run(themen_checks)
+            run(katalog_suche_checks)
+            run(buch_checks)
+            run(iso286_checks)
+            run(legacy_metadata_checks, ws)
+            run(sketch_rule_and_browser, ws)
+            run(work_features, ws)
+            run(semantic_queries, ws)
+            run(design_rule_checks, ws)
+            run(verfahrensregeln_checks, ws)
+            run(finding_source_checks, ws)
+            run(joints_across_files, ws)
+            run(standard_parts_checks, ws)
+            run(subassemblies, ws)
+            run(insert_rotation_checks, ws)
+            run(insert_grounded_checks, ws)
+            run(bolted_connection_checks, ws)
+            run(bolted_review_fixes_checks, ws)
+            run(bolted_pattern_and_edit_checks, ws)
+            run(edit_in_place_checks, ws)
+            run(links_fixes_checks, ws)
+            run(server_fixes_checks, tmp, ws)
+            run(mcp_server, tmp)
+            run(praxistest_3_fixes_checks, ws)
+            run(praxistest_4_fixes_checks, ws)
+            run(praxistest_5_fixes_checks, ws)
+            run(praxistest_6_fixes_checks, ws)
+            run(bolted_anchor_associativity_checks, ws)
+            run(bolted_countersunk_checks, ws)
+            run(mesh_checks, ws)
+            run(hole_reference_and_face_name_checks, ws)
+            run(argon_review_findings_checks, ws)
+            run(argon_review_findings_5_8_checks, ws)
+            run(argon_review_findings_7_10_12_checks, ws)
+            run(argon_review_finding_6_checks, ws)
+            run(argon_review_findings_9_11_checks, ws)
+            run(install_checks, tmp)
+            run(cli_check_checks, tmp)
+            run(session_env_checks)
+            run(moved_project_checks, tmp)
+            run(empty_part_mesh_check, tmp)
+            run(split_face_name_check)
+            run(edge_touches_check)
+            run(documents_reload_checks, tmp)
+            run(delete_feature_keep_sketch_checks, tmp)
+            run(assembly_joint_edit_checks, tmp)
+            run(assembly_constraint_checks, tmp)
+            run(roadmap_json_checks)
+            run(bolted_gap_chamfer_check, tmp)
+            run(gltf_export_check, tmp)
+            run(state_delta_checks, ws)
+            run(connect_checks, tmp)
+            run(moved_parts_checks)
+            run(sc_errors_checks, ws)
+            run(design_intent_checks, ws)
+            run(concentric_hole_checks, ws)
+            run(profile_choice_checks, ws)
+            run(step_import_checks, tmp)
+            run(sc_errors_stage2_checks, ws)
+            run(sc_locate_checks, ws)
+            run(part_end_checks, ws)
+            run(bill_of_materials_checks, ws)
+            run(verify_view_checks, ws)
+            run(upstream_watch_checks)
             if _private_tool("argon_review.py"):
-                argon_review_checks(tmp)
+                run(argon_review_checks, tmp)
             if _private_tool("agent_clone.sh"):
-                agent_clone_checks(tmp)
+                run(agent_clone_checks, tmp)
             if _private_tool("review_score.py"):
-                review_score_checks(tmp)
-            orchester_figures_checks()
-            status_schedule_checks()
-            command_matrix_checks()
+                run(review_score_checks, tmp)
+            run(orchester_figures_checks)
+            run(status_schedule_checks)
+            run(command_matrix_checks)
             if (Path(__file__).resolve().parents[1] / "tasks").exists():  # private, not in the public export
-                tester_tasks_checks()
+                run(tester_tasks_checks)
             if _private_tool("cleanup_branches.sh"):
-                cleanup_branches_checks(tmp)
+                run(cleanup_branches_checks, tmp)
             if _private_tool("gate.py") and _private_tool("gemini_queue.sh"):
-                queue_guard_checks(tmp)
+                run(queue_guard_checks, tmp)
                 if _private_tool("audit_neon.py"):
-                    audit_neon_checks(tmp)
+                    run(audit_neon_checks, tmp)
             if _private_tool("gemini_queue.sh") and _private_tool("sandboxed.sh"):
-                queue_sandbox_checks(tmp)
+                run(queue_sandbox_checks, tmp)
             if _private_tool("neon_pr_review.sh") and _private_tool("agent_clone.sh") and _private_tool("argon_review.py"):
-                neon_pr_review_checks(tmp)
+                run(neon_pr_review_checks, tmp)
             if all(_private_tool(t) for t in ("neon_workflow.py", "neon_pr_review.sh", "argon_review.py", "agent_clone.sh", "agy_quota.py", "gate.py")):
-                neon_workflow_checks(tmp)
+                run(neon_workflow_checks, tmp)
             if _private_tool("gate.py"):
-                gate_class_checks()
-                gate_werkstoff_checks(tmp)
-            plugin_icon_checks()
-            plugin_workflow_checks()
-            thread_engagement_shared_checks()
-            katalog_to_solidcraft_fallback_checks(ws)
-            check_sources_gzip_check()
-            check_sources_unit_tests()
-            py311_syntax_checks()
-            check_parameters_tool_checks(ws)
-            run_script_checks(ws)
-            step_signature_checks(ws)
-            add_joint_as_built_checks(ws)
-            bolted_subfolder_checks(tmp)
-            bolted_roundtrip_checks(tmp)
-            bolted_review_205_checks(tmp)
-            bolted_249_link_blocked_checks(tmp)
-            classify_points_checks()
-            patterned_fillet_checks()
+                run(gate_class_checks)
+                run(gate_werkstoff_checks, tmp)
+            run(plugin_icon_checks)
+            run(plugin_workflow_checks)
+            run(thread_engagement_shared_checks)
+            run(katalog_to_solidcraft_fallback_checks, ws)
+            run(check_sources_gzip_check)
+            run(check_sources_unit_tests)
+            run(py311_syntax_checks)
+            run(check_parameters_tool_checks, ws)
+            run(run_script_checks, ws)
+            run(step_signature_checks, ws)
+            run(add_joint_as_built_checks, ws)
+            run(practice_findings_checks, tmp)
+            run(lost_work_checks, tmp)
+            run(bolted_review_checks, tmp)
+            run(bom_review_checks, tmp)
+            run(rule_verdict_checks, tmp)
+            run(ignored_input_checks, tmp)
+            run(bolted_subfolder_checks, tmp)
+            run(bolted_roundtrip_checks, tmp)
+            run(bolted_review_205_checks, tmp)
+            run(bolted_249_link_blocked_checks, tmp)
+            run(classify_points_checks)
+            run(patterned_fillet_checks)
             if _private_tool("audit_run.sh"):
-                audit_checks(tmp)
-            heavy_lock_checks(tmp)
+                run(audit_checks, tmp)
+            run(heavy_lock_checks, tmp)
             if _private_tool("acceptance.py"):
-                acceptance_checks(tmp)
+                run(acceptance_checks, tmp)
         finally:
             ws.close_all()
+    if set(only) - ran:  # known, but not a block of this run (a helper, or its tool is missing here)
+        ok(f"not run: {', '.join(sorted(set(only) - ran))}", False)
     print(f"\n{failures} failure(s)")
     sys.exit(1 if failures else 0)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

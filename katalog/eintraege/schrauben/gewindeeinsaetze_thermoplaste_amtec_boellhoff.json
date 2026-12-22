@@ -1,10 +1,10 @@
 {
   "id": "gewindeeinsaetze_thermoplaste_amtec_boellhoff",
-  "aussage": "Für metallische Gewindeeinsätze in Thermoplasten (Böllhoff AMTEC HITSERT 2) muss die Schraubeneingriffslänge mindestens der Einsatzlänge l plus einer Gewindesteigung P entsprechen: Eingriffslänge = l + 1*P (Einsatzlänge M2: 5,0 mm = 2,5*d; M3: 5,0 mm = 1,67*d bzw. 5,5 mm = 1,83*d; M4: 6,0 mm = 1,5*d; M5: 7,0 mm = 1,4*d).",
+  "aussage": "Für metallische Expansions-Gewindeeinsätze in Thermoplasten (Böllhoff AMTEC SPREDSERT 1) muss die Schraubeneingriffslänge mindestens der Einsatzlänge l plus einer Gewindesteigung P entsprechen: Eingriffslänge = l + 1*P (Einsatzlänge M2: 4,0 mm; M2,5: 5,0 mm; M3: 5,0 mm; M4: 8,0 mm; M5: 9,5 mm).",
   "werte": [
     {
       "name": "M2 Einsatzlänge l",
-      "wert": 5.0,
+      "wert": 4.0,
       "einheit": "mm"
     },
     {
@@ -19,12 +19,12 @@
     },
     {
       "name": "M4 Einsatzlänge l",
-      "wert": 6.0,
+      "wert": 8.0,
       "einheit": "mm"
     },
     {
       "name": "M5 Einsatzlänge l",
-      "wert": 7.0,
+      "wert": 9.5,
       "einheit": "mm"
     },
     {
@@ -36,16 +36,14 @@
   "geltungsbereich": {
     "werkstoff": [
       "Thermoplaste",
-      "Messing",
-      "Kunststoffe"
+      "Messing"
     ],
     "verfahren": [
-      "Wärmeeinbettung",
-      "Ultraschalleinbettung"
+      "Einpressen"
     ],
     "feature": [
       "Gewindeeinsatz",
-      "HITSERT",
+      "SPREDSERT",
       "Schraubeneingriffslänge"
     ],
     "groesse": [
@@ -61,13 +59,13 @@
   "quellen": [
     {
       "url": "https://media.boellhoff.com/files/pdf1/amtec-praezisionsgewindeeinsaetze-fuer-kunststoffbauteile-de-0200.pdf",
-      "stelle": "Katalog 0200, S. 41",
+      "stelle": "Katalog 0200, S. 41 (SPREDSERT 1)",
       "zitat": "➂ Schraubeneingriffslänge = min. Länge des Gewindeeinsatzes (l) + 1p (Steigung)",
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Vollständige Kraftübertragung über die gesamte Gewindebuchsenlänge; die Schraube muss den Einsatz voll durchdringen.",
-  "ausnahmen": "",
+  "begruendung": "Der Hersteller nennt die Schraubeneingriffslänge als Mindestlänge des Gewindeeinsatzes (l) plus eine Steigung (p); der Einsatz wird durch die Schraube wieder auseinandergedrückt (Schraubenklemmung).",
+  "ausnahmen": "Die Regel steht in der Quelle bei den Expansionseinsätzen SPREDSERT 1 (S. 41); für wärme-/ultraschalleingebettete Einsätze (HITSERT 2) nennt die Quelle sie nicht.",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": [

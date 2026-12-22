@@ -1,13 +1,13 @@
-# Builds the checks plugin (U2, #220) for wasm32, checks the package with the SolidCraft target version,
-# runs the equality gate against the reference baselines and design_rules.check, uploads the Linux ZIP
-# as a workflow artifact and attaches it to the GitHub release on v* tags. Runs in the public repo only.
+# Builds the plugins (checks: U2, #220; bolted connection: U4, #222) for wasm32, checks the packages with the SolidCraft
+# target version, runs their gates (checks: equal to the reference baselines and design_rules.check; bolted: calculated stacks),
+# uploads the Linux ZIPs as workflow artifacts and attaches them to the GitHub release on v* tags. Runs in the public repo only.
 name: Plugin
 
 "on":
   push:
     branches: [main]
     tags: ["v*"]
-    paths: ["plugins/**", "mechvane/design_rules.py", "mechvane/geometry.py", "mechvane/data/design_profiles.json", "mechvane/data/thread_engagement.json", "mechvane/hole_tables.py", "katalog/eintraege/**",
+    paths: ["plugins/**", "mechvane/design_rules.py", "mechvane/geometry.py", "mechvane/data/design_profiles.json", "mechvane/data/thread_engagement.json", "mechvane/hole_tables.py", "pyproject.toml", "katalog/eintraege/**",
             "tests/reference/**"]
   release:
     types: [published]
@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  SOLIDCRAFT_VERSION: "0.67.0"
+  SOLIDCRAFT_VERSION: "0.68.0"
 
 jobs:
   checks:
@@ -29,11 +29,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            asset: solidcraft-cli-0.67.0-linux-x86_64.tar.gz
-            sha256: 076366be33fae472c6a4ab91b7b465c89a1896c7c0a6c92b2fffb9cc0ad1d022
+            asset: solidcraft-cli-0.68.0-linux-x86_64.tar.gz
+            sha256: 84ed8fd2a6be37b5229dd54c8ce30a36759a6752ed6f496594a99c52fe27056c
           - os: windows-latest
-            asset: solidcraft-cli-0.67.0-windows-x64.zip
-            sha256: e46aecc1605f9506e16b30050d8af5f1ecf5219faccc02433255e641a041340f
+            asset: solidcraft-cli-0.68.0-windows-x64.zip
+            sha256: d10d944ec08a6bae6d1cb1483c73846a2b4b10a828781780f19e7843dee9494f
     defaults:
       run:
         shell: bash
@@ -52,8 +52,8 @@ jobs:
         with:
           tool: wasm-tools
 
-      - name: Build the plugin
-        run: plugins/checks/build.sh
+      - name: Build the plugins
+        run: plugins/checks/build.sh && plugins/bolted/build.sh
 
       - name: SolidCraft ${{ env.SOLIDCRAFT_VERSION }}
         run: |
@@ -68,10 +68,15 @@ jobs:
         run: pip install -e .
 
       - name: Package check (zip, inspect, install dry-run)
-        run: python plugins/checks/package_check.py
+        run: |
+          python plugins/checks/package_check.py
+          python plugins/checks/package_check.py plugins/bolted/mechvane-bolted.zip plugins/bolted/mechvane-bolted
 
       - name: Equality gate
         run: python plugins/checks/gate.py
+
+      - name: Bolted connection gate
+        run: python plugins/bolted/gate.py
 
       - name: Upload plugin artifact
         if: matrix.os == 'ubuntu-latest'
@@ -79,6 +84,14 @@ jobs:
         with:
           name: mechvane-checks
           path: plugins/checks/mechvane-checks.zip
+          if-no-files-found: error
+
+      - name: Upload bolted connection artifact
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mechvane-bolted
+          path: plugins/bolted/mechvane-bolted.zip
           if-no-files-found: error
 
   release:
@@ -110,29 +123,34 @@ jobs:
           name: mechvane-checks
           path: dist
 
-      - name: Prepare versioned zip and SHA256
-        run: |
-          zip_name="mechvane-checks-${VERSION}.zip"
-          mv dist/mechvane-checks.zip "dist/${zip_name}"
-          (cd dist && sha256sum "${zip_name}" > "${zip_name}.sha256")
-          sha256=$(awk '{print $1}' "dist/${zip_name}.sha256")
-          echo "ZIP_NAME=${zip_name}" >> "$GITHUB_ENV"
-          echo "ZIP_SHA256=${sha256}" >> "$GITHUB_ENV"
-          cat "dist/${zip_name}.sha256"
+      - name: Download bolted connection artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mechvane-bolted
+          path: dist
 
-      - name: Attach plugin zip and SHA256 to GitHub release
+      - name: Prepare versioned zips and SHA256
+        run: |
+          for plugin in mechvane-checks mechvane-bolted; do
+            zip_name="${plugin}-${VERSION}.zip"
+            mv "dist/${plugin}.zip" "dist/${zip_name}"
+            (cd dist && sha256sum "${zip_name}" > "${zip_name}.sha256")
+            cat "dist/${zip_name}.sha256"
+          done
+
+      - name: Attach plugin zips and SHA256 to GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
           import json, os, re, subprocess, sys
+          from pathlib import Path
 
           repo = os.environ["GITHUB_REPOSITORY"]
           tag = os.environ["GITHUB_REF_NAME"]
           event = os.environ["GITHUB_EVENT_NAME"]
-          zip_name = os.environ["ZIP_NAME"]
-          sha_name = f"{zip_name}.sha256"
-          zip_sha = os.environ["ZIP_SHA256"]
+          version = os.environ["VERSION"]
+          zips = [f"{plugin}-{version}.zip" for plugin in ("mechvane-checks", "mechvane-bolted")]
 
           view = subprocess.run(
               ["gh", "release", "view", tag, "--repo", repo, "--json", "body,assets"],
@@ -141,33 +159,30 @@ jobs:
           if view.returncode != 0:
               err = view.stderr.strip()
               if "release not found" in err.lower():
-                  print(f"::notice::Release {tag} does not exist yet; release:published will attach {zip_name} once created.")
+                  print(f"::notice::Release {tag} does not exist yet; release:published will attach {', '.join(zips)} once created.")
                   sys.exit(0)
               sys.exit(f"gh release view {tag} failed: {err}")
 
           rel = json.loads(view.stdout)
           assets = {a["name"] for a in rel.get("assets", [])}
-          if event != "workflow_dispatch" and zip_name in assets and sha_name in assets:
-              print(f"{zip_name} and {sha_name} are already attached to {tag}; skipping.")
-              sys.exit(0)
+          body = old = (rel.get("body") or "").replace("\r\n", "\n").rstrip()
+          for zip_name in zips:
+              sha_name = f"{zip_name}.sha256"
+              if event != "workflow_dispatch" and zip_name in assets and sha_name in assets:
+                  print(f"{zip_name} and {sha_name} are already attached to {tag}; skipping.")
+                  continue
+              subprocess.run(
+                  ["gh", "release", "upload", tag, "--repo", repo, f"dist/{zip_name}", f"dist/{sha_name}", "--clobber"],
+                  check=True,
+              )
+              zip_sha = Path("dist", sha_name).read_text(encoding="utf-8").split()[0]
+              sha_line = f"Plugin ZIP (`{zip_name}`) SHA256: `{zip_sha}`"
+              pattern = re.compile(rf"^Plugin ZIP \(`{re.escape(zip_name)}`\) SHA256: `[^`]+`$", re.MULTILINE)
+              if pattern.search(body):
+                  body = pattern.sub(sha_line, body)
+              elif zip_sha not in body:
+                  body = f"{body}\n\n{sha_line}" if body else sha_line
 
-          subprocess.run(
-              ["gh", "release", "upload", tag, "--repo", repo, f"dist/{zip_name}", f"dist/{sha_name}", "--clobber"],
-              check=True,
-          )
-
-          sha_line = f"Plugin ZIP (`{zip_name}`) SHA256: `{zip_sha}`"
-          body = (rel.get("body") or "").replace("\r\n", "\n").rstrip()
-          pattern = re.compile(rf"^Plugin ZIP \(`{re.escape(zip_name)}`\) SHA256: `[^`]+`$", re.MULTILINE)
-          if pattern.search(body):
-              new_body = pattern.sub(sha_line, body) + "\n"
-          elif zip_sha in body:
-              new_body = None
-          elif body:
-              new_body = f"{body}\n\n{sha_line}\n"
-          else:
-              new_body = f"{sha_line}\n"
-
-          if new_body is not None and new_body.rstrip() != body:
-              subprocess.run(["gh", "release", "edit", tag, "--repo", repo, "--notes", new_body], check=True)
+          if body != old:
+              subprocess.run(["gh", "release", "edit", tag, "--repo", repo, "--notes", body + "\n"], check=True)
           PY

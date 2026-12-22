@@ -197,8 +197,8 @@
       "abgerufen": "2026-12-07"
     }
   ],
-  "begruendung": "Der flache Zylinderkopf bildet auf einer Seite des Gelenks einen definierten axialen Anschlag gegen Durchrutschen, während das enge Schafttoleranzfeld h11 eine montagefreundliche Spielpassung in H9/H11-Gelenkbohrungen sicherstellt. Die genormte Abstufung der Längen l (ab ca. 2·d bis 10·d bzw. maximal 200 mm) stellt sicher, dass zwischen Lagerlasche und Splintloch bzw. Sicherungsring genügend Überstand für die axiale Sicherung bleibt.",
-  "ausnahmen": "ISO 2341 ersetzt die frühere DIN 1444, weicht jedoch laut Schrauben-Lexikon bei einzelnen handelsüblichen Nennlängen von DIN 1444 ab (beim Austausch Altkonstruktionen prüfen). Im Datenblatt von Engineering Hardware sind bei d = 45, 50, 55, 60 mm einzelne Kopfhöhen-Spaltenwerte k im Vergleich zu mbo Oßwald korrekt zugeordnet (d_l = 10 mm, k = 9 / 9 / 11 / 12 mm), während dort für Form A bereits Splintlochmaße d_l und l_e mitgeführt werden. Bei wechselnder Querbelastung im Bahnbereich empfiehlt AmesWeb die nächstgrößere Splintabmessung.",
+  "begruendung": "Die Maße und Toleranzfelder folgen ISO 2341: Schaftdurchmesser d h11, Kopfdurchmesser dk h14, bei Form B Splintlochdurchmesser dl H13 (AmesWeb, Engineering Hardware).",
+  "ausnahmen": "ISO 2341 entspricht funktional der früheren DIN 1444 (Nennlängen beim Austausch von Altkonstruktionen prüfen). Im Datenblatt von Engineering Hardware sind bei d = 45, 50, 55, 60 mm einzelne Kopfhöhen-Spaltenwerte k im Vergleich zu mbo Oßwald korrekt zugeordnet (d_l = 10 mm, k = 9 / 9 / 11 / 12 mm), während dort für Form A bereits Splintlochmaße d_l und l_e mitgeführt werden. Bei wechselnder Querbelastung im Bahnbereich empfiehlt AmesWeb die nächstgrößere Splintabmessung.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

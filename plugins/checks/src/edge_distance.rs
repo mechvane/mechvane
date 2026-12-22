@@ -21,8 +21,9 @@ fn check_body(body: &Value, ex: &Extracted, factor: f64, source: &Value) -> Vec<
     for (h, dd) in ex.holes.iter().chain(ex.open_rounds.iter()).zip(&dists) {
         let Some(dist) = &dd.dist else { continue }; // an open round with no wall in reach on its closed side
         if h.has_cbore() { continue } // head recess: its bore counts
+        if dist.edge_dist.is_infinite() { continue }
         let (d, closed) = (h.diameter(), h.closed_side);
-        let (min_dist, nearest) = (dist.min_dist, &dist.nearest);
+        let (min_dist, nearest) = (dist.edge_dist, &dist.nearest);
         let req = factor * d;
         let what = if closed.is_some() { "Slot end" } else { "Hole" };
         let fail = min_dist < req - 1e-4;

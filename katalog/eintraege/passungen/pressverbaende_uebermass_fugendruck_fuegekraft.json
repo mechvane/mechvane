@@ -1,6 +1,6 @@
 {
   "id": "pressverbaende_uebermass_fugendruck_fuegekraft",
-  "aussage": "Bei zylindrischen Pressverbänden reduziert sich das geometrische Übermaß U beim Fügen durch Rauheitsglättung um den Setzbetrag s = 0,8 · (RzA + RzI) nach DIN 7190 (neuere Angabe bei schweizer-fn.de: 0,4 · (RzA + RzI)) auf das wirksame Übermaß Uw. Das Mindestübermaß muss den erforderlichen Fugendruck pF für Drehmoment/Axialkraft mit Mindestsicherheit SR = 1,2 sicherstellen, das Höchstübermaß ist durch die Fließgrenze (Vergleichsspannung) der Fügepartner begrenzt; die axiale Einpresskraft beträgt Fe = π · DF · lF · νll · p_max. Bei Aluminium-Naben (α ≈ 23·10⁻⁶/K, E ≈ 65–75 GPa, Haftbeiwert G-AlSi12 im Längspressverband trocken 0,06–0,07) führt Erwärmung zu starkem Übermaßverlust (Ø 50 mm Al-Nabe auf Stahlwelle verliert bei +80 K rund 0,044 mm), bei Kunststoffen (z. B. POM-C mit 2 % Dehnung) senkt viskoelastische Spannungsrelaxation den Fugendruck rasch, sodass Formschlussunterstützung (z. B. 30°-Fischhauträndel, Faktor C ≈ 4,7 nach 1000 h) empfohlen wird.",
+  "aussage": "Bei zylindrischen Pressverbänden reduziert sich das geometrische Übermaß U beim Fügen durch Rauheitsglättung um den Setzbetrag s = 0,8 · (RzA + RzI) nach DIN 7190 (neuere Angabe bei schweizer-fn.de: 0,4 · (RzA + RzI)) auf das wirksame Übermaß Uw. Das Mindestübermaß muss den erforderlichen Fugendruck pF für Drehmoment/Axialkraft mit Mindestsicherheit SR = 1,2 sicherstellen, das Höchstübermaß ist durch die Fließgrenze (Vergleichsspannung) der Fügepartner begrenzt; die axiale Einpresskraft beträgt Fe = π · DF · lF · νll · p_max. Bei Aluminium-Naben (α ≈ 23·10⁻⁶/K, E ≈ 65–75 GPa, Haftbeiwert G-AlSi12 im Längspressverband trocken 0,06–0,07) führt Erwärmung zu starkem Übermaßverlust (Ø 50 mm Al-Nabe auf Stahlwelle verliert bei +80 K rund 0,044 mm), bei Kunststoffen (z. B. POM-C mit 2 % Dehnung) senkt viskoelastische Spannungsrelaxation den Fugendruck rasch, sodass Formschlussunterstützung (z. B. 30°-Fischhauträndel, Faktor C = CF·CR ≈ 4,7 axial nach 1000 h) empfohlen wird.",
   "werte": [
     {
       "name": "Glättungsfaktor Setzung s/(RzA+RzI) nach DIN 7190 (eAssistant / HS Anhalt)",
@@ -73,7 +73,7 @@
       "einheit": "mm"
     },
     {
-      "name": "Kraftsteigerungsfaktor Fischhauträndel 30° in POM-C nach 1000 h",
+      "name": "Faktor C = CF·CR (Krafterhöhung mal Relaxationsverlangsamung) der Lösekraft, axial, Fischhauträndel 30° in POM-C nach 1000 h",
       "wert": 4.7,
       "einheit": ""
     }

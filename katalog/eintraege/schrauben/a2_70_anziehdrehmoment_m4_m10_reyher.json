@@ -1,6 +1,6 @@
 {
   "id": "a2_70_anziehdrehmoment_m4_m10_reyher",
-  "aussage": "Bei Edelstahlschrauben der Festigkeitsklasse A2-70 beträgt für Regelgewinde bei Reibungszahl 0,14: M4: Montagevorspannkraft 2,97 kN, Anziehdrehmoment 2,2 Nm. M6: Montagevorspannkraft 6,87 kN, Anziehdrehmoment 7,7 Nm. M8: Montagevorspannkraft 12,61 kN, Anziehdrehmoment 18,8 Nm. M10: Montagevorspannkraft 18,40 kN, Anziehdrehmoment 37,3 Nm.",
+  "aussage": "Bei Edelstahlschrauben der Festigkeitsklasse A2-70 beträgt für Regelgewinde bei Reibungszahl 0,14: M4: Montagevorspannkraft 2,97 kN, Anziehdrehmoment 2,2 Nm. M6: Montagevorspannkraft 6,87 kN, Anziehdrehmoment 7,7 Nm. M8: Montagevorspannkraft 12,61 kN, Anziehdrehmoment 18,8 Nm. M10: Anziehdrehmoment 37,3 Nm.",
   "werte": [
     {
       "name": "Montagevorspannkraft M4 A2-70",
@@ -33,11 +33,6 @@
       "einheit": "Nm"
     },
     {
-      "name": "Montagevorspannkraft M10 A2-70",
-      "wert": 18.40,
-      "einheit": "kN"
-    },
-    {
       "name": "Anziehdrehmoment M10 A2-70",
       "wert": 37.3,
       "einheit": "Nm"
@@ -59,13 +54,13 @@
   "quellen": [
     {
       "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
-      "stelle": "Seite TI-251, Tabelle 23",
+      "stelle": "Seite TI-249, Tabelle 23",
       "zitat": "Bei Verbindungselementen aus nicht rostenden Stählen sind die Reibungswerte im Gewinde und an den Auflageflächen wesentlich größer als bei vergüteten Stahlschrauben – auch der Streubereich der Reibungswerte ist hier viel größer (bis über 100 %!).",
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Edelstahl neigt bei der Montage stark zum Kaltverschweißen (Fressen). Daher ist der Streubereich der Reibungszahlen groß und Schmiermitteleinsatz ratsam.",
-  "ausnahmen": "",
+  "begruendung": "Bei nicht rostenden Stählen sind die Reibungswerte im Gewinde und an den Auflageflächen wesentlich größer als bei vergüteten Stahlschrauben und streuen stark (bis über 100 %). Schmiermittel senken die Reibungszahlen, der große Streubereich bleibt.",
+  "ausnahmen": "Unverbindliche Richtwerte der Quelle bei 90 % Rp0,2-Ausnutzung. Die Montagevorspannkraft für M10 (18,40 kN der Quellzeile) ist gestrichen: vermutlicher Druckfehler der Quelle (Zeile nicht monoton, passt nicht zum Moment 37,3 Nm). Zur endgültigen Bestimmung rät die Quelle zu einem Versuch unter Einsatzbedingungen.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

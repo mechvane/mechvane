@@ -1,0 +1,175 @@
+{
+  "id": "passfeder_tragende_laenge_flaechenpressung_nachweis",
+  "aussage": "Bei der Auslegung einer Passfederverbindung aus dem zu übertragenden Torsionsmoment T (bzw. M_t), dem Wellendurchmesser d und der Nuttiefe t1 (Welle) bzw. h − t1 (Nabe) wirkt an der Wellenoberfläche die Umfangskraft F = 2 · T / d (baouch.fr, vericon, Schweizer-FN). Für die überschlägige Flächenpressungsberechnung (z. B. DIN 6892 Methode C über eAssistant, Schweizer-FN, vericon, baouch.fr) ergibt sich die mittlere Flächenpressung an der Welle zu p_W = 2 · T / (d · t1 · l_tr · i · φ) und an der meist maßgebenden Nabe zu p_N = 2 · T / (d · (h − t1) · l_tr · i · φ) <= p_zul (vericon nutzt überschlägig h' ≈ 0,45 · h, während eAssistant Kap. 16.4 für genauere Rechnungen zusätzlich Kantenbrüche r, s1, s2 und Krümmung über t_1tr und t_2tr abzieht). Umgekehrt folgt die erforderliche tragende Länge zu l_tr,erf = 2 · T / (d · (h − t1) · i · φ · p_zul) bzw. unter Berücksichtigung von Sicherheit S und Wellen-/Scherkriterium l_p >= F · S / min(0,577 · Re_Passfeder · b; Re_Nabe · (h − t1); Re_Welle · t1) (baouch.fr). Aus l_tr wird die Normlänge l nach Passfederform bestimmt (eAssistant Kap. 16.3): rundstirnige Formen A, E, C haben l_tr = l − b (l = l_tr + b), geradstirnige Formen B, D, F, G, H, J haben l_tr = l, und die kombinierte Form AB (einseitig rund, einseitig gerade; bei baouch.fr als Form C bezeichnet) hat l_tr = l − b / 2. Bei i = 1 Passfeder gilt der Traganteil φ = 1, bei i = 2 Passfedern gilt φ = 0,75 (äquivalente Flächenpressung; eAssistant Kap. 16.7, Schweizer-FN, vericon) bzw. φ = 0,9 (maximale Flächenpressung nach DIN 6892; eAssistant Kap. 16.7). Nach DIN 6892 Methode C (eAssistant Kap. 16.14–16.15) gilt l_tr <= 1,3 · d und i <= 2; vericon nennt als Faustregel für die Gesamtlänge l = 1,2 bis 1,5 · d.",
+  "werte": [
+    {
+      "name": "Umfangskraft F an der Passfeder aus Torsionsmoment T und Wellendurchmesser d",
+      "wert": "2 · T / d",
+      "einheit": "N"
+    },
+    {
+      "name": "Tragende Passfederlänge l_tr nach Passfederform (DIN 6892 / eAssistant Kap. 16.3)",
+      "wert": "l - b (Form A, E, C); l (Form B, D, F, G, H, J); l - b/2 (Form AB)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Flächenpressung an der Welle p_W (überschlägig)",
+      "wert": "2 · T / (d · t1 · l_tr · i · φ)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Flächenpressung an der Nabe p_N (überschlägig)",
+      "wert": "2 · T / (d · (h - t1) · l_tr · i · φ)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Erforderliche tragende Länge l_tr,erf auf Nabenpressung",
+      "wert": "2 · T / (d · (h - t1) · i · φ · p_zul)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Traganteilfaktor K_v bei mehreren Passfedern (DIN 6892 / eAssistant)",
+      "wert": "1 / (i · φ)",
+      "einheit": ""
+    },
+    {
+      "name": "Traganteil φ bei einer Passfeder (i = 1; eAssistant / Schweizer-FN)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Traganteil φ bei zwei Passfedern (i = 2, äquivalente Pressung; eAssistant / Schweizer-FN / vericon)",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Traganteil φ bei zwei Passfedern (i = 2, maximale Pressung nach DIN 6892; eAssistant)",
+      "wert": 0.9,
+      "einheit": ""
+    },
+    {
+      "name": "Maximale Passfederanzahl i nach DIN 6892 Methode C (eAssistant)",
+      "wert": 2,
+      "einheit": ""
+    },
+    {
+      "name": "Obergrenze Verhältnis tragende Länge zu Wellendurchmesser l_tr / d (DIN 6892 Methode C; eAssistant)",
+      "wert": 1.3,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert-Bereich Gesamtlänge zu Wellendurchmesser l / d (vericon)",
+      "bereich": [1.2, 1.5],
+      "einheit": ""
+    },
+    {
+      "name": "Überschlägige tragende Höhe h' mit Kantenbruch-Abzug (vericon)",
+      "wert": "0,45 · h",
+      "einheit": "mm"
+    },
+    {
+      "name": "Rechenbeispiel baouch.fr (d = 40 mm, T = 200 Nm, Passfeder 12x8 Form A, t1 = 5,0 mm, S235-Nabe Re = 235 MPa, S = 2): erforderliche Gesamtlänge -> Normlänge",
+      "wert": 45,
+      "einheit": "mm"
+    },
+    {
+      "name": "Rechenbeispiel baouch.fr (l = 45 mm, l_p = 33 mm): Naben-Flächenpressung p_m",
+      "wert": 101.0,
+      "einheit": "MPa"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Grauguss",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Passfeder",
+      "Passfedernut",
+      "Wellennut",
+      "Nabennut",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 16.3 Passfederformen (DIN 6885 / DIN 6892)",
+      "zitat": "Rundstirnige Passfederformen (Formen A, E, C) gilt: \\(l_{tr} = l_{PF} - b\\) Geradstirnige Passfederformen (Formen B, D, F, G, H, J) gilt: \\(l_{tr} = l_{PF}\\) Kombinierte Passfederform (AB) gilt: \\(l_{tr} = l_{PF} - \\frac {b}{2}\\)",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 16.7 Traganteilfaktor",
+      "zitat": "Eine Passfeder (\\(i\\) = 1): \\(\\varphi \\) = 1 Zwei Passfedern (\\(i\\) = 2): \\(\\varphi \\) = 0,75 zur Berechnung der äquivalenten Flächenpressung, \\(\\varphi \\) = 0,9 zur Berechnung der maximalen Flächenpressung [...] Für spröde Werkstoffe (z.B. Grauguss) liegen bisher keine gesicherten Erkenntnisse über die Tragfähigkeit bei zwei Passfedern vor.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 16.14 Hinweise zur Methode C und Kap. 16.15.2 Passfederlänge",
+      "zitat": "Die Berechnungsmethode C der DIN 6892 ist nur zur überschlägigen Dimensionierung von Passfederverbindungen geeignet. [...] Anwendungsgrenzen: Es wird nur das Torsionsmoment berücksichtigt. \\(l_{tr} \\leq 1,3 \\cdot d\\); eine darüber hinausgehende Länge leistet keinen nennenswerten Beitrag zur Torsionsmomentübertragung Passfederanzahl \\(i \\leq 2\\) Bei Richtungsumkehr des Moments kann der Nachweis nicht nach Methode C geführt werden. Es muss nach Methode B gerechnet werden.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://vericon.online/passfeder-rechner",
+      "stelle": "VERICON Passfeder-Rechner – Die Nachweisformel und Häufige Fragen",
+      "zitat": "p = 2 · T / ( d · h' · l' · n · φ ) p = Flächenpressung in N/mm² · T = Drehmoment in Nmm · d = Wellendurchmesser in mm h' = tragende Höhe (etwa 0,45 · h) · l' = tragende Länge · n = Anzahl der Federn φ = Traganteil, bei zwei Federn etwa 0,75",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://vericon.online/passfeder-rechner",
+      "stelle": "VERICON Passfeder-Rechner – Häufige Fragen: Sinnvolle Passfederlänge",
+      "zitat": "Als Faustregel etwa 1,2 bis 1,5 × Wellendurchmesser. Über etwa 1,5 × d bringt zusätzliche Länge kaum noch etwas, weil sich die Welle unter Torsion verdreht und die Last dadurch",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/calcul-clavette-cisaillement-matage/",
+      "stelle": "Baouch Engineering Blog – Shaft key calculation: Section 1 Formulas & Section 3 Worked example",
+      "zitat": "Crushing stress in the hub pm = F / ((h − t₁)·lₚ) [...] Crushing stress in the shaft pa = F / (t₁·lₚ) [...] Minimum effective length lₚ ≥ F·S / min(0.577·Re key·b; Re hub·(h − t₁); Re shaft·t₁)",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/calcul-clavette-cisaillement-matage/",
+      "stelle": "Baouch Engineering Blog – Section 3 Worked example (Ø 40 shaft, 200 N·m)",
+      "zitat": "Minimum length 12 + 10,000 × 2 / (235 × 3) 40.4 mm → 45 mm With l = 45 mm (lₚ = 33) 10,000 / (3 × 33) 101.0 MPa (S = 2.33)",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Schweizer-FN – Passfeder: Erforderliche tragende Passfederlänge",
+      "zitat": "Erforderliche tragende Passfederlänge l t = tragende Passfederlänge (mm) l = gesamte Passfederlänge (mm) M t = Torsionsmoment (Nmm) d = Wellendurchmesser (mm) h = Passfederhöhe (mm) b = Passfederbreite (mm) t 1 = Wellen Nuttiefe (mm) n = Anzahl der Passfedern (-) φ = Traganteil bei mehreren Passfedern n = 1 - φ = 1 n = 2 - φ = 0,75",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Das Torsionsmoment T erzeugt am Wellendurchmesser d die Umfangskraft F = 2 · T / d, die von der Passfeder über ihre gerade Flanke der Länge l_tr auf die Wellennut (Tiefe t1) und auf die Nabennut (tragende Höhe h − t1 bzw. t2) übertragen wird (baouch.fr, eAssistant, Schweizer-FN). Bei rundstirnigen Passfedern (Form A) tragen die halbkreisförmigen Enden nicht an den geraden Nutflanken, sodass b von der Gesamtlänge l abzuziehen ist (l_tr = l − b; vericon, baouch.fr, eAssistant). Wegen der in DIN 6885 geringeren Nabennuttiefe gegenüber der Wellennuttiefe (z. B. 3 mm statt 5 mm bei 12×8) ist meist die Nabenpressung und nicht die Scherspannung maßgebend (baouch.fr, vericon). Da sich Welle und Nabe unter Torsion verformen, konzentriert sich die Pressung zur Lasteinleitungsseite hin, weshalb Längen über l_tr > 1,3 · d (bzw. l > 1,5 · d) kaum noch zur Momentübertragung beitragen (eAssistant Kap. 16.14/16.15, vericon, baouch.fr Sec. 5); bei zwei Passfedern führt fertigungsbedingtes Ungleich-Tragen zur Abminderung mit φ = 0,75 (eAssistant Kap. 16.7, vericon).",
+  "ausnahmen": "(1) Abweichende Modellierung der tragenden Höhe: vericon.online setzt vereinfacht h' ≈ 0,45 · h (wegen Fasen/Radien an Nut und Feder) an und baouch.fr bzw. Schweizer-FN rechnen mit h − t1 (Nabe) bzw. t1 (Welle), während DIN 6892 Methode B/eAssistant Kap. 16.4 die 45°-Schrägungen bzw. Rundungen r, s1, s2 und die Wellenkrümmung explizit über t_1tr und t_2tr abzieht. baouch.fr weist zudem darauf hin, dass die grobe Lehrbuch-Vereinfachung h / 2 für die Nabe unsicher bzw. nicht konservativ ist. (2) Unterschiedliche Formbezeichnung für einseitig rund/gerade: eAssistant/DIN 6892 bezeichnet die kombinierte Form (l_tr = l − b/2) als Form AB und Form C (Abdrückschraubenlöcher) als rundstirnig (l_tr = l − b), während baouch.fr die einseitig gerundete Form als Form C (l_p = l − b/2) führt. (3) Grenzen von Methode C (eAssistant Kap. 16.14): Nur für reines Torsionsmoment ohne Richtungsumkehr (bei Wechselmoment ist Methode B nötig), l_tr <= 1,3 · d und i <= 2. (4) Zwei Passfedern bei spröden Werkstoffen: Für Grauguss liegen laut eAssistant Kap. 16.7 keine gesicherten Erkenntnisse zum Traganteil bei zwei Passfedern vor.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfeder_nabennut_zulaessige_flaechenpressung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfeder_nabennut_zulaessige_flaechenpressung_zweitquelle"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_toleranzfelder_din6885"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_belastungsarten_festigkeitsnachweis"
+    }
+  ]
+}

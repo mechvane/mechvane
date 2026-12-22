@@ -1,0 +1,376 @@
+{
+  "id": "passfeder_nutbreite_nuttiefe_din6885",
+  "aussage": "Nutbreiten b und Nuttiefen (Wellennuttiefe t1 bzw. Nabennuttiefe t2) von Passfederverbindungen sind für den allgemeinen Maschinenbau in DIN 6885-1 (Blatt 1, hohe Form; international entsprechend ISO 773; Baouch, Hanser, VERICON) und für Werkzeugmaschinen in DIN 6885-2 (Blatt 2, niedrige Nabennut; Hanser) jeweils fest über den Wellendurchmesserbereich d (über … bis einschließlich …) zugeordnet. Nach DIN 6885-1 / ISO 773 gilt für d = 6..110 mm (b × h / t1 Welle / t2 Nabe in mm; Baouch, für 6..44 mm übereinstimmend Hanser 6885_1, für 22..58 mm VERICON): >6..8: 2×2 / 1,2 / 1,0; >8..10: 3×3 / 1,8 / 1,4; >10..12: 4×4 / 2,5 / 1,8; >12..17: 5×5 / 3,0 / 2,3; >17..22: 6×6 / 3,5 / 2,8; >22..30: 8×7 / 4,0 / 3,3; >30..38: 10×8 / 5,0 / 3,3; >38..44: 12×8 / 5,0 / 3,3; >44..50: 14×9 / 5,5 / 3,8; >50..58: 16×10 / 6,0 / 4,3; >58..65: 18×11 / 7,0 / 4,4; >65..75: 20×12 / 7,5 / 4,9; >75..85: 22×14 / 9,0 / 5,4; >85..95: 25×14 / 9,0 / 5,4; >95..110: 28×16 / 10,0 / 6,4. Auf der Zeichnung werden die besser messbaren Prüfmaße d − t1 (Welle) und d + t2 (Nabe) sowie die Nutbreite b mit Passung angegeben (Passfederbreite h9; leichter Sitz/Normalfall nach Baouch & Hanser: Welle N9, Nabe JS9; fester Sitz: P9/P9; Gleitsitz: Welle H9, Nabe D10).",
+  "werte": [
+    {
+      "name": "Prüfmaß Wellennut auf Zeichnung (über Welle bis Nutgrund)",
+      "wert": "d - t1",
+      "einheit": "mm"
+    },
+    {
+      "name": "Prüfmaß Nabennut auf Zeichnung (über Bohrung bis Nutgrund)",
+      "wert": "d + t2",
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >6..8 mm (DIN 6885-1): Nutbreite b",
+      "wert": 2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >6..8 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 1.2,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >6..8 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >8..10 mm (DIN 6885-1): Nutbreite b",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >8..10 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 1.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >8..10 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 1.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >10..12 mm (DIN 6885-1): Nutbreite b",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >10..12 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 2.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >10..12 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 1.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >12..17 mm (DIN 6885-1): Nutbreite b",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >12..17 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >12..17 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 2.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >17..22 mm (DIN 6885-1): Nutbreite b",
+      "wert": 6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >17..22 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 3.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >17..22 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 2.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >22..30 mm (DIN 6885-1): Nutbreite b",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >22..30 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 7,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >22..30 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >22..30 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 3.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >30..38 mm (DIN 6885-1): Nutbreite b",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >30..38 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >30..38 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >30..38 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 3.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >38..44 mm (DIN 6885-1): Nutbreite b",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >38..44 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >38..44 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >38..44 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 3.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >44..50 mm (DIN 6885-1): Nutbreite b",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >44..50 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 9,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >44..50 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 5.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >44..50 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 3.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >50..58 mm (DIN 6885-1): Nutbreite b",
+      "wert": 16,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >50..58 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >50..58 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 6,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >50..58 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 4.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >58..65 mm (DIN 6885-1): Nutbreite b",
+      "wert": 18,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >58..65 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 11,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >58..65 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 7,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >58..65 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 4.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >65..75 mm (DIN 6885-1): Nutbreite b",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >65..75 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >65..75 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 7.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >65..75 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 4.9,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >75..85 mm (DIN 6885-1): Nutbreite b",
+      "wert": 22,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >75..85 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >75..85 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 9,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >75..85 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 5.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >85..95 mm (DIN 6885-1): Nutbreite b",
+      "wert": 25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >85..95 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >85..95 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 9,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >85..95 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 5.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >95..110 mm (DIN 6885-1): Nutbreite b",
+      "wert": 28,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >95..110 mm (DIN 6885-1): Passfederhöhe h",
+      "wert": 16,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >95..110 mm (DIN 6885-1): Wellennuttiefe t1",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellendurchmesser >95..110 mm (DIN 6885-1): Nabennuttiefe t2",
+      "wert": 6.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Beispiel DIN 6885-2 (niedrige Nabennut, d = 24..30 mm, 8×7): Wellennuttiefe (t4 bei Hanser)",
+      "wert": 5.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Beispiel DIN 6885-2 (niedrige Nabennut, d = 24..30 mm, 8×7): Nabennuttiefe (t2 bei Hanser)",
+      "wert": 1.7,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Gusseisen",
+      "Aluminium"
+    ],
+    "verfahren": [
+      "Fräsen",
+      "Nutenstoßen",
+      "Räumen"
+    ],
+    "feature": [
+      "Passfeder",
+      "Passfedernut",
+      "Wellennut",
+      "Nabennut"
+    ],
+    "groesse": [
+      "d = 6..110 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.baouch.fr/en/blog/clavettes-paralleles-din-6885-dimensions/",
+      "stelle": "Baouch Engineering Blog – DIN 6885 parallel keys: Kurzfassung und Abschnitt 1 (DIN 6885-1 / ISO 773 Tabelle d = 6..110 mm)",
+      "zitat": "In short: a parallel key section is chosen from the shaft diameter: for example 6 × 6 from 17 to 22 mm, 8 × 7 from 22 to 30 mm, 10 × 8 from 30 to 38 mm. The standard also sets the keyway depth in the shaft (t1) and in the hub (t2).",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/clavettes-paralleles-din-6885-dimensions/",
+      "stelle": "Baouch Engineering Blog – Abschnitt 1 und 5 (Vergleich DIN 6885-1 und ISO 773, Prüfmaße und Rückenspiel)",
+      "zitat": "For high-type parallel keys, the b × h sections and keyways are the same; ISO 773 is the corresponding international standard.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/clavettes-paralleles-din-6885-dimensions/",
+      "stelle": "Baouch Engineering Blog – Abschnitt 1 (Zeichnungsmaße d − t1, d + t2 und Rückenspiel t1 + t2 > h)",
+      "zitat": "On the drawing, dimension what can be measured: d − t1 = 21 mm on the shaft, d + t2 = 28.3 mm in the hub. A small clearance remains above the key (t1 + t2 > h).",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.hanser.ch/fileadmin/user_upload_hanser/downloads/Technischer_Anhang/6885_1.pdf",
+      "stelle": "Hanser Service-Normen S. 2078 – DIN 6885 Auszug Blatt 1 (hohe Nabennut, d = 6..44 mm, Toleranzen)",
+      "zitat": "DIN 6885-Blatt 1 und Blatt 2 unterscheiden sich maßgeblich in der radialen Position der Passfeder (siehe Skizze).",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.hanser.ch/fileadmin/user_upload_hanser/downloads/Technischer_Anhang/6885_2.pdf",
+      "stelle": "Hanser Service-Normen S. 2079 – DIN 6885 Auszug Blatt 2 (niedrige Nabennut, d = 11..50 mm)",
+      "zitat": "DIN 6885 Nuten, Passfedern Auszug Blatt 2 niedrige Nabennut",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://vericon.online/passfeder-rechner",
+      "stelle": "VERICON Passfeder-Rechner – Häufige Fragen: Passfeder auf Ø 40 mm Welle",
+      "zitat": "Ihre Maße sind in DIN 6885 nach dem Wellendurchmesser genormt — Breite und Höhe muss man also nicht auslegen, sondern nachschlagen.",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Durch die genormte Zuordnung von Passfederquerschnitt b × h und Nuttiefen t1 (Welle) sowie t2 (Nabe) zum Wellendurchmesser wird die Passfeder radial etwa hälftig in Welle und Nabe eingebettet (hohe Form nach DIN 6885-1), wobei zwischen Passfederrücken und Nabennutgrund ein kleines Rückenspiel verbleibt (t1 + t2 > h; Baouch), damit das Drehmoment ausschließlich über die Seitenflanken der Breite b übertragen wird. In der Zeichnungsbemaßung werden d − t1 (Welle) und d + t2 (Nabe) gewählt, weil sich diese Maße bis zur Gegenseite direkt messen lassen statt der schlecht zugänglichen Nuttiefe selbst (Baouch).",
+  "ausnahmen": "(1) Abweichende Formelzeichen bei Hanser gegenüber DIN 6885-1 / Baouch: Hanser (6885_1.pdf und 6885_2.pdf) bezeichnet die Wellennuttiefe als t4 und das Prüfmaß der Welle als t3 = d − t4, während die Nabennuttiefe t2 und das Prüfmaß der Nabe t1 = d + t2 heißt; Baouch und der übrige Katalog verwenden t1 für die Wellennuttiefe und t2 für die Nabennuttiefe. (2) DIN 6885 Blatt 1 vs. Blatt 2: Blatt 2 (niedrige Nabennut, 6885_2.pdf) behält für gleiche Wellendurchmesser b × h bei, verlagert die Passfeder aber tiefer in die Welle (z. B. bei d = 24..30 mm, 8×7: Welle 5,4 mm, Nabe 1,7 mm statt 4,0 mm / 3,3 mm nach Blatt 1). (3) Abweichung von der Durchmesserzuordnung: Bei Hohlwellen, geringem Drehmoment oder Bauraumknappheit kann laut Baouch ein abweichender Querschnitt gewählt werden; liegt der Durchmesser genau auf einer Bereichsgrenze (z. B. d = 38 mm), gilt der kleinere Bereich (30 bis 38 mm). (4) Toleranzangaben zur Nutbreite b: Hanser und Baouch nennen für den leichten Sitz/Normalfall N9 (Welle) und JS9 (Nabe) (fester Sitz P9/P9, Gleitsitz H9/D10), während Hanser in der Fußnote zudem P9 als Standardausführung vermerkt (vgl. passfedernut_toleranzfelder_din6885).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_toleranzfelder_din6885"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfeder_tragende_laenge_flaechenpressung_nachweis"
+    }
+  ]
+}

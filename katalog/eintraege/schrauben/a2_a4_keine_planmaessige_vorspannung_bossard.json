@@ -1,11 +1,11 @@
 {
   "id": "a2_a4_keine_planmaessige_vorspannung_bossard",
-  "aussage": "Schrauben aus nichtrostendem Stahl dürfen nicht in planmäßig vorgespannten Anwendungen eingesetzt werden, sofern nichts anderes festgelegt wird.",
+  "aussage": "Schrauben aus nichtrostendem Stahl dürfen nicht in planmäßig vorgespannten Anwendungen (Garnituren nach EN 14399, Systeme HR, HV, HRC) eingesetzt werden, sofern nichts anderes festgelegt wird. Wenn sie eingesetzt werden, müssen sie als besondere Verbindungsmittel behandelt werden.",
   "werte": [],
   "geltungsbereich": {
     "werkstoff": ["Edelstahl", "A2", "A4", "austenitischer nichtrostender Stahl"],
     "verfahren": ["Schraubmontage"],
-    "feature": ["Schraubverbindung", "Vorspannung"],
+    "feature": ["Schraubverbindung", "Vorspannung", "Stahlbau-Garnitur"],
     "groesse": [],
     "festigkeitsklasse": [
       "A2-50",
@@ -20,19 +20,14 @@
   "quellen": [
     {
       "url": "https://assets.eu.ctfassets.net/0vp0u5uh75zd/3S40LEUM235Qk3rJk2phR1/dbffd8df726c87755678f2c2c11a443c/060_074_Vorspannkr_fte_Anziehdrehmomente_Fastening_DE_01_2025.pdf",
-      "stelle": "Seite 68, Kapitel Vorspannung von Schrauben aus nichtrostendem Stahl",
+      "stelle": "Seite 72, Abschnitt Garnituren für planmässig vorgespannte Schraubenverbindungen",
       "zitat": "Schrauben aus nichtrostendem Stahl dürfen nicht in planmässig vorgespannten Anwendungen eingesetzt werden, sofern nichts anderes festgelegt wird.",
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Austenitische Edelstähle besitzen keine ausgeprägte Streckgrenze, sondern eine 0,2%-Dehngrenze mit ausgeprägter Neigung zu Kriech- und Relaxationsvorgängen unter Dauerlast.",
-  "ausnahmen": "Sofern im Einzelfall gesondert nachgewiesen und festgelegt.",
+  "begruendung": "Die Quelle gibt keine Begründung an.",
+  "ausnahmen": "Gilt im Abschnitt der Quelle zu hochfesten Garnituren für planmässig vorgespannte Schraubenverbindungen (Stahlbau); dieselbe Quelle enthält Vorspannkraft- und Anziehdrehmomenttabellen für A2/A4 (Festigkeitsklassen 70 und 80). Ausnahme: sofern nichts anderes festgelegt wird.",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
-  "beziehungen": [
-    {
-      "typ": "widerspricht",
-      "ziel": "a2_70_anziehdrehmoment_m4_m10_reyher"
-    }
-  ]
+  "beziehungen": []
 }

@@ -1,24 +1,7 @@
 {
   "id": "einschraubtiefe_messing_jus",
-  "aussage": "Mindesteinschraubtiefe für Schrauben der Festigkeitsklasse 8.8 in Messing (Rm = 380 N/mm², Scherfestigkeitsverhältnis tau_B/Rm = 0,60) nach JUS Spanntechnik: tragende Einschraubtiefe 1,2 * d bis 1,4 * d, Gesamteinschraubtiefe inklusive Auslauf ca. 1,4 * d bis 1,6 * d.",
-  "werte": [
-    {
-      "name": "Tragende Einschraubtiefe Messing",
-      "bereich": [
-        1.2,
-        1.4
-      ],
-      "einheit": "x Nenndurchmesser"
-    },
-    {
-      "name": "Gesamteinschraubtiefe Messing",
-      "bereich": [
-        1.4,
-        1.6
-      ],
-      "einheit": "x Nenndurchmesser"
-    }
-  ],
+  "aussage": "Nicht belegt: Mindesteinschraubtiefe für Schrauben 8.8 in Messing. Die angegebene Quelle (JUS Spanntechnik) nennt kein Messing; sie gibt nur allgemein die Scherfestigkeit des Bauteilwerkstoffs mit ca. 0,6 * Rm,M an.",
+  "werte": [],
   "geltungsbereich": {
     "werkstoff": [
       "Messing",
@@ -57,9 +40,9 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Messing besitzt eine höhere Scherfestigkeit als Aluminium, liegt aber unter Vergütungsstahl; ein Faktor von ca. 1,5 * d stellt Bruchgleichheit sicher.",
-  "ausnahmen": "",
+  "begruendung": "Die Scherfestigkeit des Bauteilwerkstoffs beträgt etwa 0,6 * Rm,M (Quelle); Werte für Messing nennt die Quelle nicht.",
+  "ausnahmen": "Werte in der angegebenen Quelle nicht gefunden, siehe einschraubtiefe_werkstoffgruppen (EcomFasteners 1,5 x d).",
   "haerte": "hinweis",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "nicht_belegt",
   "beziehungen": []
 }

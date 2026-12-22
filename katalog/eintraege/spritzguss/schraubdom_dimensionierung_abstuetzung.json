@@ -1,14 +1,32 @@
 {
   "id": "schraubdom_dimensionierung_abstuetzung",
-  "aussage": "Der Außendurchmesser von Schraubdomen muss das 2,0- bis 2,4-fache des Schraubendurchmessers betragen; freistehende Dome müssen durch Stützrippen (Gussets) abgestützt und am Fuß ausgekernt werden.",
+  "aussage": "Schraubdome für gewindeformende Schrauben in Thermoplasten (Covestro): Der Außendurchmesser des Doms beträgt das 1,8- bis 2,5-fache des Schraubendurchmessers D, die tragende Einschraublänge mindestens 2,3 x D, die Domhöhe mindestens 3 x D, oben eine Entlastungsbohrung von 0,5 x D Tiefe. Die Wandstärke des Doms soll höchstens 60 bis 70 Prozent der angrenzenden Wandstärke betragen (Protolabs); massive Dome auskernen und bei Bedarf mit Rippen oder Gussets abstützen.",
   "werte": [
     {
-      "name": "Außendurchmesser Schraubdom",
+      "name": "Außendurchmesser Schraubdom (Covestro)",
       "bereich": [
-        2.0,
-        2.4
+        1.8,
+        2.5
       ],
       "einheit": "x Schraubendurchmesser"
+    },
+    {
+      "name": "Tragende Einschraublänge mindestens (Covestro)",
+      "wert": 2.3,
+      "einheit": "x Schraubendurchmesser"
+    },
+    {
+      "name": "Domhöhe mindestens (Covestro)",
+      "wert": 3,
+      "einheit": "x Schraubendurchmesser"
+    },
+    {
+      "name": "Maximale Domwandstärke zu angrenzender Wand (Protolabs)",
+      "bereich": [
+        60,
+        70
+      ],
+      "einheit": "%"
     }
   ],
   "geltungsbereich": {
@@ -34,15 +52,27 @@
   "herkunft": "hersteller",
   "quellen": [
     {
-      "url": "https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf",
-      "stelle": "S. 14",
-      "zitat": "",
-      "abgerufen": "2026-10-21"
+      "url": "https://solutions.covestro.com/-/media/covestro/solution-center/whitepapers/self-tapping-screws-for-thermoplastics.pdf",
+      "stelle": "Seite 3, Bild 3 (Maße in der Zeichnung) und Abschnitt B 2 Boss geometries; Lochmaße dort für D = 2,9 bis 5,1 mm (Table 1)",
+      "zitat": "The hole diameters should display a tight tolerance in",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://protolabs.com/resources/blog/design-better-screw-bosses-on-molded-parts",
+      "stelle": "Boss-Wandstärke und Rippen",
+      "zitat": "we advise no more than 60 – 70 percent of the adjacent wall thickness for bosses.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.protolabs.com/resources/guides-and-trend-reports/injection-molding-guide-process-design-tips-materials/",
+      "stelle": "Design Tips (Bosses)",
+      "zitat": "Core out solid bosses, support them with ribs or gussets where needed",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Verhindert das Aufplatzen des Doms durch Tangentialspannungen beim Eindrehen der Schraube und verhindert Bruch durch Biegemomente.",
-  "ausnahmen": "",
+  "begruendung": "Dicke Dome verursachen Einfallstellen; auskernen und abstützen (Protolabs).",
+  "ausnahmen": "Maße aus der Zeichnung (Bild 3), sie stehen nicht als Text in der Quelle. Für Blechschrauben und andere weniger geeignete Schrauben verlangt Covestro eine angepasste Domgeometrie und eigene Versuche. Senkkopfschrauben sind wegen der Spreizwirkung ungeeignet.",
   "haerte": "hinweis",
-  "pruefstatus": "nicht_belegt",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

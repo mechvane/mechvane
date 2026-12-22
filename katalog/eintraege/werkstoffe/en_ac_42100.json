@@ -3,6 +3,11 @@
   "aussage": "Aushaertbare Aluminium-Silizium-Gusslegierung EN AC-42100 (AlSi7Mg0,3 T6 / 3.2371 wa) nach DIN EN 1706 für beanspruchte Leichtbaustrukturen.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.33,
+      "einheit": ""
+    },
+    {
       "name": "Dichte bei 20 °C",
       "wert": 2.66,
       "einheit": "kg/dm³"
@@ -14,11 +19,6 @@
         75
       ],
       "einheit": "kN/mm²"
-    },
-    {
-      "name": "Querkontraktionszahl",
-      "wert": 0.33,
-      "einheit": ""
     },
     {
       "name": "Dehngrenze Rp0,2 min. (Sandguss T6)",
@@ -59,11 +59,6 @@
       "einheit": "10^-6/K"
     },
     {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 120,
-      "einheit": "°C"
-    },
-    {
       "name": "Scherfestigkeit τ_B",
       "wert": 120,
       "einheit": "MPa"
@@ -88,7 +83,7 @@
       "Armatur"
     ],
     "groesse": [
-      "Wanddicke <= 50 mm"
+      "Wanddicke <= 15 mm"
     ],
     "festigkeitsklasse": [
       "T6"
@@ -116,7 +111,7 @@
     }
   ],
   "begruendung": "Universelle aushärtbare Gusslegierung mit exzellenter Gießbarkeit, hoher Dichtigkeit und sehr guter Witterungs- und Meerwasserbeständigkeit. Erreicht im T6-Zustand hohe dynamische Festigkeit.",
-  "ausnahmen": "Für rein dekoratives Eloxieren ungeeignet (Silizium führt zu dunkler/grauer Schicht). Wanddickenabhängigkeit der Festigkeit bei Abmessungen über 25 mm beachten.",
+  "ausnahmen": "Für rein dekoratives Eloxieren ungeeignet (Silizium führt zu dunkler/grauer Schicht). Festigkeit sinkt mit der Wanddicke: im Sandguss T6 bei 15 bis 25 mm typisch nur Rp0,2 180 N/mm², Rm 230 N/mm², A 1,5 % (GermannGuss; keine Mindestwerte). Querkontraktion 0,33: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [],
@@ -125,14 +120,6 @@
       "bis_mm": 15,
       "form": "sandguss",
       "R_p02_min": 190,
-      "R_m_min": 230,
-      "norm": "DIN EN 1706",
-      "quelle": "GermannGuss AG (Beleg 1)"
-    },
-    {
-      "bis_mm": 25,
-      "form": "sandguss",
-      "R_p02_min": 180,
       "R_m_min": 230,
       "norm": "DIN EN 1706",
       "quelle": "GermannGuss AG (Beleg 1)"

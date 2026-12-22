@@ -1,0 +1,251 @@
+{
+ "comment": "Nothing to report: 45 degree chamfers at the bottom, inner corners SolidCraft cannot measure but which look up, a thread crossed by a channel (#397)",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 20,
+    "name": "Tray",
+    "body_name": "Tray"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 20,
+    "height": 15,
+    "corner": [
+     10,
+     10,
+     5
+    ],
+    "operation": "cut",
+    "name": "Inside"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      10,
+      10,
+      12
+     ],
+     [
+      50,
+      10,
+      12
+     ],
+     [
+      10,
+      30,
+      12
+     ],
+     [
+      50,
+      30,
+      12
+     ]
+    ],
+    "radius": 3,
+    "name": "InnerCorners"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      30,
+      10,
+      5
+     ]
+    ],
+    "radius": 2,
+    "name": "FloorRound"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      0,
+      0,
+      10
+     ],
+     [
+      60,
+      0,
+      10
+     ],
+     [
+      0,
+      40,
+      10
+     ],
+     [
+      60,
+      40,
+      10
+     ]
+    ],
+    "radius": 5,
+    "name": "OuterCorners"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      30,
+      0,
+      0
+     ]
+    ],
+    "distance": 2,
+    "name": "BottomChamfer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 20,
+    "height": 40,
+    "base": [
+     100,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Shaft",
+    "body_name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      110,
+      0,
+      0
+     ]
+    ],
+    "distance": 2,
+    "name": "ShaftChamfer"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 30,
+    "height": 20,
+    "corner": [
+     150,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Crossed",
+    "body_name": "Crossed"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 6,
+    "height": 30,
+    "base": [
+     150,
+     15,
+     10
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "name": "Channel"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     165,
+     15,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 5,
+    "thread": "M6",
+    "name": "Tap"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 40,
+    "height": 22,
+    "corner": [
+     200,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Wide",
+    "body_name": "Wide"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 12,
+    "height": 30,
+    "base": [
+     200,
+     20,
+     11
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "cut",
+    "name": "WideChannel"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     215,
+     20,
+     22
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 5,
+    "thread": "M6",
+    "name": "WideTap"
+   }
+  }
+ ]
+}

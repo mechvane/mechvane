@@ -235,10 +235,46 @@
       "stelle": "Produktdatenblatt Achshalter DIN 15058 60×16×250 (Abmessungen a, b, c1, c2, d1, h, Gewinde M24)",
       "zitat": "1 die Breite der Nut in der Achse richtet sich nach den Betriebsverhältnissen und dem für den Achshalter verwendeten Halbzeug",
       "abgerufen": "2026-12-10"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/achshalter-din-15058-20x5x60-stahl-galv-verzinkt-weiss",
+      "stelle": "Produktdatenblatt Achshalter DIN 15058 20x5x60 (Abmessungen a, b, c1, c2, d1, h, Befestigungsschrauben)",
+      "zitat": "d1² 9 h 10 Befestigungsschrauben Gewinde nach DIN 13 Blatt 1 Regelgewinde M8",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/achshalter-din-15058-25x6x80-stahl-galv-verzinkt-weiss",
+      "stelle": "Produktdatenblatt Achshalter DIN 15058 25x6x80 (Abmessungen a, b, c1, c2, d1, h, Befestigungsschrauben)",
+      "zitat": "d1² 11 h 12 Befestigungsschrauben Gewinde nach DIN 13 Blatt 1 Regelgewinde M10",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/achshalter-din-15058-30x8x100-stahl-galv-verzinkt-weiss",
+      "stelle": "Produktdatenblatt Achshalter DIN 15058 30x8x100 (Abmessungen a, b, c1, c2, d1, h, Befestigungsschrauben)",
+      "zitat": "d1² 13 h 16 Befestigungsschrauben Gewinde nach DIN 13 Blatt 1 Regelgewinde M12",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/achshalter-din-15058-40x10x140-stahl-galv-verzinkt-weiss",
+      "stelle": "Produktdatenblatt Achshalter DIN 15058 40x10x140 (Abmessungen a, b, c1, c2, d1, h, Befestigungsschrauben)",
+      "zitat": "d1² 17 h 20 Befestigungsschrauben Gewinde nach DIN 13 Blatt 1 Regelgewinde M16",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.mbo-osswald.de/shop/achshalter-din-15058-50x12x190-stahl-galv-verzinkt-weiss",
+      "stelle": "Produktdatenblatt Achshalter DIN 15058 50x12x190 (Abmessungen a, b, c1, c2, d1, h, Befestigungsschrauben)",
+      "zitat": "d1² 21 h 25 Befestigungsschrauben Gewinde nach DIN 13 Blatt 1 Regelgewinde M20",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Achshalter",
+      "stelle": "Wikipedia – Achshalter (Einsatzbereich über 18 mm, tangentiale Nut als Verdrehsicherung)",
+      "zitat": "Wenn der Bolzen auch gegen Verdrehen gesichert werden soll, so wird in ihn eine tangentiale Nut gefräst",
+      "abgerufen": "2026-12-21"
     }
   ],
   "begruendung": "Bei großen Achsen und Bolzen (insbesondere in Hebezeugen, Laufrädern und Schwenkverbindungen über ca. 18 mm Durchmesser) bieten Sicherungsringe häufig nicht genug axiale Anlagefläche oder Montierbarkeit; der zweifach verschraubte Achshalter nach DIN 15058 stützt die Achse über den Eingriff in eine eingestochene Ringnut formschlüssig am Gestell ab und lässt sich durch Lösen der beiden Schrauben zerstörungsfrei demontieren. Die sechs Baugrößen staffeln Querschnitt, Schraubenabstand c2 und Lochdurchmesser d1 abgestimmt auf gängige metrische Befestigungsschrauben von M8 bis M24.",
-  "ausnahmen": "Die Abgrenzung zwischen zwei Stufen lautet bei mbo Oßwald „über X bis Y“ (z. B. über 25 bis 40 mm für 25×6×80), während Wegertseder die Bereiche als „16 - 25“, „25 - 40“ usw. ohne die sechste Größe 60×16×250 (160–250 mm) führt. Unterhalb von ca. 18 mm Bolzendurchmesser werden statt Achshaltern üblicherweise Sicherungsringe nach DIN 471 eingesetzt. Die Breite der Nut in der Achse ist je nach verwendetem Halbzeug und Betriebsverhältnissen abzustimmen; falls zusätzlich Verdrehsicherung gefordert ist, wird eine tangentiale statt einer radial umlaufenden Nut gefräst.",
+  "ausnahmen": "Die Abgrenzung zwischen zwei Stufen lautet bei mbo Oßwald „über X bis Y“ (z. B. über 25 bis 40 mm für 25×6×80), während Wegertseder die Bereiche als „16 - 25“, „25 - 40“ usw. ohne die sechste Größe 60×16×250 (160–250 mm) führt. Achshalter werden in der Regel an Bolzenverbindungen mit einem Durchmesser von mehr als 18 mm eingesetzt (Wikipedia). Die Breite der Nut in der Achse ist je nach verwendetem Halbzeug und Betriebsverhältnissen abzustimmen; falls zusätzlich Verdrehsicherung gefordert ist, wird eine tangentiale statt einer radial umlaufenden Nut gefräst.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

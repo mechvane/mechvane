@@ -1,6 +1,6 @@
 {
   "id": "iso4017_din974_2_sechskantschrauben_senkungen",
-  "aussage": "Abmessungen für Sechskantschrauben ISO 4017 / ISO 4014 und Werkzeugfreiraum-Senkdurchmesser d1 nach DIN 974-2 (Reihe 1 für Steckschlüssel, Reihe 2 für Ringschlüssel) für M3 bis M12.",
+  "aussage": "Abmessungen für Sechskantschrauben ISO 4017 / ISO 4014: Schlüsselweite s und Kopfhöhe k für M3 bis M12. Die Senk-Durchmesser nach DIN 974-2 (Reihe 1 für Steckschlüssel, Reihe 2 für Ringschlüssel) sind in der angegebenen Quelle nicht belegt und daher nicht enthalten.",
   "werte": [
     {
       "name": "M3 ISO Schlüsselweite s",
@@ -10,16 +10,6 @@
     {
       "name": "M3 Kopfhöhe k",
       "wert": 2.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M3 Senk-Ø Reihe 1 (Steckschlüssel)",
-      "wert": 11.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M3 Senk-Ø Reihe 2 (Ringschlüssel)",
-      "wert": 11.0,
       "einheit": "mm"
     },
     {
@@ -33,16 +23,6 @@
       "einheit": "mm"
     },
     {
-      "name": "M4 Senk-Ø Reihe 1 (Steckschlüssel)",
-      "wert": 13.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M4 Senk-Ø Reihe 2 (Ringschlüssel)",
-      "wert": 15.0,
-      "einheit": "mm"
-    },
-    {
       "name": "M5 ISO Schlüsselweite s",
       "wert": 8.0,
       "einheit": "mm"
@@ -50,16 +30,6 @@
     {
       "name": "M5 Kopfhöhe k",
       "wert": 3.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "M5 Senk-Ø Reihe 1 (Steckschlüssel)",
-      "wert": 15.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M5 Senk-Ø Reihe 2 (Ringschlüssel)",
-      "wert": 18.0,
       "einheit": "mm"
     },
     {
@@ -73,16 +43,6 @@
       "einheit": "mm"
     },
     {
-      "name": "M6 Senk-Ø Reihe 1 (Steckschlüssel)",
-      "wert": 18.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M6 Senk-Ø Reihe 2 (Ringschlüssel)",
-      "wert": 20.0,
-      "einheit": "mm"
-    },
-    {
       "name": "M8 ISO Schlüsselweite s",
       "wert": 13.0,
       "einheit": "mm"
@@ -90,16 +50,6 @@
     {
       "name": "M8 Kopfhöhe k",
       "wert": 5.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "M8 Senk-Ø Reihe 1 (Steckschlüssel)",
-      "wert": 24.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M8 Senk-Ø Reihe 2 (Ringschlüssel)",
-      "wert": 26.0,
       "einheit": "mm"
     },
     {
@@ -113,16 +63,6 @@
       "einheit": "mm"
     },
     {
-      "name": "M10 Senk-Ø Reihe 1 (Steckschlüssel)",
-      "wert": 28.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M10 Senk-Ø Reihe 2 (Ringschlüssel)",
-      "wert": 33.0,
-      "einheit": "mm"
-    },
-    {
       "name": "M12 ISO Schlüsselweite s",
       "wert": 18.0,
       "einheit": "mm"
@@ -130,16 +70,6 @@
     {
       "name": "M12 Kopfhöhe k",
       "wert": 7.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "M12 Senk-Ø Reihe 1 (Steckschlüssel)",
-      "wert": 33.0,
-      "einheit": "mm"
-    },
-    {
-      "name": "M12 Senk-Ø Reihe 2 (Ringschlüssel)",
-      "wert": 36.0,
       "einheit": "mm"
     }
   ],
@@ -149,16 +79,9 @@
       "Stahl",
       "Aluminium"
     ],
-    "verfahren": [
-      "Senken",
-      "Flachsenken",
-      "CNC-Fräsen"
-    ],
+    "verfahren": [],
     "feature": [
-      "Sechskantschraube",
-      "Flachsenkung",
-      "Werkzeugfreiraum",
-      "Steckschlüssel"
+      "Sechskantschraube"
     ],
     "groesse": [
       "M3",
@@ -179,13 +102,13 @@
   "quellen": [
     {
       "url": "https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Reyher_2019-DE_Technische_Informationen_ks.pdf",
-      "stelle": "Reyher TI Technische Informationen",
-      "zitat": "DIN 974 Teil 2: Senkungen für Sechskantschrauben",
+      "stelle": "Reyher TI Technische Informationen, ISO 4017 (TI-15)",
+      "zitat": "sISO/DIN 5,5 7 8 10 11 13 16/17 18/19",
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Versenken von Sechskantschrauben erfordert Werkzeugfreiraum für Steckschlüsseleinsätze (Nüsse) oder Ringschlüssel zum Anziehen.",
-  "ausnahmen": "Senktiefe hängt vom konkreten Anwendungsfall (k + Scheibendicke) ab.",
+  "begruendung": "Schlüsselweite s und Kopfhöhe k der Sechskantschrauben nach ISO 4017 laut Reyher-Maßtabelle.",
+  "ausnahmen": "Senk-Durchmesser nach DIN 974-2 in der angegebenen Quelle nicht gefunden (Reyher nennt DIN 974 nur in der Normenkonkordanz) und bei zwei Suchen nicht in einer freien Quelle gefunden; die Werte wurden gestrichen.",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": []

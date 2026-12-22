@@ -1,0 +1,182 @@
+{
+  "id": "lineare_waelzfuehrung_belastungsverhaeltnis_tragzahl",
+  "aussage": "Bei linearen Wälzführungen (Profilschienen-/Kugelschienenführungen) werden zwei Belastungsverhältnisse aus Tragzahl und Belastung zur Vorauswahl und Auslegung herangezogen (Bosch Rexroth, Schneeberger, lineartechniklernen.de): (1) Nach DIN ISO 14728-1 ist die Gültigkeit der nominellen Lebensdauerformel auf dynamisch äquivalente Belastungen Fm < 0,5 · C (entsprechend C / Fm > 2) eingeschränkt (Bosch Rexroth); auch Schneeberger legt Nachschmierintervall-Richtwerte auf C / P >= 2 aus. (2) Als branchenübliche Richtwerte für das dynamische Belastungsverhältnis C / Fmax empfiehlt Bosch Rexroth für Kugelschienenführungen je nach Maschinentyp C / Fmax = 5 (Gravieren, Holzbearbeitungs-Sägen/-Fräsen, Handling/Montage/Roboter), 6 (Ölhydraulik/Pneumatik Heben/Senken), 6 bis 7 (Werkzeugmaschine Drehen und Fräsen), 6 bis 9 (Werkzeugmaschine allgemein), 8 (Spritzgießen) und 9 bis 10 (Werkzeugmaschine Schleifen) — entsprechend einer relativen Auslastung Fmax / C von etwa 10 % bis 20 %. (3) Für das statische Belastungsverhältnis C0 / F0max (bzw. C0 / Fmax, falls F0max < Fmax) nennt dieselbe Tabelle von Bosch Rexroth Richtwerte von > 2 (Spritzgießen), > 3 (Gravieren, Holzbearbeitung, Handling) und > 4 (Werkzeugmaschinen allgemein/Drehen/Fräsen/Schleifen, Heben/Senken). (4) Für den allgemeinen statischen Tragsicherheitsfaktor S0 = C0 / P0 (bzw. C0 / F0max) muss S0 stets > 1 sein (lineartechniklernen.de) und liegt je nach Einsatzbedingungen bei 3 bis 5 (alle Belastungsdaten bekannt, gleichmäßige/erschütterungsfreie Belastung), 5 bis 8 (normale Auslegung von Maschinen und Anlagen mit mittleren wechselnden Belastungen/Vibrationen oder unvollständigen Parametern), 8 bis 12 (hohe dynamische Beanspruchung, Stöße, Vibrationen oder Verschmutzung) sowie >= 12 (Schneeberger) bzw. >= 20 (Bosch Rexroth) bei überkopf hängenden Anordnungen oder Anwendungen mit hohem Gefährdungspotential.",
+  "werte": [
+    {
+      "name": "Gültigkeitsgrenze dynamisches Belastungsverhältnis Fm / C nach DIN ISO 14728-1 (Fm < 0,5 · C, Bosch Rexroth)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Belastungsverhältnis C / P als Basis für Nachschmierintervall-Formel (Schneeberger)",
+      "wert": 2,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert dynamisches Belastungsverhältnis C / Fmax: Werkzeugmaschine Allgemein (Bosch Rexroth)",
+      "bereich": [6, 9],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert dynamisches Belastungsverhältnis C / Fmax: Werkzeugmaschine Drehen und Fräsen (Bosch Rexroth)",
+      "bereich": [6, 7],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert dynamisches Belastungsverhältnis C / Fmax: Werkzeugmaschine Schleifen (Bosch Rexroth)",
+      "bereich": [9, 10],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert dynamisches Belastungsverhältnis C / Fmax: Gravieren, Holzbearbeitung, Handling/Roboter (Bosch Rexroth)",
+      "wert": 5,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert dynamisches Belastungsverhältnis C / Fmax: Gummi- und Kunststoffmaschinen Spritzgießen (Bosch Rexroth)",
+      "wert": 8,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert dynamisches Belastungsverhältnis C / Fmax: Ölhydraulik und Pneumatik Heben/Senken (Bosch Rexroth)",
+      "wert": 6,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert statisches Belastungsverhältnis C0 / F0max (> 4): Werkzeugmaschinen und Heben/Senken (Bosch Rexroth)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert statisches Belastungsverhältnis C0 / F0max (> 3): Gravieren, Holzbearbeitung und Handling (Bosch Rexroth)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Richtwert statisches Belastungsverhältnis C0 / F0max (> 2): Spritzgießen (Bosch Rexroth)",
+      "wert": 2,
+      "einheit": ""
+    },
+    {
+      "name": "Absolute Untergrenze statischer Sicherheitsfaktor fs = C0 / F0max (lineartechniklernen.de)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener statischer Tragsicherheitsfaktor S0: bekannte Belastungsdaten, gleichmäßiger/erschütterungsfreier Lauf (Bosch Rexroth / Schneeberger)",
+      "bereich": [3, 5],
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener statischer Tragsicherheitsfaktor S0: normale Maschinenauslegung, nicht alle Parameter vollständig bekannt (Bosch Rexroth / Schneeberger)",
+      "bereich": [5, 8],
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener statischer Tragsicherheitsfaktor S0: hohe Stoß-/dynamische Belastung, Vibrationen, Verschmutzung (Bosch Rexroth / Schneeberger)",
+      "bereich": [8, 12],
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlener statischer Tragsicherheitsfaktor S0: Überkopf-Anordnung oder hohes Gefährdungspotential (Schneeberger >= 12 vs. Bosch Rexroth >= 20)",
+      "bereich": [12, 20],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "100Cr6"
+    ],
+    "verfahren": [
+      "Lineartechnik",
+      "Maschinenbau",
+      "Werkzeugmaschinenbau"
+    ],
+    "feature": [
+      "Linearführung",
+      "Profilschienenführung",
+      "Kugelschienenführung",
+      "Wälzführung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/BoschRexroth/KSF_G2p_DE_2202_R999000464_2014_12_14_01_2015_media.pdf",
+      "stelle": "Bosch Rexroth – Kugelschienenführungen Katalog R999000464 (2014-12), S. 23 (Lebensdauerberechnung nach DIN ISO 14728-1)",
+      "zitat": "Die DIN ISO 14 728-1 schränkt die Gültigkeit der Formel (1) auf dynamisch äquivalente Belastungen Fm < 0,5 C ein.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/BoschRexroth/KSF_G2p_DE_2202_R999000464_2014_12_14_01_2015_media.pdf",
+      "stelle": "Bosch Rexroth – Kugelschienenführungen Katalog R999000464 (2014-12), S. 25, Abschnitt „Richtwerte für Belastungsverhältnisse“",
+      "zitat": "Mit Hilfe der Verhältnisse Tragzahl zu Belastung der Kugelwagen kann eine Vorauswahl der Führung getroffen werden. Das dynamische Belastungsverhältnis C/Fmax und das statische Belastungsverhältnis C0/F0 max sollten entsprechend der Anwendung gewählt werden.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/BoschRexroth/KSF_G2p_DE_2202_R999000464_2014_12_14_01_2015_media.pdf",
+      "stelle": "Bosch Rexroth – Kugelschienenführungen Katalog R999000464 (2014-12), S. 25, Abschnitt „Richtwerte für Belastungsverhältnisse“ (Anmerkung)",
+      "zitat": "Die Tabellenwerte sind lediglich Anhaltswerte, die die typischen Kundenanforderungen der jeweiligen Branche und Anwendung voraussetzen (z.B. Lebensdauer, Genauigkeit, Steifigkeit).",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/BoschRexroth/KSF_G2p_DE_2202_R999000464_2014_12_14_01_2015_media.pdf",
+      "stelle": "Bosch Rexroth – Kugelschienenführungen Katalog R999000464 (2014-12), S. 25, Tabelle Richtwerte für Belastungsverhältnisse",
+      "zitat": "Werkzeugmaschine Allgemein 6 ... 9 >4 Drehen 6 ... 7 >4 Fräsen 6 ... 7 >4 Schleifen 9 ... 10 >4 Gravieren 5 >3 Gummi- und Kunststoffmaschinen Spritzgießen 8 >2",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/BoschRexroth/KSF_G2p_DE_2202_R999000464_2014_12_14_01_2015_media.pdf",
+      "stelle": "Bosch Rexroth – Kugelschienenführungen Katalog R999000464 (2014-12), S. 25, Tabelle Richtwerte für Belastungsverhältnisse (Handling / Ölhydraulik)",
+      "zitat": "Bereich Montagetechnik, Handhabungstechnik und Industrieroboter Handling 5 >3 Bereich Ölhydraulik und Pneumatik Heben/Senken 6 >4",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/BoschRexroth/KSF_G2p_DE_2202_R999000464_2014_12_14_01_2015_media.pdf",
+      "stelle": "Bosch Rexroth – Kugelschienenführungen Katalog R999000464 (2014-12), S. 25, Tabelle Statischer Tragsicherheitsfaktor S0",
+      "zitat": "Überkopf hängende Anordnungen oder Anwendungen mit hohem Gefährdungspotential ≥ 20 Hohe dynamische Beanspruchung im Stillstand, Verschmutzung. 8 - 12 Normale Auslegung von Maschinen und Anlagen, wenn nicht alle Belastungsparameter oder Anschlussgenauigkeiten vollständig bekannt sind. 5-8 Alle Belastungsdaten sind vollständig bekannt. Erschütterungsfreier Lauf ist gewährleistet. 3-5",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schneeberger.com/fileadmin/documents/downloadcenter/01_product_catalogues_company_brochures/01_Linear-_and_profiled_guideways/01_MONORAIL_and_AMS/MONORAIL_und_AMS_Applikationskatalog_DE.pdf",
+      "stelle": "SCHNEEBERGER – MONORAIL und AMS Applikationskatalog, Kap. 4.8.3 „Berechnung der statischen Tragsicherheit S0“, S. 114",
+      "zitat": "Wir empfehlen für die statische Tragsicherheit S0 je nach Anforderung und Einsatzbedingungen folgende Mindestwerte einzuhalten:",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schneeberger.com/fileadmin/documents/downloadcenter/01_product_catalogues_company_brochures/01_Linear-_and_profiled_guideways/01_MONORAIL_and_AMS/MONORAIL_und_AMS_Applikationskatalog_DE.pdf",
+      "stelle": "SCHNEEBERGER – MONORAIL und AMS Applikationskatalog, Kap. 4.8.3 Tabelle S0 (gleichmäßige Belastung), S. 114",
+      "zitat": "Alle Belastungsdaten vollständig bekannt, 3-5 gleichmäßige Belastung und leichte Vibrationen",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.schneeberger.com/fileadmin/documents/downloadcenter/01_product_catalogues_company_brochures/01_Linear-_and_profiled_guideways/01_MONORAIL_and_AMS/MONORAIL_und_AMS_Applikationskatalog_DE.pdf",
+      "stelle": "SCHNEEBERGER – MONORAIL und AMS Applikationskatalog, Abschnitt Nachschmiermengen und Intervalle, S. 150",
+      "zitat": "Als Richtwert kann bei einer Geschwindigkeit v = 1 m/s, normaler Temperatur T = 20°C -30°C und einem Verhältnis C/P ≥2 mit folgender Formel gerechnet werden:",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://lineartechniklernen.de/linearfuehrungen-kat/berechnungsgrundlagen-2/",
+      "stelle": "lineartechniklernen.de – Berechnungsgrundlagen Linearführungen, Abschnitt Statischer Sicherheitsfaktor fs",
+      "zitat": "Der statische Sicherheitsfaktor fs darf nicht kleiner als 1 sein, ist aber in der Praxis bei normalen Einsatzbedingungen meist größer als 2.",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Das Verhältnis von Tragzahl zu Belastung ermöglicht eine schnelle Vorauswahl von Baugröße und Bauform entsprechend den jeweiligen Branchenanforderungen an Lebensdauer, Genauigkeit und Steifigkeit (Bosch Rexroth). Die Begrenzung der statischen Belastung über S0 = C0 / F0max verhindert unzulässige bleibende plastische Verformungen an Wälzkörpern und Laufbahnen sowie Risse und Brüche der Laufbahnen bei kurzfristigen Stoß-, Vibrations- oder Momenten-Spitzenamplituden (Schneeberger, lineartechniklernen.de).",
+  "ausnahmen": "Hinweise und Abweichungen zwischen den Quellen: (1) Die Tabellenwerte für C/Fmax und C0/F0max sind lediglich Anhaltswerte für die Vorauswahl; die rechnerische Prüfung von Lebensdauer und statischer Tragsicherheit S0 muss stets erfolgen (Bosch Rexroth). (2) Im Gegensatz zu DIN ISO 14728-1 (Bezugsweg 100 km) beziehen manche Hersteller Katalog-Tragzahlen C auf 50 km Laufstrecke (Umrechnungsfaktor 1,26; lineartechniklernen.de, Schneeberger). (3) Bei Überkopf-Anordnungen oder hohem Gefährdungspotential empfiehlt Bosch Rexroth S0 >= 20, Schneeberger dagegen S0 >= 12; für allgemeine normale Einsatzbedingungen nennt lineartechniklernen.de (NTN-SNR) fs meist > 2, während Bosch Rexroth und Schneeberger für normale Maschinen und Anlagen S0 = 5 bis 8 empfehlen.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_dynamische_tragzahl_c"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_statische_tragzahl_c0"
+    }
+  ]
+}

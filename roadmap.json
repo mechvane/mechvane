@@ -141,6 +141,12 @@
         },
         {
           "status": "done",
+          "title": "Moves to SolidCraft 0.68",
+          "text": "Mechvane follows SolidCraft to 0.68; every check and the checks plugin run on it.",
+          "milestone": "v0.2"
+        },
+        {
+          "status": "done",
           "title": "Moves to SolidCraft 0.67",
           "text": "Mechvane follows SolidCraft to 0.67, which adds a code mode: your agent can run a whole build as one script that checks itself and rolls back on a wrong step, through the new run_script tool.",
           "milestone": "v0.2"
@@ -347,6 +353,12 @@
           "status": "planned",
           "title": "Rule-based configuration",
           "text": "Parameter rules and configuration tables for families of parts. One small table per property (length, material, fastening) instead of one large variant table."
+        },
+        {
+          "status": "done",
+          "title": "Bolted connection inside SolidCraft",
+          "text": "Pick a face, a sketch point or a flange rim, and a plugin drills the parts, seats screw, washers and nut from SolidCraft's parts library and joins them: one step for you and your agent, one undo.",
+          "milestone": "v0.2"
         },
         {
           "status": "planned",

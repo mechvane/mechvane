@@ -19,6 +19,40 @@ def compact(v):
     return v
 
 
+# An agent cannot read a longer reply: its client keeps the text out of the conversation (#392).
+REPLY_LIMIT = 40_000
+_QUERY = re.compile(r"^(engine|inspect|model)\.(?!section\.(save|show|rename|delete)$)|\.(list|inspect|rule_library|library)$")
+
+
+def short_command_list(reply: dict) -> dict:
+    """SolidCraft's command list, only ids and labels when the full entries are too long for an agent."""
+    if len(json.dumps(reply)) <= REPLY_LIMIT:
+        return reply
+    entries = [{k: e[k] for k in ("id", "label") if k in e} if isinstance(e, dict) else {"id": e} for e in reply["commands"]]
+    if len(json.dumps(entries)) > REPLY_LIMIT - 500:
+        entries = [e["id"] for e in entries]
+    return {"commands": entries, "note": f"{len(entries)} matches, too many for the parameter docs: filter by one command id "
+                                         "(such as sketch.line) to get them"}
+
+
+def short_queries(results: list, commands: list) -> list:
+    """Cut the longest query replies until all fit REPLY_LIMIT together. Only read-only commands: what a change returned stays."""
+    size = [len(json.dumps(r, default=str)) for r in results]
+    out = list(results)
+    for i in sorted(range(min(len(results), len(commands))), key=lambda i: -size[i]):
+        if sum(size) <= REPLY_LIMIT:
+            break
+        if not _QUERY.search(commands[i] or "") or size[i] < 4000:
+            continue
+        text = json.dumps(results[i], ensure_ascii=False, default=str)
+        hint = ("name single commands, such as {\"commands\": [\"solid.hole\"]}, not a whole group"
+                if commands[i] == "engine.script_types" else "ask for less (a filter, one body or one feature)")
+        out[i] = {"truncated": True, "chars": len(text), "start": text[:2000],
+                  "note": f"{commands[i]} returned {len(text)} characters, too long for a reply; {hint}"}
+        size[i] = len(json.dumps(out[i], default=str))
+    return out
+
+
 def _restore(session, cp, forget=True):
     try:
         session.cmd("edit.restore_checkpoint", {"checkpoint": cp, "forget": forget} if forget else {"checkpoint": cp})
@@ -96,24 +130,13 @@ def run_commands(doc, commands: list[dict], verbose: bool = False, script: str |
             still = sorted(failing_before & set(_failing(insp)))
             if still:
                 out.setdefault("warnings", []).append(f"Still failing from before: {', '.join(still)}.")
-            marker = insp.get("marker")
-            tl = insp.get("timeline", [])
-            if marker is not None and marker < len(tl):
-                rolled_back = [f["name"] for f in tl[marker:]]
-                first_rolled = rolled_back[0] if rolled_back else "?"
-                msg = (
-                    f"Part end is not at the end (position {marker} of {len(tl)}, "
-                    f"before {first_rolled!r}); {len(rolled_back)} feature(s) rolled back. "
-                    f"Call part_end({doc.name!r}) to roll to the end."
-                )
+            back = rolled_back(doc, insp)
+            if back:
+                msg = back.pop("message")
                 out.setdefault("warnings", []).append(msg)
                 if "delta" in out and isinstance(out["delta"], dict):
                     out["delta"].setdefault("warnings", []).append(msg)
-                out["part_end"] = {
-                    "position": marker,
-                    "total_features": len(tl),
-                    "rolled_back": rolled_back,
-                }
+                out["part_end"] = back
         except Exception:
             pass
     if cp is not None:
@@ -517,11 +540,40 @@ def adopt_joint(ws, doc, joint: str) -> dict:
     return {"anchors": links.record(ws, doc, joint)["sides"]}
 
 
+def rolled_back(doc, insp: dict | None = None) -> dict | None:
+    """What lies behind the end-of-part marker, with a message; None when the part is complete."""
+    insp = insp or doc.session.cmd("document.inspect", {"measure": False})
+    marker, tl = insp.get("marker"), insp.get("timeline", [])
+    if marker is None or marker >= len(tl):
+        return None
+    names = [f["name"] for f in tl[marker:]]
+    return {"position": marker, "total_features": len(tl), "rolled_back": names,
+            "message": (f"Part end is not at the end (position {marker} of {len(tl)}, before {names[0]!r}); {len(names)} feature(s) "
+                        f"rolled back. Call part_end({doc.name!r}) to roll to the end.")}
+
+
+# what SolidCraft reads in a joint side (JointOriginArg); it ignores other keys, so they are refused here (#396)
+JOINT_SIDE_FIELDS = ("occurrence", "path", "body", "face", "faces", "circle", "edge", "end", "corner", "curve", "point", "on", "sketch",
+                     "plane", "axis", "snap", "frame", "x", "z")
+
+
+def _checked_joint(doc, params: dict, rename_from: str | None = None) -> None:
+    """Refuse a joint side with an unknown field and a name another joint or constraint has."""
+    for side in ("a", "b", "at"):
+        if isinstance(params.get(side), dict):
+            g.known_fields(params[side], JOINT_SIDE_FIELDS, f"{side!r}")
+    name = params.get("name")
+    if name and name != rename_from and any(j.get("name") == name for j in doc.session.cmd("joint.list").get("joints", [])):
+        raise ValueError(f"a joint or constraint named {name!r} already exists in {doc.name!r}: choose another name, or change it with "
+                         "edit_joint or edit_constraint")
+
+
 def add_joint(ws, doc, params: dict, as_built: bool = False) -> dict:
     """Create a joint via SolidCraft joint.create (or joint.as_built when as_built=True, `name` required)
     and record both side anchors with links.record so update_links / check_joints can verify it later."""
     if not params.get("name"):
         raise ValueError("give the joint a name")
+    _checked_joint(doc, params)
     resolved = links.resolve_occurrences(doc.session, params)
     if as_built:
         ab_params = dict(resolved)
@@ -531,11 +583,11 @@ def add_joint(ws, doc, params: dict, as_built: bool = False) -> dict:
                 if "at" not in ab_params and any(k != "occurrence" for k in ab_params[side]):
                     ab_params["at"] = ab_params[side]
                 ab_params[side] = ab_params[side]["occurrence"]
-        r = doc.session.cmd("joint.as_built", ab_params)
+        r = doc.session.checked("joint.as_built", ab_params)
         return {"joint": r, **adopt_joint(ws, doc, ab_params["name"])}
 
     occs_before = links._occurrences(doc.session)
-    r = doc.session.cmd("joint.create", resolved)
+    r = doc.session.checked("joint.create", resolved)
     anchors = links.record(ws, doc, resolved["name"], resolved)
     out = {"joint": r, "anchors": anchors["sides"]}
 
@@ -561,6 +613,7 @@ def add_joint(ws, doc, params: dict, as_built: bool = False) -> dict:
 
 def edit_joint(ws, doc, joint: str, params: dict) -> dict:
     """Change a joint via SolidCraft joint.edit and record its updated side anchors."""
+    _checked_joint(doc, params, rename_from=joint)
     resolved = links.resolve_occurrences(doc.session, params)
     new_name = resolved.get("name", joint)
     meta = doc.metadata()
@@ -570,7 +623,7 @@ def edit_joint(ws, doc, joint: str, params: dict) -> dict:
     edit_cmd = dict(resolved, joint=joint)
     if ("a" in resolved or "b" in resolved) and "angle" not in resolved and old_create and "angle" in old_create:
         edit_cmd["angle"] = old_create["angle"]
-    r = doc.session.cmd("joint.edit", edit_cmd)
+    r = doc.session.checked("joint.edit", edit_cmd)
     if new_name != joint and joint in joints_meta:
         joints_meta.pop(joint)
         joints_meta[new_name] = old_data
@@ -593,8 +646,9 @@ CONSTRAINT_TYPES = ("mate", "flush", "distance", "concentric", "insert", "parall
 
 def add_constraint(ws, doc, params: dict) -> dict:
     """Create a constraint via SolidCraft assembly.constraint.create and record both side anchors."""
+    _checked_joint(doc, params)
     resolved = links.resolve_occurrences(doc.session, params)
-    r = doc.session.cmd("assembly.constraint.create", resolved)
+    r = doc.session.checked("assembly.constraint.create", resolved)
     name = r.get("name") or resolved.get("name")
     anchors = links.record(ws, doc, name, dict(resolved, name=name, constraint=True))
     return {"constraint": r, "name": name, "anchors": anchors["sides"]}
@@ -603,11 +657,12 @@ def add_constraint(ws, doc, params: dict) -> dict:
 def edit_constraint(ws, doc, constraint: str, params: dict) -> dict:
     """Change a constraint's rule, gap, angle, facing, name or suppression (assembly.constraint.edit) and record
     its anchors again. Its references stay; to pick new ones, delete it and add a new one."""
+    _checked_joint(doc, params, rename_from=constraint)
     meta = doc.metadata()
     joints_meta = meta.get("joints", {})
     old_data = joints_meta.get(constraint) if isinstance(joints_meta.get(constraint), dict) else {}
     old_create = dict(old_data["create"]) if isinstance(old_data.get("create"), dict) else None
-    r = doc.session.cmd("assembly.constraint.edit", dict(params, constraint=constraint))
+    r = doc.session.checked("assembly.constraint.edit", dict(params, constraint=constraint))
     new_name = params.get("name", constraint)
     if new_name != constraint and constraint in joints_meta:
         joints_meta[new_name] = joints_meta.pop(constraint)

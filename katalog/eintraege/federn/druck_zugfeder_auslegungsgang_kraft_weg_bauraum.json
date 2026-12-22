@@ -116,6 +116,12 @@
       "stelle": "eAssistant HTML-Handbuch, Kap. 22 Druckfeder nach DIN EN 13906-1 (Kräfte/Wege, Querfederung, Windungen, Enden, Lagerungsbeiwerte)",
       "zitat": "Dabei werden während der manuellen Definition der Federgeometrie je nach vorgegebenen Eingabewert die von diesem Wert abhängigen Daten automatisch berechnet.",
       "abgerufen": "2026-12-11"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch23.html",
+      "stelle": "eAssistant HTML-Handbuch, Kap. 23 Zugfeder nach DIN EN 13906-2 (warmgeformte Federn: keine innere Vorspannkraft, Luftspalt, zulässige Schubspannung)",
+      "zitat": "Für warmgeformte Federn bis 25 mm Stabdurchmesser gelten folgende Richtwerte: Luftspalt zwischen den Windungen [...] 0,5 bis 5 mm [...] 400 [...] bis 600 [...]",
+      "abgerufen": "2026-12-21"
     }
   ],
   "begruendung": "Da die Federrate R = (G · d^4) / (8 · D^3 · n) vom Drahtdurchmesser in vierter Potenz und vom mittleren Windungsdurchmesser in dritter Potenz abhängt, während die Schubspannung τ = (8 · D · F) / (π · d^3) kubisch auf d reagiert und die Zugfestigkeit R_m selbst mit steigendem d abnimmt, sind Geometrie, Steifigkeit und Festigkeit nicht unabhängig auflösbar. Eine geschlossene Einmalrechnung scheitert zudem an diskreten Normdrahtstärken, Bauraumbeschränkungen, der Blocklängenbedingung (L_2 >= L_c + S_a) bzw. Knicksicherheit bei Druckfedern sowie an der gekoppelten inneren Vorspannung F_0 und Ösenfestigkeit bei Zugfedern, weshalb ein iterativer Abgleich erforderlich ist.",

@@ -1,0 +1,147 @@
+{
+  "id": "toleranzkette_schliessmass_standardabweichung_quadratisch",
+  "aussage": "In einer linearen Maß- bzw. Toleranzkette M0 = ∑ (αi · Mi) (mit Linear- bzw. Übertragungsfaktoren αi, z. B. +1 oder −1 bei parallelen Längenmaßen) wird die Standardabweichung s0 (bzw. σ0) des Schließmaßes aus den Standardabweichungen si der unabhängigen Einzelmaße durch quadratische Addition über das vereinfachte Abweichungsfortpflanzungsgesetz berechnet: s0 = √(∑ (αi · si)²), entsprechend der Addition der Varianzen s0² = ∑ (αi · si)² (HAW Hamburg). Für allgemeine, auch nichtlineare Funktionszusammenhänge f0(x1, ..., xn) gilt das allgemeine Abweichungsfortpflanzungsgesetz σ0(f0) = √(∑ ((∂f0 / ∂fi) · σi)²). Bei normalverteilten Einzeltoleranzen mit Prozessfähigkeit Cp >= 1,0 (bzw. Cpk >= 1,0, Quantil u = 3, Annahmewahrscheinlichkeit 99,73 % bzw. 99,73002 %, Ausschuss 0,27 %) gilt Ti = 6 · si und daraus für die statistische Schließmaßtoleranz T0 = 6 · s0 = √(∑ Ti²) (Root Sum Square / RSS bzw. RMS; HAW Hamburg, casim, MITcalc, Baouch). Sind nur Toleranzbreite Ti und Verteilungsform bekannt, folgen die Einzelstandardabweichungen nach HAW Hamburg zu s = Ti / 6 (Normalverteilung, Großserie), s = Ti / √24 (Dreieckverteilung, Kleinserie) bzw. s = Ti / √12 (Rechteckverteilung, Einzelfertigung). Beispiel einer H7/h6-Passung (HAW Hamburg): Welle h6 (sW = 0,0015 mm, TW = 0,009 mm) und Nabe H7 (sN = 0,0025 mm, TN = 0,015 mm) ergeben T0 = √(0,009² + 0,015²) = 0,0175 mm.",
+  "werte": [
+    {
+      "name": "Standardabweichung des Schließmaßes s0 (lineare Maßkette, quadratische Addition)",
+      "wert": "√(∑ (αi · si)²)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Varianz des Schließmaßes s0² (lineare Maßkette)",
+      "wert": "∑ (αi · si)²",
+      "einheit": "mm²"
+    },
+    {
+      "name": "Standardabweichung nach allgemeinem Abweichungsfortpflanzungsgesetz σ0(f0)",
+      "wert": "√(∑ ((∂f0 / ∂fi) · σi)²)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Statistische Schließmaßtoleranz T0 aus Einzelstandardabweichungen (Normalverteilung, u = 3)",
+      "wert": "6 · √(∑ (αi · si)²) = √(∑ Ti²)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Umrechnung Toleranz Ti in Standardabweichung si (Normalverteilung, Großserienfertigung)",
+      "wert": "Ti / 6",
+      "einheit": "mm"
+    },
+    {
+      "name": "Umrechnung Toleranz Ti in Standardabweichung si (Dreieckverteilung, Kleinserienfertigung)",
+      "wert": "Ti / √24",
+      "einheit": "mm"
+    },
+    {
+      "name": "Umrechnung Toleranz Ti in Standardabweichung si (Rechteckverteilung, Einzelfertigung)",
+      "wert": "Ti / √12",
+      "einheit": "mm"
+    },
+    {
+      "name": "Quantilfaktor u für 99,73 % Prozessausbeute (±3s-Niveau, Cp = 1,00)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Annahmewahrscheinlichkeit / Prozessausbeute bei ±3s (casim / MITcalc)",
+      "wert": 99.73,
+      "einheit": "%"
+    },
+    {
+      "name": "Ausschussanteil außerhalb ±3s (MITcalc)",
+      "wert": 0.27,
+      "einheit": "%"
+    },
+    {
+      "name": "Mindestanzahl Maßkettenglieder k für Normalverteilungs-Approximation (Zentraler Grenzwertsatz: schwach ab 3, nahezu sicher ab 4; casim k >= 4)",
+      "bereich": [3, 4],
+      "einheit": ""
+    },
+    {
+      "name": "Beispiel H7/h6-Passung (HAW Hamburg): Standardabweichung Welle h6 sW",
+      "wert": 0.0015,
+      "einheit": "mm"
+    },
+    {
+      "name": "Beispiel H7/h6-Passung (HAW Hamburg): Standardabweichung Nabe H7 sN",
+      "wert": 0.0025,
+      "einheit": "mm"
+    },
+    {
+      "name": "Beispiel H7/h6-Passung (HAW Hamburg): statistische Schließmaßtoleranz T0",
+      "wert": 0.0175,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Zerspanung",
+      "Serienfertigung",
+      "Montage"
+    ],
+    "feature": [
+      "Toleranzkette",
+      "Maßkette",
+      "Schließmaß",
+      "Passung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitte 3.1.3 (S. 14–15), 4.3 (S. 35–39) und 5.1 (Tabelle 13, S. 44–45)",
+      "zitat": "Zur Berechnung der Standardabweichung des Schließmaßes kann das Abweichungsfortpflanzungsgesetz in seiner vereinfachten Form genutzt werden: s0² = ∑ (αi si)² (61) Diese Form macht deutlich, dass die Varianz des Schließmaßes gleich der Summe der Varianzen der Einzelmaße ist.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 3.1.3 Allgemeines Abweichungsfortpflanzungsgesetz und Zentraler Grenzwertsatz, S. 14–15",
+      "zitat": "Die Summe von n stochastisch unabhängigen Zufallsvariablen mit jeweils beliebiger Wahrscheinlichkeitsverteilung ist näherungsweise normalverteilt. Ab n = 3 tritt der Effekt dieses Satzes schwach ein, ab n = 4 tritt er nahezu sicher ein.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 4.3 Tabelle 9 (S. 35)",
+      "zitat": "Für den Zusammenhang zwischen 𝑇 und 𝑠 gilt somit: [...] 𝑇𝑖 = 6 ⋅ 𝑠𝑖 [...] Welle, h6 [...] 𝑥̅𝑊 = 9,9955 [...] 𝑠𝑊 = 0,0015 [...] Nabe, H7 [...] 𝑥̅𝑁 = 10,0075 [...] 𝑠𝑁 = 0,0025",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 4.3 Gleichung (64), S. 39",
+      "zitat": "𝑇0 = √𝑇𝑊 2 + 𝑇𝑁 2 = √(0,009𝑚𝑚)2 + (0,015𝑚𝑚)2 = 0,0175𝑚𝑚",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 5.1 Tabelle 13 (Umrechnungsvorschriften Toleranz und Standardabweichung), S. 45",
+      "zitat": "Ist stattdessen die Toleranz und Verteilungsfunktion eines Einzelmaßes bekannt, können Umrechnungsvorschriften13 zwischen Toleranz und Standardabweichung verwendet werden (siehe Tabelle 13). [...] Rechteckverteilung [...] Einzelfertigung [...] 𝑇 = √12 ⋅ 𝑠 [...] Dreieckverteilung [...] Kleinserienfertigung [...] 𝑇 = √24 ⋅ 𝑠 [...] Normalverteilung [...] Großserienfertigung [...] 𝑇 = 6 ⋅ 𝑠",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.casim.de/lexikon/toleranzmanagement/",
+      "stelle": "casim.de – Toleranzmanagement, Abschnitte 1.2.3 bis 1.2.5 und 1.3",
+      "zitat": "Die Prämissen für die Anwendung der quadratischen Toleranzrechnung sind Einzeltoleranzen der Maßkette sind normalverteilt (mit Cp ≥ 1,0 und Cpk ≥ 1,0) innerhalb der jeweiligen Toleranzfelder (wenn Maßkettengliederanzahl k < 4) Anzahl der Maßkettenglieder k ≥ 4 Dichtefunktion des Schließmaßes liegt normalverteilt vor [...] Die Losgröße der Einzelmaße (Anzahl gefertigter Teile) n > 50 ist. Vielgliedrige Toleranzketten mit Einzelmaßen k > 5 vorliegen.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/tolanalysis1d/help/de/tolanalysis1d.htm",
+      "stelle": "MITcalc – Toleranzanalyse linearer Maßketten, Abschnitt „Theorie - Grundlagen / Die statistischen Methoden der Berechnung - Methoden RSS, 6 Sigma“",
+      "zitat": "Im allgemeinen Maschinenbau wird meistens ein Produktionsprozess auf dem 3s Niveau als befriedigend geeignet angesehen. Das bedeutet, dass das obere Grenzmaß UL und das untere Grenzmaß LL des resultierenden Abmaßes von dem Erwartungswert m um 3s entfernt ist. Die Fläche der Gaußschen Kurve zwischen den beiden Grenzmaßen entspricht dann 99,73% der Gesamtfläche und stellt den Anteil der Erzeugnisse dar, die den spezifizierten Anforderungen entsprechen. Die Fläche außerhalb dieser Grenzmaße entspricht 0.27% und stellt ungeeignete Erzeugnisse dar. [...] Üblich ist eine Verschiebung um 1.5s vom Idealwert. Das bedeutet bei traditionell gefassten Prozessen mit dem Qualitätslevel 3s eine Erhöhung des Anteiles von ungeeigneten Erzeugnissen auf ca. 67000 von einer Million erzeugter.",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Bei stochastisch unabhängigen, um ihren Mittelwert streuenden Einzelmaßen kompensieren sich positive und negative Abweichungen bei der Montage teilweise; mathematisch addieren sich nach dem Abweichungsfortpflanzungsgesetz deshalb nicht die Standardabweichungen, sondern die Varianzen s_i² (gewichtet mit dem Quadrat des jeweiligen Linear- bzw. Empfindlichkeitsfaktors αi² bzw. (∂f0/∂fi)²), sodass die Standardabweichung des Schließmaßes durch Wurzelziehen aus der Varianzsumme entsteht (HAW Hamburg, casim). Nach dem Zentralen Grenzwertsatz nähert sich die Summe unabhängiger Zufallsvariablen ab n = 3 bis n >= 4 Gliedern einer Normalverteilung an, wodurch die resultierende Streuung über das Quantil u (z. B. u = 3 für 99,73 % Prozessausbeute) direkt in eine statistische Schließmaßtoleranz umgerechnet werden kann (HAW Hamburg, casim, MITcalc).",
+  "ausnahmen": "Voraussetzungen und Grenzen aus den Quellen: (1) Stochastische Unabhängigkeit und Prozessstabilität: Unterliegen reale Fertigungsprozesse zeitlichen Schwankungen von Streuung oder Mittelwert (instabile Prozesse, z. B. Werkzeugverschleiß), entstehen Mischverteilungen und die einfache quadratische Addition liefert falsche Schließtoleranzen; dann sind Faltungsverfahren (casim) oder bei unstetigen/nichtlinearen Maßketten Monte-Carlo-Simulationen (HAW Hamburg) nötig. (2) Ausschussanteil und Mittelwertverschiebung: Die statistische Rechnung akzeptiert konstruktiv einen Überschreitungsanteil (< 100 % innerhalb der Toleranz, z. B. 0,27 % bei zentriertem ±3s-Prozess; HAW Hamburg, MITcalc, casim); laut MITcalc erhöht eine in der Praxis übliche Mittelwertverschiebung von 1,5 s beim 3s-Niveau den Ausschuss auf ca. 67 000 ppm (weshalb 6 Sigma diesen Drift mit einplant). (3) Gliederanzahl: Während der Zentrale Grenzwertsatz laut HAW Hamburg ab n = 4 nahezu sicher greift, fordert casim bei k < 4 normalverteilte Einzeltoleranzen mit Cp >= 1,0 und Cpk >= 1,0 und für die allgemeine statistische Toleranzberechnung sogar vielgliedrige Ketten k > 5 bei Losgrößen n > 50.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "toleranzketten_worst_case_statistisch"
+    }
+  ]
+}

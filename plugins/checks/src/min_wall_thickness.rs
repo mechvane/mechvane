@@ -74,6 +74,31 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                 "value": round4(min_dim), "threshold": round4(min_wall),
             }), &src));
         }
+        // walls without a hole (shell, rib), measured by SolidCraft between opposite planar faces
+        let report = run("inspect.machinability", json!({"body": body["name"], "min_wall_mm": min_wall}));
+        let unmeasured = match &report {
+            Ok(r) if r["thin_walls_checked"].as_bool().unwrap_or(true) => None,
+            Ok(_) => Some("the body has too many faces".to_string()),
+            Err(e) => Some(reason(e)),
+        };
+        if let Some(why) = unmeasured {
+            findings.push(finding(json!({
+                "rule": RULE, "status": "warn", "location": {"body": body["name"]},
+                "message": format!("Walls without a hole were not measured: {why}"),
+                "value": null, "threshold": round4(min_wall),
+            }), &src));
+        }
+        let report = report.unwrap_or(Value::Null);
+        for issue in report["issues"].as_array().into_iter().flatten() {
+            let Some(w) = issue["measured_mm"].as_f64() else { continue };
+            if issue["kind"] != "thin_wall" || w >= min_wall - 1e-4 || (w - min_dim).abs() < 1e-3 { continue }
+            findings.push(finding(json!({
+                "rule": RULE, "status": "fail",
+                "location": {"point": issue["location"], "body": body["name"]},
+                "message": format!("Wall between two flat faces is {w:.2} mm < {min_wall:.2} mm"),
+                "value": round4(w), "threshold": round4(min_wall),
+            }), &src));
+        }
     }
     rule_result(findings)
 }

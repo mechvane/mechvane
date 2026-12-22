@@ -1,6 +1,6 @@
 {
   "id": "zylinderstift_sackloch_entlueftung_abflachung_bohrung",
-  "aussage": "Beim Einpressen von Zylinderstiften (Passstiften, z. B. Toleranzfeld m6 nach DIN EN ISO 2338 oder DIN EN ISO 8734 in einer geriebenen H7-Aufnahmebohrung) in eine Sacklochbohrung (Grundbohrung) dichtet der Stift die Bohrung ab. Ohne Entlüftung wird die im Bohrungsgrund eingeschlossene Luft komprimiert, was das vollständige Einpressen auf Solltiefe behindert, zu einem Zurückfedern des Stifts führen und bei dünnwandigen oder spröden Bauteilen unzulässige Sprengdrücke erzeugen kann. Erforderlich ist deshalb mindestens eine der folgenden Entlüftungsmaßnahmen: (1) Einsatz von Zylinderstiften mit tangentialer Abflachung (seitlicher Planfläche entlang der Mantelfläche), durch die die verdrängte Luft beim Einpressen aus der Bohrung entweichen kann — genormt als Zylinderstifte mit Innengewinde nach DIN EN ISO 8735 (früher DIN 7979, z. B. Form D gehärtet auf HRC 60 ± 2, Schafttoleranz m6), die zusätzlich über ein stirnseitiges Auszugs-Innengewinde mit Schutzsenkung (Demontage per Abzieher oder Gleithammer, da ein Herausschlagen von der Gegenseite im Sackloch unmöglich ist) sowie einen Zentrieransatz verfügen; (2) Einbringen einer kleinen Entlüftungsbohrung (Durchgangs- oder Querbohrung vom Sacklochgrund ins Freie bzw. in einen Hohlraum), falls glatte Zylinderstifte ohne Abflachung (ISO 2338 / ISO 8734) im Sackloch eingepresst werden müssen; (3) bei Verbindungen ohne H7-Passbohrung alternativ Verwendung von Zylinderkerbstiften (EN ISO 8740 ff.), durch deren Längsrillen die eingeschlossene Luft in Grundlöchern ebenfalls entweichen kann.",
+  "aussage": "Beim Einpressen von Zylinderstiften (Passstiften, z. B. Toleranzfeld m6 nach DIN EN ISO 2338 oder DIN EN ISO 8734 in einer geriebenen H7-Aufnahmebohrung) in eine Sacklochbohrung (Grundbohrung) dichtet der Stift die Bohrung ab. Ohne Entlüftung wird die im Bohrungsgrund eingeschlossene Luft komprimiert, was das vollständige Einpressen auf Solltiefe behindert. Erforderlich ist deshalb mindestens eine der folgenden Entlüftungsmaßnahmen: (1) Einsatz von Zylinderstiften mit tangentialer Abflachung (seitlicher Planfläche entlang der Mantelfläche), durch die die verdrängte Luft beim Einpressen aus der Bohrung entweichen kann — genormt als Zylinderstifte mit Innengewinde nach DIN EN ISO 8735 (früher DIN 7979, z. B. Form D gehärtet auf HRC 60 ± 2, Schafttoleranz m6), die zusätzlich über ein stirnseitiges Auszugs-Innengewinde mit Schutzsenkung (Demontage per Abzieher oder Gleithammer, da ein Herausschlagen von der Gegenseite im Sackloch unmöglich ist) sowie einen Zentrieransatz verfügen; (2) Einbringen einer kleinen Entlüftungsbohrung (Durchgangs- oder Querbohrung vom Sacklochgrund ins Freie bzw. in einen Hohlraum), falls glatte Zylinderstifte ohne Abflachung (ISO 2338 / ISO 8734) im Sackloch eingepresst werden müssen; (3) bei Verbindungen ohne H7-Passbohrung alternativ Verwendung von Zylinderkerbstiften (EN ISO 8740 ff.), durch deren Längsrillen die eingeschlossene Luft in Grundlöchern ebenfalls entweichen kann.",
   "werte": [
     {
       "name": "Schaft-Toleranzfeld Zylinderstift mit Innengewinde und tangentialer Abflachung (DIN 7979 / ISO 8735)",
@@ -8,7 +8,7 @@
       "einheit": ""
     },
     {
-      "name": "Standard-Aufnahmebohrungstoleranzfeld für Übergangspassung mit DIN 7979 / ISO 8735 (m6)",
+      "name": "Aufnahmebohrungstoleranzfeld für Übergangspassung mit m6-Stift (ISO 8734 normtorial; DIN 7979 / ISO 8735 Elesa)",
       "wert": "H7",
       "einheit": ""
     },
@@ -75,8 +75,8 @@
       "abgerufen": "2026-12-14"
     }
   ],
-  "begruendung": "Durch das geringe Übermaß bzw. enge Spiel der Passung H7/m6 dichtet ein ungenuteter zylindrischer Stift die Bohrungswand beim Einpressen wie ein Kolben ab. Da eingeschlossene Luft und Montageöl/Schmierstoff im geschlossenen Sackloch nicht durch die Bohrungswand entweichen können, baut sich beim Fügen ein hoher Gegendruck auf, der die Einpresskraft stark erhöht, das Erreichen der Endlage verhindert oder zum Zurückwandern bzw. Reißen der Bohrungswand führt. Eine tangentiale Abflachung am Stift oder eine Entlüftungsbohrung im Werkstück schafft einen definierten Druckausgleichskanal.",
-  "ausnahmen": "Wird der Stift im Sackloch nur mit Spielpassung eingesetzt (z. B. ISO 2338 Form B mit Toleranzfeld h8 in einer H7-Bohrung als Steckstift), kann die Luft über das radiale Spiel entweichen, sodass eine separate Entlüftung meist entbehrlich ist. Bei geschlitzten Spannstiften (ISO 8752 / ISO 13337) dient bereits der Längsschlitz bzw. Innenhohlraum der Entlüftung. Wird bei einem Sackloch keine Entlüftungsbohrung gesetzt und dennoch ein glatter Zylinderstift ohne Innengewinde eingepresst, ist der Stift später kaum zerstörungsfrei demontierbar.",
+  "begruendung": "Da die eingeschlossene Luft im geschlossenen Sackloch nicht entweichen kann, baut sich beim Fügen ein Gegendruck auf. Eine tangentiale Abflachung am Stift oder eine Entlüftungsbohrung im Werkstück schafft einen definierten Druckausgleichskanal.",
+  "ausnahmen": "",
   "haerte": "fehler",
   "pruefstatus": "offen",
   "beziehungen": [

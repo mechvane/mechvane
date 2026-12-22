@@ -1,6 +1,6 @@
 {
   "id": "vorspannkraft_vorwahl_belastungsart_dichtung",
-  "aussage": "Die erforderliche Montagevorspannkraft wird von der im Betrieb mindestens benötigten Restklemmkraft FKR,min rückwärts bestimmt, sodass Plattenentlastung, Setzverluste FZ, thermische Vorspannkraftänderung ΔFM,th und die Anziehstreuung αA abgedeckt sind: FM,min = FKR,min + (1 − Φn) · FA + FZ + ΔFM,th und FM,max = αA · FM,min. Je nach Belastungsart und Dichtungsanforderung gelten folgende Vorwahlregeln: (1) Bei axialer Zugbelastung muss FKR,min das Klaffen verhindern; als überschlägige Richtwerte für das Klemmkraftverhältnis FK / FB nennt Schweizer-FN 0,5 bis 1,5 bei statischer und 1 bis 2 bei dynamischer Axialbelastung. (2) Bei Querkraftbelastung FQ (oder kombinierter Belastung mit FA,max < FQ,max / μT,min) muss die Klemmkraft über Reibschluss in der Trennfuge das Gleiten verhindern: FKR,min = (FQ · SH,min) / (μTr · z · i) mit Rutschsicherheit SH,min, Haftreibwert μTr, Schraubenanzahl z und Trennfugenzahl i. (3) Für die überschlägige Vorwahl nach der Stufentabelle der VDI 2230 (Normkraft-Zeilen mit Stufungsfaktor ca. 1,6) wird von der nächstgrößeren Lastzeile je nach Belastungsart um 0 Schritte (statisch zentrische Axialkraft), 1 Schritt (dynamisch zentrische oder statisch exzentrische Axialkraft), 2 Schritte (dynamisch exzentrische Axialkraft) bzw. 4 Schritte (statische oder dynamische Querkraft) auf FM,min und anschließend um 1 bis 2 Schritte für das Anziehverfahren auf FM,max weitergezählt. (4) Bei Dichtungsanforderungen muss im Betrieb mindestens die mediendruckabhängige Restklemmkraft bzw. Mindestschraubenkraft FSB (nach AD 2000-B7 mit Dichtungssicherheitsfaktor SD = 1,2) erhalten bleiben und beim Einbau die Formänderungskraft FDV aufgebracht werden, ohne die maximal zulässige Dichtungskraft FDϑ zu überschreiten (FDϑ ≥ FSB); wegen starken Dichtungskriechens empfiehlt ECSS-E-HB-32-23A möglichst Metall-auf-Metall-Dichtflächen oder bei Weich-/Metalldichtungen ein gleichmäßiges Anziehen über Kreuz bzw. simultan mit möglichst hoher Vorspanngenauigkeit.",
+  "aussage": "Die erforderliche Montagevorspannkraft wird von der im Betrieb mindestens benötigten Restklemmkraft FKR,min rückwärts bestimmt, sodass Plattenentlastung, Setzverluste FZ, thermische Vorspannkraftänderung ΔFM,th und die Anziehstreuung αA abgedeckt sind: FM,min = FKR,min + (1 − Φn) · FA + FZ + ΔFM,th und FM,max = αA · FM,min. Je nach Belastungsart und Dichtungsanforderung gelten folgende Vorwahlregeln: (1) Bei axialer Zugbelastung muss FKR,min das Klaffen verhindern; als überschlägige Richtwerte für das Klemmkraftverhältnis FK / FB nennt Schweizer-FN 0,5 bis 1,5 bei statischer und 1 bis 2 bei dynamischer Axialbelastung. (2) Bei Querkraftbelastung FQ muss die Klemmkraft über Reibschluss in der Trennfuge das Gleiten verhindern: FKR,min = (FQ · SH,min) / (μTr · z · i) mit Rutschsicherheit SH,min, Haftreibwert μTr, Schraubenanzahl z und Trennfugenzahl i. (3) Bei Dichtungsanforderungen muss im Betrieb mindestens die mediendruckabhängige Restklemmkraft bzw. Mindestschraubenkraft FSB (nach AD 2000-B7 mit Dichtungssicherheitsfaktor SD = 1,2) erhalten bleiben und beim Einbau die Formänderungskraft FDV aufgebracht werden, ohne die maximal zulässige Dichtungskraft FDϑ zu überschreiten (FDϑ ≥ FSB); wegen starken Dichtungskriechens empfiehlt ECSS-E-HB-32-23A möglichst Metall-auf-Metall-Dichtflächen oder bei Weich-/Metalldichtungen ein gleichmäßiges Anziehen über Kreuz bzw. simultan mit möglichst hoher Vorspanngenauigkeit.",
   "werte": [
     {
       "name": "Klemmkraftverhältnis FK / FB bei statischer Axialbelastung (Richtwert)",
@@ -11,26 +11,6 @@
       "name": "Klemmkraftverhältnis FK / FB bei dynamischer Axialbelastung (Richtwert)",
       "bereich": [1, 2],
       "einheit": ""
-    },
-    {
-      "name": "Stufenzuschlag auf FM,min in Normkraft-Vorwahltabelle bei statisch zentrischer Axialkraft",
-      "wert": 0,
-      "einheit": "Schritte"
-    },
-    {
-      "name": "Stufenzuschlag auf FM,min in Normkraft-Vorwahltabelle bei dynamisch zentrischer oder statisch exzentrischer Axialkraft",
-      "wert": 1,
-      "einheit": "Schritte"
-    },
-    {
-      "name": "Stufenzuschlag auf FM,min in Normkraft-Vorwahltabelle bei dynamisch exzentrischer Axialkraft",
-      "wert": 2,
-      "einheit": "Schritte"
-    },
-    {
-      "name": "Stufenzuschlag auf FM,min in Normkraft-Vorwahltabelle bei statischer oder dynamischer Querkraft",
-      "wert": 4,
-      "einheit": "Schritte"
     },
     {
       "name": "Sicherheitsfaktor Dichtung SD nach AD 2000-B7",
@@ -63,12 +43,6 @@
   "herkunft": "norm_sekundaer",
   "quellen": [
     {
-      "url": "https://www.wuerth-industrie.com/web/media/downloads/brochures/de_wis/dino-technik.pdf",
-      "stelle": "Kapitel 6.1 (Überschlägige Ermittlung der Dimension bzw. der Festigkeitsklassen von Schrauben nach VDI 2230), Seiten 1787–1788",
-      "zitat": "Ein Schritt für dynamische und zentrisch oder statisch und [...] exzentrisch angreifende Axialkraft",
-      "abgerufen": "2026-12-04"
-    },
-    {
       "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/04_Schraubenverbindungen_VDI_2230.pdf",
       "stelle": "Kapitel 2.3 (Querkraft) und Kapitel 4.1 (Mindestmontagevorspannkraft), Folien 27–28 und 61",
       "zitat": "Nach Ermittlung der Vorspannkraftänderungen kann die erforderliche Mindestmontagevorspannkraft unter Annahme der größten Entlastung der Verbindung berechnet werden:",
@@ -94,7 +68,7 @@
     }
   ],
   "begruendung": "Die Montagevorspannkraft muss über alle Anziehstreuungen (αA), Setzvorgänge (FZ), Temperaturänderungen und die betriebliche Plattenentlastung hinweg stets so hoch bleiben, dass die funktionsbedingte Restklemmkraft FKR,min erhalten bleibt. Querkraftverbindungen über Reibschluss benötigen wegen kleiner Haftreibwerte in der Trennfuge (μTr < 1) ein Mehrfaches der Querkraft als Klemmkraft; Dichtverbindungen verlangen zusätzlich eine dauerhafte Mindestflächenpressung gegen Innendruck sowie Reserve gegen das plastische Verformen und Kriechen der Dichtung, ohne diese zu zerquetschen.",
-  "ausnahmen": "Die Stufen-Vorwahltabelle nach VDI 2230 gilt nur zur groben Vorauslegung von Stahlschrauben der Festigkeitsklassen 8.8 bis 12.9 und ersetzt bei hochbeanspruchten Verbindungen nicht den rechnerischen Nachweis gegen Streckgrenze, Dauerbruch und Grenzflächenpressung. Bei formschlüssiger Querkraftübertragung (Passschrauben, Spannhülsen) entfällt der Reibschluss-Klemmkraftbedarf; für drucktragende Flansche mit Dichtung gelten zusätzlich Regelwerke wie AD 2000-B7 (u. a. erst ab Schaftdurchmesser ≥ 10 mm und mindestens 4 Schrauben, bei > 300 °C und > 40 bar Dehnschrauben).",
+  "ausnahmen": "Die Vorwahl ersetzt bei hochbeanspruchten Verbindungen nicht den rechnerischen Nachweis. Bei formschlüssiger Querkraftübertragung (Passschrauben, Spannhülsen) entfällt der Reibschluss-Klemmkraftbedarf; für drucktragende Flansche mit Dichtung gelten zusätzlich Regelwerke wie AD 2000-B7 (u. a. erst ab Schaftdurchmesser ≥ 10 mm und mindestens 4 Schrauben, bei > 300 °C und > 40 bar Dehnschrauben).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

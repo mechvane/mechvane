@@ -3,6 +3,11 @@
   "aussage": "Naturharte Aluminium-Magnesium-Knetlegierung EN AW-5083 (AlMg4,5Mn0,7 / 3.3547) im Zustand H111 nach DIN EN 755-2 / DIN EN 485-2.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.33,
+      "einheit": ""
+    },
+    {
       "name": "Dichte bei 20 °C",
       "wert": 2.66,
       "einheit": "kg/dm³"
@@ -16,11 +21,6 @@
       "name": "Schubmodul",
       "wert": 26800,
       "einheit": "MPa"
-    },
-    {
-      "name": "Querkontraktionszahl",
-      "wert": 0.33,
-      "einheit": ""
     },
     {
       "name": "Dehngrenze Rp0,2 min. (t <= 20 mm)",
@@ -59,7 +59,7 @@
       "einheit": "10^-6/K"
     },
     {
-      "name": "Max. Dauergebrauchstemperatur",
+      "name": "Max. Dauergebrauchstemperatur (Aalco)",
       "wert": 65,
       "einheit": "°C"
     },
@@ -85,7 +85,6 @@
     ],
     "feature": [
       "Schiffskonstruktion",
-      "Kryobehaelter",
       "Werkzeugplatte",
       "Schweissbaugruppe"
     ],
@@ -115,12 +114,18 @@
       "stelle": "Seite 1, Titelzeile",
       "zitat": "Mindesteinschraubtiefen nach VDI 2230-1:2015 für Innengewinde in Aluminium-Knetlegierungen (Scherfestigkeitsverhältnis τB / Rm = 0.6)",
       "abgerufen": "2026-10-29"
+    },
+    {
+      "url": "https://www.aalco.co.uk/datasheets/Aluminium-Alloy-5083-0-H111-Sheet-and-Plate_149.ashx",
+      "stelle": "Aalco, 5083 0/H111 Sheet and Plate, Beschreibung",
+      "zitat": "is not recommended for use in temperatures in excess of 65°C",
+      "abgerufen": "2026-12-22"
     }
   ],
-  "begruendung": "Naturharte Legierung mit herausragender Korrosions- und Meerwasserbeständigkeit sowie bester Schweißeignung und Tieftemperaturzähigkeit (Kryotechnik).",
-  "ausnahmen": "Nicht für Dauereinsatz über 65 °C geeignet, da bei Mg > 3 % interkristalline Korrosion durch Ausscheidung von beta-Phase (Al3Mg2) an den Korngrenzen auftritt.",
+  "begruendung": "Naturharte Legierung mit sehr guter Korrosionsbeständigkeit in Seewasser und Atmosphäre sowie guter Schweißbarkeit.",
+  "ausnahmen": "Nicht geeignet für das dekorative Anodisieren (thyssenkrupp). Nicht für Einsatz über 65 °C empfohlen (Aalco). Querkontraktion 0,33: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "offen",
   "beziehungen": [],
   "dickenbereiche": [
     {

@@ -3,6 +3,11 @@
   "aussage": "Hochfeste Aluminium-Zink-Knetlegierung EN AW-7075 (AlZn5,5MgCu / 3.4365) im warmausgehärteten Zustand T6 / T651 nach DIN EN 755-2 / DIN EN 485-2.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.33,
+      "einheit": ""
+    },
+    {
       "name": "Dichte bei 20 °C",
       "wert": 2.8,
       "einheit": "kg/dm³"
@@ -18,27 +23,22 @@
       "einheit": "MPa"
     },
     {
-      "name": "Querkontraktionszahl",
-      "wert": 0.33,
-      "einheit": ""
-    },
-    {
-      "name": "Dehngrenze Rp0,2 min. (t <= 80 mm)",
+      "name": "Dehngrenze Rp0,2 min. (gezogene Stangen D <= 80 mm)",
       "wert": 485,
       "einheit": "N/mm²"
     },
     {
-      "name": "Zugfestigkeit Rm min.",
+      "name": "Zugfestigkeit Rm min. (gezogene Stangen D <= 80 mm)",
       "wert": 540,
       "einheit": "N/mm²"
     },
     {
-      "name": "Bruchdehnung A min.",
+      "name": "Bruchdehnung A min. (gezogene Stangen D <= 80 mm)",
       "wert": 7,
       "einheit": "%"
     },
     {
-      "name": "Brinellhaerte",
+      "name": "Brinellhaerte (gezogene Stangen D <= 80 mm)",
       "wert": 150,
       "einheit": "HBW"
     },
@@ -54,11 +54,6 @@
       "name": "Waermeausdehnungskoeffizient (20-100 °C)",
       "wert": 23.4,
       "einheit": "10^-6/K"
-    },
-    {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 90,
-      "einheit": "°C"
     },
     {
       "name": "Scherfestigkeit τ_B",
@@ -85,7 +80,7 @@
       "Traegerplatte"
     ],
     "groesse": [
-      "t <= 80 mm"
+      "D <= 80 mm (gezogene Stangen)"
     ],
     "festigkeitsklasse": [
       "T6",
@@ -114,7 +109,7 @@
     }
   ],
   "begruendung": "Höchstfeste Legierung mit festigkeitssteigerndem Zink- und Kupfergehalt für Luft- und Raumfahrt sowie hochbeanspruchte Frästeile im Werkzeug- und Vorrichtungsbau.",
-  "ausnahmen": "Nicht schweißbar im Schmelzschweißverfahren (Heißrissgefahr). Anfällig für Spannungsrisskorrosion im Zustand T6 bei Einwirkung von Feuchtigkeit und Zugspannungen (für korrosive Umgebungen Überalterungszustand T73 wählen). Geringe Bruchdehnung (3–7 %).",
+  "ausnahmen": "Nicht schweißbar im Schmelzschweißverfahren (Heißrissgefahr). Anfällig für Spannungsrisskorrosion im Zustand T6 bei Einwirkung von Feuchtigkeit und Zugspannungen (für korrosive Umgebungen Überalterungszustand T73 wählen). Geringe Bruchdehnung (3–7 %). Bruchdehnung A min. 7 % gilt für T6; für T651 verlangt das Datenblatt A >= 5 %. Bleche und Platten T6/T651: Rp0,2/Rm 460/530 über 25 bis 50 mm, 440/525 bis 60 mm, 420/495 bis 80 mm, A nur 4 bis 5 % (siehe dickenbereiche). Querkontraktion 0,33: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [],

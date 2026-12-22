@@ -378,6 +378,19 @@ class Session:
         """Run one engine command."""
         return self.tool("execute", {"command": command, "params": params or {}, "verbose": False}, timeout=timeout)
 
+    def checked(self, command, params=None, timeout=None):
+        """As `cmd`, but a field the command does not know is refused; `execute` ignores it without a word (#396)."""
+        try:
+            return self.tool("call_command", {"id": command, "params": params or {}}, timeout=timeout)
+        except SolidCraftError as e:
+            if "unknown key" not in str(e):
+                raise
+            try:
+                hit = next(m for m in self.tool("find_commands", {"query": command})["matches"] if m["id"] == command)
+            except Exception:
+                raise e from None
+            raise SolidCraftError(f"{str(e).split(' (find_commands')[0]}; valid: {hit['input']}") from e
+
     def batch(self, commands, rollback=True, timeout=None):
         """Run steps all-or-nothing. Raises with the failing step's error."""
         r = self.tool("batch", {"commands": commands, "rollback": rollback, "verbose": False}, timeout=timeout)

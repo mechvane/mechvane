@@ -1,0 +1,141 @@
+{
+  "id": "dichtflaeche_gummidichtung_ebenheitsabweichung_richtwert",
+  "aussage": "Für die zulässige Ebenheitsabweichung einer Dichtfläche mit Elastomer- bzw. Gummidichtung existieren in frei zugänglichen Hersteller- und Konstruktionsunterlagen je nach Dichtungsbauart und Bauteilgröße Richtwerte im Bereich von 0,02 bis 0,1 mm (entspricht 20 bis 100 µm): Für statische O-Ring-Dichtflächen nennt SemiCNC als typischen Richtwert 0,02 bis 0,05 mm (20 bis 50 µm) und für Anschlussplatten bzw. Gegenflansche 0,05 bis 0,1 mm (50 bis 100 µm). Bei elastomerbeschichteten Metalllagen-Zylinderkopfdichtungen (MLS) fordern Elring (längs 0,05 mm, quer 0,03 mm) und Motorservice (Pkw < 0,03 mm auf 100 mm längs/quer und < 0,05 mm auf 400 mm längs; Nutzfahrzeuge < 0,10 mm auf 1.000 mm längs) Werte von 30 bis 50 µm (bzw. 100 µm auf 1.000 mm) sowie eine maximale Welligkeit von 10 µm bei einem Wellenabstand >= 8 mm. Bei maschinenbearbeiteten Flanschen für anaerobe FIPG-Flüssigdichtungen nennt der LOCTITE Design Guide eine Ebenheit von 0,1 mm bei 400 mm (100 µm), während bei flexibel zu einem gummiartigen Feststoff aushärtenden RTV-Elastomerdichtungen Spalte über 0,3 mm (300 µm) durch die Ebenheit auszuschließen sind; bei Spiraldichtungen begrenzt KLINGER Kempchen die Oberflächenebenheits-Variation an der Sitzfläche auf weniger als 0,2 mm (200 µm).",
+  "werte": [
+    {
+      "name": "Typische Ebenheit O-Ring-Dichtfläche (entspricht 20–50 µm, SemiCNC)",
+      "bereich": [0.02, 0.05],
+      "einheit": "mm"
+    },
+    {
+      "name": "Typische Ebenheit Anschlussplatte oder Gegenflansch (entspricht 50–100 µm, SemiCNC)",
+      "bereich": [0.05, 0.1],
+      "einheit": "mm"
+    },
+    {
+      "name": "Zulässige Ebenheitsabweichung Dichtfläche MLS-Dichtung quer bzw. auf 100 mm (entspricht 30 µm, Elring / Motorservice)",
+      "wert": 0.03,
+      "einheit": "mm"
+    },
+    {
+      "name": "Zulässige Ebenheitsabweichung Dichtfläche MLS-Dichtung längs Pkw bzw. auf 400 mm (entspricht 50 µm, Elring / Motorservice)",
+      "wert": 0.05,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Welligkeit Dichtfläche MLS-Dichtung bei Wellenabstand >= 8 mm (Motorservice)",
+      "wert": 10,
+      "einheit": "µm"
+    },
+    {
+      "name": "Empfohlene Ebenheit Flanschdichtfläche bei 400 mm für anaerobe FIPG-Dichtungen (entspricht 100 µm, LOCTITE Design Guide)",
+      "wert": 0.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximaler Flanschspalt durch Ebenheitsabweichung bei RTV-Elastomerdichtungen (entspricht 300 µm, LOCTITE Design Guide)",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Oberflächenebenheits-Variation Flanschsitzfläche bei Spiraldichtungen (entspricht < 200 µm, KLINGER Kempchen)",
+      "wert": 0.2,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Gusseisen",
+      "Elastomer"
+    ],
+    "verfahren": [
+      "CNC-Fräsen",
+      "Drehen",
+      "Flachschleifen",
+      "Flanschmontage"
+    ],
+    "feature": [
+      "Dichtfläche",
+      "Ebenheit",
+      "O-Ring-Nut",
+      "Flansch",
+      "Flachdichtung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://semicnc.com/de/blog/cmm-flatness-reports-chamber-parts/",
+      "stelle": "SemiCNC – KMG-Prüfberichte für Kammerteile, Tabelle „Typische Ebenheitsvorgaben je Fläche“",
+      "zitat": "Die Vorgaben richten sich nach der Funktion. Diese Bereiche sind für Kammerteile typisch und keine Versprechen, und die Konstruktion geht jeder Tabelle vor. Fläche Typische Ebenheit Warum Wafer-Auflage- oder Chuck-Fläche 0.01 bis 0.025 mm Der Wafer liegt darauf, Partikel und Wärmeübergang O-Ring-Dichtfläche 0.02 bis 0.05 mm Die Dichtung muss der Fläche folgen Anschlussplatte oder Gegenflansch 0.05 bis 0.1 mm Verbindung zwischen zwei gefertigten Teilen",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.elring.de/CELUM/10008/10019/76992.pdf",
+      "stelle": "Elring – Metalllagen (MLS)-Zylinderkopfdichtungen: Fachgerechte Montage, Schritt 3 „Bauteiloberflächen prüfen“, S. 2",
+      "zitat": "längs = 0,05 mm, quer = 0,03 mm",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.ms-motorservice.com/MediaAssets/motorabdichtung-tipps-und-informationen-fuer-die-praxis_55901.pdf",
+      "stelle": "MS Motorservice – Motorabdichtung Tipps und Informationen für die Praxis, S. 5 (Bauteilunebenheiten Pkw, Längsrichtung)",
+      "zitat": "unter 0,03 mm auf einer Länge von 100 mm in Längsrichtung;",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.ms-motorservice.com/MediaAssets/motorabdichtung-tipps-und-informationen-fuer-die-praxis_55901.pdf",
+      "stelle": "MS Motorservice – Motorabdichtung Tipps und Informationen für die Praxis, S. 5 (Bauteilunebenheiten Pkw, 400 mm)",
+      "zitat": "unter 0,05 mm auf einer Länge von 400 mm in Längsrichtung;",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.ms-motorservice.com/MediaAssets/motorabdichtung-tipps-und-informationen-fuer-die-praxis_55901.pdf",
+      "stelle": "MS Motorservice – Motorabdichtung Tipps und Informationen für die Praxis, S. 5 (Bauteilunebenheiten Pkw, Querrichtung)",
+      "zitat": "unter 0,03 mm auf einer Länge von 100 mm in Querrichtung",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.ms-motorservice.com/MediaAssets/motorabdichtung-tipps-und-informationen-fuer-die-praxis_55901.pdf",
+      "stelle": "MS Motorservice – Motorabdichtung Tipps und Informationen für die Praxis, S. 5 (Welligkeiten)",
+      "zitat": "maximal 10 μm bei einem Wellenabstand ≥ 8 mm",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://ditzinger.de/wp-content/uploads/2025/09/Broschuere_Leckagefreie-Flansche_Gasketing_LOCTITEDesignGuide_DE.pdf",
+      "stelle": "Henkel / LOCTITE Design Guide – Konstruktionsrichtlinien für Flüssigdichtungen, Kap. 5 (Anaerobe FIPG-Dichtungen), S. 25",
+      "zitat": "Ra 0,8 bis 3,2 μm Rz 3 bis 21 μm (über 10 Punkte gemittelte Rautiefe) Rmax 4 bis 30 μm Ebenheit 0,1 mm bei 400 mm",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://ditzinger.de/wp-content/uploads/2025/09/Broschuere_Leckagefreie-Flansche_Gasketing_LOCTITEDesignGuide_DE.pdf",
+      "stelle": "Henkel / LOCTITE Design Guide – Konstruktionsrichtlinien für Flüssigdichtungen, Kap. 6 (RTV-Elastomer-Dichtungen), S. 28",
+      "zitat": "RTV-Elastomere härten zu einem gummiartigen Feststoff aus, indem sie mit der Umgebungsfeuchtigkeit reagieren. [...] Die Ebenheit beider Teile muss so definiert sein, dass Spalte von mehr als 0,3 mm zwischen den Flanschoberflächen",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.klinger-kempchen.de/wp-content/uploads/2020/07/Wegweiser-Dichtverbindung.pdf",
+      "stelle": "KLINGER Kempchen – Wegweiser durch die Dichtverbindung, Kap. 6.3, S. 44",
+      "zitat": "Beachte, dass besonders bei Spiraldichtungen die Ebenheit und Parallelität der Flansche wichtige Faktoren für eine gute Dichtfunktion darstellen: - Die Oberflächenebenheit des Flansches sollte weniger als 0,2 mm an der Sitzfläche der Dichtung varieren.",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Bei O-Ring- und elastomerbasierten Dichtflächen muss die Dichtung der Fläche folgen und Unebenheiten über ihre elastische Verformung bzw. Verpressung schließen (SemiCNC, LOCTITE Design Guide); übermäßige Ebenheitsabweichungen, Bauteilverzüge oder lokale Spalte erzeugen ungleichmäßige Flächenpressung und Leckagepfade, während umgekehrt unnötig enge Ebenheitsvorgaben spannungsfreies Spannen, mehrstufiges Zerspanen und erhöhten Messaufwand verursachen (SemiCNC).",
+  "ausnahmen": "Einschränkungen und nicht belegte Punkte: (1) Ein einheitlicher, normativ festgelegter Grenz- oder Einzelrichtwert speziell für allgemeine Gummi-Flachdichtungen im Maschinenbau (in µm) existiert in diesen frei zugänglichen Quellen nicht (nicht belegt); die genannten Werte stammen aus spezifischen Anwendungsbereichen (Kammer-/O-Ring-Flächen, MLS-Zylinderkopfdichtungen, Flüssig- bzw. RTV-Elastomerdichtungen und Spiraldichtungen) und sind dort in mm bzw. als Welligkeit in µm angegeben (Umrechnung in µm rein rechnerisch: 1 mm = 1.000 µm). (2) Nach SemiCNC sind die Tabellenwerte lediglich typische Anhaltswerte, und die konstruktive Auslegung geht jeder Tabelle vor. (3) Bei weichen Flachdichtungen muss die gewählte Dichtungsdicke ausreichen, um eventuelle Unebenheiten und Unparallelität der Flanschflächen auszugleichen (KLINGER Kempchen).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oring_dichtflaeche_statisch_oberflaechenrauheit_rz"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "flachdichtung_dichtflaechen_anzugsreihenfolge_flansch"
+    }
+  ]
+}

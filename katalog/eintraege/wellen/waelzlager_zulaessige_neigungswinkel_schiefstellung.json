@@ -1,20 +1,29 @@
 {
   "id": "waelzlager_zulaessige_neigungswinkel_schiefstellung",
-  "aussage": "Die zulässigen Neigungswinkel bzw. Schiefstellungen zwischen Innen- und Außenring an Lagerstellen hängen stark von der Wälzlagerbauart, der inneren Lagerluft und der Belastung ab. Starre Lager mit engem Kugel- oder Linienkontakt vertragen nur sehr geringe Winkelfehler: Für einreihige Rillenkugellager gelten Richtwerte von etwa 2 bis 10 Winkelminuten (0,03° bis 0,17° laut Kugellager24; ca. 0,1° bis 0,3° laut SKA; tan β_max ≈ 10·10⁻⁴ nach Schweizer-FN bzw. 1/1 000 bis 1/300 laut NTN/Wälzlagerwissen). Einreihige Schrägkugellager erlauben laut Wälzlagerwissen etwa 1/1 000, während gepaarte Schrägkugellager praktisch keine Schiefstellung zulassen und exakt ausgerichtet werden müssen. Rollenlager mit Linienkontakt reagieren noch empfindlicher auf Kantenpressung: Für Zylinderrollenlager liegen die Richtwerte bei etwa 3 bis 4 Winkelminuten (Kugellager24) bzw. tan β_max ≈ 2·10⁻⁴ (Schweizer-FN), laut Wälzlagerwissen bei 1/1 000 (Reihen 10, 2, 3, 4), 1/2 000 (Reihen 22, 23 sowie zweireihig) und bis 1/500 (Ultage); einreihige Kegelrollenlager vertragen 1/2 000 bzw. 1/600 (Ultage) und Nadellager 1/2 000, während Axiallager und Präzisionslager generell keine Schiefstellungen zulassen. Treten größere Wellendurchbiegungen oder Fluchtungsfehler auf, sind winkeleinstellbare Lager vorzusehen: Pendelkugellager gleichen bis ca. 3° (1/15 bei normaler Last) aus, Pendelrollenlager etwa 1,5° bis 3° (SKA: bis 2,5°; Wälzlagerwissen: 1/115 bei normaler oder höherer Last bis 1/30 bei leichteren Lasten) sowie Axial-Pendelrollenlager und Gehäuselager 1/60 bis 1/30.",
+  "aussage": "Die zulässigen Neigungswinkel bzw. Schiefstellungen zwischen Innen- und Außenring an Lagerstellen hängen stark von der Wälzlagerbauart, der inneren Lagerluft und der Belastung ab. Starre Lager mit engem Kugel- oder Linienkontakt vertragen nur sehr geringe Winkelfehler: Für einreihige Rillenkugellager gelten Richtwerte von etwa 2 bis 10 Winkelminuten (0,03° bis 0,17° laut Kugellager24; ca. 0,1° bis 0,3° laut SKA; tan β_max ≈ 10·10⁻⁴ nach Schweizer-FN bzw. 1/1 000 bis 1/300 laut NTN/Wälzlagerwissen). Einreihige Schrägkugellager erlauben laut Wälzlagerwissen etwa 1/1 000, während gepaarte Schrägkugellager praktisch keine Schiefstellung zulassen und exakt ausgerichtet werden müssen. Rollenlager mit Linienkontakt reagieren noch empfindlicher auf Kantenpressung: Für Zylinderrollenlager liegen die Richtwerte bei etwa 3 bis 4 Winkelminuten (Kugellager24) bzw. tan β_max ≈ 2·10⁻⁴ (Schweizer-FN), laut Wälzlagerwissen bei 1/1 000 (Reihen 10, 2, 3, 4), 1/2 000 (Reihen 22, 23 sowie zweireihig) und bis 1/500 (Ultage); einreihige Kegelrollenlager vertragen 1/2 000 bzw. 1/600 (Ultage) und Nadellager 1/2 000, während Axiallager und Präzisionslager generell keine Schiefstellungen zulassen. Treten größere Wellendurchbiegungen oder Fluchtungsfehler auf, sind winkeleinstellbare Lager vorzusehen: Pendelkugellager gleichen laut Kugellager24 bis ca. 3° aus (Wälzlagerwissen: 1/15 bei normaler Last, entspricht ca. 3,8°), Pendelrollenlager etwa 1,5° bis 3° (Kugellager24; SKA: bis 2,5°; Wälzlagerwissen: 1/115 bei normaler oder höherer Last bis 1/30 bei leichteren Lasten, entspricht ca. 0,5° bis 1,9°) sowie Axial-Pendelrollenlager und Gehäuselager 1/60 bis 1/30 (ca. 0,95° bis 1,9°).",
   "werte": [
     {
       "name": "Zulässige Schiefstellung Rillenkugellager (Winkelminuten, Kugellager24)",
-      "bereich": [2, 10],
+      "bereich": [
+        2,
+        10
+      ],
       "einheit": "′"
     },
     {
       "name": "Zulässige Schiefstellung Rillenkugellager (Grad, Kugellager24)",
-      "bereich": [0.03, 0.17],
+      "bereich": [
+        0.03,
+        0.17
+      ],
       "einheit": "°"
     },
     {
       "name": "Zulässige Schiefstellung Rillenkugellager (Grad, SKA)",
-      "bereich": [0.1, 0.3],
+      "bereich": [
+        0.1,
+        0.3
+      ],
       "einheit": "°"
     },
     {
@@ -29,7 +38,10 @@
     },
     {
       "name": "Zulässige Schiefstellung Zylinderrollenlager (Winkelminuten, Kugellager24)",
-      "bereich": [3, 4],
+      "bereich": [
+        3,
+        4
+      ],
       "einheit": "′"
     },
     {
@@ -84,7 +96,10 @@
     },
     {
       "name": "Zulässige Schiefstellung Pendelrollenlager (Grad, Kugellager24)",
-      "bereich": [1.5, 3],
+      "bereich": [
+        1.5,
+        3
+      ],
       "einheit": "°"
     },
     {
@@ -94,12 +109,18 @@
     },
     {
       "name": "Zulässige Lagerschiefstellung Pendelrollenlager normale bis leichte Last (Wälzlagerwissen)",
-      "bereich": ["1/115", "1/30"],
+      "bereich": [
+        "1/115",
+        "1/30"
+      ],
       "einheit": ""
     },
     {
       "name": "Zulässige Lagerschiefstellung Axial-Pendelrollenlager und Gehäuselager (Wälzlagerwissen)",
-      "bereich": ["1/60", "1/30"],
+      "bereich": [
+        "1/60",
+        "1/30"
+      ],
       "einheit": ""
     }
   ],
@@ -152,7 +173,7 @@
     }
   ],
   "begruendung": "Durch Wellendurchbiegung unter Last, Fluchtungsfehler des Gehäuses sowie Einbau- und Formabweichungen neigt sich der Wellenabschnitt in der Lagerstelle gegenüber dem Gehäuse. Bei nicht winkeleinstellbaren Lagern mit enger Rillenschmiegung oder Linienkontakt konzentriert sich die Last schon bei wenigen Winkelminuten am Rand der Laufbahn (Kantenpressung), was Lagerluft, Schmierfilm, Reibung, Geräusch und Erwärmung verschlechtert und die Ermüdungslebensdauer drastisch senkt. Winkeleinstellbare Lager (Pendelkugel-, Pendelrollen- oder Gehäuselager mit kugeliger Außenringlaufbahn bzw. kugeligem Sitz) erlauben dagegen ein reibungsarmes Mitgehen im Gradbereich.",
-  "ausnahmen": "Die Richtwerte der vier Quellen weichen leicht voneinander ab, weil der zulässige Neigungswinkel von Baureihe, innerem Betriebsspiel (Lagerluftklasse), Belastungshöhe und Profilierung der Rollenenden abhängt: Für Rillenkugellager nennt Kugellager24 ca. 2–10′ (0,03–0,17°), SKA ca. 0,1–0,3°, Schweizer-FN tan β_max ≈ 10·10⁻⁴ (≈ 3,4′) und NTN/Wälzlagerwissen 1/1 000 bis 1/300 (≈ 3,4–11,5′). Für Zylinderrollenlager nennt Schweizer-FN tan β_max ≈ 2·10⁻⁴ (≈ 0,7′), Kugellager24 3–4′ und Wälzlagerwissen je nach Reihe 1/2 000 bis 1/500. Maßgebend bleiben stets die Katalog- und Lebensdauerangaben des Lagerherstellers; bei dynamisch umlaufender Schiefstellung und hoher Last sinken die zulässigen Werte deutlich.",
+  "ausnahmen": "Die Richtwerte der vier Quellen weichen leicht voneinander ab, weil der zulässige Neigungswinkel von Baureihe, innerem Betriebsspiel (Lagerluftklasse), Belastungshöhe und Profilierung der Rollenenden abhängt: Für Rillenkugellager nennt Kugellager24 ca. 2–10′ (0,03–0,17°), SKA ca. 0,1–0,3°, Schweizer-FN tan β_max ≈ 10·10⁻⁴ (≈ 3,4′) und NTN/Wälzlagerwissen 1/1 000 bis 1/300 (≈ 3,4–11,5′). Für Zylinderrollenlager nennt Schweizer-FN tan β_max ≈ 2·10⁻⁴ (≈ 0,7′), Kugellager24 3–4′ und Wälzlagerwissen je nach Reihe 1/2 000 bis 1/500. Bei Pendellagern sind die Angaben nicht konsistent: Wälzlagerwissen (1/15 = ca. 3,8° bei Pendelkugellagern; 1/115 bis 1/30 = ca. 0,5° bis 1,9° bei Pendelrollenlagern) weicht von Kugellager24 (Pendelkugellager bis ca. 3°, Pendelrollenlager ca. 1,5–3°) und SKA (Pendelrollenlager bis 2,5°) ab; die Abweichung ist in den Quellen nicht erklärt. Maßgebend bleiben stets die Katalog- und Lebensdauerangaben des Lagerherstellers; bei dynamisch umlaufender Schiefstellung und hoher Last sinken die zulässigen Werte deutlich.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

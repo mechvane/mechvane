@@ -1,6 +1,6 @@
 {
   "id": "oberflaechenrauheit_passungen_gleit_press_dicht",
-  "aussage": "Die zulässige Oberflächenrauheit Ra (und Rz) muss zur gewählten ISO-Passung und der Flächenfunktion passen: Gängige Spielpassungen (z. B. H7/g6, H8/f7) erfordern typischerweise Ra 0,8–1,6 µm (N6–N7), Pressverbände und Wälzlagersitze Ra 0,4–1,6 µm (DIN 7190 rechnet mit Rz 6,3–12,5 µm für Ra 0,8–1,6 µm gegen Übermaßverlust durch Glättung), Präzisionsgleitflächen und Kolbenstangen Ra 0,1–0,4 µm (N3–N5) sowie dynamische Dichtflächen Ra 0,2–0,8 µm (TPU/Elastomer-Hydraulikdichtungen 0,1–0,4 µm bei Rz <= 1,6 µm; statische O-Ring-/Gehäusedichtflächen Ra <= 1,6 µm bzw. Weichstoff-Flanschdichtungen nach EN 1092-1 Form A/B1 Ra 3,2–12,5 µm).",
+  "aussage": "Die zulässige Oberflächenrauheit Ra (und Rz) muss zur gewählten ISO-Passung und der Flächenfunktion passen: Gängige Spielpassungen (z. B. H7/g6, H8/f7) erfordern typischerweise Ra 0,8–1,6 µm (N6–N7), Pressverbände und Wälzlagersitze Ra 0,4–1,6 µm (DIN 7190 rechnet mit Rz 6,3–12,5 µm für Ra 0,8–1,6 µm gegen Übermaßverlust durch Glättung), Präzisionsgleitflächen und Kolbenstangen Ra 0,1–0,4 µm (N3–N5) sowie dynamische Dichtflächen Ra 0,2–0,8 µm (TPU/Elastomer-Hydraulikdichtungen 0,1–0,4 µm bei Rz <= 1,6 µm; statische Dichtfläche ØD1 von Hydraulikdichtungen Ra <= 1,6 µm (Gehäuseflächen L1 Ra <= 3,2 µm) bzw. Weichstoff-Flanschdichtungen nach EN 1092-1 Form A/B1 Ra 3,2–12,5 µm).",
   "werte": [
     {
       "name": "Ra Gängige Spielpassungen (H7/g6, H8/f7)",

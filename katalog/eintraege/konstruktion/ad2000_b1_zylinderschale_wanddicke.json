@@ -1,0 +1,130 @@
+{
+  "id": "ad2000_b1_zylinderschale_wanddicke",
+  "aussage": "Die erforderliche Wanddicke s eines dünnwandigen zylindrischen Druckbehältermantels oder Rohres unter innerem Überdruck nach AD 2000-Merkblatt B1 wird aus Außendurchmesser Da (in mm), Berechnungsdruck p (in bar Überdruck), Werkstoff-Festigkeitskennwert K bei Berechnungstemperatur (in N/mm²), Sicherheitsbeiwert S, Schweißnahtfaktor v (bzw. ν), Wanddickenunterschreitungszuschlag c1 (in mm) und Abnutzungs- bzw. Korrosionszuschlag c2 (in mm) bestimmt: s = (Da · p) / (20 · (K / S) · v + p) + c1 + c2 (BOLZ INTEC, IGV, schweizer-fn.de). Der Faktor 20 im Nenner ergibt sich für den Berechnungsdruck p in bar (bei Kugelschalen und gewölbten Böden im Scheitelbereich steht 40 statt 20). Für den Schweißnahtfaktor v nennt BOLZ INTEC die Stufen v = 1,0 (vollständig durchstrahlte Nähte), v = 0,85 (stichprobenartige Prüfung) und v = 0,7 (ohne zerstörungsfreie Prüfung). Für den Sicherheitsbeiwert S gilt im Regelfall für den Betriebszustand S = 1,5 (Walz- und Schmiedestähle nach AD 2000-B0: S = 1,5, Prüfdruck S' = 1,05 laut IGV und schweizer-fn.de; BOLZ INTEC nennt für den Prüfzustand abweichend S = 1,1). Die Kesselformel nach AD 2000-B1 gilt für dünnwandige Bauteile unter reinem Innendruck (BOLZ INTEC grenzt dickwandige Bauteile ab s/Da über etwa 5 % ab). In der Beispielrechnung des IGV für ein Rohr 1.4541 (Da = 48,30 mm, p = 40,00 bar, K = 235 N/mm², S = 1,50, v = 1,00, c1 = 0,40 mm, c2 = 0,00 mm) ergibt sich s = 1,01 mm im Betriebszustand bzw. 0,87 mm im Prüfzustand (p = 44,00 bar, S = 1,05).",
+  "werte": [
+    {
+      "name": "Erforderliche Wanddicke zylindrischer Mantel s (AD 2000-B1, p in bar)",
+      "wert": "(Da · p) / (20 · (K / S) · v + p) + c1 + c2",
+      "einheit": "mm"
+    },
+    {
+      "name": "Schweißnahtfaktor v bei vollständig durchstrahlten Nähten (BOLZ INTEC)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Schweißnahtfaktor v bei stichprobenartiger Prüfung (BOLZ INTEC)",
+      "wert": 0.85,
+      "einheit": ""
+    },
+    {
+      "name": "Schweißnahtfaktor v ohne zerstörungsfreie Prüfung (BOLZ INTEC)",
+      "wert": 0.7,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsbeiwert S im Betriebszustand (Regelfall / Walz- und Schmiedestähle, AD 2000-B0)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsbeiwert S' im Prüfzustand nach AD 2000-B0 (IGV / schweizer-fn.de)",
+      "wert": 1.05,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsbeiwert S im Prüfzustand (BOLZ INTEC, abweichende Angabe)",
+      "wert": 1.1,
+      "einheit": ""
+    },
+    {
+      "name": "Gültigkeitsgrenze Dünnwandigkeit Wanddickenverhältnis s / Da (BOLZ INTEC)",
+      "wert": 5,
+      "einheit": "%"
+    },
+    {
+      "name": "Beispiel IGV (1.4541, Da = 48,30 mm, p = 40 bar, K = 235 N/mm², S = 1,50, v = 1,00, c1 = 0,40 mm): erforderliche Wanddicke s",
+      "wert": 1.01,
+      "einheit": "mm"
+    },
+    {
+      "name": "Beispiel IGV Prüfdruck (p = 44 bar, S = 1,05): erforderliche Wanddicke s",
+      "wert": 0.87,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Druckbehälterstahl",
+      "Walz- und Schmiedestähle",
+      "Austenitische Stähle",
+      "1.4541"
+    ],
+    "verfahren": [
+      "Druckbehälterbau",
+      "Schweißkonstruktion",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Druckbehälter",
+      "Behältermantel",
+      "Zylinderschale",
+      "Rohr"
+    ],
+    "groesse": [
+      "s/Da <= 5 %"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://bolz-intec.de/en/kesselformel-rechner/",
+      "stelle": "BOLZ INTEC GmbH – Kesselformel-Rechner: Abschnitte „Die Formel“, „Die Größen im Einzelnen“ und „Wo die Kesselformel endet“",
+      "zitat": "Für den zylindrischen Mantel unter Innendruck gilt: s = (Da · p) / (20 · K/S · v + p) + c1 + c2 Für Kugelschalen und gewölbte Böden im Scheitelbereich steht im Nenner der Faktor 40 statt 20 — eine Kugel trägt denselben Druck mit etwa der halben Wanddicke.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://bolz-intec.de/en/kesselformel-rechner/",
+      "stelle": "BOLZ INTEC GmbH – Kesselformel-Rechner: Abschnitte „Die Größen im Einzelnen“ und „Wo die Kesselformel endet“",
+      "zitat": "v — Schweißnahtfaktor: 1,0 bei vollständig durchstrahlten Nähten, 0,85 bei stichprobenartiger Prüfung, 0,7 ohne zerstörungsfreie Prüfung. c1 — Zuschlag für die zulässige Wanddickenunterschreitung des Blechs nach Lieferbedingung. c2 — Abnutzungszuschlag für Korrosion und Abrasion. Bei austenitischem Edelstahl in neutralen Medien üblicherweise 0.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://bolz-intec.de/en/kesselformel-rechner/",
+      "stelle": "BOLZ INTEC GmbH – Kesselformel-Rechner: Abschnitt „Wo die Kesselformel endet“",
+      "zitat": "Die Formel gilt für dünnwandige Bauteile unter reinem Innendruck. Nicht abgedeckt sind: Ausschnitte und Stutzen — jeder Durchbruch schwächt die Wand und braucht einen eigenen Verstärkungsnachweis. Außendruck und Vakuum — hier ist nicht die Festigkeit maßgeblich, sondern die Beulstabilität. Ein Behälter, der 6 bar Innendruck hält, kann bei Vakuum kollabieren. Zusatzlasten aus Eigengewicht, Füllung, Rührwerk, Wind und Erdbeben. Dickwandige Bauteile mit s/Da über etwa 5 %.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.industriegaseverband.de/download-file/igv-pp-02b-rev1pruefungenrlnachderaufarbeitung2016-09-08.pdf",
+      "stelle": "IndustrieGaseVerband (IGV) – Positionspapier IGV-PP-02B-Rev1, Anhang 1: Exemplarische Berechnung Rohr 1.4541 / DN40 / PN40, S. 11",
+      "zitat": "Zylinderschalen unter innerem Überdruck nach AD2000-Merkbl. B1 Da = 48.30 mm se = 2.00 mm c1 = 0.40 mm c2 = 0.00 mm Werkstoff: 1.4541 gemäß EN 10216-5 oder EN 10217-7 Betriebszustand Prüfzustand Druck = 40.00bar 44.00 bar [...] p (AD-B0 Abschnitt 4.1) = 40.00 bar 44.00 bar Temperatur = 50°C 20 °C K = 235 N/mm² 235 N/mm² S = 1.50 1.05 v = 1.00 1.00 Berechnung der erforderlichen Wanddicke unter innerem Überdruck nach AD2000-Merkblatt B1, Formel 2: s =Da*p/[20*K*v/S+p]+c1+c2 = 1.01 mm 0.87 mm",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/rohr/festigkeit/festigkeit.php",
+      "stelle": "Schweizer-FN – Spannungsberechnung von Behältern und Rohrleitungen, Abschnitt „Wanddickenberechnung von zylindrischen Behältern nach AD 2000 Merkblatt B1“ und „Sicherheitswerte von Druckbehältern nach AD 2000 Merkblatt B0“",
+      "zitat": "Wanddickenberechnung von zylindrischen Behältern nach AD 2000 Merkblatt B1 [2] s min = Wanddicke (mm) D a = Außendurchmesser (mm) p = Berechnungsdruck (bar) K = Festigkeitswert bei Berechnungstemperatur (N/mm2) S = Sicherheitswert (-) ν = Ausnutzungsfaktor für Spannung (-) c 1 = Zuschlag Wanddickenunterschreitung (mm) c 2 = Abnutzungszuschlag (mm)",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Unter innerem Überdruck nimmt der zylindrische Behältermantel die Druckkraft über die Umfangs- bzw. Membranspannung auf, die dem Verhältnis aus Druckbelastung Da · p und der über Sicherheitsbeiwert S und Schweißnahtfaktor v abgeminderten Werkstofffestigkeit (K / S) · v proportional ist; ein geringerer Schweißnahtfaktor v erhöht die rechnerisch erforderliche Wanddicke s unmittelbar (BOLZ INTEC, IGV). Da bei dünnwandigen Zylindern auf den Außendurchmesser Da bezogen wird, berücksichtigt der zusätzliche Summand p im Nenner die endliche Wanddicke; außerdem sind Fertigungs-Minustoleranzen c1 und Abnutzung bzw. Korrosion c2 zuzuschlagen, damit die tragende Mindestwanddicke im Betrieb erhalten bleibt (BOLZ INTEC, IGV, schweizer-fn.de).",
+  "ausnahmen": "Hinweise, Grenzen und Abweichungen zwischen den Quellen: (1) Geltungsbereich: Die Formel nach AD 2000-Merkblatt B1 gilt nur für dünnwandige Bauteile (laut BOLZ INTEC bis zu s/Da etwa 5 %; dickwandige Zylinder darüber erfordern eine gesonderte Berechnung) unter reinem Innendruck. Nicht abgedeckt sind Ausschnitte und Stutzen (eigener Verstärkungsnachweis erforderlich), Außendruck und Vakuum (Beulstabilität maßgebend) sowie Zusatzlasten aus Eigengewicht, Füllung, Rührwerk, Wind oder Erdbeben (BOLZ INTEC). (2) Sicherheitsbeiwert im Prüfzustand: Während das IGV-Berechnungsbeispiel und schweizer-fn.de nach AD 2000-B0 für Walz- und Schmiedestähle im Prüfzustand S' = 1,05 ansetzen, nennt BOLZ INTEC für den Prüfzustand pauschal S = 1,1 (und verweist auf abweichende Beiwerte bei besonderen Werkstoffen oder Betriebsbedingungen). (3) Temperatur- und Einstufungseinfluss: Der Festigkeitskennwert K ist stets für die höchste auftretende Wandtemperatur anzusetzen (bei austenitischen Edelstählen die 1-%-Dehngrenze, bei ferritischen Stählen die Streckgrenze nach BOLZ INTEC); die Einstufung nach Druckgeräterichtlinie 2014/68/EU erfolgt unabhängig von der Vorbemessung (BOLZ INTEC).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_b0_sicherheitsbeiwerte_streckgrenze_zeitstandfestigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_festigkeitskennwert_k_erhoehte_temperatur"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "ad2000_b0_berechnungstemperatur_druckbehaelter"
+    }
+  ]
+}

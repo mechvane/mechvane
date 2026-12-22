@@ -1,6 +1,6 @@
 {
   "id": "iglidur_pv_wert_schmierung",
-  "aussage": "Der pv-Wert (Produkt aus spezifischer Belastung p und Gleitgeschwindigkeit v) dient als Kennwert für die entstehende Reibungswärme im Gleitlager. Eine Einmalschmierung bei der Montage verbessert das Einlaufverhalten und erhöht die Belastbarkeit (Korrekturfaktor 1,3 für den pv-Wert gegenüber Trockenlauf mit Faktor 1).",
+  "aussage": "Der pv-Wert (Produkt aus spezifischer Belastung p und Gleitgeschwindigkeit v) dient als Kennwert für die entstehende Reibungswärme im Gleitlager. Eine Einmalschmierung bei der Montage verbessert das Einlaufverhalten und erhöht die Belastbarkeit (Korrekturfaktor für den zulässigen pv-Wert 1,3 gegenüber Trockenlauf mit Faktor 1).",
   "werte": [
     {
       "name": "Korrekturfaktor pv-Wert Trockenlauf",
@@ -35,14 +35,20 @@
     {
       "url": "https://www.igus.de/gleitlager/wiki/p-x-v-wert-und-schmierung",
       "stelle": "Fachbeitrag p x v-Wert und Schmierung",
-      "zitat": "Dem Produkt aus der spezifischen Belastung [p] und der Gleitgeschwindigkeit [v] kommt bei Gleitlagern eine ganz besondere Bedeutung zu. Der pv-Wert kann als ein Maß der Reibungswärme angesehen werden und kann deshalb als analytisches Mittel zur Beantwortung der Frage nach der Einsetzbarkeit eines Gleitlagers benutzt werden. Dazu wird der tatsächliche pv-Wert mit einem in der Höhe berechenbaren zulässigen pv-Wert verglichen. Der zulässige pv-Wert ist abhängig vom Werkstoff der Laufpartner, von der Umgebungswärme und der Einschaltdauer.",
+      "zitat": "Der pv-Wert kann als Maß für die Reibungswärme angesehen werden und kann deshalb als analytisches Mittel zur Beantwortung der Frage nach der Einsetzbarkeit eines Gleitlagers verwendet werden.",
       "abgerufen": "2026-10-21"
+    },
+    {
+      "url": "https://www.igus.eu/plain-bearing/wiki/px-v-value-and-lubrication",
+      "stelle": "igus Plain Bearing Wiki, pv value and lubrication, Tabelle der Korrekturfaktoren für den pv-Wert je Schmierung",
+      "zitat": "One-time lubrication during the installation improves the start-up behaviour and the coefficient of friction, thus reducing frictional heat. Due to this effect, the permitted loads for plain bearings can be increased by lubrication.",
+      "abgerufen": "2026-12-21"
     }
   ],
   "begruendung": "Kann die im Gleitkontakt entstehende Reibungswärme nicht schnell genug über Welle und Gehäuse abgeführt werden, erreicht das Polymer seine Erweichungstemperatur, was zu rapidem Materialabtrag oder Festfressen führt.",
   "ausnahmen": "",
   "haerte": "hinweis",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "offen",
   "beziehungen": [
     {
       "typ": "gilt_fuer",

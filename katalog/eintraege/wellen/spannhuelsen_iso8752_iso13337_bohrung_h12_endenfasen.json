@@ -1,6 +1,6 @@
 {
   "id": "spannhuelsen_iso8752_iso13337_bohrung_h12_endenfasen",
-  "aussage": "Bei geschlitzten Spannhülsen (Spannstiften) nach DIN EN ISO 8752 (schwere Ausführung, d = 1..50 mm) und DIN EN ISO 13337 (leichte Ausführung, d = 2..50 mm) entspricht der Nenndurchmesser d des Spannstiftes dem Nenndurchmesser der zugehörigen Aufnahmebohrung, für die in beiden Normen das Toleranzfeld H12 vorgesehen ist (Mecanindus-Vogelsang). Konkrete H12-Grenzmaße der Aufnahmebohrung nennt Fasteners, Fixings & Tools für ISO 8752 von d = 1 mm (1,00–1,10 mm) über d = 4 mm (4,00–4,12 mm), d = 8 mm (8,00–8,15 mm) und d = 12 mm (12,00–12,18 mm) bis d = 20 mm (20,00–20,21 mm); eine Bohrungsansenkung erleichtert insbesondere bei ISO 8752 das Einsetzen. Die Enden der Spannhülsen besitzen Einführungsfasen der Länge a (a_min bis a_max vor dem Einbau), die mit dem Nenndurchmesser zunehmen: Bei ISO 8752 reicht a von 0,15–0,35 mm (d = 1 mm) über 0,35–0,55 mm (d = 2 mm), 0,5–0,7 mm (d = 3 mm), 0,65–0,85 mm (d = 4 mm), 0,9–1,1 mm (d = 5 mm), 1,2–1,4 mm (d = 6 mm), 1,6–2,0 mm (d = 8 mm; REYHER und Schrauben-Lexikon nennen 2 mm als Mindest- bzw. Tabellenwert), 2,0–2,4 mm (d = 10..18 mm), 3,0–3,4 mm (d = 20..30 mm) und 3,0–3,6 mm (d = 32..35 mm) bis 4,0–4,6 mm (d = 38..50 mm). Bei ISO 13337 reicht a von 0,2–0,4 mm (d = 2 mm) über 0,25–0,45 mm (d = 2,5..3 mm), 0,3–0,5 mm (d = 3,5 mm), 0,5–0,7 mm (d = 4..5 mm), 0,7–0,9 mm (d = 6 mm), 1,5–1,8 mm (d = 8 mm), 2,0–2,4 mm (d = 10..21 mm), 3,0–3,4 mm (d = 25..30 mm) und 3,0–3,6 mm (d = 35 mm) bis 4,0–4,6 mm (d = 40..50 mm). Hinsichtlich der Fasenanzahl unterscheiden Mecanindus-Vogelsang (für ISO 8752 und ISO 13337) sowie REYHER (für ISO 8752 gegenüber DIN 1481) die Regelausführung bis 8 mm Nenndurchmesser mit zwei Fasen (beide Enden angefast) von größeren Durchmessern über 8 mm (ab d = 10 mm mit einer Fase), während Schrauben-Lexikon für ISO 8752 eine zweifache Fase für Form A unter 12 mm Durchmesser nennt.",
+  "aussage": "Bei geschlitzten Spannhülsen (Spannstiften) nach DIN EN ISO 8752 (schwere Ausführung, d = 1..50 mm) und DIN EN ISO 13337 (leichte Ausführung, d = 2..50 mm) entspricht der Nenndurchmesser d des Spannstiftes dem Nenndurchmesser der zugehörigen Aufnahmebohrung, für die in beiden Normen das Toleranzfeld H12 vorgesehen ist (Mecanindus-Vogelsang). Konkrete H12-Grenzmaße der Aufnahmebohrung nennt Fasteners, Fixings & Tools für ISO 8752 von d = 1 mm (1,00–1,10 mm) über d = 4 mm (4,00–4,12 mm), d = 8 mm (8,00–8,15 mm) und d = 12 mm (12,00–12,18 mm) bis d = 20 mm (20,00–20,21 mm); eine Bohrungsansenkung erleichtert insbesondere bei ISO 8752 das Einsetzen. Die Enden der Spannhülsen besitzen Einführungsfasen der Länge a (a_min bis a_max vor dem Einbau), die mit dem Nenndurchmesser zunehmen: Bei ISO 8752 reicht a von 0,15–0,35 mm (d = 1 mm) über 0,35–0,55 mm (d = 2 mm), 0,5–0,7 mm (d = 3 mm), 0,65–0,85 mm (d = 4 mm), 0,9–1,1 mm (d = 5 mm), 1,2–1,4 mm (d = 6 mm), 1,6–2,0 mm (d = 8 mm; REYHER und Schrauben-Lexikon nennen 2 mm als Mindest- bzw. Tabellenwert), 2,0–2,4 mm (d = 10..18 mm), 3,0–3,4 mm (d = 20..30 mm) und 3,0–3,6 mm (d = 32..35 mm) bis 4,0–4,6 mm (d = 38..50 mm). Bei ISO 13337 reicht a von 0,2–0,4 mm (d = 2 mm) über 0,25–0,45 mm (d = 2,5..3 mm), 0,3–0,5 mm (d = 3,5 mm), 0,5–0,7 mm (d = 4..5 mm), 0,7–0,9 mm (d = 6 mm), 1,5–1,8 mm (d = 8 mm), 2,0–2,4 mm (d = 10..21 mm), 3,0–3,4 mm (d = 25..30 mm) und 3,0–3,6 mm (d = 35 mm) bis 4,0–4,6 mm (d = 40..50 mm). Hinsichtlich der Fasenanzahl nennt REYHER (für ISO 8752 gegenüber DIN 1481) die Regelausführung bis 8 mm Nenndurchmesser mit zwei Fasen; Schrauben-Lexikon nennt für ISO 8752 eine zweifache Fase für Form A unter 12 mm Durchmesser. Ob größere Durchmesser nur eine Fase haben, ist in den Quellen nicht ausdrücklich belegt.",
   "werte": [
     {
       "name": "Empfohlenes Toleranzfeld der Aufnahmebohrung für ISO 8752 und ISO 13337",
@@ -9,181 +9,286 @@
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 1 mm (ISO 8752)",
-      "bereich": [1.0, 1.1],
+      "bereich": [
+        1.0,
+        1.1
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 2 mm (ISO 8752)",
-      "bereich": [2.0, 2.1],
+      "bereich": [
+        2.0,
+        2.1
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 3 mm (ISO 8752)",
-      "bereich": [3.0, 3.1],
+      "bereich": [
+        3.0,
+        3.1
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 4 mm (ISO 8752)",
-      "bereich": [4.0, 4.12],
+      "bereich": [
+        4.0,
+        4.12
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 6 mm (ISO 8752)",
-      "bereich": [6.0, 6.12],
+      "bereich": [
+        6.0,
+        6.12
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 8 mm (ISO 8752)",
-      "bereich": [8.0, 8.15],
+      "bereich": [
+        8.0,
+        8.15
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 10 mm (ISO 8752)",
-      "bereich": [10.0, 10.15],
+      "bereich": [
+        10.0,
+        10.15
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 12 mm (ISO 8752)",
-      "bereich": [12.0, 12.18],
+      "bereich": [
+        12.0,
+        12.18
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 16 mm (ISO 8752)",
-      "bereich": [16.0, 16.18],
+      "bereich": [
+        16.0,
+        16.18
+      ],
       "einheit": "mm"
     },
     {
       "name": "Aufnahmebohrung H12 bei d = 20 mm (ISO 8752)",
-      "bereich": [20.0, 20.21],
+      "bereich": [
+        20.0,
+        20.21
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 1 mm",
-      "bereich": [0.15, 0.35],
+      "bereich": [
+        0.15,
+        0.35
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 1,5 mm",
-      "bereich": [0.25, 0.45],
+      "bereich": [
+        0.25,
+        0.45
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 2 mm",
-      "bereich": [0.35, 0.55],
+      "bereich": [
+        0.35,
+        0.55
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 2,5 mm",
-      "bereich": [0.4, 0.6],
+      "bereich": [
+        0.4,
+        0.6
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 3 mm",
-      "bereich": [0.5, 0.7],
+      "bereich": [
+        0.5,
+        0.7
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 3,5 mm",
-      "bereich": [0.6, 0.8],
+      "bereich": [
+        0.6,
+        0.8
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 4 mm",
-      "bereich": [0.65, 0.85],
+      "bereich": [
+        0.65,
+        0.85
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 4,5 mm",
-      "bereich": [0.8, 1.0],
+      "bereich": [
+        0.8,
+        1.0
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 5 mm",
-      "bereich": [0.9, 1.1],
+      "bereich": [
+        0.9,
+        1.1
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 6 mm",
-      "bereich": [1.2, 1.4],
+      "bereich": [
+        1.2,
+        1.4
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 8 mm (Mecanindus-Vogelsang / Fuller; REYHER a_min = 2 mm)",
-      "bereich": [1.6, 2.0],
+      "bereich": [
+        1.6,
+        2.0
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 10 bis 18 mm",
-      "bereich": [2.0, 2.4],
+      "bereich": [
+        2.0,
+        2.4
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 20 bis 30 mm",
-      "bereich": [3.0, 3.4],
+      "bereich": [
+        3.0,
+        3.4
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 32 bis 35 mm",
-      "bereich": [3.0, 3.6],
+      "bereich": [
+        3.0,
+        3.6
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 8752 bei d = 38 bis 50 mm",
-      "bereich": [4.0, 4.6],
+      "bereich": [
+        4.0,
+        4.6
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 2 mm",
-      "bereich": [0.2, 0.4],
+      "bereich": [
+        0.2,
+        0.4
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 2,5 und 3 mm",
-      "bereich": [0.25, 0.45],
+      "bereich": [
+        0.25,
+        0.45
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 3,5 mm",
-      "bereich": [0.3, 0.5],
+      "bereich": [
+        0.3,
+        0.5
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 4 bis 5 mm",
-      "bereich": [0.5, 0.7],
+      "bereich": [
+        0.5,
+        0.7
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 6 mm",
-      "bereich": [0.7, 0.9],
+      "bereich": [
+        0.7,
+        0.9
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 8 mm",
-      "bereich": [1.5, 1.8],
+      "bereich": [
+        1.5,
+        1.8
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 10 bis 21 mm",
-      "bereich": [2.0, 2.4],
+      "bereich": [
+        2.0,
+        2.4
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 25 bis 30 mm",
-      "bereich": [3.0, 3.4],
+      "bereich": [
+        3.0,
+        3.4
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 35 mm",
-      "bereich": [3.0, 3.6],
+      "bereich": [
+        3.0,
+        3.6
+      ],
       "einheit": "mm"
     },
     {
       "name": "Endenfasenlänge a nach ISO 13337 bei d = 40 bis 50 mm",
-      "bereich": [4.0, 4.6],
+      "bereich": [
+        4.0,
+        4.6
+      ],
       "einheit": "mm"
     },
     {
-      "name": "Grenzdurchmesser für beidseitige Endenfase bei Mecanindus-Vogelsang / REYHER (d <= 8 mm)",
+      "name": "Grenzdurchmesser für zwei Endenfasen nach REYHER (d <= 8 mm, ISO 8752)",
       "wert": 8,
       "einheit": "mm"
     },
@@ -254,8 +359,8 @@
       "abgerufen": "2026-12-15"
     }
   ],
-  "begruendung": "Da geschlitzte Spannhülsen vor dem Einbau einen größeren Außendurchmesser als die Aufnahmebohrung besitzen, verringert sich ihr Durchmesser beim Eintreiben in die nach Toleranzfeld H12 gebohrte Aufnahmebohrung elastisch über die Schlitzbreite (Fasteners, Fixings & Tools; Mecanindus-Vogelsang). Die angeschrägten Endenfasen (Länge a) zentrieren die Spannhülse beim Einpressen in die Bohrung; bei dickerwandigen Hülsen nach ISO 8752 erleichtert zusätzlich eine Bohrungsansenkung die Montage.",
-  "ausnahmen": "Abweichungen in den Sekundärquellen: (1) Für die Grenze zwischen zwei Fasen (beidseitig) und einer Fase nennen Mecanindus-Vogelsang (für ISO 8752 und ISO 13337) sowie REYHER (für ISO 8752) einschließlich 8 mm Nenndurchmesser („bis 8 mm“ bzw. „größer 8 mm“), während Schrauben-Lexikon für ISO 8752 „Form A unter 12mm Durchmesser mit 2 Fasen“ angibt. (2) Bei d = 8 mm nennt ISO 8752 laut Mecanindus-Vogelsang und Fuller Fasteners a = 1,6..2,0 mm, während REYHER (a_ISO min.) und Schrauben-Lexikon 2 mm angeben. (3) Einzelne Zwischenmaße bei REYHER (d = 7* mm mit a_ISO min. = 1,8 mm und d = 9* mm mit 2 mm) sowie größere Durchmesser bei Fuller (d = 32*, 38* mm) sind als Richtwerte bzw. nicht genormt gekennzeichnet. Konkrete Fasenwinkel sind in den zugänglichen Herstellerunterlagen nicht beziffert.",
+  "begruendung": "Da geschlitzte Spannhülsen vor dem Einbau einen größeren Außendurchmesser als die Aufnahmebohrung besitzen, verringert sich ihr Durchmesser beim Eintreiben in die nach Toleranzfeld H12 gebohrte Aufnahmebohrung elastisch über die Schlitzbreite (Fasteners, Fixings & Tools; Mecanindus-Vogelsang). Die angeschrägten Endenfasen (Länge a) zentrieren die Spannhülse beim Einpressen in die Bohrung; besonders bei ISO 8752 erleichtert zusätzlich eine Bohrungsansenkung die Montage.",
+  "ausnahmen": "Abweichungen in den Sekundärquellen: (1) Für die Fasenanzahl nennt REYHER (ISO 8752) „bis Ø 8 mm mit 2 Fasen“, Schrauben-Lexikon für ISO 8752 „Form A unter 12mm Durchmesser mit 2 Fasen“; Mecanindus-Vogelsang trennt nur Maßtabellen „bis 8 mm“ und „größer 8 mm“, ohne die Fasenanzahl im Text zu nennen. (2) Bei d = 8 mm nennt ISO 8752 laut Mecanindus-Vogelsang und Fuller Fasteners a = 1,6..2,0 mm, während REYHER (a_ISO min.) und Schrauben-Lexikon 2 mm angeben. (3) Einzelne Zwischenmaße bei REYHER (d = 7* mm mit a_ISO min. = 1,8 mm und d = 9* mm mit 2 mm) sowie größere Durchmesser bei Fuller (d = 32*, 38* mm) sind als Richtwerte bzw. nicht genormt gekennzeichnet. Konkrete Fasenwinkel sind in den zugänglichen Herstellerunterlagen nicht beziffert.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

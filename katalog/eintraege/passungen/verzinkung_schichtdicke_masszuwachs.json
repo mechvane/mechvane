@@ -1,0 +1,190 @@
+{
+  "id": "verzinkung_schichtdicke_masszuwachs",
+  "aussage": "Beim galvanischen Verzinken von Stahlbauteilen wächst das Maß durch die Zinkauflage nach außen: Je beschichteter Fläche nimmt das Bauteilmaß um die einfache Schichtdicke t zu, bei zweiseitiger Beschichtung (Wellen, Bolzen, Außenmaße) vergrößert sich der Durchmesser um die doppelte Schichtdicke (2 · t), während Bohrungen bzw. Innendurchmesser um 2 · t enger werden (InstaWerk, Fairstmuster). Bei metrischen ISO-Gewinden mit 60°-Flankenwinkel (30° zur Achsnormalen) verschiebt eine Schichtdicke t auf der Flanke jede Flanke um t / sin 30° = 2 · t und verändert den Flankendurchmesser beidseitig um 4 · t (z. B. vergrößern 8 µm Zink auf der Flanke den Flankendurchmesser eines Bolzens um 32 µm und schöpfen damit das gesamte Grundabmaß 6g bei M10 aus), während Außen- und Kerndurchmesser um 2 · t wachsen (Fairstmuster). Als Richtwert für die Schichtdicke gelten beim galvanischen Verzinken 8–12 µm als Standard (OTN; min. 5 µm, max. 40 µm) bzw. allgemein 5–25 µm (Heubach, Futronika) sowie 2–20 µm bei Verbindungselementen (Online-Schrauben), sodass Passungen und Gewinde mit entsprechendem Vorhalt (z. B. 6g/6H oder 6e/6G) erhalten bleiben. Beim Stück-/Feuerverzinken nach DIN EN ISO 1461 (ca. 450 °C Zinkschmelze) liegen typische Schichtdicken bei 50–150 µm (Futronika) bzw. 40–100 µm an Verbindungselementen (Online-Schrauben; mindestens 40 µm an der Messstelle nach ISO 10684, normative mittlere Mindestschichtdicke nach ISO 1461:2022 von 45 µm bei Materialdicken < 1,5 mm bis 85 µm bei Materialdicken > 6 mm laut Steba), weshalb sich Maße an Bohrungen und Gewinden ändern (Anteil nach außen je nach Stahl und Verfahren, Messwert einholen), Passflächen maskiert bzw. nachbearbeitet und feuerverzinkte Gewinde nach ISO 10684 mit Untermaß (6az) oder Übermaß (6AZ/6AX, Fairstmuster) gefertigt werden müssen.",
+  "werte": [
+    {
+      "name": "Maßzuwachs Außendurchmesser / Außenmaße bei beidseitiger Beschichtung (Schichtdicke t)",
+      "wert": "2 · t",
+      "einheit": "µm"
+    },
+    {
+      "name": "Maßabnahme Bohrung / Innendurchmesser bei beidseitiger Beschichtung (Schichtdicke t)",
+      "wert": "2 · t",
+      "einheit": "µm"
+    },
+    {
+      "name": "Maßzuwachs Flankendurchmesser metrisches 60°-Gewinde (Flankenschichtdicke t)",
+      "wert": "4 · t",
+      "einheit": "µm"
+    },
+    {
+      "name": "Beispiel Flankendurchmesser-Zuwachs bei 8 µm Zink auf Gewindeflanke (Grundabmaß 6g bei M10)",
+      "wert": 32,
+      "einheit": "µm"
+    },
+    {
+      "name": "Richtwert Standard-Schichtdicke Galvanisch Verzinken (OTN)",
+      "bereich": [8, 12],
+      "einheit": "µm"
+    },
+    {
+      "name": "Schichtdickenbereich Galvanisch Verzinken (Heubach / Futronika)",
+      "bereich": [5, 25],
+      "einheit": "µm"
+    },
+    {
+      "name": "Schichtdickenbereich Galvanisch Verzinken Verbindungselemente (Online-Schrauben)",
+      "bereich": [2, 20],
+      "einheit": "µm"
+    },
+    {
+      "name": "Richtwert Schichtdicke Stück-/Feuerverzinken nach DIN EN ISO 1461 (Futronika)",
+      "bereich": [50, 150],
+      "einheit": "µm"
+    },
+    {
+      "name": "Schichtdickenbereich Feuerverzinken Verbindungselemente (Online-Schrauben)",
+      "bereich": [40, 100],
+      "einheit": "µm"
+    },
+    {
+      "name": "Mittlere Mindestschichtdicke Feuerverzinken nach DIN EN ISO 1461:2022 (< 1,5 mm bis > 6 mm Materialdicke)",
+      "bereich": [45, 85],
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Kohlenstoffstahl"
+    ],
+    "verfahren": [
+      "Galvanisch Verzinken",
+      "Feuerverzinken",
+      "Stückverzinken"
+    ],
+    "feature": [
+      "Passung",
+      "Welle",
+      "Bohrung",
+      "Gewinde",
+      "Außenmaß"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.fairstmuster.de/gewinde-beschichtung.html",
+      "stelle": "fairstmuster.de – Gewinde vor dem Beschichten oder Lackieren vorhalten, Abschnitt Warum die Schicht viermal zählt",
+      "zitat": "Eine Schicht der Dicke t auf der Flanke verschiebt die Flanke in Richtung Achse um t / sin 30° = 2 × t. Weil das auf beiden Seiten des Gewindes passiert, ändert sich der Flankendurchmesser um 4 × t. Außen- und Kerndurchmesser ändern sich dagegen nur um 2 × t.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.fairstmuster.de/gewinde-beschichtung.html",
+      "stelle": "fairstmuster.de – Gewinde vor dem Beschichten oder Lackieren vorhalten, Beispiel M10 6g",
+      "zitat": "Beispiel: 8 µm Zink auf der Flanke machen den Flankendurchmesser eines Bolzens um 32 µm größer – das ist genau das gesamte Grundabmaß der Toleranzlage 6g bei M10 (32 µm).",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.fairstmuster.de/gewinde-beschichtung.html",
+      "stelle": "fairstmuster.de – Gewinde vor dem Beschichten oder Lackieren vorhalten, Hinweise für die Fertigung",
+      "zitat": "In Muttergewinden scheiden sich galvanische Schichten deutlich dünner ab als außen. Deshalb wird der Platz meist im Bolzengewinde vorgehalten.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.fairstmuster.de/gewinde-beschichtung.html",
+      "stelle": "fairstmuster.de – Gewinde vor dem Beschichten oder Lackieren vorhalten, Hinweise zu Wasserstoffversprödung (ISO 4042)",
+      "zitat": "ISO 4042 stuft die Anforderungen nach der Härte ab (Grenzen bei 360 HV und 390 HV). Für sicherheitsrelevante Teile sind Verfahren ohne Wasserstoffeintrag, etwa Zinklamellen nach ISO 10683 oder mechanisches Verzinken, eine Alternative.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://instawerk.de/wissen/online-passungsrechner-nach-iso-286-grenzmasse-passungen",
+      "stelle": "InstaWerk – Passungsrechner und Toleranzrechner nach ISO 286, FAQ Kann eine Beschichtung die Passungsart verändern?",
+      "zitat": "Ja. Eine Beschichtung auf einer Welle vergrößert deren Durchmesser. Eine Beschichtung in einer Bohrung verkleinert den freien Innendurchmesser. Dadurch kann aus einer Spielpassung eine Übergangs- oder Übermaßpassung werden.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.otn-gmbh.at/wp-content/uploads/2021/09/Galvanisch_Verzinken.pdf",
+      "stelle": "OTN Oberflächentechnik – Galvanisch Verzinken, S. 3 (Zinkbad)",
+      "zitat": "Das galvanisch verzinkte Material erhält dadurch folgende Eigenschaften: Standard-Schichtdicke: 8-12 µm Minimum: 5 µm Maximal: 40 µm",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.oberflaechentechnik-heubach.de/galvanisch-verzinken/",
+      "stelle": "Oberflächentechnik Heubach – Galvanisch Verzinken",
+      "zitat": "Die so aufgebrachte Zinkschicht ist beim galvanischen Verzinken mit etwa 5 – 25 μm deutlich dünner als beispielsweise beim Feuerverzinken.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://online-schrauben.de/static/technik/pdf/oberflaechenbehandlungen-galvanisch-verzinken.pdf",
+      "stelle": "Online-Schrauben (A & M Schrauben) – Galvanisch verzinken, S. 1",
+      "zitat": "Die erzielbaren Schichtdicken liegen zwischen 2 und 20 μm. An profilierten Bauteilen, wie Schrauben, Muttern und Bohrungsteilen, entstehen unterschiedliche elektrische Feldstärken bei der Galvanisierung.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://online-schrauben.de/static/technik/pdf/oberflaechenbehandlungen-galvanisch-verzinken.pdf",
+      "stelle": "Online-Schrauben (A & M Schrauben) – Galvanisch verzinken, S. 1 (Schichtdickenverteilung)",
+      "zitat": "Die Gewindespitzen weisen eine stärkere Schichtdicke auf als der Gewindegrund, ebenso die Köpfe und Schaftenden von Schrauben.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.futronika.de/news/korrosionsschutz-verfahren-im-vergleich/",
+      "stelle": "FUTRONIKA AG – Korrosionsschutz-Verfahren im Vergleich (Tabelle Galvanisch verzinkt und Feuerverzinkt)",
+      "zitat": "dünne Zinkschicht, schützt kathodisch rund 5 bis 25 µm Kleinteile, Verbindungselemente, Teile mit Passungen",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://www.futronika.de/news/korrosionsschutz-verfahren-im-vergleich/",
+      "stelle": "FUTRONIKA AG – Korrosionsschutz-Verfahren im Vergleich (Tabelle Feuerverzinkt)",
+      "zitat": "dicke, mit dem Stahl legierte Zinkschicht, schützt kathodisch rund 50 bis 150 µm Stahlbau, Geländer, Gestelle im Außenbereich Verzug bei dünnem Blech, raue Oberfläche, Maßänderung an Bohrungen und Gewinden",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://online-schrauben.de/static/technik/pdf/oberflaechenbehandlungen-feuerverzinkung.pdf",
+      "stelle": "Online-Schrauben (A & M Schrauben) – Feuerverzinkung, S. 1",
+      "zitat": "Die nach dieser Norm geforderte Mindestschichtdicke an der Messstelle von mindestens 40 μm erfordert eine Maßanpassung der Gewinde. Das Untermaß liegt in der Regel im Bolzengewinde mit der Toleranzlage 6az",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://online-schrauben.de/static/technik/pdf/oberflaechenbehandlungen-feuerverzinkung.pdf",
+      "stelle": "Online-Schrauben (A & M Schrauben) – Feuerverzinkung, S. 1 (Schichtdicken und Nachschneidverbot)",
+      "zitat": "erreichbaren Schichtdicken liegen zwischen 40 und 100 μm.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://online-schrauben.de/static/technik/pdf/oberflaechenbehandlungen-feuerverzinkung.pdf",
+      "stelle": "Online-Schrauben (A & M Schrauben) – Feuerverzinkung, S. 1 (Nachschneiden)",
+      "zitat": "Ein Nachschneiden des Bolzengewinde ist nicht zulässig.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://stebagmbh.de/din-en-iso-1461-erklaert/",
+      "stelle": "STEBA GmbH – DIN EN ISO 1461 erklärt, Abschnitt Mindestschichtdicken",
+      "zitat": "Bei nicht geschleuderten Stahlteilen beträgt die mittlere Mindestschichtdicke nach ISO 1461:2022 beispielsweise 45 µm bei Materialdicken unter 1,5 mm und 85 µm bei Materialdicken über 6 mm. Zusätzlich gelten örtliche Mindestwerte.",
+      "abgerufen": "2026-12-19"
+    },
+    {
+      "url": "https://mtb-metall.de/fragen/feuerverzinkt-oder-galvanisch/",
+      "stelle": "MTB Metall – Feuerverzinkt oder galvanisch verzinkt?, Abschnitt Wärmeeintrag",
+      "zitat": "Beim Feuerverzinken durchläuft das ganze Bauteil rund 450 °C. Dünnwandige oder unsymmetrische Konstruktionen können sich verziehen, und wärmebehandelte Zustände verändern sich.",
+      "abgerufen": "2026-12-19"
+    }
+  ],
+  "begruendung": "Weil Zink beim galvanischen Verzinken auf der Oberfläche aufbaut, vergrößert jede Beschichtung Außendurchmesser bzw. -maße beidseitig um 2 · t und verkleinert Bohrungsinnendurchmesser ebenfalls um 2 · t, sodass aus einer Spielpassung eine Übergangs- oder Übermaßpassung werden kann (InstaWerk, Fairstmuster). Bei metrischen 60°-Gewinden wirkt die Flankenneigung (30° zur Achsnormalen) geometrisch verstärkend: Eine Flankenschichtdicke t verschiebt jede Flanke um t / sin 30° = 2 · t und vergrößert den Flankendurchmesser beidseitig um 4 · t, sodass bereits 8 µm Zink auf der Flanke den Flankendurchmesser um 32 µm erhöhen und das Grundabmaß 6g eines M10-Bolzens voll ausfüllen (Fairstmuster).",
+  "ausnahmen": "Abweichungen bei den Richtwerten der Schichtdicke und der Schichtverteilung: (1) Für galvanisches Verzinken nennen OTN 8–12 µm als Standard (min. 5 µm, max. 40 µm), Heubach und Futronika 5–25 µm sowie Online-Schrauben 2–20 µm; an profilierten Teilen wie Gewindespitzen, Schraubenköpfen und Schaftenden lagert sich wegen unterschiedlicher elektrischer Feldstärken mehr Zink ab als im Gewindegrund, während sich Schichten in Muttergewinden dünner abscheiden als außen (Online-Schrauben, Fairstmuster). (2) Bei hochfesten oder gehärteten Teilen ist wegen Wasserstoffversprödung beim galvanischen Verzinken ISO 4042 (Grenzen bei 360 HV und 390 HV) zu beachten bzw. auf Zinklamellen (ISO 10683) oder mechanisches Verzinken auszuweichen (Fairstmuster). (3) Beim Feuerverzinken nennt Futronika 50–150 µm, Online-Schrauben 40–100 µm (mindestens 40 µm am Gewinde) und Steba nach ISO 1461:2022 mittlere Mindestschichtdicken von 45 µm (< 1,5 mm) bis 85 µm (> 6 mm); zusätzlich drohen durch rund 450 °C Badtemperatur Verzug bei dünnwandigen oder unsymmetrischen Teilen sowie Änderungen wärmebehandelter Zustände (MTB Metall, Futronika). Feuerverzinkte Bolzengewinde erfordern ein Untermaß (Toleranzlage 6az) und dürfen nicht nachgeschnitten werden (Online-Schrauben).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenbehandlung_eloxal_verzinken_bruenieren_passivieren"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gewindetoleranzen_metrisch_6h_6g"
+    }
+  ]
+}

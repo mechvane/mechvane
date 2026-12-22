@@ -21,9 +21,12 @@
       "einheit": ""
     },
     {
-      "name": "Zugfestigkeit Rm min. (10 bis 20 mm)",
-      "wert": 250,
-      "einheit": "N/mm²"
+      "name": "Zugfestigkeit Rm min. (castfast 200-250; Seltmann 250-350, getrennt gegossene Probestäbe)",
+      "einheit": "N/mm²",
+      "bereich": [
+        200,
+        250
+      ]
     },
     {
       "name": "0.1% Dehngrenze Rp0,1",
@@ -55,7 +58,7 @@
       "einheit": "HBW"
     },
     {
-      "name": "Waermeleitfaehigkeit",
+      "name": "Waermeleitfaehigkeit (100-500 °C)",
       "bereich": [
         44.5,
         48.5
@@ -63,18 +66,13 @@
       "einheit": "W/(m*K)"
     },
     {
-      "name": "Waermeausdehnungskoeffizient",
+      "name": "Waermeausdehnungskoeffizient (20-200 °C)",
       "wert": 11.7,
       "einheit": "10^-6/K"
     },
     {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 350,
-      "einheit": "°C"
-    },
-    {
-      "name": "Scherfestigkeit τ_B",
-      "wert": 290,
+      "name": "Scherfestigkeit τ_B (290 zu Rm 250, anteilig 230 zu Rm 200)",
+      "bereich": [230, 290],
       "einheit": "MPa"
     }
   ],
@@ -99,7 +97,7 @@
       "Lagerschild"
     ],
     "groesse": [
-      "Wanddicke 10 bis 20 mm"
+      "getrennt gegossene Probestäbe"
     ],
     "festigkeitsklasse": [
       "250"
@@ -127,7 +125,7 @@
     }
   ],
   "begruendung": "Standard-Konstruktionsguss für Werkzeugmaschinenbetten und Gehäuse mit exzellenter Schwingungsdämpfung, hoher Druckfestigkeit und hervorragender spanender Bearbeitbarkeit.",
-  "ausnahmen": "Sehr spröde mit extrem niedriger Bruchdehnung (A < 1 %). Zugfestigkeit ist stark wanddickenabhängig (sinkt bei Wanddicken > 50 mm). Schweißen erfordert aufwendiges Vorwärmen und Spezialzusätze.",
+  "ausnahmen": "Sehr spröde mit extrem niedriger Bruchdehnung (A < 1 %). Zugfestigkeit ist stark wanddickenabhängig (sinkt bei Wanddicken > 50 mm). Schweißen erfordert aufwendiges Vorwärmen und Spezialzusätze. Im Gussteil können die Werte je nach Geometrie abweichen (Seltmann).",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

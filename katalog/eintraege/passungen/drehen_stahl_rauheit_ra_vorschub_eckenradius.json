@@ -1,0 +1,214 @@
+{
+  "id": "drehen_stahl_rauheit_ra_vorschub_eckenradius",
+  "aussage": "Beim Drehen von Stahl hängen die erreichbaren Mittenrauwerte Ra in µm vom Bearbeitungsverfahren sowie maßgeblich vom Vorschub je Umdrehung f [mm/U] und dem Werkzeug-Eckenradius r (rε) [mm] ab: Nach Stauber Stahl werden beim Drehen von Stahl typischerweise beim Schruppen Ra 3,2–12,5 µm, beim Schlichten Ra 0,8–3,2 µm und beim Feindrehen Ra 0,2–0,8 µm erreicht; technisches-zeichnen.net nennt für Längsdrehen mittel Ra 0,8–12,5 µm (fein 0,2 µm, grob 50 µm), für Plandrehen mittel Ra 1,6–12,5 µm (fein 0,4 µm, grob 50 µm) und für Einstechdrehen mittel Ra 4,2–12,5 µm (fein 2,1 µm, grob 25 µm), wobei Ra 0,1 µm durch Drehen nicht mehr erreichbar ist und anschließendes Schleifen erfordert. Für konventionelle Schneidplatten mit Kreisnase wird der theoretische kinematische Mittenrauwert aus Vorschub f und Eckenradius r mit Ra ≈ f² · 1000 / (32 · r) [µm] abgeschätzt; umgestellt nach dem maximal zulässigen Vorschub gilt f_max = √(Ra · 32 · r / 1000) [mm/U] bzw. für den minimalen Eckenradius r_min = f² / (32 · Ra / 1000) [mm] (INNOT, CNCRechner). Gängige Eckenradien sind 0,4 mm für schlanke Werkstücke und leichtes Schlichten, 0,8 mm als Universalwahl und 1,2–1,6 mm für Schruppen und steife Bauteile; in der Praxis bleibt der Vorschub meist unter dem halben Eckenradius (INNOT). Für Ra 0,8 µm liegen die theoretischen Maximalvorschübe je nach Radius (0,4 bis 1,6 mm) bei 0,10 bis 0,20 mm/U, für Ra 1,6 µm bei 0,14 bis 0,29 mm/U und für Ra 3,2 µm bei 0,20 bis 0,40 mm/U (INNOT).",
+  "werte": [
+    {
+      "name": "Ra Drehen von Stahl – Feindrehen (Stauber Stahl)",
+      "bereich": [0.2, 0.8],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Drehen von Stahl – Schlichten (Stauber Stahl)",
+      "bereich": [0.8, 3.2],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Drehen von Stahl – Schruppen (Stauber Stahl)",
+      "bereich": [3.2, 12.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Längsdrehen mittel (technisches-zeichnen.net)",
+      "bereich": [0.8, 12.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Längsdrehen fein (technisches-zeichnen.net)",
+      "wert": 0.2,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Plandrehen mittel (technisches-zeichnen.net)",
+      "bereich": [1.6, 12.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Plandrehen fein (technisches-zeichnen.net)",
+      "wert": 0.4,
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Einstechdrehen mittel (technisches-zeichnen.net)",
+      "bereich": [4.2, 12.5],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra Einstechdrehen fein (technisches-zeichnen.net)",
+      "wert": 2.1,
+      "einheit": "µm"
+    },
+    {
+      "name": "Theoretischer Mittenrauwert Ra aus Vorschub f und Eckenradius r (Drehen, r in mm, f in mm/U)",
+      "wert": "f² · 1000 / (32 · r)",
+      "einheit": "µm"
+    },
+    {
+      "name": "Maximaler theoretischer Vorschub f_max für Ziel-Ra (r in mm, Ra in µm)",
+      "wert": "√(Ra · 32 · r / 1000)",
+      "einheit": "mm/U"
+    },
+    {
+      "name": "Minimaler theoretischer Eckenradius r_min für Ziel-Ra (f in mm/U, Ra in µm)",
+      "wert": "f² / (32 · Ra / 1000)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Eckenradius r für schlanke Bauteile und leichtes Schlichten (INNOT)",
+      "wert": 0.4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Eckenradius r universelle Standardwahl beim Drehen (INNOT)",
+      "wert": 0.8,
+      "einheit": "mm"
+    },
+    {
+      "name": "Eckenradius r für Schruppen und steife Bauteile (INNOT)",
+      "bereich": [1.2, 1.6],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximaler theoretischer Vorschub für Ziel-Ra 0,8 µm (r = 0,4 bis 1,6 mm, INNOT)",
+      "bereich": [0.1, 0.2],
+      "einheit": "mm/U"
+    },
+    {
+      "name": "Maximaler theoretischer Vorschub für Ziel-Ra 1,6 µm (r = 0,4 bis 1,6 mm, INNOT)",
+      "bereich": [0.14, 0.29],
+      "einheit": "mm/U"
+    },
+    {
+      "name": "Maximaler theoretischer Vorschub für Ziel-Ra 3,2 µm (r = 0,4 bis 1,6 mm, INNOT)",
+      "bereich": [0.2, 0.4],
+      "einheit": "mm/U"
+    },
+    {
+      "name": "Zulässiger Freiflächenverschleiß vor Schneidenwechsel (INNOT)",
+      "wert": 0.2,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Metalle"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Längsdrehen",
+      "Plandrehen",
+      "Einstechdrehen",
+      "Schlichten",
+      "Feindrehen"
+    ],
+    "feature": [
+      "Oberflächenrauheit",
+      "Drehteil",
+      "Passfläche",
+      "Funktionsfläche"
+    ],
+    "groesse": [
+      "r = 0,4 mm",
+      "r = 0,8 mm",
+      "r = 1,2–1,6 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.stauberstahl.com/fileadmin/Bilder/Wiki/Download_PDFs/Oberflaechenguete_von_Stahl.pdf",
+      "stelle": "Stauber Stahl – Oberflächengüte von Stahl, Verfahrenstabelle (drehen schruppen/schlichten/feindrehen) und N-Klassen-Tabelle",
+      "zitat": "drehen schlichten Ra 0,8 - 3,2 µm Oberflächengüte hängt stark vom Vorschub, Werkzeug-Eckenradius und Schnitttiefe ab",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.stauberstahl.com/fileadmin/Bilder/Wiki/Download_PDFs/Oberflaechenguete_von_Stahl.pdf",
+      "stelle": "Stauber Stahl – Oberflächengüte von Stahl, N-Klasse 5 (Ra 0,4 µm)",
+      "zitat": "Die hochwertige Oberfläche fühlt sich glatt an mit leichtem mattem Glanz, erreicht durch Schleifen , Feindrehen, Schmirgelpolieren, Läppen oder Grobhonen.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.technisches-zeichnen.net/technisches-zeichnen/diverses/rauheit-fertigungsverfahren.php",
+      "stelle": "technisches-zeichnen.net – Oberfläche: Rauheit & Fertigungsverfahren, Tabelle Längs-/Plan-/Einstechdrehen und Anwendungshinweis",
+      "zitat": "Zielt man auf eine Rauheit von z.B. Ra 0,1 ab, ist dies mit dem Fertigungsverfahren Drehen nicht mehr zu erreichen. Somit wird eine anschließende Schleifbearbeitung erforderlich.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.innot-it.com/en/raggio-punta-rugosita-avanzamento/",
+      "stelle": "INNOT – Nose radius and surface roughness: which feed for the finish you need, Sections The formulas & Maximum feed for the required roughness",
+      "zitat": "Ra ≈ fn² × 1000 / (32 × r) — arithmetic mean roughness in µm, with fn in mm/rev and r in mm.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.innot-it.com/en/raggio-punta-rugosita-avanzamento/",
+      "stelle": "INNOT – Nose radius and surface roughness, Sections Maximum feed & Large or small radius?",
+      "zitat": "As a rule: 0.4 mm for slender parts and light finishing, 0.8 mm as the universal choice, 1.2–1.6 mm for roughing and rigid parts.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.innot-it.com/en/raggio-punta-rugosita-avanzamento/",
+      "stelle": "INNOT – Nose radius and surface roughness, Section Why roughness is higher on the machine",
+      "zitat": "On the real part roughness gets worse with vibration, built-up edge, edge wear and chips scratching the surface.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.innot-it.com/en/raggio-punta-rugosita-avanzamento/",
+      "stelle": "INNOT – Nose radius and surface roughness, Section Why roughness is higher on the machine (Flank wear)",
+      "zitat": "change the edge before flank wear exceeds about 0.2 mm.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.innot-it.com/en/raggio-punta-rugosita-avanzamento/",
+      "stelle": "INNOT – Nose radius and surface roughness, Section Large or small radius?",
+      "zitat": "A large radius allows higher feeds for the same roughness and strengthens the tip, but it increases the radial force: on thin parts or long boring bars it can cause vibration.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.innot-it.com/en/raggio-punta-rugosita-avanzamento/",
+      "stelle": "INNOT – Nose radius and surface roughness, Tabellenhinweis f zu r",
+      "zitat": "As a practical reference the feed usually stays below half the nose radius.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.cncrechner.de/rechner/oberflaechenrauheit/",
+      "stelle": "CNCRechner – Ra/Rz Tabelle und Umrechnung, Abschnitte Verwendete Formeln und Oberflächenrauheit in der CNC-Fertigung",
+      "zitat": "In der Praxis kann die gemessene Rauheit deutlich über dem theoretischen Wert liegen. Faktoren wie Werkzeugverschleiß, Maschinensteifigkeit und Werkstoffeigenschaften haben erheblichen Einfluss.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://vibromera.eu/de/calculators/turning-surface-finish/",
+      "stelle": "Vibromera – Worksheet für konventionelles Drehen: Wellenrillen und Ra-Geometrie",
+      "zitat": "Werkzeugkantengeometrie, Wischfunktionen, Rundlauf Fehler, Schwingungen, Materialverhalten, aufgebauter Rand, Verschleiß, Schnittbedingungen und die Messvorschrift bleiben außerhalb der Berechnung.",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Beim Drehen bildet die Schneidenspitze bei jeder Werkstückumdrehung eine Vorschubrille ab, deren Tiefe quadratisch mit dem Vorschub f steigt und umgekehrt proportional zum Eckenradius r sinkt: Ein größerer Vorschub vertieft die Rillen, ein größerer Eckenradius glättet sie (INNOT, CNCRechner). Daher sinkt der theoretische Mittenrauwert mit Ra ≈ f² · 1000 / (32 · r) quadratisch bei reduziertem Vorschub. Ein großer Eckenradius erhöht allerdings die Radialkraft und kann an schlanken Werkstücken oder langen Bohrstangen Schwingungen auslösen, weshalb dort kleinere Eckenradien (0,4 mm) gegenüber der Standardgröße (0,8 mm) oder großen Schruppradien (1,2–1,6 mm) bevorzugt werden (INNOT).",
+  "ausnahmen": "(1) Die Formel Ra ≈ f² · 1000 / (32 · r) ist eine idealisierte kinematische Näherung für konventionelle Kreisnasen-Schneidplatten und keine normative Messgröße nach ISO (Vibromera). (2) Auf der realen Maschine fällt Ra durch Schwingungen/Rattern, Aufbauschneidenbildung, Schneidkantenverschleiß (Schneide vor ca. 0,2 mm Freiflächenverschleiß wechseln), Rundlauffehler, Spänekratzer, Maschinensteifigkeit und Werkstoffverhalten oft deutlich höher aus als theoretisch berechnet (INNOT, CNCRechner, Vibromera). (3) Schneidplatten mit Wiper-/Wischgeometrie oder speziellen Schlichtspanbrechern weichen von diesem Kreisnasenmodell ab und werden von der Formel nicht abgebildet (Vibromera, INNOT). (4) Sehr glatte Anforderungen wie Ra 0,1 µm liegen unterhalb der üblichen Grenzen des Drehens und erfordern eine anschließende Schleifbearbeitung (technisches-zeichnen.net).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_passungen_gleit_press_dicht"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "oberflaechenrauheit_rz_ra_zuordnung_it_grad"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schleifen_rauheit_ra_verfahren_schleifkorn"
+    }
+  ]
+}

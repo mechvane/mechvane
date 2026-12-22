@@ -29,18 +29,18 @@
     "groesse": [],
     "festigkeitsklasse": []
   },
-  "herkunft": "lehrbuch",
+  "herkunft": "hersteller",
   "quellen": [
     {
-      "url": "https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf",
-      "stelle": "S. 8",
-      "zitat": "",
-      "abgerufen": "2026-10-21"
+      "url": "https://www.protolabs.com/resources/design-tips/cutting-corners-on-injection-molded-parts/",
+      "stelle": "Abschnitt Ecken (inside/outside radius)",
+      "zitat": "Rather than leaving these corners sharp, a radius equal to at least 0.5 times the adjacent wall thickness should be used. [...] rounded to three times that amount, or 1.5 times the thickness of the nearest wall.",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "R_in < 0,5 * T verdreifacht die Kerbspannungen unter Stoßbelastung. Scharfe Außenecken führen zu Wanddickenaufdickungen und Einfallstellen.",
-  "ausnahmen": "Werkzeugtrennungen.",
+  "begruendung": "Scharfe Ecken erzeugen beim Spritzgießen Spannungen (Protolabs).",
+  "ausnahmen": "",
   "haerte": "fehler",
-  "pruefstatus": "nicht_belegt",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

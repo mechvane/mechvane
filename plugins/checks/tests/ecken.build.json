@@ -1,0 +1,185 @@
+{
+ "comment": "Plate with R5 corners, a hole behind one corner and one near a wall; a disc left in two arcs, the hole in the small one: an arc counts where it faces the hole (#397)",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 6,
+    "name": "Plate"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      0,
+      0,
+      3
+     ],
+     [
+      60,
+      0,
+      3
+     ],
+     [
+      0,
+      40,
+      3
+     ],
+     [
+      60,
+      40,
+      3
+     ]
+    ],
+    "radius": 5,
+    "name": "Corners"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     10,
+     10,
+     6
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6,
+    "name": "Behind"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     50,
+     34,
+     6
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6,
+    "name": "Near"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 80,
+    "height": 10,
+    "base": [
+     200,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Disc",
+    "body_name": "Disc"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "K"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      186.0,
+      -24.2487
+     ],
+     [
+      170.0,
+      -51.9615
+     ],
+     [
+      203.2715,
+      -74.9286
+     ],
+     [
+      234.4146,
+      -49.1491
+     ],
+     [
+      216.0601,
+      -22.9363
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      175.7513,
+      -14.0
+     ],
+     [
+      148.0385,
+      -30.0
+     ],
+     [
+      125.0714,
+      3.2715
+     ],
+     [
+      150.8509,
+      34.4146
+     ],
+     [
+      177.0637,
+      16.0601
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "K",
+    "distance": 10,
+    "operation": "cut",
+    "name": "Cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     174.1906,
+     -25.8094,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6,
+    "name": "Lug"
+   }
+  }
+ ]
+}

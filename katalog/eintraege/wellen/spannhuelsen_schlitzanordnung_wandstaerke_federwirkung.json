@@ -1,6 +1,6 @@
 {
   "id": "spannhuelsen_schlitzanordnung_wandstaerke_federwirkung",
-  "aussage": "Bei geschlitzten Spannhülsen (Spannstiften) wird die radiale Federwirkung durch das Zusammendrücken des längsgeschlitzten Federstahlrohrs in der Aufnahmebohrung (Toleranzfeld H12) erzeugt, wobei sich die Hauptfederwirkung auf den geschlossenen Bereich gegenüber dem Schlitz konzentriert (MISUMI). Für die Schlitzrichtung unter Querkraft F gilt nach Bossard: Wird eine steife Verbindung mit höherer Belastbarkeit gefordert, liegt der Schlitz quer (90°) zur Kraftrichtung F; liegt der Schlitz in Richtung der Kraft F, entsteht eine weichere Verbindung mit geringerer Belastbarkeit und kleinem Federweg in Kraftrichtung. Bei Bolzensicherungen ist der Schlitz dem Bolzen abgewandt einzubauen (THIELE), und beim Einsetzen dürfen die Schlitzkanten nicht in die Bohrungswand schneiden. Zur Erhöhung der Scherkraft lassen sich zwei Spannhülsen ineinanderstecken (z. B. d = 3,5/2 bis 20/12 mm), wobei der innere Schlitz um 90° bis 180° versetzt zum äußeren Schlitz anzuordnen ist; bei automatischer Zuführung verhindern Zahnschlitze oder Wellen-/Trapezformen (Verkettungssperre) ein Ineinanderschieben. Die Wandstärke s richtet sich nach der Beanspruchung: Die schwere Ausführung nach DIN EN ISO 8752 (ersetzt DIN 1481, s = 0,2 bis 9,5 mm für d = 1..50 mm) besitzt etwa die doppelte Wandstärke der leichten Ausführung nach DIN EN ISO 13337 (entspricht DIN 7346, s = 0,2 bis 5,0 mm für d = 2..50 mm) und wird für hohe Scher- und Stoßlasten gewählt, während die leichte Ausführung für geringere Lasten, niedrigere Einpresskräfte und dünnwandige oder weiche Bauteile dient.",
+  "aussage": "Bei geschlitzten Spannhülsen (Spannstiften) wird die radiale Federwirkung durch das Zusammendrücken des längsgeschlitzten Federstahlrohrs in der Aufnahmebohrung (Toleranzfeld H12) erzeugt, wobei sich die Hauptfederwirkung auf den geschlossenen Bereich gegenüber dem Schlitz konzentriert (MISUMI). Für die Schlitzrichtung unter Querkraft F gilt nach Bossard: Wird eine steife Verbindung mit höherer Belastbarkeit gefordert, liegt der Schlitz quer (90°) zur Kraftrichtung F; liegt der Schlitz in Richtung der Kraft F, entsteht eine weichere Verbindung mit geringerer Belastbarkeit und kleinem Federweg in Kraftrichtung. Bei Bolzensicherungen ist der Schlitz dem Bolzen abgewandt einzubauen (THIELE). Zur Erhöhung der Scherkraft lassen sich zwei Spannhülsen ineinanderstecken (z. B. d = 3,5/2 bis 20/12 mm), wobei der innere Schlitz um 90° bis 180° versetzt zum äußeren Schlitz anzuordnen ist; bei automatischer Zuführung verhindern Zahnschlitze oder Wellen-/Trapezformen (Verkettungssperre) ein Ineinanderschieben. Die Wandstärke s richtet sich nach der Beanspruchung: Die schwere Ausführung nach DIN EN ISO 8752 (ersetzt DIN 1481, s = 0,2 bis 9,5 mm für d = 1..50 mm) besitzt etwa die doppelte Wandstärke der leichten Ausführung nach DIN EN ISO 13337 (entspricht DIN 7346, s = 0,2 bis 5,0 mm für d = 2..50 mm) und wird für hohe Scher- und Stoßlasten gewählt, während die leichte Ausführung für geringere Lasten, niedrigere Einpresskräfte und dünnwandige oder weiche Bauteile dient.",
   "werte": [
     {
       "name": "Schlitzrichtung quer zur Querkraft F für steife, hochbelastbare Verbindung (Bossard)",
@@ -9,17 +9,26 @@
     },
     {
       "name": "Schlitzversatz zwischen innerem und äußerem Spannstift bei Doppelstift-Anordnung (ISO 8752)",
-      "bereich": [90, 180],
+      "bereich": [
+        90,
+        180
+      ],
       "einheit": "°"
     },
     {
       "name": "Wandstärke s schwere Ausführung DIN EN ISO 8752 (d = 1..50 mm)",
-      "bereich": [0.2, 9.5],
+      "bereich": [
+        0.2,
+        9.5
+      ],
       "einheit": "mm"
     },
     {
       "name": "Wandstärke s leichte Ausführung DIN EN ISO 13337 (d = 2..50 mm)",
-      "bereich": [0.2, 5.0],
+      "bereich": [
+        0.2,
+        5.0
+      ],
       "einheit": "mm"
     },
     {
@@ -123,8 +132,8 @@
       "abgerufen": "2026-12-11"
     }
   ],
-  "begruendung": "Durch den durchgehenden Längsschlitz besitzt eine Spannhülse über ihren Umfang keine gleichmäßige Steifigkeit: Der geschlossene Bogen gegenüber dem Schlitz übernimmt die Hauptfederwirkung, während der offene Spalt in Querrichtung nachgibt. Liegt der Schlitz quer (90°) zur Querkraft, stützen sich die geschlossenen Mantelhälften gegen die Bohrungswand ab und bilden eine steife, hochbelastbare Verbindung; zeigt der Schlitz in Kraftrichtung, kann der Stift unter Last einfedern, was die Tragfähigkeit senkt. Entsprechend bestimmt die Wandstärke s sowohl den tragenden Scherquerschnitt als auch die radiale Federsteifigkeit: Zu steife (schwere) Hülsen erfordern hohe Einpresskräfte und können dünnwandige oder weiche Bohrungen beschädigen, während zu dünne (leichte) Hülsen unter hohen Stoß- oder Schwinglasten vorzeitig ermüden oder wandern.",
-  "ausnahmen": "Wird bei stark wechselnden Lastrichtungen oder dynamischen Stoßbelastungen eine richtungsunabhängige, gleichmäßige radiale Federwirkung benötigt, sind Spiralspannstifte (ISO 8750 Regelausführung, ISO 8748 schwere Ausführung) geschlitzten Spannhülsen vorzuziehen, da sich bei ihnen die Federung über mehrere Windungen gleichmäßig verteilt. Bei einzelnen Durchmessern weicht das Wandstärkenverhältnis leicht von exakt 2:1 ab (z. B. d = 8 mm: s = 1,5 mm bei ISO 8752 vs. 0,75 mm bei ISO 13337; d = 25 mm: 5,0 mm vs. 2,0 mm; d = 40 mm: 7,5 mm vs. 4,0 mm laut Mecanindus-Vogelsang). Spannstifte sind nur zum einmaligen Einbau bestimmt (THIELE), da ausgebaute Stifte an Vorspannung verlieren. Im MISUMI-Techblog steht redaktionell irrtümlich „ISO 8252“ statt ISO 8752.",
+  "begruendung": "Durch den durchgehenden Längsschlitz konzentriert sich die Hauptfederwirkung auf den geschlossenen Bereich gegenüber dem Schlitz (MISUMI). Die Lage des Schlitzes zur Kraftrichtung bestimmt nach Bossard Steifigkeit und Belastbarkeit der Verbindung: quer (90°) zur Kraft steif und höher belastbar, in Kraftrichtung weicher mit geringerer Belastbarkeit.",
+  "ausnahmen": "Bei einzelnen Durchmessern weicht das Wandstärkenverhältnis leicht von exakt 2:1 ab (z. B. d = 8 mm: s = 1,5 mm bei ISO 8752 vs. 0,75 mm bei ISO 13337; d = 25 mm: 5,0 mm vs. 2,0 mm; d = 40 mm: 7,5 mm vs. 4,0 mm laut Mecanindus-Vogelsang). Spannstifte sind nur zum einmaligen Einbau bestimmt (THIELE), da ausgebaute Stifte an Vorspannung verlieren. Im MISUMI-Techblog steht redaktionell irrtümlich „ISO 8252“ statt ISO 8752. Wikipedia nennt schwere Spannstifte (EN ISO 8752) „nur an einem Ende angefast“; das weicht von REYHER (bis 8 mm zwei Fasen) im Eintrag spannhuelsen_iso8752_iso13337_bohrung_h12_endenfasen ab.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

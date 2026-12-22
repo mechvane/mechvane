@@ -56,8 +56,8 @@
     }
   ],
   "begruendung": "Einschraubtiefe skaliert mit der Werkstoffscherfestigkeit tau_B; die Gesamteinschraubtiefe addiert m_zu ≈ 2*P für Fasen und unvollständige Gewindegänge.",
-  "ausnahmen": "",
+  "ausnahmen": "Die Einschraubtiefen sind aus dem Diagramm S. 154 abgelesen (8.8: meff/d etwa 1,05 bei 250 N/mm² und etwa 0,83 bei 320 N/mm², zuzüglich 2 x P). Nicht belegt sind die Scherfestigkeiten 250 und 320 N/mm² für Messing: Die Quelle nennt Messing nicht. Zum Vergleich: einschraubtiefe_werkstoffgruppen (EcomFasteners 1,5 x d).",
   "haerte": "hinweis",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "nicht_belegt",
   "beziehungen": []
 }

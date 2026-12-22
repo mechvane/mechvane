@@ -1,0 +1,175 @@
+{
+  "id": "mechvane-bolted",
+  "name": "Mechvane: Bolted connection",
+  "version": "0.2.0",
+  "description": "Bolts touching parts together in one step: drills every part on the axis, seats screw, washers and nut from the parts library and joins them. Screw length from the stack, thread engagement from the material.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "mechvane-bolted.wasm",
+    "commands": [
+      "inspect.classify_points",
+      "inspect.interference",
+      "inspect.measure",
+      "model.edges",
+      "model.faces",
+      "parts.fastener",
+      "parts.library",
+      "sketch.inspect",
+      "solid.hole",
+      "view.pick"
+    ],
+    "entries": [
+      {
+        "name": "bolted-connection",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "at",
+            "size"
+          ],
+          "properties": {
+            "at": {
+              "type": "array",
+              "title": "Where",
+              "description": "Flat faces, sketch points or circular edges (their centre) on the outer side of the stack",
+              "minItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "sketch_point",
+                  "edge",
+                  "face"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Size",
+              "enum": [
+                "M3",
+                "M4",
+                "M5",
+                "M6",
+                "M8",
+                "M10",
+                "M12"
+              ],
+              "default": "M6"
+            },
+            "connection": {
+              "type": "string",
+              "title": "Connection",
+              "default": "through",
+              "oneOf": [
+                {
+                  "const": "through",
+                  "title": "Through, with nut"
+                },
+                {
+                  "const": "blind",
+                  "title": "Thread in the last part"
+                }
+              ]
+            },
+            "head": {
+              "type": "string",
+              "title": "Head",
+              "default": "cap",
+              "oneOf": [
+                {
+                  "const": "cap",
+                  "title": "Cap screw ISO 4762"
+                },
+                {
+                  "const": "countersunk",
+                  "title": "Countersunk ISO 10642"
+                }
+              ]
+            },
+            "recess": {
+              "type": "boolean",
+              "title": "Sink the cap head",
+              "default": true
+            },
+            "washer_head": {
+              "type": "boolean",
+              "title": "Washer under the head",
+              "default": false
+            },
+            "washer_nut": {
+              "type": "boolean",
+              "title": "Washer under the nut",
+              "default": true
+            },
+            "fit": {
+              "type": "string",
+              "title": "Clearance hole (ISO 273)",
+              "enum": [
+                "close",
+                "normal",
+                "loose"
+              ],
+              "default": "normal"
+            },
+            "material": {
+              "type": "string",
+              "title": "Material of the threaded part (empty: the body's own)"
+            },
+            "count": {
+              "type": "integer",
+              "title": "Bolts on a circle",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 36
+            },
+            "circle_diameter": {
+              "type": "number",
+              "title": "Bolt circle diameter",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm"
+            },
+            "start_angle": {
+              "type": "number",
+              "title": "First bolt at",
+              "default": 0,
+              "unit": "deg"
+            },
+            "grade": {
+              "type": "string",
+              "title": "Fastener material",
+              "enum": [
+                "8.8",
+                "10.9",
+                "12.9",
+                "A2",
+                "A4"
+              ],
+              "default": "8.8"
+            },
+            "name": {
+              "type": "string",
+              "title": "Name"
+            }
+          },
+          "x-solidcraft-icon": "icons/bolted_connection.svg"
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 20000000000,
+      "memory_mib": 64,
+      "host_calls": 256,
+      "deadline_ms": 30000
+    }
+  }
+}

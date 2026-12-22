@@ -3,9 +3,15 @@
   "aussage": "Frei mitdrehende Federringe und Zahnscheiben bieten minimalen bis keinen Schutz gegen Losdrehen.",
   "werte": [],
   "geltungsbereich": {
-    "werkstoff": ["Stahl", "Titan", "Aluminium"],
-    "verfahren": ["Schraubverbindung"],
-    "feature": ["Federring", "Zahnscheibe", "Schraubensicherung"],
+    "werkstoff": [],
+    "verfahren": [
+      "Schraubverbindung"
+    ],
+    "feature": [
+      "Federring",
+      "Zahnscheibe",
+      "Schraubensicherung"
+    ],
     "groesse": [],
     "festigkeitsklasse": []
   },
@@ -18,7 +24,7 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Die Federsteifigkeit herkömmlicher Federringe ist im Verhältnis zur Schraubensteifigkeit vernachlässigbar gering. Nach dem Anziehen wirken sie wie einfache Unterlegscheiben ohne Sperreffekt.",
+  "begruendung": "NASA-STD-5020B, Appendix B.2 d: Frei mitdrehende Federringe und Zahnscheiben bieten minimale, wenn überhaupt eine, Sicherungswirkung.",
   "ausnahmen": "",
   "haerte": "fehler",
   "pruefstatus": "automatisch",

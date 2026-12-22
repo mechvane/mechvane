@@ -1,0 +1,127 @@
+{
+  "id": "waelzlager_lebensdauerbeiwert_aiso_iso281",
+  "aussage": "Der Lebensdauerbeiwert a_ISO nach DIN ISO 281 (bei SKF als a_SKF bzw. in Hochschulunterlagen auch als a_DIN bezeichnet) erweitert die nominelle Lebensdauer L10 zur erweiterten modifizierten Lebensdauer L_nm = a1 · a_ISO · L10 (bzw. L_nmh = (10^6 / (60 · n)) · L_nm), indem er Schmierfilmaufbau, Schmierstoffverunreinigung und Werkstoffermüdungsgrenze im Wälzkontakt gemeinsam erfasst (NTN/Wälzlagerwissen, HS Anhalt, SKF). Er ist eine Funktion der kombinierten Kenngröße (e_c · C_u / P) und des Viskositätsverhältnisses κ = ν / ν1: a_ISO = f(e_c · C_u / P, κ), wobei e_c (SKF η_c) der Verunreinigungsbeiwert, C_u (SKF P_u, nach ISO 281:2007 entsprechend 1 500 MPa Kontaktspannung bei gutem Wälzlagerstahl empfohlen) die Ermüdungsgrenzbelastung und P die dynamisch äquivalente Lagerbelastung ist. Bestimmt wird a_ISO entweder aus vier nach Lagerbauart getrennten Diagrammsätzen der DIN ISO 281 (Radialkugellager, Radialrollenlager, Axialkugellager, Axialrollenlager) oder rechnerisch über die explizite Näherungsfunktion der DIN ISO 281 in der Fassung von HS Anhalt Folie 40: a_ISO = a_SKF = a_DIN = (1/10) · 1 / [1 − (A − B / κ^C)^D · (η_c · P_u / (G · P))^E]^F, mit Konstanten A bis G je Lagerbauart und κ-Bereich (0,1 ≤ κ < 0,4; 0,4 ≤ κ < 1,0; 1,0 ≤ κ < 4,0), tabelliert auf HS Anhalt Folie 40 (z. B. Radial-Kugellager, 0,1 ≤ κ < 0,4: A 2,56705, B 2,26492, C 0,0543806, D 0,83, E 1/3, F 9,300, G 1,0; Radial-Rollenlager, 0,1 ≤ κ < 0,4: A 1,58592, B 1,39926, C 0,0543806, D 1,00, E 0,4, F 9,185, G 1,0). Gültigkeitsgrenzen: Für κ < 0,1 ist das Modell ungültig (Auslegung über statische Sicherheit s0), für κ > 4 wird mit κ = 4 gerechnet, und der Lebensdauerbeiwert ist auf a_ISO <= 50 begrenzt (NTN, HS Anhalt, SKF). SKF unterscheidet im a_SKF-Diagramm zudem drei Bereiche: Area A (hohe Last und/oder starke Eindrückungen, Schmierung hilft kaum), Area B (hohes a_SKF bei kleinem L10, Sensitivitätsprüfung nötig) und den robusten Auslegungsbereich Area C (P_u <= P <= 0,5 · C für Kugellager bzw. P_u <= P <= 0,33 · C für Rollenlager).",
+  "werte": [
+    {
+      "name": "Abhängigkeitsfunktion Lebensdauerbeiwert a_ISO (DIN ISO 281)",
+      "wert": "f(e_c · C_u / P, κ)",
+      "einheit": ""
+    },
+    {
+      "name": "Erweiterte modifizierte Lebensdauer L_nm (DIN ISO 281)",
+      "wert": "a1 · a_ISO · L10",
+      "einheit": "10^6 Umdrehungen"
+    },
+    {
+      "name": "Obergrenze Lebensdauerbeiwert a_ISO (DIN ISO 281 / NTN / HS Anhalt)",
+      "wert": 50,
+      "einheit": ""
+    },
+    {
+      "name": "Untergrenze Gültigkeit Viskositätsverhältnis κ für a_ISO (NTN / HS Anhalt / SKF)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Kappungsgrenze Viskositätsverhältnis κ für a_ISO (NTN / HS Anhalt)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Empfohlene Kontaktspannung für Ermüdungsgrenzbelastung C_u (ISO 281:2007, NTN)",
+      "wert": 1500,
+      "einheit": "MPa"
+    },
+    {
+      "name": "Robuster Belastungsbereich Area C für Kugellager (SKF a_SKF)",
+      "wert": "Pu <= P <= 0,5 · C",
+      "einheit": ""
+    },
+    {
+      "name": "Robuster Belastungsbereich Area C für Rollenlager (SKF a_SKF)",
+      "wert": "Pu <= P <= 0,33 · C",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "100Cr6"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Schmierungsauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Radialkugellager",
+      "Radialrollenlager",
+      "Axialkugellager",
+      "Axialrollenlager",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Abschnitt aISO und Diagramm-Einschränkungen",
+      "zitat": "aISO Lebensdauerbeiwert für die Betriebsbedingungen aISO = f (ec × Cu ÷ P, κ)",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Gültigkeitsgrenzen und vier Lagerbauarten",
+      "zitat": "In den abgebildeten Diagrammen ist die Beziehung zwischen Cu/P, ec, κ und aISO von verschiedenen Lagertypen dargestellt. Die Verwendung der Abbildung unterliegt den Einschränkungen, dass der Lebensdauerbeiwert auf aISO ≤ 50 begrenzt ist und bei κ > 4 der Wert von κ = 4 anzunehmen ist. Der Ansatz ist zudem nicht gültig für κ < 0,1. In den Abbildungen sind Angaben zum Lebensdauerbeiwert aISO von (v. l. n. r.) Radialkugellagern, Radialrollenlagern, Axialkugellagern und Axialrollenlagern vorhanden.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Ermüdungsgrenzbelastung Cu und Dauerfestigkeits-Kontaktspannung",
+      "zitat": "Bei einer maximalen Kontaktspannung von 1500 MPa wird das Lager in der Regel als dauerfest bezeichnet (Lagerbelastung unterhalb der Grenzbelastung Cu).",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 40 (Explizite Berechnung laut DIN ISO 281)",
+      "zitat": "Gleichung gilt für κ > 0,1 und κmax = 4 (auch wenn κ > 4) − Grundsätzlich ist aSKF bzw. aDIN auf den Wert 50 zu begrenzen.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, Life modification factor, aSKF, S. 94–95",
+      "zitat": "The life modification factor aSKF expands the [...] scope of the basic rating life model, L10, [...] which depends purely on load and size, by [...] taking the following important operational [...] • the fatigue load limit in relation to the act- [...] ing bearing equivalent load (Pu/P) [...] • the effect of the contamination level in the [...] • the lubrication condition (viscosity ratio κ)",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, Area C load ranges, S. 94",
+      "zitat": "In the load level domain, area C has the [...] – Pu ≤ P ≤ 0,5 C for ball bearings [...] – Pu ≤ P ≤ 0,33 C for roller bearings",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Moderne Wälzlager aus hochwertigem Werkstoff erreichen bei sauberem, ausreichend tragfähigem Schmierfilm und geringer Kontaktbeanspruchung deutlich höhere Lebensdauern als nach der rein lastabhängigen nominellen Lebensdauer L10, bis hin in den Dauerfestigkeitsbereich unterhalb von Cu; umgekehrt verkürzen Mangelschmierung (kleines κ) und Feststoffverunreinigungen (kleines e_c) die Lebensdauer erheblich (NTN, SKF). Der Beiwert a_ISO bildet diese gegenläufigen Einflüsse über das Verhältnis (e_c · C_u / P) und das Viskositätsverhältnis κ in einer einheitlichen Korrektur ab (NTN, SKF, HS Anhalt).",
+  "ausnahmen": "Abgrenzungen und Einschränkungen aus den Quellen: (1) Für κ < 0,1 ist das a_ISO-/a_SKF-Verfahren nicht anwendbar; die Lagerauslegung erfolgt dann über die statische Tragsicherheit s0 (NTN, SKF). (2) Werte κ > 4 werden auf κ = 4 gedeckelt, und der Faktor selbst wird stets auf a_ISO <= 50 begrenzt (NTN, HS Anhalt). (3) Die bauartspezifischen Konstanten (A bis G) der expliziten Näherungsgleichung stehen für die vier Lagerbauarten und drei κ-Bereiche in der Tabelle auf HS Anhalt Folie 40 (Folie 39 enthält sie nicht). (4) SKF verwendet in seinen Produktkatalogen für SKF-Explorer-Lager auf der Horizontalachse eine gegenüber Basic-Design-Lagern günstigere Skala für η_c · (P_u / P) (SKF S. 94–95). (5) Betriebsspiel, Lagerverkippung und interne Lastverteilung werden von a_ISO nach DIN ISO 281 nicht direkt erfasst; hierfür dient die Referenzlebensdauer nach ISO/TS 16281 (NTN).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_viskositaetsverhaeltnis_kappa_mischreibung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_verunreinigungsbeiwert_ec_iso281"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_ermuedungsgrenzbelastung_cu"
+    }
+  ]
+}

@@ -1,13 +1,7 @@
 {
   "id": "wellenabsatz_mindest_uebergangsradius",
-  "aussage": "An reinen Wellenabsätzen ohne Freistich muss der Übergangsradius mindestens r >= 0,05 * d betragen.",
-  "werte": [
-    {
-      "name": "Mindest-Übergangsradius zu Wellendurchmesser",
-      "wert": 0.05,
-      "einheit": "x Wellendurchmesser"
-    }
-  ],
+  "aussage": "An Wellenabsätzen ohne Freistich soll der Übergangsradius nicht scharfkantig ausgeführt werden; ein Zahlenwert für das Mindestverhältnis r/d ist in der Quelle dieses Eintrags nicht belegt.",
+  "werte": [],
   "geltungsbereich": {
     "werkstoff": [
       "Stahl",
@@ -35,8 +29,8 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Scharfe Kanten (r < 0,05 * d) verdoppeln bis verdreifachen die Nennspannungsspitzen im Kerbgrund und führen zu vorzeitigem Ermüdungsbruch.",
-  "ausnahmen": "Freistich nach DIN 509 vorhanden.",
+  "begruendung": "Scharfe Kanten erhöhen die Spannungsspitzen im Kerbgrund und führen zu vorzeitigem Ermüdungsbruch; die Größe der Erhöhung ist in der Quelle dieses Eintrags nicht belegt.",
+  "ausnahmen": "Freistich nach DIN 509 vorhanden. Es fehlt: Mindestverhältnis r/d (0,05 nicht belegt, Quelle TU Dresden nicht erreichbar, zwei Suchversuche ohne freie Quelle) und die Verstärkung der Spannungsspitze (verdoppeln bis verdreifachen).",
   "haerte": "fehler",
   "pruefstatus": "nicht_belegt",
   "beziehungen": []

@@ -1,0 +1,190 @@
+{
+  "id": "waermeausdehnungskoeffizienten_stahl_aluminium_kunststoffe",
+  "aussage": "Der lineare Wärmeausdehnungskoeffizient α (Einheit 1/K, gebräuchlich in 10⁻⁶/K bzw. µm/(m·K); 1·10⁻⁶/K = 10⁻⁶ 1/K) bei Raumtemperatur (20–100 °C bzw. 20–60 °C) beträgt für unlegierten und niedriglegierten Stahl (Baustahl S235JR, Vergütungsstähle C45E, 42CrMo4) rund 11,1 bis 12·10⁻⁶/K (Einsatzstahl 16MnCr5: 11,5·10⁻⁶/K; Eurocode-3-Rechenwert: 12·10⁻⁶/K, typisch 11–13·10⁻⁶/K). Nichtrostende Stähle unterscheiden sich nach Gefüge: ferritische Sorten wie 1.4016 liegen bei 10·10⁻⁶/K (10–11·10⁻⁶/K), austenitische Sorten wie 1.4301 bei 16·10⁻⁶/K und 1.4404 bei 16,5·10⁻⁶/K (typisch 16–17·10⁻⁶/K). Aluminium und Aluminium-Knetlegierungen weisen etwa doppelt so hohe Werte auf: Eurocode-9-Rechenwert 23·10⁻⁶/K (typisch 20–24·10⁻⁶/K), im Einzelnen je nach Legierung 22,8 bis 24,0·10⁻⁶/K (z. B. EN AW-6060/6082/7075: 23,4·10⁻⁶/K; EN AW-6005A/6061: 23,0·10⁻⁶/K; EN AW-1050A: 23,5·10⁻⁶/K). Unverstärkte technische Kunststoffe dehnen sich 5- bis 15-fach stärker als Stahl aus (typisch 50–120·10⁻⁶/K, Standard-Polyolefine/Fluorpolymere PE, PP, PTFE 100–200·10⁻⁶/K): bei 20–60 °C PEEK 45·10⁻⁶/K (Ensinger 23–60 °C: 50·10⁻⁶/K), PPS 54·10⁻⁶/K, PET 60·10⁻⁶/K, PC 67·10⁻⁶/K, PMMA 70·10⁻⁶/K, PA6.6, PBT und PVC-U 80·10⁻⁶/K, PA6 und ABS 90·10⁻⁶/K (Ensinger PA6 23–60 °C: 120·10⁻⁶/K), PA12 100·10⁻⁶/K, POM 110·10⁻⁶/K (POM-C 23–60 °C: 130·10⁻⁶/K), PTFE und PP-H 160·10⁻⁶/K sowie PE-HD 200·10⁻⁶/K; Faserverstärkung senkt α deutlich (z. B. PC+20%GF 27·10⁻⁶/K, PA6-GF30 längs 60·10⁻⁶/K).",
+  "werte": [
+    {
+      "name": "Längenausdehnungskoeffizient α unlegierter/niedriglegierter Stahl (Eurocode-3-Rechenwert, Baouch)",
+      "wert": 12,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Baustahl/Vergütungsstahl typischer Bereich (Baouch)",
+      "bereich": [11, 13],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α S235JR / C45E / 42CrMo4 (20–100 °C, schweizer-fn)",
+      "wert": 11.1,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Einsatzstahl 16MnCr5 / 20MnCr5 (20–100 °C, schweizer-fn)",
+      "wert": 11.5,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α ferritischer Edelstahl 1.4016 (20–100 °C)",
+      "wert": 10,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α austenitischer Edelstahl 1.4301 (20–100 °C)",
+      "wert": 16,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α austenitischer Edelstahl 1.4404 (20–100 °C)",
+      "wert": 16.5,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Aluminium (Eurocode-9-Rechenwert, Baouch)",
+      "wert": 23,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Aluminium-Knetlegierungen Bereich (20–100 °C, schweizer-fn)",
+      "bereich": [22.8, 24.0],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α EN AW-6060 / 6082 / 7075 (20–100 °C, schweizer-fn)",
+      "wert": 23.4,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α technische Kunststoffe Richtbereich (PA, POM, PC, PMMA, ABS; Baouch)",
+      "bereich": [50, 120],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α PEEK unverstärkt (20–60 °C ThyssenKrupp / 23–60 °C Ensinger)",
+      "bereich": [45, 50],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α PC Polycarbonat unverstärkt (20–60 °C, schweizer-fn)",
+      "wert": 67,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α PC+20%GF glasfaserverstärkt (20–60 °C, schweizer-fn)",
+      "wert": 27,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α PA6.6 unverstärkt (20–60 °C, schweizer-fn)",
+      "wert": 80,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α PA6 unverstärkt (20–60 °C ThyssenKrupp 90; 23–60 °C Ensinger 120)",
+      "bereich": [90, 120],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α PA6-GF30 längs (23–60 °C, Ensinger = 6·10^-5/K)",
+      "wert": 60,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α POM unverstärkt (20–60 °C ThyssenKrupp 110; 23–60 °C Ensinger POM-C 130)",
+      "bereich": [110, 130],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α PTFE / PP-H (20–60 °C, schweizer-fn)",
+      "wert": 160,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α PE-HD (20–60 °C, schweizer-fn)",
+      "wert": 200,
+      "einheit": "10^-6/K"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Edelstahl",
+      "Aluminium",
+      "PEEK",
+      "PC",
+      "PA6",
+      "PA6.6",
+      "POM",
+      "PTFE",
+      "PP",
+      "PE-HD",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Zerspanung",
+      "Spritzgießen",
+      "Passungsauslegung"
+    ],
+    "feature": [
+      "Wärmedehnung",
+      "Maßhaltigkeit",
+      "Mischbauweise"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/stoff/waermedehnung/waermedehnung.php",
+      "stelle": "Schweizer-FN – Wärmeausdehnung: Stoffwerttabellen Stahlwerkstoffe, Kunststoff und Aluminiumlegierungen (α in 10^-6/K)",
+      "zitat": "Längenausdehnungs-Koeffizienten Stahlwerkstoffe - α (10-6/K)",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/dilatation-thermique-coefficient-materiaux/",
+      "stelle": "Baouch – Thermal expansion: coefficients of materials, Section 2 (Mean linear expansion coefficients between 20 and 100 °C)",
+      "zitat": "Mean linear expansion coefficients between 20 and 100 °C, in 10⁻⁶ /K (that is, µm per metre per degree). These are common design values: the exact value depends on the grade, condition and temperature range, and the coefficient rises with temperature.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.ensingerplastics.com/en/shapes/peek-tecapeek-natural",
+      "stelle": "Ensinger – TECAPEEK natural Datasheet, Mechanical/Thermal Properties (Thermal expansion CLTE)",
+      "zitat": "Thermal expansion (CLTE) 5 10-5*1/K 23-60°C, long. DIN EN ISO 11359-1;2",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.ensingerplastics.com/en/shapes/pa6-tecamid-6-natural",
+      "stelle": "Ensinger – TECAMID 6 natural (PA6) Datasheet, Thermal Properties (Thermal expansion CLTE)",
+      "zitat": "Thermal expansion (CLTE) 12 10-5*1/K 23-60°C, long. DIN EN ISO 11359-1;2",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.ensingerplastics.com/en/shapes/tecamid-6-gf30-black",
+      "stelle": "Ensinger – TECAMID 6 GF30 black (PA6-GF30) Datasheet, Thermal Properties (Thermal expansion CLTE)",
+      "zitat": "Thermal expansion (CLTE) 6 10-5*1/K 23-60°C, long. DIN EN ISO 11359-1;2",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.ensingerplastics.com/en/shapes/acetal-tecaform-ah-natural",
+      "stelle": "Ensinger – TECAFORM AH natural (POM-C) Datasheet, Thermal Properties (Thermal expansion CLTE)",
+      "zitat": "Thermal expansion (CLTE) 13 10-5*1/K 23-60°C, long. DIN EN ISO 11359-1;2",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.kern.de/de/kunststofflexikon/laengenausdehnungskoeffizient",
+      "stelle": "Kern Kunststoff-Lexikon – Längenausdehnungskoeffizient",
+      "zitat": "Er kann bei Spritzgussteilen längs und quer zur Fließrichtung unterschiedlich sein.",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Thermoplaste dehnen sich bei gleicher Temperaturänderung um ein Vielfaches stärker aus als Stahl; entsprechend verändern sich Längenmaße und Passungsspiele in Mischkonstruktionen (z. B. Stahl/Aluminium oder Metall/Kunststoff) proportional zum Unterschied der Ausdehnungskoeffizienten (Baouch). Glasfaserverstärkung senkt α deutlich, bei PA6-GF30 auf etwa die Hälfte, bei PC auf rund 40 % (Ensinger TECAMID 6 GF30 vs. TECAMID 6 natural; schweizer-fn PC+20%GF vs. PC).",
+  "ausnahmen": "Abweichungen und Einflussgrößen aus den Quellen: (1) Werkstoffsorte und Temperaturbereich: α steigt mit der Temperatur (Baouch; z. B. S235JR 11,1·10⁻⁶/K für 20–100 °C gegenüber 12,1·10⁻⁶/K für 20–200 °C bei schweizer-fn; POM-C 13·10⁻⁵/K für 23–60 °C gegenüber 14·10⁻⁵/K für 23–100 °C bei Ensinger). (2) Al-Si-Gusslegierungen dehnen sich weniger stark aus als Al-Knetlegierungen (Baouch). (3) Abweichung bei PA6 und POM zwischen Herstellerdaten: schweizer-fn (ThyssenKrupp, 20–60 °C) nennt für PA6 90·10⁻⁶/K und für POM 110·10⁻⁶/K, während Ensinger (23–60 °C längs) für TECAMID 6 natural 12·10⁻⁵/K (120·10⁻⁶/K) und für TECAFORM AH natural (POM-C) 13·10⁻⁵/K (130·10⁻⁶/K) ausweist. (4) Bei Spritzgussteilen und faserverstärkten Kunststoffen unterscheidet sich α längs und quer zur Fließrichtung (Kern Kunststoff-Lexikon).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waermedehnung_ausdehnungskoeffizienten_spielwahl"
+    }
+  ]
+}

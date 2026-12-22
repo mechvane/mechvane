@@ -1,10 +1,15 @@
 {
   "id": "randabstand_bohrung_kante",
-  "aussage": "Mindestrandabstand von Bohrungsmitte zur Bauteilkante: Nach AS 4100 beträgt der Mindestabstand für maschinell geschnittene, gesägte, gehobelte oder gewalzte Plattenkanten 1,50 × Schraubendurchmesser. Eurocode 3 (EN 1993-1-8, Tab. 3.3) fordert für runde Standardlöcher mindestens 1,2 × Lochdurchmesser d0 (e1, e2) und für Langlöcher 1,5 × d0 (e3).",
+  "aussage": "Mindestrandabstand von Bohrungsmitte zur Bauteilkante: Nach AS 4100 beträgt der Mindestabstand für maschinell brenngeschnittene, gesägte, gehobelte oder gewalzte Plattenkanten 1,50 × Schraubendurchmesser, für mit der Schere oder von Hand brenngeschnittene Kanten 1,75 × Schraubendurchmesser. Eurocode 3 (EN 1993-1-8, Tab. 3.3) fordert für runde Standardlöcher mindestens 1,2 × Lochdurchmesser d0 (e1, e2) und für den Randabstand e3 bei Langlöchern (Abstand der Langlochachse zum nächsten Rand) mindestens 1,5 × d0.",
   "werte": [
     {
-      "name": "Mindestrandabstand maschinell geschnittene/gesägte Plattenkante (AS 4100)",
+      "name": "Mindestrandabstand maschinell brenngeschnittene/gesägte Plattenkante (AS 4100)",
       "wert": 1.5,
+      "einheit": "x Schraubendurchmesser"
+    },
+    {
+      "name": "Mindestrandabstand mit der Schere oder von Hand brenngeschnittene Plattenkante (AS 4100)",
+      "wert": 1.75,
       "einheit": "x Schraubendurchmesser"
     },
     {
@@ -13,22 +18,16 @@
       "einheit": "x Lochdurchmesser d0"
     },
     {
-      "name": "Mindestrandabstand e3 Langloch (EN 1993-1-8)",
+      "name": "Mindestrandabstand e3 bei Langlöchern (EN 1993-1-8)",
       "wert": 1.5,
       "einheit": "x Lochdurchmesser d0"
     }
   ],
   "geltungsbereich": {
     "werkstoff": [
-      "Stahl",
-      "Aluminium",
-      "Metalle",
-      "Kunststoffe"
+      "Stahl"
     ],
     "verfahren": [
-      "CNC-Fräsen",
-      "Bohren",
-      "FDM-Druck",
       "Stahlbau"
     ],
     "feature": [
@@ -59,11 +58,17 @@
       "stelle": "BS EN 1993-1-8:2005 Table 3.3 & Table 3.4",
       "zitat": "All distances measured to the centre of the bolt hole. [...] End distance e1 ≥ 1.2 × d0 [...] Edge distance e2 ≥ 1.2 × d0",
       "abgerufen": "2026-11-18"
+    },
+    {
+      "url": "https://www.furleyengineering.co.uk/toolkit/bolts/Bolts-Bolt-Edge-Distances.html",
+      "stelle": "Tabelle Bolt edge distances (EN 1993-1-8 Table 3.3), Zeile Distance e3 in slotted holes",
+      "zitat": "Distance e 3 in slotted holes 1.5d 0",
+      "abgerufen": "2026-12-22"
     }
   ],
   "begruendung": "Sitzt eine Bohrung zu nah am Bauteilrand, reißt der verbleibende Werkstoffsteg unter Lochleibungs- oder Querbelastung vorzeitig durch Abscheren aus (End Tearout). Zudem verhindert ein ausreichender Randabstand Ausbeulen beim Bohren, Gewindeschneiden oder Fügen.",
   "ausnahmen": "Unbelastete Pass- oder Sensorbohrungen, für die nur die fertigungstechnische Mindestrestwandstärke maßgebend ist.",
   "haerte": "fehler",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

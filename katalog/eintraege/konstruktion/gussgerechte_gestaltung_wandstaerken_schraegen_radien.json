@@ -1,6 +1,6 @@
 {
   "id": "gussgerechte_gestaltung_wandstaerken_schraegen_radien",
-  "aussage": "Gussteile sind so zu konstruieren, dass sie möglichst gleichmäßige Wanddicken ohne lokale Materialanhäufungen („hot spots“) und Knotenpunkte aufweisen, damit beim Erstarren keine Lunker, Schwindungsspannungen oder Warmrisse entstehen (Giesserei-Lexikon). Unvermeidbare Wanddickenübergänge werden fließend ausgeführt – z. B. mit einer Steigung von 1:5 – und die Querschnittszunahme zum Speiser hin wird mithilfe der Heuversschen Kreismethode geprüft (Verhältnis benachbarter einbeschriebener Kreisquerschnitte A1/A2 nahe bei 1 bzw. zum Speiser hin zunehmend für gerichtete Erstarrung). Versteifungsrippen erhalten eine gegenüber der Hauptwanddicke sW reduzierte Dicke von sr ≈ 0,6 · sW bis 0,8 · sW; bei beidseitigen Rippen wird ein Versatz vorgesehen. Innere und äußere Kanten sind großzügig auszurunden (Rundungshalbmesser R ≈ 1/4 · sW bis 1/3 · sW), um Kerbwirkung und Rissbildung zu vermeiden und den Schmelzefluss zu verbessern. Alle Flächen in Entformungsrichtung (senkrecht zur Teilungsebene) benötigen eine Formschräge bzw. Entformungsschräge (nach DIN EN 12890): Im Kokillen- und Druckguss reichen in der Regel 0,5° bis 2° (allgemeiner Bereich je nach Verfahren, Ziehtiefe und Textur 0,5° bis 5°; bei Kleinteilen üblicherweise 2°), bei anschließender spanender Bearbeitung stets als Materialzugabe.",
+  "aussage": "Gussteile sind so zu konstruieren, dass sie möglichst gleichmäßige Wanddicken ohne lokale Materialanhäufungen („hot spots“) und Knotenpunkte aufweisen, damit beim Erstarren keine Lunker, Schwindungsspannungen oder Warmrisse entstehen (Giesserei-Lexikon). Unvermeidbare Wanddickenübergänge werden fließend ausgeführt – z. B. mit einer Steigung von 1:5 – und die Querschnittszunahme zum Speiser hin wird mithilfe der Heuversschen Kreismethode geprüft (Verhältnis benachbarter einbeschriebener Kreisquerschnitte A1/A2 nahe bei 1 bzw. zum Speiser hin zunehmend für gerichtete Erstarrung). Versteifungsrippen erhalten eine gegenüber der Hauptwanddicke sW reduzierte Dicke von sr ≈ 0,6 · sW bis 0,8 · sW. Innere und äußere Kanten sind großzügig auszurunden (Rundungshalbmesser R ≈ 1/4 · sW bis 1/3 · sW), um Kerbwirkung und Rissbildung zu vermeiden und den Schmelzefluss zu verbessern. Alle Flächen in Entformungsrichtung (senkrecht zur Teilungsebene) benötigen eine Formschräge bzw. Entformungsschräge (nach DIN EN 12890): Im Aluminium-Kokillenguss reichen laut Wackermann in der Regel 0,5° bis 2° (allgemeiner Bereich je nach Verfahren, Ziehtiefe und Textur 0,5° bis 5°; bei Kleinteilen üblicherweise 2°), bei anschließender spanender Bearbeitung stets als Materialzugabe.",
   "werte": [
     {
       "name": "Steigung fließender Wanddickenübergang (Giesserei-Lexikon)",
@@ -9,7 +9,10 @@
     },
     {
       "name": "Rippendicke sr bezogen auf Wanddicke sW (Giesserei-Lexikon)",
-      "bereich": [0.6, 0.8],
+      "bereich": [
+        0.6,
+        0.8
+      ],
       "einheit": "x Wanddicke sW"
     },
     {
@@ -18,8 +21,11 @@
       "einheit": "x Wanddicke sW"
     },
     {
-      "name": "Entformungsschräge Richtwert Kokillen-/Druckguss (Wackermann)",
-      "bereich": [0.5, 2],
+      "name": "Entformungsschräge Richtwert Aluminium-Kokillenguss (Wackermann)",
+      "bereich": [
+        0.5,
+        2
+      ],
       "einheit": "°"
     },
     {
@@ -29,7 +35,18 @@
     },
     {
       "name": "Entformungsschräge allgemeiner Auslegungsbereich (Xometry)",
-      "bereich": [0.5, 5],
+      "bereich": [
+        0.5,
+        5
+      ],
+      "einheit": "°"
+    },
+    {
+      "name": "Entformungsschräge Sandguss und Kokillenguss (Xometry)",
+      "bereich": [
+        2,
+        5
+      ],
       "einheit": "°"
     }
   ],
@@ -98,7 +115,7 @@
     }
   ],
   "begruendung": "Metallschmelzen kontrahieren beim Abkühlen und Erstarren (Erstarrungsschwindung). Dicke Querschnitte kühlen langsamer ab als dünne Nachbarwände; fehlt dort die Nachspeisung, bilden sich Lunker und Eigenspannungen. Fließende Übergänge und abgeminderte Rippendicken halten den Erstarrungsmodul gleichmäßig, Ausrundungen bauen Kerb- und Warmrissspannungen ab und unterstützen den Formfüllvorgang, und Formschrägen heben den Reibkontakt zur Formwand unmittelbar beim Öffnen auf, sodass weder Sandform noch Dauerform oder Gussteil beim Entformen beschädigt werden.",
-  "ausnahmen": "Bei größeren Sandguss- und Handformteilen, tiefen Kavitäten, Innenwänden (auf die der Gusswerkstoff aufschrumpft) oder texturierten Oberflächen sind größere Entformungsschrägen (bis 3°–5°) vorzusehen; wo keine Formschräge möglich ist, sind Kerne, Schieber oder nachträgliche spanende Bearbeitung mit entsprechendem Aufmaß erforderlich.",
+  "ausnahmen": "Für Sandguss nennt Xometry 2° bis 5° (bei rauen Formwänden von Sand- und Feinguss 5° bis 7°), auch für Kokillenguss 2° bis 5°, also mehr als Wackermann (0,5° bis 2° für Aluminium-Kokillenguss). Je nach Kavitätentiefe, Schwindung des Werkstoffs und Oberflächentextur sind größere Entformungsschrägen bis 5° nötig (Xometry: 0,5° bis 5°); wo keine Formschräge möglich ist, sind Kerne, Schieber oder nachträgliche spanende Bearbeitung mit entsprechendem Aufmaß erforderlich.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

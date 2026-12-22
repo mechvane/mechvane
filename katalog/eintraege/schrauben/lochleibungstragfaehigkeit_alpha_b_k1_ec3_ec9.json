@@ -149,7 +149,7 @@
     }
   ],
   "begruendung": "Bei querbelasteten Scher-/Lochleibungsverbindungen bilden α_b und k_1 das Zusammenspiel von Lochleibungsstauchung direkt vor dem Schraubenschaft (Obergrenze 2,5 · f_u bzw. Begrenzung über f_ub/f_u) und einem vorzeitigen Ausreißen oder Spalten zum Blechrand hin (lineare Abminderung bei kleinen Rand- und Lochabständen e_1, p_1, e_2, p_2 bezogen auf d_0) ab.",
-  "ausnahmen": "Die angegebenen Gleichungen gelten für normale Rundlöcher bei Einhaltung der normativen Mindestabstände. Bei Senkschrauben ist die wirksame Blechdicke um die halbe Senktiefe zu vermindern; für Langlöcher im Aluminiumbau nach EN 1999-1-1 gelten gesonderte Abminderungen für α_b. In EN 1993-1-8:2024 (Generation 2) ersetzt ein zusätzlicher Nettoquerschnittsnachweis quer zum Rand (mit e_2) den bisherigen Faktor k_1.",
+  "ausnahmen": "Die angegebenen Gleichungen gelten für normale Rundlöcher bei Einhaltung der normativen Mindestabstände. Bei Senkschrauben ist die wirksame Blechdicke um die halbe Senktiefe zu vermindern. In EN 1993-1-8:2024 (Generation 2) ersetzt ein zusätzlicher Nettoquerschnittsnachweis quer zum Rand (mit e_2) den bisherigen Faktor k_1.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

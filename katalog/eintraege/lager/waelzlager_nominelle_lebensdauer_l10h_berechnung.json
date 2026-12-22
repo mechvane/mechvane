@@ -1,0 +1,181 @@
+{
+  "id": "waelzlager_nominelle_lebensdauer_l10h_berechnung",
+  "aussage": "Die nominelle Lebensdauer L10h in Betriebsstunden nach DIN ISO 281 wird bei konstanter Betriebsdrehzahl n [min⁻¹] und konstanter dynamisch äquivalenter Lagerbelastung P aus der dynamischen Tragzahl C über die Umdrehungslebensdauer L10 = (C / P)^p [10⁶ Umdrehungen] zu L10h = (10⁶ / (60 · n)) · (C / P)^p = (16 666,6 / n) · (C / P)^p berechnet (HS Anhalt, UIKER, NTN Wälzlagerwissen, baouch.fr). Der Lebensdauerexponent beträgt p = 3 für Kugellager und p = 10/3 für Rollenlager; L10h bezeichnet die Stundenzahl, die mindestens 90 % einer großen Gruppe baugleicher Lager bis zum ersten Ermüdungsschaden erreichen oder überschreiten. C und P müssen in derselben Krafteinheit (z. B. N oder kN) eingesetzt werden. Für die Lagervorauswahl bei vorgegebener Ziel-Lebensdauer L10h folgt umgestellt die erforderliche dynamische Tragzahl C_erf = P · (L10h · 60 · n / 10⁶)^(1/p), bzw. mit Bezugsdrehzahl 100/3 min⁻¹ und Bezugsprüfdauer 500 h über Lebensdauerfaktor fL = (L10h / 500)^(1/p) und Drehzahlfaktor fn = (100 / (3 · n))^(1/p) als C_erf = P · (fL / fn) (HS Anhalt, UIKER). Rechenbeispiel (baouch.fr): Kugellager (p = 3) mit C = 14 000 N, P = 2 000 N, n = 1 500 min⁻¹ ergibt L10 = (14 000 / 2 000)³ = 343 Mio. Umdrehungen und L10h = 343 · 10⁶ / (60 · 1 500) = 3 811 h.",
+  "werte": [
+    {
+      "name": "Nominelle Lebensdauer L10 in Millionen Umdrehungen (DIN ISO 281)",
+      "wert": "(C / P)^p",
+      "einheit": "10^6 Umdrehungen"
+    },
+    {
+      "name": "Nominelle Lebensdauer L10h in Betriebsstunden bei konstanter Drehzahl n [min^-1]",
+      "wert": "(10^6 / (60 · n)) · (C / P)^p",
+      "einheit": "h"
+    },
+    {
+      "name": "Nominelle Lebensdauer L10h (umgerechnete Stundenform nach NTN)",
+      "wert": "(16 666,6 / n) · (C / P)^p",
+      "einheit": "h"
+    },
+    {
+      "name": "Erforderliche dynamische Tragzahl C_erf aus gewünschter Lebensdauer L10h",
+      "wert": "P · (L10h · 60 · n / 10^6)^(1/p)",
+      "einheit": "kN / N"
+    },
+    {
+      "name": "Erforderliche dynamische Tragzahl C_erf über Kennzahlen fL und fn (HS Anhalt)",
+      "wert": "P · (fL / fn)",
+      "einheit": "kN / N"
+    },
+    {
+      "name": "Überlebenswahrscheinlichkeit der nominellen Lebensdauer L10h (DIN ISO 281)",
+      "wert": 90,
+      "einheit": "%"
+    },
+    {
+      "name": "Lebensdauerexponent p für Kugellager",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerexponent p für Rollenlager",
+      "wert": "10/3",
+      "einheit": ""
+    },
+    {
+      "name": "Bezugsdrehzahl für Lebensdauerkennwert fn = 1 (HS Anhalt)",
+      "wert": "100/3",
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Bezugs-Prüfdauer für Lebensdauerfaktor fL = 1 (HS Anhalt)",
+      "wert": 500,
+      "einheit": "h"
+    },
+    {
+      "name": "Drehzahlgrenze unterhalb der das Lager als statisch beansprucht gilt (HS Anhalt)",
+      "wert": 10,
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Rechenbeispiel Kugellager (baouch.fr): dynamische Tragzahl C",
+      "wert": "14 000",
+      "einheit": "N"
+    },
+    {
+      "name": "Rechenbeispiel Kugellager (baouch.fr): äquivalente Belastung P",
+      "wert": 2000,
+      "einheit": "N"
+    },
+    {
+      "name": "Rechenbeispiel Kugellager (baouch.fr): Drehzahl n",
+      "wert": 1500,
+      "einheit": "min^-1"
+    },
+    {
+      "name": "Rechenbeispiel Kugellager (baouch.fr): Umdrehungslebensdauer L10",
+      "wert": 343,
+      "einheit": "10^6 Umdrehungen"
+    },
+    {
+      "name": "Rechenbeispiel Kugellager (baouch.fr): Betriebsstunden L10h",
+      "wert": "3 811",
+      "einheit": "h"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Kugellager",
+      "Rollenlager",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 27–28 (Abschnitt 2.6 Nominelle Lebensdauer)",
+      "zitat": "Die nominelle Lebensdauer (Ausfallwahrscheinlichkeit 10%, in 106 Umdrehungen) eines Wälzlagers bei konstanter Drehzahl und Belastung ist nach DIN ISO 281 gegeben durch",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt – Folie 28 (Stundengleichung für L10h)",
+      "zitat": "Bei konstanter Betriebsdrehzahl 𝑛𝑛 des Wälzlagers ist die Angabe der nominellen Lebensdauer in Stunden üblich:",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt – Folie 3 (Anwendungsbereich statische Tragfähigkeit)",
+      "zitat": "mit einer Drehzahl 𝑛𝑛 < 10 min−1 läuft oder",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://uiker.ch/waelzlager-lebensdauer-berechnen/",
+      "stelle": "UIKER Antriebstechnik – Wälzlager Lebensdauer berechnen, Abschnitt Grundlagen",
+      "zitat": "Die nominelle Lebensdauer L10 gibt an, wie viele Umdrehungen ein Wälzlager unter einer konstanten Belastung erreicht, bevor erste Ermüdungserscheinungen auftreten. Sie gilt für eine Erlebenswahrscheinlichkeit von 90 %. Das heisst 90 % einer grösseren Anzahl gleicher Lager erreichen oder übertreffen diesen Wert.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://uiker.ch/waelzlager-lebensdauer-berechnen/",
+      "stelle": "UIKER Antriebstechnik – Abschnitt Weiterführende Informationen / Normen und Fachwissen",
+      "zitat": "Einflüsse wie Schmierung, Verunreinigung, Werkstoff und Ermüdungsgrenzbelastung erfasst erst die erweiterte modifizierte Lebensdauer Lnm mit dem Lebensdauerbeiwert aISO",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Abschnitt Die nominelle Lebensdauer L10",
+      "zitat": "Demnach besitzt der Lebensdauerexponent bei Kugellagern einen Wert von p = 3, während dieser bei Rollenlagern p = 10/3 beträgt.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Abschnitt Die nominelle Lebensdauer in Stunden L10h",
+      "zitat": "Bei einer Belastung des Wälzlagers in Höhe der dynamischen Tragzahl erreicht das Lager rechnerisch eine Lebensdauer von 1 Mio. Umdrehungen.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/duree-de-vie-roulement-calcul-l10/",
+      "stelle": "Baouch Engineering Blog – Bearing life calculation (ISO 281), Summary und Section 5",
+      "zitat": "In hours: L10h = 10⁶ × L10 / (60 × n), n in rpm. Example: ball bearing, C = 14,000 N, P = 2,000 N, 1,500 rpm → L10 = 343 million revolutions, i.e. 3,811 h.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/duree-de-vie-roulement-calcul-l10/",
+      "stelle": "Baouch Engineering Blog – Section 7 What the calculation does not tell",
+      "zitat": "Fatigue only: the calculation assumes a correctly mounted, well lubricated, clean bearing. Wear from contamination, poor lubrication, misalignment or forced mounting shorten the life without the formula seeing it.",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Die dynamische Tragzahl C ist jene konstante Referenzlast, bei der 90 % einer Lagergruppe genau 1 Mio. Umdrehungen erreichen (NTN, UIKER). Über das Potenzgesetz L10 = (C/P)^p ergibt sich die Ermüdungslebensdauer in Millionen Umdrehungen (p = 3 bei Kugellagern, p = 10/3 bei Rollenlagern; NTN, HS Anhalt), und die Division durch 60 · n rechnet bei konstanter Drehzahl n [min⁻¹] von Millionen Umdrehungen direkt in Betriebsstunden L10h um (HS Anhalt, UIKER, baouch.fr).",
+  "ausnahmen": "(1) Statische Beanspruchung bei sehr niedrigen Drehzahlen: Läuft das Lager mit n < 10 min⁻¹, steht es unter Last still oder führt langsame Schwenkbewegungen bzw. große Stoßbelastungen aus, gilt es als statisch beansprucht und wird über C0 statt L10h bemessen (HS Anhalt Folie 3, baouch.fr Section 7). (2) Idealisierte Standardbedingungen: L10h erfasst nur klassische Werkstoffermüdung bei 90 % Überlebenswahrscheinlichkeit; Einflüsse aus Schmierung, Verunreinigung, Werkstoff-Ermüdungsgrenze, Fehlausrichtung oder Montagefehlern werden erst durch die modifizierte Lebensdauer Lnm mit a1 und aISO bzw. durch sachgerechte Auslegung erfasst (UIKER, baouch.fr Section 7).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "leitet_ab",
+      "ziel": "waelzlager_aequivalente_dynamische_lagerbelastung_p"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_drehzahlfaktor_fn"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_lebensdauerfaktor_fl"
+    }
+  ]
+}

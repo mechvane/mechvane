@@ -1,0 +1,136 @@
+{
+  "id": "waelzlager_viskositaetsverhaeltnis_kappa_mischreibung",
+  "aussage": "Das dimensionslose Viskositätsverhältnis κ (Kappa) bewertet die Schmierfilmbildung im Wälzkontakt als Quotient aus der tatsächlichen kinematischen Betriebsviskosität ν des Schmieröls (bzw. Grundöls bei Fett) bei Betriebstemperatur und der erforderlichen Bezugsviskosität ν1 (beide in mm²/s): κ = ν / ν1 (HS Anhalt, SKF, NTN/Wälzlagerwissen). Die Bezugsviskosität ν1 hängt vom mittleren Lagerdurchmesser dm = 0,5 · (d + D) (bei NTN Dpw) und der Drehzahl n (in min⁻¹) ab; explizit gelten die Näherungen ν1 = 45 000 · n^(-0,83) · dm^(-0,5) für n < 1 000 min⁻¹ und ν1 = 4 500 · n^(-0,5) · dm^(-0,5) für n >= 1 000 min⁻¹ (HS Anhalt, NTN). Für die Schmierungs- und Reibungsbereiche gilt: Nach Hochschule Anhalt kennzeichnet κ < 0,4 Grenzschichtreibung (Berührung der metallischen Körper, Verschleiß überwiegt, starker Additiveinfluss), 0,4 < κ < 4 Mischreibung (teilweise Berührung der metallischen Körper; bei κ = 1 liegt Trennung vor, Additive haben anteiligen Einfluss) und κ > 4 hydrodynamische Reibung (metallische Körper vollständig durch Schmierfilm getrennt, Schmierfilmdicke h > 2 · Ra). SKF ordnet κ < 0,1 der Grenzschmierung („boundary lubrication“, außerhalb der Anwendbarkeit des Ermüdungslebensdauermodells; Lagerauslegung über statische Sicherheit s0) zu, gibt für 0,1 < κ < 1 besondere Auslegungshinweise (bei kleiner Viskosität höhere Viskosität wählen, bei sehr niedriger Drehzahl nach s0 auslegen; bei κ < 1 EP-/AW-Additive empfohlen, unter 80 °C und bei ηc > 0,2 lebensdauerverlängernd), beschreibt κ = 4 als Vollschmierung („full film lubrication“, Last vollständig vom Schmierfilm getragen) und κ > 4 als Zustand besser als Vollschmierung (ohne weitere Lebensdauersteigerung, vorteilhaft bei häufigem Start-Stopp oder Temperaturschwankungen). Für die Bestimmung von aISO nach DIN ISO 281 ist der Ansatz für κ < 0,1 ungültig und bei κ > 4 wird mit κ = 4 gerechnet (NTN).",
+  "werte": [
+    {
+      "name": "Viskositätsverhältnis κ aus Betriebsviskosität ν und Bezugsviskosität ν1",
+      "wert": "ν / ν1",
+      "einheit": ""
+    },
+    {
+      "name": "Bezugsviskosität ν1 für n < 1 000 min^-1 (HS Anhalt / NTN)",
+      "wert": "45 000 · n^(-0,83) · dm^(-0,5)",
+      "einheit": "mm²/s"
+    },
+    {
+      "name": "Bezugsviskosität ν1 für n >= 1 000 min^-1 (HS Anhalt / NTN)",
+      "wert": "4 500 · n^(-0,5) · dm^(-0,5)",
+      "einheit": "mm²/s"
+    },
+    {
+      "name": "Grenzschichtreibung Obergrenze κ (HS Anhalt)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Mischreibung Bereich κ (HS Anhalt)",
+      "bereich": [0.4, 4],
+      "einheit": ""
+    },
+    {
+      "name": "Trennung der Kontaktflächen bei κ (HS Anhalt) bzw. Grenze für EP/AW-Empfehlung (SKF)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Vollschmierung / hydrodynamische Reibung Grenze bzw. Kappung für aISO κ (HS Anhalt / SKF / NTN)",
+      "wert": 4,
+      "einheit": ""
+    },
+    {
+      "name": "Grenzschmierung / Untergrenze Ermüdungslebensdauermodell κ (SKF / NTN)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Bereich κ unter 1 mit besonderen Auslegungshinweisen (SKF)",
+      "bereich": [0.1, 1],
+      "einheit": ""
+    },
+    {
+      "name": "Temperaturobergrenze für Lebensdauerverlängerung durch EP/AW-Additive bei κ < 1 (SKF)",
+      "wert": 80,
+      "einheit": "°C"
+    },
+    {
+      "name": "Mindest-Verunreinigungsbeiwert ηc für EP/AW-Additivwirkung bei κ < 1 (SKF)",
+      "wert": 0.2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Schmierungsauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Schmierfilm",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folien 34–35 (Viskositätsverhältnis κ und Bezugsviskosität ν1)",
+      "zitat": "𝜅𝜅 ist ein Maß für die Güte der Schmierfilmbildung − 𝜅𝜅 < 0,4 Grenzschichtreibung: Berührung der metallischen Körper, Verschleiß überwiegt (Additive haben starken Einfluss) − 0,4 < 𝜅𝜅 < 4 Mischreibung: teilweise Berührung der metallischen Körper, bei 𝜅𝜅 = 1 liegt Trennung vor (Additive haben anteiligen Einfluss) − 𝜅𝜅 > 4 Hydrodynamische Reibung: metallische Körper sind vollständig durch Schmierfilm getrennt, Schmierfilmdicke ℎ > 2 ⋅ 𝑅𝑅a (Additive haben keinen Einfluss)",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 34 (Definition κ = ν / ν1)",
+      "zitat": "tatsächliche Viskosität des Schmierstoffes bei Betriebstemperatur (Betriebsviskosität) − 𝜈𝜈1 erforderliche Viskosität des Schmierstoffes bei Betriebstemperatur (Bezugsviskosität)",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, Lubrication condition – the viscosity ratio κ, S. 102–103",
+      "zitat": "κ = lubrication condition of the bearing, i.e. [...] ν = actual operating viscosity of the oil or [...] ν1 = rated viscosity, function of the mean [...] bearing diameter and rotational speed",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, S. 102 (κ = 4, κ > 4 und κ < 0,1)",
+      "zitat": "• κ = 4 indicates a regimen for which the [...] rolling contact load is carried by the lubri- [...] cant film – i.e. full film lubrication. [...] • κ > 4 (i.e. better than full film lubrication) [...] will not further increase the rating of the [...] with frequent start-stop running condi- [...] tions or occasional temperature variations. [...] • κ < 0,1 indicates a regimen for which the [...] rolling element load is carried by the con- [...] tact of the asperities between rolling ele- [...] The use of fatigue life rating for [...] lubrication conditions below 0,1 is not [...] appropriate as it is beyond the applicability [...] limits of the life rating model. Where [...] κ < 0,1, select the bearing size on the basis [...] of static loading criteria by means of the [...] static safety factor, s0 (Size selection based [...] For lubrication conditions with 0,1 < κ < 1, [...] take into account the following:",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, EP/AW additives, S. 102–103",
+      "zitat": "Where κ < 1, EP/AW additives are [...] recommended. [...] For operating temperatures lower than [...] 80 °C (175 °F), EP/AW additives in the lubri- [...] cant may extend bearing service life when κ [...] is lower than 1 and the factor for the con- [...] tamination level, ηc, is higher than 0,2",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Abschnitt „Das Viskositätsverhältnis κ“ (Formeln 4–5 und Gültigkeitsgrenzen für aISO)",
+      "zitat": "Das Viskositätsverhältnis κ berücksichtigt diesen Effekt und wird durch die unten angegebene Formel und durch das Verhältnis der Betriebsviskosität v zur Bezugsviskosität v1 beschrieben. Formel 4 κ = v/v1 Die Berechnung des Viskositätsverhältnisses κ. Formel 5 Falls n < 1 000 min-1, v1 = 45 000 n-0,83 Dpw-0,5 Falls n ≥ 1 000 min-1, v1 = 4 500 n-0,5 Dpw-0,5",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/lebensdauerberechnung/",
+      "stelle": "NTN Wälzlagerwissen – Lebensdauerberechnung, Einschränkungen der aISO-Diagramme",
+      "zitat": "Die Verwendung der Abbildung unterliegt den Einschränkungen, dass der Lebensdauerbeiwert auf aISO ≤ 50 begrenzt ist und bei κ > 4 der Wert von κ = 4 anzunehmen ist. Der Ansatz ist zudem nicht gültig für κ < 0,1.",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Nur wenn die tatsächliche Schmierstoffviskosität bei Betriebstemperatur hoch genug gegenüber der drehzahl- und lagergrößenabhängigen Bezugsviskosität ν1 ist, baut sich ein elastohydrodynamischer Schmierfilm auf, der Wälzkörper und Laufbahn trennt (HS Anhalt, NTN, SKF). Sinkt κ unter die Trenngrenze, tragen zunehmend die metallischen Rauheitsspitzen die Last (Misch- bzw. Grenzschichtreibung), was Verschleiß und Oberflächenermüdung verstärkt und die erreichbare Lagerlebensdauer über aISO bzw. aSKF mindert (HS Anhalt, SKF, NTN).",
+  "ausnahmen": "Abweichungen und Anwendungsgrenzen aus den Quellen: (1) Abgrenzung der Schmierungs- und Mischreibungsbereiche: Hochschule Anhalt ordnet den gesamten Bereich 0,4 < κ < 4 der Mischreibung zu (mit Trennung ab κ = 1, Grenzschichtreibung für κ < 0,4 und hydrodynamischer Reibung für κ > 4), während SKF die Grenzschmierung („boundary lubrication“) erst ab κ < 0,1 ansetzt, für 0,1 < κ < 1 gesonderte Auslegungsmaßnahmen nennt (statische Tragsicherheit s0 bei sehr kleiner Drehzahl bzw. höhere Viskosität bei kleiner Ölviskosität, sowie EP-/AW-Additive bei κ < 1), κ = 4 als Vollschmierung („full film lubrication“) und κ > 4 als Zustand besser als Vollschmierung einordnet. (2) Untere Modellgrenze: Unterhalb von κ < 0,1 ist das Ermüdungslebensdauermodell (aISO bzw. aSKF) nicht anwendbar; die Baugröße ist dann nach der statischen Tragsicherheit s0 auszuwählen (SKF, NTN). (3) Kappung nach oben: Werte κ > 4 werden in der Lebensdauerberechnung mit κ = 4 gedeckelt und erhöhen die Lebensdauer nicht weiter, können aber bei häufigem Start-Stopp oder Temperaturschwankungen vorteilhaft sein (SKF, NTN). (4) Additive: Bei κ < 1 werden EP-/AW-Additive empfohlen; unterhalb 80 °C und bei ηc > 0,2 können sie die Gebrauchsdauer verlängern (SKF).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_statische_tragzahl_c0"
+    }
+  ]
+}

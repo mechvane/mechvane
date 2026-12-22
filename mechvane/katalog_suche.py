@@ -11,8 +11,10 @@ fields (excluding ``stelle``). Each question word together with its translations
 
 Questions whose best partial match is too weak (score below ``MIN_SCORE``, only one matched catalog word for a
 multi-concept question, or no direct non-compound alphanumeric match on a multi-concept question) return no hits so the
-calling agent can rephrase or call ``knowledge_gap`` (#324, #332). Otherwise each hit names the catalog words it matched
-and the calling agent judges whether it answers the question.
+calling agent can rephrase or call ``knowledge_gap`` (#324, #332). A missing size or material of a known topic uses the same
+words as an answer, and no threshold on shared words tells them apart (docs/research/2026-12-22-katalogsuche-luecken.md, #383).
+So each hit names the words of the question it does not contain (``missing``), a likely gap is marked (``weak``) rather than
+hidden, and the calling agent judges.
 """
 
 from __future__ import annotations
@@ -36,17 +38,28 @@ MIN_SCORE = 2.0
 MIN_CONCEPTS_MULTI = 3
 MIN_MATCHES_MULTI = 2
 DIRECT_MATCH_MIN = 0.75
+# the answer is marked `weak` when its best hit holds less than this share of the question's concepts and scores below
+# WEAK_SCORE (#383, set on tests/knowledge/fragen_entwicklung.jsonl). Not hidden: that turned 14 of 255 answered questions into
+# "nothing in the catalog"
+WEAK_SHARE = 0.4
+WEAK_SCORE = 8.5
 
 FIELDS = {  # field -> weight
     "id": 2.0,
     "aussage": 1.5,
-    "geltungsbereich": 2.0,
+    "geltungsbereich": 1.2,
     "werte": 1.0,
     "begruendung": 0.6,
     "ausnahmen": 0.4,
     "stelle": 0.4,
 }
-K1, B = 1.2, 0.6
+# words of a question that carry no subject: never listed as missing (they still take part in the ranking)
+_FILLER = set("""
+have has had often usually big small goes go sit sits put take want please between against through other same should allowed
+welche welcher welches welchem welchen ziehe tun passiert liegt sitzt lang gross klein darf soll muss brauche nehme zwischen gegen
+""".split())
+K1, B = 1.6, 0.6
+COVERAGE_POWER = 0.5        # the score is multiplied by coverage ** this: a full power buried long, specific questions (#383)
 STEM_FACTOR = 0.9           # shared prefix: schraube ~ schrauben
 COMPOUND_FACTOR = 0.6       # schraube in zylinderschraube, trapezgewinde in trapezgewindespindel
 GLOSSAR_FACTOR = 0.85       # German/code synonym word
@@ -308,24 +321,30 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
     return uniq
 
 
-def _concept_postings(index: Index, concept: List[Tuple[str, float]]) -> Tuple[Dict[int, Tuple[float, str]], float, Set[int]]:
+def _concept_postings(index: Index, concept: List[Tuple[str, float]]) -> Tuple[Dict[int, Tuple[float, str]], float, Set[int], Set[int]]:
     """Per entry the weighted term frequency of the concept's best matching term with the catalog word that matched,
-    the concept's idf, and the set of entries with a direct (non-compound) alphanumeric match."""
+    the concept's idf, the set of entries with a direct (non-compound) alphanumeric match, and the set of entries that hold
+    the whole word (``blech`` does not hold ``kupferblech``, ``zylinderschraube`` holds ``schraube``)."""
     docs: Dict[int, Tuple[float, str]] = {}
     direct: Set[int] = set()
+    whole: Set[int] = set()
     for term, w in concept:
         for tok, f in index.expand(term):
             fac = w * f
+            # the 6 and 4 of "ti-6al-4v" stand in every other entry: digits only prove a concept that is a number
+            is_whole = (f > COMPOUND_FACTOR or len(tok) > len(term)) and (not tok.isdigit() or concept[0][0].isdigit())
             is_direct = fac >= DIRECT_MATCH_MIN and any(ch.isalpha() for ch in tok)
             for d, tf in enumerate(index.tf):
                 x = tf.get(tok)
                 if x:
+                    if is_whole:
+                        whole.add(d)
                     if is_direct:
                         direct.add(d)
                     if x * fac > docs.get(d, (0.0, ""))[0]:
                         docs[d] = (x * fac, tok)
     idf = index.idf_of(len(docs)) if docs else index.idf_of(0)
-    return docs, idf, direct
+    return docs, idf, direct, whole
 
 
 def _tokens_match(needle: List[str], haystack: List[str]) -> bool:
@@ -414,8 +433,12 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
     matched: Dict[int, List[str]] = {}
     direct_hits: Set[int] = set()
     total_idf = 0.0
+    # the words of the question behind each concept (the glossary's targets carry another weight than the question's own words)
+    labels = [" ".join(dict.fromkeys(t for t, w in c if w == c[0][1])) for c in concepts]
+    holders: List[Set[int]] = []
     for c in concepts:
-        docs, idf, direct = _concept_postings(index, c)
+        docs, idf, direct, whole = _concept_postings(index, c)
+        holders.append(whole)
         if not docs:
             continue  # a word the catalog never uses (verbs, filler, foreign words) says nothing either way
         total_idf += idf
@@ -435,8 +458,8 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
             continue
         if not (_passes(e, "werkstoff", material) and _passes(e, "verfahren", process)):
             continue
-        out.append({"id": e["id"], "score": round(s * cov, 3), "coverage": round(cov, 2),
-                    "matched": matched[d], "_d": d})
+        out.append({"id": e["id"], "score": round(s * cov ** COVERAGE_POWER, 3), "coverage": round(cov, 2),
+                    "matched": matched[d], "missing": [labels[i] for i in range(len(concepts)) if d not in holders[i] and labels[i] not in _FILLER], "_d": d})
     out.sort(key=lambda r: (-r["score"], r["id"]))
     if not out:
         return []
@@ -448,6 +471,7 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
             return []
         if len(concepts) >= 2 and top["_d"] not in direct_hits:
             return []
+        top["weak"] = top["score"] < WEAK_SCORE and len(top["matched"]) < WEAK_SHARE * len(concepts)
     return [{k: v for k, v in r.items() if k != "_d"} for r in out[:limit]]
 
 
@@ -522,8 +546,8 @@ def hit(entry: Dict[str, Any], score: Dict[str, Any], dossiers: Optional[Dict[st
     if dossiers and dossiers.get(entry["id"]):
         out["dossier"] = dossiers[entry["id"]]
     out["score"] = score["score"]
-    if score.get("matched"):
-        out["matched"] = score["matched"]
+    if score.get("missing"):
+        out["missing"] = score["missing"]
     return out
 
 
@@ -635,8 +659,9 @@ def search_tool(question: str, entries: List[Dict[str, Any]], dossiers: List[Dic
         if n < FULL_HITS:
             hits.append(hit(by_id[r["id"]], r, dm, amap.get(r["id"]), question))
         else:  # further hits stay short to keep the answer small
-            short = {"id": r["id"], "aussage": _short(by_id[r["id"]]["aussage"], 140), "score": r["score"],
-                     "matched": r["matched"]}
+            short = {"id": r["id"], "aussage": _short(by_id[r["id"]]["aussage"], 140), "score": r["score"]}
+            if r["missing"]:
+                short["missing"] = r["missing"]
             if by_id[r["id"]].get("_privat"):
                 short["privat"] = True
             hits.append(short)
@@ -645,6 +670,11 @@ def search_tool(question: str, entries: List[Dict[str, Any]], dossiers: List[Dic
         out["note"] = ("nothing in the catalog covers this question: rephrase once with other technical terms, "
                        "otherwise call knowledge_gap before answering from general knowledge")
     else:
-        out["note"] = ("hits are ranked by shared words (`matched`), not by meaning: check that a hit answers the question, "
-                       "otherwise call knowledge_gap; read a whole entry with its neighbours with knowledge_entry")
+        if ranked[0].get("weak"):
+            out["weak"] = True
+        out["note"] = (("probably a gap, the best hit shares few words with the question. " if ranked[0].get("weak") else "")
+                       + "candidates ranked by shared words, not by meaning. `missing`: words of the question a hit does not contain; if "
+                       "the size, material or part you ask about is among them, or the values do not cover it, the hit is no answer: call "
+                       "knowledge_gap, never carry a neighbouring value over. No `missing` is no proof: check size and material. "
+                       "knowledge_entry gives the whole entry")
     return out

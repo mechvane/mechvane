@@ -1,15 +1,28 @@
 {
   "id": "entformungsschraege_strukturierte_flaechen",
-  "aussage": "Für erodierte oder genarbte Oberflächen muss pro 0,025 mm Narbungstiefe die Entformungsschräge um mindestens +1° pro Seite über die Basisschräge (1°) hinaus erhöht werden.",
+  "aussage": "Texturierte Flächen brauchen mehr Entformungsschräge als glatte: Protolabs nennt 1 bis 2° als Ausgangswert und für Strahlstrukturen (bead-blasted) mindestens 3° bei PM-T1 und 5° bei PM-T2. Je 0,025 mm Texturtiefe kommen 1 bis 1,5° hinzu (Xometry).",
   "werte": [
     {
-      "name": "Basisentformungsschräge",
+      "name": "Basisentformungsschräge (Ausgangswert 1 bis 2°)",
       "wert": 1.0,
       "einheit": "°"
     },
     {
-      "name": "Zusätzliche Schräge je 0,025 mm Textur",
-      "wert": 1.0,
+      "name": "Mindestschräge Strahlstruktur PM-T1",
+      "wert": 3.0,
+      "einheit": "°"
+    },
+    {
+      "name": "Mindestschräge Strahlstruktur PM-T2",
+      "wert": 5.0,
+      "einheit": "°"
+    },
+    {
+      "name": "Zusätzliche Schräge je 0,025 mm Texturtiefe (Xometry)",
+      "bereich": [
+        1.0,
+        1.5
+      ],
       "einheit": "°"
     }
   ],
@@ -34,13 +47,19 @@
     {
       "url": "https://www.protolabs.com/resources/guides-and-trend-reports/injection-molding-guide-process-design-tips-materials/",
       "stelle": "Draft Angles",
-      "zitat": "A common starting point is 1 to 2 degrees of draft, with more draft for textured surfaces or deeper features that need extra help releasing from the mold.",
+      "zitat": "A common starting point is 1 to 2 degrees of draft, with more draft for textured surfaces or deeper features that need extra help releasing from the mold. [...] Plan for at least 3 degrees of draft for PM-T1 and 5 degrees for PM-T2",
       "abgerufen": "2026-10-21"
+    },
+    {
+      "url": "https://www.xometry.com/resources/machining/draft-angle/",
+      "stelle": "Xometry – Draft Angle, Abschnitt Account for Surface Texture",
+      "zitat": "Add 1 degree to 1.5 degrees of additional draft for every 0.025 mm of surface texture depth applied to the mold cavity wall.",
+      "abgerufen": "2026-12-22"
     }
   ],
-  "begruendung": "In den Mikrovertiefungen der Struktur verkrallt sich der erstarrende Kunststoff. Ohne ausreichende Schräge reißt die Struktur beim Ausstoßen auf und hinterlässt Glanzstreifen oder weiße Riefen.",
+  "begruendung": "",
   "ausnahmen": "",
   "haerte": "fehler",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

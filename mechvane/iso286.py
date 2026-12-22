@@ -93,6 +93,8 @@ def deviations(nominal: float, tolerance: str) -> tuple[int | float, int | float
                 raise ValueError(f"{letter}{grade} not supported (up to {letter}{HOLE_MAX_GRADE[letter]})")
             delta = 0 if i == 0 else it - _it(grade - 1, i)
             es = -SHAFT_EI[low][i] + delta
+            if letter == "M" and grade == 6 and 250 < nominal <= 315:
+                es = -9  # ISO 286-1: exception to the rule (-11), see docs/research/2026-10-23-iso286-tabellen.md (#398)
             return es - it, es
     raise ValueError(f"tolerance letter {letter!r} not supported "
                      f"(holes: D E F G H JS K M N P, shafts: d e f g h js k m n p)")

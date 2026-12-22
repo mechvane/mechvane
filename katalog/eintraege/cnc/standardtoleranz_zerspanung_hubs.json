@@ -1,6 +1,6 @@
 {
   "id": "standardtoleranz_zerspanung_hubs",
-  "aussage": "Die typische Standardtoleranz für CNC-gefräste Bauteile ohne zusätzliche Bearbeitungsaufpreise beträgt +-0,1 mm (machbar bis +-0,02 mm).",
+  "aussage": "Hubs: typische Toleranz +-0,1 mm, machbar +-0,02 mm; die Toleranzen entsprechen ISO 2768 mittel oder fein.",
   "werte": [
     {
       "name": "Typische Standardtoleranz",
@@ -15,7 +15,7 @@
   ],
   "geltungsbereich": {
     "werkstoff": ["Metalle", "Aluminium", "Stahl", "Kunststoffe"],
-    "verfahren": ["CNC-Fräsen", "CNC-Drehen"],
+    "verfahren": ["CNC-Fräsen"],
     "feature": ["Toleranz", "Passung", "Funktionsmaß"],
     "groesse": [],
     "festigkeitsklasse": []
@@ -25,12 +25,12 @@
     {
       "url": "https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/",
       "stelle": "Abschnitt Tolerances",
-      "zitat": "Typical: +-0.1 mm",
+      "zitat": "Typical: +-0.1 mm Feasible: +-0.02 mm Our tolerances are either 2768 medium or fine.",
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Toleranzen enger als 0,1 mm erfordern Schlichtwerkzeuge, reduzierte Vorschübe, thermische Kompensation und manuelle Messprotokolle, was die Teilekosten vervielfacht.",
-  "ausnahmen": "Gepickte Passflächen (z. B. H7-Lagersitze) gegen Aufpreis.",
+  "begruendung": "",
+  "ausnahmen": "",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

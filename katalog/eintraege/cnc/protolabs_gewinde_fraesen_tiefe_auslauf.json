@@ -1,6 +1,6 @@
 {
   "id": "protolabs_gewinde_fraesen_tiefe_auslauf",
-  "aussage": "Protolabs fertigt CNC-Innengewinde nicht mit Gewindebohrern, sondern mittels Einzahn-Gewindefräsen (single-lip thread mill) in die im CAD als Kernloch (Pilotdurchmesser) modellierte Bohrung. Für beste Prozesssicherheit ist die nutzbare Gewindetiefe auf etwa das 2,5-fache des Gewindedurchmessers begrenzt (größenabhängige Maximalwerte im Standard-Fräsen von M2 mit 5,08 mm bis M10/M12 mit 25,40 mm; M1,6 × 0,35 mit 3,00 mm Tiefe nur in Weichmetallen bzw. Aluminium). Bei Sacklochbohrungen endet das Gewinde wegen des Werkzeugauslaufs etwa 0,25 mm vor dem Bohrungsgrund bzw. 0,25 mm vor dem Beginn des Bohrerspitzenwinkels.",
+  "aussage": "Protolabs fertigt CNC-Innengewinde nicht mit Gewindebohrern, sondern mit einem Einzahn-Gewindewerkzeug (single-lip threading tool; Gewindefräser, thread mill) in die im CAD als Kernloch (Pilotdurchmesser) modellierte Bohrung. Für beste Prozesssicherheit ist die nutzbare Gewindetiefe auf etwa das 2,5-fache des Gewindedurchmessers begrenzt (größenabhängige Maximalwerte im Standard-Fräsen von M2 mit 5,08 mm bis M10/M12 mit 25,40 mm; M1,6 × 0,35 mit 3,00 mm Tiefe nur in Weichmetallen). Bei Sacklochbohrungen endet das Gewinde wegen des Werkzeugauslaufs etwa 0,25 mm vor dem Bohrungsgrund bzw. 0,25 mm vor dem Beginn des Bohrerspitzenwinkels.",
   "werte": [
     {
       "name": "Richtwert nutzbare Gewindetiefe zu Nenndurchmesser",
@@ -39,7 +39,10 @@
     },
     {
       "name": "Zulässiger CAD-Pilotdurchmesser M2",
-      "bereich": [1.57, 1.68],
+      "bereich": [
+        1.57,
+        1.68
+      ],
       "einheit": "mm"
     },
     {
@@ -136,8 +139,8 @@
       "abgerufen": "2026-11-27"
     }
   ],
-  "begruendung": "Durch das Zirkularfräsen mit einem Einzahn-Gewindefräser entfällt der lange Anschnitt eines herkömmlichen Gewindebohrers, sodass im Sackloch nur etwa 0,25 mm Auslauf bis zum Bohrungsboden bzw. Beginn des Spitzenwinkels verbleiben. Zugleich begrenzt die schlanke Schaftgeometrie des Gewindefräsers die erreichbare Werkzeugauskragung auf rund 2,5 × d (bzw. feste Maximalwerte pro Gewindegröße).",
-  "ausnahmen": "Abweichung gegenüber sackloch_gewindelaenge_auslauf_hubs: Hubs empfiehlt 1,5 × d bis 3 × d Gewindelänge sowie 1,5 × d gewindefreien Auslauf für Gewindebohrer unter M6, während Protolabs wegen Gewindefräsens rund 2,5 × d Tiefe und nur ca. 0,25 mm Auslauf am Sacklochgrund angibt. Für M1,6 × 0,35 gelten Einschränkungen auf Weichmetalle (im US-Leitfaden standard-holes/ nur Aluminium und als Sonderoption mit 2D-Zeichnung; dort außerdem M14–M20 bis 50,80 mm per 2D-Zeichnung). Durchgangsbohrungen oberhalb der maximalen Fräserreichweite bleiben auf der Gegenseite gewindefrei oder werden von beiden Seiten gefräst (Gefahr von Gewindeversatz bei Überlappung).",
+  "begruendung": "Protolabs schneidet die Gewinde CNC mit einem Gewindefräser (nicht mit einem Gewindebohrer); die Gewindetiefe ist für beste Ergebnisse auf etwa das 2,5-fache des Gewindedurchmessers begrenzt, bei Sacklöchern endet das Gewinde etwa 0,25 mm vor dem Bohrungsgrund.",
+  "ausnahmen": "Abweichung gegenüber sackloch_gewindelaenge_auslauf_hubs: Hubs empfiehlt 1,5 × d bis 3 × d Gewindelänge sowie 1,5 × d gewindefreien Auslauf für Gewindebohrer unter M6, während Protolabs rund 2,5 × d Tiefe und nur ca. 0,25 mm Auslauf am Sacklochgrund angibt. M1,6 × 0,35 gilt nur für Weichmetalle ('soft metals only'). Durchgangsbohrungen oberhalb der maximalen Fräserreichweite bleiben auf der Gegenseite gewindefrei oder werden von beiden Seiten gefräst (Gefahr von Gewindeversatz bei Überlappung).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

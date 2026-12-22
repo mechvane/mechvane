@@ -1,0 +1,205 @@
+{
+  "id": "waelzlager_zulaessige_verkippung_schiefstellung_lebensdauer",
+  "aussage": "Bei starren (nicht winkeleinstellbaren) Wälzlagern – darunter Rillenkugellager, Schrägkugellager, Zylinderrollenlager, Kegelrollenlager und Nadellager – führt grundsätzlich jede Verkippung (Schiefstellung bzw. Fluchtungsfehler) zwischen Außenring und Innenring zu höherem Laufgeräusch und einer Verkürzung der Gebrauchsdauer (SKF, Kull-Laube, NTN-SNR). Unterhalb bauartabhängiger Richtwerte bleibt die Lebensdauerbeeinträchtigung bei normalem Betriebsspiel jedoch gering; werden die Grenzwerte überschritten, sinkt die Lebensdauer sehr schnell (SKF, NTN-SNR): (1) Einreihige Rillenkugellager: ca. 2 bis 10 Winkelminuten (SKF, Kull-Laube) bzw. maximal 0,17° bei Fa/Fr < e und 0,09° bei Fa/Fr > e ohne erhebliche Beeinträchtigung der Lebensdauer (NTN-SNR; SKA nennt abweichend 0,1° bis 0,3°); zweireihige Rillenkugellager: <= 2 Winkelminuten (SKF) bzw. 0,06° (NTN-SNR; NSK rät vom Einsatz bei Winkelfehlern ab). (2) Schrägkugellager-Paare: ca. 2 Winkelminuten in O-Anordnung (Back-to-back) und ca. 4 Winkelminuten in X-Anordnung (Face-to-face) (SKF). (3) Zylinderrollenlager: ca. 3 bis 4 Winkelminuten je nach Baureihe bei SKF (nicht für NUP oder NJ mit HJ-Winkelring), 4 Winkelminuten (0,0012 rad) bei Breitenreihe 0/1 bzw. 2 Winkelminuten (0,0006 rad) bei Breitenreihe 2 nach NSK (zweireihig praktisch null), und 0,06° nach NTN-SNR. (4) Kegelrollenlager: ca. 2 bis 4 Winkelminuten (SKF Explorer), max. 3 Winkelminuten (0,0009 rad, NSK) bzw. 0,06° (NTN-SNR). (5) Radial-Nadellager: ca. 1 Winkelminute (SKF) bzw. abweichend ca. 3,4 Winkelminuten (NSK). Größere Verkippungen ohne Lebensdauerverlust gleichen nur selbstausrichtende (winkeleinstellbare) Lager aus: offene Pendelkugellager 2,5° bis 3° (abgedichtet 1,5°; SKF, NSK) und Pendelrollenlager je nach Reihe und Last 1° bis 3,5° (abgedichtet max. 0,5°; NSK, SKF).",
+  "werte": [
+    {
+      "name": "Zulässige Schiefstellung einreihige Rillenkugellager (SKF / Kull-Laube)",
+      "bereich": [2, 10],
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Maximal zulässiger Fluchtungsfehler Kugellager einreihig bei Fa/Fr < e ohne erhebliche Lebensdauerminderung (NTN-SNR)",
+      "wert": 0.17,
+      "einheit": "°"
+    },
+    {
+      "name": "Maximal zulässiger Fluchtungsfehler Kugellager einreihig bei Fa/Fr > e ohne erhebliche Lebensdauerminderung (NTN-SNR)",
+      "wert": 0.09,
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Schiefstellung Rillenkugellager nach SKA (abweichender Richtwertbereich)",
+      "bereich": [0.1, 0.3],
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Schiefstellung zweireihige Rillenkugellager (SKF)",
+      "wert": 2,
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Maximal zulässiger Fluchtungsfehler zweireihige Kugellager, Zylinder- oder Kegelrollenlager ohne erhebliche Lebensdauerminderung (NTN-SNR)",
+      "wert": 0.06,
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Schiefstellung einreihige Zylinderrollenlager Reihe 10/12/18/19/2/3/4 (SKF) bzw. Breitenreihe 0/1 (NSK)",
+      "wert": 4,
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Zulässige Schiefstellung einreihige Zylinderrollenlager Reihe 20/22/23/29/39 (SKF)",
+      "wert": 3,
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Zulässige Wellenschiefstellung Zylinderrollenlager Breitenreihe 2 (NSK)",
+      "wert": 2,
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Zulässige Schiefstellung Kegelrollenlager SKF Explorer (SKF)",
+      "bereich": [2, 4],
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Zulässige Wellenschiefstellung Kegelrollenlager (NSK)",
+      "wert": 3,
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Zulässige Verkippung Radial-Nadellager (SKF)",
+      "wert": 1,
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Zulässige Verkippung Radial-Nadellager (NSK, abweichende Angabe)",
+      "wert": 3.4,
+      "einheit": "Winkelminuten"
+    },
+    {
+      "name": "Zulässiger Verkippungswinkel Pendelkugellager offen Reihe 12/22 (NSK / SKF)",
+      "wert": 2.5,
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässiger Verkippungswinkel Pendelkugellager offen Reihe 13/23 (NSK / SKF)",
+      "wert": 3,
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässiger Verkippungswinkel Pendelkugellager abgedichtet (NSK / SKF)",
+      "wert": 1.5,
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Schiefstellung Pendelrollenlager unter normaler Belastung (NSK)",
+      "bereich": [1, 2.5],
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Schiefstellung Pendelrollenlager je nach Reihe bis (SKF, P <= 0,1 C)",
+      "wert": 3.5,
+      "einheit": "°"
+    },
+    {
+      "name": "Zulässige Schiefstellung Pendelrollenlager abgedichtet (SKF)",
+      "wert": 0.5,
+      "einheit": "°"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "100Cr6"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Montage",
+      "Gehäusebearbeitung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Rillenkugellager",
+      "Schrägkugellager",
+      "Zylinderrollenlager",
+      "Kegelrollenlager",
+      "Nadellager",
+      "Pendelkugellager",
+      "Pendelrollenlager"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://schleer.de/wp-content/uploads/2021/09/03lebensdauer.pdf",
+      "stelle": "NTN-SNR Wälzlagerhandbuch – Kapitel Lebensdauer: Fluchtungsfehler und zulässige Werte, S. 82–83",
+      "zitat": "Fluchtungsfehler bei starren Wälzlagern (ohne Pendelmöglichkeit) führen zu einem Winkel zwischen der Achse des Innenrings und der Achse des Außenrings.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://schleer.de/wp-content/uploads/2021/09/03lebensdauer.pdf",
+      "stelle": "NTN-SNR Wälzlagerhandbuch – Tabelle maximal zulässige Fluchtungsfehler ohne erhebliche Beeinträchtigung der Lebensdauer, S. 83",
+      "zitat": "Maximal zulässige Fluchtungsfehler ohne erhebliche Beeinträchtigung der Lebensdauer bei einem normalen Betriebsspiel. [...] Kugellager, einreihig 0,17° 0,09° Kugellager, zweireihig; 0,06° 0,06° Zylinder- oder Kegelrollenlager",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://schleer.de/wp-content/uploads/2021/09/03lebensdauer.pdf",
+      "stelle": "NTN-SNR Wälzlagerhandbuch – Abhilfe bei Fluchtungsfehlern, S. 83",
+      "zitat": "Um die Auswirkungen eines Fluchtungsfehlers zu reduzieren kann man einreihige Kugellager mit einer größeren Radialluft (Klasse 3) auswählen. Zylinder- oder Kegelrollenlager fertigt SNR mit konvexen Rollenmantellinien, um die Lastverteilung bei einem Fluchtungsfehler zu verbessern.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.2 Misalignment (S. 79) und Bearing data: Deep groove ball bearings (S. 250–251)",
+      "zitat": "Rigid bearings (deep groove ball bearings, [...] angular contact ball bearings, cylindrical, [...] needle and tapered roller bearings) [...] accommodate misalignment within the [...] limits of their internal clearance. Values [...] for the permissible misalignment are listed [...] in the relevant product section. For rigid [...] bearings, any misalignment may reduce [...] service life.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Deep groove ball bearings, Permissible misalignment (S. 250–251)",
+      "zitat": "≈ 2 to 10 minutes of arc (single bearings) [...] Misalignment increases bearing noise and reduces bearing service life, and when it exceeds the guideline values [...] these effects become particularly noticeable [...] ≤ 2 minutes of arc",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Angular contact (S. 392), Cylindrical roller (S. 504), Needle roller (S. 599), Tapered roller (S. 676) und Spherical roller bearings (S. 780–781)",
+      "zitat": "Back-to-back: ≈ 2 minutes of arc [...] Face-to-face: ≈ 4 minutes of arc [...] 10, 12, 18, 19, 2, 3 and 4 series: ≈ 4 minutes of arc [...] 20, 22, 23, 29 and 39 series: ≈ 3 minutes of arc [...] ≈ 1 minute of arc [...] SKF Explorer bearings: ≈ 2 to 4 minutes of arc [...] Series 232 [...] Sizes ≥ 52            3,5 [...] To avoid detrimental effects on sealing performance, misalignment for sealed bearings should not [...] exceed 0,5°",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.kull-laube.ch/index.cfm?action=act_getfile&doc_id=102817&",
+      "stelle": "SKF Broschüre Energieeffiziente Rillenkugellager – Abschnitt Schiefstellung, S. 8",
+      "zitat": "keit von den verschiedenen Einflussfaktoren [...] liegt die zulässige Schiefstellung zwischen 2 [...] und 10 Winkelminuten. Jede Schiefstellung [...] führt zu stärkerem Laufgeräusch im Lager [...] und verkürzt somit die Gebrauchsdauer des",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.concar.de/fileadmin/user_upload/Download_PDF/DE_Waelzlager_Gesamtauflage.pdf",
+      "stelle": "NSK Wälzlager Gesamtkatalog – Kap. 3.4 (S. A18), Pendelkugellager (S. B84), Zylinderrollenlager (S. B105), Kegelrollenlager (S. B133), Pendelrollenlager (S. B201) und Nadellager",
+      "zitat": "Pendelkugellager sind winkeleinstellbar. Der zulässige Verkippungswinkel aus der Mittellage beträgt bei offenen Lagern der Reihen 12.. und 22.. 2,5° und bei den Reihen 13.. und 23.. 3°. Bei den abgedichteten Lagern beträgt der zulässige Winkel 1,5°.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.concar.de/fileadmin/user_upload/Download_PDF/DE_Waelzlager_Gesamtauflage.pdf",
+      "stelle": "NSK Wälzlager Gesamtkatalog – Zylinderrollenlager (S. B105), Kegelrollenlager (S. B133), Pendelrollenlager (S. B201) und Nadellager",
+      "zitat": "Zylinderrollenlager der Breitenreihe 0 oder 1 ................................................................ 0.0012 Bogenmaß (4') [...] Zylinderrollenlager der Breitenreihe 2 ........................................................................... 0.0006 Bogenmaß (2') [...] Bei zweireihigen Zylinderrollenlagern ist praktisch keine Wellenschiefstellung zulässig. [...] Die zulässige Wellenschiefstellung bei Kegelrollenlagern entspricht dem Bogenmaß von max. 0,0009 (3´). [...] Die zulässige Schiefstellung bei Pendelrollenlagern hängt von der Größe und Belastung ab, [...] unter normalen Belastungen liegt diese zwischen 1° und 2,5°. [...] Die zulässige Verkippung für Radial-Nadellager liegt unter normalen Lastbedingungen bei ca. 3,4 [...] Winkelminuten.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.ska.swiss/produkte/produktdetails/schiefstellung",
+      "stelle": "SKA Bearing AG – Technisches Merkblatt Schiefstellung",
+      "zitat": "Rillenkugellager erlauben je nach Reihe und Belastungsverhältnis zwischen etwa 0,1° und 0,3°, während Zylinderrollenlager meist nur wenige Winkelminuten ausgleichen können. Pendelrollenlager besitzen durch ihre kugelige Laufbahn den grössten Ausgleichsbereich mit bis zu 2,5°, während Axiallager und Präzisionslager generell keine Schiefstellungen zulassen.",
+      "abgerufen": "2026-12-21"
+    }
+  ],
+  "begruendung": "Bei nicht winkeleinstellbaren Lagern (Rillenkugellager, Schrägkugellager, Zylinder-, Kegel- und Nadellager) wird eine Verkippung zwischen Innen- und Außenring nur im Rahmen des radialen Betriebsspiels aufgenommen; sie verschiebt die Druckverteilung im Wälzkontakt und verursacht erhöhte Reibung sowie bei Rollenlagern Kantenbelastungen, weshalb die Ermüdungslebensdauer oberhalb der engen Richtwerte rasch abfällt (SKF, SKA, NTN-SNR). Erst selbstausrichtende Bauarten wie Pendelkugellager und Pendelrollenlager mit hohlkugeliger Außenringlaufbahn können die Verkippung im Lagerinneren ausgleichen (SKF, NSK).",
+  "ausnahmen": "Hinweise, Einschränkungen und Abweichungen zwischen den Quellen: (1) Strenge Auslegung „ohne Lebensdauerverlust“: SKF weist ausdrücklich darauf hin, dass bei starren Lagern grundsätzlich jede Schiefstellung die Gebrauchsdauer verkürzen kann; die Tabellenwerte (z. B. 2' bis 10' bei einreihigen Rillenkugellagern) markieren den Bereich, bis zu dem die Minderung moderat bleibt bzw. oberhalb dessen die Auswirkungen besonders stark zunehmen (SKF, Kull-Laube). NTN-SNR nennt entsprechend Werte „ohne erhebliche Beeinträchtigung der Lebensdauer“ bei normalem Betriebsspiel (0,17° bzw. 0,09° für einreihige Kugellager; 0,06° für zweireihige Kugellager sowie Zylinder- und Kegelrollenlager). (2) Einflussfaktoren und Abweichungen: Die zulässige Schiefstellung hängt von Lagergröße, innerer Konstruktion, Betriebsspiel (C3 verträgt größere Verkippung als Normal) sowie Belastungs- und Lastverhältnis (Fa/Fr, P/C) ab (SKF, NTN-SNR). Für Radial-Nadellager nennt SKF ca. 1 Winkelminute, NSK hingegen ca. 3,4 Winkelminuten; für Rillenkugellager nennt SKA abweichend 0,1° bis 0,3° (ca. 6' bis 18'). (3) Sonderbedingungen bei Pendelrollenlagern und Dichtungen: Die hohen Werte bis 2,5°–3,5° gelten bei Pendelrollenlagern nur bei leichter bis normaler Last (P <= 0,1 C) und konstanter Verkippungsrichtung gegenüber dem Außenring; bei umlaufender Verkippungsrichtung (z. B. Vibrationssieb) sind nach SKF nur wenige Zehntel Grad zulässig, und abgedichtete Ausführungen sind auf 0,5° (Pendelrollenlager) bzw. 1,5° (Pendelkugellager) begrenzt (SKF, NSK). Bei Zylinderrollenlagern der Bauformen NUP sowie NJ mit HJ-Winkelring gelten die Richtwerte 3'–4' nicht (SKF). (4) Schrägkugellager sind in `werte` nicht als eigener Zahlenwert enthalten; SKF nennt für gepaarte Sätze ca. 2' (O-Anordnung) bzw. 4' (X-Anordnung).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_bauformen_belastungsarten_lagerwahl"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_lagerluft_presspassung_temperatur"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_lebensdauerbeiwert_aiso_iso281"
+    }
+  ]
+}

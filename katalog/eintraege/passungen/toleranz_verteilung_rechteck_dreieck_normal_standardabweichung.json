@@ -1,0 +1,137 @@
+{
+  "id": "toleranz_verteilung_rechteck_dreieck_normal_standardabweichung",
+  "aussage": "Sind für Einzelmaße einer Toleranzkette nur die Toleranzbreite T = Go − Gu und die Fertigungsart bzw. Verteilungsform bekannt, werden sie nach HAW Hamburg (Tabelle 13) und Robert Bosch GmbH (Booklet Nr. 5, Kap. 2.4) über ihre jeweilige Varianz in die Einzelstandardabweichung s (bzw. σ) umgerechnet, bei symmetrischer Lage um den Mittelwert x̄ = μ = (Go + Gu) / 2: (1) Rechteckverteilung (Gleichverteilung, typisch für Einzelfertigung / Prototypenbau sowie Prozesse mit systematischem Drift wie Werkzeugverschleiß oder werkzeuggebundene Maße beim Spritzgießen und Stanzen): konstante Dichte f(x) = 1 / T, Varianz s² = T² / 12 bzw. Standardabweichung s = T / √12 (≈ 0,2887 · T). (2) Dreieckverteilung (typisch für Kleinserienfertigung oder Werkzeugkorrekturen hin zum Mittenmaß): lineare Dichte bis 2 / T am Mittelwert, Varianz s² = T² / 24 bzw. Standardabweichung s = T / √24 (≈ 0,2041 · T). (3) Normalverteilung (ideale Verteilung für Großserienfertigung bzw. spanende Bearbeitung ohne systematischen Drift): Varianz s² = T² / k² bzw. s = T / k; im üblichen ±3σ-Bezug (Erweiterungsfaktor k = 6, Prozessfähigkeit Cp = 1, Konfidenzzahl γ ≈ 99,7300 %) gilt s² = T² / 36 bzw. s = T / 6 (weitere Paare nach Bosch Tabelle 2.1: k = 4 bei Cp = 0,66 / ≈ 95,4500 %; k = 8 bei Cp = 1,33 / ≈ 99,9937 %). Im Vergleich der Schließmaßtoleranz T0 = 6 · s0 bei n gleich tolerierten Gliedern (nach HAW Hamburg Kap. 6.1) ergibt sich T0 / T = 1,732 · √n bei Rechteckverteilung, T0 / T = 1,225 · √n bei Dreieckverteilung und T0 / T = √n bei Normalverteilung (arithmetisch T0 / T = n). Beim Wechsel von arithmetischer zu statistischer Tolerierung betragen die Erweiterungsfaktoren nach HAW Hamburg Tabelle 20: 0,577 · √n (Rechteck), 0,816 · √n (Dreieck) bzw. √n (Normal).",
+  "werte": [
+    {
+      "name": "Standardabweichung s aus Toleranzbreite T (Rechteckverteilung, Einzelfertigung)",
+      "wert": "T / √12",
+      "einheit": "mm"
+    },
+    {
+      "name": "Varianz s² aus Toleranzbreite T (Rechteckverteilung, Einzelfertigung)",
+      "wert": "T² / 12",
+      "einheit": "mm²"
+    },
+    {
+      "name": "Standardabweichung s aus Toleranzbreite T (Dreieckverteilung, Kleinserienfertigung)",
+      "wert": "T / √24",
+      "einheit": "mm"
+    },
+    {
+      "name": "Varianz s² aus Toleranzbreite T (Dreieckverteilung, Kleinserienfertigung)",
+      "wert": "T² / 24",
+      "einheit": "mm²"
+    },
+    {
+      "name": "Standardabweichung s aus Toleranzbreite T (Normalverteilung, Großserienfertigung, k = 6 / Cp = 1)",
+      "wert": "T / 6",
+      "einheit": "mm"
+    },
+    {
+      "name": "Varianz σ² aus Toleranzbreite T und Erweiterungsfaktor k (Normalverteilung)",
+      "wert": "T² / k² (mit k = 6 für ±3σ bzw. σ² = T² / 36)",
+      "einheit": "mm²"
+    },
+    {
+      "name": "Mittelwert x̄ bzw. μ aus oberem und unterem Grenzmaß (symmetrische Verteilungen)",
+      "wert": "(Go + Gu) / 2",
+      "einheit": "mm"
+    },
+    {
+      "name": "Schließmaßtoleranz-Verhältnis T0 / T bei n gleichen Einzelmaßen (Normalverteiltes Schließmaß, HAW Hamburg)",
+      "wert": "1,732 · √n (Rechteck); 1,225 · √n (Dreieck); √n (Normal)",
+      "einheit": ""
+    },
+    {
+      "name": "Erweiterungsfaktor e von arithmetischer zu statistischer Tolerierung (HAW Hamburg Tab. 20)",
+      "wert": "0,577 · √n (Rechteck); 0,816 · √n (Dreieck); √n (Normal)",
+      "einheit": ""
+    },
+    {
+      "name": "Erweiterungsfaktor k der Normalverteilung für Prozessfähigkeit Cp = 1 (±3σ, γ ≈ 99,7300 %; Bosch Tab. 2.1)",
+      "wert": 6,
+      "einheit": ""
+    },
+    {
+      "name": "Prozessfähigkeit Cp bei k = 6 (±3σ-Toleranzbreite T = 6·σ; Bosch Tab. 2.1)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Mindestanzahl Einzelmaße n, ab der statistische Tolerierung bei Rechteck-/Dreieck-/Normalverteilung kleiner rechnet als arithmetisch (HAW Hamburg)",
+      "wert": 3,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Einzelfertigung",
+      "Kleinserienfertigung",
+      "Großserienfertigung",
+      "Zerspanung",
+      "Spritzguss",
+      "Stanzen"
+    ],
+    "feature": [
+      "Toleranzkette",
+      "Maßkette",
+      "Schließmaß"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 5.1, Tabelle 13 (Umrechnungsvorschriften für Toleranz und Standardabweichung), S. 45",
+      "zitat": "Ist stattdessen die Toleranz und Verteilungsfunktion eines Einzelmaßes bekannt, können Umrechnungsvorschriften13 zwischen Toleranz und Standardabweichung verwendet werden (siehe Tabelle 13). [...] Rechteckverteilung [...] Einzelfertigung [...] 𝑇 = √12 ⋅ 𝑠 [...] Dreieckverteilung [...] Kleinserienfertigung [...] 𝑇 = √24 ⋅ 𝑠 [...] Normalverteilung [...] Großserienfertigung [...] 𝑇 = 6 ⋅ 𝑠",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 6.1 Vergleich der Faustformeln und Erweiterungsfaktoren, S. 67–69",
+      "zitat": "Bei 2 Einzelmaßen in der Maßkette scheint es so, als wenn zwei rechteckverteilte Einzelmaße eine größere Toleranzfeldbreite des Schließmaßes ergeben als die arithmetische Tolerierung. Dies ist allerdings der Annahme 4 geschuldet. [...] Ab 3 Einzelmaßen in der Maßkette gilt, dass die statistische Tolerierung bei den genannten Annahmen stets eine kleinere Toleranzfeldbreite des Schließmaßes errechnet als die arithmetische Tolerierung. Der Unterschied ist dabei umso größer, je mehr Maße in der Maßkette enthalten sind und je schwächer die Wahrscheinlichkeitsverteilung der Einzelmaße streut.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://reposit.haw-hamburg.de/bitstream/20.500.12738/16433/1/MA_Statistisches%20Toleranzdesign%20im%20Maschinenbau.pdf",
+      "stelle": "HAW Hamburg (Finn Krüger, Masterarbeit 2024) – Abschnitt 7 / Diskussion Einzelfertigung",
+      "zitat": "So ist bei sehr geringen Losgrößen, wie beispielsweise einer Einzelfertigung mit n = 1 die arithmetische Tolerierung der statistischen Tolerierung vorzuziehen. In einem solchen Fall ist die sichere Einhaltung der Schließmaße wichtiger als mögliche Kostenreduktionen.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://assets.bosch.com/media/global/bosch_group/purchasing_and_logistics/information_for_business_partners/downloads/quality_docs/general_regulations/bosch_publications/booklet-no05-statistische-tolerierung_DE.pdf",
+      "stelle": "Robert Bosch GmbH – Booklet Nr. 5: Statistische Tolerierung (02.2022), Abschnitt 2.4.1 Varianz einer Rechteckverteilung, S. 12",
+      "zitat": "Die Rechteckverteilung ist ein oft eingesetzter, konservativer Ansatz, weil die Auftretenswahrscheinlichkeit an den Toleranzgrenzen genau so groß ist, wie in der Toleranzmitte. Sie sollte darum immer dann als Eingangsverteilung angewendet werden, wenn die tatsächliche Toleranzverteilung noch unklar ist. Außerdem ist sie typisch für Fertigungsprozesse mit systematischen Einflussfaktoren wie Werkzeugverschleiß oder Änderung von Prozessparametern. Das gilt insbesondere für alle werkzeuggebundenen Maße wie z. B. beim Spritzgießen und Stanzen.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://assets.bosch.com/media/global/bosch_group/purchasing_and_logistics/information_for_business_partners/downloads/quality_docs/general_regulations/bosch_publications/booklet-no05-statistische-tolerierung_DE.pdf",
+      "stelle": "Robert Bosch GmbH – Booklet Nr. 5: Statistische Tolerierung (02.2022), Abschnitt 2.4.2 Varianz einer Dreieckverteilung, S. 13",
+      "zitat": "Die Dreieckverteilung ist typisch für Kleinserien, bei Werkzeugkorrekturen hin zum Mittenmaß und als Annäherung an die Normalverteilung.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://assets.bosch.com/media/global/bosch_group/purchasing_and_logistics/information_for_business_partners/downloads/quality_docs/general_regulations/bosch_publications/booklet-no05-statistische-tolerierung_DE.pdf",
+      "stelle": "Robert Bosch GmbH – Booklet Nr. 5: Statistische Tolerierung (02.2022), Abschnitt 2.4.3 Varianz einer Normalverteilung & Tabelle 2.1, S. 14",
+      "zitat": "Die Verwendung der Normalverteilung als Eingangsverteilung ist typisch für Maßtoleranzen bei spanender Bearbeitung. Allerdings werden systematische Effekte, wie z. B. Werkzeugverschleiß, dabei nicht beachtet. Damit ist die Normalverteilung eine sehr ideale Verteilung.",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Bei gegebener Toleranzbreite T = Go − Gu konzentriert sich die Wahrscheinlichkeitsmasse je nach Fertigungsart unterschiedlich stark zur Toleranzmitte: Bei der Rechteckverteilung sind Randwerte gleich wahrscheinlich wie die Mitte (f(x) = 1 / T), was durch Integration über [Gu, Go] die größte Varianz σ² = T² / 12 ergibt (Bosch Kap. 2.4.1). Bei der Dreieckverteilung fällt die Dichte vom Spitzenwert 2 / T in der Mitte linear zu den Rändern auf null ab, wodurch die Varianz auf σ² = T² / 24 halbiert wird (Bosch Kap. 2.4.2). Bei einer zentrierten Normalverteilung mit Cp = 1 liegen 99,7300 % der Werte innerhalb von ±3σ (k = 6), sodass σ² = T² / 36 bzw. s = T / 6 gilt (Bosch Tab. 2.1, HAW Hamburg Tab. 13).",
+  "ausnahmen": "(1) Maßkette mit nur n = 1 oder n = 2 Einzelmaßen: Für n = 1 gilt s0 = s, womit ein nach Normalverteilung umgerechnetes Schließmaß T0 = 6 · s0 bei rechteck- oder dreiecksverteiltem Einzelmaß formal größer würde als T selbst; bei n = 2 gleichen rechteckverteilten Maßen liefert die Näherungsformel T0 = 1,732 · √2 · T ≈ 2,45 · T einen größeren Wert als die arithmetische Summe 2 · T, weil die exakte Faltung eine Dreieck- bzw. Trapezverteilung statt einer Normalverteilung ergibt (HAW Hamburg Kap. 6.1, S. 68). (2) Einzelfertigung (Losgröße n = 1): Bei sehr geringen Losgrößen ist die arithmetische Tolerierung der statistischen vorzuziehen, weil die sichere Einhaltung des Schließmaßes wichtiger ist als Einsparungen durch breitere Toleranzen (HAW Hamburg, S. 73). (3) Systematische Effekte bei Normalverteilung: Die Standardumrechnung T = 6 · s setzt eine ideale, zentrierte Normalverteilung ohne systematische Einflüsse wie Werkzeugverschleiß voraus (Bosch Kap. 2.4.3). (4) Angabe von Mittelwert und Standardabweichung allein beweist keine Normalverteilung (Bosch Kap. 2.4.3 Anmerkung).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "toleranzkette_schliessmass_standardabweichung_quadratisch"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "toleranzketten_worst_case_statistisch"
+    }
+  ]
+}

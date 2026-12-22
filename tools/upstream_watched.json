@@ -36,6 +36,10 @@
     {
       "number": 22110,
       "follow_up": "Geschlossen, Fix-Commit f5aba02 (PR #22943) schon in 0.55 enthalten, trotzdem stürzte 0.55 auf dem Surface ohne Variable ab; mit 0.60 erneut prüfen (#322): auf dem Surface ohne WGPU_BACKEND=dx12 starten, check.py einmal laufen lassen, dann die Benutzervariable entfernen (Surface-Test 0.60 steht aus). Vorher: Intel-Vulkan-Absturz beim Start ab SolidCraft 0.49 (Surface Pro 7); Fix-PR #22943 am 2026-11-27 gemergt, in keinem stabilen Release. Auslöser: erstes stabiles Release mit dem Fix: auf dem Surface ohne WGPU_BACKEND=dx12 starten, check.py einmal laufen lassen, dann Zielversion für v0.2 wählen (#189) und die Benutzervariable auf dem Surface entfernen"
+    },
+    {
+      "number": 23888,
+      "follow_up": "Hole Series (eine Leitbohrung durch mehrere Körper, je Körper eigener Lochtyp): prüfen, ob das Plugin mechvane-bolted (#222) und mechvane/bolted.py die Bohrungen damit anlegen können, statt eine je Platte"
     }
   ]
 }

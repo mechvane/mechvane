@@ -108,50 +108,64 @@
       "id": "f12",
       "frage": "Welche Toleranzfelder für Gehäusebohrungen nach DIN 5425 gelten bei Punktlast am Außenring?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_gehaeusebohrung_punktlast_aussenring_din5425"
+      ]
     },
     {
       "id": "f13",
       "frage": "Welche Anschlussmaße (Schulter- und Anlagedurchmesser sowie Radien) sind für Wälzlagersitze in DIN 5418 vorgegeben?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_anschlussmasse_din5418"
+      ]
     },
     {
       "id": "f14",
       "frage": "Wie wird das Viskositätsverhältnis κ aus Betriebsviskosität und Bezugsviskosität gebildet, und welche Bereiche kennzeichnen Mischreibung?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_viskositaetsverhaeltnis_kappa_mischreibung"
+      ]
     },
     {
       "id": "f15",
       "frage": "Welcher Verunreinigungsbeiwert ec nach DIN ISO 281 ist je nach Sauberkeitsgrad des Schmierstoffs anzusetzen?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_verunreinigungsbeiwert_ec_iso281"
+      ]
     },
     {
       "id": "f16",
       "frage": "Welcher Lebensdauerbeiwert aISO nach DIN ISO 281 hängt von Viskositätsverhältnis und Verunreinigung ab, und wie wird er bestimmt?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_lebensdauerbeiwert_aiso_iso281"
+      ]
     },
     {
       "id": "f17",
       "frage": "Welche zulässige Verkippung des Außenrings gegenüber dem Innenring darf ein Wälzlager ohne Lebensdauerverlust haben?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_zulaessige_verkippung_schiefstellung_lebensdauer"
+      ]
     },
     {
       "id": "f18",
       "frage": "Welche Belastungsverhältnisse (Last im Verhältnis zur Tragzahl) gelten bei linearen Wälzführungen als Richtwert?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "lineare_waelzfuehrung_belastungsverhaeltnis_tragzahl"
+      ]
     },
     {
       "id": "f19",
@@ -229,26 +243,62 @@
       "id": "f27",
       "frage": "Wie bildet man die dynamische äquivalente Lagerbelastung P aus Radial- und Axialkraft?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_aequivalente_dynamische_lagerbelastung_p"
+      ]
     },
     {
       "id": "f28",
       "frage": "Wie berechnet man die nominelle Lebensdauer L10h aus Tragzahl, äquivalenter Belastung und Drehzahl?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_nominelle_lebensdauer_l10h_berechnung"
+      ]
     },
     {
       "id": "f29",
       "frage": "Wie wird die modifizierte Lebensdauer aus der nominellen Lebensdauer mit aISO und weiteren Beiwerten gebildet?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_modifizierte_lebensdauer_lnm_berechnung"
+      ]
     },
     {
       "id": "f30",
       "frage": "Wie prüft man die statische Sicherheit eines Wälzlagers gegen die statische Tragzahl C0?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_statische_sicherheit_c0_pruefung"
+      ]
+    },
+    {
+      "id": "f31",
+      "frage": "Wie berechnet man die Bezugsviskosität ν1 eines Wälzlagers aus mittlerem Lagerdurchmesser dm und Drehzahl n in den Bereichen unter und ab 1000 min⁻¹?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f32",
+      "frage": "Ab welcher Drehzahl-Durchmesser-Kennzahl n·dm liegt im Wälzlager Langsamlauf- bzw. Schnelllaufbereich vor, und welche Auswirkungen hat das auf Schmierung und Additivbedarf?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f33",
+      "frage": "Wie bestimmt man die äquivalente dynamische Lagerbelastung P bei zeitlich veränderlicher Stufenbelastung (Lastkollektiv bzw. Wechsellast) nach DIN ISO 281?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f34",
+      "frage": "Wie ermittelt man die innere Axialkraft und die resultierende Axialbelastung Fa bei angestellten Schrägkugel- und Kegelrollenlagerungen in O- oder X-Anordnung?",
       "art": "berechnung",
       "status": "offen",
       "eintraege": []

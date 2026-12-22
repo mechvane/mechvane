@@ -61,8 +61,8 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Ergibt eine Nennverpressung von 25,0 % und einen sicheren Nutfüllgrad von ca. 75 %.",
-  "ausnahmen": "",
+  "begruendung": "Eigene Rechnung, nicht aus der Quelle: Nennverpressung (2,00 − 1,50) / 2,00 = 25 %; Nutfüllgrad (Schnurquerschnitt 3,14 mm² gegenüber Nutquerschnitt) radial 1,50 · 2,78 = 4,17 mm² rund 75 %, axial 1,50 · 3,40 = 5,10 mm² rund 62 %.",
+  "ausnahmen": "Die Quelle (COG) bezeichnet die Tabellenwerte als Richtwerte: „Die in der Tabelle angegebenen Werte sind lediglich Richtwerte und dienen nur zur Orientierung.“",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

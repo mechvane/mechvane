@@ -126,22 +126,28 @@
       "id": "f14",
       "frage": "Wie ordnet man spanend gefertigten Oberflächen Rauheitswerte Rz und Ra über den ISO-Toleranzgrad IT zu, und welche Richtwerte gelten dafür?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "oberflaechenrauheit_rz_ra_zuordnung_it_grad"
+      ]
     },
     {
       "id": "f15",
       "frage": "Um welchen Betrag in µm wächst das Bauteilmaß durch eine Verzinkungsschicht, und welche Schichtdicke ist dafür als Richtwert anzusetzen?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "verzinkung_schichtdicke_masszuwachs"
+      ]
     },
     {
       "id": "f16",
       "frage": "Wie berechnet man die Standardabweichung eines Schließmaßes aus den Streuungen der Einzelmaße einer Toleranzkette (quadratische Addition)?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "toleranzkette_schliessmass_standardabweichung_quadratisch"
+      ]
     },
     {
       "id": "f17",
@@ -156,40 +162,91 @@
       "id": "f18",
       "frage": "Welche Wärmeausdehnungskoeffizienten in 1/K gelten für Stahl, Aluminium und technische Kunststoffe bei Raumtemperatur?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waermeausdehnungskoeffizienten_stahl_aluminium_kunststoffe"
+      ]
     },
     {
       "id": "f19",
       "frage": "Welche Toleranzzone ergibt sich bei einer Geradheitstoleranz nach DIN EN ISO 1101 für eine Achse oder Kante, und wie wird sie in der Zeichnung angegeben?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "geradheit_toleranzzone_zeichnung_iso1101"
+      ]
     },
     {
       "id": "f20",
       "frage": "Wie wird die Parallelitätstoleranz nach DIN EN ISO 1101 zwischen zwei Flächen oder einer Fläche und einer Bezugsebene definiert?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "parallelitaet_flaeche_bezugsebene_iso1101"
+      ]
     },
     {
       "id": "f21",
       "frage": "Wie groß ist die zulässige Ebenheitsabweichung in µm für eine Dichtfläche mit Gummidichtung im Maschinenbau als Richtwert?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "dichtflaeche_gummidichtung_ebenheitsabweichung_richtwert"
+      ]
     },
     {
       "id": "f22",
       "frage": "Welcher Ra-Wert in µm ist durch Drehen von Stahl typischerweise erreichbar, und welche Vorschub- und Radiusgrößen bestimmen ihn?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "drehen_stahl_rauheit_ra_vorschub_eckenradius"
+      ]
     },
     {
       "id": "f23",
       "frage": "Welche Haftbeiwerte gelten nach DIN 7190 für Pressverbände mit Mischpaarungen wie Stahl–Gusseisen, Stahl–Aluminiumlegierung oder Stahl–Kupferlegierung im trockenen bzw. geschmierten Zustand?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "pressverband_mischpaarungen_haftbeiwert_din7190"
+      ]
+    },
+    {
+      "id": "f24",
+      "frage": "Wie rechnet man Toleranzbreiten von Rechteck- und Dreieckverteilungen (Einzel- und Kleinserienfertigung) im Vergleich zur Normalverteilung in Standardabweichungen um?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "toleranz_verteilung_rechteck_dreieck_normal_standardabweichung"
+      ]
+    },
+    {
+      "id": "f25",
+      "frage": "Wie wirkt sich eine systematische Mittelwertverschiebung (z. B. 1,5·σ im Six-Sigma-Ansatz) auf den Ausschussanteil einer statistisch berechneten Toleranzkette aus?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "toleranzkette_mittelwertverschiebung_six_sigma_ausschuss"
+      ]
+    },
+    {
+      "id": "f26",
+      "frage": "Wie grenzen sich das Unabhängigkeitsprinzip nach DIN EN ISO 8015 und die Hüllbedingung (E) bei der Begrenzung von Maß- und Formabweichungen voneinander ab?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f27",
+      "frage": "Wie wird die Rechtwinkligkeitstoleranz nach DIN EN ISO 1101 für eine Fläche oder Achse gegenüber einer Bezugsebene bzw. Bezugsachse definiert?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f28",
+      "frage": "Welche Ra-Werte und Vorschubsteigerungen lassen sich beim Drehen von Stahl mit Wiper-Wendeschneidplatten (Schleppschneiden) im Vergleich zu konventionellen Eckenradien erreichen?",
       "art": "wert",
       "status": "offen",
       "eintraege": []

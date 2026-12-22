@@ -1,6 +1,6 @@
 {
   "id": "direktverschraubung_thermoplaste_delta_pt",
-  "aussage": "Für die gewindefurchende Direktverschraubung mit Spezialschrauben (EJOT DELTA PT mit 30°-Flankenwinkel) in allen gängigen Kunststoffen mit E-Modul bis 20.000 N/mm² beträgt die Einschraubtiefe te = 2 * d1.",
+  "aussage": "Für die gewindefurchende Direktverschraubung mit Spezialschrauben (Schraube DELTA PT, Bossard-Prospekt) in allen gängigen Kunststoffen mit E-Modul bis 20.000 N/mm² beträgt die Einschraubtiefe te = 2 * d1.",
   "werte": [
     {
       "name": "Einschraubtiefe te DELTA PT",
@@ -40,8 +40,8 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Normale metrische 60°-Schrauben erzeugen zu hohe Radialspannungen und sprengen Kunststoffdome. Der 30°-Flankenwinkel reduziert Radialkräfte und vergrößert den tragenden Kunststoffscherquerschnitt.",
-  "ausnahmen": "Metrische 8.8-Schrauben dürfen nicht direkt in Thermoplaste geschraubt werden.",
+  "begruendung": "Der kleine Flankenwinkel der Schraube hält die Radialspannung im Kunststoff gering (Prospekt S. 3); te = 2 x d1 ist die Konstruktionsrichtlinie des Herstellers.",
+  "ausnahmen": "Für verstärkte Kunststoffe mit E > 20'000 N/mm² sind Versuche empfohlen.",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": []

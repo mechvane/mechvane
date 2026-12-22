@@ -1,6 +1,6 @@
 {
   "id": "freistich_din509_form_f_waelzlagersitz",
-  "aussage": "Für Lagersitze auf Wellen mit Fertigmaß Ø 18 bis 80 mm ist standardmäßig der Freistich DIN 509 – F 0,6 x 0,3 vorzusehen (r1 = 0,6 mm, Einstiefe t1 = 0,3 mm, Plantiefe t2 = 0,2 mm, Einstichbreite f1 = 2,5 mm).",
+  "aussage": "Für Lagersitze auf Wellen mit Fertigmaß über Ø 18 bis 80 mm ist bei normaler Beanspruchung der Freistich DIN 509 – F 0,6 x 0,3 vorzusehen (r1 = 0,6 mm, Einstiefe t1 = 0,3 mm, Plantiefe t2 = 0,2 mm, Einstichbreite f1 = 2,5 mm). Formen und Maße der Freistiche stehen seit 2020 in DIN EN ISO 18388 (DIN 509:2006-12 zurückgezogen, Toleranzen in DIN 509:2022-12).",
   "werte": [
     {
       "name": "Freistichradius r1",
@@ -38,7 +38,7 @@
       "Welle"
     ],
     "groesse": [
-      "18-80 mm"
+      "über 18 bis 80 mm"
     ],
     "festigkeitsklasse": []
   },
@@ -51,8 +51,8 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Garantiert den Freilauf des Schleifwerkzeugs an Zylinder- und Planfläche und stellt sicher, dass der Lagerinnenring mit Kantenfase r_s_min >= 0,6 mm vollflächig an der Schulter aufliegt.",
-  "ausnahmen": "",
+  "begruendung": "Beim Drehen oder Schleifen gewährleistet der Freistich die Auslaufzonen der Werkzeuge. Hat bei der Montage ein Teil keine ausreichend große Fase oder Rundung, kann es plan an das erste Teil geschoben werden.",
+  "ausnahmen": "Die Werte gelten für normale Beanspruchung. Bei erhöhter Wechselfestigkeit gelten für Form F andere Werte: über 18 bis 50 mm r1 1 / t1 0,2 / t2 0,1 / f1 2,5 mm; über 50 bis 80 mm r1 1,6 / t1 0,3 / t2 0,2 / f1 4 mm.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

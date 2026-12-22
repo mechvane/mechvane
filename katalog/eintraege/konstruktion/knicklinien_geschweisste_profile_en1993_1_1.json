@@ -1,0 +1,152 @@
+{
+  "id": "knicklinien_geschweisste_profile_en1993_1_1",
+  "aussage": "Nach DIN EN 1993-1-1 (Eurocode 3, Abschnitt 6.3.1, Tabelle 6.2) werden geschweißte I-Profile und geschweißte Kastenquerschnitte wegen höherer Schweißeigenspannungen in der Regel ungünstigeren Knicklinien zugeordnet als vergleichbare warmgewalzte Profile (Cross Sections, AutoCalcs). (1) Geschweißte I-Profile (doppeltsymmetrisch, SCIA Engineer / EN 1993-1-1 Tabelle 6.2): Bei Flanschdicke tf <= 40 mm gilt für das Biegeknicken um die starke Achse y-y die Knicklinie b (Imperfektionsbeiwert α = 0,34) und um die schwache Achse z-z die Knicklinie c (α = 0,49); bei tf > 40 mm verschiebt sich die Zuordnung um eine Stufe auf Knicklinie c (α = 0,49) für y-y und Knicklinie d (α = 0,76) für z-z. Unsymmetrische I-Profile folgen denselben Regeln wie symmetrische I-Profile mit tf = max(tt, tb) (SCIA). (2) Geschweißte Kastenquerschnitte: Im allgemeinen Fall (und bei dünnen Schweißnähten bzw. a <= 0,5 · t) gilt für beide Hauptachsen y-y und z-z die Knicklinie b (α = 0,34; SCIA, AutoCalcs). Liegen dagegen dicke Schweißnähte (Nahtdicke a > 0,5 · tf bzw. a > 0,5 · tw) gemeinsam mit den gedrungenen Wanddickenverhältnissen b/t < 30 und h/t < 30 vor (bzw. bei unspezifizierter Nahtdicke unter b/t < 30 und h/t < 30), greift für beide Achsen die Knicklinie c (α = 0,49; AutoCalcs, EurocodeApplied).",
+  "werte": [
+    {
+      "name": "Flanschdicken-Grenze tf geschweißte I-Profile (y-y: b/c, z-z: c/d)",
+      "wert": 40,
+      "einheit": "mm"
+    },
+    {
+      "name": "Knicklinie geschweißte I-Profile, starke Achse y-y, tf <= 40 mm",
+      "wert": "b",
+      "einheit": ""
+    },
+    {
+      "name": "Knicklinie geschweißte I-Profile, schwache Achse z-z, tf <= 40 mm",
+      "wert": "c",
+      "einheit": ""
+    },
+    {
+      "name": "Knicklinie geschweißte I-Profile, starke Achse y-y, tf > 40 mm",
+      "wert": "c",
+      "einheit": ""
+    },
+    {
+      "name": "Knicklinie geschweißte I-Profile, schwache Achse z-z, tf > 40 mm",
+      "wert": "d",
+      "einheit": ""
+    },
+    {
+      "name": "Knicklinie geschweißte Kastenquerschnitte allgemein (y-y und z-z)",
+      "wert": "b",
+      "einheit": ""
+    },
+    {
+      "name": "Knicklinie geschweißte Kastenquerschnitte mit dicken Schweißnähten (a > 0,5 · t, b/t < 30, h/t < 30)",
+      "wert": "c",
+      "einheit": ""
+    },
+    {
+      "name": "Plattenschlankheits-Grenze b/t und h/t geschweißte Kastenquerschnitte für Zuordnung zu Knicklinie c",
+      "wert": 30,
+      "einheit": ""
+    },
+    {
+      "name": "Schweißnahtdicken-Kriterium dicke Schweißnähte geschweißter Kastenquerschnitt",
+      "wert": "a > 0,5 · t",
+      "einheit": ""
+    },
+    {
+      "name": "Imperfektionsbeiwert α Knicklinie b (EN 1993-1-1 Tabelle 6.1)",
+      "wert": 0.34,
+      "einheit": ""
+    },
+    {
+      "name": "Imperfektionsbeiwert α Knicklinie c (EN 1993-1-1 Tabelle 6.1)",
+      "wert": 0.49,
+      "einheit": ""
+    },
+    {
+      "name": "Imperfektionsbeiwert α Knicklinie d (EN 1993-1-1 Tabelle 6.1)",
+      "wert": 0.76,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "S235",
+      "S275",
+      "S355",
+      "S420",
+      "S460"
+    ],
+    "verfahren": [
+      "Schweißkonstruktion",
+      "Stahlbau"
+    ],
+    "feature": [
+      "Druckstab",
+      "Stütze",
+      "I-Profil",
+      "Kastenquerschnitt",
+      "Schweißnaht",
+      "Biegeknicken"
+    ],
+    "groesse": [
+      "tf <= 40 mm",
+      "tf > 40 mm",
+      "b/t < 30",
+      "h/t < 30"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://help.scia.net/webhelplatest/en/steel/code_checks_inc_fire_resistance/tb_steel_uls/en/flexural_buckling.htm",
+      "stelle": "SCIA Engineer Webhelp – Flexural Buckling (EN 1993-1-1 art. 6.3.1), Abschnitt Buckling Curve für geschweißte I-Profile und geschweißte RHS",
+      "zitat": "- I-section (formcode 1) with fabrication Welded: tf <= 40 mm tf > 40 mm Curve yy Curve zz Curve yy Curve zz b c c d",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://help.scia.net/webhelplatest/en/steel/code_checks_inc_fire_resistance/tb_steel_uls/en/flexural_buckling.htm",
+      "stelle": "SCIA Engineer Webhelp – Flexural Buckling, geschweißte RHS und unsymmetrische I-Profile",
+      "zitat": "- RHS (formcode 2) with fabrication Welded: Curve yy = b Curve zz = b",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://autocalcs.com/documentation/design-checks/ec3",
+      "stelle": "AutoCalcs – Eurocode 3 (EN 1993-1-1:2005) Documentation, Abschnitt Fabrication type (Welded Box)",
+      "zitat": "RHS/SHS: Hot Finished, Cold Formed or Welded Box. For a welded box with b/t < 30 and h/t < 30, the weld throat (a ≤ 0.5t or a > 0.5t) selects curve b or c; unspecified uses curve c.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/rhs-steel-beam-column-uls-design",
+      "stelle": "EurocodeApplied – ULS Design of steel member (RHS, SHS or equivalent welded box sections) EN 1993-1-1, Eingabe Thick welds",
+      "zitat": "Thick welds (throat thickness a > 0.5tw or a > 0.5tf)",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.leadgroup.uk/eurocodes/bs-en-1993-1-1",
+      "stelle": "Lead Group – BS EN 1993-1-1 Eurocode 3 Part 1-1, Section Buckling curves and imperfection factors (Table 6.1)",
+      "zitat": "Table 6.1 gives alpha as 0.13, 0.21, 0.34, 0.49 and 0.76 for curves a0, a, b, c and d, and clause 6.3.1.2(4) allows buckling to be ignored where the slenderness does not exceed 0.2 or the ratio of design force to elastic critical force does not exceed 0.04.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://crosssections.app/en/guides/radius-of-gyration-buckling",
+      "stelle": "Cross Sections – Radius of Gyration and Column Buckling per Eurocode 3, Abschnitt Which curve applies to which section family",
+      "zitat": "Welded I-sections are generally one curve worse than their rolled counterparts.",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Das Herstellungsverfahren (gewalzt gegenüber geschweißt) bestimmt maßgeblich die thermischen Eigenspannungen und geometrischen Imperfektionen im Querschnitt, was unmittelbar die Wahl der EC3-Knicklinie festlegt (AutoCalcs, Cross Sections). Geschweißte I-Profile erhalten deshalb gegenüber vergleichbaren Walzprofilen in der Regel eine um eine Stufe ungünstigere Knicklinie (Cross Sections); dickere Flansche (tf > 40 mm) und dickere Längsschweißnähte an gedrungenen Kastenquerschnitten (a > 0,5 · t bei b/t < 30 und h/t < 30) führen zu höheren Eigenspannungsanteilen und damit zu höheren Imperfektionsbeiwerten α.",
+  "ausnahmen": "Abgrenzungen und Unterschiede zwischen den Quellen: (1) SCIA Engineer Webhelp weist für geschweißte RHS (Formcode 2) pauschal Knicklinie b für beide Achsen (y-y und z-z) aus, während AutoCalcs und EurocodeApplied für geschweißte Kastenquerschnitte zusätzlich das Dicknaht-Kriterium (a > 0,5 · t bzw. a > 0,5 · tf oder 0,5 · tw bei b/t < 30 und h/t < 30) für die Einstufung in Knicklinie c (bzw. c als Standard bei unspezifizierter Nahtdicke) auswerten. (2) Für unsymmetrische geschweißte I-Profile gilt in SCIA dieselbe Zuordnung wie für symmetrische I-Profile mit tf = max(tt, tb). (3) Bei bezogener Schlankheit <= 0,2 oder NEd/Ncr <= 0,04 darf der Biegeknicknachweis nach EN 1993-1-1 Abschn. 6.3.1.2(4) entfallen (Lead Group). (4) Angaben zur zweiten Eurocode-3-Generation (EN 1993-1-1 Tabelle 8.3 mit Unterscheidung nach S460–S700) sind in SCIA nur angerissen und werden hier nicht tabelliert (nicht belegt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "knicklinien_imperfektionsbeiwerte_en1993_1_1"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "knicknachweis_druckstab_en1993_1_1"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "baustahl_en1993_1_1_streckgrenze_zugfestigkeit"
+    }
+  ]
+}

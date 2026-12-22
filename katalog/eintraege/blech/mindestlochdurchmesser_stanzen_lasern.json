@@ -1,6 +1,6 @@
 {
   "id": "mindestlochdurchmesser_stanzen_lasern",
-  "aussage": "Der kleinste zulässige Lochdurchmesser beträgt beim mechanischen Stanzen d_min >= 1,0 * t und beim Laserschneiden im Dünnblech d_min >= 0,7 * t.",
+  "aussage": "Der kleinste Lochdurchmesser beträgt beim mechanischen Stanzen von Stahlblech etwa d_min >= 1,0 * t und beim Laserschneiden von Stahl und Edelstahl bei Blechdicken von 2,5 bis 15 mm d_min >= 0,7 * t (bis 2 mm Blechdicke mindestens 1,5 mm; von 20 bis 25 mm d_min >= 1,2 * t); bei Aluminium bis 2 mm Blechdicke mindestens 2 mm, ab 2,5 mm d_min >= 1,0 * t.",
   "werte": [
     {
       "name": "Mindestlochdurchmesser Stanzen",
@@ -8,15 +8,34 @@
       "einheit": "x Blechdicke"
     },
     {
-      "name": "Mindestlochdurchmesser Laserschneiden",
+      "name": "Mindestlochdurchmesser Laserschneiden Stahl/Edelstahl, Blechdicke 2,5 bis 15 mm",
       "wert": 0.7,
+      "einheit": "x Blechdicke"
+    },
+    {
+      "name": "Mindestlochdurchmesser Laserschneiden Stahl/Edelstahl, Blechdicke bis 2 mm",
+      "wert": 1.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestlochdurchmesser Laserschneiden Stahl/Edelstahl, Blechdicke 20 bis 25 mm",
+      "wert": 1.2,
+      "einheit": "x Blechdicke"
+    },
+    {
+      "name": "Mindestlochdurchmesser Laserschneiden Aluminium, Blechdicke bis 2 mm",
+      "wert": 2.0,
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestlochdurchmesser Laserschneiden Aluminium, Blechdicke ab 2,5 mm",
+      "wert": 1.0,
       "einheit": "x Blechdicke"
     }
   ],
   "geltungsbereich": {
     "werkstoff": [
       "Stahl",
-      "Baustahl",
       "Edelstahl",
       "Aluminium"
     ],
@@ -32,22 +51,30 @@
       "Blech"
     ],
     "groesse": [
-      "<=4.0 mm"
+      "bis 2 mm",
+      "2.5-15 mm",
+      "20-25 mm"
     ],
     "festigkeitsklasse": []
   },
   "herkunft": "hersteller",
   "quellen": [
     {
-      "url": "https://monami.hs-mittweida.de/files/2129/Bachelorarbeit_Rockhausen.pdf",
-      "stelle": "S. 18",
-      "zitat": "",
-      "abgerufen": "2026-10-21"
+      "url": "https://sz-lasertechnik.de/wp-content/uploads/2021/01/Laserteile-Metall.pdf",
+      "stelle": "Allgemeine Richtlinien, Mindestmaße für Loch/Schlitz/Damm (Stahl und Edelstahl)",
+      "zitat": "Blechdicke 2,5 bis 15 mm 0,7 x Blechdicke",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://blechbearbeitung-online.de/fertigungsbeispiele/blechstanzteile/",
+      "stelle": "Tabelle Konstruktionsmerkmal Mindestlochdurchmesser",
+      "zitat": "Mindestlochdurchmesser Ab etwa 1 × Blechdicke Bei gut stanzbaren Stahlblechen und geeigneten Werkzeugen",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Beim Stanzen bricht der Stempel bei d < t durch Knickbelastung ab. Beim Laserschneiden überhitzt die Lochmitte bei zu kleinen Durchmessern durch den Einschussstrahl.",
-  "ausnahmen": "Zentrierkörnung beim Laser.",
+  "begruendung": "Beim Stanzen hängt der Mindestlochdurchmesser von Blechdicke, Werkstofffestigkeit und Stanzwerkzeug ab; bei gut stanzbaren Stahlblechen dient die Blechdicke als erster Richtwert.",
+  "ausnahmen": "Zu kleine Löcher schneidet der Laser nicht, sie werden als Bohrung oder Körnung markiert (sz-lasertechnik). Richtwerte schwanken je Anbieter.",
   "haerte": "fehler",
-  "pruefstatus": "nicht_belegt",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

@@ -1,15 +1,10 @@
 {
   "id": "fdm_mindestspalt_beweglich",
-  "aussage": "Der konstruktive Spalt für bewegliche Baugruppen (Scharniere, Gelenke, Führungen) muss mindestens 0,30 mm (empfohlen 0,40 mm) betragen.",
+  "aussage": "Der Spalt zwischen beweglichen oder verbundenen FDM-Teilen (Scharniere, Gelenke, Führungen) beträgt nach der Richtlinie der Universität Zürich (AMF) empfohlen 0,5 mm; er muss größer sein als die Druckgenauigkeit des Druckers (Prusa: 0,1 mm in Z, 0,3 mm in X/Y).",
   "werte": [
     {
-      "name": "Mindestspalt bewegliche Teile FDM",
-      "wert": 0.3,
-      "einheit": "mm"
-    },
-    {
       "name": "Empfohlener Spalt bewegliche Teile FDM",
-      "wert": 0.4,
+      "wert": 0.5,
       "einheit": "mm"
     }
   ],
@@ -41,11 +36,17 @@
       "stelle": "FAQ Tolerances",
       "zitat": "According to our testing, the precision tolerance of a well-assembled Original Prusa printer is 0,1 mm on the Z-axis and 0,3 mm on X and Y.",
       "abgerufen": "2026-10-21"
+    },
+    {
+      "url": "https://www.amf.uzh.ch/dam/jcr:fd1ee024-1a98-488b-89ec-ffd85befa786/Design-Guideline-FDM.pdf",
+      "stelle": "Universität Zürich AMF – Design Guideline FDM, Zeile „Connecting / Moving Parts“",
+      "zitat": "The recommended clearance between two moving or connecting parts. 0.5[mm]",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Bei Spaltmaßen < 0,30 mm verschmelzen benachbarte Perimeterschichten durch Wärmestrahlung und Materialquellung unlösbar miteinander.",
-  "ausnahmen": "",
+  "begruendung": "Der Spalt muss größer sein als die Druckgenauigkeit des Druckers, sonst verschmelzen oder klemmen die Teile (Genauigkeit laut Prusa: 0,1 mm in Z, 0,3 mm in X/Y).",
+  "ausnahmen": "Frühere Angaben Mindestspalt 0,30 mm und Empfehlung 0,40 mm sind in keiner Quelle dieses Eintrags belegt und wurden gestrichen; ein belegter Mindestwert fehlt, auch in sla_sls_spiel_steckverbindungen_gelenke steht für FDM nur 0,5 mm als Empfehlung. Verfahrensspezifische Spalte für SLA und SLS (0,1 bis 0,5 mm, Herstellerangabe Hubs) stehen dort. Der Wert 0,5 mm ist eine Empfehlung einer Hochschulrichtlinie, kein Mindestmaß, und hängt von Drucker und Material ab.",
   "haerte": "fehler",
-  "pruefstatus": "nicht_belegt",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

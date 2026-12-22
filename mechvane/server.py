@@ -12,7 +12,7 @@ import struct
 from mcp.server.fastmcp import FastMCP, Image
 
 from . import bom, bolted, buch, design_rules, step_import, modeling, geometry as g, iso286, katalog, katalog_suche, links, query, sc_errors, sketch_rule, standard_parts, state_delta, themen, tree
-from .documents import ASSEMBLY, PART, Workspace, check_windows_writable, reload_windows
+from .documents import ASSEMBLY, PART, Document, Workspace, check_windows_writable, reload_windows
 
 mcp = FastMCP(
     "mechvane",
@@ -119,7 +119,9 @@ def knowledge_search(question: str, area: str | None = None, material: str | Non
     English, with the technical terms and sizes you know ("M8 8.8 tightening torque", "Einschraubtiefe Aluminium").
     `area`: one folder of the catalog (e.g. "schrauben", "passungen"); `material`/`process` drop entries scoped to other
     materials or processes. Each hit gives the statement, values with units, scope, check status and one source; `nur_regel`
-    marks a rule without values. Use knowledge_entry for the whole entry and its neighbours. No hits: call knowledge_gap."""
+    marks a rule without values. Hits are candidates: `missing` lists the words of your question a hit does not contain, `weak`
+    marks a probable gap; if what you ask about is missing, call knowledge_gap instead of using a neighbouring value. knowledge_entry gives the whole entry and
+    its neighbours. No hits: call knowledge_gap."""
     return katalog_suche.search_tool(question, katalog.load(include_private=True, validate_entries=False),
                                      themen.load(strict=False), area, material, process, limit)
 
@@ -241,9 +243,12 @@ def list_documents() -> dict:
 
 
 @mcp.tool()
-def save_document(document: str) -> dict:
+def save_document(document: str, path: str | None = None) -> dict:
     """Save a document to its file. A part rolled back with part_end is saved as it is, marker included
-    (as in Inventor)."""
+    (as in Inventor). With `path` (a new file in the workspace) the document is saved there and goes on in that
+    file; the old file stays as it is. That also keeps changes when the old file was changed by someone else."""
+    if path is not None:
+        return ws.save_as(document, path).info()
     doc = ws.get(document)
     doc.save()
     return doc.info()
@@ -392,6 +397,24 @@ def _window_guard(doc, commands):
                              "(the user saves, opens and exports in the app)")
 
 
+# Steps that put another design into the session: `document` would then name a design that is not its file, and the next
+# save_document would write that design over the file (#395).
+_SWAPS_DESIGN = ("open", "new_design", "doc.open", "doc.recover", "document.open", "document.activate", "document.close",
+                 "file.new", "file.open", "file.import", "file.revert_saved")
+
+
+def _swap_guard(doc, commands):
+    for c in commands:
+        name = c.get("command") if isinstance(c, dict) else c
+        params = c.get("params") if isinstance(c, dict) else None
+        while name == "execute" and isinstance(params, dict):
+            name, params = params.get("command"), params.get("params")
+        if name in _SWAPS_DESIGN:
+            raise ValueError(f"{name!r} would replace the design of {doc.name!r}, and the next save would overwrite its file: use "
+                             "open_document, new_part, new_assembly or import_step for another design; "
+                             "close_document(discard=True) and open_document go back to the saved file")
+
+
 def _save_steps_guard(doc, commands):
     """A batch step that saves to a file a connected SolidCraft window shows goes through the same check as
     save_document: never over unsaved work in the window (#190)."""
@@ -407,11 +430,18 @@ def _save_steps_guard(doc, commands):
             target = Path(path) if path else (getattr(doc, "path", None) if name != "component.extract" else None)
             if target is not None and not getattr(doc, "window", False):
                 own = getattr(doc, "path", None)
+                if name in ("save", "file.save", "file.save_as") and isinstance(doc, Document) and own is not None and Path(target).resolve() != Path(own).resolve():
+                    # SolidCraft goes on in the new file: the document's own file would stay old without a word (#395)
+                    raise ValueError(f"{name!r} to another file would leave {doc.name!r} pointing at that file: use "
+                                     "save_document(document, path=...) to go on in a new file")
                 if own is not None and Path(target).resolve() == Path(own).resolve():
                     cur = doc.disk_mtime()
                     if doc.mtime is not None and cur is not None and cur != doc.mtime:
                         raise ValueError(f"{Path(own).name} changed on disk since {doc.name!r} was loaded here "
                                          "(saved in the SolidCraft app?): close_document it and open it again")
+                    if getattr(doc, "file_put_back", False):
+                        params["overwrite"] = True  # as Document.save: a rollback wrote the file, no other program (#399)
+                        (c["params"] if c.get("command") == "execute" else c)["params"] = params
                 check_windows_writable(target)
                 targets.append(target)
     return targets
@@ -425,20 +455,32 @@ def run(document: str, commands: list[dict], verbose: bool = False) -> dict:
     A failed step leaves the document as it was; its error has a line "Where: …" naming the edge or face
     it was aimed at, the feature in the way with distance and point, and the largest size that fits. A
     change that makes a later feature fail succeeds and lists that feature in feature_errors (with
-    where): fix it or take the change back before going on."""
+    where): fix it or take the change back before going on. A query reply too long for an agent is cut with a note."""
     doc = ws.get(document)
     _window_guard(doc, commands)
+    _swap_guard(doc, commands)
     written = _save_steps_guard(doc, commands)
     try:
-        return modeling.run_commands(doc, commands, verbose)
+        out = modeling.run_commands(doc, commands, verbose)
+        if isinstance(out.get("results"), list):
+            out["results"] = modeling.short_queries(out["results"], [c.get("command") for c in commands])
+        return out
     finally:
         # also after a failed batch: a save step before the failing one has written its file, and the rollback only
-        # resets the session. As save_document does, a window showing the file follows it (#190, review #193)
-        for target in written:
-            if Path(target).exists():
-                reload_windows(target)
-                if Path(target).resolve() == Path(doc.path).resolve():
-                    doc.mtime = doc.disk_mtime()
+        # resets the session
+        _after_save_steps(doc, written)
+
+
+def _after_save_steps(doc, written) -> None:
+    """As save_document does: a window showing the file follows it, and the document knows its own save (#190, review #193)."""
+    for target in written:
+        if Path(target).exists():
+            reload_windows(target)
+            if Path(target).resolve() == Path(doc.path).resolve():
+                cur = doc.disk_mtime()
+                if cur != doc.mtime:
+                    doc.file_put_back = False
+                doc.mtime = cur
 
 
 _SCRIPT_REFUSED = re.compile(r"\b(file|window|app)\s*(\.|\[)")
@@ -540,11 +582,12 @@ def insert_part(assembly: str, part_path: str, name: str | None = None, translat
                 rotate: dict | list | None = None, grounded: bool | None = None) -> dict:
     """Place a part or subassembly file in an assembly. A part is linked directly; a subassembly
     is expanded into a parent component with its linked parts and joints underneath.
-    rotate can be {axis: [x,y,z], angle: deg, origin?: [x,y,z]}, [axis, angle], or a 4x4 matrix.
+    rotate can be {axis: [x,y,z], angle: deg, origin?: [x,y,z]}, [axis, angle], or a 4x4 matrix with the
+    translation in the last row. Unknown fields are refused, and a failed insertion leaves nothing behind.
     If grounded is None, the part or subassembly parent is grounded if the assembly has no components yet,
     otherwise not."""
     doc = ws.get(assembly, ASSEMBLY)
-    return links.insert(ws, doc, part_path, name=name, translate=translate, rotate=rotate, grounded=grounded)
+    return links.insert_all_or_nothing(ws, doc, part_path, name=name, translate=translate, rotate=rotate, grounded=grounded)
 
 
 @mcp.tool()
@@ -646,7 +689,7 @@ def check_parameters(document: str, set: dict) -> dict:
 
 @mcp.tool()
 def measure(document: str) -> dict:
-    """Volume (mm³), area (mm²), centre of mass and bounding box of every body."""
+    """Volume (mm³), area (mm²), centre of mass and bounding box of every body. Warns when part_end stands before a feature."""
     keep = ("name", "volume_mm3", "area_mm2", "center_of_mass", "bbox", "faces", "edges", "visible")
     doc = ws.get(document)
     bodies = doc.session.cmd("document.inspect", {"measure": True}).get("bodies", [])
@@ -677,7 +720,8 @@ def measure(document: str) -> dict:
                            for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
                 b["bbox"] = {"min": [min(c[i] for c in corners) for i in range(3)],
                              "max": [max(c[i] for c in corners) for i in range(3)]}
-    return {"bodies": out}
+    back = modeling.rolled_back(doc) if doc.kind == PART else None
+    return {"bodies": out, **({"warnings": [back["message"]]} if back else {})}
 
 
 @mcp.tool()
@@ -692,9 +736,11 @@ def bill_of_materials(assembly: str, path: str | None = None, flat: bool = False
 
 @mcp.tool()
 def list_commands(document: str, filter: str | None = None) -> dict:
-    """SolidCraft's command catalog with parameter docs; filter matches id, label, tab and panel."""
+    """SolidCraft's command catalog; filter matches id, label, tab and panel and gives the parameter docs too
+    (without a filter only the ids, since SolidCraft 0.68; a filter with many matches gives ids and labels, narrow it to one
+    command id for its parameters)."""
     r = ws.get(document).session.tool("list_commands", {"filter": filter} if filter else {})
-    return r if isinstance(r, dict) else {"commands": r}
+    return modeling.short_command_list(r if isinstance(r, dict) else {"commands": r})
 
 
 @mcp.tool()
@@ -702,7 +748,14 @@ def command(document: str, command: str, params: dict | None = None) -> dict:
     """Run one SolidCraft command in a document (queries such as joint.list or document.inspect)."""
     doc = ws.get(document)
     _window_guard(doc, [{"command": command, "params": params}])
-    r = doc.session.cmd(command, params or {})
+    _swap_guard(doc, [{"command": command, "params": params}])
+    step = {"command": command, "params": params}
+    written = _save_steps_guard(doc, [step])
+    try:
+        raw = doc.session.cmd(command, step["params"] or {})
+    finally:
+        _after_save_steps(doc, written)
+    r = modeling.short_queries([raw], [command])[0]
     return r if isinstance(r, dict) else {"result": r}
 
 
@@ -825,6 +878,8 @@ def _shot_args(doc, view):
 def verify_view(document: str, section: dict | None = None, path: str | None = None):
     """Render a 2x2 visual verification image (Iso, Front, Top, Section) of the document.
     Each quadrant shows its view label and bounding box dimensions in mm.
+    section: {plane: "XY" | "XZ" | "YZ" | a plane's name, at?: mm on the plane's axis, offset?: mm, flip?: bool, view?: "front" ...}
+    (default YZ through the middle); a section that fails is an error.
     If path is given, saves the PNG file under this path (relative to the workspace,
     not outside) and returns path, size in bytes and image dimensions instead of the image."""
     from PIL import Image as PILImage, ImageDraw
@@ -875,7 +930,7 @@ def verify_view(document: str, section: dict | None = None, path: str | None = N
         if getattr(doc, "window", False) and not section:
             # a section of our own would replace and then clear one the user set in the window (#181)
             raise ValueError("no unasked section in the window")
-        doc.session.cmd("inspect.section", sec_params)
+        (doc.session.checked if section else doc.session.cmd)("inspect.section", sec_params)
         try:
             r = doc.session.tool("screenshot", _shot_args(doc, sec_view))
             raw_images.append((base64.b64decode(r["images"][0]["image"]), sec_lbl))
@@ -885,6 +940,8 @@ def verify_view(document: str, section: dict | None = None, path: str | None = N
             except Exception:
                 pass
     except Exception:
+        if section:
+            raise  # the section asked for: another view in its place would look like the answer (#396)
         # Fallback to plain right view if inspect.section fails
         r = doc.session.tool("screenshot", _shot_args(doc, "right"))
         raw_images.append((base64.b64decode(r["images"][0]["image"]), "Right"))
@@ -931,12 +988,15 @@ def verify_view(document: str, section: dict | None = None, path: str | None = N
 @mcp.tool()
 def export_gltf(document: str, path: str) -> dict:
     """Write a part or assembly as glTF 2.0 with its appearance (colour, metallic, roughness, IOR per body),
-    for Blender, three.js and other viewers (ADR 0004). `path` is relative to the workspace or absolute."""
+    for Blender, three.js and other viewers (ADR 0004). `path` ends with .gltf and lies in the workspace."""
     from .gltf_export import export_gltf as _export
     doc = ws.get(document)
-    target = Path(path)
-    if not target.is_absolute():
-        target = ws.root / target
+    target = (ws.root / path).resolve()
+    if not target.is_relative_to(ws.root):
+        raise ValueError(f"path {path!r} is outside workspace {ws.root}")
+    if target.suffix.lower() != ".gltf":  # a part file named here would be replaced by the export (#395)
+        raise ValueError(f"glTF path must end with .gltf, got {path!r}")
+    target.parent.mkdir(parents=True, exist_ok=True)
     return _export(doc, target, ws=ws)
 
 
@@ -957,7 +1017,11 @@ def check_design(document: str, profile: str | None = None, build_direction: str
     doc = ws.get(document, PART)
     if remember:
         design_rules.save_rules(doc, profile=profile, material=material)
-    return design_rules.check(doc, profile=profile, build_direction=vec, material=material, verbose=verbose)
+    out = design_rules.check(doc, profile=profile, build_direction=vec, material=material, verbose=verbose)
+    back = modeling.rolled_back(doc)
+    if back:  # the verdict holds for the unfinished part only (#396)
+        out["warnings"] = [*out.get("warnings", []), back["message"]]
+    return out
 
 
 @mcp.tool()
@@ -979,7 +1043,12 @@ def bolted_connection(
 ) -> dict:
     """Create a complete bolted connection across files: drills holes in each pierced component,
     generates standard parts (ISO 4762 cap screw or ISO 10642 countersunk screw, ISO 7089 washers, ISO 4032 nut),
-    inserts them into the assembly and constrains them with rigid coaxial joints. Supports optional circular and rectangular patterns.
+    inserts them into the assembly and constrains them with rigid coaxial joints.
+    `placement`: a point in assembly coordinates {"position": [x, y, z], "direction": [0, 0, -1]}, no hole needed there, or an
+    existing hole {"occurrence": "Lid:1", "face"?: "F2:side", "direction"?: [...]}.
+    `pattern`: {"type": "rectangular", "count": [2, 2], "spacing": [44, 24], "directions"?: [[1, 0, 0], [0, 1, 0]]} starting at the
+    placement, or {"type": "circular", "count": 4, "axis_point": [0, 0, 0], "axis": [0, 0, 1], "angle"?: 360}.
+    `fasteners`: {"washer_head"?: bool, "washer_nut"?: bool, "length_override"?: mm}. Unknown fields are refused.
     Optionally restrict connected parts to `parts` (occurrence names in ray order).
     `head` selects screw head geometry: 'cap' (standard DIN 974-1 counterbore, default) or 'countersunk' (ISO 10642 flush 90° countersink)."""
     return bolted.bolted_connection(
@@ -1017,7 +1086,7 @@ def preview_bolted_connection(
     head: str = "cap",
 ) -> dict:
     """Preview a bolted connection: calculate grip length, hole parameters and required screw length
-    without modifying any files. Supports optional circular and rectangular patterns.
+    without modifying any files. `placement`, `pattern` and `fasteners` as in bolted_connection.
     Optionally restrict connected parts to `parts` (occurrence names in ray order).
     `head` selects screw head geometry: 'cap' (default) or 'countersunk'."""
     return bolted.preview_bolted_connection(
@@ -1087,10 +1156,14 @@ def edit_bolted_connection(
 
 @mcp.tool()
 def find(document: str, what: str, where: dict | None = None, limit: int = 50) -> dict:
-    """Find faces, edges or holes in a part or assembly matching filters in `where`."""
+    """Find `what` = faces, edges or holes in a part or assembly. Filters in `where`: for all `body`, `occurrence` (assemblies),
+    `feature` (name or id), `near` [x, y, z] with `within` mm (default 1); faces: `type` (plane, cylinder, other), `normal` ("+Z" or
+    a vector), `diameter`, `area`; edges: `type` (line, circle, other), `length`, `diameter`; holes: `diameter`, `depth`, `through`.
+    Numbers take a value, a range [min, max] or [">", 5]. Unknown filters are refused. `count` items are returned, `total` match."""
     doc = ws.get(document)
     items = query.find(doc, what, where=where, limit=limit, ws=ws)
-    return {"items": list(items), what: list(items), "count": len(items)}
+    cut = {"note": f"only the first {len(items)} of {items.total}: narrow the filter or raise `limit`"} if items.total > len(items) else {}
+    return {"items": list(items), what: list(items), "count": len(items), "total": items.total, **cut}
 
 
 def main():

@@ -48,24 +48,9 @@
       "einheit": "Shore A"
     },
     {
-      "name": "Waermeformbestaendigkeit HDT",
-      "wert": 78,
+      "name": "Waermeformbestaendigkeit HDT (1.8 MPa, Prusament)",
+      "wert": 78.6,
       "einheit": "°C"
-    },
-    {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 70,
-      "einheit": "°C"
-    },
-    {
-      "name": "Waermeleitfaehigkeit",
-      "wert": 0.19,
-      "einheit": "W/(m*K)"
-    },
-    {
-      "name": "Scherfestigkeit τ_B",
-      "wert": 15,
-      "einheit": "MPa"
     }
   ],
   "geltungsbereich": {
@@ -108,8 +93,8 @@
       "abgerufen": "2026-10-30"
     }
   ],
-  "begruendung": "Hohe Elastizität mit Reißdehnung über 500 % und hervorragender Verschleißfestigkeit bei Shore 95A. Ausgezeichnete Schichthaftung im FDM-Verfahren.",
-  "ausnahmen": "Erfordert Direktantriebs-Extruder (Direct Drive) und geringe Druckgeschwindigkeiten zur Vermeidung von Filamentstauchung im Zulaufkanal.",
+  "begruendung": "Hohe Elastizität mit Reißdehnung von ca. 500–560 % (Polymaker 495,8 %, Prusament 563 %) bei Shore 95A.",
+  "ausnahmen": "Querkontraktionszahl 0,45: Annahmewert, in den Quellen dieses Eintrags nicht belegt. Die Polymaker-Quelle betrifft die Hochfluss-Variante PolyFlex TPU95-HF.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

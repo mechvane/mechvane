@@ -46,33 +46,37 @@
     },
     {
       "name": "Waermeleitfaehigkeit",
-      "wert": 0.25,
-      "einheit": "W/(m*K)"
+      "einheit": "W/(m*K)",
+      "bereich": [
+        0.21,
+        0.25
+      ]
     },
     {
       "name": "Waermeausdehnungskoeffizient",
-      "wert": 80,
-      "einheit": "10^-6/K"
+      "einheit": "10^-6/K",
+      "bereich": [
+        70,
+        80
+      ]
     },
     {
       "name": "Waermeformbestaendigkeit HDT",
-      "wert": 140,
+      "wert": 135,
       "einheit": "°C"
     },
     {
       "name": "Dauergebrauchstemperatur",
-      "wert": 120,
-      "einheit": "°C"
+      "einheit": "°C",
+      "bereich": [
+        115,
+        120
+      ]
     },
     {
       "name": "Kurzzeitgebrauchstemperatur max.",
       "wert": 140,
       "einheit": "°C"
-    },
-    {
-      "name": "Scherfestigkeit τ_B",
-      "wert": 40,
-      "einheit": "MPa"
     }
   ],
   "geltungsbereich": {
@@ -118,8 +122,8 @@
       "abgerufen": "2026-10-30"
     }
   ],
-  "begruendung": "Exzellente Zähigkeit und Splitterfreiheit über weiten Temperaturbereich (-40 bis +120 °C) prädestiniert Polycarbonat für Maschinenschutzverkleidungen.",
-  "ausnahmen": "Kerbempfindlich und empfindlich gegen Spannungsrissbildung bei Kontakt mit ungeeigneten Lösemitteln, Fetten oder aggressiven Kühlmitteln.",
+  "begruendung": "Exzellente Zähigkeit und Splitterfreiheit über weiten Temperaturbereich (Dauergebrauch -40 bis +115 °C laut Röchling, bis 120 °C laut Ensinger) prädestiniert Polycarbonat für Maschinenschutzverkleidungen.",
+  "ausnahmen": "Kerbempfindlich und empfindlich gegen Spannungsrissbildung bei Kontakt mit ungeeigneten Lösemitteln, Fetten oder aggressiven Kühlmitteln. Querkontraktionszahl 0,37: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

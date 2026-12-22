@@ -1,6 +1,6 @@
 {
   "id": "mindestwandstaerke_fraesen_hubs",
-  "aussage": "Die empfohlene Mindestwandstärke beträgt 0,8 mm für Metalle und 1,5 mm für Kunststoffe (machbar bis 0,5 mm für Metalle und 1,0 mm für Kunststoffe; Protolabs Mindestgeometrie 0,5 mm).",
+  "aussage": "Die empfohlene Mindestwandstärke beträgt 0,8 mm für Metalle und 1,5 mm für Kunststoffe (machbar bis 0,5 mm für Metalle und 1,0 mm für Kunststoffe).",
   "werte": [
     {
       "name": "Empfohlene Mindestwandstärke Metalle",
@@ -51,7 +51,7 @@
     }
   ],
   "begruendung": "Dünne Wände verlieren an Steifigkeit und vibrieren beim Fräsen. Kunststoffe neigen durch Eigenspannungen und Zerspanungswärme zu Verzug.",
-  "ausnahmen": "Kurze Rippen oder Sonderaufspannungen mit Abstützung.",
+  "ausnahmen": "",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

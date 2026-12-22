@@ -1,6 +1,6 @@
 {
   "id": "passung_h7_k6_waelzlager",
-  "aussage": "Die Passung H7/k6 bildet den klassischen Haftsitz für Wälzlagerinnenringe auf Wellen bei normaler Belastung: Für Ø 20 mm ergibt Bohrung H7 (0/+21 µm) gepaart mit Welle k6 (+2/+15 µm) ein Höchstspiel von +19 µm und ein Höchstübermaß von -15 µm.",
+  "aussage": "Die Passung H7/k6 ist eine Übergangspassung für Naben, Riemenscheiben und Kupplungen auf Wellen. Für Ø 25 mm (Bereich über 18 bis 30 mm, also auch Ø 20 mm): Bohrung H7 (0/+21 µm), Welle k6 (+2/+15 µm), Höchstspiel 19 µm, Höchstübermaß 15 µm. Wälzlager-Innenringe haben keine H7-Bohrung (siehe waelzlager_innenring_umfangslast_passung_uebermass).",
   "werte": [
     {
       "name": "Höchstspiel",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Höchstübermaß",
-      "wert": -15,
+      "wert": 15,
       "einheit": "µm"
     },
     {
@@ -51,12 +51,18 @@
       "stelle": "S. 1",
       "zitat": "H7/k6     K7/h6     H7/k6     Haftsitzteile unter  Riemenscheiben,",
       "abgerufen": "2026-10-21"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/ajustements-iso-286-tableau-h7-g6/",
+      "stelle": "ISO-286-Tabelle H7/g6, Zeile 18–30 mm (H7 +21/0, k6 +15/+2) und Abschnitt zu k6",
+      "zitat": "with k6 (es = +15, ei = +2), the clearance runs from −15 to +19 µm, a transition fit",
+      "abgerufen": "2026-12-22"
     }
   ],
   "begruendung": "Durch die leichte Überdeckung wird verhindert, dass der gehärtete Innenring auf der Welle relativ rotiert und Reibkorrosion (Passungsrost) verursacht, während die Montage mit leichten Hammerschlägen noch möglich bleibt.",
-  "ausnahmen": "Umfangslast bei kleinen Lagern <= 40 mm normale Last (dort nach FAG j6/j5 empfohlen).",
+  "ausnahmen": "Der Innenring eines Wälzlagers hat keine H7-Bohrung; für Lagersitze gilt die Wellenpassung nach Last und Herstellerangabe (Baouch: Bei Wälzlagern nicht aus dieser Tabelle wählen). Umfangslast bei kleinen Lagern <= 40 mm normale Last (dort nach FAG j6/j5 empfohlen).",
   "haerte": "hinweis",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "offen",
   "beziehungen": [
     {
       "typ": "widerspricht",

@@ -3,6 +3,11 @@
   "aussage": "Aluminium-Knetlegierung EN AW-6060 (AlMgSi0,5 / 3.3206) im warmausgehärteten Zustand T6 nach DIN EN 755-2 für Strangpressprofile.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.33,
+      "einheit": ""
+    },
+    {
       "name": "Dichte bei 20 °C",
       "wert": 2.7,
       "einheit": "kg/dm³"
@@ -18,28 +23,29 @@
       "einheit": "MPa"
     },
     {
-      "name": "Querkontraktionszahl",
-      "wert": 0.33,
-      "einheit": ""
+      "name": "Dehngrenze Rp0,2 min. (Profil T6; t <= 5 mm 150, 5 < t <= 25 mm 140)",
+      "einheit": "N/mm²",
+      "bereich": [
+        140,
+        150
+      ]
     },
     {
-      "name": "Dehngrenze Rp0,2 min. (t <= 20 mm)",
-      "wert": 160,
-      "einheit": "N/mm²"
-    },
-    {
-      "name": "Zugfestigkeit Rm min.",
-      "wert": 215,
-      "einheit": "N/mm²"
+      "name": "Zugfestigkeit Rm min. (Profil T6; t <= 5 mm 190, 5 < t <= 25 mm 170)",
+      "einheit": "N/mm²",
+      "bereich": [
+        170,
+        190
+      ]
     },
     {
       "name": "Bruchdehnung A min.",
-      "wert": 12,
+      "wert": 8,
       "einheit": "%"
     },
     {
       "name": "Brinellhaerte",
-      "wert": 75,
+      "wert": 70,
       "einheit": "HBW"
     },
     {
@@ -56,13 +62,8 @@
       "einheit": "10^-6/K"
     },
     {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 100,
-      "einheit": "°C"
-    },
-    {
       "name": "Scherfestigkeit τ_B",
-      "wert": 129,
+      "wert": 102,
       "einheit": "MPa"
     }
   ],
@@ -86,7 +87,7 @@
       "Nutprofil"
     ],
     "groesse": [
-      "t <= 20 mm"
+      "t <= 25 mm (Profil)"
     ],
     "festigkeitsklasse": [
       "T6"
@@ -97,7 +98,7 @@
     {
       "url": "https://datenblaetter.thyssenkrupp.ch/en_aw_6060_0717.pdf",
       "stelle": "Seite 1-4, Werkstoffdatenblatt EN AW-6060",
-      "zitat": "Dichte bei 20 °C 2,70 kg/dm³, Elastizitätsmodul 69500 MPa, Schubmodul 26100 MPa, Wärmeleitfähigkeit 200–220 W/m•K, Mittlerer linearer Wärmeausdehnungskoeffizient 20–100 °C 23,4 10-6 K-1, T6 <= 20 mm: Rp0,2 >= 160 N/mm2, Rm >= 215 N/mm2, A >= 12 %, HBW 75",
+      "zitat": "Mechanische Eigenschaften bei Raumtemperatur (stranggepresste Profile) Lieferzustand Wanddicke Dehngrenze Zugfestigkeit Bruchdehnung Härte1) t Rp0,2 Rm A A50 [mm] [N/mm2] [N/mm2] [%] [%] HBW T4 ≤ 25 ≥ 60 ≥ 120 ≥ 16 ≥ 14 50 ≤5 ≥ 120 ≥ 160 ≥8 ≥6 60 T5 5 < t ≤ 25 ≥ 100 ≥ 140 ≥8 ≥6 60 ≤5 ≥ 150 ≥ 190 ≥8 ≥6 70 T6 5 < t ≤ 25 ≥ 140 ≥ 170 ≥8 ≥6 70",
       "abgerufen": "2026-10-29"
     },
     {
@@ -114,7 +115,7 @@
     }
   ],
   "begruendung": "Sehr gut strangpressbare, dekorativ eloxierbare Konstruktionslegierung mit mittlerer Festigkeit, hervorragender Korrosionsbeständigkeit und guter Schweißbarkeit.",
-  "ausnahmen": "Nicht für hochbelastete Strukturbauteile geeignet (dafür 6082 oder 7075 wählen). Bei Schweißverbindungen Festigkeitsabfall in der Wärmeeinflußzone auf Zustand 0/T4-Niveau.",
+  "ausnahmen": "Nicht für hochbelastete Strukturbauteile geeignet (dafür 6082 oder 7075 wählen). Gezogene Stangen und Rohre T6 erreichen Rp0,2 >= 160, Rm >= 215, A >= 12 %, 75 HBW (siehe dickenbereiche). Querkontraktion 0,33: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [],

@@ -1,6 +1,6 @@
 {
   "id": "passfedernut_toleranzfelder_din6885",
-  "aussage": "Für eine Standard-Passfederverbindung (leichter Sitz / Normalfall) ist die Wellennutbreite mit P9 und die Nabennutbreite mit JS9 zu tolerieren (z. B. bei Passfeder 6 x 6: Wellennut 6 P9 = -0,042 ... -0,012 mm; Nabennut 6 JS9 = ±0,015 mm).",
+  "aussage": "Standardmäßig wird die Nutbreite in P9 ausgeführt: Festsitz mit Wellennut P9 und Nabennut P9. Leichter Sitz: Nabennut JS9, Wellennut N9.",
   "werte": [
     {
       "name": "Toleranzfeld Wellennutbreite",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Toleranzfeld Nabennutbreite",
-      "wert": "JS9",
+      "wert": "P9",
       "einheit": ""
     }
   ],
@@ -44,8 +44,8 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "P9 in der Welle sorgt für einen spielfreien Festsitz der Feder, sodass sie sich beim Aufschieben der Nabe nicht verkippt. JS9 in der Nabe bietet ausreichend Spiel für leichte manuelle Fügbarkeit ohne Presse.",
-  "ausnahmen": "Festsitz (P9/P9) oder Schiebesitz (D10/JS9).",
+  "begruendung": "Die Quelle nennt: Die Nutbreite wird standardmäßig in P9 ausgeführt; je nach Toleranz der Nutbreite ergibt sich ein fester Sitz (P9/P9), leichter Sitz (Nabe JS9 / Welle N9) oder Gleitsitz (Nabe D10 / Welle H9).",
+  "ausnahmen": "Leichter Sitz: Nabennut JS9 / Wellennut N9. Gleitsitz: Nabennut D10 / Wellennut H9. Ausnahmen sind auf dem jeweiligen Normblatt vermerkt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

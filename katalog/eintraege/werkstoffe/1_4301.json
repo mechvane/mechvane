@@ -51,12 +51,12 @@
       "einheit": "10^-6/K"
     },
     {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 300,
+      "name": "Obere Einsatztemperatur (Swiss Steel: bis 550 °C verwendbar)",
+      "wert": 550,
       "einheit": "°C"
     },
     {
-      "name": "Scherfestigkeit τ_B",
+      "name": "Scherfestigkeit τ_B (abgeleitet: 0,8 x Rm_min 500, Hoffmann-Verhältnis Austenit lösungsgeglüht)",
       "wert": 400,
       "einheit": "MPa"
     }
@@ -95,13 +95,13 @@
     {
       "url": "https://swisssteel-group.com/content-media/documents/_import/1.4301_de.pdf",
       "stelle": "Seite 1-2, Physikalische und mechanische Eigenschaften",
-      "zitat": "Dichte in kg/dm3 7,9, Wärmeleitfähigkeit 15, Elastizitätsmodul 20°C 200 GPa, Mechanische Eigenschaften bei Raumtemperatur im lösungsgeglühten Zustand: <= 160 mm Härte in HB <= 215, Rp0,2 in MPa >= 190, Rm in MPa 500 - 700, A5 in % >= 45",
+      "zitat": "Dichte in kg/dm3 7,9 [...] bis 550°C verwendbar",
       "abgerufen": "2026-10-29"
     },
     {
       "url": "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAMXAustria/assets.files/download/rsh_datenblatt_4301.pdf",
       "stelle": "Seite 1-3, Werkstoffdatenblatt 1.4301",
-      "zitat": "Dichte kg/dm³ 7,9, Elastizitätsmodul 20 °C 200 kN/mm2, Wärmeleitfähigkeit W/m K 15, Rp0,2 190 N/mm², Rm 500–700 N/mm²",
+      "zitat": "kg/dm³ 20 °C 200 °C 400 °C 500 °C W/m K J/kg K mm²/m 7,9 200 186 172 165",
       "abgerufen": "2026-10-29"
     },
     {
@@ -112,7 +112,7 @@
     }
   ],
   "begruendung": "Weitverbreiteter korrosionsbeständiger austenitischer Edelstahl für Nahrungsmittelindustrie, Haushaltsgeräte und Architektur. Hervorragende Kaltumformbarkeit und Zähigkeit.",
-  "ausnahmen": "Nicht meerwasserbeständig (Gefahr von Lochfraßkorrosion durch Chloride; dafür 1.4404 wählen). Nach dem Schweißen ohne Nachbehandlung Gefahr von interkristalliner Korrosion (da C <= 0,07 %; für dicke Schweißteile 1.4307 bevorzugen). Stark kaltverfestigend bei Zerspanung.",
+  "ausnahmen": "Querkontraktionszahl 0,3 ist in keiner Quelle des Eintrags belegt (allgemeiner Annahmewert). Nicht meerwasserbeständig (Gefahr von Lochfraßkorrosion durch Chloride; dafür 1.4404 wählen). Nach dem Schweißen ohne Nachbehandlung Gefahr von interkristalliner Korrosion (da C <= 0,07 %; für dicke Schweißteile 1.4307 bevorzugen). Stark kaltverfestigend bei Zerspanung. Bei 550 °C nur noch Rp0,2 >= 90 MPa; zwischen 400 und 850 °C Ausscheidung von Chromkarbiden.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [],

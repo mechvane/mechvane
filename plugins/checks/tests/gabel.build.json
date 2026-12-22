@@ -1,0 +1,203 @@
+{
+ "comment": "Arcs above each other do not close a circle: a forked eye at a narrow arm, a rounded corner cut by three grooves (#397)",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 10,
+    "height": 20,
+    "corner": [
+     0,
+     -5,
+     0
+    ],
+    "name": "Arm",
+    "body_name": "Fork"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 16,
+    "height": 20,
+    "base": [
+     40,
+     0,
+     0
+    ],
+    "operation": "join",
+    "name": "Eye"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 20,
+    "height": 10,
+    "corner": [
+     20,
+     -10,
+     5
+    ],
+    "operation": "cut",
+    "name": "Slot"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     0,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8,
+    "name": "Bolt"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 30,
+    "corner": [
+     100,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Plate",
+    "body_name": "Plate"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      100,
+      0,
+      15
+     ]
+    ],
+    "radius": 5,
+    "name": "Corner"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 3,
+    "height": 3,
+    "corner": [
+     100,
+     0,
+     4
+    ],
+    "operation": "cut",
+    "name": "GrooveA0"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3,
+    "width": 40,
+    "height": 3,
+    "corner": [
+     100,
+     0,
+     4
+    ],
+    "operation": "cut",
+    "name": "GrooveB0"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 3,
+    "height": 3,
+    "corner": [
+     100,
+     0,
+     12
+    ],
+    "operation": "cut",
+    "name": "GrooveA1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3,
+    "width": 40,
+    "height": 3,
+    "corner": [
+     100,
+     0,
+     12
+    ],
+    "operation": "cut",
+    "name": "GrooveB1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 3,
+    "height": 3,
+    "corner": [
+     100,
+     0,
+     20
+    ],
+    "operation": "cut",
+    "name": "GrooveA2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 3,
+    "width": 40,
+    "height": 3,
+    "corner": [
+     100,
+     0,
+     20
+    ],
+    "operation": "cut",
+    "name": "GrooveB2"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     108,
+     8,
+     30
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4,
+    "name": "Behind"
+   }
+  }
+ ]
+}

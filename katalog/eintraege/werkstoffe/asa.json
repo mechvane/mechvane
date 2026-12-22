@@ -3,6 +3,11 @@
   "aussage": "Acrylnitril-Styrol-Acrylat (ASA) fuer den FDM-3D-Druck nach ISO 527 fuer UV- und witterungsbestaendige Aussengehaeuse.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.35,
+      "einheit": ""
+    },
+    {
       "name": "Dichte",
       "bereich": [
         1.07,
@@ -27,72 +32,43 @@
       "einheit": "MPa"
     },
     {
-      "name": "Querkontraktionszahl",
-      "wert": 0.35,
-      "einheit": ""
-    },
-    {
-      "name": "Zugfestigkeit Rm (XY-Druckrichtung)",
+      "name": "Zugfestigkeit Rm (XY-Druckrichtung; Prusament 42 yield, Polymaker 43,8)",
+      "einheit": "MPa",
       "bereich": [
         42,
-        44
-      ],
-      "einheit": "MPa"
+        43.8
+      ]
     },
     {
-      "name": "Zugfestigkeit Rm (Z-Druckrichtung)",
+      "name": "Zugfestigkeit Rm (Z-Druckrichtung; Polymaker 32, Prusament 45 yield)",
+      "einheit": "MPa",
       "bereich": [
         32,
         45
-      ],
-      "einheit": "MPa"
+      ]
     },
     {
       "name": "Bruchdehnung (XY-Druckrichtung)",
-      "bereich": [
-        3.4,
-        6.7
-      ],
+      "wert": 6.7,
       "einheit": "%"
     },
     {
       "name": "Bruchdehnung (Z-Druckrichtung)",
-      "bereich": [
-        1.65,
-        3.8
-      ],
+      "wert": 1.65,
       "einheit": "%"
     },
     {
       "name": "Shore-Haerte D",
-      "bereich": [
-        78,
-        82
-      ],
+      "wert": 78,
       "einheit": "Shore D"
     },
     {
       "name": "Waermeformbestaendigkeit HDT (0.45 MPa)",
       "bereich": [
-        86,
+        93,
         103
       ],
       "einheit": "°C"
-    },
-    {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 85,
-      "einheit": "°C"
-    },
-    {
-      "name": "Waermeleitfaehigkeit",
-      "wert": 0.17,
-      "einheit": "W/(m*K)"
-    },
-    {
-      "name": "Scherfestigkeit τ_B",
-      "wert": 24,
-      "einheit": "MPa"
     }
   ],
   "geltungsbereich": {
@@ -135,7 +111,7 @@
     }
   ],
   "begruendung": "Acrylatkautschuk anstelle von Polybutadien verleiht ASA exzellente Beständigkeit gegen UV-Strahlung, Vergilbung und Versprödung bei Außenbewitterung.",
-  "ausnahmen": "Erfordert geschlossenen Bauraum und beheiztes Druckbett (ca. 100 °C) zur Vermeidung von Bauteilverzug (Warping) bei großvolumigen Teilen.",
+  "ausnahmen": "Erfordert geschlossenen Bauraum und beheiztes Druckbett (ca. 100 °C) zur Vermeidung von Bauteilverzug (Warping) bei großvolumigen Teilen. Querkontraktion 0,35: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": []

@@ -1,6 +1,6 @@
 {
   "id": "oberflaechenbehandlung_eloxal_verzinken_bruenieren_passivieren",
-  "aussage": "Oberflächenbehandlungen beeinflussen Bauteilmaße und Passungen je nach Verfahren grundlegend unterschiedlich: (1) Eloxieren (anodisches Oxidieren von Aluminium) ist eine Umwandlungsschicht, die zu etwa 50 % nach außen wächst und zu 50 % ins Grundmaterial eindringt; Normal-Eloxal liegt bei 10–20 µm (FOT; TOSOMA: 5–25 µm, typisch 10–15 µm, Härte 150–300 HV), was ca. 5–10 µm Maßzuwachs pro Seite ergibt (bei 20 µm ca. 10 µm pro Seite), Harteloxal liegt bei 25–80 µm (FOT; TOSOMA: 25–150 µm, typisch 40–60 µm, Härte 400–600 HV) mit 15–30 µm Maßzuwachs pro Seite (bei 50 µm 25 µm pro Seite; Bohrungen werden enger, Außenmaße größer). (2) Verzinken von Stahl ist eine Auftragsschicht, die voll auf der Oberfläche aufbaut: Galvanisch Verzinken erzeugt 5–25 µm Schichtdicke (Härte ca. 70–150 HV, Temperaturbeständigkeit bis 200 °C), Bandverzinken 7–30 µm und Stück-/Feuerverzinken nach SN EN ISO 1461 typisch 50–150 µm (massive Stahlbauteile > 200 µm; Mindestwerte bei Materialdicke >= 3 mm: mittlere Schichtdicke >= 55 µm, örtlich >= 45 µm; Gewindeteile Ø <= 6 mm: mittel >= 25 µm / örtlich >= 20 µm, Ø > 6 mm: mittel >= 50 µm / örtlich >= 40 µm), wodurch bei Passungen und Gewinden ein Schichtvorhalt oder Nachbearbeiten nötig ist. (3) Brünieren von Stahl ist eine schwarze Eisenoxid-Konversionsschicht mit 0,5–2 µm Dicke (max. 2 µm Oxidationstiefe) und ändert Bauteilabmessungen und Toleranzen praktisch nicht (Korrosionsschutz nur mit Öl/Versiegelung). (4) Passivieren von Edelstahl (Cr > 10,5 %, C < 1,2 %) entfernt mittels Zitronen- oder Mineralsäure freies Fremdeisen nicht abtragend und bildet eine 2–5 nm bzw. ca. 10 nm dünne Chromoxidschicht (maßneutral); geht dem Passivieren jedoch ein chemisches Beizen zur Zunder-/Anlauffarbenentfernung voraus, entsteht ein Metallabtrag von i. d. R. bis ca. 2 µm (Abtragsbeizen bis ca. 8 µm).",
+  "aussage": "Oberflächenbehandlungen beeinflussen Bauteilmaße und Passungen je nach Verfahren grundlegend unterschiedlich: (1) Eloxieren (anodisches Oxidieren von Aluminium) ist eine Umwandlungsschicht, die zu etwa 50 % nach außen wächst und zu 50 % ins Grundmaterial eindringt; Normal-Eloxal liegt bei 10–20 µm (FOT; TOSOMA: 5–25 µm, typisch 10–15 µm, Härte 150–300 HV), was ca. 5–10 µm Maßzuwachs pro Seite ergibt (bei 20 µm ca. 10 µm pro Seite), Harteloxal liegt bei 25–80 µm (FOT; TOSOMA: 25–150 µm, typisch 40–60 µm, Härte 400–600 HV) mit 15–30 µm Maßzuwachs pro Seite (bei 50 µm 25 µm pro Seite; Bohrungen werden enger, Außenmaße größer). (2) Verzinken von Stahl ist eine Auftragsschicht, die voll auf der Oberfläche aufbaut: Galvanisch Verzinken erzeugt 5–25 µm Schichtdicke (Härte ca. 70–150 HV, Temperaturbeständigkeit bis 200 °C), Bandverzinken 7–30 µm und Stück-/Feuerverzinken nach SN EN ISO 1461 typisch 50–150 µm (massive Stahlbauteile > 200 µm; Mindestwerte für nicht geschleuderte Stahlteile: Materialdicke 3 bis < 6 mm mittlere Schichtdicke >= 70 µm, örtlich >= 55 µm; >= 6 mm mittel >= 85 µm, örtlich >= 70 µm; für geschleuderte Teile: Materialdicke >= 3 mm mittel >= 55 µm, örtlich >= 45 µm, Gewindeteile Ø <= 6 mm mittel >= 25 µm / örtlich >= 20 µm, Ø > 6 mm mittel >= 50 µm / örtlich >= 40 µm), wodurch bei Passungen und Gewinden ein Schichtvorhalt oder Nachbearbeiten nötig ist. (3) Brünieren von Stahl ist eine schwarze Eisenoxid-Konversionsschicht mit 0,5–2 µm Dicke (max. 2 µm Oxidationstiefe) und ändert Bauteilabmessungen und Toleranzen praktisch nicht (Korrosionsschutz nur mit Öl/Versiegelung). (4) Passivieren von Edelstahl (Cr > 10,5 %, C < 1,2 %) entfernt mittels Zitronen- oder Mineralsäure freies Fremdeisen nicht abtragend und bildet eine dünne Chromoxidschicht (Mindestkriterium >= 2–5 nm, typisch ca. 10 nm) (maßneutral); geht dem Passivieren jedoch ein chemisches Beizen zur Zunder-/Anlauffarbenentfernung voraus, entsteht ein Metallabtrag von i. d. R. bis ca. 2 µm (Abtragsbeizen bis ca. 8 µm).",
   "werte": [
     {
       "name": "Schichtdicke Normal-Eloxal (FOT 10–20 / TOSOMA 5–25)",
@@ -63,12 +63,17 @@
       "einheit": "µm"
     },
     {
-      "name": "Mindest-Zinkschichtdicke mittel Stückverzinken bei Materialdicke >= 3 mm",
-      "wert": 55,
+      "name": "Mindest-Zinkschichtdicke mittel Stückverzinken, nicht geschleuderte Teile, Materialdicke 3 bis < 6 mm (örtlich 55 µm)",
+      "wert": 70,
       "einheit": "µm"
     },
     {
-      "name": "Mindest-Zinkschichtdicke mittel Gewindeteile Ø > 6 mm (örtlich 40 µm)",
+      "name": "Mindest-Zinkschichtdicke mittel Stückverzinken, nicht geschleuderte Teile, Materialdicke >= 6 mm (örtlich 70 µm)",
+      "wert": 85,
+      "einheit": "µm"
+    },
+    {
+      "name": "Mindest-Zinkschichtdicke mittel geschleuderte Gewindeteile Ø > 6 mm (örtlich 40 µm)",
       "wert": 50,
       "einheit": "µm"
     },
@@ -78,7 +83,7 @@
       "einheit": "µm"
     },
     {
-      "name": "Schichtdicke Passivschicht Edelstahl (Nanoanalytics 2–5 / POLIGRAT ca. 10)",
+      "name": "Passivschicht Edelstahl: Mindestkriterium 2–5 nm (Nanoanalytics), typisch ca. 10 nm (POLIGRAT)",
       "bereich": [2, 10],
       "einheit": "nm"
     },

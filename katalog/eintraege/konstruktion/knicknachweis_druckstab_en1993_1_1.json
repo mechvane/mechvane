@@ -1,0 +1,153 @@
+{
+  "id": "knicknachweis_druckstab_en1993_1_1",
+  "aussage": "Der Biegeknicknachweis eines gleichförmigen Druckstabs (gewalzt oder geschweißt, z. B. doppeltsymmetrische I-/H-Profile oder geschweißte Kastenquerschnitte) nach DIN EN 1993-1-1 Abschnitt 6.3.1 fordert N_Ed / N_b,Rd <= 1,0 für beide Hauptachsen (y-y und z-z). Die Biegeknickbeanspruchbarkeit beträgt für Querschnittsklassen 1 bis 3 N_b,Rd = χ · A · f_y / γ_M1 und für Querschnittsklasse 4 mit der nach EN 1993-1-5 ermittelten effektiven Fläche N_b,Rd = χ · A_eff · f_y / γ_M1 (empfohlener Teilsicherheitsbeiwert γ_M1 = 1,0 nach EN 1993-1-1; in Deutschland γ_M1 = 1,1 nach DIN EN 1993-1-1/NA). Der Abminderungsfaktor χ <= 1,0 ergibt sich aus χ = 1 / (Φ + sqrt(Φ² − λ̄²)) mit dem Hilfswert Φ = 0,5 · [1 + α · (λ̄ − 0,2) + λ̄²]. Darin ist α der Imperfektionsbeiwert der maßgebenden Knicklinie (a0: 0,13; a: 0,21; b: 0,34; c: 0,49; d: 0,76) nach Tabelle 6.1 und 6.2 (abhängig von Querschnittstyp, Herstellungsart gewalzt vs. geschweißt, Abmessungen und Knickachse). Der bezogene Schlankheitsgrad beträgt λ̄ = sqrt(A · f_y / N_cr) = (L_cr / π) · sqrt(A · f_y / (I · E)) (bei QKL 4 mit A_eff) aus der idealen Verzweigungslast N_cr = (π / (β · L))² · E · I mit Knicklänge L_cr = β · L. Ein Knicknachweis ist nach Abschnitt 6.3.1.2(4) entbehrlich, wenn λ̄ <= 0,2 oder N_Ed / N_cr <= 0,04 gilt.",
+  "werte": [
+    {
+      "name": "Nachweisbedingung Biegeknicken (EN 1993-1-1 Abschn. 6.3.1)",
+      "wert": "N_Ed / N_b,Rd <= 1,0",
+      "einheit": ""
+    },
+    {
+      "name": "Biegeknickbeanspruchbarkeit N_b,Rd (Querschnittsklassen 1 bis 3)",
+      "wert": "χ · A · f_y / γ_M1",
+      "einheit": "N"
+    },
+    {
+      "name": "Biegeknickbeanspruchbarkeit N_b,Rd (Querschnittsklasse 4 mit effektiver Fläche)",
+      "wert": "χ · A_eff · f_y / γ_M1",
+      "einheit": "N"
+    },
+    {
+      "name": "Abminderungsfaktor Biegeknicken χ (EN 1993-1-1 Abschn. 6.3.1.2)",
+      "wert": "min(1 / (Φ + sqrt(Φ² − λ̄²)); 1,0)",
+      "einheit": ""
+    },
+    {
+      "name": "Hilfswert Φ für Abminderungsfaktor χ",
+      "wert": "0,5 · [1 + α · (λ̄ − 0,2) + λ̄²]",
+      "einheit": ""
+    },
+    {
+      "name": "Bezogener Schlankheitsgrad λ̄ (QKL 1–3; bei QKL 4 A_eff)",
+      "wert": "sqrt(A · f_y / N_cr)",
+      "einheit": ""
+    },
+    {
+      "name": "Ideale Verzweigungslast N_cr (Euler-Knicklast mit L_cr = β · L)",
+      "wert": "(π / (β · L))² · E · I",
+      "einheit": "N"
+    },
+    {
+      "name": "Maximaler Abminderungsfaktor χ (Obergrenze)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Teilsicherheitsbeiwert γ_M1 empfohlen (EN 1993-1-1)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Teilsicherheitsbeiwert γ_M1 Deutschland (DIN EN 1993-1-1/NA)",
+      "wert": 1.1,
+      "einheit": ""
+    },
+    {
+      "name": "Schlankheitsgrenze λ̄ ohne Knicknachweis (EN 1993-1-1 Abschn. 6.3.1.2(4))",
+      "wert": 0.2,
+      "einheit": ""
+    },
+    {
+      "name": "Lastverhältnisgrenze N_Ed / N_cr ohne Knicknachweis (EN 1993-1-1 Abschn. 6.3.1.2(4))",
+      "wert": 0.04,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "S235",
+      "S275",
+      "S355",
+      "S420",
+      "S460"
+    ],
+    "verfahren": [
+      "Schweißkonstruktion",
+      "Stahlbau",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Druckstab",
+      "Stütze",
+      "Biegeknicken",
+      "I-Profil",
+      "Kastenquerschnitt"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://bauforumstahl.de/wp-content/uploads/2024/10/Bemessungshilfen_Stuetzen_im_Geschossbau.pdf",
+      "stelle": "bauforumstahl Nr. B 503 – Stützen im Geschossbau, Abschnitt 2.2 Nachweis gleichförmiger Bauteile mit planmäßig zentrischem Druck – Biegeknicken nach DIN EN 1993-1-1, Element 6.3.1 (S. 22–23)",
+      "zitat": "Ein Nachweis gegen Biegeknicken ist nicht erforderlich, wenn λ̅ ≤ 0,2 oder Ned / Ncr ≤ 0,04.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://bauforumstahl.de/wp-content/uploads/2024/10/Bemessungshilfen_Stuetzen_im_Geschossbau.pdf",
+      "stelle": "bauforumstahl Nr. B 503 – Stützen im Geschossbau, Abschnitt 2.2 (S. 22, Bemessungsgrundlagen QKL 1–4 und γM1)",
+      "zitat": "Der empfohlene Teilsicherheitswert [...] nach EN 1993-1-1 beträgt γM1 = 1,0, dagegen gilt nach [...] DIN EN 1993-1-1/NA [2] in Deutschland für alle Stabi- [...] litätsfälle γM1 = 1,1.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.leadgroup.uk/eurocodes/bs-en-1993-1-1",
+      "stelle": "Lead Group – BS EN 1993-1-1 Eurocode 3 Part 1-1, Section Buckling curves and imperfection factors",
+      "zitat": "Member buckling is handled through a reduction factor chi, found from the non-dimensional slenderness and an imperfection factor alpha that depends on the buckling curve.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://www.dlubal.com/de/support-und-schulungen/support/knowledge-base/000604",
+      "stelle": "Dlubal Knowledge Base KB 000604 – Manuelle Anpassung der Knicklinie nach EN 1993-1-1",
+      "zitat": "Die Knicklinien in der Norm geben den zu benutzenden Abminderungsbeiwert χ in Abhängigkeit des bezogenen Schlankheitsgrades λ ̅ an. Diese Abminderung der Tragfähigkeit berücksichtigt den Einfluss der geometrischen sowie strukturellen Imperfektionen auf die Bauteilsteifigkeit.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://download.infograph.de/man_en/en1993_steel_checks.pdf",
+      "stelle": "InfoGraph – EN 1993-1-1 Steel Checks Manual, Section User-defined profile (S. 10)",
+      "zitat": "For the defined I profile the property welded or rolled for the assignment of buckling curves according to EN 1993-1-1, Tables 6.2 and 6.5 can be specified.",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/flanged-steel-beam-column-uls-design",
+      "stelle": "EurocodeApplied – ULS Design of steel member with doubly-symmetric flanged cross-section (EN 1993-1-1:2005+AC2:2009 Sections 6.2 & 6.3)",
+      "zitat": "Members with uniform cross-section, doubly symmetric rolled I or H sections or equivalent welded sections",
+      "abgerufen": "2026-12-20"
+    },
+    {
+      "url": "https://skyciv.com/docs/tech-notes/other/guide-to-eurocode-3-steel-design/",
+      "stelle": "SkyCiv – Guide to Eurocode 3 Steel Design, Section Flexural Buckling Resistance (EN 1993-1-1 Clause 6.3.1.3)",
+      "zitat": "Flexural capacity must be checked about both axes to find the governing value for the member.",
+      "abgerufen": "2026-12-20"
+    }
+  ],
+  "begruendung": "Schlanke Druckstäbe weichen vor Erreichen der Querschnitts-Fließtragfähigkeit A · f_y durch Biegeknicken seitlich aus (SkyCiv). Die Knicklinien und der daraus berechnete Abminderungsfaktor χ erfassen über den Imperfektionsbeiwert α den Einfluss geometrischer Vorkrümmungen sowie struktureller Imperfektionen (insbesondere schweiß- und walzbedingter Eigenspannungen) auf die Tragfähigkeit in Abhängigkeit vom bezogenen Schlankheitsgrad λ̄ (Dlubal KB 000604, bauforumstahl).",
+  "ausnahmen": "Anwendungsgrenzen aus den Quellen: (1) Für λ̄ <= 0,2 oder N_Ed / N_cr <= 0,04 darf der Biegeknicknachweis nach EN 1993-1-1 Abschn. 6.3.1.2(4) entfallen (bauforumstahl, Lead Group). (2) Bei dünnwandigen Querschnitten der Klasse 4 ist anstelle der Bruttofläche A die effektive Querschnittsfläche A_eff nach EN 1993-1-5 anzusetzen (bauforumstahl, InfoGraph). (3) Offene Querschnitte können zusätzlich gegenüber Biegedrill- oder Drillknicken (Abschn. 6.3.1.4 bzw. 6.3.2) maßgebend sein (SkyCiv, bauforumstahl); bei planmäßiger Biegung und Druck gelten die Interaktionsnachweise nach Abschn. 6.3.3 (bauforumstahl). (4) Der Teilsicherheitsbeiwert γ_M1 unterscheidet sich national: EN 1993-1-1 empfiehlt 1,0 (so auch UK NA und InfoGraph-Beispiel), während DIN EN 1993-1-1/NA in Deutschland γ_M1 = 1,1 vorschreibt (bauforumstahl, Lead Group). (5) Die hier herangezogenen Sekundärquellen benennen den Rechengang auch für geschweißte I- und Kastenquerschnitte (EurocodeApplied, InfoGraph), tabellieren aber die konkrete Knicklinien-Zuordnung nach EN 1993-1-1 Tabelle 6.2 für geschweißte Profile nicht (nicht belegt).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "leitet_ab",
+      "ziel": "knicklinien_imperfektionsbeiwerte_en1993_1_1"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "baustahl_en1993_1_1_streckgrenze_zugfestigkeit"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "plattenstreifen_druck_ct_grenzen_en1993_1_1"
+    }
+  ]
+}

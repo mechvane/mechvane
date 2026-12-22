@@ -3,6 +3,11 @@
   "aussage": "Austenitischer nichtrostender Molybdänstahl 1.4404 (X2CrNiMo17-12-2 / AISI 316L) mit extrem niedrigem Kohlenstoffgehalt für erhöhte Korrosions- und Säurebeständigkeit.",
   "werte": [
     {
+      "name": "Querkontraktionszahl",
+      "wert": 0.3,
+      "einheit": ""
+    },
+    {
       "name": "Dichte",
       "wert": 8.0,
       "einheit": "kg/dm³"
@@ -11,11 +16,6 @@
       "name": "Elastizitaetsmodul bei 20 °C",
       "wert": 200,
       "einheit": "kN/mm²"
-    },
-    {
-      "name": "Querkontraktionszahl",
-      "wert": 0.3,
-      "einheit": ""
     },
     {
       "name": "Dehngrenze Rp0,2 min. (d <= 160 mm)",
@@ -51,8 +51,13 @@
       "einheit": "10^-6/K"
     },
     {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 400,
+      "name": "Obere Temperatur im Dauerbetrieb, beständig gegen interkristalline Korrosion (Swiss Steel)",
+      "wert": 300,
+      "einheit": "°C"
+    },
+    {
+      "name": "Obere Einsatztemperatur (Swiss Steel)",
+      "wert": 550,
       "einheit": "°C"
     },
     {
@@ -112,7 +117,7 @@
     }
   ],
   "begruendung": "Durch den Zusatz von 2,0–2,5 % Molybdän und C <= 0,03 % beständig gegen interkristalline Korrosion auch nach dem Schweißen ohne Wärmebehandlung sowie beständig gegen nicht-oxidierende Säuren und chloridhaltige Medien.",
-  "ausnahmen": "Geringere Wärmeleitfähigkeit (15 W/(m*K)) als ferritische Stähle führt zu höherem Verzug beim Schweißen. Nicht beständig gegen Salzsäure oder hochkonzentrierte Chloride bei erhöhter Temperatur.",
+  "ausnahmen": "Geringere Wärmeleitfähigkeit (15 W/(m*K)) als ferritische Stähle führt zu höherem Verzug beim Schweißen. Nicht beständig gegen Salzsäure oder hochkonzentrierte Chloride bei erhöhter Temperatur. Querkontraktion 0,3: Annahmewert, in den Quellen dieses Eintrags nicht belegt.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [],

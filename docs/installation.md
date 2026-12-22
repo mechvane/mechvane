@@ -89,7 +89,7 @@ Am Ende steht `Ready. Next: connect your agent (mechvane mcp) and the SolidCraft
 *(Im geklonten Repo liegt die Referenz `tests/reference/flansch.build.json`, und `python3 tests/reference/check.py flansch` prüft zudem Volumen und Bounding-Box; nutzt `SOLIDCRAFT_CLI` oder `PATH`.)*
 
 ## 7. Plugin `mechvane-checks` (optional, ohne Rust-Toolchain)
-Das Plugin bringt die zehn Mechvane-Konstruktionsprüfungen inklusive klickbarem Befund-Panel direkt in den Ribbon-Reiter **Inspect** von SolidCraft (Gruppen **Holes**, **Walls**, **Make** sowie `all-rules`; benötigt SolidCraft ≥ **0.66.0**, Mechvane pinnt **0.67.0**). Die fertige Paketdatei hängt (bei 0.1.3 ohne `.sha256`, von Hand angehängt; ab der nächsten Version automatisch) an jedem [GitHub-Release](https://github.com/mechvane/mechvane/releases) (`mechvane-checks-<version>.zip` mit `.sha256`-Datei) – eine Rust-Toolchain ist dafür nicht nötig.
+Das Plugin bringt die zehn Mechvane-Konstruktionsprüfungen inklusive klickbarem Befund-Panel direkt in den Ribbon-Reiter **Inspect** von SolidCraft (Gruppen **Holes**, **Walls**, **Make** sowie `all-rules`; benötigt SolidCraft ≥ **0.66.0**, Mechvane pinnt **0.68.0**). Die fertige Paketdatei hängt (bei 0.1.3 ohne `.sha256`, von Hand angehängt; ab der nächsten Version automatisch) an jedem [GitHub-Release](https://github.com/mechvane/mechvane/releases) (`mechvane-checks-<version>.zip` mit `.sha256`-Datei) – eine Rust-Toolchain ist dafür nicht nötig.
 
 1. **`mechvane-checks-<version>.zip` herunterladen** (passend zur installierten Mechvane-Version) und die SHA256-Prüfsumme gegen die Release-Notes bzw. `mechvane-checks-<version>.zip.sha256` prüfen.
 2. **Vorab prüfen (`dry_run`):** `plugin.install` prüft das Archiv, gibt `approval`- und `archive`-Hash aus und installiert noch nichts (niemals aus einer MCP-Sitzung aufrufen, sondern über `solidcraft-cli` oder in der SolidCraft-App unter **Preferences › Plugins**; `solidcraft-cli` liegt im SolidCraft-Ordner bzw. im Cache von `mechvane setup`):
@@ -119,6 +119,18 @@ solidcraft-cli exec plugin.install "{`"path`":`"$zip`",`"approval`":`"<approval>
 ```
 
    Danach listet `solidcraft-cli exec plugin.list` die `mechvane-checks`-Einträge auf, und SolidCraft zeigt sie im Reiter **Inspect**.
+
+Das zweite Plugin `mechvane-bolted` (`mechvane-bolted-<version>.zip`, Verschraubung in einem Schritt, ab 0.2.0) wird genauso installiert. Es ändert das Modell und fragt deshalb eine eigene Freigabe ab; die Prüfungen ändern das Modell weiterhin nicht. SolidCraft zeigt es im Reiter **Model**.
+
+**Für den Agenten** sind die Einträge beider Plugins eigene Befehle im offenen Fenster. Zuerst einmal `plugin.tools` aufrufen (vorher heißt es „unknown command“), dann mit der Freigabe aus `plugin.inspect` und den Angaben unter `params`:
+
+```json
+{"id": "mechvane-bolted.bolted-connection",
+ "params": {"approval": "<approval>",
+            "params": {"at": [{"type": "face", "body": "Lid", "point": [20, 20, 18]}], "size": "M6"}}}
+```
+
+Stehen die Angaben neben `approval` statt unter `params`, liest SolidCraft sie nicht: Die Verschraubung meldet dann „pick where the bolt goes“, die Prüfungen laufen mit dem Standardprofil.
 
 ## 8. Häufige Fehler
 - **`invalid choice: 'check'` oder `connect_window` fehlt:** Mechvane ist zu alt (0.1.0a25 und älter kennen beides nicht). `pip install --upgrade mechvane` in der venv, danach `mechvane --help` zeigt `check`.

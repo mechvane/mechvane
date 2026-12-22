@@ -1,11 +1,11 @@
 {
   "id": "rippendicke_wandstaerke_verhaeltnis",
-  "aussage": "Die Dicke einer Versteifungsrippe am Rippenfuß darf maximal 40 % bis 60 % der Dicke der angrenzenden Grundwand betragen: t_Rippe <= 0,4 ... 0,6 * T_Wand.",
+  "aussage": "Die Dicke einer Versteifungsrippe soll etwa 50 bis 60 % der Wandstärke des Bauteils betragen (Envalior; Protolabs: um 60 %); dickere Rippen verursachen Einfallstellen auf der Gegenseite.",
   "werte": [
     {
       "name": "Maximale Rippendicke zu Grundwand",
       "bereich": [
-        0.4,
+        0.5,
         0.6
       ],
       "einheit": "x Wandstärke"
@@ -34,15 +34,21 @@
   "herkunft": "hersteller",
   "quellen": [
     {
-      "url": "https://fab.cba.mit.edu/classes/S62.12/people/vernelle.noel/Plastic_Snap_fit_design.pdf",
-      "stelle": "S. 10",
-      "zitat": "",
-      "abgerufen": "2026-10-21"
+      "url": "https://www.protolabs.com/resources/guides-and-trend-reports/injection-molding-guide-process-design-tips-materials/",
+      "stelle": "Design Tips (Rippen)",
+      "zitat": "A common guideline is to keep ribs around 60 percent.",
+      "abgerufen": "2026-12-21"
+    },
+    {
+      "url": "https://www.envalior.com/de-de/services/design-guide/corrugations-ribs-and-gussets",
+      "stelle": "Envalior Design Guide, Rippendimensionierung",
+      "zitat": "Die Rippenbreite sollte etwa 50 bis 60 % der allgemeinen Wandstärke des Bauteils betragen.",
+      "abgerufen": "2026-12-22"
     }
   ],
-  "begruendung": "Überschreitet die Rippendicke 60 % der Wandstärke, bildet sich an der Wurzel eine thermische Masseanhäufung, die beim Erstarren zu unschönen Einfallstellen auf der Sichtseite führt.",
-  "ausnahmen": "Strukturierte Narbung auf der Gegenseite kaschiert leichte Einfallstellen.",
+  "begruendung": "Dicke Rippen verursachen Einfallstellen (Protolabs: Sink Marks durch dicke Wände, schwere Dome, dicke Rippen).",
+  "ausnahmen": "",
   "haerte": "fehler",
-  "pruefstatus": "nicht_belegt",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

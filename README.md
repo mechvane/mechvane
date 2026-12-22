@@ -9,7 +9,7 @@
 
 **[Website](https://mechvane.dev/)** · **[Roadmap](https://mechvane.dev/roadmap/)** · [PyPI](https://pypi.org/project/mechvane/)
 
-> **Where Mechvane is heading:** Mechvane's engineering knowledge is moving into SolidCraft's own app. First, Mechvane connects to the SolidCraft app you have open, so design checks with their sources, bolted connections and your agent work on the design in SolidCraft's window. Later, the same checks and assistants become SolidCraft plugins: a ribbon entry for you and a tool for your agent.
+> **New in 0.2:** Mechvane's engineering knowledge works inside SolidCraft's own app. Two plugins bring the design checks with their sources and the bolted connection into the ribbon, for you as a form and for your agent as a tool. Mechvane also connects to the SolidCraft window you have open. Next come more standard parts and assistants as plugins.
 
 The mechanical engineering layer for [SolidCraft](https://github.com/tangency-labs/solidcraft), for
 individual engineers, makers and small and medium-sized companies: design checks with cited sources,
@@ -50,7 +50,7 @@ MCP server. SolidCraft stays unchanged as a dependency; Mechvane adds its own la
 ## Quick start
 
 Requirements: Python ≥ 3.11. Everything else comes with `mechvane setup`: it downloads the
-pinned `solidcraft-cli` (v0.67.0) from the
+pinned `solidcraft-cli` (v0.68.0) from the
 [SolidCraft release](https://github.com/tangency-labs/solidcraft/releases) for your platform
 (Linux x86_64/aarch64, Windows x64/arm64, macOS) and checks its SHA256. No build needed;
 rendering works headless too.

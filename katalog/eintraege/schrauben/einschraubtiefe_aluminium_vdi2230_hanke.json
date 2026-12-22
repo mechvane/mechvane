@@ -67,10 +67,7 @@
     "werkstoff": [
       "Aluminium",
       "Aluminiumguss",
-      "AlSi10Mg",
-      "AlSi9Cu3",
       "G-AlSiCu3",
-      "G-AlSi12",
       "Alu"
     ],
     "verfahren": [
@@ -103,10 +100,10 @@
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "VDI 2230 modelliert die elastische Scherbeanspruchung unter voller Schraubenauslastung. Bei weichen Werkstoffen führt dies rechnerisch zu Tiefen > 3*d, die fertigungstechnisch wegen Werkzeugbruchs und Reibklemmen vermieden werden sollten.",
-  "ausnahmen": "Fertigungstechnisch wird empfohlen, Gewindebohrungen länger als 3*d zu vermeiden und stattdessen Gewindeeinsätze einzusetzen.",
+  "begruendung": "Die Mindesteinschraubtiefe folgt nach VDI 2230 aus dem Scherfestigkeitsverhältnis des Gusswerkstoffs und der Schraubenfestigkeit. Bei großen Festigkeitsunterschieden ergeben sich hohe Einschraubtiefen; ab 1,5*d gelten sie als kritisch (Gewindebohren, Festfressen bei der Montage), Gewindebohrungen länger als 3*d sind fertigungstechnisch zu vermeiden (Quelle).",
+  "ausnahmen": "Fertigungstechnisch wird empfohlen, Gewindebohrungen länger als 3*d zu vermeiden und stattdessen Gewindeeinsätze einzusetzen. Die zwölf Tabellenwerte stehen nur in den Tabellenbildern des Artikels, nicht im abgerufenen Text: nicht belegt (Tabellen-Download fehlt).",
   "haerte": "hinweis",
-  "pruefstatus": "automatisch",
+  "pruefstatus": "nicht_belegt",
   "beziehungen": [
     {
       "typ": "widerspricht",

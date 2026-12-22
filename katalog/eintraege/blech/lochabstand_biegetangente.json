@@ -1,6 +1,6 @@
 {
   "id": "lochabstand_biegetangente",
-  "aussage": "Der Mindestabstand zwischen der Außenkante einer Bohrung und der Biegelinie muss mindestens das Vierfache der Blechdicke betragen: d_Loch >= 4,0 * t.",
+  "aussage": "Protolabs empfiehlt, Merkmale wie Bohrungen und Laschen mindestens das Vierfache der Blechdicke von Biegelinien entfernt zu halten (freier Abstand, also ab der Kante des Merkmals): Abstand >= 4,0 * t (Herstellerempfehlung, keine Norm).",
   "werte": [
     {
       "name": "Mindestabstand Loch zu Biegelinie",
@@ -34,13 +34,13 @@
   "quellen": [
     {
       "url": "https://www.protolabs.com/resources/design-tips/8-mistakes-to-avoid-when-designing-sheet-metal-parts/",
-      "stelle": "Abschnitt Holes and Slots",
+      "stelle": "Abschnitt 2. Placing Features too Close to Bend Lines",
       "zitat": "Keep all features at least 4x material thickness away from bend lines.",
       "abgerufen": "2026-10-21"
     }
   ],
-  "begruendung": "Durch die Dehnzone des Biegevorgangs wird das Material in Loch-Nähe mitgezogen. Das Loch verformt sich unzulässig zu einer Ellipse.",
-  "ausnahmen": "Langlöcher quer zur Biegelinie oder Nachbohren nach dem Biegen.",
+  "begruendung": "Merkmale dürfen nicht zu nahe an einer Biegung liegen (Herstellerempfehlung Protolabs).",
+  "ausnahmen": "",
   "haerte": "fehler",
   "pruefstatus": "automatisch",
   "beziehungen": []

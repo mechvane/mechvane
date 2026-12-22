@@ -1,6 +1,6 @@
 {
   "id": "schnappverbindung_randfaserdehnung",
-  "aussage": "Bei der Auslegung von Schnapphaken darf die rechnerische Randfaserdehnung epsilon bei einmaliger Montage 4,0 % für PC (Makrolon), 2,5 % für PC/ABS (Bayblend), 3,0 % für POM und 2,0 % für ABS nicht überschreiten; bei Mehrfachbetätigung sind maximal 60 % dieser Werte zulässig.",
+  "aussage": "Bei der Auslegung von Schnapphaken darf die rechnerische Randfaserdehnung epsilon bei einmaliger Montage 4,0 % für PC (Makrolon) und 2,5 % für PC/ABS (Bayblend) nicht überschreiten; bei häufigem Lösen und Fügen sind etwa 60 % dieser Werte zu nehmen. Werte für ABS und POM sind in der Quelle nicht enthalten.",
   "werte": [
     {
       "name": "Zulässige Randfaserdehnung PC (einmalig)",
@@ -13,16 +13,6 @@
       "einheit": "%"
     },
     {
-      "name": "Zulässige Randfaserdehnung POM (einmalig)",
-      "wert": 3.0,
-      "einheit": "%"
-    },
-    {
-      "name": "Zulässige Randfaserdehnung ABS (einmalig)",
-      "wert": 2.0,
-      "einheit": "%"
-    },
-    {
       "name": "Faktor Mehrfachbetätigung",
       "wert": 0.6,
       "einheit": ""
@@ -32,8 +22,6 @@
     "werkstoff": [
       "PC",
       "PC/ABS",
-      "POM",
-      "ABS",
       "Thermoplaste"
     ],
     "verfahren": [

@@ -511,11 +511,11 @@ def classify_parameter(cmd_id: str, pname: str, pdef: dict, defs: dict) -> tuple
 
 
 def analyze_catalog(session: Session, per_command_timeout: float = 30.0) -> dict:
-    """Analyze all SolidCraft commands via list_commands and describe_command.
+    """Analyze all SolidCraft commands via list_commands and engine.describe.
 
     Catches errors and timeouts per command so a single failing schema query does not abort the run.
     """
-    raw_cmds = session.tool("list_commands", timeout=per_command_timeout)
+    raw_cmds = session.tool("list_commands", {"compact": False}, timeout=per_command_timeout)
     if not isinstance(raw_cmds, list):
         raw_cmds = raw_cmds.get("commands", [])
 
@@ -529,7 +529,7 @@ def analyze_catalog(session: Session, per_command_timeout: float = 30.0) -> dict
         domain = cmd_id.split(".")[0]
         domain_total_counts[domain] += 1
         try:
-            d = session.tool("describe_command", {"id": cmd_id}, timeout=per_command_timeout)
+            d = session.cmd("engine.describe", {"command": cmd_id}, timeout=per_command_timeout)
         except Exception as exc:
             err_msg = str(exc)
             errors.append({"command": cmd_id, "error": err_msg})
@@ -634,7 +634,7 @@ def main():
     print(f"Befehle gesamt: {summary['befehle_mit_schema']} (mit Schema; {summary['befehle_gesamt']} im Gesamtkatalog)")
     print(f"Parameter gesamt: {summary['parameter_gesamt']}")
     print(f"Anteil „unklar“: {summary['anteil_unklar_prozent']}% ({summary['anzahl_unklar']} von {summary['parameter_gesamt']})")
-    print(f"Fehler bei describe_command: {summary['anzahl_fehler']}")
+    print(f"Fehler bei engine.describe: {summary['anzahl_fehler']}")
 
 
 if __name__ == "__main__":

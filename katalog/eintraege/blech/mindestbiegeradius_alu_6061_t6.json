@@ -1,22 +1,26 @@
 {
   "id": "mindestbiegeradius_alu_6061_t6",
-  "aussage": "Für die ausgehärtete Aluminiumlegierung EN AW-6061-T6 muss der Mindestbiegeradius mindestens das Doppelte bis Dreifache der Blechdicke betragen: r_min >= 2,0 ... 3,0 * t (z. B. 4,0 bis 6,0 mm bei 2 mm Alu).",
+  "aussage": "Für EN AW-6061-T6 nennt United Aluminum (zitiert nach Precisionsmith) als empfohlenen Mindestbiegeradius für 90°-Kaltbiegen in der Abkantpresse mit Freibiegegesenk: 1,0 * t bei 0,4 mm und 0,8 mm, 1,5 * t bei 1,6 mm und 2,5 * t bei 3,2 mm Blechdicke (z. B. 8,0 mm bei 3,2 mm Alu).",
   "werte": [
     {
-      "name": "Mindestbiegeradiusfaktor 6061-T6",
-      "bereich": [
-        2.0,
-        3.0
-      ],
+      "name": "Mindestbiegeradiusfaktor 6061-T6, 0,4 mm Blechdicke",
+      "wert": 1.0,
       "einheit": "x Blechdicke"
     },
     {
-      "name": "Mindestbiegeradius 2 mm Alu 6061-T6",
-      "bereich": [
-        4.0,
-        6.0
-      ],
-      "einheit": "mm"
+      "name": "Mindestbiegeradiusfaktor 6061-T6, 0,8 mm Blechdicke",
+      "wert": 1.0,
+      "einheit": "x Blechdicke"
+    },
+    {
+      "name": "Mindestbiegeradiusfaktor 6061-T6, 1,6 mm Blechdicke",
+      "wert": 1.5,
+      "einheit": "x Blechdicke"
+    },
+    {
+      "name": "Mindestbiegeradiusfaktor 6061-T6, 3,2 mm Blechdicke",
+      "wert": 2.5,
+      "einheit": "x Blechdicke"
     }
   ],
   "geltungsbereich": {
@@ -38,7 +42,7 @@
       "Mindestbiegeradius"
     ],
     "groesse": [
-      "1.0-5.0 mm",
+      "0.4-3.2 mm",
       "2 mm"
     ],
     "festigkeitsklasse": []
@@ -46,15 +50,15 @@
   "herkunft": "hersteller",
   "quellen": [
     {
-      "url": "https://sendcutsend.com/blog/avoid-deformation-bent-sheet-metal/",
-      "stelle": "Avoid Deformation Guide",
-      "zitat": "",
-      "abgerufen": "2026-10-21"
+      "url": "https://precisionsmith.com/guides/sheet-metal-bend-radius-chart/",
+      "stelle": "Tabelle Aluminium, Zeile 6061-T6 (Quelle United Aluminum, Recommended Minimum Bend Radii for 90-Degree Cold Forming of Sheet); FAQ 'What is the minimum bend radius for 6061-T6 aluminum sheet?'",
+      "zitat": "United Aluminum lists 1t at 1/64 in and 1/32 in, 1½t at 1/16 in and 2½t at 1/8 in for a 90-degree cold bend in a press brake with air-bend dies.",
+      "abgerufen": "2026-12-21"
     }
   ],
-  "begruendung": "Durch die Ausscheidungshärtung im T6-Zustand besitzt 6061 nur ca. 8...10 % Bruchdehnung. Tightere Radien (r <= 1,0 * t) führen zu sofortigem Spaltbruch.",
-  "ausnahmen": "",
+  "begruendung": "Die Quelle nennt Mindestradien für Biegen ohne Bruch in einer Standard-Abkantpresse mit Freibiegegesenk; der Mindestradius hängt vom Werkstoffzustand und der Blechdicke ab.",
+  "ausnahmen": "Andere Biegeverfahren und der Werkzeugzustand können einen größeren oder kleineren Radius erlauben (Quelle). Radius am Musterteil prüfen. Für Dicken zwischen den genannten Werten nennt die Quelle nichts; vorsichtig den Faktor der nächstgrößeren Dicke nehmen (über 1,6 bis 3,2 mm: 2,5 * t).",
   "haerte": "fehler",
-  "pruefstatus": "nicht_belegt",
+  "pruefstatus": "offen",
   "beziehungen": []
 }

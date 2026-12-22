@@ -23,7 +23,7 @@
       "einheit": "N/mm²"
     },
     {
-      "name": "Zugfestigkeit Rm (+SH)",
+      "name": "Zugfestigkeit Rm (+SH, 16 < d <= 40 mm; 40 < d <= 63 mm: 370-570; 63 < d <= 100 mm: 360-520)",
       "bereich": [
         380,
         570
@@ -44,7 +44,7 @@
       "einheit": "%"
     },
     {
-      "name": "Haerte (+SH)",
+      "name": "Haerte (+SH, 16 < d <= 63 mm; 63 < d <= 100 mm: 107-154)",
       "bereich": [
         112,
         169
@@ -52,25 +52,7 @@
       "einheit": "HB"
     },
     {
-      "name": "Waermeleitfaehigkeit",
-      "bereich": [
-        45,
-        50
-      ],
-      "einheit": "W/(m*K)"
-    },
-    {
-      "name": "Waermeausdehnungskoeffizient (20-100 °C)",
-      "wert": 11.5,
-      "einheit": "10^-6/K"
-    },
-    {
-      "name": "Max. Dauergebrauchstemperatur",
-      "wert": 300,
-      "einheit": "°C"
-    },
-    {
-      "name": "Scherfestigkeit τ_B",
+      "name": "Scherfestigkeit τ_B (abgeleitet: 0,8 x Rm_min 380, Hoffmann: Baustahl 0,8 bis 0,85)",
       "wert": 304,
       "einheit": "MPa"
     }
@@ -124,7 +106,7 @@
     }
   ],
   "begruendung": "Durch Bleizusatz (0,20–0,35 % Pb) und hohen Schwefelgehalt bilden sich feine Bleiteilchen, die als inneres Schmiermittel wirken, Schnittkräfte senken und extrem kurze Spanbrüche ermöglichen.",
-  "ausnahmen": "Wegen des Bleigehaltes und Heißbruchgefahr grundsätzlich nicht schweißgeeignet. Nicht für Bauteile mit hohen dynamischen Zug- und Biegewechselbeanspruchungen empfohlen.",
+  "ausnahmen": "Dichte, Elastizitätsmodul und Querkontraktionszahl sind in keiner Quelle des Eintrags belegt (Annahmewerte, nicht gestrichen wegen SolidCraft-Werkstoff); Wärmeleitfähigkeit, Wärmeausdehnung und Dauergebrauchstemperatur wurden gestrichen (unbelegt). Wegen des Bleigehaltes und Heißbruchgefahr grundsätzlich nicht schweißgeeignet. Nicht für Bauteile mit hohen dynamischen Zug- und Biegewechselbeanspruchungen empfohlen.",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
   "beziehungen": [],

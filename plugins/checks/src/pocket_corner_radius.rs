@@ -15,7 +15,8 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
         let min_r = profile.cfg["min_pocket_corner_radius"].as_f64()
             .unwrap_or_else(|| catalog_value(CATALOG_ENTRY, &["mindest-eckenradius", "mindest-innenradius standard"]).unwrap_or(DEFAULT_MIN));
         let tool = unit(profile.build_direction);
-        for (_, ex) in &design.bodies {
+        for (body, ex) in &design.bodies {
+            let first = findings.len();
             // faces by name; a later face of the same name wins, as in the Python dict
             let mut f_map: Map<String, Value> = Map::new();
             for f in &ex.faces { if let Some(n) = f["name"].as_str() { f_map.insert(n.to_string(), f.clone()) ; } }
@@ -51,6 +52,38 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                         "message": format!("Internal pocket corner radius {r:.2} mm < {min_r:.2} mm: smaller than common CNC milling cutter radius (Hubs CNC guide)"),
                         "value": round4(r),
                         "threshold": round4(min_r),
+                    }), &src));
+                }
+            }
+            // rounds that are no fillet between two flat walls (drawn in the sketch, slot ends)
+            let known: Vec<String> = findings[first..].iter().filter_map(|f: &Value| f["location"]["face"].as_str().map(str::to_string))
+                .chain(ex.holes.iter().flat_map(|h| h.faces.clone())).collect();
+            let radius = |f: &Value| f["cylinder"]["radius"].as_f64();
+            let small = |f: &Value| radius(f).is_some_and(|r| r < min_r - 1e-4)
+                && v(&f["cylinder"]["axis"]).is_some_and(|a| dot(a, tool).abs() > 0.9)
+                && !known.iter().any(|k| f["name"] == k.as_str());
+            if ex.faces.iter().any(small) {
+                let report = run("inspect.machinability", json!({"body": body["name"], "setups": [tool], "min_internal_radius_mm": min_r}));
+                let unmeasured = report.as_ref().err().map(reason);
+                let report = report.unwrap_or(Value::Null);
+                let inside: Vec<u64> = report["issues"].as_array().into_iter().flatten()
+                    .filter(|i| i["kind"] == "small_internal_radius").filter_map(|i| i["face"].as_u64()).collect();
+                for (idx, f) in ex.faces.iter().enumerate() {
+                    if !inside.contains(&(idx as u64)) || !small(f) { continue }
+                    let r = radius(f).unwrap_or(0.0);
+                    let point = f.get("point").filter(|p| p.as_array().is_some_and(|a| !a.is_empty())).or_else(|| f.get("centroid"));
+                    findings.push(finding(json!({
+                        "rule": RULE, "status": "fail",
+                        "location": {"point": point, "face": f["name"]},
+                        "message": format!("Internal pocket corner radius {r:.2} mm < {min_r:.2} mm: smaller than common CNC milling cutter radius (Hubs CNC guide)"),
+                        "value": round4(r), "threshold": round4(min_r),
+                    }), &src));
+                }
+                if let Some(why) = unmeasured {
+                    findings.push(finding(json!({
+                        "rule": RULE, "status": "warn", "location": {"body": body["name"]},
+                        "message": format!("Corner radii drawn in a sketch were not checked: {why}"),
+                        "value": null, "threshold": round4(min_r),
                     }), &src));
                 }
             }

@@ -12,14 +12,12 @@
     "werkstoff": [
       "Metalle",
       "Stahl",
-      "Aluminium",
-      "Kunststoffe"
+      "Aluminium"
     ],
     "verfahren": [
       "CNC-Fräsen",
       "CNC-Drehen",
-      "Zerspanung",
-      "Spritzguss"
+      "Zerspanung"
     ],
     "feature": [
       "Längenmaß",
