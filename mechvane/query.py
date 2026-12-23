@@ -1,13 +1,14 @@
 """Semantic queries for parts and assemblies: find faces, edges, and holes matching filters.
 Avoids expensive body_topology calls by leveraging model.faces and model.edges directly."""
 
+import json
 import math
 from pathlib import Path
 import re
 
 from . import geometry as g, sketch_rule
 from .documents import PART
-from .links import _links, _occurrences
+from .links import _links, _placed
 from .solidcraft import Session
 
 
@@ -18,6 +19,7 @@ class QueryList(list):
         super().__init__(items if limit is None else items[:limit])
         self.what = what
         self.total = len(items)  # matches before `limit` cut them
+        self.hints = []  # filter values nothing in the document has
 
     def get(self, key, default=None):
         if key in ("items", self.what):
@@ -90,27 +92,36 @@ def _match_near(pt, near_pt, within=1.0):
     return g.norm(g.sub(pt, near_pt)) <= (within + 1e-4)
 
 
-def _match_feature(name, feat_query, tl_map, tl_by_name):
-    if not feat_query:
-        return True
-    s_feat = str(feat_query).strip()
-    target_id = None
-    if s_feat.lower() in tl_by_name:
-        target_id = tl_by_name[s_feat.lower()]
-    elif s_feat.isdigit():
-        target_id = int(s_feat)
-    elif s_feat.startswith("F") and s_feat[1:].isdigit():
-        target_id = int(s_feat[1:])
+def _name_features(name) -> set[int]:
+    """Ids of the features a face or edge name belongs to: `F2:side`, both faces of an edge `F1:+z|F2:side`, and the pattern
+    F3 of a copy `F2:side@F3.1`. The faces a blend was made from, `F4:blend(F1:+x|F2:side)`, are not its features."""
+    while name != (name := re.sub(r"\([^()]*\)", "", name)):
+        pass
+    return {int(i) for i in re.findall(r"(?:^|\||@)F(\d+)[:.]", name)}
 
-    if target_id is not None:
-        if name.startswith(f"F{target_id}:") or f"|F{target_id}:" in name or f":{target_id}:" in name:
-            return True
-        # Edge name check like F1:+z|F3:side:c1#1
-        for part in name.split("|"):
-            fn = part.split("~")[0]
-            if fn.startswith(f"F{target_id}:"):
-                return True
-    return s_feat.lower() in name.lower()
+
+def _feature_id(query, tl_by_name) -> int | None:
+    """The feature id a filter names (2, "2", "F2" or a feature's name), None when it is neither. A name comes before a
+    string that looks like an id; the id need not exist."""
+    if isinstance(query, int):
+        return query
+    s = query.strip()
+    if s.lower() in tl_by_name:
+        return tl_by_name[s.lower()]
+    m = re.fullmatch(r"[Ff]?(\d+)", s)
+    return int(m.group(1)) if m else None
+
+
+def _match_feature(name, feat_query, tl_by_name, feature=None):
+    """Whether the face or edge `name` belongs to the feature asked for. Only a text that is no feature is looked for in the
+    names (`side`, and `feature`, the name of a hole's feature): an id 2 is not F12, a name Hole1 not Hole10 (#431)."""
+    if feat_query is None:
+        return True
+    fid = _feature_id(feat_query, tl_by_name)
+    if fid is not None:
+        return fid in _name_features(name)
+    s = feat_query.strip().lower()
+    return s in name.lower() or s in (feature or "").lower()
 
 
 def _circumcenter_3pts(p1, p2, p3):
@@ -139,12 +150,51 @@ def _circumcenter_3pts(p1, p2, p3):
     return center, radius
 
 
-def _is_end_cap(face, feat_id) -> bool:
-    """A non-cylindrical face of the feature that closes the hole; counterbore and countersink
-    steps (:cbore:, :csink:) are openings, not bottoms."""
-    name = face["name"]
-    return (name.startswith(f"F{feat_id}:") and not face.get("cylinder")
-            and ":cbore:" not in name and ":csink:" not in name)
+def _arc_center(e):
+    """Center and radius of the circle through start, middle and end of an edge; a closed edge starts where it ends, its
+    middle lies opposite. (None, None) when the three lie on a line."""
+    if g.norm(g.sub(e["end"], e["start"])) < 1e-6:
+        return g.scale(g.add(e["start"], e["mid"]), 0.5), g.norm(g.sub(e["mid"], e["start"])) / 2.0
+    return _circumcenter_3pts(e["start"], e["mid"], e["end"])
+
+
+def _is_arc(e, faces) -> bool:
+    """Whether the edge between `faces` is an arc or a full circle: as long as the arc through its start, middle and end. Where a small
+    bore crosses a big cylinder the length alone comes close too, so the axes and normals beside the edge must be parallel (#431)."""
+    center, r = _arc_center(e)
+    if not r:
+        return False
+    cos = g.dot(g.unit(g.sub(e["start"], center)), g.unit(g.sub(e["mid"], center)))
+    if abs(2.0 * r * math.acos(max(-1.0, min(1.0, cos))) - e["length"]) > 1e-4 * e["length"]:
+        return False
+    axes = [a for a in ((f.get("cylinder") or f.get("cone") or {}).get("axis") or f.get("plane_normal") for f in faces) if a]
+    return all(g.parallel(axes[0], a, 1e-4) for a in axes[1:])
+
+
+def _placed_bodies(s) -> list[dict]:
+    """The bodies of every component at every place it stands, under the names SolidCraft gives them in the design: its own at the
+    first place, "Body (Sub:2/Part:1)" at a further one (#430)."""
+    comps = s.cmd("component.list").get("components", [])
+    by_id = {c["id"]: c for c in comps}
+    first = {c["id"]: c["occurrences"][0]["id"] for c in comps if c.get("occurrences")}
+    names = None
+    out = []
+    for occ, chain, m in _placed(comps):
+        comp = by_id.get(occ["component"])
+        if not comp or not comp.get("bodies"):
+            continue
+        path = "/".join(o["name"] for o in chain)
+        is_first = all(first.get(o["component"]) == o["id"] for o in chain)
+        if not is_first and names is None:
+            names = {b["name"] for b in s.cmd("document.inspect", {"measure": False}).get("bodies", [])}
+        for b in comp["bodies"]:
+            world = b if is_first else f"{b} ({path})"
+            if not is_first and world not in names:  # two places with the same path of names: SolidCraft writes the ids
+                by_ids = f"{json.dumps(b, ensure_ascii=False)}@occ[{'/'.join(str(o['id']) for o in chain)}]"
+                world = by_ids if by_ids in names else world
+            out.append({"world_name": world, "base_name": b, "occurrence": path, "occurrence_name": occ["name"],
+                        "transform": m, "component": occ["component"]})
+    return out
 
 
 def _collect_bodies(doc, where):
@@ -153,29 +203,8 @@ def _collect_bodies(doc, where):
     occ_filter = where.get("occurrence") if where else None
 
     if doc.kind == "assembly":
-        occs = _occurrences(s)
-        comps = {c["id"]: c for c in s.cmd("component.list").get("components", [])}
-        targets = []
-        for occ in occs.values():
-            occ_name = occ.get("path") or occ["name"]
-            if occ_filter and occ_filter not in (occ["name"], occ.get("path")):
-                continue
-            comp = comps.get(occ["component"])
-            if not comp or not comp.get("bodies"):
-                continue
-            is_first = (comp.get("occurrences") and comp["occurrences"][0]["id"] == occ["id"])
-            for b in comp["bodies"]:
-                if body_filter and b != body_filter:
-                    continue
-                world_name = b if is_first else f"{b} ({occ['name']})"
-                targets.append({
-                    "world_name": world_name,
-                    "base_name": b,
-                    "occurrence": occ_name,
-                    "transform": occ["transform"],
-                    "component": occ["component"],
-                })
-        return targets
+        return [t for t in _placed_bodies(s) if (not occ_filter or occ_filter in (t["occurrence_name"], t["occurrence"]))
+                and (not body_filter or t["base_name"] == body_filter)]
 
     # Part document
     insp = s.cmd("document.inspect", {"measure": False})
@@ -284,7 +313,7 @@ def _query_faces(doc, targets, where, tl_map, tl_by_name):
             if want_near and not _match_near(pick, want_near, within):
                 continue
 
-            if want_feature and not _match_feature(f["name"], want_feature, tl_map, tl_by_name):
+            if not _match_feature(f["name"], want_feature, tl_by_name):
                 continue
 
             item = {
@@ -320,34 +349,23 @@ def _query_edges(doc, targets, where, tl_map, tl_by_name):
 
     for bt in targets:
         faces, edges = _fetch_faces_and_edges(doc.session, bt)
-        fmap = {f["name"]: f for f in faces}
-
         for e in edges:
-            d_end = g.norm(g.sub(e["end"], e["start"]))
-            is_straight = abs(e["length"] - d_end) < 1e-3
-
-            fnames = [fn.split("~")[0] for fn in e["name"].split("|")]
-            cyl_f = next((fmap[fn] for fn in fnames if fn in fmap and fmap[fn].get("cylinder")), None)
-
             radius, diameter, center = None, None, None
-            if is_straight:
+            name = re.sub(r"~\d+$", "", e["name"])  # "~2" counts the edges between the same two faces
+            if abs(e["length"] - g.norm(g.sub(e["end"], e["start"]))) < 1e-3:
                 etype = "line"
-            elif cyl_f:
+            elif _is_arc(e, beside := [f for f in faces if g.edge_touches(name, f["name"])]):
                 etype = "circle"
-                cyl = cyl_f["cylinder"]
-                axis = g.unit(cyl["axis"])
-                radius = cyl["radius"]
-                diameter = 2.0 * radius
-                center = g.add(cyl["origin"], g.scale(axis, g.dot(g.sub(e["mid"], cyl["origin"]), axis)))
-            else:
-                c_pt, r = _circumcenter_3pts(e["start"], e["mid"], e["end"])
-                if c_pt is not None:
-                    etype = "circle"
-                    radius = r
-                    diameter = 2.0 * r
-                    center = c_pt
+                cyl = next((f["cylinder"] for f in beside if f.get("cylinder")), None)
+                if cyl:  # a circle on a cylinder goes round its axis: exact also for a short arc
+                    axis = g.unit(cyl["axis"])
+                    radius = cyl["radius"]
+                    center = g.add(cyl["origin"], g.scale(axis, g.dot(g.sub(e["mid"], cyl["origin"]), axis)))
                 else:
-                    etype = "other"
+                    center, radius = _arc_center(e)
+                diameter = 2.0 * radius
+            else:
+                etype = "other"
 
             if want_edge:
                 w_e = want_edge.lower()
@@ -368,7 +386,7 @@ def _query_edges(doc, targets, where, tl_map, tl_by_name):
             if want_near and not _match_near(pick, want_near, within):
                 continue
 
-            if want_feature and not _match_feature(e["name"], want_feature, tl_map, tl_by_name):
+            if not _match_feature(e["name"], want_feature, tl_by_name):
                 continue
 
             item = {
@@ -386,8 +404,7 @@ def _query_edges(doc, targets, where, tl_map, tl_by_name):
             elif etype == "circle":
                 item["radius"] = round(radius, 4)
                 item["diameter"] = round(diameter, 4)
-                if center:
-                    item["center"] = [round(x, 4) for x in center]
+                item["center"] = [round(x, 4) for x in center]
 
             items.append(item)
     return items
@@ -476,15 +493,10 @@ def _query_holes(doc, targets, where, tl_map, tl_by_name):
             center = g.add(p0, g.scale(axis, weighted_t))
 
             # Determine whether through hole or blind hole
-            is_through = True
-            if feat_info.get("type") == "HoleFeature":
-                defn = feat_info.get("definition", {})
-                if "depth" in defn and "to" not in defn:
-                    end_caps = [f for f in faces if _is_end_cap(f, feat_id)] if feat_id is not None else []
-                    if end_caps:
-                        is_through = False
-            elif feat_id is not None:
-                is_through = not g.has_floor(faces, feat_id, center, axis, r, meas_len)
+            # the geometry decides, whatever the feature says (`to` ends in the material or on the far face, #431); the
+            # steps of a counterbore or countersink are openings, no floor
+            floors = [f for f in faces if ":cbore:" not in f["name"] and ":csink:" not in f["name"]]
+            is_through = feat_id is None or not g.has_floor(floors, feat_id, center, axis, r, meas_len)
 
             # Pick point: opening at the top / entry side along axis
             half_d = depth / 2.0
@@ -504,8 +516,7 @@ def _query_holes(doc, targets, where, tl_map, tl_by_name):
             if want_near and not (_match_near(pick, want_near, within) or _match_near(center, want_near, within)):
                 continue
 
-            if want_feature and not _match_feature(grp[0]["name"], want_feature, tl_map, tl_by_name) \
-                    and not (feat_name and s_feat_match(feat_name, want_feature)):
+            if not _match_feature(grp[0]["name"], want_feature, tl_by_name, feature=feat_name):
                 continue
 
             item = {
@@ -529,10 +540,6 @@ def _query_holes(doc, targets, where, tl_map, tl_by_name):
     return items
 
 
-def s_feat_match(name, query):
-    return str(query).lower() in name.lower()
-
-
 _WHERE_FIELDS = {
     "faces": ("type", "normal", "diameter", "area"),
     "edges": ("type", "edge", "length", "diameter"),
@@ -544,6 +551,14 @@ _WHERE_TYPES = {
 }
 
 
+def _is_num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _is_vec(v) -> bool:
+    return isinstance(v, (list, tuple)) and len(v) == 3 and all(_is_num(x) for x in v)
+
+
 def _check_where(what: str, where: dict, kind: str) -> None:
     """Refuse a filter that would be ignored: the picks found go straight into fillets and holes (#396)."""
     common = ("body", "feature", "near", "within") + (("occurrence",) if kind == "assembly" else ())
@@ -553,17 +568,44 @@ def _check_where(what: str, where: dict, kind: str) -> None:
     for k in ("type", "edge"):
         if where.get(k) is not None and str(where[k]).lower() not in _WHERE_TYPES[what]:
             raise ValueError(f"unknown {k} {where[k]!r} for {what}; valid: {', '.join(_WHERE_TYPES[what])}")
-    if where.get("normal") is not None and _parse_normal(where["normal"]) is None:
-        raise ValueError(f"normal must be '+X' to '-Z' or a vector [x, y, z], got {where['normal']!r}")
-    if where.get("within") is not None and not where.get("near"):
-        raise ValueError("`within` needs `near` [x, y, z]")
+    for k in ("body", "occurrence", "feature"):
+        v = where.get(k)
+        if v is not None and not (isinstance(v, str) and v.strip() or k == "feature" and isinstance(v, int) and not isinstance(v, bool)):
+            raise ValueError(f"{k} takes a name{' or an id' if k == 'feature' else ''}, got {v!r}")
+    n = where.get("normal")
+    if n is not None and (_parse_normal(n) is None if isinstance(n, str) else not _is_vec(n) or g.norm(n) < 1e-9):
+        raise ValueError(f"normal must be '+X' to '-Z' or a vector [x, y, z], got {n!r}")
+    if where.get("near") is not None and not _is_vec(where["near"]):
+        raise ValueError(f"near takes a point [x, y, z], got {where['near']!r}")
+    if where.get("within") is not None:
+        if where.get("near") is None:
+            raise ValueError("`within` needs `near` [x, y, z]")
+        if not _is_num(where["within"]) or where["within"] < 0:
+            raise ValueError(f"within takes a distance in mm, got {where['within']!r}")
+    if where.get("through") is not None and not isinstance(where["through"], bool):
+        raise ValueError(f"through takes true or false, got {where['through']!r}")
     for k in ("diameter", "area", "length", "depth"):
         v = where.get(k)
-        ok = v is None or (isinstance(v, (int, float)) and not isinstance(v, bool)) or (
-            isinstance(v, (list, tuple)) and len(v) == 2 and isinstance(v[1], (int, float))
-            and (isinstance(v[0], (int, float)) or v[0] in (">", ">=", "<", "<=", "==", "=")))
+        ok = v is None or _is_num(v) or (isinstance(v, (list, tuple)) and len(v) == 2 and _is_num(v[1])
+                                         and (_is_num(v[0]) or v[0] in (">", ">=", "<", "<=", "==", "=")))
         if not ok:
             raise ValueError(f"{k} takes a number, a range [min, max] or an operator like ['>', 5], got {v!r}")
+
+
+def _names(names) -> str:
+    names = [n for n in dict.fromkeys(names) if n is not None]  # a loose body in an assembly has no occurrence
+    return ", ".join(names[:10]) + (f" and {len(names) - 10} more" if len(names) > 10 else "") if names else "none"
+
+
+def _place_hint(doc, where) -> str:
+    """Why no body is left to search: the occurrence or body the filter names is not there."""
+    occ, body = where.get("occurrence"), where.get("body")
+    if occ is not None and not _collect_bodies(doc, {"occurrence": occ}):
+        return f"no occurrence {occ!r} with bodies; there are: {_names(t.get('occurrence') for t in _collect_bodies(doc, None))}"
+    there = _collect_bodies(doc, {"occurrence": occ})
+    if body is None:
+        return "the document has no bodies"
+    return f"no body {body!r}{f' in {occ!r}' if occ is not None else ''}; there are: {_names(t['base_name'] for t in there)}"
 
 
 def find(document_or_doc, what: str, where: dict | None = None, limit: int = 50, ws=None):
@@ -582,21 +624,32 @@ def find(document_or_doc, what: str, where: dict | None = None, limit: int = 50,
 
     where = where or {}
     _check_where(what, where, target_doc.kind)
+    where = {k: v for k, v in where.items() if v is not None}  # null is no filter
     if limit < 1:
         raise ValueError("limit must be at least 1")
     targets = _collect_bodies(target_doc, where)
-    tl, tl_map, tl_by_name = _get_timeline_info(target_doc.session)
+    _, tl_map, tl_by_name = _get_timeline_info(target_doc.session)
+    timelines = [(tl_map, tl_by_name)]  # where the features asked for can stand
+    hints = []
 
     if what == "faces":
         res = _query_faces(target_doc, targets, where, tl_map, tl_by_name)
     elif what == "edges":
         res = _query_edges(target_doc, targets, where, tl_map, tl_by_name)
     elif target_doc.kind == "assembly":
-        res = _assembly_holes(target_doc, targets, where)
+        timelines = []
+        res = _assembly_holes(target_doc, targets, where, timelines, hints)
     else:
         res = _query_holes(target_doc, targets, where, tl_map, tl_by_name)
 
-    return QueryList(res, what, limit)
+    out = QueryList(res, what, limit)
+    out.hints += hints
+    if not targets:
+        out.hints.append(_place_hint(target_doc, where))
+    elif not res and "feature" in where and not any(_feature_id(where["feature"], names) in ids for ids, names in timelines):
+        text = " by that name, and as text in the names nothing passed the filter" if _feature_id(where["feature"], tl_by_name) is None else ""
+        out.hints.append(f"no feature {where['feature']!r}{text}; there are: {_names(f['name'] for ids, _ in timelines for f in ids.values() if 'name' in f)}")
+    return out
 
 
 class _PartView:
@@ -607,17 +660,43 @@ class _PartView:
         self.session = session
 
 
-def _assembly_holes(doc, targets, where):
+def _part_bodies(session, view, part_targets, placed) -> dict[str, str]:
+    """{body of the part file: the assembly's name for it}. The assembly names the bodies after the file, so they are matched
+    by area and centroid; one that looks otherwise in the file (the part changed since the last update_links) is left out."""
+    if len(part_targets) == len(placed) == 1:
+        return {part_targets[0]["base_name"]: placed[0]["base_name"]}
+
+    def shape(s, bt, back=None):
+        faces = [f for f in _fetch_faces_and_edges(s, bt)[0] if f.get("area") and f.get("centroid")]
+        area = sum(f["area"] for f in faces)
+        c = [sum(f["area"] * f["centroid"][i] for f in faces) / (area or 1.0) for i in range(3)]
+        return area, g.apply_point(back, c) if back else c
+
+    left = [(bt["base_name"], *shape(session, bt, g.invert_rigid(bt["transform"]))) for bt in placed]
+    out = {}
+    for pt in part_targets:
+        area, c = shape(view.session, pt)
+        hit = next((x for x in left if abs(x[1] - area) <= 1e-4 * area and g.norm(g.sub(x[2], c)) < 1e-2), None)
+        if hit:
+            left.remove(hit)
+            out[pt["base_name"]] = hit[0]
+    return out
+
+
+def _assembly_holes(doc, targets, where, timelines, hints):
     """Holes of an assembly: queried in each linked part file, where the hole features live
-    (the assembly timeline only knows the insert features), then moved into world coordinates."""
+    (the assembly timeline only knows the insert features), then moved into world coordinates.
+    The timelines searched are added to `timelines`, bodies that could not be told apart to `hints`."""
     part_where = {k: v for k, v in where.items() if k not in ("near", "within", "occurrence", "body")}
     links_by_comp = _links(doc.session)
-    readers = {}
-    items = []
+    readers, bodies = {}, {}
+    everywhere = _collect_bodies(doc, None) if where.get("body") is not None else targets
+    items, by_text = [], []  # by_text: holes of a part without a feature of that name, found by the text in their names
     # Bodies without a direct link (parts inside subassemblies) keep the in-assembly query.
     unlinked = [bt for bt in targets if bt.get("component") not in links_by_comp]
     if unlinked:
         _, tl_map, tl_by_name = _get_timeline_info(doc.session)
+        timelines.append((tl_map, tl_by_name))
         items.extend(_query_holes(doc, unlinked, where, tl_map, tl_by_name))
     seen = set()
     try:
@@ -632,27 +711,37 @@ def _assembly_holes(doc, targets, where):
                 readers[path] = r
                 r.tool("open", {"path": str(path)})
             view = _PartView(readers[path])
-            # The assembly names linked bodies after the file, so take all bodies of the part.
             part_targets = _collect_bodies(view, {})
             _, tl_map, tl_by_name = _get_timeline_info(view.session)
+            timelines.append((tl_map, tl_by_name))
+            if bt["component"] not in bodies:
+                bodies[bt["component"]] = _part_bodies(doc.session, view, part_targets, [t for t in everywhere if t["occurrence"] == bt["occurrence"]])
+            in_asm = bodies[bt["component"]]
+            if where.get("body") is not None:
+                part_targets = [t for t in part_targets if in_asm.get(t["base_name"]) == bt["base_name"]]
+                if not part_targets:
+                    hints.append(f"body {bt['base_name']!r} of {bt['occurrence']} is not in {path.name} as the assembly shows it, so its holes "
+                                 "are not known: call update_links")
             m = bt["transform"]
+            into = by_text if "feature" in where and _feature_id(where["feature"], tl_by_name) is None else items
             for h in _query_holes(view, part_targets, part_where, tl_map, tl_by_name):
                 h = dict(h)
                 h["pick"] = [round(x, 4) for x in g.apply_point(m, h["pick"])]
                 h["center"] = [round(x, 4) for x in g.apply_point(m, h["center"])]
                 h["axis"] = [round(x, 4) for x in g.unit(g.apply_dir(m, h["axis"]))]
-                if h["body"] == bt["base_name"]:
-                    h["body"] = bt["world_name"]
+                h["body"] = in_asm.get(h["body"], h["body"])
                 h["occurrence"] = bt["occurrence"]
                 near = where.get("near")
                 within = where.get("within", 1.0)
                 if near and not (_match_near(h["pick"], near, within) or _match_near(h["center"], near, within)):
                     continue
-                items.append(h)
+                into.append(h)
     finally:
         for r in readers.values():
             r.close()
-    return items
+    # a feature of that name in one part: Hole10 of another part is not meant (#431)
+    named = "feature" in where and any(_feature_id(where["feature"], names) is not None for _, names in timelines)
+    return items if named else items + by_text
 
 
 PARAM_KEYS = (

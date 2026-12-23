@@ -11,6 +11,7 @@ Run with the SolidCraft target version (env SOLIDCRAFT_CLI):
     SOLIDCRAFT_CLI=<path to solidcraft-cli 0.50.0> python3 plugins/checks/gate.py [part ...]
 """
 import json
+import math
 import time
 import shutil
 import sys
@@ -26,7 +27,8 @@ from mechvane.solidcraft import Session  # noqa: E402
 PARTS = ("flansch", "gehaeuse", "rippenplatte", "fehlerplatte")
 # counter-tests without a baseline, only compared with design_rules.check (plugins/checks/tests/)
 EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2", "gewinde", "blech", "dom",
-         "ecken", "zapfen", "schale", "gabel", "kerbe", "rundungen", "unauffaellig")
+         "ecken", "zapfen", "schale", "gabel", "kerbe", "rundungen", "unauffaellig", "flaechenkoerper", "wandschraeg", "eckenkerbe",
+         "domrippen")
 PROFILES = ("fdm_0.4", "cnc_alu")
 # extra runs with an explicit build_direction: (part, profile, build_direction)
 DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), ("flaechenregeln", "cnc_alu", "+X"))
@@ -34,7 +36,14 @@ DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), 
 RULES = ("min_wall_thickness", "hole_edge_distance", "horizontal_hole", "hole_depth_ratio", "countersink_clearance", "printability",
          "pocket_corner_radius", "undercut", "thread_depth", "heat_set_insert")
 # findings a counter-test must give, so that an empty list on both sides cannot pass: (part, profile, rule) -> count
-MUST = {# rundungen (#397): the lying cylinder and the bottom rounding (warnings) and the flat ceilings of two forks; four 1 mm pocket corners
+MUST = {# wandschraeg (#407): both crossing bores, the bore and the slot end beside each other, the bore under the leaning wall
+        ("wandschraeg", "fdm_0.4", "thread_depth"): 1, ("wandschraeg", "cnc_alu", "thread_depth"): 1,
+        ("wandschraeg", "fdm_0.4", "min_wall_thickness"): 12, ("wandschraeg", "cnc_alu", "min_wall_thickness"): 12,
+        # eckenkerbe (#407): the corner beside a hole in a rounded plate corner, and the one below the boss a hole goes through
+        ("eckenkerbe", "fdm_0.4", "hole_edge_distance"): 2, ("eckenkerbe", "cnc_alu", "hole_edge_distance"): 2,
+        # flaechenkoerper (#419): the open surface body is one warning, the flat one also fails with its thickness 0, the box none
+        ("flaechenkoerper", "fdm_0.4", "min_wall_thickness"): 3, ("flaechenkoerper", "cnc_alu", "min_wall_thickness"): 3,
+        # rundungen (#397): the lying cylinder and the bottom rounding (warnings) and the flat ceilings of two forks; four 1 mm pocket corners
         # drawn in the sketch; the three M6 holes of the forks hold in one lug at a time
         ("rundungen", "fdm_0.4", "printability"): 4, ("rundungen", "cnc_alu", "pocket_corner_radius"): 4, ("rundungen", "fdm_0.4", "thread_depth"): 3,
         ("lochregeln", "fdm_0.4", "horizontal_hole"): 1, ("lochregeln", "cnc_alu", "hole_depth_ratio"): 1,
@@ -59,7 +68,7 @@ MUST = {# rundungen (#397): the lying cylinder and the bottom rounding (warnings
         ("lochregeln2", "cnc_alu", "hole_depth_ratio"): 2, ("lochregeln2", "fdm_0.4", "hole_depth_ratio"): 0,
         # wandstaerke2: 4 ok edge-wall findings; the non-overlapping opposite blind holes are skipped, the overlapping opposite pair warns once
         ("wandstaerke2", "fdm_0.4", "min_wall_thickness"): 5, ("wandstaerke2", "cnc_alu", "min_wall_thickness"): 5,
-        # gewinde: thread_depth has seven findings (two failing: TapShort and the Ø5 hole by tap drill; two ok: TapDeep and the bore of the
+        # gewinde: thread_depth has seven findings (TapShort fails, the smooth Ø5 hole by tap drill warns; two ok: TapDeep and the bore of the
         # counterbored hole; three warnings: BlindOdd and the insert holes F7 and F8 as blind holes); heat_set_insert (fdm only) fails three times: pilot
         # hole too small, two blind holes too shallow; cnc_alu has no insert check
         ("gewinde", "fdm_0.4", "thread_depth"): 7, ("gewinde", "cnc_alu", "thread_depth"): 7,
@@ -136,7 +145,7 @@ def same_as_check(ref, got):
         # the same keys, and a face stays a face and an edge an edge (pocket_corner_radius reports edges)
         if set(a) != set(b) or set(a["location"]) != set(b["location"]) or where(a) != where(b):
             return False
-        if not close(a["location"].get("point", 0), b["location"].get("point", 0)):
+        if not close(a["location"].get("point") or [], b["location"].get("point") or []):
             return False
         if any(a[k] != b[k] for k in ("rule", "status", "message", "source")):
             return False
@@ -274,6 +283,58 @@ def material_runs(s, folder, profile, label):
     return msgs
 
 
+def load_runs(folder):
+    """Many holes (#407): a run has 256 commands. 100 and 225 holes and 40 bodies are measured like in Python; with 90 bodies
+    the plugin may leave out measurements with a warning, but it must finish (#422)."""
+    msgs = []
+    for count, pitch in ((100, 10), (100, 4.7), (225, 10), (40, 0), (90, 0)):
+        side = math.isqrt(count)
+        many = [{"command": c, "params": p} for i in range(count) for c, p in (
+            ("solid.box", {"corner": [i * 30, 0, 0], "length": 20, "width": 20, "height": 20, "operation": "new_body"}),
+            ("solid.hole", {"position": [i * 30 + 10, 10, 20], "diameter": 5, "depth": 12, "thread": "M6"}))]
+        with Session(allow_paths=[str(Path(folder).parent)]) as s:
+            s.batch(many if not pitch else [{"command": "solid.box", "params": {"length": side * pitch + 10, "width": side * pitch + 10, "height": 6}}] + [
+                {"command": "solid.cylinder", "params": {"base": [10 + pitch * (i % side), 10 + pitch * (i // side), 0], "diameter": 4, "height": 6,
+                                                         "operation": "cut"}} for i in range(count)])
+            label = f"{count} holes, pitch {pitch}" if pitch else f"{count} bodies with a thread each"
+            try:
+                got, ms = run_plugin(s, str(folder), "fdm_0.4")
+            except Exception as e:  # noqa: BLE001
+                msgs.append(f"{label}: the run was stopped: {str(e)[:200]}")
+                continue
+            ref = python_rules(s, "fdm_0.4")
+            for rule in RULES:
+                live = [{k: v for k, v in c.items() if k != "face"} for c in ref[rule]["findings"]]
+                gave_up = [f for f in got[rule]["findings"] if "for one plugin run" in f["message"]]
+                if gave_up and count == 90:
+                    print(f"{label}: {gave_up[0]['message']}")
+                elif got[rule]["status"] != ref[rule]["status"] or not same_as_check(live, got[rule]["findings"]):
+                    msgs.append(f"{label}: {rule} differs from design_rules.check {[f['message'] for f in gave_up]}")
+            print(f"{label}: {ms:.0f} ms")
+    # 85 threads crossed by a channel: refused probes must not make short pieces of them; 90 plain bodies stay under the 64 of one
+    # command; 125 bodies are more than one run can read and say so
+    for label, count, thread in (("85 threads across a channel", 85, True), ("90 plain bodies", 90, False), ("125 plain bodies", 125, False)):
+        with Session(allow_paths=[str(Path(folder).parent)]) as s:
+            s.batch([{"command": c, "params": p} for i in range(count) for c, p in (
+                ("solid.box", {"corner": [i * 30, 0, 0], "length": 20, "width": 20, "height": 15, "operation": "new_body"}),
+                *((("solid.hole", {"position": [i * 30 + 10, 10, 15], "diameter": 5, "thread": "M6"}),
+                   ("solid.cylinder", {"base": [i * 30 + 10, 0, 7.5], "axis": [0, 1, 0], "diameter": 3, "height": 20, "operation": "cut"}))
+                  if thread else ()))])
+            try:
+                got, _ = run_plugin(s, str(folder), "fdm_0.4")
+            except Exception as e:  # noqa: BLE001
+                if count < 125 or "one plugin run can read" not in str(e):
+                    msgs.append(f"{label}: the run was stopped: {str(e)[:200]}")
+                continue
+            ref = python_rules(s, "fdm_0.4")
+            for rule in RULES:
+                if got[rule]["status"] == "fail" and ref[rule]["status"] != "fail":
+                    msgs.append(f"{label}: {rule} fails only in the plugin: {got[rule]['findings'][0]['message']}")
+            if not thread and got["min_wall_thickness"]["status"] != ref["min_wall_thickness"]["status"]:
+                msgs.append(f"{label}: min_wall_thickness {got['min_wall_thickness']['status']}, design_rules.check {ref['min_wall_thickness']['status']}")
+    return msgs
+
+
 def main(parts):
     pkg_src = HERE / "mechvane-checks"
     bad = 0
@@ -291,6 +352,11 @@ def main(parts):
             print("plugin.check:", p.get("field", ""), p.get("problem", ""))
         print("plugin.check: %s (%d problem(s))" % ("ok" if not pk_bad else "FAIL", len(pk_bad)))
         bad += len(pk_bad)
+        if len(parts) > 1:
+            msgs = load_runs(folder)
+            for m in msgs:
+                print("   ", m)
+            bad += len(msgs)
         for part in parts:
             build = HERE / "tests" / f"{part}.build.json" if part in EXTRA else ROOT / f"tests/reference/{part}.build.json"
             commands = json.loads(build.read_text(encoding="utf-8"))["commands"]

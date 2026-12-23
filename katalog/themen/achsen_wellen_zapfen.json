@@ -143,10 +143,8 @@
       "id": "f16",
       "frage": "Welcher Mindestübergangsradius ist an reinen Wellenabsätzen ohne Freistich einzuhalten?",
       "art": "regel",
-      "status": "beantwortet",
-      "eintraege": [
-        "wellenabsatz_mindest_uebergangsradius"
-      ]
+      "status": "offen",
+      "eintraege": []
     },
     {
       "id": "f17",

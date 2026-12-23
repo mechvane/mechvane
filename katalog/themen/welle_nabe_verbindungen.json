@@ -45,8 +45,10 @@
       "id": "f5",
       "frage": "Welches Verhältnis von Passfederlänge zu Wellendurchmesser sollte nicht überschritten werden, und welche Gründe gibt es dafür?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "passfeder_laenge_wellendurchmesser_verhaeltnis"
+      ]
     },
     {
       "id": "f6",

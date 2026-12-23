@@ -7,7 +7,7 @@
 // a wall in reach (`inf`). Blind holes and thread matching only feed other rules and are left out.
 
 use crate::common::*;
-use crate::hole_distances::distances;
+use crate::hole_distances::{distances, edges_unasked};
 use crate::craft::plugin::types::PluginError;
 use serde_json::{Value, json};
 
@@ -16,9 +16,10 @@ const CATALOG_ENTRY: &str = include_str!("../../../katalog/eintraege/schrauben/r
 pub const RULE: &str = "hole_edge_distance";
 
 fn check_body(body: &Value, ex: &Extracted, factor: f64, source: &Value) -> Vec<Value> {
-    let dists = distances(body, ex);
-    let mut out = Vec::new();
-    for (h, dd) in ex.holes.iter().chain(ex.open_rounds.iter()).zip(&dists) {
+    let (dists, unasked) = distances(body, ex);
+    let mut out: Vec<Value> = ex.guess_finding(RULE, body).or(unasked.as_ref().map(|why| edges_unasked(RULE, body, why))).into_iter().collect();
+    if !source.is_null() { for f in &mut out { f["source"] = source.clone() } }
+    for (h, dd) in ex.holes.iter().chain(ex.open_rounds.iter()).zip(dists) {
         let Some(dist) = &dd.dist else { continue }; // an open round with no wall in reach on its closed side
         if h.has_cbore() { continue } // head recess: its bore counts
         if dist.edge_dist.is_infinite() { continue }
@@ -54,7 +55,8 @@ pub fn check(design: &Design, factor: f64, want_debug: bool) -> Result<Value, Pl
         findings.extend(check_body(body, ex, factor, &source));
         debug.extend(ex.debug.iter().cloned());
     }
-    let status = if findings.iter().any(|f| f["status"] == "fail") { "fail" } else { "ok" };
+    let status = if findings.iter().any(|f| f["status"] == "fail") { "fail" }
+        else if findings.iter().any(|f| f["status"] == "warn") { "warn" } else { "ok" };
     let mut out = json!({RULE: {"status": status, "findings": findings}});
     if want_debug { out["debug"] = json!(debug) }
     Ok(out)

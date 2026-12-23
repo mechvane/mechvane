@@ -56,31 +56,6 @@
       "name": "Drehzahlgrenze unterhalb der das Lager als statisch beansprucht gilt (HS Anhalt)",
       "wert": 10,
       "einheit": "min^-1"
-    },
-    {
-      "name": "Rechenbeispiel Kugellager (baouch.fr): dynamische Tragzahl C",
-      "wert": "14 000",
-      "einheit": "N"
-    },
-    {
-      "name": "Rechenbeispiel Kugellager (baouch.fr): äquivalente Belastung P",
-      "wert": 2000,
-      "einheit": "N"
-    },
-    {
-      "name": "Rechenbeispiel Kugellager (baouch.fr): Drehzahl n",
-      "wert": 1500,
-      "einheit": "min^-1"
-    },
-    {
-      "name": "Rechenbeispiel Kugellager (baouch.fr): Umdrehungslebensdauer L10",
-      "wert": 343,
-      "einheit": "10^6 Umdrehungen"
-    },
-    {
-      "name": "Rechenbeispiel Kugellager (baouch.fr): Betriebsstunden L10h",
-      "wert": "3 811",
-      "einheit": "h"
     }
   ],
   "geltungsbereich": {
@@ -157,7 +132,7 @@
     }
   ],
   "begruendung": "Die dynamische Tragzahl C ist jene konstante Referenzlast, bei der 90 % einer Lagergruppe genau 1 Mio. Umdrehungen erreichen (NTN, UIKER). Über das Potenzgesetz L10 = (C/P)^p ergibt sich die Ermüdungslebensdauer in Millionen Umdrehungen (p = 3 bei Kugellagern, p = 10/3 bei Rollenlagern; NTN, HS Anhalt), und die Division durch 60 · n rechnet bei konstanter Drehzahl n [min⁻¹] von Millionen Umdrehungen direkt in Betriebsstunden L10h um (HS Anhalt, UIKER, baouch.fr).",
-  "ausnahmen": "(1) Statische Beanspruchung bei sehr niedrigen Drehzahlen: Läuft das Lager mit n < 10 min⁻¹, steht es unter Last still oder führt langsame Schwenkbewegungen bzw. große Stoßbelastungen aus, gilt es als statisch beansprucht und wird über C0 statt L10h bemessen (HS Anhalt Folie 3, baouch.fr Section 7). (2) Idealisierte Standardbedingungen: L10h erfasst nur klassische Werkstoffermüdung bei 90 % Überlebenswahrscheinlichkeit; Einflüsse aus Schmierung, Verunreinigung, Werkstoff-Ermüdungsgrenze, Fehlausrichtung oder Montagefehlern werden erst durch die modifizierte Lebensdauer Lnm mit a1 und aISO bzw. durch sachgerechte Auslegung erfasst (UIKER, baouch.fr Section 7).",
+  "ausnahmen": "(1) Statische Beanspruchung bei sehr niedrigen Drehzahlen: Läuft das Lager mit n < 10 min⁻¹, steht es unter Last still oder führt langsame Schwenkbewegungen bzw. große Stoßbelastungen aus, gilt es als statisch beansprucht und wird über C0 statt L10h bemessen (HS Anhalt Folie 3, baouch.fr Section 7). (2) Idealisierte Standardbedingungen: L10h erfasst nur klassische Werkstoffermüdung bei 90 % Überlebenswahrscheinlichkeit; Schmierung, Verunreinigung und Werkstoff-Ermüdungsgrenze erfasst erst die modifizierte Lebensdauer Lnm über aISO; Schiefstellung und Lagerluft erfasst auch Lnm nicht, sondern erst die Referenzlebensdauer nach ISO/TS 16281 (heute ISO 16281; UIKER).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

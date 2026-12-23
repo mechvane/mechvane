@@ -60,6 +60,7 @@ welche welcher welches welchem welchen ziehe tun passiert liegt sitzt lang gross
 """.split())
 K1, B = 1.6, 0.6
 COVERAGE_POWER = 0.5        # the score is multiplied by coverage ** this: a full power buried long, specific questions (#383)
+UNPROVEN_FACTOR = 0.8       # an entry without a source stands behind one with a source (#423)
 STEM_FACTOR = 0.9           # shared prefix: schraube ~ schrauben
 COMPOUND_FACTOR = 0.6       # schraube in zylinderschraube, trapezgewinde in trapezgewindespindel
 GLOSSAR_FACTOR = 0.85       # German/code synonym word
@@ -91,10 +92,14 @@ _DE_STEM_SUFFIXES = (
 def normalize(text: str) -> str:
     t = text.lower().replace("ß", "ss").replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
     t = re.sub(r"\b(din|iso|en|vdi|astm|sae)\s+(\d)", r"\1\2", t)  # din 912 -> din912
+    t = re.sub(r"\bdie (width|opening|casting|cast)\b", r"die\1", t)  # the tool, not the German article (a stop word) (#423)
     return t
 
 
 _HYPHENED = re.compile(r"\b[a-z0-9]+(?:-[a-z0-9]+)+\b")
+
+
+_NORM = re.compile(r"(?:din|iso|en|vdi|astm|sae)\d")
 
 
 def _join_hyphens(text: str) -> str:
@@ -321,6 +326,10 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
     return uniq
 
 
+# compounds that say no more than their first part: not missing where an entry has that (#423)
+_SAME = {"kernlochdurchmesser": "kernloch", "vorlochdurchmesser": "vorloch"}
+
+
 def _concept_postings(index: Index, concept: List[Tuple[str, float]]) -> Tuple[Dict[int, Tuple[float, str]], float, Set[int], Set[int]]:
     """Per entry the weighted term frequency of the concept's best matching term with the catalog word that matched,
     the concept's idf, the set of entries with a direct (non-compound) alphanumeric match, and the set of entries that hold
@@ -337,7 +346,7 @@ def _concept_postings(index: Index, concept: List[Tuple[str, float]]) -> Tuple[D
             for d, tf in enumerate(index.tf):
                 x = tf.get(tok)
                 if x:
-                    if is_whole:
+                    if is_whole or _SAME.get(term) == tok:
                         whole.add(d)
                     if is_direct:
                         direct.add(d)
@@ -355,22 +364,56 @@ def _tokens_match(needle: List[str], haystack: List[str]) -> bool:
     )
 
 
+# filter values an agent writes -> words of `geltungsbereich` (#423); narrower than the glossary, whose "druck" would let in
+# "Druckbehälterbau"
+_FILTER_WORDS = {
+    "aluminum": ["aluminium"], "stainless steel": ["edelstahl"], "stainless": ["edelstahl"], "steel": ["stahl"],
+    "mild steel": ["baustahl"], "structural steel": ["baustahl"], "spring steel": ["federstahl"], "cast iron": ["gusseisen", "grauguss"],
+    "brass": ["messing"], "copper": ["kupfer"], "titanium": ["titan"], "rubber": ["elastomer", "kautschuk"],
+    "plastic": ["kunststoff", "kunststoffe", "thermoplaste"], "plastics": ["kunststoff", "kunststoffe", "thermoplaste"],
+    "metal": ["metalle", "stahl", "edelstahl", "aluminium", "gusseisen"], "metals": ["metalle", "stahl", "edelstahl", "aluminium", "gusseisen"],
+    "metall": ["metalle", "stahl", "edelstahl", "aluminium", "gusseisen"], "nylon": ["pa", "pa6"], "polyamid": ["pa", "pa6"], "polyamide": ["pa", "pa6"],
+    "cast aluminum": ["aluguss", "aluminium"], "cast aluminium": ["aluguss", "aluminium"],
+    "milling": ["fraesen"], "cnc milling": ["fraesen"], "turning": ["drehen"], "cnc turning": ["drehen"], "machining": ["zerspanung", "cnc-fraesen", "cnc-drehen", "fraesen", "drehen"],
+    "cnc": ["cnc-fraesen", "cnc-drehen", "zerspanung"], "zerspanung": ["cnc-fraesen", "cnc-drehen", "fraesen", "drehen"], "drilling": ["bohren"], "reaming": ["reiben"], "grinding": ["schleifen"],
+    "3d printing": ["3d-druck", "fdm-druck", "fff"], "3d print": ["3d-druck", "fdm-druck", "fff"], "fdm": ["fdm-druck", "3d-druck", "fff"],
+    "injection molding": ["spritzguss"], "injection moulding": ["spritzguss"], "spritzgiessen": ["spritzguss"],
+    "bending": ["biegen"], "sheet metal": ["blechbearbeitung"], "punching": ["stanzen"], "laser cutting": ["laserschneiden"],
+    "welding": ["schweissen"], "casting": ["sandguss", "kokillenguss", "druckguss", "feinguss", "giessen", "guss"], "bonding": ["kleben"], "gluing": ["kleben"],
+    "press fitting": ["einpressen"], "thread cutting": ["gewindeschneiden"], "tapping": ["gewindeschneiden"], "assembly": ["montage"],
+}
+
+
+@lru_cache(maxsize=64)
+def _filter_words(want: str) -> Tuple[str, ...]:
+    """The value itself and the catalog's words for each part of it, longest first ("stainless steel" is not also "steel")."""
+    w = normalize(want).strip()
+    out, rest = [w], f" {' '.join(w.replace('-', ' ').split())} "
+    for key in sorted(_FILTER_WORDS, key=len, reverse=True):
+        if f" {key} " in rest:
+            out += _FILTER_WORDS[key]
+            rest = rest.replace(f" {key} ", " | ")
+    return tuple(dict.fromkeys(out))
+
+
+def _in_scope(vals: List[Any], want: str) -> bool:
+    for cand in _filter_words(want):
+        wtoks = _PASSES_TOK.findall(cand)
+        for v in vals:
+            nv = normalize(str(v))
+            if cand == nv:
+                return True
+            vtoks = _PASSES_TOK.findall(nv)
+            if _tokens_match(wtoks, vtoks) or _tokens_match(vtoks, wtoks):
+                return True
+    return False
+
+
 def _passes(entry: Dict[str, Any], key: str, want: Optional[str]) -> bool:
     if not want:
         return True
     vals = (entry.get("geltungsbereich") or {}).get(key) or []
-    if not vals:
-        return True  # a general entry applies to every material and process
-    w = normalize(want)
-    wtoks = _PASSES_TOK.findall(w)
-    for v in vals:
-        nv = normalize(str(v))
-        if w == nv:
-            return True
-        vtoks = _PASSES_TOK.findall(nv)
-        if _tokens_match(wtoks, vtoks) or _tokens_match(vtoks, wtoks):
-            return True
-    return False
+    return not vals or _in_scope(vals, want)  # a general entry applies to every material and process
 
 
 _INDEX: Dict[int, Index] = {}
@@ -458,6 +501,8 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
             continue
         if not (_passes(e, "werkstoff", material) and _passes(e, "verfahren", process)):
             continue
+        if e.get("pruefstatus") == "nicht_belegt":
+            s *= UNPROVEN_FACTOR
         out.append({"id": e["id"], "score": round(s * cov ** COVERAGE_POWER, 3), "coverage": round(cov, 2),
                     "matched": matched[d], "missing": [labels[i] for i in range(len(concepts)) if d not in holders[i] and labels[i] not in _FILLER], "_d": d})
     out.sort(key=lambda r: (-r["score"], r["id"]))
@@ -467,7 +512,9 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
     if min_score > 0 and len(top["matched"]) < len(concepts):
         if top["score"] < min_score:
             return []
-        if len(concepts) >= MIN_CONCEPTS_MULTI and len(set(top["matched"])) < MIN_MATCHES_MULTI:
+        # a norm number is no chance hit: "general tolerance ISO 2768" finds iso2768 twice and nothing else (#423)
+        if (len(concepts) >= MIN_CONCEPTS_MULTI and len(set(top["matched"])) < MIN_MATCHES_MULTI
+                and not any(_NORM.match(t) for t in top["matched"])):
             return []
         if len(concepts) >= 2 and top["_d"] not in direct_hits:
             return []
@@ -498,6 +545,14 @@ def _wert(w: Dict[str, Any]) -> str:
         v = "?"
     unit = w.get("einheit", "")
     return f"{w.get('name', '')}: {v}{(' ' + unit) if unit and unit != '-' else ''}"
+
+
+def _dicke(d: Dict[str, Any]) -> str:
+    """One row of `dickenbereiche`: "blech up to 50 mm: R_p02_min 460, R_m_min 530 (DIN EN 485-2)"."""
+    vals = ", ".join(f"{k} {v}" for k, v in d.items() if k not in ("form", "bis_mm", "ueber_mm", "norm", "quelle") and v is not None)
+    over = f"over {d['ueber_mm']:g} " if d.get("ueber_mm") is not None else ""
+    upto = f"up to {d['bis_mm']:g} mm" if d.get("bis_mm") is not None else ("mm" if over else "any thickness")
+    return f"{d.get('form', '')} {over}{upto}: {vals} ({d.get('norm', '')})".strip()
 
 
 def _scope(entry: Dict[str, Any]) -> Dict[str, List[str]]:
@@ -532,6 +587,8 @@ def hit(entry: Dict[str, Any], score: Dict[str, Any], dossiers: Optional[Dict[st
             out["werte"].append(f"… {len(werte) - WERTE_SEARCH_MAX} more (knowledge_entry)")
     else:
         out["nur_regel"] = True  # a rule without documented values
+    if entry.get("dickenbereiche"):
+        out["dickenbereiche"] = "strength depends on thickness and product form: read knowledge_entry before using a value"
     scope = {k: v[:4] + (["…"] if len(v) > 4 else []) for k, v in _scope(entry).items() if k != "verfahren"}
     if scope:
         out["geltungsbereich"] = scope
@@ -592,6 +649,8 @@ def full_entry(entry_id: str, entries: List[Dict[str, Any]], area: Optional[str]
         if e.get(k):
             out[k] = e[k]
     out["werte"] = [_wert(w) for w in e.get("werte") or []]
+    if e.get("dickenbereiche"):
+        out["dickenbereiche"] = [_dicke(d) for d in e["dickenbereiche"]]
     out["geltungsbereich"] = _scope(e)
     quellen = []
     for q in e.get("quellen") or []:
@@ -618,7 +677,7 @@ def areas(folder: Optional[Path] = None) -> Dict[str, str]:
     for root in roots:
         private = root == extra
         for p in sorted(root.rglob("*.json")):
-            if p.name == "schema.json" or p.name.endswith(".pages.json") or (p.parent == root and not private):
+            if p.name == "schema.json" or p.name.endswith((".pages.json", ".offset.json")) or (p.parent == root and not private):
                 continue
             try:
                 eid = json.loads(p.read_text(encoding="utf-8"))["id"]
@@ -677,4 +736,9 @@ def search_tool(question: str, entries: List[Dict[str, Any]], dossiers: List[Dic
                        "the size, material or part you ask about is among them, or the values do not cover it, the hit is no answer: call "
                        "knowledge_gap, never carry a neighbouring value over. No `missing` is no proof: check size and material. "
                        "knowledge_entry gives the whole entry")
+    unknown = [f"{name} {want!r}" for name, key, want in (("material", "werkstoff", material), ("process", "verfahren", process))
+               if want and not any(_in_scope((e.get("geltungsbereich") or {}).get(key) or [], want) for e in entries)]
+    if unknown:
+        out["note"] = (f"no entry is scoped to {' or '.join(unknown)}: only entries without such a scope were searched; ask again without "
+                       "the filter or with another name (Aluminium, Stahl, CNC-Fräsen, 3D-Druck). " + out["note"])
     return out

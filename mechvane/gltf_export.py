@@ -8,10 +8,10 @@ written per B-rep face, so edges between faces stay sharp. Units: metres, Y up, 
 """
 import base64
 import json
-import re
 import struct
 from pathlib import Path
 
+from . import geometry as g
 from .mesh import collect_mesh
 
 # Built-in SolidCraft materials without a PBR look that are metals
@@ -69,36 +69,48 @@ def _face_at(body, point, tol=1e-2):
     return None
 
 
-def _face_looks(session, bodies) -> dict:
-    """{(body, face id): glTF material} from appearances assigned to faces by a point."""
-    by_name = {b["name"]: b for b in bodies}
-    out = {}
-    for f in (session.cmd("appearance.list", {}) or {}).get("faces", []) or []:
-        body = by_name.get(f.get("body"))
-        fid = _face_at(body, f.get("point") or []) if body else None
-        if fid is not None:
-            out[(body["name"], fid)] = _look(None, f.get("appearance"))
-    return out
+def _looks(doc, bodies) -> tuple[dict, dict, list]:
+    """{body: glTF material}, {(body, face id): glTF material} for the exported bodies, and warnings. A body's own appearance comes
+    first, then its component's, then its material's. An assembly's session holds the looks of its parts under the assembly's own
+    body names (the part's are others: #431); a further occurrence of a component has the bodies of the first."""
+    from . import query
+    s = doc.session
+    listed = s.cmd("appearance.list", {}) or {}
+    assigned, by_component = listed.get("bodies") or {}, {c["component"]: c.get("appearance") for c in listed.get("components") or []}
+    materials = {b["name"]: b.get("material") for b in s.tool("measure", {}).get("bodies", [])}
+    placed = {t["world_name"]: t for t in query._collect_bodies(doc, None)}
+    if doc.kind != "assembly":  # a part's inner components have a look of their own and copies of their bodies (#430)
+        placed.update({t["world_name"]: t for t in query._placed_bodies(s)})
+    of_material, looks, face_looks, warnings = {}, {}, {}, []
 
+    def material_look(mat):
+        if mat not in of_material:
+            try:
+                of_material[mat] = s.cmd("material.inspect", {"material": mat}).get("appearance")
+            except Exception:  # noqa: BLE001 - an unknown material keeps the neutral look
+                of_material[mat] = None
+        return of_material[mat]
 
-def _body_looks(session, names) -> dict:
-    """{body: glTF material} from the body appearances and materials of the open design."""
-    assigned = (session.cmd("appearance.list", {}) or {}).get("bodies", {}) or {}
-    materials = {b["name"]: b.get("material") for b in session.tool("measure", {}).get("bodies", [])}
-    cache = {}
-    looks = {}
-    for name in names:
-        mat = materials.get(name)
-        app = assigned.get(name)
-        if app is None and mat:
-            if mat not in cache:
-                try:
-                    cache[mat] = session.cmd("material.inspect", {"material": mat}).get("appearance")
-                except Exception:  # noqa: BLE001 - an unknown material keeps the neutral look
-                    cache[mat] = None
-            app = cache[mat]
-        looks[name] = _look(mat, app)
-    return looks
+    for body in bodies:
+        name = body["name"]
+        t = placed.get(name)
+        if t is None:
+            looks[name] = _look(None, None)
+            warnings.append(f"body {name!r} is exported in neutral grey: it is not in the list of bodies, so its appearance is unknown")
+            continue
+        base = t["base_name"]
+        mat = materials.get(base) or materials.get(name)
+        looks[name] = _look(mat, assigned.get(base) or by_component.get(t.get("component")) or (material_look(mat) if mat else None))
+        for f in listed.get("faces") or []:
+            if f.get("body") != base:
+                continue
+            # the point of a face lies in the coordinates of its component
+            fid = _face_at(body, g.apply_point(t["transform"], f["point"]) if t.get("transform") else f["point"])
+            if fid is None:
+                warnings.append(f"the appearance of a face of {name!r} at {[round(x, 3) for x in f['point']]} is left out: no face found there")
+            else:
+                face_looks[(name, fid)] = _look(None, f.get("appearance"))
+    return looks, face_looks, warnings
 
 
 def _faces_split(body):
@@ -125,55 +137,10 @@ def _faces_split(body):
     return out_pos, [unit(n) for n in out_nrm], tris
 
 
-def _part_looks(session) -> tuple[dict, list]:
-    """Looks of a part's own bodies and its face appearances (part coordinates)."""
-    names = [b["name"] for b in session.cmd("document.inspect", {"measure": False}).get("bodies", [])]
-    faces = (session.cmd("appearance.list", {}) or {}).get("faces", []) or []
-    return _body_looks(session, names), faces
-
-
-def _assembly_looks(ws, doc, bodies) -> tuple[dict, dict]:
-    """Looks for an assembly's bodies from the part files they come from: SolidCraft keeps appearances and
-    materials in the parts, the assembly session does not see them."""
-    from . import geometry as g, links, query
-    lmap = links._links(doc.session)
-    by_name = {b["name"]: b for b in bodies}
-    looks, face_looks, cache = {}, {}, {}
-    for t in query._collect_bodies(doc, None):
-        link = lmap.get(t.get("component"))
-        body = by_name.get(t["world_name"])
-        if not link or body is None:
-            continue
-        if link["file"] not in cache:
-            reader = ws.reader(link["file"])
-            try:
-                cache[link["file"]] = _part_looks(reader)
-            finally:
-                reader.close()
-        part_looks, part_faces = cache[link["file"]]
-        base = re.sub(r" \(\d+\)$", "", t["base_name"])
-        looks[t["world_name"]] = part_looks.get(base) or _look(None, None)
-        for f in part_faces:
-            if re.sub(r" \(\d+\)$", "", f.get("body", "")) != base:
-                continue
-            point = g.apply_point(t["transform"], f["point"]) if t.get("transform") else f["point"]
-            fid = _face_at(body, point)
-            if fid is not None:
-                face_looks[(t["world_name"], fid)] = _look(None, f.get("appearance"))
-    return looks, face_looks
-
-
-def export_gltf(doc, path, ws=None) -> dict:
-    """Write doc (part or assembly) as glTF 2.0 with one mesh and one material per body. For an assembly
-    pass its workspace ws, so the looks come from the part files."""
+def export_gltf(doc, path) -> dict:
+    """Write doc (part or assembly) as glTF 2.0 with one mesh and one material per body."""
     bodies = [b for b in collect_mesh(doc).get("bodies", []) if b.get("positions")]
-    if ws is not None and getattr(doc, "kind", None) == "assembly":
-        looks, face_looks = _assembly_looks(ws, doc, bodies)
-        for b in bodies:
-            looks.setdefault(b["name"], _look(None, None))
-    else:
-        looks = _body_looks(doc.session, [b["name"] for b in bodies])
-        face_looks = _face_looks(doc.session, bodies)
+    looks, face_looks, warnings = _looks(doc, bodies)
     gltf = {"asset": {"version": "2.0", "generator": "Mechvane"}, "scene": 0, "scenes": [{"nodes": []}],
             "nodes": [], "meshes": [], "materials": [], "accessors": [], "bufferViews": []}
     blob = bytearray()
@@ -218,4 +185,5 @@ def export_gltf(doc, path, ws=None) -> dict:
     gltf["buffers"] = [{"byteLength": len(blob),
                         "uri": "data:application/octet-stream;base64," + base64.b64encode(bytes(blob)).decode()}]
     Path(path).write_text(json.dumps(gltf), encoding="utf-8")
-    return {"path": str(path), "bodies": len(bodies), "materials": [m["name"] for m in gltf["materials"]]}
+    return {"path": str(path), "bodies": len(bodies), "materials": [m["name"] for m in gltf["materials"]],
+            **({"warnings": warnings} if warnings else {})}

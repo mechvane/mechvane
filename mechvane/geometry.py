@@ -443,10 +443,11 @@ def _normal_decides_hole(sv, rad_u, grp_names: set[str] | None = None) -> bool |
 
 
 def _classify_groups_points(session, body_name: str, candidates: list[tuple],
-                            is_hole: list[bool], handled: set[int]) -> bool:
+                            is_hole: list[bool], handled: set[int], problems: list[str]) -> bool:
     """Classify ambiguous cylinder groups via batched read-only inspect.classify_points calls.
     Queries each group's surface point (outward normal towards axis = hole), retrying with the
     face name or an outside offset point only when a surface point is inconclusive.
+    `problems` gets the reason when the command fails and the geometry has to decide.
     Returns True if the caller should fall back to probe cuts (unknown command or mesh body)."""
     retry_offset = []
     for start in range(0, len(candidates), _CLASSIFY_POINTS_BATCH):
@@ -468,6 +469,7 @@ def _classify_groups_points(session, body_name: str, candidates: list[tuple],
                 continue
             warnings.warn(f"classify_hole_groups: classify_points failed ({e}); falling back to geometric heuristics",
                           UserWarning, stacklevel=3)
+            problems.append(str(e).strip().split("\n")[0][:200])
             return False
 
         results = _extract_classify_results(res, len(batch))
@@ -514,6 +516,7 @@ def _classify_groups_points(session, body_name: str, candidates: list[tuple],
                 return True
             warnings.warn(f"classify_hole_groups: classify_points failed ({e}); falling back to geometric heuristics",
                           UserWarning, stacklevel=3)
+            problems.append(str(e).strip().split("\n")[0][:200])
             return False
         results = _extract_classify_results(res, len(batch))
         if results is None:
@@ -589,11 +592,13 @@ def _classify_groups_probe_cuts(session, body_name: str, candidates: list[tuple]
 
 def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
                          timeline_map: dict, threads: list[dict] = None,
-                         bbox: dict = None, probe: bool = True, keep_open: bool = False) -> list[bool]:
+                         bbox: dict = None, probe: bool = True, keep_open: bool = False,
+                         problems: list[str] | None = None) -> list[bool]:
     """Determine for each cylindrical face group whether it is an internal hole (material outside,
     surface normal pointing to axis) versus an external boss / pin / standoff wall (material inside,
     surface normal pointing away from axis). An open round (slot end, edge notch) is no hole unless keep_open:
-    then it is classified like any other group, so the design check can still measure its wall (#130)."""
+    then it is classified like any other group, so the design check can still measure its wall (#130).
+    `problems` collects why SolidCraft could not say on which side the material is; the result is then a guess (#417)."""
     is_hole = [False] * len(groups)
     ambiguous = []
 
@@ -677,7 +682,8 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
             rad_u = scale(rad_vec, 1.0 / d_rad)
             candidates.append((idx, grp, r, pt_surf, rad_u))
 
-        if candidates and _classify_groups_points(session, body_name, candidates, is_hole, handled):
+        if candidates and _classify_groups_points(session, body_name, candidates, is_hole, handled,
+                                                  problems if problems is not None else []):
             _classify_groups_probe_cuts(session, body_name, candidates, is_hole, handled)
 
     # Fallback for any group not handled by probe
@@ -727,3 +733,97 @@ def edge_touches(edge_name: str, face_name: str) -> bool:
     is not enough."""
     return (edge_name == face_name or edge_name.startswith(face_name + "|") or edge_name.endswith("|" + face_name)
             or face_name in edge_name.split("|"))
+
+
+def _classes(session, body_name: str, points: list[list[float]]) -> list[str]:
+    out = []
+    for i in range(0, len(points), 256):  # the most one call takes
+        res = session.cmd("inspect.classify_points", {"body": body_name, "points": points[i:i + 256]})
+        out += [r["class"] for r in res["results"]]
+    if len(out) != len(points):
+        raise ValueError("inspect.classify_points: answers are missing")
+    return out
+
+
+def _nearest_between_axes(a: dict, b: dict) -> tuple[float, list[float]] | None:
+    """Where the axes of two holes that are not parallel come closest, within both lengths: (place along a's axis from its centre,
+    direction from a to b). None when they are parallel, meet, or come closest beyond an end."""
+    d = dot(a["axis"], b["axis"])
+    den = 1 - d * d
+    if den < 1e-6:
+        return None
+    ab = sub(b["center"], a["center"])
+    s = (dot(ab, a["axis"]) - d * dot(ab, b["axis"])) / den
+    t = (d * dot(ab, a["axis"]) - dot(ab, b["axis"])) / den
+    way = sub(add(ab, scale(b["axis"], t)), scale(a["axis"], s))
+    if abs(s) > a["length"] / 2 or abs(t) > b["length"] / 2 or norm(way) < 1e-6:
+        return None
+    return s, unit(way)
+
+
+def thin_radial_walls(session, body_name: str, holes: list[dict], limits: list[float]) -> list[tuple[float, list[float]] | None]:
+    """For each hole the thinnest wall under its limit around it, whatever is behind (slanted or curved face, slot end, crossing
+    hole), as (thickness, point on the hole's surface), or None (#407). SolidCraft says for points straight outwards from the axis
+    whether material is there: at a quarter, half and three quarters of the length, at most 1 mm apart around it (up to Ø 76; a
+    multiple of four, so that walls along the axes are met exactly), and towards the holes at another angle where they come closest.
+    A place where the thickness runs out steeply (more than 0.5 mm per mm) is the sharp rim of an opening, not a wall.
+    Reads only. All holes share the calls: a plugin run has a budget of them."""
+    skin = 0.01
+    rays = []  # (hole, start on the axis, direction)
+    for j, h in enumerate(holes):
+        if limits[j] <= 2 * skin:
+            continue
+        axis, n = h["axis"], max(24, min(240, 4 * math.ceil(math.pi * h["radius"] / 2)))
+        u = unit(cross(axis, [1.0, 0.0, 0.0] if abs(axis[0]) < 0.9 else [0.0, 1.0, 0.0]))
+        v = cross(axis, u)
+        for o in holes:
+            near = _nearest_between_axes(h, o) if o is not h else None
+            if near:
+                rays.append((j, add(h["center"], scale(axis, near[0])), near[1]))
+        for k in (-0.25, 0.0, 0.25):
+            c = add(h["center"], scale(axis, k * h["length"]))
+            for i in range(n):
+                a = 2 * math.pi * i / n
+                rays.append((j, c, add(scale(u, math.cos(a)), scale(v, math.sin(a)))))
+
+    def at(ray, depth: float) -> list[float]:
+        return add(ray[1], scale(ray[2], holes[ray[0]]["radius"] + depth))
+
+    def ask(points):
+        return _classes(session, body_name, points)
+    # half way too: behind a thin wall may be a gap that ends before the limit
+    full, half = (ask([at(ray, part * (limits[ray[0]] - 1e-3)) for ray in rays]) for part in (1.0, 0.5))
+    reach = [(ray, 0.5 if b == "outside" else 1.0) for ray, a, b in zip(rays, full, half) if "outside" in (a, b)]
+    reach = [x for x, c in zip(reach, ask([at(x[0], skin) for x in reach])) if c == "inside"]
+    rays = [ray for ray, _ in reach]
+    lo, hi = [skin] * len(rays), [part * limits[ray[0]] for ray, part in reach]
+
+    def halve(which: list[int]) -> None:
+        mid = {i: (lo[i] + hi[i]) / 2 for i in which}
+        for i, c in zip(which, ask([at(rays[i], mid[i]) for i in which])):
+            if c == "inside":
+                lo[i] = mid[i]
+            else:
+                hi[i] = mid[i]
+    for _ in range(7):
+        halve(list(range(len(rays))))
+    # half the thickness further along and around the hole, three quarters of it must still be there
+    beside = []
+    for i, ray in enumerate(rays):
+        j, c, way = ray
+        axis, r, step = holes[j]["axis"], holes[j]["radius"], hi[i] / 2
+        a = min(step / r, math.pi / 4)
+        across = cross(axis, way)
+        for moved in ((j, add(c, scale(axis, step)), way), (j, add(c, scale(axis, -step)), way),
+                      (j, c, add(scale(way, math.cos(a)), scale(across, math.sin(a)))),
+                      (j, c, add(scale(way, math.cos(a)), scale(across, -math.sin(a))))):
+            beside.append(at(moved, 0.75 * hi[i]))
+    there = ask(beside)
+    best = {}
+    for i, ray in enumerate(rays):
+        # the first of equals (to 0.01 mm), the same in the plugin
+        if all(c != "outside" for c in there[4 * i:4 * i + 4]) and (ray[0] not in best or hi[i] < hi[best[ray[0]]] - 0.011):
+            best[ray[0]] = i
+    for _ in range(5):
+        halve(list(best.values()))
+    return [(hi[best[j]], at(rays[best[j]], 0.0)) if j in best else None for j in range(len(holes))]

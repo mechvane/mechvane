@@ -4,7 +4,7 @@ Mechvane ist die Maschinenbau-Schicht auf [SolidCraft](https://github.com/tangen
 
 ## 1. Voraussetzungen
 - **Python ≥ 3.11** (Windows: `python`, Linux: `python3`) und **MCP-fähiger Agent** (z. B. Claude Code)
-- **SolidCraft-App** in der Version **0.52.0** ([Release v0.52.0](https://github.com/tangency-labs/solidcraft/releases/tag/v0.52.0), Windows x64: `solidcraft-0.52.0-windows-x64-portable.zip` oder Installer `.msi`, Linux x86_64: [`solidcraft-0.52.0-linux-x86_64.tar.gz`](https://github.com/tangency-labs/solidcraft/releases/download/v0.52.0/solidcraft-0.52.0-linux-x86_64.tar.gz) (entpackt in den Ordner `solidcraft-0.52.0-linux-x86_64/`, die App ist `bin/solidcraft` darin) oder `.AppImage`). Auf Windows mit reiner Intel-Grafik stürzt `solidcraft-cli` (auch 0.52.0) beim Speichern im Intel-Vulkan-Treiber ab (SolidCraft #5589, T-3274); die App selbst startet seit 0.52 laut den Release-Notes auf Direct3D 12. Setze für eigene Aufrufe der Kommandozeile als Behelf die Benutzervariable `WGPU_BACKEND` auf `dx12`. Mechvane startet die SolidCraft-Kommandozeile auf Windows mit reiner Intel-Grafik selbst mit DirectX 12. Mechvane 0.1.x ist auf SolidCraft 0.43.0 abgenommen: Wer bei 0.1.x bleibt, bleibt auch bei 0.43.0 (App und Kommandozeile nicht mischen), wer die App 0.52.0 nutzt, aktualisiert Mechvane und führt `mechvane setup` erneut aus.
+- **SolidCraft-App** in genau der Version, die deine Mechvane-Version festschreibt. `mechvane setup` (Schritt 3) nennt sie in der Zeile `SolidCraft CLI <version>: …`; führe Schritt 2 und 3 also zuerst aus und lade die App danach aus dem passenden [SolidCraft-Release](https://github.com/tangency-labs/solidcraft/releases) `v<version>`: Windows x64 `solidcraft-<version>-windows-x64-portable.zip` oder Installer `.msi`, Linux x86_64 `solidcraft-<version>-linux-x86_64.tar.gz` (die App ist `bin/solidcraft` darin) oder `.AppImage`. App und Kommandozeile nicht mischen: Nach einem Mechvane-Update `mechvane setup` erneut ausführen und die App auf dieselbe Version bringen. Windows mit reiner Intel-Grafik: siehe `WGPU_BACKEND` in Abschnitt 8.
 
 ## 2. Installation in einer venv (`pip install mechvane`)
 Unter PowerShell steht `&` vor `$HOME`-Pfaden:
@@ -22,7 +22,7 @@ python3 -m venv ~/mechvane-venv
 ```
 
 ## 3. `mechvane setup`
-Lädt `solidcraft-cli` (**0.52.0**, rund 240 MB Download, entpackt rund 640 MB unter Linux) mit SHA256-Prüfung herunter. Das ist die Kommandozeile, mit der Mechvane ohne Fenster arbeitet. Die App aus Schritt 1 brauchst du für das Fenster. Beide gehören zu 0.52.0. Danach testet `mechvane setup` mit `solidcraft-cli --version`, ob die CLI startet (Cache: Windows `%LOCALAPPDATA%\mechvane` bzw. `~/.cache/mechvane`, Linux `~/.cache/mechvane` bzw. `$XDG_CACHE_HOME/mechvane`; Suchreihenfolge: `$SOLIDCRAFT_CLI` → Cache → `PATH`):
+Lädt `solidcraft-cli` in der festgeschriebenen Version (rund 150 bis 180 MB Download, entpackt rund 430 MB unter Linux) mit SHA256-Prüfung herunter. Das ist die Kommandozeile, mit der Mechvane ohne Fenster arbeitet. Die App aus Schritt 1 brauchst du für das Fenster. Beide müssen dieselbe Version haben. Danach testet `mechvane setup` mit `solidcraft-cli --version`, ob die CLI startet (Cache: Windows `%LOCALAPPDATA%\mechvane` bzw. `~/.cache/mechvane`, Linux `~/.cache/mechvane` bzw. `$XDG_CACHE_HOME/mechvane`; Suchreihenfolge: `$SOLIDCRAFT_CLI` → Cache → `PATH`):
 
 ```powershell
 # Windows (PowerShell) – Fallback: & $HOME\mechvane-venv\Scripts\python -m mechvane setup
@@ -89,7 +89,7 @@ Am Ende steht `Ready. Next: connect your agent (mechvane mcp) and the SolidCraft
 *(Im geklonten Repo liegt die Referenz `tests/reference/flansch.build.json`, und `python3 tests/reference/check.py flansch` prüft zudem Volumen und Bounding-Box; nutzt `SOLIDCRAFT_CLI` oder `PATH`.)*
 
 ## 7. Plugin `mechvane-checks` (optional, ohne Rust-Toolchain)
-Das Plugin bringt die zehn Mechvane-Konstruktionsprüfungen inklusive klickbarem Befund-Panel direkt in den Ribbon-Reiter **Inspect** von SolidCraft (Gruppen **Holes**, **Walls**, **Make** sowie `all-rules`; benötigt SolidCraft ≥ **0.66.0**, Mechvane pinnt **0.68.0**). Die fertige Paketdatei hängt (bei 0.1.3 ohne `.sha256`, von Hand angehängt; ab der nächsten Version automatisch) an jedem [GitHub-Release](https://github.com/mechvane/mechvane/releases) (`mechvane-checks-<version>.zip` mit `.sha256`-Datei) – eine Rust-Toolchain ist dafür nicht nötig.
+Das Plugin bringt die zehn Mechvane-Konstruktionsprüfungen inklusive klickbarem Befund-Panel direkt in den Ribbon-Reiter **Inspect** von SolidCraft (Gruppen **Holes**, **Walls**, **Make** sowie `all-rules`; benötigt SolidCraft ≥ **0.69.0**). Die fertige Paketdatei hängt (bei 0.1.3 ohne `.sha256`, von Hand angehängt; ab der nächsten Version automatisch) an jedem [GitHub-Release](https://github.com/mechvane/mechvane/releases) (`mechvane-checks-<version>.zip` mit `.sha256`-Datei) – eine Rust-Toolchain ist dafür nicht nötig.
 
 1. **`mechvane-checks-<version>.zip` herunterladen** (passend zur installierten Mechvane-Version) und die SHA256-Prüfsumme gegen die Release-Notes bzw. `mechvane-checks-<version>.zip.sha256` prüfen.
 2. **Vorab prüfen (`dry_run`):** `plugin.install` prüft das Archiv, gibt `approval`- und `archive`-Hash aus und installiert noch nichts (niemals aus einer MCP-Sitzung aufrufen, sondern über `solidcraft-cli` oder in der SolidCraft-App unter **Preferences › Plugins**; `solidcraft-cli` liegt im SolidCraft-Ordner bzw. im Cache von `mechvane setup`):
@@ -133,6 +133,9 @@ Das zweite Plugin `mechvane-bolted` (`mechvane-bolted-<version>.zip`, Verschraub
 Stehen die Angaben neben `approval` statt unter `params`, liest SolidCraft sie nicht: Die Verschraubung meldet dann „pick where the bolt goes“, die Prüfungen laufen mit dem Standardprofil.
 
 ## 8. Häufige Fehler
+- **`SolidCraft CLI … not installed`:** Der Download ist gescheitert (Netz, Speicherplatz, Schreibrechte; der Grund steht in der Zeile). `mechvane setup` noch einmal ausführen; ein beschädigtes Archiv im Cache wird dabei neu geladen.
+- **`SolidCraft's command line … not found`:** `mechvane setup` fehlt noch, oder `SOLIDCRAFT_CLI` zeigt auf eine Datei, die es nicht gibt.
+- **`SolidCraft ended unexpectedly` oder `timeout: SolidCraft did not answer in time`:** Die Sitzung hinter einem Dokument ist verloren, Änderungen seit dem letzten Speichern auch. `open_document` auf dieselbe Datei lädt den gespeicherten Stand.
 - **`invalid choice: 'check'` oder `connect_window` fehlt:** Mechvane ist zu alt (0.1.0a25 und älter kennen beides nicht). `pip install --upgrade mechvane` in der venv, danach `mechvane --help` zeigt `check`.
 - **`no running SolidCraft window found`:** In SolidCraft **Let AI agents connect** einschalten oder App mit `--control PORT` starten.
 - **`stale files from an app that was force-quit`:** Verwaiste `.token`/`.pid`-Dateien im Steuerordner → App neu starten oder alte Dateien dort löschen.

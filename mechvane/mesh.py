@@ -58,7 +58,8 @@ def _allowed_export_dir(doc_or_session, tmp_dir=None) -> Path:
     for p in allowed:
         if p.resolve() == temp or temp in p.resolve().parents:
             return p
-    if hasattr(doc_or_session, "path") and doc_or_session.path:
+    # the design in the window has no path of its own; the app writes into the workspace (#431)
+    if getattr(doc_or_session, "path", None) and not getattr(doc_or_session, "window", False):
         return Path(doc_or_session.path).parent
     if allowed:
         return allowed[0]

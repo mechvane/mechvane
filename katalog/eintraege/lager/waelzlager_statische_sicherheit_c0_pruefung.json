@@ -19,7 +19,10 @@
     },
     {
       "name": "Richtwert s0 Kugellager bei laufendem Betrieb und hoher Lastsicherheit (akzeptierte bis keine bleibende Verformung; SKF Tab. 7)",
-      "bereich": [0.5, 2],
+      "bereich": [
+        0.5,
+        2
+      ],
       "einheit": ""
     },
     {
@@ -29,12 +32,18 @@
     },
     {
       "name": "Mindestrichtwert s0 Kugellager bei laufendem Betrieb und unsicherer Last / Spitzenlast (SKF Tab. 7)",
-      "bereich": [1.5, 2],
+      "bereich": [
+        1.5,
+        2
+      ],
       "einheit": ""
     },
     {
       "name": "Richtwert s0 Rollenlager bei laufendem Betrieb und hoher Lastsicherheit (akzeptierte bis keine bleibende Verformung; SKF Tab. 8)",
-      "bereich": [1, 3],
+      "bereich": [
+        1,
+        3
+      ],
       "einheit": ""
     },
     {
@@ -44,7 +53,10 @@
     },
     {
       "name": "Mindestrichtwert s0 Rollenlager bei laufendem Betrieb und unsicherer Last / Spitzenlast (SKF Tab. 8)",
-      "bereich": [2.5, 4],
+      "bereich": [
+        2.5,
+        4
+      ],
       "einheit": ""
     },
     {
@@ -74,7 +86,10 @@
     },
     {
       "name": "Tatsächliche Belastbarkeit bis zum Bruch bezogen auf C0 (HS Anhalt Folie 9)",
-      "bereich": [5, 8],
+      "bereich": [
+        5,
+        8
+      ],
       "einheit": "× C0"
     }
   ],
@@ -152,7 +167,7 @@
     }
   ],
   "begruendung": "Die statische Tragsicherheit s0 = C0 / P0 ist keine Bruchsicherheit (die tatsächliche Bruchlast liegt laut HS Anhalt bei ca. 5 bis 8 · C0), sondern eine Sicherheit gegen zu große örtliche plastische Eindrückungen an den Wälzkontakten (HS Anhalt). Schon geringe bleibende Verformungen erzeugen im laufenden Betrieb spürbare Reibungsspitzen, Laufgeräusche, Vibrationen sowie eine verringerte Ermüdungslebensdauer (SKF, myonic). Deshalb steigen die erforderlichen s0-Richtwerte mit der Anforderung an Laufruhe und Genauigkeit sowie bei unsicherer Lastkenntnis oder Stoßlasten deutlich an und sind auch bei dynamisch ausgelegten Lagern (n > 10 min⁻¹) gegen Spitzenlasten gegenzuprüfen (HS Anhalt, IBC, Normion).",
-  "ausnahmen": "(1) Abweichende Formelzeichen je Quelle: SKF, IBC und Normion verwenden s0, die HS Anhalt verwendet fS und myonic verwendet S0 für denselben Quotienten C0 / P0. (2) Unterschiedliche Mindestwerte je Bauart und Einsatzfeld: Rollenlager verlangen gegenüber Kugellagern höhere s0-Werte (z. B. SKF Tab. 8 bis >= 4 statt >= 2; IBC 1,5 statt 1 im Grundwert), und für Axial-Pendelrollenlager (SKF Tab. 8 Fn. 1) sowie Werkzeugmaschinenlager (myonic) gilt generell mindestens s0 >= 4. (3) Bei Hochpräzisions-Schrägkugel- und -Rollenlagern mit hoher Laufruhevorgabe verdoppelt IBC die Grundwerte (auf 2 bzw. 3) und multipliziert bei Stoßbelastung zusätzlich mit 1,5 (auf 3 bzw. 4,5). (4) Kombinierte Radiallager mit kleinem Axialanteil: Bei Radiallagern darf P0 nicht kleiner als Fr angesetzt werden (vgl. waelzlager_statische_faktoren_x0_y0).",
+  "ausnahmen": "(1) Abweichende Formelzeichen je Quelle: SKF, IBC und Normion verwenden s0, die HS Anhalt verwendet fS und myonic verwendet S0 für denselben Quotienten C0 / P0. (2) Unterschiedliche Mindestwerte je Bauart und Einsatzfeld: Rollenlager verlangen gegenüber Kugellagern höhere s0-Werte (z. B. SKF Tab. 8 bis >= 4 statt >= 2; IBC 1,5 statt 1 im Grundwert), und für Axial-Pendelrollenlager (SKF Tab. 8 Fn. 1) sowie Werkzeugmaschinenlager (myonic) gilt generell mindestens s0 >= 4. (3) Bei Hochpräzisions-Schrägkugel- und -Rollenlagern mit hoher Laufruhevorgabe verdoppelt IBC die Grundwerte (auf 2 bzw. 3) und nennt bei Stoßbelastung eine zusätzliche Erhöhung um den Faktor 1,5. (4) Kombinierte Radiallager mit kleinem Axialanteil: Bei Radiallagern darf P0 nicht kleiner als Fr angesetzt werden (vgl. waelzlager_statische_faktoren_x0_y0).",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

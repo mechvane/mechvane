@@ -7,6 +7,68 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-23
+
+### Added
+
+- **`check_joints`:** checks on every revolute and cylindrical joint whether hole and shaft fit: it names the tightest pair on the axis with diameters and clearance, and fails when the shaft is larger than the hole. Name an ISO 286 fit per joint (`fits={"Shaft in bearing": "H7/g6"}`) to judge the tolerances by the kind of joint, also for rigid ones. (#48)
+- Knowledge catalog: a rule that rests on an entry of your private folder (`MECHVANE_KATALOG_EXTRA`) names the work, edition and place in its finding, marked as private, and never shows the quote or the file name.
+- Your own rules in the design check: an entry in your private catalog folder (`MECHVANE_KATALOG_EXTRA`) can set thresholds with `regeln`, limited to a profile or material. The stricter value counts unless the entry replaces the public one, and the result lists every decision under `private_rules`.
+- **`iso_fit`:** the keyway classes P9 and N9, and a short list of catalog notes instead of the full text of every match. (#423)
+- **Knowledge catalog:** independency principle (ISO 8015) against the envelope requirement (E), and how long a parallel key should be in relation to the shaft diameter, each with sources.
+
+### Changed
+
+- **Design check:** the wall around a hole is now also measured to slanted and curved faces, to slot ends and to holes at another angle; the finding gives the point where it is thinnest. A smooth blind hole that only has the size of a tap drill (a magnet or dowel pocket) and is short for a thread gives a warning instead of a failure. The checks plugin does the same. (#407)
+- Built and tested with **SolidCraft 0.69.1** (was 0.68.0); `mechvane setup` fetches it and the plugin workflow builds against it. The plugins of 0.2.0 run on it unchanged.
+- **Checks plugin:** parts with many holes or bodies are checked in full (225 holes, 40 bodies in our load test); where a run's budget of commands does not reach, the result says what was not measured instead of the whole check stopping. A part with more than about 115 bodies is refused with that reason; `check_design` has no such limit. The plugin now needs SolidCraft 0.69 or newer. (#422)
+- `standard_part` and `list_standard_parts` say where a withdrawn DIN standard differs from the ISO part they give (DIN 934, DIN 933, DIN 7991), for example 17 instead of 16 mm across flats for M10. (#424)
+- `insert_part` and `update_links` warn when an open part stands before one of its features (`part_end`), because the assembly then shows it without the features behind the marker. (#430)
+- **`find`:** filters of the wrong type are refused, and `note` says when the body, occurrence or feature asked for does not exist. (#431)
+- **`verify_view`:** `section` takes `plane`, `at`, `offset`, `flip`, `view`, `slice` and `hatch`; other fields are refused. (#431)
+- `insert_part` and `update_links` also warn about closed parts that were saved while rolled back (`part_end`), and `insert_part` about the parts of a subassembly. (#430)
+
+### Fixed
+
+- **Design check:** when SolidCraft cannot give the edges, threads or feature definitions of a part, the check stops with that error instead of judging the part without them (a blind hole could pass the thread depth rule that way). When it cannot say on which side of a round wall the material is, the rules that read holes now warn. The checks plugin does the same; since SolidCraft 0.69 a refused command no longer ends a plugin run by itself. (#417)
+- **Design check:** a surface body (or an open mesh) no longer passes all rules. The check (and the checks plugin) warns that it is not a solid and names it. (#419)
+- **Knowledge search:** English questions that name a norm ("general tolerances ISO 2768 medium") or a pocket depth find their entry; `material` and `process` accept English names (aluminum, milling, 3D printing, injection moulding), and a value the catalog does not know is named instead of returning nothing. (#423)
+- **Knowledge entries:** strengths that depend on thickness and product form are listed in full, for example EN AW-7075 plate; entries without a source rank behind entries with one. (#423)
+- **Heat-set inserts:** the M8 hole is 9.6 mm as in the ruthex data sheet (the check asked for 10.0 mm). (#423)
+- **Standard parts:** a screw, nut or washer file whose parameters were changed is no longer taken for the part in its name. The bill of materials notes what differs, and `bolted_connection` leaves the file alone and makes the standard part beside it. (#424)
+- **Blind holes** are drilled deep enough for the tap: the overhang below the thread follows DIN 76-1 (e1, M6: 5.1 mm) instead of four pitches, in `bolted_connection` and in the Bolted connection plugin. When the plate is too thin for that, the message lists what the depth is made of. (#424)
+- **Long screws** (ISO 4762 M6 above 30 mm, for example) carry their thread over the standard length `b` from the tip instead of up to the head. A bolted connection whose nut, insert or tapped hole would meet the plain shank is refused. An existing connection that depended on the old thread or hole depth says so when it is edited or repaired, and stays as it is. (#424)
+- `standard_part` refuses fine threads such as `M10x1.25` (it was built as a screw 1.25 mm long) and implausible lengths, and long decimal lengths are no longer rounded to six digits in name and parameter. (#424)
+- **Deleting:** `delete_feature` names everything that went (deleting a sketch takes the features built on it) and lists later features that fail now under `feature_errors`. (#426)
+- **STEP import:** `up="y"` now stands the part up; before, it had no effect. The turn is a move feature `Y up to Z up` in the part; with `split` it is built into the part files. (#426)
+- **Assemblies:** `finish_edit` refuses a part whose part end is rolled back instead of handing it to the assemblies without the features behind the marker. `edit_in_place` and `to_part_coords` use the right position in a copied subassembly; a part that stands there several times needs its full path (`Sub:2/Plate:1`). A part whose name is a number is found by its name. (#426)
+- **Files:** when a batch fails after a `save` step, the file gets its earlier content back, like the session. `overwrite=True` never replaces the file of an open document. `rename_feature` no longer saves open assemblies: it carries the new hole name into them and lists them under `save_too`. (#426)
+- **`run`:** "had no effect" now names the feature and comes only for a feature that should change the material, no longer after a moved hole, a parameter, a name, a colour or a query. A batch that needs more than 200 sketch moves is no longer rolled back, and long batches with many sketches run several times faster. (#426)
+- `check_parameters` warns when the part end is rolled back; `run_script` accepts comments that mention `file.` and variables named `app`; error texts keep sketch names with spaces. (#426)
+- `run` refuses `component.extract` onto the file of another open document, and `run_script` accepts function parameters named `app` or `file`. (#430)
+- **`verify_view`:** the section always shows the cut face. With plane XZ it showed the uncut outside of the part. A section that misses the part is an error, and a section that was on show before is back afterwards, hidden planes included. (#431)
+- **`export_gltf`:** parts in an assembly keep their colours, face colours and materials, also in subassemblies and parts with several bodies. A look that cannot be placed is named in `warnings`. The export works on the design in the open SolidCraft window. (#431)
+- **`find`:** a feature id or name finds only that feature (2 also found feature 12, "Hole1" also "Hole10"), and a pattern finds its copies. Rims of countersinks, chamfers and fillets are circles with diameter and center, the curve where two cylinders cross is not. A hole drilled `to` a point inside the part is no longer called a through hole. (#431)
+- **Design in the open window:** commands that write or read files next to the user's design are refused (`component.split_all`, `component.save_part`, `assembly.propagate`, simulations with an `output_path` and others), however the command name is spelled. (#431)
+- **Data loss:** `run` and `command` recognise a command under any spelling (`File.New`, `file.save_as `) before it swaps the design of a document or saves over another file. (#431)
+- **Design check:** a hole in the centre of a rounded plate corner, or in a boss, no longer hides a notch or another edge beside it: the distance to that edge counts (it was reported as "ok"). The checks plugin does the same. (#407)
+- **Design check:** a rib or a wall that meets a boss no longer makes an edge distance fail at the seam, as long as the seam is not rounded or chamfered. (#407)
+- `measure` names the `occurrence` of bodies in copied subassemblies, and `find` finds their faces, edges and holes. (#430)
+- `find` holes in an assembly: `body` narrows the search in parts with several bodies, and each hole names its body as the assembly does. (#430)
+- `verify_view` keeps switched-off hatching, the undo history and an open redo; if somebody worked in the window meanwhile, a warning says what is lost. (#430)
+- `export_gltf` exports the colours of a part's inner components and of their copies. (#430)
+- `run_script` accepts variables and parameters named `file`, `window` or `app` that are taken apart (`({file}) => …`) or have a default. (#430)
+- `bolted_connection` picks a length that fits when the thread of the next preferred length would sit too deep (M8 to M12 into plastic: 75 mm instead of a refused 80 mm), and warns that it is not a preferred length. (#430)
+- Long socket screws made by an earlier version, with thread up to the head, are not reused in silence: the connection makes a file of its own and says why, and the bill of materials names them. (#430)
+- `bolted_connection` keeps a file of yours, or another standard part, that has the file name of the part it needs, and says so when it makes an outdated standard part file anew. (#430)
+- The hint on `DIN 7991` screws longer than 125 mm gives the thread length DIN 7991 has for that length. (#430)
+- Three questions of the topic dossiers that had only an entry without evidence are open again. (#430)
+- **Lost sessions:** when SolidCraft crashes or does not answer in time, Mechvane says that the changes since the last save are lost and how to go on. `close_document(discard=True)` drops the document, `open_document` on the same file loads the saved state again and says so, `list_documents` marks it with `session_lost`, and with autosave the other documents keep working. Before, the document stayed blocked until the server was restarted. (#431)
+- **`mechvane check`:** warns when the part end is rolled back (the verdict then holds for the unfinished part only), no longer ends with exit code 1 when the output cannot hold a sign such as ≥ (cp1252), and refuses an empty file name instead of checking the open window. (#431)
+- **`mechvane setup`:** an archive left in the cache is checked against its SHA256 and downloaded again when it is damaged; network and disk errors give a plain message instead of a traceback. A missing `solidcraft-cli` points to `mechvane setup`. (#431)
+- `docs/installation.md` no longer names an outdated SolidCraft version: `mechvane setup` tells which one belongs to your Mechvane. (#431)
+- **Nine knowledge catalog entries added just before 0.2.0** were released without the entry-by-entry reading the 0.2.0 notes describe. They are now read against their sources. The values taken from the sources were right; two statements were wrong: misalignment and bearing clearance are covered by ISO/TS 16281, not by the modified rating life, and the keyway example gave the load-bearing height in the hub (3 mm for 12×8) as the hub keyway depth. The a1 factors of ISO 281:2007 are now separate from the older ones, and Hanser's standard keyway fit is given as P9.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added

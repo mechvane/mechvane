@@ -241,7 +241,7 @@ try:
                 f.write(f"f {idx[t * 3] + 1} {idx[t * 3 + 1] + 1} {idx[t * 3 + 2] + 1}\n")
     print("bodies:", [b["name"] for b in bodies])
     # the same model with its SolidCraft looks, through Mechvane's general glTF export
-    print("gltf:", gltf_export.export_gltf(asm, folder / "logo_showcase.gltf", ws=ws))
+    print("gltf:", gltf_export.export_gltf(asm, folder / "logo_showcase.gltf"))
     for view in ("iso",):
         asm.session.tool("screenshot", {"view": view, "width": 1200, "height": 900, "grid": False,
                                         "path": str(folder / f"showcase-{view}.png")})

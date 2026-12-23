@@ -17,6 +17,10 @@ class SolidCraftError(RuntimeError):
     """A SolidCraft tool or command reported an error."""
 
 
+class SessionDead(SolidCraftError):
+    """The SolidCraft process of a session is gone (ended, or stopped after a timeout): it answers nothing any more."""
+
+
 _adapters_cache = None
 
 
@@ -239,6 +243,8 @@ class Session:
     def __init__(self, allow_paths=(), executable=None, timeout=300.0, connect=None, token=None):
         self.timeout = timeout
         self._closed = False
+        self._lost = None  # why the process went, when Mechvane did not close it itself
+        self.lost_hint = None  # what that means for the document in it, and how to go on (set by Document)
         self.engine_version = None  # (major, minor, patch) of the SolidCraft process, set by initialize
         self.connected = connect is not None
         self.address = None
@@ -261,14 +267,24 @@ class Session:
             args = [executable or install.find_cli(), "mcp", "--headless"]
         for p in allow_paths:
             args += ["--allow-path", str(p)]
-        self._p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                   stderr=subprocess.DEVNULL, text=True, bufsize=1, env=session_env(),
-                                   encoding="utf-8", errors="replace")  # not the Windows ANSI code page
+        self._p = None
+        try:
+            self._p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                       stderr=subprocess.DEVNULL, text=True, bufsize=1, env=session_env(),
+                                       encoding="utf-8", errors="replace")  # not the Windows ANSI code page
+        except FileNotFoundError as e:
+            if os.environ.get("SOLIDCRAFT_CLI") == str(args[0]):
+                raise SolidCraftError(f"SOLIDCRAFT_CLI names {args[0]!r}, which does not exist: correct or unset it") from e
+            raise SolidCraftError(f"SolidCraft's command line {args[0]!r} not found: run `mechvane setup` (downloads version "
+                                  f"{install.VERSION}), or set SOLIDCRAFT_CLI to an installed solidcraft-cli") from e
+        except OSError as e:
+            raise SolidCraftError(f"SolidCraft's command line {args[0]!r} does not start ({e}): `mechvane setup` downloads "
+                                  f"version {install.VERSION}; SOLIDCRAFT_CLI names another one") from e
         self._n = 0
         # A reader thread instead of select() on the pipe, which Windows does not support.
         self._lines = queue.Queue()
-        threading.Thread(target=self._reader, args=(self._p.stdout.fileno(), self._lines),
-                         daemon=True).start()
+        self._thread = threading.Thread(target=self._reader, args=(self._p.stdout.fileno(), self._lines), daemon=True)
+        self._thread.start()
         try:
             init = self._rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
                                             "clientInfo": {"name": "mechvane", "version": "0.1"}},
@@ -292,13 +308,32 @@ class Session:
         except Exception:
             pass
 
+    def dead(self) -> str | None:
+        """Why this session cannot answer any more, with what to do; None while its process runs."""
+        if not self._closed and self._p.poll() is not None:
+            self._fail()
+        return self._dead_text() if self._closed else None
+
+    def _dead_text(self):
+        return ". ".join(t for t in (self._lost or "this SolidCraft session is closed", self.lost_hint) if t)
+
+    def _fail(self, reason=None) -> SessionDead:
+        """Close the session for good and return the error to raise (without `reason`: the process ended by itself). It never
+        goes on after a timeout: the late answer would be waiting in the pipe."""
+        self.close()
+        if self._lost is None:
+            what = "the connection to the SolidCraft window" if self.connected else "SolidCraft"
+            self._lost = reason or f"{what} ended unexpectedly (exit code {self._p.poll()})"
+        return SessionDead(self._dead_text())
+
     def _send(self, msg):
+        if self._closed:
+            raise SessionDead(self._dead_text())
         try:
             self._p.stdin.write(json.dumps(msg) + "\n")
             self._p.stdin.flush()
-        except OSError as e:
-            self.close()
-            raise SolidCraftError(f"solidcraft-cli communication failed: {e}") from e
+        except (OSError, ValueError) as e:  # ValueError: the pipe is closed
+            raise self._fail() from e
 
     @staticmethod
     def _reader(fd, lines):
@@ -322,11 +357,10 @@ class Session:
         try:
             line = self._lines.get(timeout=max(0.0, timeout))
         except queue.Empty:
-            self.close()
-            raise SolidCraftError(f"timeout waiting for solidcraft-cli response after {timeout}s")
+            raise self._fail("timeout: SolidCraft did not answer in time"
+                             + ("" if self.connected else " and was stopped")) from None
         if line is None:
-            self.close()
-            raise SolidCraftError("solidcraft-cli mcp ended unexpectedly")
+            raise self._fail()
         return line.rstrip(b"\r").decode("utf-8")
 
     def _rpc(self, method, params, timeout=None):
@@ -338,8 +372,7 @@ class Session:
             remaining = max(0.0, deadline - time.monotonic())
             line = self._readline(remaining)
             if not line:
-                self.close()
-                raise SolidCraftError("solidcraft-cli mcp ended unexpectedly")
+                raise self._fail()
             msg = json.loads(line)
             if msg.get("id") == self._n:
                 break
@@ -419,6 +452,11 @@ class Session:
             except (OSError, subprocess.TimeoutExpired):
                 pass
         finally:
+            # the reader first: closed under it, its file number could go to the next session's pipe and it would take answers there
+            reader = getattr(self, "_thread", None)
+            # not at interpreter shutdown: daemon threads no longer run then, the wait would only pass
+            if reader is not None and reader is not threading.current_thread() and not sys.is_finalizing():
+                reader.join(5)
             if self._p.stdout and not self._p.stdout.closed:
                 try:
                     self._p.stdout.close()

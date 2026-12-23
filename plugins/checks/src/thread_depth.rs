@@ -55,7 +55,7 @@ fn material_of(name: &str) -> Option<Material> {
 /// `design_rules.saved_rules`: the `rules` object saved in the part file (profile, material; `save_rules`), Null for none. Read through `component.metadata` of the design itself;
 /// this layer's entry under the current or the legacy key (mechvane.read_metadata).
 pub fn saved_rules() -> Result<Value, PluginError> {
-    let meta = run("component.metadata", json!({"component": 0}))?;
+    let meta = run_kept("component.metadata", json!({"component": 0}))?;
     let ours = &meta["metadata"];
     let entry = [&ours["dev.mechvane"], &ours["io.github.nilsgollub.inventa"]].into_iter().find(|e| truthy(e)).cloned().unwrap_or(Value::Null);
     Ok(entry["rules"].clone())
@@ -66,7 +66,7 @@ pub fn saved_rules() -> Result<Value, PluginError> {
 pub fn resolve_material(params: &Value) -> Result<Option<Material>, PluginError> {
     if let Some(m) = params["material"].as_str().filter(|m| !m.is_empty()) { return Ok(Some(material_of(m).unwrap_or_else(|| without_value(m)))) }
     if let Some(m) = saved_rules()?["material"].as_str().filter(|m| !m.is_empty()) { return Ok(Some(material_of(m).unwrap_or_else(|| without_value(m)))) }
-    let measured = run("inspect.measure", json!({}))?;
+    let measured = run_kept("inspect.measure", json!({}))?;
     let names: std::collections::BTreeSet<String> = measured["bodies"].as_array().into_iter().flatten()
         .filter_map(|b| b["material"].as_str()).filter(|m| *m != "Default").map(str::to_string).collect();
     if names.len() != 1 { return Ok(None) }
@@ -95,6 +95,7 @@ pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) ->
     let src = profile_source(CATALOG_ENTRY, RULE, profile);
     let mut findings = Vec::new();
     for (body, ex) in &design.bodies {
+        findings.extend(ex.guess_finding(RULE, body).map(|f| finding(f, &src)));
         for h in &ex.holes {
             // counterbores are bolt head recesses, never threaded
             if h.has_cbore() { continue }
@@ -107,6 +108,7 @@ pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) ->
                 Some(t) => t["designation"].as_str().map(str::to_string),
                 None => defn["thread"].as_str().map(str::to_string),
             }.filter(|s| !s.is_empty());
+            let by_size = th.is_none() && !truthy(&defn["thread"]); // smooth: only its diameter says that it may become a thread
             let mut nom_d = spec.as_deref().and_then(nominal_diameter).filter(|d| *d != 0.0);
             if nom_d.is_none() && (h.is_blind || th.is_some() || truthy(&defn["thread"])) {
                 if let Some((nom, tap)) = match_iso_tap_drill(h.diameter()) {
@@ -139,9 +141,13 @@ pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) ->
             if let Some(nom) = nom_d {
                 let req = factor * nom;
                 let act = engaged().unwrap_or_else(depth);
-                let act = run().map_or(act, |r| if th.is_some() { r } else { act.min(r) });
+                let (piece, unsure) = match run() {
+                    Ok(p) => (p, None),
+                    Err(e) => (None, Some(format!("the hole is in several pieces and what lies between them could not be read: {}", reason(&e)))),
+                };
+                let act = piece.map_or(act, |r| if th.is_some() { r } else { act.min(r) });
                 let spec = spec.unwrap_or_default();
-                if let Some(why) = unknown {
+                if let Some(why) = unknown.or(unsure.as_deref()) {
                     findings.push(finding(json!({
                         "rule": RULE, "status": "warn", "location": loc,
                         "message": format!("Thread engagement depth {act:.1} mm for {spec} not checked: {why}"),
@@ -149,10 +155,13 @@ pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) ->
                     }), &src));
                     continue;
                 }
-                let (status, rel) = if act < req - 1e-4 { ("fail", "<") } else { ("ok", ">=") };
+                // a smooth hole with the size of a tap drill can be a magnet or dowel pocket: a guess warns (#407)
+                let short = act < req - 1e-4;
+                let (status, rel) = if !short { ("ok", ">=") } else if by_size { ("warn", "<") } else { ("fail", "<") };
+                let note = if short && by_size { ", if this smooth hole is to be tapped" } else { "" };
                 findings.push(finding(json!({
                     "rule": RULE, "status": status, "location": loc,
-                    "message": format!("Thread engagement depth {act:.1} mm {rel} {req:.1} mm ({factor:.1} × d for {spec}{basis})"),
+                    "message": format!("Thread engagement depth {act:.1} mm {rel} {req:.1} mm ({factor:.1} × d for {spec}{basis}){note}"),
                     "value": round4(act), "threshold": round4(req),
                 }), &src));
             } else if h.is_blind && unknown.is_none() {

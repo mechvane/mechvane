@@ -3,9 +3,9 @@ track transforms between assembly and part coordinate systems, and update linked
 
 from pathlib import Path
 
-from . import geometry as g
-from .documents import ASSEMBLY
-from .links import _links, _occurrences, update_links
+from . import geometry as g, modeling
+from .documents import ASSEMBLY, PART
+from .links import _links, _occurrences, _placed, update_links
 
 
 def _match_name(cand_name: str, query: str, parent_comp_name: str | None = None) -> bool:
@@ -36,14 +36,25 @@ def _match_name(cand_name: str, query: str, parent_comp_name: str | None = None)
     return False
 
 
+def _placements(comps) -> dict[int, list]:
+    """{occurrence id: [(path, world transform)]}, more than one for the parts of a copied subassembly (#426)."""
+    out = {}
+    for ch, chain, m in _placed(comps):
+        out.setdefault(ch["id"], []).append(("/".join(o["name"] for o in chain), m))
+    return out
+
+
 def resolve_occurrence(doc, occurrence: str | int) -> dict:
     """Resolve an occurrence identifier in an assembly (e.g. 'Plate:1', 'Sub:1/Plate:1', 'Sub_Plate:1',
-    or component/occurrence id) to its occurrence record and backing file path.
+    or occurrence id; text that is a name wins over an id) to its occurrence record and backing file path.
+    A part in a subassembly placed several times needs the full path.
     Returns: {'id': int, 'name': str, 'component': int, 'transform': 4x4, 'file': str}"""
     if doc.kind != ASSEMBLY:
         raise ValueError(f"{doc.name!r} is a {doc.kind}, not an assembly")
 
-    occs = _occurrences(doc.session)
+    all_comps = doc.session.cmd("component.list")["components"]
+    occs = _occurrences(doc.session, all_comps)
+    placements = _placements(all_comps)
     by_name = {o["name"]: o for o in occs.values()}
     lmap = _links(doc.session)
     meta = doc.metadata()
@@ -63,39 +74,48 @@ def resolve_occurrence(doc, occurrence: str | int) -> dict:
                     return sinfo["file"]
         return None
 
+    def _found(occ, file, path=None):
+        name, transform = occ["name"], occ["transform"]
+        places = placements.get(occ["id"], [])
+        if len(places) > 1:
+            hit = next((p for p in places if p[0] == path), None)
+            if hit is None:
+                more = f" and {len(places) - 8} more" if len(places) > 8 else ""
+                raise ValueError(f"ambiguous occurrence {occurrence!r}: {name} is placed {len(places)} times in {doc.name!r}, give "
+                                 f"the full path: {', '.join(repr(p) for p, _ in places[:8])}{more}")
+            name, transform = hit
+        return {"id": occ["id"], "name": name, "component": occ["component"], "transform": transform, "file": file}
+
     # Case 1: Occurrence specified as path (e.g. "Sub:1/Plate:1" or "Sub/Plate" or "Sub2:1/Sub1B:1/PartP:1")
     if "/" in str(occurrence):
         parts = [p.strip() for p in str(occurrence).split("/") if p.strip()]
         if len(parts) >= 2:
-            comps = {c["id"]: c for c in doc.session.cmd("component.list")["components"]}
+            comps = {c["id"]: c for c in all_comps}
             root = next((c for c in comps.values() if c.get("parent") is None or c["id"] == 0), None)
             curr = root
-            matched_ch = None
+            matched_ch, walked = None, []
             found_by_walk = True
             for seg in parts:
                 children = curr.get("children", []) if curr else []
                 matches = [ch for ch in children if _match_name(ch["name"], seg, curr.get("name") if curr else None)]
+                # the exact name wins: "S:1" is not also "M_S:1", the copy in M
+                matches = [ch for ch in matches if ch["name"] == seg] or matches
                 if len(matches) > 1:
                     raise ValueError(f"ambiguous occurrence segment {seg!r} in path {occurrence!r}: multiple matches {[m['name'] for m in matches]}")
                 if len(matches) == 1:
                     matched_ch = matches[0]
+                    walked.append(matched_ch["name"])
                     curr = comps.get(matched_ch["component"])
                 else:
                     found_by_walk = False
                     break
 
             if found_by_walk and matched_ch:
-                occ = by_name.get(matched_ch["name"]) or occs.get(matched_ch["id"])
+                occ = occs.get(matched_ch["id"]) or by_name.get(matched_ch["name"])
                 if occ:
                     f = _file_for(occ)
                     if f:
-                        return {
-                            "id": occ["id"],
-                            "name": occ["name"],
-                            "component": occ["component"],
-                            "transform": occ["transform"],
-                            "file": f,
-                        }
+                        return _found(occ, f, "/".join(walked))
 
             # Fallback for subassembly metadata matching
             parent_ref, leaf = parts[0], parts[-1]
@@ -113,18 +133,12 @@ def resolve_occurrence(doc, occurrence: str | int) -> dict:
                     target_pinfo = matches[0]
                     occ = by_name.get(target_pinfo["occurrence"])
                     if occ:
-                        return {
-                            "id": occ["id"],
-                            "name": occ["name"],
-                            "component": occ["component"],
-                            "transform": occ["transform"],
-                            "file": target_pinfo["file"],
-                        }
+                        return _found(occ, target_pinfo["file"])
 
     # Case 2: Direct occurrence name, id or component prefix
     occ = None
-    if isinstance(occurrence, int) or str(occurrence).isdigit():
-        occ = occs.get(int(occurrence))
+    if isinstance(occurrence, int):
+        occ = occs.get(occurrence)
     elif occurrence in by_name:
         occ = by_name[occurrence]
     else:
@@ -133,6 +147,8 @@ def resolve_occurrence(doc, occurrence: str | int) -> dict:
             raise ValueError(f"ambiguous occurrence {occurrence!r}: multiple matches {[m['name'] for m in matches]}")
         if len(matches) == 1:
             occ = matches[0]
+        elif str(occurrence).isdigit():  # only when no part is called that: "2" may be a name (#426)
+            occ = occs.get(int(occurrence))
 
     # Check if occurrence matches a part in subassemblies metadata
     if not occ:
@@ -148,24 +164,12 @@ def resolve_occurrence(doc, occurrence: str | int) -> dict:
             target_pinfo, _ = sub_matches[0]
             if target_pinfo["occurrence"] in by_name:
                 occ = by_name[target_pinfo["occurrence"]]
-                return {
-                    "id": occ["id"],
-                    "name": occ["name"],
-                    "component": occ["component"],
-                    "transform": occ["transform"],
-                    "file": target_pinfo["file"],
-                }
+                return _found(occ, target_pinfo["file"])
 
     if occ:
         f = _file_for(occ)
         if f:
-            return {
-                "id": occ["id"],
-                "name": occ["name"],
-                "component": occ["component"],
-                "transform": occ["transform"],
-                "file": f,
-            }
+            return _found(occ, f)
 
     raise ValueError(f"occurrence {occurrence!r} not found or not backed by a file in assembly {doc.name!r}")
 
@@ -235,6 +239,11 @@ def finish_edit(ws, part: str, update: bool = True) -> dict:
                 break
     if part_doc is None:
         raise KeyError(f"no open document {part!r}")
+
+    back = modeling.rolled_back(part_doc) if part_doc.kind == PART else None
+    if back:  # the assemblies would take the part without the features behind the marker (#426)
+        raise ValueError(f"not finished, nothing was saved or updated: {back['message']} Then call finish_edit again "
+                         "(save_document saves the part as it is).")
 
     part_doc.save()
 

@@ -141,6 +141,12 @@
         },
         {
           "status": "done",
+          "title": "Moves to SolidCraft 0.69",
+          "text": "Mechvane follows SolidCraft to 0.69.1; every check and both plugins run on it unchanged.",
+          "milestone": "v0.2"
+        },
+        {
+          "status": "done",
           "title": "Moves to SolidCraft 0.68",
           "text": "Mechvane follows SolidCraft to 0.68; every check and the checks plugin run on it.",
           "milestone": "v0.2"
@@ -315,9 +321,10 @@
           "text": "A part built to fit another one keeps the link and follows when the other part changes."
         },
         {
-          "status": "planned",
+          "status": "done",
           "title": "Fit check across joints",
-          "text": "Hole and shaft fits checked against each other and against the kind of joint."
+          "text": "Hole and shaft on a joint are compared with each other and against the kind of joint, with an ISO 286 fit if you name one.",
+          "milestone": "v0.2"
         },
         {
           "status": "planned",

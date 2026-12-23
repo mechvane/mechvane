@@ -1,0 +1,123 @@
+{
+  "id": "iso8015_unabhaengigkeitsprinzip_huellbedingung_e",
+  "aussage": "Nach DIN EN ISO 8015 gilt seit 2012 standardmäßig (auch ohne ausdrücklichen Vermerk im Schriftfeld) das Unabhängigkeitsprinzip: Jede GPS-Anforderung – Maß-, Form- und Lagetoleranzen – gilt unabhängig von anderen Anforderungen an demselben Geometrieelement und wird separat geprüft sowie jeweils voll ausgenutzt (Quelle 1, Quelle 2, Quelle 4). Eine reine Größenmaßtoleranz darf nach dem Unabhängigkeitsprinzip über eine Zweipunktmessung ermittelt werden und sagt nichts über Form- oder Parallelitätsabweichungen aus; sollen diese begrenzt werden, müssen sie zusätzlich toleriert werden (Quelle 1, Quelle 4). Im Gegensatz dazu koppelt die Hüllbedingung (Modifikator E nach ISO 8015 bzw. früher Hüllprinzip nach DIN 7167) Maß- und Formtolerierung: Einzelne Geometrieelemente wie Zylinderflächen oder gegenüberliegende parallele ebene Flächen dürfen die geometrisch ideale Hülle des Maximum-Material-Größenmaßes nicht durchbrechen (Quelle 3, Quelle 5). Dadurch dürfen Formabweichungen (wie Geradheit, Rundheit, Zylinderform) sowie Parallelitätsabweichungen gegenüberliegender ebener Flächen den Betrag der Maßtoleranz höchstens erreichen, ihn aber nicht überschreiten (Quelle 3, Quelle 4). Liegen alle Zweipunktmaße am Maximum-Material-Maß, lässt die Hüllbedingung keine Formabweichung mehr zu, das Unabhängigkeitsprinzip dagegen schon (Quelle 7). Unter ISO 8015 muss eine solche Abhängigkeit ausdrücklich als Hüllbedingung (E) am betreffenden Pass- oder Paarungselement gekennzeichnet werden (Quelle 5, Quelle 6).",
+  "werte": [
+    {
+      "name": "Standard-Tolerierungsgrundsatz nach DIN EN ISO 8015 (ohne Schriftfeldvermerk gültig)",
+      "wert": "Unabhängigkeitsprinzip (Maß-, Form- und Lagetoleranzen getrennt)",
+      "einheit": ""
+    },
+    {
+      "name": "Begrenzung von Form- und Parallelitätsabweichungen durch die Maßtoleranz beim Unabhängigkeitsprinzip",
+      "wert": "keine (separate Form-/Lagetolerierung erforderlich)",
+      "einheit": ""
+    },
+    {
+      "name": "Begrenzung von Form- und Parallelitätsabweichungen durch die Hüllbedingung (E)",
+      "wert": "auf Betrag der Maßtoleranz innerhalb der Maximum-Material-Hülle begrenzt",
+      "einheit": ""
+    },
+    {
+      "name": "Zeichnungseintragung der Hüllbedingung unter ISO 8015",
+      "wert": "Modifikator (E) am betreffenden Maß (Zylinder oder parallele ebene Flächen)",
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Formabweichung unter der Hüllbedingung, wenn alle Zweipunktmaße am Maximum-Material-Maß liegen",
+      "wert": "keine",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Technisches Zeichnen",
+      "CNC-Drehen",
+      "CNC-Fräsen",
+      "Schleifen",
+      "Koordinatenmesstechnik"
+    ],
+    "feature": [
+      "Unabhängigkeitsprinzip",
+      "Hüllbedingung",
+      "Maßtoleranz",
+      "Formtoleranz",
+      "Passung",
+      "Zylinder",
+      "Bohrung",
+      "Welle"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/steckbriefe/Fachartikel/2026_06_GPS_03_Grunds%C3%A4tze_H%C3%BCllprinzip_Unabh%C3%A4ngigkeitsprinzip_ISO%208015.pdf&cid=2782",
+      "stelle": "Quality Office – ISO-GPS: Tolerierungsgrundsätze (Hüllprinzip – Unabhängigkeitsprinzip), Kap. 1.2 (Stand 06-2026)",
+      "zitat": "Maß-, Form- und Lagetoleranzen am selben Geometrieelement dürfen unabhängig voneinander auftreten. Jede Toleranz wird für sich separat geprüft und beurteilt. Sie darf jeweils voll ausgenutzt werden. [...] Die Ermittlung der Maßabweichung darf über die Zweipunktmessung erfolgen, die grundsätzlich keine Aussage über Formabweichungen zulässt. Diese ist ggf. zusätzlich zu tolerieren und mit geeigneter Messtechnik separat zu erfassen.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/steckbriefe/Fachartikel/2026_06_GPS_03_Grunds%C3%A4tze_H%C3%BCllprinzip_Unabh%C3%A4ngigkeitsprinzip_ISO%208015.pdf&cid=2782",
+      "stelle": "Quality Office – ISO-GPS: Tolerierungsgrundsätze, Kap. 1 (Standard bis/ab 2012) und Kap. 2.2 (ISO 8015 Kap. 5.1)",
+      "zitat": "Bis Ende 2011 galt für Zeichnungen mit Angaben über DIN-Normen zu Toleranzen und Passungen automatisch die Hüllbedingung für Zylinder und parallele gegenüberliegende Ebenen, wenn keine anderslautenden Festlegungen wie z.B. ISO 8015 enthalten waren. [...] Die Angabe „Tolerierung ISO 8015“ muss somit nicht mehr zwingend im Schriftfeld aufgeführt werden, um das Unabhängigkeitsprinzip (Standard, Kap. 5.5) anzuwenden.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/steckbriefe/Fachartikel/2026_06_GPS_03_Grunds%C3%A4tze_H%C3%BCllprinzip_Unabh%C3%A4ngigkeitsprinzip_ISO%208015.pdf&cid=2782",
+      "stelle": "Quality Office – ISO-GPS: Tolerierungsgrundsätze, Kap. 1.1 Tolerierung nach dem Hüllprinzip",
+      "zitat": "Einzelne Geometrieelemente, wie Zylinderflächen oder gegenüberliegende parallele ebene Flächen dürfen die geometrisch ideale Hülle des „Maximum-Material-Größenmaßes“ nicht durchbrechen. Durch die Hüllbedingung werden Parallelitätsabweichungen gegenüberliegender ebener Flächen und Formabweichungen (Geradheit, Rundheit, Zylinderform …) durch die Maßtoleranz begrenzt.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Kap. 4.1–4.2 (Unabhängigkeitsprinzip ISO 8015 und Hüllprinzip, S. 18–19)",
+      "zitat": "1. Nach dem Unabhängigkeitsprinzip DIN ISO 8015 (siehe Kapitel 11.6) sagt eine Maß- toleranz eines Geometrieelementes nichts über eventuelle Geometrieabweichungen aus. [...] 2. Beim Hüllprinzip nach DIN 7167 (siehe Kapitel 10.2) dürfen Form- und Paralle- litätsabweichungen den Betrag der Maßtoleranz zwar erreichen, aber nicht über- schreiten. Sollte die von der Hülle ∅ 22mm umschlossene Abweichung für eine Gewährleistung der Funktionsfähigkeit zu groß sein, so muss zusätzlich zur Maßtoleranz eine engere Formtole- ranz gewählt werden.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Kap. 4.1 (S. 17)",
+      "zitat": "Alle auftretenden Geometrieabweichungen lassen sich somit nur eingrenzen durch: • die Hüllbedingung (DIN 7167 bzw. E in ISO 8015), • die Symbole nach ISO 1101 und • durch Allgemeintoleranzen (nach ISO 2768, T.2).",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "http://www.dr-hernla.de/Hernla%20QZ%201994%20Form%20und%20Lage.pdf",
+      "stelle": "Dr. M. Hernla (QZ 1994) – Form- und Lagetoleranzen: Unabhängigkeit von Form- und Lageabweichungen",
+      "zitat": "In DIN ISO 8015 wird vorgeschrieben, dass eingetragene Maßtoleranzen unabhängig von den Form- und den Lageabweichungen der Oberfläche gelten. Eine eventuell geforderte Abhängigkeit ist als Hüllbedingung durch eine entsprechende Zeichnungseintragung zu kennzeichnen. Nur in diesem Fall ist das Maß des angrenzenden Hüllelementes unter Einschluß der Formabweichungen zu ermitteln. Von der Funktion her ist das Fall z.B. bei allen Durchmessern von Bohrungen und Wellen erforderlich, die mit einem entsprechenden Gegenstück gepaart werden.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.casim.de/lexikon/tolerierungsgrundsatz/",
+      "stelle": "casim – Lexikon: Tolerierungsgrundsatz, Abschnitte „Bedeutung der Hüllbedingung“ und „Unabhängigkeitsprinzip“",
+      "zitat": "Mit dem Hüllprinzip als Tolerierungsgrundsatz gibt es zwei Bedingungen, die von den tolerierten Geometrien erfüllt sein müssen. Dies ist zum einen die „Hüllbedingung“ und zum anderen das/die „Zweipunktmaß(e)“. [...] Die Mindestanforderung an die Hülle ergibt sich aus dem Maximum Material Maß (MMS). Also dem Maß, bei dem am Werkstück das meiste Material verbleibt. [...] Wichtig ist die Erkenntnis, dass keine Formabweichung mehr zulässig ist, wenn alle Zweipunktmaße sich am MMS (in diesem Beispiel bei 9,9 mm) befinden. [...] Ein wesentlicher Vorteil des Unabhängigkeitsprinzips gegenüber dem Hüllprinzip ist, dass selbst beim Maximum Material Maß (MMS) Formabweichungen zulässig sind, ohne dass die nutzbare Maßtoleranz eingeschränkt würde.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.casim.de/lexikon/tolerierungsgrundsatz/",
+      "stelle": "casim – Lexikon: Tolerierungsgrundsatz, Abschnitt „Ist das Hüllprinzip noch notwendig?“",
+      "zitat": "Es gibt sehr wohl Funktionselemente in einer Konstruktion, wo insbesondere die Einhaltung der Hüllbedingung von größter Wichtigkeit ist. Zu nennen sind hier Passungen, Gleitlagerungen, (Wellen-) Abdichtungen. In vielen Fällen aber ist die Verwendung der Hüllbedingung eher kontraproduktiv. So zum Beispiel bei Stanz-, Stanz-Biege-, Schmiede-, Metallguss-, Kunststoff-Spritzguss- und Elastomerteilen. Hier kann die Hüllbedingung bedingt durch das Fertigungsverfahren oft nicht eingehalten werden, weil die Formabweichungen meistens größer sind als die vorgesehenen Maßtoleranz.",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Beim Unabhängigkeitsprinzip wird das Größenmaß als Zweipunktmaß geprüft, das keine Aussage über Formabweichungen zulässt, sodass Maß- und Geometrieabweichungen jeweils für sich voll ausgenutzt werden dürfen (Quelle 1). Soll dagegen die Paarungsfähigkeit von Bohrungen und Wellen mit einem Gegenstück gesichert werden, koppelt die Hüllbedingung (E) Maß- und Formprüfung über die ideale Maximum-Material-Hülle (Quelle 3, Quelle 6).",
+  "ausnahmen": "(1) Altzeichnungen vor 2012: Bis Ende 2011 galt bei Zeichnungen mit DIN-Normangaben ohne abweichende Festlegung (wie ISO 8015) automatisch die Hüllbedingung nach DIN 7167, während seit 2012 ohne Vermerk das Unabhängigkeitsprinzip nach DIN EN ISO 8015 gilt (Quelle 2, Quelle 4). (2) Engere Formanforderungen unter Hüllbedingung: Reicht die durch die Hülle begrenzte Formabweichung für die Funktion nicht aus, muss auch bei vereinbarter Hüllbedingung zusätzlich eine engere Formtoleranz nach ISO 1101 gewählt werden (Quelle 4, Quelle 5). (3) Geltungsumfang der Hüllbedingung (E): Eine im Rahmen von ISO 8015 geforderte Hüllbedingung muss durch Zeichnungseintragung gekennzeichnet werden und greift bei einzelnen Geometrieelementen wie Zylinderflächen oder gegenüberliegenden parallelen ebenen Flächen (Quelle 3, Quelle 6). (4) Fertigungsverfahren: Bei Stanz-, Schmiede-, Metallguss-, Spritzguss- und Elastomerteilen kann die Hüllbedingung oft nicht eingehalten werden, weil die Formabweichungen meistens größer sind als die Maßtoleranz (Quelle 8).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "geradheit_toleranzzone_zeichnung_iso1101"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "parallelitaet_flaeche_bezugsebene_iso1101"
+    }
+  ]
+}

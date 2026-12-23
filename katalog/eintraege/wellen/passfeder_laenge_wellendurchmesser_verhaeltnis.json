@@ -1,0 +1,91 @@
+{
+  "id": "passfeder_laenge_wellendurchmesser_verhaeltnis",
+  "aussage": "Bei Passfederverbindungen sollte die tragende Passfederlänge l_tr das Verhältnis l_tr / d <= 1,3 nach DIN 6892 Methode C (Quelle 1, Quelle 2) bzw. die Passfederlänge das 1,5-fache des Wellendurchmessers d (Faustregel 1,2 bis 1,5 · d; Quelle 3, Quelle 5) nicht erheblich überschreiten. Ursache ist die Verdrehung der Welle bzw. Passfeder unter Torsion: Dadurch verteilt sich die Last ungleichmäßig über die Passfederlänge, das hintere Ende trägt kaum noch mit, maximale Flächenpressung und Kerbwirkung konzentrieren sich am Ort der Momenteneinleitung, und eine darüber hinausgehende Länge leistet keinen nennenswerten Beitrag zur Torsionsmomentübertragung (Quelle 1, Quelle 2, Quelle 3, Quelle 5).",
+  "werte": [
+    {
+      "name": "Maximales Verhältnis tragende Passfederlänge zu Wellendurchmesser l_tr / d (DIN 6892 Methode C)",
+      "wert": 1.3,
+      "einheit": ""
+    },
+    {
+      "name": "Maximales Verhältnis Passfederlänge zu Wellendurchmesser l_W / d (Hochschule Anhalt)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Faustregel-Bereich Passfederlänge zu Wellendurchmesser l / d (VERICON)",
+      "bereich": [
+        1.2,
+        1.5
+      ],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Grauguss"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Gestaltung"
+    ],
+    "feature": [
+      "Passfeder",
+      "Passfedernut",
+      "Welle",
+      "Nabe",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 16.15.2 Passfederlänge (DIN 6892)",
+      "zitat": "Die Passfederlänge \\(l_{tr}\\) sollte so gewählt werden, dass für das Verhältnis \\(l_{tr}/d\\) ein Wert von 1,3 nicht erheblich überschritten wird. Grund dafür ist das ungleichmäßige Tragen der Passfeder über der Länge.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 16.14 Hinweise zur Methode C (DIN 6892)",
+      "zitat": "\\(l_{tr} \\leq 1,3 \\cdot d\\); eine darüber hinausgehende Länge leistet keinen nennenswerten Beitrag zur Torsionsmomentübertragung",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (Prof. Dr.-Ing. H. Gruss) – Maschinenelemente: Formschlüssige Verbindungen, Folie 101",
+      "zitat": "Ist lw zu groß, dann verdreht die Passfeder. Die max. Flächenpressung und Kerbwirkung nehmen an Ort der Momenteneinleitung zu. Daher sollte lW nicht länger als das 1,5-fache des Wellendurchmessers (d) sein  verformungsgerecht gestalten.",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (Prof. Dr.-Ing. H. Gruss) – Maschinenelemente: Formschlüssige Verbindungen, Folie 102",
+      "zitat": "Um Mehrfachkerbwirkung bei dynamischer Belastung zu vermeiden, sollte die Passfeder kürzer als Nabenlänge sein (Abbildung b).",
+      "abgerufen": "2026-12-22"
+    },
+    {
+      "url": "https://vericon.online/passfeder-rechner",
+      "stelle": "VERICON Passfeder-Rechner – Häufige Fragen: Sinnvolle Passfederlänge",
+      "zitat": "Als Faustregel etwa 1,2 bis 1,5 × Wellendurchmesser. Über etwa 1,5 × d bringt zusätzliche Länge kaum noch etwas, weil sich die Welle unter Torsion verdreht und die Last dadurch ungleichmäßig über die Länge verteilt — das hintere Ende der Feder trägt dann kaum noch mit.",
+      "abgerufen": "2026-12-22"
+    }
+  ],
+  "begruendung": "Bei zu großer Passfederlänge verdreht sich die Welle bzw. die Passfeder unter Torsion, sodass sich die Last ungleichmäßig über die Länge verteilt und das hintere Ende der Feder kaum noch mitträgt (Quelle 1, Quelle 3, Quelle 5). Dadurch steigen maximale Flächenpressung und Kerbwirkung am Ort der Momenteneinleitung an, sodass zusätzliche Länge keinen nennenswerten Beitrag zur Torsionsmomentübertragung leistet (Quelle 2, Quelle 3).",
+  "ausnahmen": "(1) Bezugsgröße des Verhältnisses: DIN 6892 Methode C (eAssistant) begrenzt die tragende Länge mit l_tr / d <= 1,3, während Hochschule Anhalt (l_W <= 1,5 · d) und VERICON (Faustregel 1,2 bis 1,5 · d) einen Grenzwert von 1,5 nennen (Quelle 1, Quelle 2, Quelle 3, Quelle 5). (2) Verhältnis zur Nabenlänge: Um Mehrfachkerbwirkung bei dynamischer Belastung zu vermeiden, sollte die Passfeder zudem kürzer als die Nabenlänge sein (Quelle 4).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfeder_tragende_laenge_flaechenpressung_nachweis"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfeder_nutbreite_nuttiefe_din6885"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+ "comment": "An edge beside a hole that has its own round (#407). Corner: the hole sits in the centre of a plate's corner R6, the inner corner of a cut-out is sqrt(3^2 + 3^2) = 4.243 mm away. Eye: the boss R3 stands above the plate, the corner of the notch is in the plate, 4.243 mm away",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 6,
+    "name": "Plate",
+    "body_name": "Corner"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      0,
+      0,
+      3
+     ]
+    ],
+    "radius": 6,
+    "name": "Round"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 6,
+    "corner": [
+     9,
+     9,
+     0
+    ],
+    "operation": "cut",
+    "name": "CutOut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     6,
+     6,
+     6
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4,
+    "name": "InCorner"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 6,
+    "corner": [
+     100,
+     0,
+     0
+    ],
+    "operation": "new",
+    "name": "Base",
+    "body_name": "Eye"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     120,
+     20,
+     6
+    ],
+    "diameter": 6,
+    "height": 6,
+    "operation": "join",
+    "name": "Boss"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 6,
+    "corner": [
+     123,
+     23,
+     0
+    ],
+    "operation": "cut",
+    "name": "Notch"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     120,
+     20,
+     12
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4,
+    "name": "InEye"
+   }
+  }
+ ]
+}

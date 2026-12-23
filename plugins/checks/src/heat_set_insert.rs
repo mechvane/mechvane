@@ -15,7 +15,7 @@ struct Spec { size: String, d_hole: f64, min_depth: f64, len: f64, code: String 
 fn fallback() -> Vec<Spec> {
     [("M2", 3.2, 5.0, 4.0, "RX-M2x4"), ("M2.5", 4.0, 6.7, 5.7, "RX-M2.5x5.7"), ("M3", 4.0, 6.7, 5.7, "RX-M3x5.7"),
      ("M4", 5.6, 9.1, 8.1, "RX-M4x8.1"), ("M5", 6.4, 10.5, 9.5, "RX-M5x9.5"), ("M6", 8.0, 13.7, 12.7, "RX-M6x12.7"),
-     ("M8", 10.0, 13.7, 12.7, "RX-M8x12.7")]
+     ("M8", 9.6, 13.7, 12.7, "RX-M8x12.7")]
         .into_iter().map(|(s, d, m, l, c)| Spec { size: s.into(), d_hole: d, min_depth: m, len: l, code: c.into() }).collect()
 }
 
@@ -101,7 +101,8 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
         let specs = specs();
         let find = |size: &str| specs.iter().find(|s| s.size == size);
         let src = profile_source(CATALOG_ENTRY, RULE, profile);
-        for (_, ex) in &design.bodies {
+        for (body, ex) in &design.bodies {
+            findings.extend(ex.guess_finding(RULE, body).map(|f| finding(f, &src)));
             for h in &ex.holes {
                 if h.has_cbore() { continue }
                 let defn = &h.feature["definition"];

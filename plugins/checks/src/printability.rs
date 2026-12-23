@@ -68,6 +68,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
     let d = unit(profile.build_direction);
     let mut findings = Vec::new();
     for (body, ex) in &design.bodies {
+        if min_hole_d > 0.0 { findings.extend(ex.guess_finding(RULE, body).map(|f| finding(f, &src))) }
         if let Some(max_oh) = max_oh {
             let label = direction_label(d);
             let h_min = bbox_corners(body).iter().map(|c| dot(*c, d)).fold(f64::INFINITY, f64::min);

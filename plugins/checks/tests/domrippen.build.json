@@ -1,0 +1,320 @@
+{
+ "comment": "Bosses and a lug with ribs and walls: where the round meets them is no edge the hole could break out to (#407). A stepped boss, a foot rounding, a chamfer, a boss in a housing corner, a lug thicker than its arm: nothing may fail",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 60,
+    "height": 3,
+    "corner": [
+     -30,
+     -30,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Stepped"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     0,
+     3
+    ],
+    "diameter": 10,
+    "height": 5,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     0,
+     8
+    ],
+    "diameter": 8,
+    "height": 4,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 3.0,
+    "height": 9,
+    "corner": [
+     0,
+     -1.5,
+     3
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     12
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 2.5
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 60,
+    "height": 3,
+    "corner": [
+     70,
+     -30,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Foot"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     100,
+     0,
+     3
+    ],
+    "diameter": 8,
+    "height": 9,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      104,
+      0,
+      3
+     ]
+    ],
+    "radius": 1
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 3.0,
+    "height": 7,
+    "corner": [
+     100,
+     -1.5,
+     3
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     100,
+     0,
+     12
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 2.5
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 60,
+    "height": 3,
+    "corner": [
+     170,
+     -30,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Chamfer"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     200,
+     0,
+     3
+    ],
+    "diameter": 8,
+    "height": 9,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      204,
+      0,
+      12
+     ]
+    ],
+    "distance": 0.5
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 26.8,
+    "width": 3.0,
+    "height": 9,
+    "corner": [
+     203.2,
+     -1.5,
+     3
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     200,
+     0,
+     12
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 50,
+    "width": 40,
+    "height": 20,
+    "corner": [
+     295,
+     -5,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Housing"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 46,
+    "width": 36,
+    "height": 18,
+    "corner": [
+     297,
+     -3,
+     2
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     300,
+     0,
+     2
+    ],
+    "diameter": 8,
+    "height": 8,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     300,
+     0,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     400,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 10,
+    "operation": "new",
+    "body_name": "Lug"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 50,
+    "width": 13.0,
+    "height": 6,
+    "corner": [
+     400,
+     -6.5,
+     2
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     400,
+     0,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  }
+ ]
+}

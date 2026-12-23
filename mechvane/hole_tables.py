@@ -7,7 +7,7 @@ Contains standardized engineering tables and selection logic for:
   and adapted with ISO 7089 washer)
 - Preferred screw length selection logic based on ISO 4762 preferred series
 - Minimum thread engagement depths by material (Bossard table for 8.8, see below)
-- Thread runout according to DIN 76-1 and 118 deg drill point depths
+- Blind hole overhang e1 (thread runout) according to DIN 76-1 and 118 deg drill point depths
 """
 
 import json
@@ -198,6 +198,12 @@ with open(Path(__file__).with_name("data") / "thread_engagement.json", encoding=
     _THREAD_DATA = json.load(_f)
 MATERIAL_ENGAGEMENT_DEPTHS = _THREAD_DATA["engagement_depths"]
 _MATERIAL_ALIASES = _THREAD_DATA["aliases"]
+# How much deeper than the thread a tapped blind hole is drilled: DIN 76-1 table 2, e1, the rule unless a drawing says otherwise (e2 short,
+# e3 long need a technical reason). About 6.3 P for small down to 4 P for large pitches, so 4 P was too little up to M12. Two sources
+# (checked 2026-12-22): the table of DIN 76-1:2016-08 in the publisher's preview of DIN-Taschenbuch 193
+# (https://api.pageplace.de/preview/DT0400.9783410281030_A35867986/preview-9783410281030_A35867986.pdf) and the values of the 2025-10
+# edition at https://zencnc.com/fachwissen/gewindefreistich/. Shared with the plugin plugins/bolted (#424).
+BLIND_HOLE_OVERHANG = _THREAD_DATA["blind_hole_overhang"]["e1"]
 ISO_METRIC_THREADS = [tuple(t) for t in _THREAD_DATA["iso_metric_threads"]]
 
 
@@ -233,10 +239,8 @@ def thread_engagement_depth(size: str, material: str = "steel") -> float:
 
 
 def thread_runout(size: str) -> float:
-    """Return standard thread runout length (Gewindeauslauf a nach DIN 76-1 Form A, approx 4 * P)."""
-    canon_size = normalize_size(size)
-    pitch = DIN_336[canon_size]["pitch"]
-    return round(4.0 * pitch, 2)
+    """Return the overhang e1 of a tapped blind hole beyond its thread (Grundlochüberhang, DIN 76-1 table 2) in mm."""
+    return BLIND_HOLE_OVERHANG[normalize_size(size)]
 
 
 def drill_point_depth(size: str, tip_angle_deg: float = 118.0) -> float:
@@ -281,6 +285,7 @@ __all__ = [
     "DIN_974_1",
     "ISO_METRIC_THREADS",
     "MATERIAL_ENGAGEMENT_DEPTHS",
+    "BLIND_HOLE_OVERHANG",
     "normalize_size",
     "normalize_fit",
     "normalize_material",

@@ -55,7 +55,6 @@ fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile)
     out.insert(edge_distance::RULE.into(), ed[edge_distance::RULE].clone());
     // `debug` (the hole groups of edge_distance) stays beside the rules when asked for
     if let Some(d) = ed.get("debug") { out.insert("debug".into(), d.clone()); }
-    out.insert(min_wall_thickness::RULE.into(), min_wall_thickness::check(&design, &profile));
     out.insert(horizontal_hole::RULE.into(), horizontal_hole::check(&design, &profile));
     out.insert(hole_depth_ratio::RULE.into(), hole_depth_ratio::check(&design, &profile));
     out.insert(thread_depth::RULE.into(), thread_depth::check(&design, &profile, thread_depth::resolve_material(params)?.as_ref()));
@@ -64,6 +63,8 @@ fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile)
     out.insert(printability::RULE.into(), printability::check(&design, &profile));
     out.insert(pocket_corner_radius::RULE.into(), pocket_corner_radius::check(&design, &profile));
     out.insert(undercut::RULE.into(), undercut::check(&design, &profile));
+    // last: it measures as much as the commands left over allow (a run has 256)
+    out.insert(min_wall_thickness::RULE.into(), min_wall_thickness::check(&design, &profile));
     // each rule says how many of its findings passed, as `ok_count` of `design_rules.check` (the findings themselves stay in the list)
     for (_, r) in out.iter_mut().filter(|(k, _)| k.as_str() != "debug") {
         let ok = r["findings"].as_array().map_or(0, |f| f.iter().filter(|f| f["status"] == "ok").count());
@@ -98,6 +99,7 @@ fn add_verdict(out: &mut Value, design: &common::Design, profile: &str) {
 
 impl Guest for Plugin {
     fn execute(entry: String, params: String) -> Result<String, PluginError> {
+        common::reset_calls();
         let params: Value = serde_json::from_str(&params).map_err(|e| invalid("params", e))?;
         let out = match entry.as_str() {
             "hole-edge-distance" => {

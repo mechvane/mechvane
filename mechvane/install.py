@@ -16,7 +16,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = "0.68.0"
+VERSION = "0.69.1"
 BASE_URL = f"https://github.com/tangency-labs/solidcraft/releases/download/v{VERSION}/"
 
 if sys.platform == "win32" and os.environ.get("LOCALAPPDATA"):
@@ -27,21 +27,25 @@ else:
 # Release assets per (system, machine), SHA256 from the GitHub release.
 ASSETS = {
     ("linux", "x86_64"): (f"solidcraft-cli-{VERSION}-linux-x86_64.tar.gz",
-                            "84ed8fd2a6be37b5229dd54c8ce30a36759a6752ed6f496594a99c52fe27056c"),
+                            "7a074ace7f8bfff90c2e603c7e943d2888ae869f528a641fb73c448349562912"),
     ("linux", "aarch64"): (f"solidcraft-cli-{VERSION}-linux-aarch64.tar.gz",
-                            "7c631c4fa72c50b7dddd14617aae9885c68c980a8091b1a59ef1ca938096466a"),
+                            "216fc27e2c38f0ecdbc901efe44edc4cdf611f541741aeb1a5cba650fa04744b"),
     ("windows", "x86_64"): (f"solidcraft-cli-{VERSION}-windows-x64.zip",
-                            "d10d944ec08a6bae6d1cb1483c73846a2b4b10a828781780f19e7843dee9494f"),
+                            "7530e0466fecb546811da2851114ed7785569a695eefa5f3f3f18a969731658f"),
     ("windows", "aarch64"): (f"solidcraft-cli-{VERSION}-windows-arm64.zip",
-                            "a575f1519da98f86e1586b4d070b2d5d0e1972b3f0630d70dc1e65758a5b5aa6"),
+                            "b78dac2e109c1d900038900686f27645d86d4a4d49552c6d1689844022368d03"),
     # No universal CLI zip since SolidCraft 0.60: one archive per architecture.
     ("darwin", "aarch64"): (f"solidcraft-cli-{VERSION}-macos-aarch64.zip",
-                            "602c8619918b3b72e3aa7ec4f954a66225a05166e083313bd70944c2b0e92a3c"),
+                            "d8099c35c04b3cda54fbf19ed8fa657dcb35047cb3b577bb9913bd784f905849"),
     ("darwin", "x86_64"): (f"solidcraft-cli-{VERSION}-macos-x86_64.zip",
-                            "bab4cb4ed1585d38a64dbdd52b3294929572fb4d9a66ffdeb61c599ea2fa54c5"),
+                            "cd6d3acfc304f30d638874aeaa714f80297da2b1d5d557e533a9242110fd6a4d"),
 }
 
 MACHINES = {"amd64": "x86_64", "x64": "x86_64", "x86_64": "x86_64", "arm64": "aarch64", "aarch64": "aarch64"}
+
+
+class NoRelease(RuntimeError):
+    """SolidCraft has no CLI release for this platform: trying again does not help."""
 
 
 def platform_key() -> tuple[str, str]:
@@ -77,19 +81,30 @@ def find_cli() -> str:
     return shutil.which("solidcraft-cli") or "solidcraft-cli"
 
 
+def _sha256(path: Path) -> str:
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
 def _download(url: str, target: Path, sha256: str, log=print) -> None:
     """Stream url into target, checking the SHA256 before the file is kept."""
     tmp = target.with_name(target.name + ".part")
     digest = hashlib.sha256()
-    with urllib.request.urlopen(url, timeout=120) as r, open(tmp, "wb") as f:
-        total = int(r.headers.get("Content-Length") or 0)
-        done = 0
-        while chunk := r.read(1 << 20):
-            f.write(chunk)
-            digest.update(chunk)
-            done += len(chunk)
-            if total and done % (16 << 20) < (1 << 20):
-                log(f"  {done >> 20} / {total >> 20} MB")
+    try:
+        with urllib.request.urlopen(url, timeout=120) as r, open(tmp, "wb") as f:
+            total = int(r.headers.get("Content-Length") or 0)
+            done = 0
+            while chunk := r.read(1 << 20):
+                f.write(chunk)
+                digest.update(chunk)
+                done += len(chunk)
+                if total and done % (16 << 20) < (1 << 20):
+                    log(f"  {done >> 20} / {total >> 20} MB")
+        if done < total:
+            raise RuntimeError(f"{target.name}: the download broke off after {done} of {total} bytes")
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
     if digest.hexdigest() != sha256:
         tmp.unlink()
         raise RuntimeError(f"{target.name}: SHA256 {digest.hexdigest()} does not match the pinned {sha256}")
@@ -125,11 +140,14 @@ def install_cli(log=print) -> Path:
         return cached
     key = platform_key()
     if key not in ASSETS:
-        raise RuntimeError(f"no SolidCraft {VERSION} CLI release for {key[0]} {key[1]}; "
-                           "install solidcraft-cli yourself and put it on PATH or set SOLIDCRAFT_CLI")
+        raise NoRelease(f"no SolidCraft {VERSION} CLI release for {key[0]} {key[1]}; "
+                        "install solidcraft-cli yourself and put it on PATH or set SOLIDCRAFT_CLI")
     asset, sha256 = ASSETS[key]
     CACHE.mkdir(parents=True, exist_ok=True)
     archive = CACHE / asset
+    if archive.is_file() and _sha256(archive) != sha256:  # cut off or changed since it was put there
+        log(f"{asset} in the cache is damaged, downloading it again")
+        archive.unlink()
     if not archive.is_file():
         log(f"Downloading {asset} ...")
         _download(BASE_URL + asset, archive, sha256, log=log)

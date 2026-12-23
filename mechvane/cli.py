@@ -10,17 +10,36 @@ import json
 import os
 import subprocess
 import sys
+import tarfile
 import tempfile
+import zipfile
+import zlib
+from http.client import HTTPException
 from pathlib import Path
 
 from . import install
 
+_SETUP_ERRORS = (OSError, HTTPException, RuntimeError, EOFError, tarfile.TarError, zipfile.BadZipFile, zlib.error)
+
 
 def cmd_setup(args) -> int:
-    cli = install.install_cli()
+    try:
+        cli = install.install_cli()
+    except install.NoRelease as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    except _SETUP_ERRORS as e:  # no network, no space, no permission, a broken archive
+        print(f"error: SolidCraft CLI {install.VERSION} not installed: {e}\n"
+              f"  from {install.BASE_URL}\n  into {install.CACHE}\n"
+              "  Run `mechvane setup` again, or install solidcraft-cli yourself and set SOLIDCRAFT_CLI.", file=sys.stderr)
+        return 1
     print(f"SolidCraft CLI {install.VERSION}: {cli}")
-    out = subprocess.run([str(cli), "--version"], capture_output=True, text=True,
-                         encoding="utf-8", errors="replace", timeout=60)
+    try:
+        out = subprocess.run([str(cli), "--version"], capture_output=True, text=True,
+                             encoding="utf-8", errors="replace", timeout=60)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"  but it does not start: {e}", file=sys.stderr)
+        return 1
     if out.returncode != 0:
         print(f"  but it does not start: {(out.stderr or out.stdout).strip()}", file=sys.stderr)
         return 1
@@ -103,23 +122,40 @@ def _format_check_short(result: dict) -> str:
         if face:
             line += f" at {face}"
         lines.append(line)
+    lines.extend(_format_private_lines(result))
+    lines.extend(f"[WARN] {w}" for w in result.get("warnings") or [])
     if result.get("material"):
         lines.append(f"material: {result['material']}")
     lines.append(result["summary"])
     return "\n".join(lines)
 
 
+def _format_private_lines(result: dict) -> list[str]:
+    """Which values of private catalog entries count (#236), and which do not, with the reason."""
+    lines = []
+    for p in result.get("private_rules") or []:
+        public = "none" if p["public_value"] is None else f"{p['public_value']:g}"
+        if p["entry"]:
+            lines.append(f"Private value: {p['rule']} {p['value']:g} from {p['entry']} ({p['reason']}, public value {public})")
+        for n in p["not_used"]:
+            why = n.get("warum") or (f"{p['entry']} counts" if p["entry"] else p["reason"])
+            lines.append(f"Private value not used: {p['rule']} {n['wert']:g} from {n['entry']} ({why}, public value {public})")
+    lines.extend(f"Private catalog problem: {x}" for x in result.get("private_problems") or [])
+    return lines
+
+
 def _format_source_lines(src: dict) -> list[str]:
     """Format a rule or finding source dictionary into indented text lines."""
     lines = []
     title = src.get("titel") or src.get("entry") or ""
-    ref_parts = [p for p in (src.get("entry"), src.get("stelle"), src.get("url")) if p]
+    ref_parts = [p for p in (src.get("entry"), src.get("werk"), src.get("auflage"), src.get("stelle"), src.get("url")) if p]
+    label = "source (privat)" if src.get("privat") else "source"
     if title and ref_parts:
-        lines.append(f"  source: {title} ({', '.join(ref_parts)})")
+        lines.append(f"  {label}: {title} ({', '.join(ref_parts)})")
     elif ref_parts:
-        lines.append(f"  source: {', '.join(ref_parts)}")
+        lines.append(f"  {label}: {', '.join(ref_parts)}")
     elif title:
-        lines.append(f"  source: {title}")
+        lines.append(f"  {label}: {title}")
     zitat = src.get("zitat")
     if zitat:
         lines.append(f'  quote: "{zitat}"')
@@ -153,6 +189,8 @@ def _format_check_text(result: dict, short: bool = False) -> str:
     if short:
         return _format_check_short(result)
     lines = [result["summary"]]
+    lines.extend(f"[WARN] {w}" for w in result.get("warnings") or [])
+    lines.extend(_format_private_lines(result))
     if result.get("material"):
         mat_src = result.get("material_source")
         mat_line = f"Material: {result['material']}" + (f" ({mat_src})" if mat_src else "")
@@ -176,7 +214,7 @@ def _format_check_text(result: dict, short: bool = False) -> str:
 
 
 def cmd_check(args) -> int:
-    from . import design_rules, hole_tables
+    from . import design_rules, hole_tables, modeling
     from .documents import PART, Workspace
     from .solidcraft import SolidCraftError
 
@@ -187,11 +225,15 @@ def cmd_check(args) -> int:
             print(f"error: {e}", file=sys.stderr)
             return 2
 
+    if args.file is not None and not args.file.strip():  # an unset shell variable, not the wish to check the open window
+        print("error: empty file name (leave it out to check the design in the open SolidCraft window)", file=sys.stderr)
+        return 2
+
     vec = design_rules.parse_build_direction("+Z", allow_vector=False)
     ws = None
     tmp_dir = None
     try:
-        if args.file:
+        if args.file is not None:
             path = Path(args.file)
             if not path.is_file():
                 print(f"not found: {path}", file=sys.stderr)
@@ -206,6 +248,9 @@ def cmd_check(args) -> int:
         doc = ws.get(doc.name, PART)
         verbose = bool(args.verbose or (args.short and not args.json))
         result = design_rules.check(doc, profile=args.profile, build_direction=vec, material=args.material, verbose=verbose)
+        back = modeling.rolled_back(doc)
+        if back:  # as check_design: the verdict holds for the unfinished part only
+            result["warnings"] = [*result.get("warnings", []), back["message"]]
     except (SolidCraftError, ValueError, OSError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
@@ -219,7 +264,12 @@ def cmd_check(args) -> int:
             tmp_dir.cleanup()
 
     if args.json:
-        print(json.dumps(result, indent=2, ensure_ascii=False))
+        text = json.dumps(result, indent=2, ensure_ascii=False)
+        try:
+            text.encode(getattr(sys.stdout, "encoding", None) or "utf-8")
+        except UnicodeEncodeError:  # e.g. cp1252 when Windows redirects the output
+            text = json.dumps(result, indent=2)
+        print(text)
     else:
         print(_format_check_text(result, short=args.short))
 
@@ -248,6 +298,9 @@ def main(argv=None) -> int:
     p.add_argument("--verbose", action="store_true", help="include detailed 'ok' findings")
     p.set_defaults(func=cmd_check)
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        # a sign the console or a redirected file cannot hold (≥, →) is escaped; an exception would exit with 1, which means FAIL
+        sys.stdout.reconfigure(errors="backslashreplace")
     return args.func(args)
 
 

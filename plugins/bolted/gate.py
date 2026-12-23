@@ -176,7 +176,7 @@ def blind(s):
             ref = hole_tables.MATERIAL_ENGAGEMENT_DEPTHS[mat]
             ok(f"blind M6 in {mat}: engagement {e['mm']} of {e['required_mm']} mm, source as mechvane check",
                abs(e["mm"] - (want - 3.5)) < 0.01 and abs(e["required_mm"] - factor * 6) < 0.01 and e["source"] == ref["source"], e)
-            # thread two pitches below the tip, drill four more (as hole_tables.blind_hole_depths for this engagement)
+            # thread two pitches below the tip, drill the overhang e1 more (as hole_tables.blind_hole_depths for this engagement)
             depths = hole_tables.blind_hole_depths("M6", mat, want - 3.5 + 2.0)
             h = r["blind_hole"]
             drilled = holes_of(s, b)
@@ -313,9 +313,9 @@ def units(s):
         z = 100 if unit == "cm" else 0
         a = s.cmd("solid.box", {"length": "60 mm", "width": "40 mm", "height": "10 mm", "corner": [0, z, 20], "operation": "new_component", "name": f"D{unit}"})["created_bodies"][0]
         b = s.cmd("solid.box", {"length": "60 mm", "width": "40 mm", "height": "20 mm", "corner": [0, z, 0], "operation": "new_component", "name": f"P{unit}"})["created_bodies"][0]
-        # grip 3.5 + engagement 6 -> 10, thread 6.5 + 2, drill + 4
+        # grip 3.5 + engagement 6 -> 10, thread 6.5 + 2, drill + 5.1 (DIN 76-1 e1)
         r = succeeds(s, f"blind M6 in a design in {unit}", {"screw_length_mm": 10.0, "new_bodies": 1}, at=[face(a, 20, z + 20, 30)], size="M6", connection="blind", material="steel")
-        ok(f"design in {unit}: 12.5 mm deep, recess 11 mm", [h[3:5] for h in holes_of(s, b)] == [(12.5, False)] and holes_of(s, a)[0][5] == 11.0, (holes_of(s, a), holes_of(s, b)))
+        ok(f"design in {unit}: 13.6 mm deep, recess 11 mm", [h[3:5] for h in holes_of(s, b)] == [(13.6, False)] and holes_of(s, a)[0][5] == 11.0, (holes_of(s, a), holes_of(s, b)))
         undone(s, f"design in {unit}", r)
 
 
@@ -416,12 +416,13 @@ def beside_a_wall(s):
 
 
 def crossing(s):
-    block = box(s, "Block", 0, 24, size=(24, 40))
-    angle_ = box(s, "Winkel", 0, 34, size=(34, 40))
-    s.cmd("solid.box", {"length": 24, "width": 40, "height": 24, "corner": [0, 0, 0], "operation": "cut", "targets": [angle_], "name": "Innenraum"})
-    refused(s, "two bolts that cross in the block", "cross inside", at=[face(angle_, 12, 20, 34), face(angle_, 34, 20, 12)], size="M6",
+    # 24.6 mm for the blind hole in aluminium: the block is 26
+    block = box(s, "Block", 0, 26, size=(26, 40))
+    angle_ = box(s, "Winkel", 0, 36, size=(36, 40))
+    s.cmd("solid.box", {"length": 26, "width": 40, "height": 26, "corner": [0, 0, 0], "operation": "cut", "targets": [angle_], "name": "Innenraum"})
+    refused(s, "two bolts that cross in the block", "cross inside", at=[face(angle_, 13, 20, 36), face(angle_, 36, 20, 13)], size="M6",
             recess=False, connection="blind", material="alu")
-    r = succeeds(s, "the same bolts 14 mm apart", {"bolts": 2}, at=[face(angle_, 12, 13, 34), face(angle_, 34, 27, 12)], size="M6",
+    r = succeeds(s, "the same bolts 14 mm apart", {"bolts": 2}, at=[face(angle_, 13, 13, 36), face(angle_, 36, 27, 13)], size="M6",
                  recess=False, connection="blind", material="steel")
     undone(s, "the same bolts 14 mm apart", r)
 

@@ -205,7 +205,7 @@ ERROR_TABLE: list[dict[str, str]] = [
         "hint": "Provide `thickness2` for the outer wall thickness or change `side` to inside, outside or center.",
     },
     {
-        "pattern": r"(?P<sketch>[^` ]+) has no closed profiles",
+        "pattern": r"(?:^|[\n\"]|: )(?P<sketch>[^`:\"\n]+?) has no closed profiles",
         "code": "sketch_no_closed_profiles",
         "message": "The sketch `{sketch}` has no closed profiles to extrude or revolve.",
         "hint": "Close the sketch contour by connecting endpoints, or use thin extrude (thin=True) with a thickness.",
@@ -303,7 +303,7 @@ ERROR_TABLE: list[dict[str, str]] = [
     {
         "pattern": r"no feature `(?P<feature>[^`]+)`",
         "code": "pattern_feature_not_found",
-        "message": "The feature `{feature}` referenced as a pattern seed does not exist in the timeline.",
+        "message": "There is no feature `{feature}` in the timeline.",
         "hint": "Check the feature name or verify that it occurs earlier in the design history.",
     },
     {

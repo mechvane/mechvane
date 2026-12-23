@@ -63,10 +63,8 @@
       "id": "f7",
       "frage": "Welche Durchgangsbohrungsdurchmesser gelten für Schrauben nach ISO 273 in den Reihen fein, mittel und grob?",
       "art": "wert",
-      "status": "beantwortet",
-      "eintraege": [
-        "iso273_durchgangsbohrungen"
-      ]
+      "status": "offen",
+      "eintraege": []
     },
     {
       "id": "f8",

@@ -1,5 +1,5 @@
 {
- "_comment": "Shared by mechvane/hole_tables.py, mechvane/design_rules.py and the checks plugin (plugins/checks/src/thread_depth.rs, include_str). One table, no second truth (#372). engagement_depths: minimum thread engagement as factor x nominal diameter by material group (the Python error message lists the groups in this order, the plugin's alphabetically); aliases: spellings and SolidCraft material names -> group; iso_metric_threads: [nominal diameter, pitch, tap drill diameter] in mm.",
+ "_comment": "Shared by mechvane/hole_tables.py, mechvane/design_rules.py and the checks plugin (plugins/checks/src/thread_depth.rs, include_str). One table, no second truth (#372). engagement_depths: minimum thread engagement as factor x nominal diameter by material group (the Python error message lists the groups in this order, the plugin's alphabetically); aliases: spellings and SolidCraft material names -> group; blind_hole_overhang: drilled depth of a tapped blind hole beyond its thread in mm, also read by plugins/bolted (#424); iso_metric_threads: [nominal diameter, pitch, tap drill diameter] in mm.",
  "engagement_depths": {
   "steel": {
    "factor": 1.0,
@@ -74,6 +74,19 @@
   "11smnpb30": "steel",
   "en_ac_42100_t6": "alu_cast",
   "en_aw_2007": "alu_wrought"
+ },
+ "blind_hole_overhang": {
+  "source": "DIN 76-1:2016-08 table 2, column e1 (https://api.pageplace.de/preview/DT0400.9783410281030_A35867986/preview-9783410281030_A35867986.pdf); same values for DIN 76-1:2025-10 at https://zencnc.com/fachwissen/gewindefreistich/",
+  "e1": {
+   "M2.5": 2.6,
+   "M3": 2.8,
+   "M4": 3.8,
+   "M5": 4.2,
+   "M6": 5.1,
+   "M8": 6.2,
+   "M10": 7.3,
+   "M12": 8.3
+  }
  },
  "iso_metric_threads": [
   [

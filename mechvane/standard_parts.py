@@ -150,6 +150,32 @@ BEARINGS_6000 = {
     "6005": {"d": 25.0, "D": 47.0, "B": 12.0, "r": 0.6},
 }
 
+# Withdrawn DIN standards whose name stays an alias of the ISO part: the DIN values that differ from the table above (mm).
+# Only sizes and dimensions found in two sources, the Boellhoff data sheets (checked 2026-12-22)
+#   https://eshop-hu.boellhoff.com/out/media/pdf/DIN_934_Stahl_8___en.pdf, .../DIN_933_Stahl_8.8___en.pdf, .../DIN_7991_Stahl_8.8___en.pdf
+# and Reyher, Conversion in standards DIN -> EN and ISO (04/2015):
+#   https://www.reyher.de/fileadmin/user_upload/Downloadbereich/Produkte/F4_EN_REYHER_Conversion_in_Standards_2015_ks.pdf
+# b of DIN 7991 over 125 mm: Boellhoff and https://fasten.it/norms/norm/din_7991 (checked 2026-12-23).
+# DIN 912 and DIN 125-1 have no entry: Reyher lists no changed dimensions up to M12.
+DIN_DIFFERENCES = {
+    "DIN 934": {
+        "M5": {"m": 4.0}, "M6": {"m": 5.0}, "M8": {"m": 6.5},
+        "M10": {"s": 17.0, "m": 8.0}, "M12": {"s": 19.0, "m": 10.0},
+    },
+    "DIN 933": {"M10": {"s": 17.0}},
+    "DIN 7991": {  # b for lengths up to 125 mm, longer ones in DIN_7991_LONG
+        "M3": {"dk": 6.0, "k": 1.7, "b": 12.0}, "M4": {"dk": 8.0, "k": 2.3, "b": 14.0}, "M5": {"dk": 10.0, "k": 2.8, "b": 16.0},
+        "M6": {"dk": 12.0, "k": 3.3, "b": 18.0}, "M8": {"dk": 16.0, "k": 4.4, "b": 22.0}, "M10": {"dk": 20.0, "k": 5.5, "b": 26.0},
+        "M12": {"dk": 24.0, "k": 6.5, "b": 30.0},
+    },
+}
+# (over 125 up to 200 mm, over 200 mm); None: not in the table of the standard
+DIN_7991_LONG = {"M6": (24.0, None), "M8": (28.0, None), "M10": (32.0, 45.0), "M12": (36.0, 49.0)}
+
+# Screw lengths outside this range are taken for a typing error (limits of this module, no standard asks for them).
+MIN_LENGTH_FACTOR = 0.5  # x d
+MAX_LENGTH = 500.0  # mm
+
 NORMS = {
     "ISO 4762": {
         "name": "Hexagon socket head cap screw (Zylinderschraube mit Innensechskant)",
@@ -197,7 +223,8 @@ NORMS = {
 
 
 def _fmt_num(x: float) -> str:
-    return str(int(x)) if float(x).is_integer() else f"{x:g}"
+    # six decimals: ":g" kept six digits, so the name (and the parameter) of a long length was another length
+    return f"{float(x):.6f}".rstrip("0").rstrip(".")
 
 
 def resolve_norm(norm: str) -> str:
@@ -213,7 +240,47 @@ def resolve_norm(norm: str) -> str:
     raise ValueError(f"unknown standard {norm!r} (available: {avail})")
 
 
+def din_difference(norm: str, size: str | None = None, length: float | None = None) -> str | None:
+    """What a part asked for by its DIN name has in the DIN standard and not here; None for other names and equal parts."""
+    asked = (norm or "").strip().upper().replace("-", " ").replace("_", " ").replace(" ", "")
+    din = next((d for d in DIN_DIFFERENCES if d.replace(" ", "") == asked), None)
+    if din is None:
+        return None
+    canon = resolve_norm(norm)
+    parts = []
+    for sz, row in DIN_DIFFERENCES[din].items():
+        if size is not None and sz != size:
+            continue
+        here = dict(NORMS[canon]["table"][sz])
+        if "b_ref" in here:
+            here["b"] = here["b_ref"]
+        pairs = {k: (v, here[k]) for k, v in row.items()}
+        if length is not None and length > 125 and "b" in pairs:
+            din_b = DIN_7991_LONG.get(sz, (None, None))[length > 200]
+            del pairs["b"]
+            if din_b is not None:
+                pairs["b"] = (din_b, thread_length(canon, sz, length))
+        elif length is not None and "b" in pairs:
+            here_b = thread_length(canon, sz, length)
+            if here_b == length and pairs["b"][0] >= length - row.get("k", 0):
+                del pairs["b"]  # threaded to the head in both
+            else:
+                pairs["b"] = (min(length, pairs["b"][0]), here_b)
+        diff = ", ".join(f"{k} {_fmt_num(a)} mm (here {_fmt_num(b)} mm)" for k, (a, b) in pairs.items() if a != b)
+        if diff:
+            parts.append(f"{sz}: {diff}")
+    if not parts:
+        return None
+    return f"{din} is withdrawn and gives the {canon} part, which is not the same; {din} has {'; '.join(parts)}"
+
+
+def _number(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
 def _normalize_size(canon: str, size: str, length: float | None):
+    if length is not None and not _number(length):
+        raise ValueError(f"length must be a number in mm, got {length!r}")
     raw = (size or "").strip().replace(",", ".")
     if canon == "DIN 625":
         s = raw.upper().removeprefix("DIN 625").removeprefix("ISO 15").strip()
@@ -226,17 +293,15 @@ def _normalize_size(canon: str, size: str, length: float | None):
     s = raw.upper()
     if s.startswith("RX-"):
         s = s[3:]
+    tails: list[float] = []
     if "X" in s:
-        head, tail = s.split("X", 1)
-        s = head.strip()
+        s, *rest = (x.strip() for x in s.split("X"))
         try:
-            parsed_len = float(tail.strip())
+            tails = [float(x) for x in rest]
         except ValueError as e:
             raise ValueError(f"invalid size/length specification {size!r}") from e
-        if length is None:
-            length = parsed_len
-        elif abs(float(length) - parsed_len) > 1e-6:
-            raise ValueError(f"conflicting lengths in size {size!r} and length={length}")
+        if not all(_number(x) for x in tails):
+            raise ValueError(f"invalid size/length specification {size!r}")
     if not s.startswith("M"):
         s = "M" + s
     try:
@@ -248,10 +313,28 @@ def _normalize_size(canon: str, size: str, length: float | None):
     if s not in table:
         raise ValueError(f"unknown size {size!r} for {canon} (available: {', '.join(table)})")
 
+    # "M10x1.25" names a thread, not a screw 1.25 mm long: a first number up to the coarse pitch is a pitch
+    P = table[s].get("P")
+    if tails and P is not None and 0 < tails[0] <= P + 1e-9:
+        if abs(tails[0] - P) > 1e-9:
+            raise ValueError(f"{size!r} is a fine thread (pitch {_fmt_num(tails[0])} mm); {canon} parts are made with coarse thread only: "
+                             f"{s} has pitch {_fmt_num(P)} mm")
+        tails = tails[1:]
+    if len(tails) > 1:
+        raise ValueError(f"invalid size/length specification {size!r}")
+    if tails:
+        if length is not None and abs(length - tails[0]) > 1e-6:
+            raise ValueError(f"conflicting lengths in size {size!r} and length={length}")
+        length = tails[0]
+
     if canon in ("ISO 4762", "ISO 10642", "ISO 4017"):
-        if length is None or not isinstance(length, (int, float)) or not math.isfinite(length) or length <= 0:
+        if length is None or length <= 0:
             raise ValueError(f"{canon} requires a positive length in mm")
-        return s, float(length)
+        shortest = MIN_LENGTH_FACTOR * table[s]["d"]
+        if not shortest <= length <= MAX_LENGTH:
+            raise ValueError(f"length {_fmt_num(length)} mm is not plausible for {canon} {s} (accepted: {_fmt_num(shortest)} to "
+                             f"{_fmt_num(MAX_LENGTH)} mm)")
+        return s, round(float(length), 6)
 
     if canon == "Ruthex" and length is not None:
         if abs(float(length) - table[s]["L"]) > 1e-6:
@@ -310,6 +393,16 @@ def _hex_extrude(sketch_name: str, feat_name: str, r_init: float, rad_expr: str,
 
 def spec(norm: str, size: str, length: float | None = None) -> dict:
     """Validate and build the full specification and SolidCraft command list for a standard part."""
+    sp = _spec(norm, size, length)
+    std = sp["standard"]
+    note = din_difference(norm, std["size"], std.get("length"))
+    if note:
+        sp["warnings"].append(note)
+        std["warning"] = "; ".join(sp["warnings"])
+    return sp
+
+
+def _spec(norm: str, size: str, length: float | None = None) -> dict:
     canon = resolve_norm(norm)
     norm_size, norm_len = _normalize_size(canon, size, length)
     row = dict(NORMS[canon]["table"][norm_size])
@@ -326,7 +419,7 @@ def spec(norm: str, size: str, length: float | None = None) -> dict:
                 f"(preferred: {pref_str} mm)"
             )
         designation = f"ISO 4762 {norm_size}x{_fmt_num(norm_len)}"
-        dims = {"d": d, "P": P, "dk": dk, "k": k, "s": s, "t": t, "l": norm_len, "b": min(norm_len, row["b_ref"])}
+        dims = {"d": d, "P": P, "dk": dk, "k": k, "s": s, "t": t, "l": norm_len, "b": thread_length(canon, norm_size, norm_len)}
         cmds = [
             _param("d", d, "nominal thread diameter"),
             _param("P", P, "coarse thread pitch"),
@@ -335,8 +428,7 @@ def spec(norm: str, size: str, length: float | None = None) -> dict:
             _param("s", s, "socket width across flats"),
             _param("t", t, "socket depth"),
             _param("l", norm_len, "nominal screw length"),
-            {"command": "parameters.add", "params": {
-                "name": "b", "expression": "min(l, 2 * d + 12 mm)", "comment": "thread length"}},
+            _thread_param(canon, norm_size),
         ]
         cmds += _circle_extrude("HeadSketch", "Head", dk / 2, "dk", "k", op="new", direction="positive", body_name="Screw")
         cmds += _circle_extrude("ShankSketch", "Shank", d / 2, "d", "l", op="join", direction="negative")
@@ -344,6 +436,7 @@ def spec(norm: str, size: str, length: float | None = None) -> dict:
         cmds.append({"command": "solid.thread", "params": {
             "face": [d / 2, 0, -norm_len / 2],
             "designation": f"{norm_size}x{_fmt_num(P)}",
+            "length": "b",  # from the shank's free end, the tip
             "name": "Thread",
         }})
         meta = {
@@ -373,7 +466,7 @@ def spec(norm: str, size: str, length: float | None = None) -> dict:
                 f"(preferred: {pref_str} mm)"
             )
         designation = f"ISO 10642 {norm_size}x{_fmt_num(norm_len)}"
-        dims = {"d": d, "P": P, "dk": dk, "k": k, "s": s, "t": t, "l": norm_len, "b": min(norm_len, row["b_ref"])}
+        dims = {"d": d, "P": P, "dk": dk, "k": k, "s": s, "t": t, "l": norm_len, "b": thread_length(canon, norm_size, norm_len)}
         cmds = [
             _param("d", d, "nominal thread diameter"),
             _param("P", P, "coarse thread pitch"),
@@ -382,8 +475,7 @@ def spec(norm: str, size: str, length: float | None = None) -> dict:
             _param("s", s, "socket width across flats"),
             _param("t", t, "socket depth"),
             _param("l", norm_len, "nominal screw length"),
-            {"command": "parameters.add", "params": {
-                "name": "b", "expression": "min(l, 2 * d + 12 mm)", "comment": "thread length"}},
+            _thread_param(canon, norm_size),
             # Head: 90 deg conical head per revolve on XZ plane from z=0 (dk) to z=-k (d)
             {"command": "sketch.create", "params": {"plane": "XZ", "name": "HeadSketch"}},
             {"command": "sketch.line", "params": {
@@ -424,6 +516,8 @@ def spec(norm: str, size: str, length: float | None = None) -> dict:
         cmds.append({"command": "solid.thread", "params": {
             "face": [d / 2, 0, -(k + (norm_len - k) / 2)],
             "designation": f"{norm_size}x{_fmt_num(P)}",
+            # the head is part of l: a screw with less than b below it is threaded up to the head
+            "length": "min(b, l - k)",
             "name": "Thread",
         }})
         meta = {
@@ -576,6 +670,69 @@ def spec(norm: str, size: str, length: float | None = None) -> dict:
     raise ValueError(f"unsupported standard {canon!r}")
 
 
+# Longest screw threaded to the head, per size (mm): next to no shank would be left. Longer ones have the thread length b_ref. No free table of
+# the standards gives it, so these are the lengths Keller & Kalmbach lists with b = l, the next one having b_ref where it is listed
+# (https://www.keller-kalmbach.de/p/150912635/pdf, .../p/1510642640/pdf and the other lengths, checked 2026-12-22). M2.5 is not listed there.
+# b_ref holds over 125 mm too, other than in DIN 7991: Keller & Kalmbach has b = 28 for ISO 4762 M8x150,
+# 36 for M12x130, x150, x200 and x220 and for ISO 10642 M12x130; https://fasten.it/norms/norm/din_en_iso_4762 has one b per size (2026-12-23).
+FULL_THREAD_TO = {
+    "ISO 4762": {"M2.5": 20, "M3": 20, "M4": 25, "M5": 25, "M6": 30, "M8": 35, "M10": 35, "M12": 45},
+    "ISO 10642": {"M3": 30, "M4": 35, "M5": 40, "M6": 35, "M8": 45, "M10": 50, "M12": 60},
+}
+
+
+def thread_length(canon: str, size: str, length: float) -> float:
+    """Thread length of a socket screw: b, or the whole length of a short one (M6x30: 30, not 24)."""
+    return length if length <= FULL_THREAD_TO[canon][size] else min(length, NORMS[canon]["table"][size]["b_ref"])
+
+
+def _thread_param(canon: str, size: str) -> dict:
+    """The same as a parameter that follows l (SolidCraft expressions have no comparison)."""
+    return {"command": "parameters.add", "params": {
+        "name": "b", "expression": f"min(l, 2 * d + 12 mm + max(0, sign({FULL_THREAD_TO[canon][size]}.01 mm - l)) * l)",
+        "comment": "thread length"}}
+
+
+def unthreaded_length(std: dict) -> float:
+    """Length from the head bearing face (from the head top for a countersunk screw) to where the thread starts (mm)."""
+    dims = std["dimensions"]
+    return max(0.0, dims["l"] - dims["b"]) if "b" in dims else 0.0
+
+
+# parameters named otherwise than the dimension they carry
+_PARAM_NAMES = {"m": "m_nut"}
+
+
+def changed_dimensions(session, std: dict) -> list[str]:
+    """Dimensions of a standard part file whose parameter no longer has the value its designation stands for, as texts.
+
+    Compares parameter values with the metadata and the thread of a socket screw with its b, no measuring: other changes to the features
+    themselves are not seen. Before #424 the thread of a long screw ran up to the head, whatever b said."""
+    dims = std.get("dimensions")
+    if not isinstance(dims, dict):
+        return []
+    values = {p["name"]: p.get("value") for p in session.cmd("parameters.list", {}).get("parameters", [])}
+    out = []
+    for key, want in dims.items():
+        name = _PARAM_NAMES.get(key, key)
+        if name not in values or not _number(want):
+            continue  # not every dimension has a parameter (d of a washer)
+        have = values[name]
+        if not _number(have) or abs(have - want) > 1e-5:
+            out.append(f"{key} = {_fmt_num(have) if _number(have) else have} mm instead of {_fmt_num(want)} mm")
+    out = [x for x in out if not x.startswith("b = ")] or out  # b follows l and d
+    if not out and std.get("size") in FULL_THREAD_TO.get(std.get("norm"), {}) and _number(dims.get("l")):
+        threads = session.cmd("model.threads").get("threads", [])
+        want = thread_length(std["norm"], std["size"], dims["l"])
+        if std["norm"] == "ISO 10642":
+            want = min(want, dims["l"] - NORMS["ISO 10642"]["table"][std["size"]]["k"])  # the head is part of l
+        if len(threads) == 1 and _number(threads[0].get("start")) and _number(threads[0].get("end")):
+            have = abs(threads[0]["end"] - threads[0]["start"])
+            if have > want + 1e-3:
+                out.append(f"thread {_fmt_num(round(have, 3))} mm long instead of {_fmt_num(want)} mm")
+    return out
+
+
 def expected_volume(norm: str, size: str, length: float | None = None) -> float:
     """Analytical volume (mm³) computed from the standard table dimensions."""
     st = spec(norm, size, length)["standard"]
@@ -693,6 +850,7 @@ def catalog(norm: str | None = None) -> dict:
         }
     canon = resolve_norm(norm)
     info = NORMS[canon]
+    note = din_difference(norm)
     sizes = {}
     for sz, row in info["table"].items():
         entry = dict(row)
@@ -705,4 +863,5 @@ def catalog(norm: str | None = None) -> dict:
         "aliases": list(info["aliases"]),
         "has_length": info["has_length"],
         "sizes": sizes,
+        **({"warning": note} if note else {}),
     }

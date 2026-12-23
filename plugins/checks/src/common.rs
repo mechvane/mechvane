@@ -1,6 +1,7 @@
 // Shared helpers of the rule modules: vector maths, face and edge naming, cylinder grouping and hole classification
 // (ports of mechvane/geometry.py). Every rule that works on holes builds on this file.
 
+#[cfg(not(test))]
 use crate::craft::plugin::commands;
 use crate::craft::plugin::types::PluginError;
 use crate::invalid;
@@ -46,9 +47,32 @@ pub fn feature_id(name: &str) -> Option<i64> {
     if !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit()) { digits.parse().ok() } else { None }
 }
 
+/// Commands a run may give (the app's default ceiling); one more ends it, and every rule is lost.
+pub const MAX_CALLS: usize = 256;
+/// Kept for the panel at the end of a run and for `run_kept`.
+pub const PANEL_CALLS: usize = 16;
+thread_local!(static CALLS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) });
+pub fn reset_calls() { CALLS.with(|c| c.set(0)) }
+
+/// Commands given so far in this run.
+pub fn calls() -> usize { CALLS.with(|c| c.get()) }
+
 pub fn run(cmd: &str, args: Value) -> Result<Value, PluginError> {
+    // the app would stop the run and every rule with it; a refused command is one the rules know how to report (#422)
+    if calls() >= MAX_CALLS - PANEL_CALLS { return Err(PluginError::LimitExceeded("the part has too many holes or bodies for one plugin run".into())) }
+    run_kept(cmd, args)
+}
+
+/// For the few commands without which no rule can run (saved profile and material): they may use the reserve.
+pub fn run_kept(cmd: &str, args: Value) -> Result<Value, PluginError> {
+    CALLS.with(|c| c.set(c.get() + 1));
+    #[cfg(test)]
+    return tests::answer(cmd, args);
+    #[cfg(not(test))]
+    {
     let out = commands::run(cmd, &args.to_string())?;
     serde_json::from_str(&out).map_err(|e| invalid(cmd, e))
+    }
 }
 
 /// A cylindrical face as model.faces reports it.
@@ -250,8 +274,9 @@ fn is_copied_blend_group(grp: &[Cyl], feat_id: Option<i64>, groups: &[Vec<Cyl>],
 
 /// geometry.classify_hole_groups with keep_open=True and probe=False (see the header comment).
 pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, threads: &[Value], bmin: V, bmax: V)
-             -> Vec<bool> {
+             -> (Vec<bool>, Option<String>) {
     let mut is_hole = vec![false; groups.len()];
+    let mut guessed = None; // why SolidCraft could not say on which side the material is
     let mut ambiguous = Vec::new();
     for (idx, grp) in groups.iter().enumerate() {
         let feat = group_feature(grp).and_then(|id| timeline.get(&id.to_string())).cloned().unwrap_or(Value::Null);
@@ -295,7 +320,10 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
     let mut handled = vec![false; groups.len()];
     for chunk in probes.chunks(256) {
         let pts: Vec<V> = chunk.iter().map(|(_, p)| *p).collect();
-        let Ok(res) = run("inspect.classify_points", json!({"body": body, "points": pts})) else { continue };
+        let res = match run("inspect.classify_points", json!({"body": body, "points": pts})) {
+            Ok(res) => res,
+            Err(e) => { guessed.get_or_insert(reason(&e)); continue }
+        };
         let results = res["results"].as_array().cloned().unwrap_or_default();
         for ((idx, _), r) in chunk.iter().zip(&results) {
             match r["class"].as_str() {
@@ -327,7 +355,7 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
             bmin[0] + r < p0[0] && p0[0] < bmax[0] - r && bmin[1] + r < p0[1] && p0[1] < bmax[1] - r
         };
     }
-    is_hole
+    (is_hole, guessed)
 }
 
 
@@ -435,15 +463,26 @@ pub struct Extracted {
     pub open_rounds: Vec<Hole>,
     pub ext: Vec<Hole>,
     pub debug: Vec<Value>,
+    /// Set when `inspect.classify_points` failed: holes and pins were told apart by the geometry alone (#417).
+    pub guessed: Option<String>,
+    /// `hole_distances::distances`, asked for once and read by two rules.
+    pub dists: std::cell::OnceCell<(Vec<crate::hole_distances::Distances>, Option<String>)>,
+}
+
+impl Extracted {
+    /// The warning the rules that read every hole start with then: a hole taken for a pin is not measured, so they must not pass.
+    pub fn guess_finding(&self, rule: &str, body: &Value) -> Option<Value> {
+        self.guessed.as_ref().map(|why| json!({
+            "rule": rule, "status": "warn", "location": {"body": body["name"]},
+            "message": format!("Holes and pins could not be told apart for certain: {why}"), "value": null, "threshold": null,
+        }))
+    }
 }
 
 /// design_rules._extract_holes: group the cylindrical faces per feature, classify the groups, split them into holes,
 /// open rounds and external cylinders.
-pub fn extract_holes(body: &Value, timeline: &Map<String, Value>, threads: &[Value]) -> Result<Extracted, PluginError> {
+fn extract_holes(body: &Value, faces: Vec<Value>, edges: Vec<Value>, timeline: &Map<String, Value>, threads: &[Value]) -> Extracted {
     let name = body["name"].as_str().unwrap_or_default();
-    let faces = run("model.faces", json!({"body": name}))?["faces"].as_array().cloned().unwrap_or_default();
-    let edges = run("model.edges", json!({"body": name})).ok()
-        .and_then(|e| e["edges"].as_array().cloned()).unwrap_or_default();
     let (bmin, bmax) = (v(&body["bbox"]["min"]).unwrap_or_default(), v(&body["bbox"]["max"]).unwrap_or_default());
 
     // group per feature (in order of first appearance), then classify all groups together
@@ -456,7 +495,7 @@ pub fn extract_holes(body: &Value, timeline: &Map<String, Value>, threads: &[Val
         }
     }
     let groups: Vec<Vec<Cyl>> = per_feature.iter().flat_map(|(_, l)| group_cylinders(l)).collect();
-    let is_hole = classify(name, &groups, timeline, threads, bmin, bmax);
+    let (is_hole, guessed) = classify(name, &groups, timeline, threads, bmin, bmax);
 
     let (mut holes, mut open_rounds, mut ext, mut debug) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
     for (grp, &hole) in groups.iter().zip(&is_hole) {
@@ -490,11 +529,12 @@ pub fn extract_holes(body: &Value, timeline: &Map<String, Value>, threads: &[Val
         if !hole { ext.push(round) } else if closed_side.is_some() { open_rounds.push(round) } else { holes.push(round) }
     }
     match_threads(&mut holes, threads);
-    Ok(Extracted { faces, edges, holes, open_rounds, ext, debug })
+    Extracted { faces, edges, holes, open_rounds, ext, debug, guessed, dists: Default::default() }
 }
 
 /// First line of a command's error, as the Python checks show it.
 pub fn reason(e: &PluginError) -> String {
+    if let PluginError::LimitExceeded(why) = e { return why.clone() } // our own words
     format!("{e:?}").lines().next().unwrap_or_default().chars().take(200).collect()
 }
 
@@ -506,29 +546,49 @@ pub struct Design {
 }
 
 /// document.inspect plus, per body, `extract_holes`. `model.threads` is refused to a read entry up to SolidCraft 0.60 (not marked
-/// read-only, ticket 6174) and allowed from 0.62; the manifest requires 0.66, so it is available. A refusal would end the run
-/// (the host keeps an error state), it does not leave an empty list.
+/// read-only, ticket 6174) and allowed from 0.62; the manifest requires 0.69, so it is available. A refused command ended the run
+/// up to 0.68; since 0.69 the plugin gets the error and goes on. Threads, edges and feature definitions are therefore passed on
+/// with `?`: a rule must not say "ok" on data that is missing (#417). Without `inspect.classify_points` the geometry decides,
+/// and the rules that read every hole warn (`Extracted::guess_finding`), as in Python.
 pub fn load_design() -> Result<Design, PluginError> {
     let doc = run("document.inspect", json!({"measure": true}))?;
-    // model.threads is read-only since SolidCraft 0.62 (min_host_version is 0.66)
-    let threads: Vec<Value> = run("model.threads", json!({})).ok().and_then(|t| t["threads"].as_array().cloned()).unwrap_or_default();
+    // model.threads is read-only since SolidCraft 0.62 (min_host_version is 0.69)
+    let threads: Vec<Value> = run("model.threads", json!({}))?["threads"].as_array().cloned().unwrap_or_default();
     // feature id -> timeline entry, with its definition for the feature types whose operation matters
     let mut timeline = Map::new();
+    let mut bare: Vec<i64> = Vec::new();
     for f in doc["timeline"].as_array().cloned().unwrap_or_default() {
         let Some(id) = f["id"].as_i64() else { continue };
-        let mut f = f;
         let ftype = f["type"].as_str().unwrap_or("");
         if (matches!(ftype, "HoleFeature" | "CylinderFeature" | "ExtrudeFeature" | "MirrorFeature" | "FilletFeature")
             || ftype.ends_with("PatternFeature")) && f["definition"].as_object().is_none_or(|d| d.is_empty()) {
-            if let Ok(insp) = run("timeline.inspect", json!({"feature": id})) {
-                f["definition"] = insp["definition"].clone();
-            }
+            bare.push(id);
         }
         timeline.insert(id.to_string(), f);
     }
+    if !bare.is_empty() { // all in one command: a run has 256 (#422)
+        let seen = run("timeline.inspect", json!({"features": bare}))?; // `features` since 0.69
+        let seen = seen["features"].as_array().cloned().unwrap_or_default();
+        for id in bare {
+            let Some(f) = seen.iter().find(|f| f["id"] == id) else { return Err(invalid("timeline.inspect", format!("feature {id} is missing"))) };
+            timeline[&id.to_string()]["definition"] = f["definition"].clone();
+        }
+    }
     let mut bodies = Vec::new();
+    // faces and edges of each body are two commands; without them there is nothing to judge
+    let count = doc["bodies"].as_array().map_or(0, Vec::len);
+    if 2 * count + calls() > MAX_CALLS - PANEL_CALLS {
+        return Err(PluginError::LimitExceeded(format!("the part has {count} bodies, one plugin run can read about {}: use check_design of the Mechvane server", (MAX_CALLS - PANEL_CALLS) / 2 - 2)));
+    }
+    let list = |cmd: &str, key: &str, body: &Value| Ok(run(cmd, json!({"body": body["name"]}))?[key].as_array().cloned().unwrap_or_default());
+    // all faces and edges before the first probe, which may do without an answer
+    let mut read: Vec<(Value, Vec<Value>, Vec<Value>)> = Vec::new();
     for body in doc["bodies"].as_array().cloned().unwrap_or_default() {
-        let ex = extract_holes(&body, &timeline, &threads)?;
+        let (faces, edges) = (list("model.faces", "faces", &body)?, list("model.edges", "edges", &body)?);
+        read.push((body, faces, edges));
+    }
+    for (body, faces, edges) in read {
+        let ex = extract_holes(&body, faces, edges, &timeline, &threads);
         bodies.push((body, ex));
     }
     Ok(Design { bodies, timeline, threads })
@@ -690,4 +750,66 @@ pub fn bbox_corners(body: &Value) -> Vec<V> {
 pub fn finding(mut f: Value, source: &Value) -> Value {
     if !source.is_null() { f["source"] = source.clone() }
     f
+}
+
+/// Refused commands (#417): SolidCraft is a table of answers here, `cargo test` needs no host.
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::RefCell;
+
+    thread_local!(static REFUSED: RefCell<&'static str> = const { RefCell::new("") });
+
+    /// A 20 mm plate with one round wall that neither its name nor a feature explains.
+    pub fn answer(cmd: &str, _args: Value) -> Result<Value, PluginError> {
+        if REFUSED.with(|r| *r.borrow() == cmd) { return Err(invalid(cmd, "refused")) }
+        Ok(match cmd {
+            "document.inspect" => json!({"bodies": [{"name": "Plate", "bbox": {"min": [0, 0, 0], "max": [20, 20, 5]}}],
+                                         "timeline": [{"id": 1, "type": "ExtrudeFeature"}]}),
+            "timeline.inspect" => json!({"features": [{"id": 1, "definition": {"operation": "new_body"}}]}),
+            "model.threads" => json!({"threads": []}),
+            "model.edges" => json!({"edges": []}),
+            "model.faces" => json!({"faces": [{"name": "F1:side:0", "area": 47.1, "point": [11.5, 10, 2.5], "centroid": [10, 10, 2.5],
+                                               "cylinder": {"axis": [0, 0, 1], "origin": [10, 10, 0], "radius": 1.5}}]}),
+            "inspect.classify_points" => json!({"results": [{"class": "inside"}]}),
+            _ => return Err(invalid(cmd, "not in the test")),
+        })
+    }
+
+    fn load(refused: &'static str) -> Result<Design, PluginError> {
+        REFUSED.with(|r| *r.borrow_mut() = refused);
+        load_design()
+    }
+
+    #[test]
+    fn missing_data_ends_the_run() {
+        assert!(load("").is_ok());
+        for cmd in ["model.edges", "model.threads", "timeline.inspect"] {
+            let err = load(cmd).err().unwrap_or_else(|| panic!("{cmd}: a refusal was taken for empty data"));
+            assert!(format!("{err:?}").contains("refused"), "{cmd}: {err:?}");
+        }
+    }
+
+    #[test]
+    fn a_guessed_hole_is_a_warning() {
+        let status = |refused| {
+            let out = crate::edge_distance::check(&load(refused).unwrap(), 1.5, false).unwrap();
+            out["hole_edge_distance"]["status"].clone()
+        };
+        assert_eq!(status(""), "ok");
+        assert_eq!(status("inspect.classify_points"), "warn");
+        let design = load("inspect.classify_points").unwrap();
+        for (name, rules) in [("fdm_0.4", vec![crate::min_wall_thickness::check as fn(&Design, &Profile) -> Value, crate::printability::check,
+                                               crate::horizontal_hole::check, crate::heat_set_insert::check,
+                                               |d, p| crate::thread_depth::check(d, p, None)]),
+                              ("cnc_alu", vec![crate::hole_depth_ratio::check])] {
+            let profile = load_profile(name, None).unwrap();
+            for (i, rule) in rules.iter().enumerate() {
+                let out = rule(&design, &profile);
+                assert!(out["findings"].to_string().contains("told apart"), "{name} rule {i}: {out}");
+                assert_ne!(out["status"], "ok", "{name} rule {i}");
+            }
+        }
+        assert!(load("").unwrap().bodies[0].1.guessed.is_none());
+    }
 }

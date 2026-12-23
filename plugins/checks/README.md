@@ -67,7 +67,7 @@ Gemessen am 2026-11-28 (Linux, 0.50.0): Laufzeit 90–150 ms je Teil; das Gehäu
   `read`-Entry (nicht `read_only` markiert bis 0.60, und die Verweigerung beendet den Lauf). Das Plugin versteht Zahlen und
   „<Zahl> mm“, sonst gilt die geometrische Länge wie bei einem gescheiterten Aufruf in Python. Weicht ab, wenn eine
   Sacklochtiefe als Parameterausdruck kürzer ist als die gemessene Länge.
-- **`model.threads`:** unter 0.50 bis 0.60 nicht lesbar (SolidCraft-Ticket 6174), seit 0.62 schon (Schritt 2d; das Plugin verlangt mindestens 0.66). Betrifft ältere Hosts und, wie
+- **`model.threads`:** unter 0.50 bis 0.60 nicht lesbar (SolidCraft-Ticket 6174), seit 0.62 schon (Schritt 2d; das Plugin verlangt mindestens 0.69). Betrifft ältere Hosts und, wie
   schon seit U2, die Lochklassifikation: Ein Gewindeloch mit uneindeutiger Zylindergruppe kann in Rust anders eingeordnet werden als in
   Python, was auch `horizontal_hole` und `hole_depth_ratio` betrifft.
 - **Gespeichertes Profil:** seit dem U3-Abschluss (unten) gelesen: Parameter, sonst gespeichertes Profil, sonst Standard des Entries.
@@ -83,7 +83,7 @@ Gemessen am 2026-11-28 (Linux, 0.50.0): Laufzeit 90–150 ms je Teil; das Gehäu
 
 ## Schritt 2c: Wandstärke
 
-`min_wall_thickness` (Entry `min-wall-thickness`): Wand je Loch zum Rand, Steg zwischen Löchern (koaxiale Paare und Paare ohne Überlappung im Achsbereich entfallen) und kleinste Körpermaße. Die Abstandsrechnung teilt sich `hole_distances.rs` mit `hole_edge_distance`. Angleichung an Python: Ein Loch mit Senkung (`:cbore:`) überspringt nur seinen Randabstandsbefund, die Wandrechnung läuft weiter. Testteil `tests/wandstaerke.build.json` (dünner Steg, Gegenbohrung, loses Blech, Bosse mit Bohrung); das Tor vergleicht gegen Python und die Referenzwerte unter `tests/reference/design_rules/`. Seit #397 auch Wände ohne Bohrung über `inspect.machinability` (nur lesend, steht dafür im Manifest; `inspect.thickness` misst mehr, schaltet aber die Farbanalyse im Fenster ein). Gegentests `tests/ecken`, `tests/zapfen`, `tests/schale`.
+`min_wall_thickness` (Entry `min-wall-thickness`): Wand je Loch zum Rand, Steg zwischen Löchern (koaxiale Paare und Paare ohne Überlappung im Achsbereich entfallen) und kleinste Körpermaße. Die Abstandsrechnung teilt sich `hole_distances.rs` mit `hole_edge_distance`. Angleichung an Python: Ein Loch mit Senkung (`:cbore:`) überspringt nur seinen Randabstandsbefund, die Wandrechnung läuft weiter. Testteil `tests/wandstaerke.build.json` (dünner Steg, Gegenbohrung, loses Blech, Bosse mit Bohrung); das Tor vergleicht gegen Python und die Referenzwerte unter `tests/reference/design_rules/`. Seit #397 auch Wände ohne Bohrung über `inspect.machinability` (nur lesend, steht dafür im Manifest; `inspect.thickness` misst mehr, schaltet aber die Farbanalyse im Fenster ein). Gegentests `tests/ecken`, `tests/zapfen`, `tests/schale`. Seit #407 tastet `thin_radial_walls` wie in Python radial um jede Bohrung (geneigte und gewölbte Flächen, Langlochenden, quer liegende Bohrungen); Prüfteil `tests/wandschraeg`. Ein Lauf darf 256 Befehle geben: Die Messung bündelt alle Bohrungen eines Körpers und läuft zuletzt, mit den Befehlen, die die übrigen Regeln übrig lassen; reichen sie nicht, steht je Körper eine Warnung im Ergebnis (Python kennt die Grenze nicht). Alle Feature-Definitionen und die Wände ohne Bohrung holt je ein Befehl (`timeline.inspect` mit `features`, deshalb ab SolidCraft 0.69; #422). Das Tor prüft 100 und 225 Bohrungen, 40 und 90 Körper.
 
 ## Schritt 2d: Gewinde und Einsätze (#221)
 
@@ -113,7 +113,7 @@ das Plugin pro Klick neu startet und es kein `ui.get-data` gibt.
 
 - **Ausgabe für Agenten unverändert:** `all-rules` gibt dasselbe JSON zurück (einzige Ausnahme: `source` bei `cnc_alu` und `min_wall_thickness`, siehe unten); die `ui.*`-Aufrufe sind best effort (Fehler werden ignoriert, ein
   Lauf ohne Fenster funktioniert wie bisher). Das Tor (`gate.py`) vergleicht weiter gegen `design_rules.check`.
-- **WIT:** `wit/plugin.wit` stammt vom Tag v0.66.0 und bleibt bewusst darauf: v0.67.0 fügt nur `ui-v2` und weitere Worlds hinzu, nichts Benutztes ändert sich; `plugin.check` und `gate.py` laufen gegen 0.67 und 0.68 grün (WIT in v0.68.0 unverändert) (gegenüber dem früheren 0.50-WIT neu: `screen@0.1` und `control.usage`, beides additiv und vom Plugin nicht benutzt; die Recherche vom
+- **WIT:** `wit/plugin.wit` stammt vom Tag v0.66.0 und bleibt bewusst darauf: v0.67.0 fügt nur `ui-v2` und weitere Worlds hinzu, nichts Benutztes ändert sich; `plugin.check` und `gate.py` laufen gegen 0.67, 0.68 und 0.69.1 grün (WIT in v0.68.0 und v0.69.1 unverändert) (gegenüber dem früheren 0.50-WIT neu: `screen@0.1` und `control.usage`, beides additiv und vom Plugin nicht benutzt; die Recherche vom
   2026-12-14 hielt 0.63 bis 0.66 irrtümlich für bytegleich, es gilt bis 0.65).
 - **Quelle je Profil:** `design_profiles.json` kann je Profil und Regel eine andere Quelle desselben Katalogeintrags wählen (`source_select`:
   `url`, `titel_contains`). Für `cnc_alu` zeigt `min_wall_thickness` damit Protolabs-Zitat und den CNC-Satz der Aussage statt des FDM-Textes;

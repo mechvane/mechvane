@@ -234,8 +234,10 @@
       "id": "f26",
       "frage": "Wie grenzen sich das Unabhängigkeitsprinzip nach DIN EN ISO 8015 und die Hüllbedingung (E) bei der Begrenzung von Maß- und Formabweichungen voneinander ab?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso8015_unabhaengigkeitsprinzip_huellbedingung_e"
+      ]
     },
     {
       "id": "f27",
@@ -248,6 +250,20 @@
       "id": "f28",
       "frage": "Welche Ra-Werte und Vorschubsteigerungen lassen sich beim Drehen von Stahl mit Wiper-Wendeschneidplatten (Schleppschneiden) im Vergleich zu konventionellen Eckenradien erreichen?",
       "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f29",
+      "frage": "Welche Modifikationssymbole und Größenmaß-Operatoren legt DIN EN ISO 14405-1 (z. B. Zweipunktmaß, Hüllmaß, Globalmaße) für Längengrößenmaße fest?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f30",
+      "frage": "Wann und wie wird die Maximum-Material-Bedingung (M) nach DIN EN ISO 2692 zur Erweiterung von Form- oder Lagetoleranzen eingesetzt?",
+      "art": "regel",
       "status": "offen",
       "eintraege": []
     }

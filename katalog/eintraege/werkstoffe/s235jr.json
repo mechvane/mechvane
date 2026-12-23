@@ -55,7 +55,8 @@
     "werkstoff": [
       "S235JR",
       "1.0038",
-      "Baustahl"
+      "Baustahl",
+      "Stahl"
     ],
     "verfahren": [
       "Schweissen",

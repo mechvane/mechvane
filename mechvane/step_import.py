@@ -39,6 +39,17 @@ def _extract(session, component, path) -> dict:
         return session.cmd("component.extract", {"component": component, "path": path})
 
 
+def _stand_up(session) -> None:
+    """Turn an extracted import from Y up to Z up. SolidCraft's own `up: y` turns only the component's occurrence, and
+    component.extract leaves that placement behind (#426)."""
+    turn = {"axis": [1, 0, 0], "origin": [0, 0, 0], "angle": "90 deg"}
+    root = session.cmd("component.list")["components"][0]
+    if root.get("bodies"):
+        session.cmd("solid.move", {"bodies": root["bodies"], "name": "Y up to Z up", **turn})
+    for o in root.get("children", []):  # the products of a STEP assembly
+        session.cmd("occurrence.move", {"occurrence": o["id"], "space": "world", **turn})
+
+
 def import_step(ws, source, name: str | None = None, path: str | None = None, overwrite: bool = False,
                 up: str = "z", split: bool = False) -> dict:
     """Make a part or assembly file from a STEP file and open it. source: the file (absolute, or relative to the project
@@ -59,14 +70,13 @@ def import_step(ws, source, name: str | None = None, path: str | None = None, ov
     target = ws._path(name, path)
     if name in ws.docs:
         raise ValueError(f"a document named {name!r} is already open")
-    if target.exists() and not overwrite:
-        raise FileExistsError(f"document file {str(target)!r} already exists on disk; pass overwrite=True")
+    ws.check_target(target, overwrite)
     target.parent.mkdir(parents=True, exist_ok=True)
 
     if not split:
         scratch = Session(allow_paths=[ws.root, src.parent, target.parent])
         try:
-            made = scratch.cmd("file.insert_step", {"path": str(src), "name": name, "up": up})
+            made = scratch.cmd("file.insert_step", {"path": str(src), "name": name, "up": "z"})
             check_windows_writable(target)  # extract writes the file before any save could check (#190)
             out = _extract(scratch, made["component"], str(target))
         finally:
@@ -74,6 +84,8 @@ def import_step(ws, source, name: str | None = None, path: str | None = None, ov
 
         doc = ws.open(target, name)
         s = doc.session
+        if up == "y":
+            _stand_up(s)
         nested = [c["name"] for c in s.cmd("component.list")["components"][1:]]
         doc.kind = PART
         doc.set_metadata({"kind": PART, "format": 1, "imported_from": src.name})
@@ -93,7 +105,7 @@ def import_step(ws, source, name: str | None = None, path: str | None = None, ov
         temp_all = tmp_path / f"{name}_temp.solidcraft"
         scratch = Session(allow_paths=[ws.root, src.parent, target.parent, tmp_path])
         try:
-            made = scratch.cmd("file.insert_step", {"path": str(src), "name": name, "up": up})
+            made = scratch.cmd("file.insert_step", {"path": str(src), "name": name, "up": "z"})
             out = _extract(scratch, made["component"], str(temp_all))
         finally:
             scratch.close()
@@ -103,6 +115,8 @@ def import_step(ws, source, name: str | None = None, path: str | None = None, ov
         s_temp = Session(allow_paths=[ws.root, target.parent, tmp_path])
         try:
             s_temp.cmd("doc.open", {"path": str(temp_all)})
+            if up == "y":
+                _stand_up(s_temp)
             b_list = s_temp.cmd("inspect.measure", {}).get("bodies", [])
 
             # Plan part names and check for conflicts before writing anything
@@ -126,8 +140,7 @@ def import_step(ws, source, name: str | None = None, path: str | None = None, ov
             for _, p_name, p_target in part_specs:
                 if p_name in ws.docs:
                     raise ValueError(f"a document named {p_name!r} is already open")
-                if p_target.exists() and not overwrite:
-                    raise FileExistsError(f"document file {str(p_target)!r} already exists on disk; pass overwrite=True")
+                ws.check_target(p_target, overwrite)
             # every file this import writes, checked before the first one is written: no half-written import (#190)
             for _, _, p_target in part_specs:
                 check_windows_writable(p_target)

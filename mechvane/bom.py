@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from . import files_on_disk, read_metadata
+from . import files_on_disk, read_metadata, standard_parts
 from .documents import ASSEMBLY, Workspace
 from .solidcraft import SolidCraftError
 
@@ -76,6 +76,11 @@ def _loose_body_rows(root: dict[str, Any], measured: dict[str, dict[str, Any]], 
     return rows
 
 
+def _changed_standard(session: Any, meta: dict[str, Any]) -> list[str]:
+    std = meta.get("standard")
+    return standard_parts.changed_dimensions(session, std) if isinstance(std, dict) else []
+
+
 def _get_part_cache_info(ws: Workspace, file_path: Path, cache: dict[str, dict[str, Any]]) -> dict[str, Any]:
     canon_key = str(file_path.resolve())
     if canon_key in cache:
@@ -96,6 +101,7 @@ def _get_part_cache_info(ws: Workspace, file_path: Path, cache: dict[str, dict[s
         meta = open_doc.metadata()
         meas = open_doc.session.tool("measure", {})
         doc_name = open_doc.name
+        changed = _changed_standard(open_doc.session, meta)
     elif not target_p.is_file():
         return unusable("file missing")
     else:
@@ -107,6 +113,7 @@ def _get_part_cache_info(ws: Workspace, file_path: Path, cache: dict[str, dict[s
                 meas = reader.tool("measure", {})
                 insp = reader.cmd("document.inspect")
                 doc_name = insp.get("name") or file_path.stem
+                changed = _changed_standard(reader, meta)
             finally:
                 reader.close()
         except SolidCraftError:
@@ -122,6 +129,9 @@ def _get_part_cache_info(ws: Workspace, file_path: Path, cache: dict[str, dict[s
         length = std.get("length")
         designation = std.get("designation")
         benennung = designation or doc_name or file_path.stem
+        if changed:  # bought by this name, the part would not be the one in the assembly (#424)
+            weight["note"] = "; ".join(x for x in (
+                f"no longer {designation or 'the standard part'}: {', '.join(changed)}", weight.get("note")) if x)
     else:
         norm = None
         groesse = None

@@ -1,7 +1,7 @@
 {
   "id": "mechvane-bolted",
   "name": "Mechvane: Bolted connection",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Bolts touching parts together in one step: drills every part on the axis, seats screw, washers and nut from the parts library and joins them. Screw length from the stack, thread engagement from the material.",
   "capabilities": [
     "commands@0.2"

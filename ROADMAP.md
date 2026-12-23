@@ -33,6 +33,7 @@ Mechvane builds on SolidCraft, an open parametric CAD kernel and app where every
 - **Moves to SolidCraft 0.41** (Available): Mechvane switches to SolidCraft 0.41 (with the new solid kernel since 0.40), so offset, shell and loft cases that fail today work in your parts.
 - **Moves to SolidCraft 0.43** (Available): Mechvane follows SolidCraft to 0.43, with view tabs, new sketch and solid commands and file verification available to you and your agent.
 - **Moves to SolidCraft 0.66** (Available): Mechvane follows SolidCraft to 0.66, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.
+- **Moves to SolidCraft 0.69** (Available): Mechvane follows SolidCraft to 0.69.1; every check and both plugins run on it unchanged.
 - **Moves to SolidCraft 0.68** (Available): Mechvane follows SolidCraft to 0.68; every check and the checks plugin run on it.
 - **Moves to SolidCraft 0.67** (Available): Mechvane follows SolidCraft to 0.67, which adds a code mode: your agent can run a whole build as one script that checks itself and rolls back on a wrong step, through the new run_script tool.
 - **Keeps pace with SolidCraft** (Available): A weekly check lists new SolidCraft releases, new commands and fixed upstream issues, and shows which of them Mechvane already offers.
@@ -78,7 +79,7 @@ Loaded only when a document needs them. Delivered as SolidCraft plugins or as co
 - **Shared variables** (Planned): One table of variables for several parts and their assembly, such as wall thickness or gap; a change updates every linked file.
 - **Skeleton modelling** (Planned): Take sketches, faces or coordinate systems from a skeleton part into other parts, linked and kept up to date, while parts stay separate files.
 - **Geometry projected across parts** (Planned): A part built to fit another one keeps the link and follows when the other part changes.
-- **Fit check across joints** (Planned): Hole and shaft fits checked against each other and against the kind of joint.
+- **Fit check across joints** (Available): Hole and shaft on a joint are compared with each other and against the kind of joint, with an ISO 286 fit if you name one.
 - **Tolerance stack-up** (Planned): Worst-case, statistical and Monte Carlo stack-ups for a closing dimension such as a gap, with the biggest contributors ranked and the reject rate against your spec. Dimensions and fits come from your joints.
 - **Clearance and collision check** (Planned): Find parts that overlap, at rest and along the range of each joint.
 - **Exploded view and parts list** (In progress): Exploded views from joint axes and bolted connections with an animated preview, and a parts list to export.

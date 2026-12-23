@@ -1,5 +1,5 @@
 {
- "comment": "Block with tapped and blind holes for thread_depth (M6 thread 6 mm deep fails, M6 thread 12 mm deep passes, Ø5 blind hole matches the M6 tap drill and fails, Ø7.5 blind hole warns, the bore of a counterbore passes, a clearance hole is skipped) and marked inserts for heat_set_insert (too small Ø3.5 M3, M4 insert too shallow, a hole whose size comes from the pilot Ø, a deep enough insert passes)",
+ "comment": "Block with tapped and blind holes for thread_depth (M6 thread 6 mm deep fails, M6 thread 12 mm deep passes, Ø5 blind hole matches the M6 tap drill and warns, Ø7.5 blind hole warns, the bore of a counterbore passes, a clearance hole is skipped) and marked inserts for heat_set_insert (too small Ø3.5 M3, M4 insert too shallow, a hole whose size comes from the pilot Ø, a deep enough insert passes)",
  "commands": [
   {"command": "solid.box", "params": {"length": 160, "width": 60, "height": 40, "corner": [-80, -30, 0], "name": "Block"}},
   {"command": "solid.hole", "params": {"position": [-70, 0, 40], "diameter": 5, "depth": 6, "thread": "M6", "thread_depth": 6, "name": "TapShort"}},

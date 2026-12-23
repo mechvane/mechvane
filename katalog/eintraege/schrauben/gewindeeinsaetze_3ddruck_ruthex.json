@@ -104,7 +104,7 @@
     },
     {
       "name": "M8 Vorlochbohrung",
-      "wert": 10.0,
+      "wert": 9.6,
       "einheit": "mm"
     },
     {
@@ -161,7 +161,7 @@
     }
   ],
   "begruendung": "Die gerändelte Messing-Außenkontur verankert sich durch thermisches Plastifizieren im thermoplastischen Schichtgefüge und verhindert Auszug und Durchdrehen.",
-  "ausnahmen": "Einsatzlängen und Vorlochdurchmesser stehen in keiner abrufbaren Quelle (Ruthex-Seite HTTP 429, CNC-Kitchen-Text ohne Tabelle): nicht belegt. Nur die Regel Sacklochtiefe = Einsatzlänge + ca. 1 mm ist belegt (CNC Kitchen).",
+  "ausnahmen": "Einsatzlängen und Vorlochdurchmesser stehen in keiner abrufbaren Quelle (Ruthex-Seite HTTP 429, CNC-Kitchen-Text ohne Tabelle): nicht belegt. Vorlochbohrung M8 9,6 mm nach dem ruthex-Datenblatt, siehe ruthex_gewindeeinsaetze_m2_m8_wandstaerke. Nur die Regel Sacklochtiefe = Einsatzlänge + ca. 1 mm ist belegt (CNC Kitchen).",
   "haerte": "hinweis",
   "pruefstatus": "nicht_belegt",
   "beziehungen": [

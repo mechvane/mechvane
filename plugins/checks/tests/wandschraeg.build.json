@@ -1,0 +1,200 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 30,
+    "height": 10,
+    "name": "Crossed"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     20,
+     15,
+     0
+    ],
+    "diameter": 6,
+    "height": 10,
+    "operation": "cut",
+    "name": "Upright"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     21.6,
+     5
+    ],
+    "diameter": 5.6,
+    "height": 40,
+    "operation": "cut",
+    "axis": "X",
+    "name": "Lying"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     60,
+     0,
+     0
+    ],
+    "length": 50,
+    "width": 30,
+    "height": 10,
+    "operation": "new_body",
+    "name": "Slotted"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     72,
+     15,
+     0
+    ],
+    "diameter": 6,
+    "height": 10,
+    "operation": "cut",
+    "name": "Beside"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     79.7,
+     15,
+     0
+    ],
+    "diameter": 8,
+    "height": 10,
+    "operation": "cut",
+    "name": "End1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     95,
+     15,
+     0
+    ],
+    "diameter": 8,
+    "height": 10,
+    "operation": "cut",
+    "name": "End2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     79.7,
+     11,
+     0
+    ],
+    "length": 15.3,
+    "width": 8,
+    "height": 10,
+    "operation": "cut",
+    "name": "Middle"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      130,
+      0
+     ],
+     [
+      156,
+      0
+     ],
+     [
+      153,
+      30
+     ],
+     [
+      130,
+      30
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": 9,
+    "distance": 20,
+    "operation": "new_body",
+    "name": "Sloped"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     150.7,
+     10,
+     -20
+    ],
+    "diameter": 6,
+    "height": 20,
+    "operation": "cut",
+    "name": "Leaning"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     180,
+     0,
+     0
+    ],
+    "length": 30,
+    "width": 20,
+    "height": 10,
+    "operation": "new_body",
+    "name": "Magnet"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     195,
+     10,
+     7
+    ],
+    "diameter": 5.1,
+    "height": 3,
+    "operation": "cut",
+    "name": "Pocket"
+   }
+  }
+ ]
+}

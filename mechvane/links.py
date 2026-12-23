@@ -63,6 +63,24 @@ def _occurrences(s, comps=None):
             for oid, o in raw.items()}
 
 
+def _placed(comps):
+    """Every place an occurrence stands in the design: (its record in `children`, [records from the root down to it], world
+    transform). More than one where a component above it is placed several times: a copied subassembly shares its parts'
+    occurrences with the original (#426)."""
+    by_id = {c["id"]: c for c in comps}
+
+    def walk(comp, chain, m):
+        for ch in comp.get("children", []):
+            down, t = chain + [ch], g.mat_mul(m, ch["transform"])
+            yield ch, down, t
+            if ch["component"] in by_id:
+                yield from walk(by_id[ch["component"]], down, t)
+
+    for c in comps:
+        if c.get("parent") is None:
+            yield from walk(c, [], g.IDENTITY)
+
+
 def _links(s):
     return {link["component"]: link for link in s.cmd("component.links").get("links", [])}
 

@@ -98,10 +98,11 @@ def enforce(s):
     stand as one block right before it, a sketch's own work plane right before the sketch.
     Returns what was moved and what SolidCraft refused to move."""
     moved, refused = [], []
-    for _ in range(200):
-        tl = timeline(s)["timeline"]
+    tl = timeline(s)["timeline"]
+    own, checked = owners(consumers(s, tl)), 0
+    # one move per owned item is the rule, a few more where a sketch takes its own work plane along (#426)
+    for _ in range(200 + 4 * len(tl)):
         index = {f["name"]: i for i, f in enumerate(tl)}
-        own = owners(consumers(s, tl))
         todo = None
         for item, owner in own.items():
             if item in refused:
@@ -113,27 +114,55 @@ def enforce(s):
             todo = (item, owner, j - 1 if i < j else j)
             break
         if todo is None:
-            return {"moved": moved, "refused": refused}
+            if len(moved) == checked:
+                return {"moved": moved, "refused": refused}
+            # reading the uses costs two calls per feature, so not after every move, only once the order stands: a move
+            # past the end-of-part marker can show or hide a projection
+            own, checked = owners(consumers(s, tl)), len(moved)
+            continue
         item, owner, position = todo
         try:
             s.cmd("timeline.reorder", {"feature": item, "position": position})
             moved.append({"sketch": item, "before": owner})
         except Exception:  # noqa: BLE001 - SolidCraft refuses moves that would break a feature
             refused.append(item)
+            continue
+        tl = timeline(s)["timeline"]
     raise RuntimeError("sketch rule did not settle")
 
 
-def delete_with_owned(s, feature):
-    """Delete `feature` and what it owns, nearest first. An owned item something else still needs
-    (a use the ownership rule cannot see) is kept."""
-    owned = owned_by(owners(consumers(s)), feature)
-    s.cmd("timeline.delete", {"features": [feature]})
-    deleted, kept = [feature], []
+def delete_with_owned(s, feature, keep_owned=False):
+    """Delete `feature` and what it owns, nearest first (not with `keep_owned`). An owned item something else still
+    needs (a use the ownership rule cannot see) is kept. What SolidCraft deletes along (a sketch takes the features
+    built on it) and what fails from now on is in the reply and in `warnings` (#426)."""
+    tl = timeline(s)["timeline"]
+    names = {f["id"]: f["name"] for f in tl}
+    owned = [] if keep_owned else owned_by(owners(consumers(s, tl)), feature)
+    deleted, kept, failing = [], [], {}
+
+    def delete(item):
+        r = s.cmd("timeline.delete", {"features": [item]})
+        gone = [names.get(i, str(i)) for i in r.get("deleted", [])]
+        deleted.extend([item] + [n for n in gone if n != item])
+        failing.update({f["feature"]: f["error"] for f in r.get("failing") or []})
+        return [n for n in gone if n != item]
+
+    along = delete(feature)
     for item in owned:
+        if item in deleted:
+            continue
         d = s.cmd("timeline.dependents", {"feature": item})
         if set(d.get("deleted_with_it", []) + d.get("would_fail", [])) - set(deleted):
             kept.append(item)
         else:
-            s.cmd("timeline.delete", {"features": [item]})
-            deleted.append(item)
-    return {"deleted": deleted, "kept": kept}
+            along += delete(item)
+    out = {"deleted": deleted, "kept": kept}
+    warnings = []
+    if along:
+        warnings.append(f"{', '.join(along)} went with {feature}: built on it.")
+    failing = [{"feature": n, "error": e} for n, e in failing.items() if n not in deleted]
+    if failing:
+        out["feature_errors"] = failing
+        warnings.append(f"{', '.join(f['feature'] for f in failing)} fail(s) after this change and is left out of the model "
+                        "(see feature_errors): fix it, or take the change back.")
+    return {**out, "warnings": warnings} if warnings else out

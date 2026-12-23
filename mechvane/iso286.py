@@ -3,7 +3,9 @@
 Tables are ISO 286-1 standard tolerance grades (IT5-IT11) and the fundamental
 deviations of the common shaft letters, in micrometres per nominal size range.
 Hole deviations follow the ISO 286-1 rules: A-H mirror the shaft (EI = -es),
-JS is symmetric, K/M/N (up to IT8) and P (up to IT7) use ES = -ei + delta.
+JS is symmetric, K/M/N (up to IT8) and P (up to IT7) use ES = -ei + delta; above
+that N has ES = 0 (-4 up to 3 mm) and P has ES = -ei, as for the keyways N9 and P9
+(https://sg.misumi-ec.com/tech-info/categories/technical_data/td01/a0061.html, JIS B 1301).
 Values verified against the sources in docs/research/2026-10-23-iso286-tabellen.md.
 """
 
@@ -39,7 +41,8 @@ SHAFT_EI = {
     "p": (6, 12, 15, 18, 22, 26, 32, 37, 43, 50, 56, 62, 68),
 }
 
-HOLE_MAX_GRADE = {"K": 8, "M": 8, "N": 8, "P": 7}
+HOLE_MAX_GRADE = {"K": 8, "M": 8}  # no delta and no value here above these grades
+DELTA_MAX_GRADE = {"K": 8, "M": 8, "N": 8, "P": 7}
 
 
 def _range_index(nominal: float) -> int:
@@ -88,9 +91,12 @@ def deviations(nominal: float, tolerance: str) -> tuple[int | float, int | float
         if low in SHAFT_ES:
             ei = -SHAFT_ES[low][i]
             return ei, ei + it
-        if letter in HOLE_MAX_GRADE:
-            if grade > HOLE_MAX_GRADE[letter]:
+        if letter in DELTA_MAX_GRADE:
+            if grade > HOLE_MAX_GRADE.get(letter, 99):
                 raise ValueError(f"{letter}{grade} not supported (up to {letter}{HOLE_MAX_GRADE[letter]})")
+            if grade > DELTA_MAX_GRADE[letter]:
+                es = -SHAFT_EI["p"][i] if letter == "P" else (-4 if i == 0 else 0)
+                return es - it, es
             delta = 0 if i == 0 else it - _it(grade - 1, i)
             es = -SHAFT_EI[low][i] + delta
             if letter == "M" and grade == 6 and 250 < nominal <= 315:

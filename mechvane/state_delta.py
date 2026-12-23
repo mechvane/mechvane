@@ -122,11 +122,14 @@ def snapshot(session: Any) -> dict:
     return res
 
 
-def diff(before: dict | None, after: dict | None) -> dict:
+def diff(before: dict | None, after: dict | None, added: list[str] | None = None,
+         idle: dict[str, str] | None = None) -> dict:
     """Compare before and after snapshots, returning a concise delta dict with warnings.
 
     Produces warnings when:
-      - A feature had no effect (volume and bounding box unchanged).
+      - A feature had no effect: SolidCraft says so (`idle`: {feature: its warning}), or volume, bounding box and
+        centre of mass are unchanged although the step added a feature that should change them (`added`: the names
+        of such features; None when the caller does not know).
       - The part split into multiple bodies (body count rises above 1).
       - A large jump occurred (volume changes by > 50% or bbox grows by > factor 2 in an axis).
     """
@@ -160,10 +163,14 @@ def diff(before: dict | None, after: dict | None) -> dict:
     bbox_before = before.get("bbox")
     bbox_after = after.get("bbox")
 
-    # 1. Feature had no effect: volume and bounding box unchanged
+    # 1. Feature had no effect
+    warnings += [f"{name} had no effect: {why}." for name, why in (idle or {}).items()]
     if vol_before > 0 and bodies_before > 0:
-        if abs(vol_diff) < 1e-4 and _bbox_equal(bbox_before, bbox_after) and bodies_after == bodies_before:
-            warnings.append("Feature had no effect: volume and bounding box unchanged.")
+        if (abs(vol_diff) < 1e-4 and _bbox_equal(bbox_before, bbox_after) and bodies_after == bodies_before
+                and before.get("center_of_mass") == after.get("center_of_mass")):
+            silent = None if added is None else [n for n in added if n not in (idle or {})]
+            if silent is None or silent:
+                warnings.append(f"{', '.join(silent) if silent else 'Feature'} had no effect: volume and bounding box unchanged.")
 
     # 2. Part split into multiple bodies (body count rises above 1)
     if bodies_after > 1 and bodies_after > bodies_before:

@@ -637,6 +637,32 @@ def json_entry_numbers(data: dict) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+def verify_work_quotes(filepath: Path, data: dict) -> list[dict]:
+    """Quotes of work sources (own books, #201) against the local PDF: work, place and verdict, never the text. The checker
+    (tools/book_check.py) and the books are private; without them the quote stays unchecked and says so."""
+    works = [(n + 1, q) for n, q in enumerate(data.get("quellen") or []) if q.get("werk") and q.get("zitat") and not q.get("url")]
+    if not works:
+        return []
+    tool = REPO_ROOT / "tools" / "book_check.py"
+    if tool.is_file():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("book_check", tool)
+        bc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bc)
+        checked = bc.check_quotes(data)
+    else:
+        checked = [dict(q, quelle=n, ergebnis="nicht pruefbar", seiten=[], fehler="tools/book_check.py fehlt") for n, q in works]
+    out = []
+    for c in checked:
+        place = ", ".join(x for x in (c["werk"], c.get("auflage", ""), c.get("stelle", "")) if x)
+        if c["seiten"]:
+            place += " (PDF-Seite " + ", ".join(str(s) for s in c["seiten"]) + ")"
+        out.append({"file": str(filepath), "entry": f"{data.get('id', filepath.stem)} / Quelle {c['quelle']}", "line": 0,
+                    "url": "", "work": place, "http": "lokal", "status_code": 0, "quote": c["ergebnis"], "numbers": "–",
+                    "numbers_found": 0, "numbers_total": 0, "missing_numbers": [], "error": c.get("fehler", "")})
+    return out
+
+
 def verify_json_entry(filepath: Path, fetcher: "SourceFetcher") -> list[dict]:
     """Catalog entry (katalog/eintraege/*/*.json): every source's literal `zitat` must be in its page; every number of
     `werte` must be found in at least one of the entry's pages (reported on the first reachable source)."""
@@ -644,7 +670,7 @@ def verify_json_entry(filepath: Path, fetcher: "SourceFetcher") -> list[dict]:
     results, texts = [], []
     for i, q in enumerate(data.get("quellen") or []):
         if q.get("werk") and not q.get("url"):
-            continue  # a work source (book, #201) has no page to fetch; it is checked locally, not here
+            continue  # a work source (book, #201) has no page to fetch: verify_work_quotes below
         entry = Entry(file_path=filepath, title=f"{data.get('id', filepath.stem)} / Quelle {i + 1}", line=0,
                       urls=[q.get("url", "")], quotes=[q["zitat"]] if q.get("zitat") else [])
         res = verify_entry_url(entry, q.get("url", ""), fetcher)
@@ -659,7 +685,7 @@ def verify_json_entry(filepath: Path, fetcher: "SourceFetcher") -> list[dict]:
         first["numbers_total"], first["numbers_found"] = len(numbers), len(numbers) - len(missing)
         first["numbers"] = f"{first['numbers_found']} von {first['numbers_total']}"
         first["missing_numbers"] = missing
-    return results
+    return results + verify_work_quotes(filepath, data)
 
 
 def verify_entry_url(entry: Entry, url: str, fetcher: SourceFetcher) -> dict:
@@ -724,7 +750,8 @@ def verify_entry_url(entry: Entry, url: str, fetcher: SourceFetcher) -> dict:
 def generate_markdown_report(results_by_file: dict[str, list[dict]], command_str: str = "python3 tools/check_sources.py") -> str:
     """Format verification results as GitHub-flavored markdown with summary, auffaellige Eintraege, and tables."""
     lines = []
-    total_sources = sum(len(res) for res in results_by_file.values())
+    works = [r for res in results_by_file.values() for r in res if r.get("work")]
+    total_sources = sum(len(res) for res in results_by_file.values()) - len(works)
     total_reachable = sum(sum(1 for r in res if r["status_code"] == 200) for res in results_by_file.values())
     total_unreachable = total_sources - total_reachable
 
@@ -769,6 +796,8 @@ def generate_markdown_report(results_by_file: dict[str, list[dict]], command_str
     lines.append(f"- **Nicht erreichbar:** {total_unreachable} von {total_sources} (Bot-Sperren, 404, Timeouts)")
     lines.append(f"- **Zitate bestätigt:** {total_quotes_confirmed} voll bestätigt, {total_quotes_partial} teilweise bestätigt, {total_quotes_failed} nicht gefunden")
     lines.append(f"- **Zahlenwerte bestätigt:** {total_nums_found} von {total_nums_checked} Werten im Quelltext nachgewiesen ({total_nums_found / max(1, total_nums_checked):.1%})")
+    if works:
+        lines.append(f"- **Zitate aus Werken:** {sum(r['quote'] == 'lokal belegt' for r in works)} von {len(works)} lokal belegt")
     lines.append("")
 
     lines.append("## Auffällige Einträge mit nicht gefundenen Zahlen")
@@ -810,6 +839,9 @@ def generate_markdown_report(results_by_file: dict[str, list[dict]], command_str
         lines.append("| :--- | :--- | :---: | :---: | :---: |")
         for r in entries_res:
             entry_col = f"{r['entry']} (L{r['line']})"
+            if r.get("work"):
+                lines.append(f"| {entry_col} | {r['work']} | {r['http']} | {r['quote']}{': ' + r['error'] if r['error'] else ''} | {r['numbers']} |")
+                continue
             url_col = f"[{r['url'][:60]}...]({r['url']})" if len(r['url']) > 60 else f"[{r['url']}]({r['url']})"
             lines.append(f"| {entry_col} | {url_col} | {r['http']} | {r['quote']} | {r['numbers']} |")
         lines.append("")

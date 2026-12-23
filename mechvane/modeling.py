@@ -4,10 +4,11 @@ plugins and tools: all or nothing, sketch rule, state delta, explained errors.""
 import json
 import math
 import re
+import zipfile
 
 from . import geometry as g, links, sc_errors, sc_locate, sketch_rule, state_delta
 from .documents import PART
-from .solidcraft import MEASURE_WORLD_FROM
+from .solidcraft import MEASURE_WORLD_FROM, SessionDead
 
 
 def compact(v):
@@ -69,13 +70,15 @@ def run_commands(doc, commands: list[dict], verbose: bool = False, script: str |
     cp = None
     snap_before = None
     failing_before = set()
+    before = {}
     if doc.kind == PART:
         try:
             cp = doc.session.cmd("edit.checkpoint").get("checkpoint")
         except Exception:
             cp = None
         try:
-            failing_before = set(_failing(doc.session.cmd("document.inspect", {"measure": False})))
+            before = doc.session.cmd("document.inspect", {"measure": False})
+            failing_before = set(_failing(before))
         except Exception:
             pass
         try:
@@ -110,17 +113,22 @@ def run_commands(doc, commands: list[dict], verbose: bool = False, script: str |
         # not in the user's window: enforce moves every sketch of the design, also the ones the user placed (#181)
         try:
             out["sketch_rule"] = sketch_rule.enforce(doc.session)
+        except SessionDead:
+            raise
         except Exception as e:
             if cp is not None:
                 _restore(doc.session, cp, forget=False)
             raise RuntimeError(f"sketch rule failed, rolled back batch: {e}") from e
+        try:
+            insp = doc.session.cmd("document.inspect")
+        except Exception:
+            insp = None
         if snap_before is not None:
             try:
-                out["delta"] = state_delta.diff(snap_before, state_delta.snapshot(doc.session))
+                out["delta"] = state_delta.diff(snap_before, state_delta.snapshot(doc.session), *_effects(before, insp))
             except Exception:
                 pass
         try:
-            insp = doc.session.cmd("document.inspect")
             broken = _feature_errors(doc.session, insp, failing_before)
             if broken:
                 out["feature_errors"] = broken
@@ -139,6 +147,9 @@ def run_commands(doc, commands: list[dict], verbose: bool = False, script: str |
                 out["part_end"] = back
         except Exception:
             pass
+    lost = doc.session.dead()
+    if lost:  # it ended after the batch, while the report was read: what the batch made is gone with it
+        raise SessionDead(lost)
     if cp is not None:
         _restore(doc.session, cp)
     return out
@@ -156,6 +167,8 @@ def _run_script(session, source: str, dry_run: bool = False):
 
 def _script_error(e) -> Exception:
     """A failed script as one readable error: message, line, the failing step and what was expected."""
+    if isinstance(e, SessionDead):
+        return SessionDead(str(e))  # nothing was rolled back: the design is gone up to its last save
     text = str(e)
     start = text.find("{")
     try:
@@ -214,8 +227,37 @@ def _kept_feature_error_reply(e) -> dict | None:
     return {"results": []}
 
 
+# features that are there to add or remove material; SolidCraft's own warning covers the others
+_MATERIAL_FEATURES = {f"{t}Feature" for t in (
+    "Box", "Cylinder", "Cone", "Sphere", "Torus", "Wedge", "Coil", "Pipe", "Extrude", "Revolve", "Sweep", "Loft", "Rib", "Web",
+    "Hole", "Fillet", "Chamfer", "Shell", "Combine", "Mirror", "Emboss", "Thicken", "OffsetFaces", "Scale", "Draft")}
+_NO_MATERIAL = re.compile(r"\b(removes|adds) no material\b")
+
+
+def _effects(before: dict, after: dict | None) -> tuple[list | None, dict | None]:
+    """What a step did to the history, for the "no effect" warning: the names of new features that should change the
+    material, and {feature: SolidCraft's warning} where one now says it does not. A rename, a parameter, a colour, an
+    edit that moves a hole or a query is neither (#426). (None, None) when the history could not be read."""
+    if not before or after is None:
+        return None, None
+    old = {f["id"]: f for f in before.get("timeline", [])}
+    live = [f for f in after.get("timeline", []) if not (f.get("suppressed") or f.get("rolled_back") or f.get("error"))]
+    added = [f["name"] for f in live if f["id"] not in old
+             and (f["type"] in _MATERIAL_FEATURES or f["type"].endswith("PatternFeature"))]
+    idle = {f["name"]: f["warning"] for f in live if _NO_MATERIAL.search(f.get("warning") or "")
+            and not _NO_MATERIAL.search(old.get(f["id"], {}).get("warning") or "")}
+    return added, idle
+
+
 def _failing(insp: dict) -> dict:
     return {f["name"]: f["error"] for f in insp.get("timeline", []) if isinstance(f, dict) and f.get("error")}
+
+
+def took_back(e) -> bool:
+    """Whether an error raised by run_commands left the document as it was before the batch."""
+    if isinstance(e, SessionDead) or isinstance(e.__cause__, SessionDead):
+        return False  # nothing was: the session is gone, and a file a save step wrote is the newest state there is
+    return _kept_feature_error_reply(e.__cause__ or e) is None
 
 
 def _failed_step(e) -> dict | None:
@@ -550,6 +592,28 @@ def rolled_back(doc, insp: dict | None = None) -> dict | None:
     return {"position": marker, "total_features": len(tl), "rolled_back": names,
             "message": (f"Part end is not at the end (position {marker} of {len(tl)}, before {names[0]!r}); {len(names)} feature(s) "
                         f"rolled back. Call part_end({doc.name!r}) to roll to the end.")}
+
+
+def rolled_back_file(ws, path) -> str | None:
+    """As `rolled_back`, the message for a part file as it stands on disk (#430); None too when it cannot be read."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            d = json.loads(z.read("document.json"))
+        marker, names = d.get("marker"), [f["name"] for f in d["features"]]
+    except Exception:  # noqa: BLE001 - another container format: SolidCraft reads it
+        try:
+            r = ws.reader(path)
+        except Exception:  # noqa: BLE001 - missing or damaged: reported where the file is used
+            return None
+        try:
+            d = r.cmd("document.inspect", {"measure": False})
+            marker, names = d.get("marker"), [f["name"] for f in d.get("timeline", [])]
+        finally:
+            r.close()
+    if marker is None or marker >= len(names):
+        return None
+    return (f"The file was saved with the part end at position {marker} of {len(names)}, before {names[marker]!r}: "
+            f"{len(names) - marker} feature(s) are rolled back and missing in the assembly.")
 
 
 # what SolidCraft reads in a joint side (JointOriginArg); it ignores other keys, so they are refused here (#396)

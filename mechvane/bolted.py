@@ -28,29 +28,58 @@ _ACTIVE_SCOPES: contextvars.ContextVar[tuple["_RollbackScope", ...]] = contextva
 
 
 def _ensure_standard_part(ws, norm: str, size: str, length: float | None = None,
-                          folder: str | Path | None = None) -> Path:
-    """Ensure a standard part exists in `folder` (default: `ws.root`), creating it via standard_parts if needed."""
+                          folder: str | Path | None = None, notes: list[str] | None = None) -> Path:
+    """Ensure a standard part exists in `folder` (default: `ws.root`), creating it via standard_parts if needed.
+
+    A file whose parameters were changed is no longer that part: it stays as it is (someone wanted it so, other assemblies may use
+    it) and the part gets a file of its own, `<designation>_2` (#424). The same for a long screw that an earlier version threaded up
+    to the head, and for a file that is another standard part or none (#430). `notes` takes a text for each file not reused or replaced."""
     sp = standard_parts.spec(norm, size, length)
     desig = sp["standard"]["designation"].replace(" ", "_")
     expected_std = sp["standard"]
 
-    target = Path(folder) / f"{desig}.solidcraft" if folder is not None else None
-    p = ws._path(desig, target)
-    open_doc = _open_part_doc(ws, p)
-    if open_doc or p.is_file():
+    base, n = desig, 1
+    skipped = []
+
+    def tell(path: Path) -> Path:
+        if notes is not None:
+            notes.extend(f"{x} and was not used; the connection uses {path.name}" for x in skipped)
+        return path
+
+    while True:
+        target = Path(folder) / f"{desig}.solidcraft" if folder is not None else None
+        p = ws._path(desig, target)
+        open_doc = _open_part_doc(ws, p)
+        if not open_doc and not p.is_file():
+            break
         doc = open_doc or _part_doc(ws, p)
         meta = doc.metadata().get("standard")
-        if (meta and meta.get("norm") == expected_std["norm"]
-                and meta.get("size") == expected_std["size"]
-                and meta.get("dimensions") == expected_std.get("dimensions")):
-            return doc.path
+        why = None if meta else f"{p.name} is not a standard part"
+        if meta and any(meta.get(k) != expected_std.get(k) for k in ("norm", "size", "length")):
+            why = f"{p.name} is {meta.get('designation') or 'another standard part'}, not {expected_std['designation']},"
+        elif meta:
+            changed = standard_parts.changed_dimensions(doc.session, meta)
+            if changed:
+                why = f"{p.name} no longer has the dimensions of its name ({', '.join(changed)})"
+            elif meta.get("dimensions") == expected_std.get("dimensions"):
+                return tell(doc.path)
+        if why:
+            skipped.append(why)
+            n += 1
+            desig = f"{base}_{n}"
+            continue
         for sc in _ACTIVE_SCOPES.get():
             sc.ensure_backed_up(p)
         doc_name = doc.name
         ws.close(doc_name)
-        # The file on disk no longer matches the standard: rebuild it in place.
+        # the same norm, size and length, unchanged, with dimensions of an earlier version: rebuild it in place
         res = standard_parts.create(ws, norm, size, length=length, name=doc_name, path=str(p), overwrite=True)
-        return Path(res["path"])
+        if notes is not None:
+            was, now = meta.get("dimensions") or {}, expected_std["dimensions"]
+            diff = ", ".join(f"{k} {format(was[k], 'g') + ' mm' if k in was else 'unknown'} -> {v:g} mm" for k, v in now.items() if was.get(k) != v)
+            notes.append(f"{p.name} was made anew, its dimensions were not those of {expected_std['designation']} ({diff}); "
+                         "other assemblies that use the file get them too")
+        return tell(Path(res["path"]))
 
     for sc in _ACTIVE_SCOPES.get():
         sc.track_new_file(p)
@@ -58,7 +87,7 @@ def _ensure_standard_part(ws, norm: str, size: str, length: float | None = None,
     while doc_name in ws.docs:
         doc_name, k = f"{desig}_{k}", k + 1
     res = standard_parts.create(ws, norm, size, length=length, name=doc_name, path=str(p))
-    return Path(res["path"])
+    return tell(Path(res["path"]))
 
 
 def _find_live_doc(ws, doc, fpath: Path):
@@ -1012,13 +1041,39 @@ def _check_stack(ws, doc, p0, dir_w, penetrated, parts, head_room=0.0) -> list[s
     return notes
 
 
-def _screw_length(size: str, required: float, norm: str, notes: list[str]) -> float:
-    """The preferred length; when there is none, an air gap that made the grip long is part of the reason."""
+def _screw_length(size: str, required: float, norm: str, notes: list[str], limit: float) -> float:
+    """The preferred length; when there is none, an air gap that made the grip long is part of the reason.
+
+    Where the plain shank of that length would end deeper than `limit` below the head (plastic needs almost all of the thread), a
+    length in steps of 5 mm: Keller & Kalmbach lists M8, M10 and M12 of ISO 4762 so up to 95 mm (checked 2026-12-23) (#430)."""
     try:
-        return hole_tables.preferred_screw_length(size, required, norm=norm)
+        length = hole_tables.preferred_screw_length(size, required, norm=norm)
     except ValueError as e:
         gaps = [n for n in notes if n.startswith("air gap")]
         raise ValueError("; ".join([str(e), *gaps])) from None
+    step = math.ceil((required - 1e-4) / 5.0) * 5.0
+    if step < length and _shank(norm, size, length) > limit + 1e-4 >= _shank(norm, size, step):
+        notes.append(f"{step:g} mm is not a preferred length of {norm} {size}, check that it can be bought: the next preferred one, "
+                     f"{length:g} mm, has its thread too far down")
+        return step
+    return length
+
+
+def _shank(norm: str, size: str, length: float) -> float:
+    return standard_parts.unthreaded_length(standard_parts.spec(norm, size, length)["standard"])
+
+
+def _check_thread_reach(norm: str, size: str, length: float, required: float, limit: float, what: str) -> None:
+    """A long screw has a plain shank under its head: raise when the shank ends deeper than `limit` below the head (mm)."""
+    std = standard_parts.spec(norm, size, length)["standard"]
+    shank = standard_parts.unthreaded_length(std)
+    if shank <= limit + 1e-4:
+        return
+    thread = std["dimensions"]["b"]
+    longest = limit + thread
+    hint = f"; a screw of {required:.1f} to {longest:.1f} mm fits (length_override)" if longest >= required - 1e-4 else "; no screw length fits here"
+    raise ValueError(f"{std['designation']} has only {thread:g} mm of thread, its plain shank reaches {shank:.1f} mm below the head, but "
+                     f"{what} {limit:.1f} mm below it{hint}")
 
 
 def preview_bolted_connection(
@@ -1170,7 +1225,7 @@ def preview_bolted_connection(
                 )
         else:
             try:
-                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes)
+                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes, grip_length)
             except ValueError as e:
                 if parts is None:
                     pen_names = [p["occurrence"]["name"] for p in penetrated]
@@ -1180,12 +1235,15 @@ def preview_bolted_connection(
                 raise
 
         actual_eng = screw_length - grip_length
+        _check_thread_reach(screw_norm, canon_size, screw_length, req_length, grip_length, "the tapped hole starts")
         blind_info = hole_tables.blind_hole_depths(canon_size, material=mat, screw_engagement=actual_eng)
 
         last_thickness = penetrated[-1]["thickness"]
         if blind_info["total_depth"] > last_thickness + 1e-4:
             raise ValueError(
-                f"drill total depth including tip ({blind_info['total_depth']:.1f} mm) exceeds bottom plate thickness ({last_thickness:.1f} mm)"
+                f"drill total depth including tip ({blind_info['total_depth']:.1f} mm) exceeds bottom plate thickness ({last_thickness:.1f} mm): "
+                f"{blind_info['thread_depth']:.1f} mm thread for the {screw_length:g} mm screw + {blind_info['runout']:.1f} mm overhang "
+                f"(DIN 76-1 e1) + {blind_info['point_depth']:.1f} mm drill point; use a thicker plate, a smaller size or a through connection"
             )
     elif is_insert:
         r_spec = standard_parts.spec("Ruthex", canon_size)["standard"]
@@ -1200,7 +1258,7 @@ def preview_bolted_connection(
                 )
         else:
             try:
-                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes)
+                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes, grip_length)
             except ValueError as e:
                 if parts is None:
                     pen_names = [p["occurrence"]["name"] for p in penetrated]
@@ -1209,6 +1267,7 @@ def preview_bolted_connection(
                     ) from None
                 raise
 
+        _check_thread_reach(screw_norm, canon_size, screw_length, req_length, grip_length, "the insert starts")
         penetration_in_hole = screw_length - grip_length
         if penetration_in_hole > m_hole["min_depth"] + 1e-4:
             raise ValueError(
@@ -1242,7 +1301,7 @@ def preview_bolted_connection(
                 )
         else:
             try:
-                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes)
+                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes, grip_length + h_nut_w)
             except ValueError as e:
                 if parts is None:
                     pen_names = [p["occurrence"]["name"] for p in penetrated]
@@ -1250,6 +1309,8 @@ def preview_bolted_connection(
                         f"{e}; penetrated parts: {pen_names}; use 'parts' to restrict bolted connection to specific occurrences"
                     ) from None
                 raise
+
+        _check_thread_reach(screw_norm, canon_size, screw_length, req_length, grip_length + h_nut_w, "the nut sits")
 
     clearance_d = hole_tables.clearance_hole(canon_size, sc_fit)
 
@@ -1639,11 +1700,13 @@ def bolted_connection(
             raise SolidCraftError(f"component.update_links failed for bolted part(s): {msgs}")
 
         # Step 2: Ensure standard parts next to the assembly so project subfolders stay self-contained (#196)
-        screw_path = _ensure_standard_part(ws, screw_norm, canon_size, length=screw_length, folder=asm_dir)
-        washer_path = _ensure_standard_part(ws, "ISO 7089", canon_size, folder=asm_dir) if washer_head else None
-        nut_washer_path = _ensure_standard_part(ws, "ISO 7089", canon_size, folder=asm_dir) if washer_nut else None
-        nut_path = _ensure_standard_part(ws, "ISO 4032", canon_size, folder=asm_dir) if effective_type == "through" else None
-        insert_path = _ensure_standard_part(ws, "Ruthex", canon_size, folder=asm_dir) if effective_type == "insert" else None
+        part_notes: list[str] = []
+        screw_path = _ensure_standard_part(ws, screw_norm, canon_size, length=screw_length, folder=asm_dir, notes=part_notes)
+        washer_path = _ensure_standard_part(ws, "ISO 7089", canon_size, folder=asm_dir, notes=part_notes) if washer_head else None
+        nut_washer_path = _ensure_standard_part(ws, "ISO 7089", canon_size, folder=asm_dir, notes=part_notes) if washer_nut else None
+        nut_path = _ensure_standard_part(ws, "ISO 4032", canon_size, folder=asm_dir, notes=part_notes) if effective_type == "through" else None
+        insert_path = _ensure_standard_part(ws, "Ruthex", canon_size, folder=asm_dir, notes=part_notes) if effective_type == "insert" else None
+        part_notes = list(dict.fromkeys(part_notes))  # both washers are one file
 
         # Step 3: Insert fasteners into assembly
         meta = doc.metadata()
@@ -1943,7 +2006,7 @@ def bolted_connection(
         doc.set_metadata(curr_meta)
         doc.save()
 
-        warnings = prev["warnings"] + list(links_res.get("warnings", []))
+        warnings = prev["warnings"] + part_notes + list(links_res.get("warnings", []))
         warnings += moved_parts_warnings(poses_before, links._occurrences(s), "the bolted connection", session=s)
         return dict(conn_record, warnings=warnings)
 

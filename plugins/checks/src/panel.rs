@@ -52,11 +52,10 @@ type Names = HashMap<String, Vec<(String, u64)>>;
 /// Names of the faces and edges of every body with their index, as `model.faces` / `model.edges` report them.
 fn name_index(design: &Design) -> (Names, Names) {
     let (mut faces, mut edges) = (Names::new(), Names::new());
-    for (body, _) in &design.bodies {
+    for (body, ex) in &design.bodies {
         let Some(b) = body["name"].as_str() else { continue };
-        for (cmd, key, map) in [("model.faces", "faces", &mut faces), ("model.edges", "edges", &mut edges)] {
-            let Ok(r) = common::run(cmd, json!({"body": b})) else { continue };
-            for f in r[key].as_array().into_iter().flatten() {
+        for (list, map) in [(&ex.faces, &mut faces), (&ex.edges, &mut edges)] {
+            for f in list {
                 if let (Some(n), Some(i)) = (f["name"].as_str(), f["index"].as_u64()) {
                     map.entry(n.to_string()).or_default().push((b.to_string(), i));
                 }

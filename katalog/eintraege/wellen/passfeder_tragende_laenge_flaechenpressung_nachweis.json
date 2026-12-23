@@ -59,23 +59,16 @@
     },
     {
       "name": "Richtwert-Bereich Gesamtlänge zu Wellendurchmesser l / d (vericon)",
-      "bereich": [1.2, 1.5],
+      "bereich": [
+        1.2,
+        1.5
+      ],
       "einheit": ""
     },
     {
       "name": "Überschlägige tragende Höhe h' mit Kantenbruch-Abzug (vericon)",
       "wert": "0,45 · h",
       "einheit": "mm"
-    },
-    {
-      "name": "Rechenbeispiel baouch.fr (d = 40 mm, T = 200 Nm, Passfeder 12x8 Form A, t1 = 5,0 mm, S235-Nabe Re = 235 MPa, S = 2): erforderliche Gesamtlänge -> Normlänge",
-      "wert": 45,
-      "einheit": "mm"
-    },
-    {
-      "name": "Rechenbeispiel baouch.fr (l = 45 mm, l_p = 33 mm): Naben-Flächenpressung p_m",
-      "wert": 101.0,
-      "einheit": "MPa"
     }
   ],
   "geltungsbereich": {
@@ -150,8 +143,8 @@
       "abgerufen": "2026-12-22"
     }
   ],
-  "begruendung": "Das Torsionsmoment T erzeugt am Wellendurchmesser d die Umfangskraft F = 2 · T / d, die von der Passfeder über ihre gerade Flanke der Länge l_tr auf die Wellennut (Tiefe t1) und auf die Nabennut (tragende Höhe h − t1 bzw. t2) übertragen wird (baouch.fr, eAssistant, Schweizer-FN). Bei rundstirnigen Passfedern (Form A) tragen die halbkreisförmigen Enden nicht an den geraden Nutflanken, sodass b von der Gesamtlänge l abzuziehen ist (l_tr = l − b; vericon, baouch.fr, eAssistant). Wegen der in DIN 6885 geringeren Nabennuttiefe gegenüber der Wellennuttiefe (z. B. 3 mm statt 5 mm bei 12×8) ist meist die Nabenpressung und nicht die Scherspannung maßgebend (baouch.fr, vericon). Da sich Welle und Nabe unter Torsion verformen, konzentriert sich die Pressung zur Lasteinleitungsseite hin, weshalb Längen über l_tr > 1,3 · d (bzw. l > 1,5 · d) kaum noch zur Momentübertragung beitragen (eAssistant Kap. 16.14/16.15, vericon, baouch.fr Sec. 5); bei zwei Passfedern führt fertigungsbedingtes Ungleich-Tragen zur Abminderung mit φ = 0,75 (eAssistant Kap. 16.7, vericon).",
-  "ausnahmen": "(1) Abweichende Modellierung der tragenden Höhe: vericon.online setzt vereinfacht h' ≈ 0,45 · h (wegen Fasen/Radien an Nut und Feder) an und baouch.fr bzw. Schweizer-FN rechnen mit h − t1 (Nabe) bzw. t1 (Welle), während DIN 6892 Methode B/eAssistant Kap. 16.4 die 45°-Schrägungen bzw. Rundungen r, s1, s2 und die Wellenkrümmung explizit über t_1tr und t_2tr abzieht. baouch.fr weist zudem darauf hin, dass die grobe Lehrbuch-Vereinfachung h / 2 für die Nabe unsicher bzw. nicht konservativ ist. (2) Unterschiedliche Formbezeichnung für einseitig rund/gerade: eAssistant/DIN 6892 bezeichnet die kombinierte Form (l_tr = l − b/2) als Form AB und Form C (Abdrückschraubenlöcher) als rundstirnig (l_tr = l − b), während baouch.fr die einseitig gerundete Form als Form C (l_p = l − b/2) führt. (3) Grenzen von Methode C (eAssistant Kap. 16.14): Nur für reines Torsionsmoment ohne Richtungsumkehr (bei Wechselmoment ist Methode B nötig), l_tr <= 1,3 · d und i <= 2. (4) Zwei Passfedern bei spröden Werkstoffen: Für Grauguss liegen laut eAssistant Kap. 16.7 keine gesicherten Erkenntnisse zum Traganteil bei zwei Passfedern vor.",
+  "begruendung": "Das Torsionsmoment T erzeugt am Wellendurchmesser d die Umfangskraft F = 2 · T / d, die von der Passfeder über ihre gerade Flanke der Länge l_tr auf die Wellennut (Tiefe t1) und auf die Nabennut (tragende Höhe h − t1) übertragen wird (baouch.fr, eAssistant, Schweizer-FN). Bei rundstirnigen Passfedern (Form A) tragen die halbkreisförmigen Enden nicht an den geraden Nutflanken, sodass b von der Gesamtlänge l abzuziehen ist (l_tr = l − b; vericon, baouch.fr, eAssistant). Wegen der geringeren tragenden Höhe in der Nabe (h − t1 = 3 mm gegenüber t1 = 5 mm in der Welle bei 12×8) ist meist die Nabenpressung und nicht die Scherspannung maßgebend (baouch.fr, vericon). Da sich Welle und Nabe unter Torsion verformen, konzentriert sich die Pressung zur Lasteinleitungsseite hin, weshalb größere Längen (Grenze l_tr = 1,3 · d nach DIN 6892 Methode C, Faustregel für die Gesamtlänge l bis 1,5 · d) kaum noch zur Momentübertragung beitragen (eAssistant Kap. 16.14/16.15, vericon, baouch.fr Sec. 5); bei zwei Passfedern führt fertigungsbedingtes Ungleich-Tragen zur Abminderung mit φ = 0,75 (eAssistant Kap. 16.7, vericon).",
+  "ausnahmen": "(1) Abweichende Modellierung der tragenden Höhe: vericon.online setzt vereinfacht h' ≈ 0,45 · h (wegen Fasen/Radien an Nut und Feder) an und baouch.fr bzw. Schweizer-FN rechnen mit h − t1 (Nabe) bzw. t1 (Welle), während DIN 6892 Methode B/eAssistant Kap. 16.4 die 45°-Schrägungen bzw. Rundungen r, s1, s2 und die Wellenkrümmung explizit in den tragenden Nuttiefen t_1tr und t_2tr berücksichtigt. baouch.fr weist zudem darauf hin, dass die grobe Lehrbuch-Vereinfachung h / 2 für die Nabe unsicher bzw. nicht konservativ ist. (2) Unterschiedliche Formbezeichnung für einseitig rund/gerade: eAssistant/DIN 6892 bezeichnet die kombinierte Form (l_tr = l − b/2) als Form AB und Form C als rundstirnig (l_tr = l − b), während baouch.fr die einseitig gerundete Form als Form C (l_p = l − b/2) führt. (3) Grenzen von Methode C (eAssistant Kap. 16.14): Nur für reines Torsionsmoment ohne Richtungsumkehr (bei Wechselmoment ist Methode B nötig), l_tr <= 1,3 · d und i <= 2. (4) Zwei Passfedern bei spröden Werkstoffen: Für Grauguss liegen laut eAssistant Kap. 16.7 keine gesicherten Erkenntnisse zum Traganteil bei zwei Passfedern vor.",
   "haerte": "hinweis",
   "pruefstatus": "offen",
   "beziehungen": [

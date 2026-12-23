@@ -16,7 +16,8 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
             .unwrap_or_else(|| catalog_value(CATALOG_ENTRY, &["grenzdurchmesser"]).unwrap_or(DEFAULT_MAX));
         let src = rule_source(CATALOG_ENTRY);
         let d_build = unit(profile.build_direction);
-        for (_, ex) in &design.bodies {
+        for (body, ex) in &design.bodies {
+            findings.extend(ex.guess_finding(RULE, body).map(|f| finding(f, &src)));
             for h in &ex.holes {
                 let d = h.diameter();
                 if dot(h.axis, d_build).abs() < 0.1 && d > max + 1e-4 {

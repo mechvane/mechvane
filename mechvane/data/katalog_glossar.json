@@ -2517,10 +2517,19 @@
 "frästasche",
 "kavität"
 ],
+"machined parts": [
+"zerspanung"
+],
+"width": [
+"breite"
+],
+"width ratio": [
+"breite",
+"verhältnis"
+],
 "pocket depth": [
 "taschentiefe",
-"kavitätstiefe",
-"tiefe"
+"kavitätstiefe"
 ],
 "cavity": [
 "kavität",

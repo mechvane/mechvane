@@ -5,6 +5,12 @@ use serde_json::{Value, json};
 
 const TABLE: &str = include_str!("../../../mechvane/data/thread_engagement.json");
 
+/// How much deeper than its thread a tapped blind hole of `size` is drilled (mm): e1 of DIN 76-1 table 2 (#424).
+pub fn overhang(size: &str) -> Res<f64> {
+    let t: Value = serde_json::from_str(TABLE).map_err(|e| invalid("size", e))?;
+    t["blind_hole_overhang"]["e1"][size].as_f64().ok_or_else(|| invalid("size", format!("no blind hole overhang known for {size}")))
+}
+
 pub struct Engagement { pub name: String, pub factor: f64, pub verified: bool, pub source: String }
 
 /// The factor for the asked material, else for the one SolidCraft has on the threaded body. A blind thread in a material without

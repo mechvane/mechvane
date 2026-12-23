@@ -18,10 +18,8 @@
       "id": "f2",
       "frage": "Welche Hauptabmessungen (Bohrung, Außendurchmesser, Breite, Kantenabstand) haben die Rillenkugellager der Reihen 6000 bis 6005 nach DIN 625-1?",
       "art": "regel",
-      "status": "beantwortet",
-      "eintraege": [
-        "din625_rillenkugellager_hauptabmessungen"
-      ]
+      "status": "offen",
+      "eintraege": []
     },
     {
       "id": "f3",
@@ -279,8 +277,10 @@
       "id": "f31",
       "frage": "Wie berechnet man die Bezugsviskosität ν1 eines Wälzlagers aus mittlerem Lagerdurchmesser dm und Drehzahl n in den Bereichen unter und ab 1000 min⁻¹?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_viskositaetsverhaeltnis_kappa_mischreibung"
+      ]
     },
     {
       "id": "f32",
@@ -299,6 +299,13 @@
     {
       "id": "f34",
       "frage": "Wie ermittelt man die innere Axialkraft und die resultierende Axialbelastung Fa bei angestellten Schrägkugel- und Kegelrollenlagerungen in O- oder X-Anordnung?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f35",
+      "frage": "Wie bestimmt man aus der ISO-VG-Viskositätsklasse bei 40 °C (nach ISO 3448) und der Betriebstemperatur die tatsächliche Betriebsviskosität ν eines Schmieröls?",
       "art": "berechnung",
       "status": "offen",
       "eintraege": []

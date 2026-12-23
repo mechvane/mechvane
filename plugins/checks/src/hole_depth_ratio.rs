@@ -13,7 +13,8 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
         let max = profile.cfg["max_hole_depth_factor"].as_f64()
             .unwrap_or_else(|| catalog_value(CATALOG_ENTRY, &["typisch machbare"]).unwrap_or(DEFAULT_MAX));
         let src = rule_source(CATALOG_ENTRY);
-        for (_, ex) in &design.bodies {
+        for (body, ex) in &design.bodies {
+            findings.extend(ex.guess_finding(RULE, body).map(|f| finding(f, &src)));
             for h in &ex.holes {
                 if h.has_cbore() { continue }
                 let depth_val = eval_length(&h.feature["definition"]["depth"], h.length);

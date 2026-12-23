@@ -46,6 +46,7 @@ _LUECKE_ID = re.compile(r"\bl-\d{8}-[0-9a-f]{6}\b")  # a dossier never points at
 ID_RE = re.compile(r"^[a-z0-9_]+$")
 DECKEL = 3  # new dossiers per quota week (ADR 0005, user 2026-12-04)
 NACHFRAGE_TAGE = 30
+VERGEBEN_TAGE = 7  # so long a question given to a nightly run is not given to another one
 # Project details must not reach a public dossier: file paths and CAD document names are the usual carriers.
 _PRIVATE_HINT = re.compile(r"(?:[A-Za-z]:\\|/(?:root|home|Users|tmp)/|\.(?:sc|solidcraft|step|stp|ipt|iam|f3d)\b)", re.I)
 _STOP = set("""aber alle als also auch auf aus bei beim bis das dass dem den der des die dies diese dieser durch ein eine einem
@@ -396,15 +397,17 @@ def deckel(repo: Path = REPO_ROOT, now: Optional[dt.datetime] = None, ref: Optio
 
 
 def naechste(n: int = 3, dossiers: Optional[List[Dict[str, Any]]] = None, eintraege: Optional[List[Dict[str, Any]]] = None,
-             meldungen: Optional[List[Dict[str, Any]]] = None, now: Optional[dt.datetime] = None) -> List[Dict[str, Any]]:
+             meldungen: Optional[List[Dict[str, Any]]] = None, now: Optional[dt.datetime] = None,
+             vergeben: Iterable[Tuple[str, str]] = ()) -> List[Dict[str, Any]]:
     """The next open guiding questions: demand high, maturity low, older dossier first; at most one question per dossier
-    per pick round, so one topic does not take the whole night."""
+    per pick round, so one topic does not take the whole night. vergeben: (dossier, question) pairs another run works on."""
+    vergeben = set(vergeben)
     dossiers = load(include_private=False) if dossiers is None else dossiers
     eintraege = katalog.load(validate_entries=False, include_private=False) if eintraege is None else eintraege
     meldungen = luecken() if meldungen is None else meldungen
     ranked = []
     for d in dossiers:
-        offen = [q for q in d["leitfragen"] if q["status"] == "offen"]
+        offen = [q for q in d["leitfragen"] if q["status"] == "offen" and (d["id"], q["id"]) not in vergeben]
         if not offen:
             continue
         r = reifegrad(d, eintraege)
@@ -418,6 +421,27 @@ def naechste(n: int = 3, dossiers: Optional[List[Dict[str, Any]]] = None, eintra
                 out.append({"dossier": d["id"], "leitfrage": q["id"], "frage": q["frage"], "art": q["art"],
                             "bereich": d["bereich"], "reifegrad": r["name"]})
         runde += 1
+    return out
+
+
+def vergebene(ordner: Path, nr: str, heute: dt.date, zweige: Optional[Iterable[str]] = None, tage: int = VERGEBEN_TAGE) -> set:
+    """(dossier, question) pairs the queue gave to a run in the last `tage` days (assign-<nr>-<yyyymmdd>.json). Their answers may
+    wait for review on a branch, so main still shows them open (#435); after that time an unanswered question comes back.
+    The own file of today does not count: a second attempt keeps its questions. zweige: the branches that exist; a run that left
+    none (`<prefix>/<nr>-<yyyymmdd>`) blocks nothing. An unreadable file is skipped."""
+    da = None if zweige is None else {z.rsplit("/", 1)[-1] for z in zweige}
+    out = set()
+    for f in sorted(ordner.glob("assign-*-*.json")):
+        m = re.fullmatch(r"assign-(\d+)-(\d{8})\.json", f.name)
+        try:
+            tag = dt.datetime.strptime(m.group(2), "%Y%m%d").date() if m else None
+            if tag is None or not 0 <= (heute - tag).days < tage or (m.group(1) == nr and tag == heute):
+                continue
+            if da is not None and f"{m.group(1)}-{m.group(2)}" not in da:
+                continue
+            out |= {(p["dossier"], p["leitfrage"]) for p in json.loads(f.read_text(encoding="utf-8"))}
+        except (OSError, ValueError, TypeError, KeyError) as e:
+            print(f"{f.name} skipped: {e}", file=sys.stderr)
     return out
 
 
@@ -546,6 +570,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_n.add_argument("--n", type=int, default=3)
     p_n.add_argument("--json", action="store_true")
     p_n.add_argument("--ref", help="read dossiers and entries from this git ref (the queue: origin/main), not the working tree")
+    p_n.add_argument("--vergeben", type=Path, metavar="DIR", help="leave out questions given to other runs lately (the queue: build/queue)")
+    p_n.add_argument("--auftrag", default="", help="with --vergeben: number of the own standing order")
+    p_n.add_argument("--zweige", help="with --vergeben: existing branches, separated by white space; only runs that left one count")
+    p_n.add_argument("--heute", help="with --vergeben: date of the night, yyyymmdd (default: today)")
     sub.add_parser("deckel")
     p_p = sub.add_parser("pruefen")
     p_p.add_argument("files", nargs="+", type=Path)
@@ -559,15 +587,18 @@ def main(argv: Optional[List[str]] = None) -> int:
             offen = sum(q["status"] == "offen" for q in d["leitfragen"])
             print(f"{d['id']:40} {r['stufe']} {r['name']:12} offen {offen:3}  {r['fehlt']}")
     elif a.cmd == "naechste":
+        heute = dt.datetime.strptime(a.heute, "%Y%m%d").date() if a.heute else dt.date.today()
+        weg = vergebene(a.vergeben, a.auftrag, heute, a.zweige.split() if a.zweige else None) if a.vergeben else set()
         if a.ref is not None:
             with tempfile.TemporaryDirectory() as td:
                 if not _snapshot(REPO_ROOT, a.ref, Path(td)):
                     print(f"katalog/ not readable from git ref {a.ref!r}", file=sys.stderr)
                     return 2
                 picks = naechste(a.n, load(Path(td) / "katalog" / "themen", include_private=False),
-                                 katalog.load(Path(td) / "katalog" / "eintraege", validate_entries=False, include_private=False))
+                                 katalog.load(Path(td) / "katalog" / "eintraege", validate_entries=False, include_private=False),
+                                 vergeben=weg)
         else:
-            picks = naechste(a.n)
+            picks = naechste(a.n, vergeben=weg)
         if a.json:
             print(json.dumps(picks, ensure_ascii=False, indent=1))
         else:

@@ -5,7 +5,7 @@ Normteilbibliothek von SolidCraft ein und verbindet sie. Ein Aufruf ist ein Schr
 alles zurück. Eigenes Paket neben `mechvane-checks`, damit dessen Freigabe keinen Befehl enthält, der das Modell ändert.
 
 - **Bauen:** `./build.sh` (wie `plugins/checks`, gleiche WIT). **Tor:** `SOLIDCRAFT_CLI=… python3 plugins/bolted/gate.py [fall …]`,
-  Sollwerte vorher gerechnet, Ablehnungen müssen das Modell unverändert lassen. Grün auf SolidCraft 0.67.0 und 0.68.0.
+  Sollwerte vorher gerechnet, Ablehnungen müssen das Modell unverändert lassen. Grün auf SolidCraft 0.67.0, 0.68.0 und 0.69.1.
 - **Aufruf** `bolted-connection`: `at` (ebene Fläche, Skizzenpunkt oder kreisrunde Kante, dann deren Mitte; ist sie offen wie bei einer
   Flanschbohrung, geht nur ein Lochkreis), `size` M3 bis M12,
   `connection` `through`/`blind`, `head` `cap`/`countersunk`, `recess`, `washer_head`, `washer_nut`, `fit`, `material`,
@@ -32,7 +32,7 @@ alles zurück. Eigenes Paket neben `mechvane-checks`, damit dessen Freigabe kein
 
 - **Durchgang:** Länge ≥ Klemmlänge + Scheiben + Mutterhöhe + 2 Steigungen, dann die nächste Länge der Bibliothek, höchstens 10 · d (Ende der Normreihen).
 - **Sackloch:** Länge ≥ Klemmlänge + Faktor · d (`mechvane/data/thread_engagement.json`, dieselbe Tabelle wie `mechvane check`);
-  Gewinde 2 Steigungen tiefer als die Schraube, Bohrung weitere 4 Steigungen (Auslauf), Bohrspitze 118°, 1 mm Boden.
+  Gewinde 2 Steigungen tiefer als die Schraube, Bohrung um den Grundlochüberhang e1 nach DIN 76-1 tiefer (dieselbe Datei), Bohrspitze 118°, 1 mm Boden.
   Ohne bekannten Werkstoff wird abgelehnt, Kunststoff verweist auf Einsätze.
 
 ## Grenzen

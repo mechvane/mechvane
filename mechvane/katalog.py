@@ -162,6 +162,15 @@ def validate(eintrag: Dict[str, Any], privat: bool = False) -> bool:
     if not isinstance(ausnahmen, str):
         raise ValueError(f"Entry '{entry_id}': 'ausnahmen' must be a string")
 
+    if "regeln" in eintrag:
+        if not privat:
+            raise ValueError(f"Entry '{entry_id}': 'regeln' (thresholds for the design check) belongs in the private folder only")
+        from . import private_rules  # here, not above: the gate loads this file on its own, for public entries
+        try:
+            private_rules.validate(eintrag["regeln"])
+        except ValueError as exc:
+            raise ValueError(f"Entry '{entry_id}': {exc}") from None
+
     haerte = eintrag.get("haerte")
     if haerte not in VALID_HAERTE:
         raise ValueError(
@@ -257,7 +266,7 @@ def quelle_text(q: Dict[str, Any], default: str = "") -> str:
 
 
 def load(path: Optional[Union[str, Path]] = None, validate_entries: bool = True,
-         include_private: bool = True) -> List[Dict[str, Any]]:
+         include_private: bool = True, problems: Optional[List[str]] = None) -> List[Dict[str, Any]]:
     """Load catalog entries from a file or directory.
 
     Args:
@@ -265,6 +274,8 @@ def load(path: Optional[Union[str, Path]] = None, validate_entries: bool = True,
         validate_entries: Whether to validate loaded entries against the schema.
         include_private: With the default path, also load the folder named by MECHVANE_KATALOG_EXTRA (#201). Its entries
             carry the key `_privat: True` (in memory only), may hold work-source quotes, and must not reuse a public id; a faulty file there is skipped with a warning.
+
+        problems: Gets the text of every private file that was skipped (besides the warning).
 
     Returns:
         List of entry dictionaries.
@@ -299,7 +310,7 @@ def load(path: Optional[Union[str, Path]] = None, validate_entries: bool = True,
         public_ids = {e.get("id") for e in entries}
         private_ids = set()
         for f in sorted(extra.rglob("*.json")):
-            if f.name == "schema.json" or f.name.endswith(".pages.json"):
+            if f.name == "schema.json" or f.name.endswith((".pages.json", ".offset.json")):
                 continue
             try:
                 with open(f, "r", encoding="utf-8") as fp:
@@ -313,6 +324,8 @@ def load(path: Optional[Union[str, Path]] = None, validate_entries: bool = True,
             except (OSError, ValueError) as exc:
                 # a faulty private file must not break the public catalog: report it and go on
                 warnings.warn(f"Private catalog file {f.name} skipped: {exc}", stacklevel=2)
+                if problems is not None:
+                    problems.append(f"Private catalog file {f.name} skipped: {exc}")
                 continue
             private_ids.add(data.get("id"))
             data["_privat"] = True

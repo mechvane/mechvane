@@ -1,11 +1,12 @@
 """Part and assembly documents, each a .solidcraft file in its own SolidCraft session."""
 
+import os
 import warnings
 import weakref
 from pathlib import Path
 
 from . import METADATA_KEY, files_on_disk, files_relative, read_metadata
-from .solidcraft import Session, SolidCraftError, app_version
+from .solidcraft import Session, SessionDead, SolidCraftError, app_version
 
 PART, ASSEMBLY = "part", "assembly"
 
@@ -84,6 +85,17 @@ class Document:
     def __init__(self, name, kind, path, session):
         self.name, self.kind, self.path, self.session = name, kind, Path(path), session
         self.mtime = self.disk_mtime()  # file state this session was loaded from or last saved to
+        if isinstance(session, Session):
+            session.lost_hint = self._lost_hint()
+
+    def _lost_hint(self):
+        return (f"Changes to {self.name!r} since its last save are lost; its file is as last saved. open_document on that file "
+                f"loads it again, close_document({self.name!r}, discard=True) only drops it")
+
+    def dead(self) -> str | None:
+        """Why the session behind this document is gone (its process ended or was stopped after a timeout), or None."""
+        ask = getattr(self.session, "dead", None)
+        return ask() if callable(ask) else None
 
     def disk_mtime(self):
         try:
@@ -127,7 +139,8 @@ class Document:
         reload_windows(self.path)  # checks for unsaved work in the window once more, right before the reload
 
     def info(self):
-        return {"name": self.name, "kind": self.kind, "path": str(self.path)}
+        gone = self.dead()
+        return {"name": self.name, "kind": self.kind, "path": str(self.path), **({"session_lost": gone} if gone else {})}
 
 
 def _version_warning(session, app):
@@ -159,6 +172,10 @@ class WindowDocument(Document):
         st = self.state()
         self.pinned_path = st[0] if st else None  # the file of the connected tab, also while another is in front
         _WINDOWS.add(self)
+
+    def _lost_hint(self):
+        return ("Only the connection to the window is gone: the design is still in the app if that runs. "
+                f"close_document({self.name!r}) and connect_window connect again")
 
     @property
     def base_dir(self):
@@ -235,6 +252,9 @@ class WindowDocument(Document):
         out = {"name": self.name, "kind": self.kind, "window": True}
         if getattr(self, "version_warning", None):
             out["warning"] = self.version_warning
+        gone = self.dead()
+        if gone:
+            out["session_lost"] = gone
         return out
 
 
@@ -265,12 +285,22 @@ class Workspace:
             raise ValueError("document path cannot be workspace root")
         return p
 
+    def check_target(self, p, overwrite: bool = False) -> None:
+        """Refuse to make a new document at the file `p` when it exists (unless `overwrite`), and always when it is the
+        file of an open document, under whatever name: that document would lose its file under it (#426)."""
+        p = Path(p).resolve()
+        for d in self.file_docs():
+            if p.exists() and (d.path.resolve() == p or (d.path.exists() and os.path.samefile(d.path, p))):
+                raise ValueError(f"{p.name} is the file of the open document {d.name!r}, also with overwrite=True it is not "
+                                 f"replaced under it: close_document({d.name!r}) first, or give another path")
+        if p.exists() and not overwrite:
+            raise FileExistsError(f"document file {str(p)!r} already exists on disk; use open or pass overwrite=True")
+
     def new(self, kind, name, path=None, overwrite: bool = False):
         if name in self.docs:
             raise ValueError(f"a document named {name!r} is already open")
         p = self._path(name, path)
-        if p.exists() and not overwrite:
-            raise FileExistsError(f"document file {str(p)!r} already exists on disk; use open or pass overwrite=True")
+        self.check_target(p, overwrite)
         s = self.session()
         try:
             s.tool("new_design", {"name": name})
@@ -314,17 +344,26 @@ class Workspace:
             raise
         return doc
 
-    def open(self, path, name=None):
+    def open(self, path, name=None, replace_dead=False):
+        """Open a file, or return its document when it is open. One whose session is gone is an error (its unsaved changes
+        are lost, which must not pass without a word), with `replace_dead` a new session on the saved file takes its place."""
         p = self._path(name, path)
+        lost = None
         for doc in self.docs.values():
             if doc.path.resolve() == p:
+                gone = doc.dead()
+                if gone and not replace_dead:
+                    raise SessionDead(gone)
+                if gone:
+                    lost = doc
+                    break
                 if name and name != doc.name:
                     raise ValueError(f"document {str(p)!r} is already open under name {doc.name!r}")
                 return self._fresh(doc)
-        name = name or p.stem
+        name = name or (lost.name if lost else p.stem)
         if not name:
             raise ValueError(f"cannot determine document name from path {str(p)!r}")
-        if name in self.docs:
+        if name in self.docs and self.docs[name] is not lost:
             raise ValueError(f"a document named {name!r} is already open")
         s = self.session()
         try:
@@ -336,7 +375,10 @@ class Workspace:
         except Exception:
             s.close()
             raise
+        if lost:
+            self.close(lost.name)
         doc = Document(name, kind, p, s)
+        doc.replaced = lost.name if lost else None
         self.docs[name] = doc
         return doc
 

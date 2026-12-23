@@ -11,8 +11,9 @@ import struct
 
 from mcp.server.fastmcp import FastMCP, Image
 
-from . import bom, bolted, buch, design_rules, step_import, modeling, geometry as g, iso286, katalog, katalog_suche, links, query, sc_errors, sketch_rule, standard_parts, state_delta, themen, tree
+from . import bom, bolted, buch, design_rules, step_import, modeling, geometry as g, iso286, joint_fit, katalog, katalog_suche, links, query, sc_errors, script_scope, sketch_rule, standard_parts, state_delta, themen, tree
 from .documents import ASSEMBLY, PART, Document, Workspace, check_windows_writable, reload_windows
+from .solidcraft import SolidCraftError
 
 mcp = FastMCP(
     "mechvane",
@@ -51,7 +52,8 @@ def _autosave_tool(*args, **kwargs):
             finally:
                 if os.environ.get("MECHVANE_AUTOSAVE") == "1":
                     for doc in list(ws.docs.values()):
-                        if not getattr(doc, "window", False) and doc.dirty():  # the user saves the window's design
+                        # the user saves the window's design; a dead session has nothing left to save (list_documents shows it)
+                        if not getattr(doc, "window", False) and not doc.dead() and doc.dirty():
                             doc.save()
         return register(wrapped)
     return deco
@@ -65,7 +67,7 @@ ws = Workspace(os.environ.get("MECHVANE_WORKSPACE") or os.environ.get("INVENTA_W
 @mcp.tool()
 def new_part(name: str, path: str | None = None, overwrite: bool = False) -> dict:
     """Create and save an empty part file (default <workspace>/<name>.solidcraft).
-    Pass overwrite=True to overwrite an existing file on disk."""
+    Pass overwrite=True to overwrite an existing file on disk (never the file of an open document)."""
     return ws.new(PART, name, path, overwrite=overwrite).info()
 
 
@@ -87,7 +89,9 @@ def standard_part(norm: str, size: str, length: float | None = None,
                   name: str | None = None, path: str | None = None,
                   overwrite: bool = False) -> dict:
     """Create, save and keep open a parametric standard part file (norms: ISO 4762, ISO 10642, ISO 4017,
-    ISO 4032, ISO 7089, Ruthex, DIN 625; length in mm is required for ISO 4762, ISO 10642 and ISO 4017).
+    ISO 4032, ISO 7089, Ruthex, DIN 625 bearings 623 to 627, 608, 609, 6000 to 6005; length in mm is required for
+    ISO 4762, ISO 10642 and ISO 4017). Coarse threads only. A DIN name (DIN 912, 933, 934, 7991, 125) gives the ISO part;
+    where the DIN dimensions differ, the answer says so in `warnings`.
     Pass overwrite=True to replace an existing file on disk."""
     return _compact(standard_parts.create(ws, norm, size, length=length, name=name, path=path,
                                           overwrite=overwrite))
@@ -106,8 +110,16 @@ def iso_fit(nominal: float, fit: str) -> dict:
     catalog entries (usage notes, e.g. bearing seats) that mention the classes."""
     out = iso286.fit(nominal, fit) if "/" in fit else iso286.limits(nominal, fit)
     terms = [t.strip() for t in fit.split("/")]
-    out["katalog"] = [{"id": e["id"], "aussage": e["aussage"]} for e in katalog.load(include_private=False)
-                      if any(re.search(rf"\b{re.escape(t)}\b", e["aussage"]) for t in terms)]
+    try:
+        entries = katalog.load(include_private=False)
+    except FileNotFoundError:  # the limits do not need the catalog
+        entries = []
+    # entries naming the whole fit first, and few of them: H7 alone stands in dozens (#423)
+    found = [(-sum(bool(re.search(rf"\b{re.escape(t)}\b", e["aussage"])) for t in terms), e) for e in entries]
+    found = sorted((x for x in found if x[0]), key=lambda x: x[0])
+    out["katalog"] = [{"id": e["id"], "aussage": katalog_suche._short(e["aussage"], 200)} for _, e in found[:6]]
+    if len(found) > 6:
+        out["katalog_weitere"] = f"{len(found) - 6} more entries mention it: knowledge_search"
     return out
 
 
@@ -158,8 +170,8 @@ def knowledge_gap(question: str, wanted_values: list[str] | None = None, materia
     gb = {k: [v] for k, v in (("werkstoff", material), ("verfahren", process)) if v}
     rec = themen.melden(question, [{"name": w} for w in (wanted_values or [])], gb, context, topic, status)
     out = {"gap": rec["id"], "status": rec["status"],
-           "catalog": [{"id": h["id"], "aussage": h["aussage"][:200], "treffer": h["score"]} for h in
-                       _gap_hits(question)],
+           "catalog": [{"id": h["id"], "aussage": katalog_suche._short(h["aussage"], 200), "treffer": h["score"],
+                        **({"privat": True} if h["privat"] else {})} for h in _gap_hits(question)],
            "dossiers": themen.kandidaten(question, dossiers), "cap": cap}
     if status == "wartet":
         out["note"] = f"weekly cap of {cap['deckel']} new dossiers reached: the gap waits; work on an existing dossier or tell the user"
@@ -171,7 +183,7 @@ def knowledge_gap(question: str, wanted_values: list[str] | None = None, materia
 def _gap_hits(question: str) -> list:
     entries = katalog.load(include_private=True, validate_entries=False)
     by_id = {e["id"]: e for e in entries}
-    return [{"id": r["id"], "aussage": by_id[r["id"]]["aussage"], "score": r["score"]}
+    return [{"id": r["id"], "aussage": by_id[r["id"]]["aussage"], "score": r["score"], "privat": bool(by_id[r["id"]].get("_privat"))}
             for r in katalog_suche.suche(question, entries, 5, min_score=0)]
 
 
@@ -189,8 +201,8 @@ def knowledge_topic(topic: str | None = None) -> dict:
         return {"error": f"no dossier {topic!r}", "dossiers": [x["id"] for x in dossiers]}
     by_id = {e["id"]: e for e in eintraege}
     return {"id": d["id"], "titel": d["titel"], "bereich": d["bereich"], "reifegrad": themen.reifegrad(d, eintraege),
-            "leitfragen": [{**{k: q[k] for k in ("id", "frage", "art", "status")},
-                            "eintraege": [{"id": x, "aussage": by_id[x]["aussage"][:200]} for x in q["eintraege"] if x in by_id]}
+            "leitfragen": [{**{k: q[k] for k in ("id", "frage", "art", "status", "notiz") if q.get(k)},
+                            "eintraege": [{"id": x, "aussage": katalog_suche._short(by_id[x]["aussage"], 200)} for x in q["eintraege"] if x in by_id]}
                            for q in d["leitfragen"]],
             "verdrahtet_in": d["verdrahtet_in"], "siehe_auch": d["siehe_auch"]}
 
@@ -217,14 +229,21 @@ def book_page(page: int | None = None, pdf_page: int | None = None, book: str | 
 @mcp.tool()
 def new_assembly(name: str, path: str | None = None, overwrite: bool = False) -> dict:
     """Create and save an empty assembly file.
-    Pass overwrite=True to overwrite an existing file on disk."""
+    Pass overwrite=True to overwrite an existing file on disk (never the file of an open document)."""
     return ws.new(ASSEMBLY, name, path, overwrite=overwrite).info()
 
 
 @mcp.tool()
 def open_document(path: str, name: str | None = None) -> dict:
-    """Open a part or assembly file (paths relative to the workspace)."""
-    return ws.open(path, name).info()
+    """Open a part or assembly file (paths relative to the workspace). Is the file open here already, you get that
+    document; if its SolidCraft session was lost (crash, timeout), the saved file is loaded again and `warning` says so."""
+    doc = ws.open(path, name, replace_dead=True)
+    out = doc.info()
+    if getattr(doc, "replaced", None):  # said once
+        out["warning"] = (f"the SolidCraft session of {doc.replaced!r} was lost: this is the file as last saved, changes made "
+                          "after that are gone")
+        doc.replaced = None
+    return out
 
 
 @mcp.tool()
@@ -238,7 +257,7 @@ def connect_window(name: str = "window", address: str = "auto") -> dict:
 
 @mcp.tool()
 def list_documents() -> dict:
-    """The open documents and the workspace folder."""
+    """The open documents and the workspace folder. `session_lost`: that document's SolidCraft process is gone."""
     return {"workspace": str(ws.root), "documents": [d.info() for d in ws.docs.values()]}
 
 
@@ -293,13 +312,18 @@ def part_end(document: str, before: str | None = None) -> dict:
 @mcp.tool()
 def close_document(document: str, discard: bool = False) -> dict:
     """Close an open document without saving. If the document has unsaved changes,
-    raises an error unless discard=True."""
+    raises an error unless discard=True. Also drops a document whose SolidCraft session was lost (discard=True)."""
     doc = ws.docs.get(document) or ws.get(document)  # no reload check: closing is how to drop a stale copy
     if getattr(doc, "window", False):
         ws.close(document)  # the user's design stays open in the app
         return {"closed": document, "note": "disconnected; the design stays open in the window"}
-    is_dirty = doc.session.cmd("document.inspect").get("dirty", False)
-    if is_dirty and not discard:
+    gone = doc.dead()
+    if discard:  # nothing to ask, the session may be dead or hang
+        ws.close(document)
+        return {"closed": document, **({"note": f"its SolidCraft session was lost: {doc.path.name} is as last saved"} if gone else {})}
+    if gone:
+        raise ValueError(gone)
+    if doc.dirty():
         raise ValueError(
             f"document {document!r} has unsaved changes; call save_document({document!r}) first or pass discard=True"
         )
@@ -320,11 +344,14 @@ WINDOW_REFUSED = ("sketch.insert_dxf", "sketch.insert_svg", "sketch.export_dxf",
                   "sheet.export_bend_table", "parameters.export", "parameters.import", "motion.export",
                   "component.insert_design", "component.replace_with_link", "component.extract", "component.relink",
                   "component.paste_from_design", "component.edit_in_place", "component.finish_edit",
-                  "component.update_links", "component.break_link", "timeline.export_script", "assembly.bom")
+                  "component.update_links", "component.break_link", "timeline.export_script", "assembly.bom",
+                  "component.save_part", "component.split_all", "component.link_mode", "component.set_link_parameters",
+                  "assembly.propagate", "inspect.where_used", "inspect.compare_picture")
 WINDOW_DOCUMENT_READS = ("document.inspect", "document.metadata", "document.list", "document.revision")
 WINDOW_TOOL_STEPS = ("set_parameter", "measure", "inspect_design", "list_commands", "describe_command")
-_FILE_KEYS = ("file", "files", "dir", "folder", "directory", "filename")
-_FILE_VALUE = re.compile(r"[/\\]|^~|\.(sc|solidcraft|step|stp|stl|3mf|obj|dxf|svg|json|png|jpe?g|gif|csv|txt|pdf|urdf|glb|gltf|wasm|zip)$",
+WINDOW_PATH_IS_FILE = ("inspect.compare", "sketch.drawing_bounds", "sketch.insert_airfoil")  # else `path` may be geometry
+_FILE_KEYS = ("file", "files", "dir", "folder", "directory", "filename", "output_path")
+_FILE_VALUE = re.compile(r"[/\\]|^~|\.(sc|solidcraft|step|stp|stl|3mf|obj|dxf|svg|json|png|jpe?g|gif|csv|txt|pdf|urdf|glb|gltf|wasm|zip|ttf|otf|ttc)$",
                          re.IGNORECASE)  # a feature name such as "Profil.v2" is not a file (#190)
 
 
@@ -342,14 +369,14 @@ def _has_string(value):
 
 def _file_param(params):
     """A parameter that names a file or folder: a key such as `file`/`dir` holding a non-empty string or a
-    list/tuple/object containing one, or a `path`/`out` string that looks like one (`solid.sweep` and the
-    like take a geometric `path`, which is not a file). Number vectors such as `axis: {"dir": [0, 0, 1]}`
+    list/tuple/object containing one, or a `path`/`out`/`font` string that looks like one (`solid.sweep` and the
+    like take a geometric `path`, which is not a file, and a font has a name). Number vectors such as `axis: {"dir": [0, 0, 1]}`
     are not file paths (#252)."""
     if isinstance(params, dict):
         for k, v in params.items():
             if k.lower() in _FILE_KEYS and (v is True or _has_string(v)):  # `files: true` makes sketch.update_references read linked files
                 return k
-            if k.lower() in ("path", "paths", "out", "output") and isinstance(v, str) and _FILE_VALUE.search(v):
+            if k.lower() in ("path", "paths", "out", "output", "font") and isinstance(v, str) and _FILE_VALUE.search(v):
                 return k
             hit = _file_param(v)
             if hit:
@@ -365,6 +392,7 @@ def _file_param(params):
 def _window_refusal(name, params):
     if not isinstance(name, str) or not name:
         return f"{name!r} is not a command name"
+    name = _command_name(name)
     if name == "execute":  # a batch step that wraps one command
         inner = params if isinstance(params, dict) else {}
         return _window_refusal(inner.get("command"), inner.get("params"))
@@ -375,7 +403,7 @@ def _window_refusal(name, params):
         pass
     elif not name.startswith(WINDOW_ALLOWED) or name.startswith(WINDOW_REFUSED):
         return f"{name!r} could replace, save or close the user's design, or reach files"
-    key = _file_param(params)
+    key = "path" if name in WINDOW_PATH_IS_FILE and isinstance(params, dict) and _has_string(params.get("path")) else _file_param(params)
     if key:
         return f"{name!r} names a file or folder ({key!r})"
     return None
@@ -403,12 +431,17 @@ _SWAPS_DESIGN = ("open", "new_design", "doc.open", "doc.recover", "document.open
                  "file.new", "file.open", "file.import", "file.revert_saved")
 
 
+def _command_name(name):
+    """A command name as SolidCraft reads it: "File.New " runs as file.new (#431)."""
+    return name.strip().lower() if isinstance(name, str) else name
+
+
 def _swap_guard(doc, commands):
     for c in commands:
-        name = c.get("command") if isinstance(c, dict) else c
+        name = _command_name(c.get("command") if isinstance(c, dict) else c)
         params = c.get("params") if isinstance(c, dict) else None
         while name == "execute" and isinstance(params, dict):
-            name, params = params.get("command"), params.get("params")
+            name, params = _command_name(params.get("command")), params.get("params")
         if name in _SWAPS_DESIGN:
             raise ValueError(f"{name!r} would replace the design of {doc.name!r}, and the next save would overwrite its file: use "
                              "open_document, new_part, new_assembly or import_step for another design; "
@@ -422,13 +455,15 @@ def _save_steps_guard(doc, commands):
     for c in commands:
         if not isinstance(c, dict):
             continue
-        name, params = c.get("command"), c.get("params") or {}
-        if name == "execute" and isinstance(params, dict):
-            name, params = params.get("command"), params.get("params") or {}
+        step, name, params = c, _command_name(c.get("command")), c.get("params") or {}
+        while name == "execute" and isinstance(params, dict):
+            step, name, params = params, _command_name(params.get("command")), params.get("params") or {}
         if name in ("save", "file.save", "file.save_as", "component.extract"):
             path = params.get("path") if isinstance(params, dict) else None
             target = Path(path) if path else (getattr(doc, "path", None) if name != "component.extract" else None)
             if target is not None and not getattr(doc, "window", False):
+                if name == "component.extract":  # SolidCraft would replace the file under the document that has it open (#430)
+                    ws.check_target(target, overwrite=True)
                 own = getattr(doc, "path", None)
                 if name in ("save", "file.save", "file.save_as") and isinstance(doc, Document) and own is not None and Path(target).resolve() != Path(own).resolve():
                     # SolidCraft goes on in the new file: the document's own file would stay old without a word (#395)
@@ -441,7 +476,7 @@ def _save_steps_guard(doc, commands):
                                          "(saved in the SolidCraft app?): close_document it and open it again")
                     if getattr(doc, "file_put_back", False):
                         params["overwrite"] = True  # as Document.save: a rollback wrote the file, no other program (#399)
-                        (c["params"] if c.get("command") == "execute" else c)["params"] = params
+                        step["params"] = params
                 check_windows_writable(target)
                 targets.append(target)
     return targets
@@ -452,23 +487,55 @@ def run(document: str, commands: list[dict], verbose: bool = False) -> dict:
     """Run SolidCraft commands ([{command, params}]) in a document, all or nothing. In a part, owned
     sketches are then moved directly before their feature, and a delta report (volume, bounding box,
     body count and warnings) is returned. The reply leaves out empty fields and timings unless verbose.
-    A failed step leaves the document as it was; its error has a line "Where: …" naming the edge or face
-    it was aimed at, the feature in the way with distance and point, and the largest size that fits. A
+    A failed step leaves the document as it was, also its file when a save step came before; its error has a
+    line "Where: …" naming the edge or face it was aimed at, the feature in the way with distance and point, and the largest size that fits. A
     change that makes a later feature fail succeeds and lists that feature in feature_errors (with
     where): fix it or take the change back before going on. A query reply too long for an agent is cut with a note."""
     doc = ws.get(document)
     _window_guard(doc, commands)
     _swap_guard(doc, commands)
     written = _save_steps_guard(doc, commands)
+    held = {p: p.read_bytes() if p.is_file() else None for p in map(Path, written)}
     try:
         out = modeling.run_commands(doc, commands, verbose)
-        if isinstance(out.get("results"), list):
-            out["results"] = modeling.short_queries(out["results"], [c.get("command") for c in commands])
-        return out
-    finally:
-        # also after a failed batch: a save step before the failing one has written its file, and the rollback only
-        # resets the session
+    except Exception as e:
+        # a save step before the failing one has written its file, and the rollback only resets the session (#426)
+        back, left = _undo_save_steps(held) if modeling.took_back(e) else ([], [])
         _after_save_steps(doc, written)
+        if any(p.resolve() == Path(doc.path).resolve() for p in back):
+            doc.file_put_back = True
+        if left:
+            raise sc_errors.ExplainedError(
+                f"{e}\nNot taken back: {', '.join(map(str, left))} was written by a step before the failed one and holds that "
+                "state in between.", getattr(e, "explanation", None), getattr(e, "location", None)) from e
+        raise
+    _after_save_steps(doc, written)
+    if isinstance(out.get("results"), list):
+        out["results"] = modeling.short_queries(out["results"], [c.get("command") for c in commands])
+    return out
+
+
+def _undo_save_steps(held: dict) -> tuple[list, list]:
+    """Give files a rolled-back batch wrote their content from before ({path: bytes, None for a new file}).
+    Returns (put back, still holding the state in between): a new file is named, not deleted."""
+    back, left = [], []
+    for p, content in held.items():
+        try:
+            if not p.is_file() or p.read_bytes() == content:
+                continue
+            if content is not None:
+                tmp = p.with_name(f".{p.name}.restore")
+                try:  # a full disk must not leave half a file
+                    tmp.write_bytes(content)
+                    os.replace(tmp, p)
+                finally:
+                    tmp.unlink(missing_ok=True)
+                back.append(p)
+                continue
+        except OSError:
+            pass
+        left.append(p)
+    return back, left
 
 
 def _after_save_steps(doc, written) -> None:
@@ -481,9 +548,6 @@ def _after_save_steps(doc, written) -> None:
                 if cur != doc.mtime:
                     doc.file_put_back = False
                 doc.mtime = cur
-
-
-_SCRIPT_REFUSED = re.compile(r"\b(file|window|app)\s*(\.|\[)")
 
 
 @mcp.tool()
@@ -505,7 +569,7 @@ def run_script(document: str, source: str, dry_run: bool = False, verbose: bool 
     if getattr(doc, "window", False):
         raise ValueError(f"refused on {doc.name!r}, the design in the open SolidCraft window: scripts could change "
                          "the user's design; use run with single commands")
-    if _SCRIPT_REFUSED.search(source):
+    if script_scope.reaches_files(source):
         raise ValueError("a script may not use file.*, window.* or app.* commands (save_document and the export "
                          "tools write files)")
     # a dry run first: SolidCraft refuses file commands there however the script reaches them (what the text
@@ -529,18 +593,23 @@ def browser(document: str, groups: bool = False) -> dict:
 @mcp.tool()
 def delete_feature(document: str, feature: str, keep_sketch: bool = False) -> dict:
     """Delete a part feature. Its own sketch (and that sketch's own work plane) goes with it unless
-    keep_sketch; whatever something else still needs is kept and listed under `kept`."""
+    keep_sketch; whatever something else still needs is kept and listed under `kept`. `deleted` names everything that
+    went, also features built on a deleted sketch; `feature_errors` lists later features that fail now; both are in
+    `warnings`."""
     doc = ws.get(document, PART)
-    if keep_sketch:
-        return {"deleted": [feature], "kept": [], "result": doc.session.cmd("timeline.delete", {"features": [feature]})}
-    return sketch_rule.delete_with_owned(doc.session, feature)
+    out = sketch_rule.delete_with_owned(doc.session, feature, keep_owned=keep_sketch)
+    back = modeling.rolled_back(doc)
+    if back:  # what stands behind the marker is not evaluated, so it cannot show up as failing
+        out.setdefault("warnings", []).append(back["message"])
+    return out
 
 
 @mcp.tool()
 @sc_errors.explained
 def rename_feature(document: str, feature: str, name: str) -> dict:
     """Rename a part feature or sketch in the timeline. The new name must be 1…128 characters
-    and unique among features."""
+    and unique among features. Saves nothing: open assemblies whose bolted connections name this hole get the new
+    name too and are listed under `save_too`; save them together with the part."""
     name = (name or "").strip()
     if not name or len(name) > 128:
         raise ValueError("name must be 1…128 characters")
@@ -552,6 +621,7 @@ def rename_feature(document: str, feature: str, name: str) -> dict:
     if name in existing and name != feature:
         raise ValueError(f"another feature is called {name!r}")
     r = doc.session.cmd("timeline.rename", {"feature": feature, "name": name})
+    follow = []
     for other in ws.file_docs():
         if other.kind == ASSEMBLY:
             meta = other.metadata()
@@ -571,9 +641,15 @@ def rename_feature(document: str, feature: str, name: str) -> dict:
                     except Exception:
                         pass
             if changed:
+                # not saved: that would write the user's unsaved work in the assembly, and a part closed without
+                # saving would leave the file naming a hole that does not exist (#426)
                 other.set_metadata(meta)
-                other.save()
-    return {"feature": feature, "name": name, "result": r}
+                follow.append(other.name)
+    out = {"feature": feature, "name": name, "result": r}
+    if follow:
+        out["save_too"] = follow
+        out["warnings"] = [f"{', '.join(follow)}: bolted connections now name {name!r}, not saved yet; save with {document}."]
+    return out
 
 
 @mcp.tool()
@@ -587,7 +663,31 @@ def insert_part(assembly: str, part_path: str, name: str | None = None, translat
     If grounded is None, the part or subassembly parent is grounded if the assembly has no components yet,
     otherwise not."""
     doc = ws.get(assembly, ASSEMBLY)
-    return links.insert_all_or_nothing(ws, doc, part_path, name=name, translate=translate, rotate=rotate, grounded=grounded)
+    linked = lambda: {ln["component"]: ln.get("file") for ln in doc.session.cmd("component.links").get("links", [])}  # noqa: E731
+    before = linked()
+    out = links.insert_all_or_nothing(ws, doc, part_path, name=name, translate=translate, rotate=rotate, grounded=grounded)
+    back = [b["message"] for b in _rolled_back_parts(f for c, f in linked().items() if c not in before)]
+    return {**out, "warnings": [*(out.get("warnings") or []), *back]} if back else out
+
+
+def _rolled_back_parts(files) -> list[dict]:
+    """The parts among `files`, open here or not, that stand before a feature: an assembly takes their file without the
+    features behind the marker (#430)."""
+    parts = {d.path.resolve(): d for d in ws.file_docs() if d.kind == PART and not d.dead()}
+    out = []
+    for f in sorted({Path(f).resolve() for f in files if f}):
+        d = parts.get(f)
+        back = modeling.rolled_back(d) if d else None
+        if back:
+            name, text = d.name, (f"{back['message']} If it was saved like this, the assembly shows it without them: "
+                                  "save it again afterwards and call update_links.")
+        else:
+            name, text = d.name if d else f.stem, modeling.rolled_back_file(ws, f)
+            if text:
+                text += (f" save_document({name!r})" if d else f" open_document({str(f)!r}), then part_end and save_document") + " and call update_links."
+        if text:
+            out.append({"joint": None, "connection": None, "status": "part_rolled_back", "part": name, "message": f"{name}: {text}"})
+    return out
 
 
 @mcp.tool()
@@ -655,9 +755,12 @@ def adopt_joint(assembly: str, joint: str) -> dict:
 def update_links(assembly: str, repair: bool = False) -> dict:
     """Read the linked part files again, check every joint made with add_joint against its part face,
     and check every bolted connection against its geometric anchor. `warnings` lists joints and bolted
-    connections that moved or whose anchor is lost; repair=true repairs moved joints and rebuilds moved
+    connections that moved or whose anchor is lost, and parts saved or open while rolled back with part_end; repair=true repairs moved joints and rebuilds moved
     bolted connections at their new anchor position."""
-    return links.update_links(ws, ws.get(assembly, ASSEMBLY), repair_moved=repair)
+    doc = ws.get(assembly, ASSEMBLY)
+    out = links.update_links(ws, doc, repair_moved=repair)
+    out["warnings"] += _rolled_back_parts(ln.get("file") for ln in doc.session.cmd("component.links").get("links", []))
+    return out
 
 
 @mcp.tool()
@@ -670,9 +773,13 @@ def repair_joint(assembly: str, joint: str) -> dict:
 
 
 @mcp.tool()
-def check_joints(assembly: str) -> dict:
-    """Check every recorded joint against its part face without updating links."""
-    return {"joints": links.check(ws, ws.get(assembly, ASSEMBLY))}
+def check_joints(assembly: str, fits: dict[str, str] | None = None) -> dict:
+    """Check every recorded joint against its part face without updating links, and whether hole and shaft fit on every
+    revolute or cylindrical joint (`fits`: tightest pair on the axis, diameters, clearance; `fail` when the shaft is too large).
+    Diameters are nominal. Name the ISO 286 fit per joint to judge the tolerances too, also for rigid joints:
+    fits={"Shaft in bearing": "H7/g6"}. `not_checked` says why a joint could not be judged."""
+    doc = ws.get(assembly, ASSEMBLY)
+    return {"joints": links.check(ws, doc), "fits": joint_fit.check(ws, doc, fits)}
 
 
 @mcp.tool()
@@ -683,8 +790,14 @@ def check_parameters(document: str, set: dict) -> dict:
     unchanged afterwards (`restored`: true). Returns `measure` (bodies with volume, bbox, mass; `total`, `body_count`),
     `cylinders` (axis, origin, radius of every cylindrical face: where the holes are), `errors`, `parameter_errors`
     and `warnings`. A variant that cannot be built comes back with `body_count` 0 or fewer/more bodies than the
-    base, not always with an error: compare against a run that sets one parameter to its current value."""
-    return ws.get(document).session.tool("check_parameters", {"set": set})
+    base, not always with an error: compare against a run that sets one parameter to its current value.
+    Warns when part_end stands before a feature: the features behind it are missing in every value."""
+    doc = ws.get(document)
+    out = doc.session.tool("check_parameters", {"set": set})
+    back = modeling.rolled_back(doc) if doc.kind == PART else None
+    if back and isinstance(out, dict):
+        out["warnings"] = list(out.get("warnings") or []) + [back["message"]]
+    return out
 
 
 @mcp.tool()
@@ -874,12 +987,95 @@ def _shot_args(doc, view):
     return {"source": "model"}
 
 
+# Where each view looks from
+_VIEW_FROM = {"front": (0, -1, 0), "back": (0, 1, 0), "right": (1, 0, 0), "left": (-1, 0, 0), "top": (0, 0, 1), "bottom": (0, 0, -1),
+              "iso": (1, -1, 1), "home": (1, -1, 1)}
+
+
+def _design_state(doc):
+    """What tells whether somebody else worked on the design: its revision, which a section does not move, with the form being
+    edited, which is not in the revision but in a checkpoint; and the planes on show."""
+    try:
+        form = doc.session.cmd("form.prototype.inspect")
+    except SolidCraftError:  # a version without forms
+        form = None
+    return (doc.session.cmd("document.revision").get("revision"), form), doc.session.cmd("inspect.section", {"show": []}).get("planes", [])
+
+
+def _section_png(doc, section: dict, bbox) -> tuple[bytes, list[str]]:
+    """The model cut by `section`, seen from the side the cut face looks to: SolidCraft hides what lies on the plane's positive
+    side, so XZ as it stands would show the uncut outside in the front view (#431). A `view` or `flip` given stays as it is.
+    The section that was on show before is back afterwards; the texts say what is not."""
+    g.known_fields(section, ("plane", "at", "offset", "flip", "view", "slice", "hatch"), "section")
+    params = {k: v for k, v in section.items() if v is not None}
+    if not params.get("plane"):
+        raise ValueError('a section needs a plane: "XY", "XZ", "YZ" or a plane\'s name')
+    view = params.pop("view", None)
+    axis = {"YZ": 0, "XZ": 1, "XY": 2}.get(str(params.get("plane", "")).upper())
+    if axis is not None and bbox and "at" not in params and "offset" not in params:
+        params["at"] = round((bbox[0][axis] + bbox[1][axis]) / 2.0, 4)
+    before = _design_state(doc)
+    redo = doc.session.cmd("document.inspect", {"measure": False}).get("redo")
+    try:
+        cp = doc.session.cmd("edit.checkpoint").get("checkpoint")
+    except SolidCraftError:  # a window that does not give one: the planes are cut again afterwards
+        cp = None
+    planes, warnings = None, []  # planes: those on show after our last cut
+    try:
+        r = doc.session.checked("inspect.section", params)
+        cut, planes = r["section"], r["planes"]
+        facing = {v: g.dot(d, cut["normal"]) for v, d in _VIEW_FROM.items()}
+        if bbox:
+            reach = [g.dot(cut["normal"], g.sub([bbox[i >> k & 1][k] for k in range(3)], cut["origin"])) for i in range(8)]
+            if min(reach) > -1e-6 or max(reach) < 1e-6:
+                where = f"{cut['axis']} = {cut['at']:g} mm" if "axis" in cut else f"through {[round(x, 3) for x in cut['origin']]}"
+                raise ValueError(f"the section plane {where} does not cut the part, which goes from {[round(x, 3) for x in bbox[0]]} "
+                                 f"to {[round(x, 3) for x in bbox[1]]}")
+        if view is None:
+            view = max(("right", "front", "top"), key=lambda v: abs(facing[v])) if "flip" not in params else \
+                max(("right", "front", "top", "left", "back", "bottom"), key=facing.get)
+        if "flip" not in params and facing.get(view, 0) < -1e-6:
+            planes = doc.session.checked("inspect.section", {**params, "flip": True})["planes"]
+        png = base64.b64decode(doc.session.tool("screenshot", _shot_args(doc, view))["images"][0]["image"])
+    finally:
+        warnings += _section_back(doc, cp, before, planes, redo)
+    return png, warnings
+
+
+def _section_back(doc, cp, before, planes, redo) -> list[str]:
+    """Take our section back: to the checkpoint `cp`, which also brings hatching, the undo history and an open redo back (#430).
+    If something else was done meanwhile (the user in the window), that stays, and the planes there were before are cut again;
+    then the texts returned say what is lost. `planes`: those our section left on show, None when nothing was cut."""
+    now = _design_state(doc) if planes is not None else None
+    ours = now is not None and now[0] == before[0] and now[1] in (planes, before[1])  # or the user took our section back, no more
+    if cp is not None:
+        try:
+            doc.session.cmd("edit.restore_checkpoint", {"checkpoint": cp} if ours else {"checkpoint": cp, "forget": True})
+            if ours:
+                return []
+        except SolidCraftError:  # dropped, as only the last 16 are kept
+            pass
+    if now is None:  # nothing cut
+        return []
+    if now[1] != before[1]:
+        doc.session.cmd("inspect.section", {"clear": True})
+        for p in before[1]:
+            own = {"slice": p["slice"]} if "slice" in p else {}
+            new = doc.session.cmd("inspect.section", {"plane": {"origin": p["origin"], "normal": p["normal"]}, "add": True, **own})
+            if p.get("hidden"):
+                doc.session.cmd("inspect.section", {"hide": new["section"]["id"]})
+    return ([f"The section on show in {doc.name!r} may have hatching again that was off before: SolidCraft does not say whether it was."] if before[1] else []) \
+        + ([f"The {redo} step(s) that could be redone in {doc.name!r} are gone."] if redo else [])
+
+
 @mcp.tool()
 def verify_view(document: str, section: dict | None = None, path: str | None = None):
     """Render a 2x2 visual verification image (Iso, Front, Top, Section) of the document.
     Each quadrant shows its view label and bounding box dimensions in mm.
     section: {plane: "XY" | "XZ" | "YZ" | a plane's name, at?: mm on the plane's axis, offset?: mm, flip?: bool, view?: "front" ...}
-    (default YZ through the middle); a section that fails is an error.
+    (default YZ through the middle), seen from the side of the cut face unless `view` and `flip` say otherwise; a section that fails
+    or misses the part is an error. A section already on show is kept, and so are undo and redo; where that fails (somebody worked in
+    the window meanwhile) a warning says what is lost.
     If path is given, saves the PNG file under this path (relative to the workspace,
     not outside) and returns path, size in bytes and image dimensions instead of the image."""
     from PIL import Image as PILImage, ImageDraw
@@ -892,57 +1088,19 @@ def verify_view(document: str, section: dict | None = None, path: str | None = N
         ("front", "Front"),
         ("top", "Top"),
     ]
-    raw_images = []
+    raw_images, warnings = [], []
     for v, lbl in views:
         r = doc.session.tool("screenshot", _shot_args(doc, v))
         raw_images.append((base64.b64decode(r["images"][0]["image"]), lbl))
 
-    # Section view: cut through the middle of the bounding box (normal X by default)
-    # or user-specified plane/offset/at.
-    mid_x = (min_pt[0] + max_pt[0]) / 2.0
-    mid_y = (min_pt[1] + max_pt[1]) / 2.0
-    mid_z = (min_pt[2] + max_pt[2]) / 2.0
-
-    sec_lbl = "Section"
-    if section:
-        sec_params = dict(section)
-        sec_view = sec_params.pop("view", None)
-        plane_u = str(sec_params.get("plane", "")).upper()
-        if not sec_view:
-            if plane_u == "XZ":
-                sec_view = "front"
-            elif plane_u == "XY":
-                sec_view = "top"
-            else:
-                sec_view = "right"
-        if "at" not in sec_params and "offset" not in sec_params:
-            if plane_u == "YZ":
-                sec_params["at"] = round(mid_x, 4)
-            elif plane_u == "XZ":
-                sec_params["at"] = round(mid_y, 4)
-            elif plane_u == "XY":
-                sec_params["at"] = round(mid_z, 4)
-    else:
-        sec_params = {"plane": "YZ", "at": round(mid_x, 4)}
-        sec_view = "right"
-
     try:
-        if getattr(doc, "window", False) and not section:
-            # a section of our own would replace and then clear one the user set in the window (#181)
-            raise ValueError("no unasked section in the window")
-        (doc.session.checked if section else doc.session.cmd)("inspect.section", sec_params)
-        try:
-            r = doc.session.tool("screenshot", _shot_args(doc, sec_view))
-            raw_images.append((base64.b64decode(r["images"][0]["image"]), sec_lbl))
-        finally:
-            try:
-                doc.session.cmd("inspect.section", {"clear": True})
-            except Exception:
-                pass
+        if getattr(doc, "window", False) and section is None:
+            raise ValueError("no unasked section in the window")  # it would come up in the user's view (#181)
+        png, warnings = _section_png(doc, {"plane": "YZ"} if section is None else section, (min_pt, max_pt) if bbox_str else None)
+        raw_images.append((png, "Section"))
     except Exception:
-        if section:
+        if section is not None:
             raise  # the section asked for: another view in its place would look like the answer (#396)
-        # Fallback to plain right view if inspect.section fails
         r = doc.session.tool("screenshot", _shot_args(doc, "right"))
         raw_images.append((base64.b64decode(r["images"][0]["image"]), "Right"))
 
@@ -981,8 +1139,10 @@ def verify_view(document: str, section: dict | None = None, path: str | None = N
 
     buf = io.BytesIO()
     combined.save(buf, format="PNG")
-    raw = buf.getvalue()
-    return _save_or_return_png(raw, path, ws)
+    out = _save_or_return_png(buf.getvalue(), path, ws)
+    if not warnings:
+        return out
+    return {**out, "warnings": warnings} if isinstance(out, dict) else [out, *warnings]
 
 
 @mcp.tool()
@@ -997,7 +1157,7 @@ def export_gltf(document: str, path: str) -> dict:
     if target.suffix.lower() != ".gltf":  # a part file named here would be replaced by the export (#395)
         raise ValueError(f"glTF path must end with .gltf, got {path!r}")
     target.parent.mkdir(parents=True, exist_ok=True)
-    return _export(doc, target, ws=ws)
+    return _export(doc, target)
 
 
 @mcp.tool()
@@ -1157,13 +1317,17 @@ def edit_bolted_connection(
 @mcp.tool()
 def find(document: str, what: str, where: dict | None = None, limit: int = 50) -> dict:
     """Find `what` = faces, edges or holes in a part or assembly. Filters in `where`: for all `body`, `occurrence` (assemblies),
-    `feature` (name or id), `near` [x, y, z] with `within` mm (default 1); faces: `type` (plane, cylinder, other), `normal` ("+Z" or
-    a vector), `diameter`, `area`; edges: `type` (line, circle, other), `length`, `diameter`; holes: `diameter`, `depth`, `through`.
-    Numbers take a value, a range [min, max] or [">", 5]. Unknown filters are refused. `count` items are returned, `total` match."""
+    `feature` (name or id; other text is looked for in the face names), `near` [x, y, z] with `within` mm (default 1);
+    faces: `type` (plane, cylinder, other), `normal` ("+Z" or a vector), `diameter`, `area`; edges: `type` (line, circle, other),
+    `length`, `diameter`; holes: `diameter`, `depth`, `through`.
+    Numbers take a value, a range [min, max] or [">", 5]. Unknown filters are refused; `note` says when no such body, occurrence
+    or feature is there. `count` items are returned, `total` match."""
     doc = ws.get(document)
     items = query.find(doc, what, where=where, limit=limit, ws=ws)
-    cut = {"note": f"only the first {len(items)} of {items.total}: narrow the filter or raise `limit`"} if items.total > len(items) else {}
-    return {"items": list(items), what: list(items), "count": len(items), "total": items.total, **cut}
+    notes = list(items.hints)
+    if items.total > len(items):
+        notes.append(f"only the first {len(items)} of {items.total}: narrow the filter or raise `limit`")
+    return {"items": list(items), what: list(items), "count": len(items), "total": items.total, **({"note": "; ".join(notes)} if notes else {})}
 
 
 def main():
@@ -1181,7 +1345,8 @@ from . import inplace
 def edit_in_place(assembly: str, occurrence: str, point: list[float] | None = None) -> dict:
     """Open the part file behind an occurrence (including subassemblies like 'Sub:1/Plate:1') for
     in-place editing. If already open, returns the existing document. Returns document name and the
-    occurrence transformation for converting coordinates. If point is given, converts it to part coordinates."""
+    occurrence transformation for converting coordinates. If point is given, converts it to part coordinates.
+    A part in a subassembly placed several times needs its full path ('Sub:2/Plate:1')."""
     return inplace.edit_in_place(ws, assembly, occurrence, point=point)
 
 
@@ -1189,13 +1354,15 @@ def edit_in_place(assembly: str, occurrence: str, point: list[float] | None = No
 @sc_errors.explained
 def finish_edit(part: str, update: bool = True) -> dict:
     """Save an edited part document and run update_links (repair=false) in all open assemblies that link it,
-    returning their reports with any joint warnings visible."""
+    returning their reports with any joint warnings visible. Refused while part_end stands before a feature: the
+    assemblies would take the part without the features behind it."""
     return inplace.finish_edit(ws, part, update=update)
 
 
 @mcp.tool()
 def to_part_coords(assembly: str, occurrence: str, point: list[float]) -> dict:
-    """Convert a 3D point [x, y, z] from assembly coordinates into the local coordinates of an occurrence."""
+    """Convert a 3D point [x, y, z] from assembly coordinates into the local coordinates of an occurrence.
+    A part in a subassembly placed several times needs its full path ('Sub:2/Plate:1')."""
     if not isinstance(point, (list, tuple)) or len(point) != 3 or not all(isinstance(x, (int, float)) for x in point):
         raise ValueError(f"point must be a 3D coordinate [x, y, z], got {point!r}")
     doc = ws.get(assembly, ASSEMBLY)

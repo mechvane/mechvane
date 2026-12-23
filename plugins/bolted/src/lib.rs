@@ -462,13 +462,13 @@ fn bolt(params: &Value) -> Res<Value> {
         let grip = last.top - seat;
         let length = pick_length(grip + need)?;
         let engaged = length - grip;
-        // the screw must not bottom out (two pitches), the tap needs its runout (4 pitches, DIN 76-1), the drill its point (118°)
+        // the screw must not bottom out (two pitches), the tap needs its overhang (DIN 76-1, e1), the drill its point (118°)
         let thread = engaged + 2.0 * pitch;
-        let drill = thread + 4.0 * pitch;
+        let drill = thread + material::overhang(&ask.size)?;
         let tip = (d - pitch) / 2.0 / 59f64.to_radians().tan();
         if drill + tip + FLOOR > last.thick() + 1e-9 {
             return Err(invalid("connection", format!(
-                "{} is {:.1} mm thick, a blind {} hole needs {:.1} mm (engagement {:.1} mm = {} × d in {}, screw {} mm, runout, drill point and {FLOOR} mm floor); use a through bolt or a smaller size",
+                "{} is {:.1} mm thick, a blind {} hole needs {:.1} mm (engagement {:.1} mm = {} × d in {}, screw {} mm, thread overhang, drill point and {FLOOR} mm floor); use a through bolt or a smaller size",
                 last.body, last.thick(), ask.size, drill + tip + FLOOR, need, m.factor, m.name, length)));
         }
         report["engagement"] = json!({"mm": round(engaged), "required_mm": round(need), "factor": m.factor, "material": m.name,
