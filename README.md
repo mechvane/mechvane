@@ -47,6 +47,13 @@ Apache-2.0), an open CAD kernel and app where "everything is a command", with a 
 MCP server. SolidCraft stays unchanged as a dependency; Mechvane adds its own layer on top
 ([ADR 0001](https://github.com/mechvane/mechvane/blob/main/docs/adr/0001-grundlage-solidcraft.md)).
 
+## Plugins for SolidCraft
+
+Two plugins bring Mechvane into SolidCraft's own app, no Python needed. Get them from the SolidCraft Workshop:
+
+- **[Design checks](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-checks):** ten design rules for printed and milled parts; every finding names its source.
+- **[Bolted connection](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-bolted):** drills the parts, picks the screw length and seats screw, washers and nut.
+
 ## Quick start
 
 Requirements: Python ≥ 3.11. Everything else comes with `mechvane setup`: it downloads the

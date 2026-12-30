@@ -89,6 +89,8 @@ Am Ende steht `Ready. Next: connect your agent (mechvane mcp) and the SolidCraft
 *(Im geklonten Repo liegt die Referenz `tests/reference/flansch.build.json`, und `python3 tests/reference/check.py flansch` prüft zudem Volumen und Bounding-Box; nutzt `SOLIDCRAFT_CLI` oder `PATH`.)*
 
 ## 7. Plugin `mechvane-checks` (optional, ohne Rust-Toolchain)
+Beide Plugins stehen im SolidCraft-Workshop: [Design checks](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-checks) und [Bolted connection](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-bolted). Die folgenden Schritte beschreiben die Installation von Hand aus dem GitHub-Release.
+
 Das Plugin bringt die zehn Mechvane-Konstruktionsprüfungen inklusive klickbarem Befund-Panel direkt in den Ribbon-Reiter **Inspect** von SolidCraft (Gruppen **Holes**, **Walls**, **Make** sowie `all-rules`; benötigt SolidCraft ≥ **0.69.0**). Die fertige Paketdatei hängt (bei 0.1.3 ohne `.sha256`, von Hand angehängt; ab der nächsten Version automatisch) an jedem [GitHub-Release](https://github.com/mechvane/mechvane/releases) (`mechvane-checks-<version>.zip` mit `.sha256`-Datei) – eine Rust-Toolchain ist dafür nicht nötig.
 
 1. **`mechvane-checks-<version>.zip` herunterladen** (passend zur installierten Mechvane-Version) und die SHA256-Prüfsumme gegen die Release-Notes bzw. `mechvane-checks-<version>.zip.sha256` prüfen.
