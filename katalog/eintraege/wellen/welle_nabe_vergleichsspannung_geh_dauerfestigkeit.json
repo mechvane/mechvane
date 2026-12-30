@@ -1,0 +1,154 @@
+{
+  "id": "welle_nabe_vergleichsspannung_geh_dauerfestigkeit",
+  "aussage": "An einer Welle mit Welle-Nabe-Verbindung bildet sich besonders am Rand der Verbindung ein mehrachsiger Spannungszustand aus; ein plötzlicher Steifigkeitssprung am belasteten Ende verringert die Dauerfestigkeit und provoziert Daueranrisse, während Mikrobewegungen zu Reibrost und Oberflächenkerben sowie abrupte Querschnittsübergänge bei Passfederverbindungen zu hohen Spannungskonzentrationen führen (Quelle 1). Daher fordert DIN 743 den Nachweis gegen Dauerbruch für alle Querschnittsänderungen und Welle-Nabe-Verbindungen wie Passfedernuten, Presssitze, Keil-, Kerbzahn- und Zahnwellen (Quelle 2, Quelle 3). Für die Kerbwirkung gelten bei Pressverbänden nach DIN 743 (Bezugsdurchmesser d_BK = 40 mm, Bezugsrautiefe R_zB = 20 µm, K_Fσ,τ = 1) β_σ(d_BK) ≈ 2,7 · (σ_B(d) / (1.000 N/mm²))^0,43 und β_τ(d_BK) ≈ 0,65 · β_σ(d_BK), sowie für Keil-, Kerbzahn- und Zahnwellen (d_BK = 29 mm, K_Fσ,τ = 1) β_τ*(d_BK) = exp(4,2 · 10⁻⁷ · (σ_B(d) / (N/mm²))²) und β_σ,τ(d_BK) = 1 + A · (β_τ*(d_BK) − 1) mit A = 0,45 / 0,65 / 0,49 für Biegung (Keilwelle / Kerbzahnwelle / Zahnwelle) bzw. A = 0,75 für Torsion an Zahnwellen (Quelle 2). Zur Bildung der Vergleichsspannung nach der Gestaltänderungsenergiehypothese (GEH, gültig für zähe, isotrope Werkstoffe wie Stahl mit gleicher Zug- und Druckbelastbarkeit) werden im Nachweis nach DIN 743 die Vergleichsmittelspannungen σ_mv = sqrt((σ_zdm + σ_bm)² + 3 · τ_tm²) bzw. τ_mv = σ_mv / sqrt(3) nach GEH berechnet (Quelle 2, Quelle 5). Über die damit bestimmten Bauteil-Gestaltfestigkeiten σ_zdADK, σ_bADK und τ_tADK (ertragbare Amplituden) wird die kombinierte Sicherheit gegen Dauerbruch zu S_D = 1 / sqrt((σ_zda / σ_zdADK + σ_ba / σ_bADK)² + (τ_ta / τ_tADK)²) >= S_min mit der Mindestsicherheit S_min = 1,2 nachgewiesen (Quelle 2). Bei ungleichartigem zeitlichem Verlauf von Biegung und Torsion wird das Anstrengungsverhältnis α_0 mit dem GEH-Hypothesenfaktor φ ≈ sqrt(3) berücksichtigt (Stahl allgemein: α_0 = 0,63 für Vergütungsstahl, 0,7 für Baustahl, 0,77 für Einsatzstahl bei wechselnder Biegung und ruhender Torsion; α_0 = 1,0 bei gleichartiger Beanspruchung; α_0 = 1,6 bei ruhender Biegung und wechselnder Torsion), während im allgemeinen Maschinenbau als Sicherheitsfaktor gegen Dauerbruch gewöhnlich S_D = 1,5 bis 3 angesetzt wird (Quelle 4, Quelle 5).",
+  "werte": [
+    {
+      "name": "Mindestsicherheit gegen Dauerbruch an Wellen und Welle-Nabe-Verbindungen nach DIN 743 (S_min)",
+      "wert": 1.2,
+      "einheit": ""
+    },
+    {
+      "name": "Üblicher Sicherheitsfaktor gegen Dauerbruch S_D im allgemeinen Maschinenbau (inggo.com)",
+      "bereich": [
+        1.5,
+        3
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Bezugsrautiefe R_zB bei Passfeder- und Reibschlussverbindungen nach DIN 743",
+      "wert": 20,
+      "einheit": "µm"
+    },
+    {
+      "name": "Bezugsdurchmesser d_BK für Kerbwirkungszahlen von Pressverbänden nach DIN 743",
+      "wert": 40,
+      "einheit": "mm"
+    },
+    {
+      "name": "Bezugsdurchmesser d_BK für Kerbwirkungszahlen von Keil-, Kerbzahn- und Zahnwellen nach DIN 743",
+      "wert": 29,
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Kerbwirkungszahl Pressverband Normalspannung am Bezugsdurchmesser (DIN 743)",
+      "wert": "β_σ(d_BK) ≈ 2,7 · (σ_B(d) / (1.000 N/mm²))^0,43",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Kerbwirkungszahl Pressverband Torsion am Bezugsdurchmesser (DIN 743)",
+      "wert": "β_τ(d_BK) ≈ 0,65 · β_σ(d_BK)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Grundwert Kerbwirkungszahl Keil-, Kerbzahn- und Zahnwellen (DIN 743)",
+      "wert": "β_τ*(d_BK) = exp(4,2 · 10⁻⁷ · (σ_B(d) / (N/mm²))²)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Vergleichsmittelspannung σ_mv nach GEH (DIN 743)",
+      "wert": "σ_mv = sqrt((σ_zdm + σ_bm)² + 3 · τ_tm²)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Sicherheit gegen Dauerbruch S_D nach DIN 743",
+      "wert": "S_D = 1 / sqrt((σ_zda / σ_zdADK + σ_ba / σ_bADK)² + (τ_ta / τ_tADK)²)",
+      "einheit": ""
+    },
+    {
+      "name": "Anstrengungsverhältnis α_0 für Baustahl / Vergütungsstahl / Einsatzstahl (Biegung wechselnd, Torsion ruhend)",
+      "bereich": [
+        0.63,
+        0.77
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Anstrengungsverhältnis α_0 bei gleichartiger Beanspruchung von Biegung und Torsion",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Anstrengungsverhältnis α_0 bei ruhender Biegung und wechselnder Torsion (schweizer-fn.de)",
+      "wert": 1.6,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Vergütungsstahl",
+      "Einsatzstahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Welle-Nabe-Verbindung",
+      "Pressverband",
+      "Passfedernut",
+      "Keilwelle",
+      "Zahnwelle",
+      "Welle"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/06_ME_Wellen_und_Achsen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (Prof. Dr.-Ing. H. Gruss) – Maschinenelemente: Wellen und Achsen, Folien 68 und 79",
+      "zitat": "In und insbesondere am Rand von Welle-Naben-Verbindungen bildet sich ein Spannungszustand aus, welcher neben den konstruktiven Einflüssen auch vom Übertragungsmechanismus in der Verbindung geprägt ist. Allein schon ein plötzlicher Steifigkeitssprung am belasteten Ende verursacht eine Verringerung der Dauerfestigkeit. [...] Innerhalb der Verbindung ist kein Bruch zu befürchten, weil die Nabe versteifend wirkt. Hingegen provozieren - Steifigkeitssprünge am Naben Daueranrisse. - Mikrobewegungen Reibrost, wodurch die Oberflächenkerben bewirkt werden. - konstruktionsbedingte abrupte Querschnittsübergänge bei Passfederverbin- dungen hohe Spannungskonzentrationen. [...] Grundsätzlich muss der Nachweis erbracht werden für: - die Sicherheit gegen Überschreitung der Fließgrenze [...] - die Sicherheit gegen Überschreiten der Dauerfestigkeit",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Achsen und Wellen: Tragfähigkeitsnachweis nach DIN 743, Folien 26–27, 42, 51, 54 und 71",
+      "zitat": "• Pressverbände − Nach Roloff/Matek Nach DIN 743 0,43 𝜎𝜎B 𝑑𝑑 𝛽𝛽𝜎𝜎 𝑑𝑑BK ≈ 2,7 ⋅ 1.000 N ⋅ mm−2 𝛽𝛽𝜏𝜏 𝑑𝑑BK ≈ 0,65 ⋅ 𝛽𝛽𝜎𝜎 𝑑𝑑BK 𝑑𝑑BK = 40 mm 𝑅𝑅𝑅𝑅B = 20 µm 𝐾𝐾Fσ,𝜏𝜏 = 1 [...] • Keil-, Kerbzahn- und Zahnwellen − Nach Roloff/Matek − Nach DIN 743 2 𝜎𝜎B 𝑑𝑑 𝛽𝛽τ∗ 𝑑𝑑BK = exp 4,2 ⋅ 10−7 ⋅ 𝑑𝑑BK = 29 mm N ⋅ mm−2 𝐾𝐾Fσ,𝜏𝜏 = 1 𝛽𝛽σ,τ (𝑑𝑑BK ) = 1 + 𝐴𝐴 ⋅ 𝛽𝛽τ∗ 𝑑𝑑BK − 1 Keilwelle Kerbzahnwelle Zahnwelle Biegung 𝐴𝐴 = 0,45 𝐴𝐴 = 0,65 𝐴𝐴 = 0,49 Torsion 𝛽𝛽τ 𝑑𝑑BK = 𝛽𝛽τ∗ 𝑑𝑑BK 𝐴𝐴 = 0,75 [...] Bei Passfeder- und Reibschlussverbindungen ist 𝑅𝑅𝑧𝑧B = 20 µm. [...] 5.1 Sicherheit  Die Sicherheit gegen Dauerbruch ist gegeben durch 1 𝑆𝑆 = ≥ 𝑆𝑆min 𝜎𝜎zda 𝜎𝜎ba 2 𝜏𝜏ta 2 + + 𝜎𝜎zdADK 𝜎𝜎bADK 𝜏𝜏tADK  Dabei sind • 𝜎𝜎zda , 𝜎𝜎ba , 𝜏𝜏ta Amplituden der vorhandenen Spannungen infolge der äußeren Belastung • 𝜎𝜎zdADK , 𝜎𝜎bADK , 𝜏𝜏tADK Gestaltfestigkeiten bei Zug/Druck, Biegung bzw. Torsion (ertragbare Amplituden)  Annahmen und Berechnungsgrundsätze erfordern die Mindestsicherheit 𝑆𝑆min = 1,2 [...] Nach GEH lassen sich die Vergleichsmittelspannungen wie folgt berechnen: 2 𝜎𝜎mv = 𝜎𝜎zdm + 𝜎𝜎bm 2 + 3 ⋅ 𝜏𝜏tm 𝜎𝜎mv 𝜏𝜏mv = 3 [...] Schließlich ist der Nachweis für alle Querschnittsänderungen und Welle-Nabe-Verbindungen (gegen Dauerbruch) sowie für den Ort der größten Belastung (gegen bleibende Verformung) zu erbringen.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch4.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 4.2 Kerbwirkung und 4.8.3 Festigkeit",
+      "zitat": "Aus der Listbox „Kerbwirkungstyp“ können die folgenden Kerbwirkungsarten gewählt werden: - Glatte Welle und Passfedernut [...] - Presssitz und Keilwelle [...] - Kerbzahnwelle und Zahnwelle [...] In der Festigkeitsberechnung wird ein kompletter Statischer- und Dauerfestigkeitsnachweis vollständig gemäß DIN 743 durchgeführt.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.inggo.com/teachnet/maschinenelemente/wellen/festigkeitsnachweis/sicherheitswerte",
+      "stelle": "INGGO teachnet – Wellen: Sicherheitswerte",
+      "zitat": "Der Sicherheitsfaktor richtet sich nach dem Belastungsfall und danach, ob gegen Bruch oder Verformung dimensioniert wird. Gewöhnlich werden folgende Sicherheitsfaktoren angesetzt [1]: Rechnungen gegen Bruch: SB = 2...4 Rechnungen gegen Verformen: SF = 1,2...2 Rechnungen gegen Dauerbruch: SD = 1,5...3",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/allg_festigkeit/allg_festigkeit_start.php",
+      "stelle": "Schweizer-FN – Allgemeine Festigkeitslehre, Abschnitte Gestaltänderungshypothese (GEH) und Anstrengungsverhältnis bei wechselnder Beanspruchung",
+      "zitat": "Die Gestaltänderungshypothese wird bei zähen Werkstoffen (z.B. Stahl) verwendet, welche hauptsächlich im Maschinenbau und Stahlbau eingesetzt wird. Voraussetzung für die Anwendung dieser Vergleichsspannungshypothese ist, dass man ein isotropes Material annehmen kann, das auf Zug und Druck die gleiche Belastbarkeit hat. [...] Der Einfluss wechselnder Beanspruchung auf die Festigkeit wird durch das Anstrengungsverhältnis berücksichtigt. [...] φ ≈ √3 für GEH [...] Anstrengungsverhältnis für Stahl allgemein Biegung Torsion Anstrengungs- verhältnis α0 wechselnd ruhend wechselnd 0,7 - Baustahl 0,63 - Vergütungsstahl 0,77 - Einsatzstahl wechselnd wechselnd 1,0 schwellend schwellend 1,0 ruhend ruhend 1,0 ruhend wechselnd 1,6",
+      "abgerufen": "2026-12-29"
+    }
+  ],
+  "begruendung": "Welle-Nabe-Verbindungen erzeugen an den Nabenrändern durch Steifigkeitssprünge, Reibrost infolge von Mikrobewegungen und geometrische Kerben örtliche Daueranrisse (Quelle 1). Die Gestaltänderungsenergiehypothese überführt den mehrachsigen Spannungszustand zäher Stähle in eine vergleichbare Größe, gegen deren Gestaltfestigkeit der Sicherheitsnachweis an jeder Welle-Nabe-Verbindung geführt wird (Quelle 2, Quelle 5).",
+  "ausnahmen": "(1) Werkstoffvoraussetzung der GEH: Die Gestaltänderungshypothese setzt einen zähen, isotropen Werkstoff mit gleicher Zug- und Druckbelastbarkeit voraus (Quelle 5). (2) Abweichung der Sicherheitsvorgaben: DIN 743 fordert mindestens S_min = 1,2 gegen Dauerbruch (in Quelle 2 genannt), während Quelle 4 im allgemeinen Maschinenbau gewöhnlich S_D = 1,5 bis 3 ansetzt (Quelle 2, Quelle 4). (3) Gleichzeitiger Fließnachweis: Der Dauerfestigkeitsnachweis an den Welle-Nabe-Verbindungen ersetzt nicht den statischen Nachweis gegen bleibende Verformung am Ort der größten Belastung (Quelle 1, Quelle 2).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_dauerfestigkeitsnachweis_din743"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_festigkeitsnachweis_vergleichsspannung_fliessen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfedernut_kerbwirkungszahl_biegung_torsion"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_belastungsarten_festigkeitsnachweis"
+    }
+  ]
+}

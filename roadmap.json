@@ -2,8 +2,8 @@
   "title": "Mechvane roadmap",
   "tagline": "You and your agent on the same model.",
   "milestone": {
-    "name": "v0.2",
-    "goal": "Mechvane's engineering knowledge moves into SolidCraft's own app as plugins: design checks and bolted connections as entries in SolidCraft for you and as tools for your agent, on the same model."
+    "name": "v0.4",
+    "goal": "Drawing check: Mechvane sees which dimensions a SolidCraft drawing still needs so that a workshop can make the part, and adds them from the model."
   },
   "statuses": {
     "done": "Available",
@@ -141,6 +141,12 @@
         },
         {
           "status": "done",
+          "title": "Moves to SolidCraft 0.73",
+          "text": "Mechvane follows SolidCraft to 0.73.0, with every check and both plugins.",
+          "milestone": "v0.3"
+        },
+        {
+          "status": "done",
           "title": "Moves to SolidCraft 0.69",
           "text": "Mechvane follows SolidCraft to 0.69.1; every check and both plugins run on it unchanged.",
           "milestone": "v0.2"
@@ -228,6 +234,12 @@
         },
         {
           "status": "done",
+          "title": "Design checks you can rely on",
+          "text": "Thin walls behind keyways, inside corners and countersinks are measured as they are, and a check that cannot be sure says so.",
+          "milestone": "v0.3"
+        },
+        {
+          "status": "done",
           "title": "Standard parts",
           "text": "Generated on demand: socket and countersunk screws, hex bolts, nuts, washers, ball bearings, heat-set inserts.",
           "milestone": "v0.1"
@@ -237,6 +249,12 @@
           "title": "Bolted connection assistant",
           "text": "Through holes, tapped blind holes and heat-set inserts with matching screw, washer and nut.",
           "milestone": "v0.1"
+        },
+        {
+          "status": "done",
+          "title": "Bolted connections follow exchanged parts",
+          "text": "Link a plate to another version of its file and the connection notices: it names the new clamping length, and one repair call drills the plate and takes a screw that fits.",
+          "milestone": "v0.3"
         },
         {
           "status": "done",
@@ -291,9 +309,15 @@
           "text": "Aluminium profile frames (20/30/40 slot) and steel sections with connectors."
         },
         {
-          "status": "planned",
+          "status": "done",
+          "title": "Keyways and retaining ring grooves",
+          "text": "Cut to the standard into a shaft or hub, sized from its diameter, with the source named.",
+          "milestone": "v0.3"
+        },
+        {
+          "status": "progress",
           "title": "Design accelerators",
-          "text": "Shafts, gears, springs and more as guided assistants."
+          "text": "Shafts with keyways, retaining ring grooves and their strength calculation are first, springs and more follow. For gears and belts the SolidCraft Workshop already has plugins."
         },
         {
           "status": "planned",
@@ -301,14 +325,10 @@
           "text": "Parts offer named anchors such as a shaft axis or a mounting face, for joints and for parts built to fit. Joints snap to them directly, and coupled joints (gears, rack, screw, belt) drive each other."
         },
         {
-          "status": "planned",
-          "title": "Replicate parts",
-          "text": "Place a part with its joint on every matching spot at once, for example a screw in every hole of a hole pattern."
-        },
-        {
-          "status": "planned",
+          "status": "done",
           "title": "Shared variables",
-          "text": "One table of variables for several parts and their assembly, such as wall thickness or gap; a change updates every linked file."
+          "text": "One table of variables for several parts and their assembly, such as wall thickness or gap; a change updates every linked file.",
+          "milestone": "v0.3"
         },
         {
           "status": "planned",
@@ -327,14 +347,34 @@
           "milestone": "v0.2"
         },
         {
-          "status": "planned",
+          "status": "done",
           "title": "Tolerance stack-up",
-          "text": "Worst-case, statistical and Monte Carlo stack-ups for a closing dimension such as a gap, with the biggest contributors ranked and the reject rate against your spec. Dimensions and fits come from your joints."
+          "text": "Worst-case, statistical and Monte Carlo stack-ups for a closing dimension such as a gap, with the biggest contributors ranked and the reject rate against your spec. Enter the chain as a table, with tolerances or ISO fits, or pick two flat faces of an assembly and let Mechvane find it over the joints.",
+          "milestone": "v0.3"
         },
         {
-          "status": "planned",
-          "title": "Clearance and collision check",
-          "text": "Find parts that overlap, at rest and along the range of each joint."
+          "status": "done",
+          "title": "Shaft calculation",
+          "text": "Bearing forces, bending and torsion, stress, deflection, key pressure and bearing life of a stepped shaft on two bearings. You enter segments and loads as a table; the answer names its sources and what it leaves open, such as fatigue strength.",
+          "milestone": "v0.3"
+        },
+        {
+          "status": "done",
+          "title": "Collision check",
+          "text": "Find parts that run into each other where they stand, screws that are too long for their hole and gaps that are too small, also inside subassemblies.",
+          "milestone": "v0.3"
+        },
+        {
+          "status": "done",
+          "title": "Collisions along the motion",
+          "text": "Find parts that collide along the range of each joint.",
+          "milestone": "v0.3"
+        },
+        {
+          "status": "done",
+          "title": "One part on every equal hole",
+          "text": "Put a pin, bush or foot, with its joint, on all equal round holes or studs of a part in one step.",
+          "milestone": "v0.3"
         },
         {
           "status": "progress",

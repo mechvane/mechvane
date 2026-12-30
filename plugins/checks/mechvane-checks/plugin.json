@@ -1,7 +1,7 @@
 {
   "id": "mechvane-checks",
   "name": "Mechvane: Design checks",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Mechvane design rules as Inspect entries, with their catalog sources: wall thickness, edge distance, holes, countersink, thread depth, heat-set inserts, printability, pocket corners, undercuts. The entry all-rules runs them all.",
   "capabilities": [
     "commands@0.2",
@@ -60,6 +60,10 @@
               "type": "boolean",
               "title": "Return intermediate values",
               "default": false
+            },
+            "material": {
+              "type": "string",
+              "title": "Material of the part (steel, cast_iron, alu, alu_cast, alu_wrought, brass, plastic or a library material): the limit is then the material's where the profile has one (cnc_alu: 1.2 × d for smooth through holes in steel, 1.5 mm walls in plastic); without it the material saved in the part file, then the bodies' material applies"
             }
           },
           "x-solidcraft-icon": "icons/hole_edge_distance.svg"
@@ -96,6 +100,10 @@
                 "+Y",
                 "-Y"
               ]
+            },
+            "material": {
+              "type": "string",
+              "title": "Material of the part (steel, cast_iron, alu, alu_cast, alu_wrought, brass, plastic or a library material): the limit is then the material's where the profile has one (cnc_alu: 1.2 × d for smooth through holes in steel, 1.5 mm walls in plastic); without it the material saved in the part file, then the bodies' material applies"
             }
           },
           "x-solidcraft-icon": "icons/min_wall_thickness.svg"
@@ -417,7 +425,7 @@
             },
             "material": {
               "type": "string",
-              "title": "Material of the part (steel, cast_iron, alu, alu_cast, alu_wrought, brass, plastic or a library material): the thread depth then follows the engagement table; without it the material saved in the part file, then the bodies' material applies"
+              "title": "Material of the part (steel, cast_iron, alu, alu_cast, alu_wrought, brass, plastic or a library material): thread depth, and with cnc_alu edge distance (smooth through holes in steel) and wall thickness (plastic), then follow the material; without it the material saved in the part file, then the bodies' material applies"
             }
           },
           "x-solidcraft-icon": "icons/all_rules.svg"

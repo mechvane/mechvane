@@ -19,6 +19,7 @@ mod hole_depth_ratio;
 mod heat_set_insert;
 mod horizontal_hole;
 mod min_wall_thickness;
+mod not_checked;
 mod panel;
 mod pocket_corner_radius;
 mod printability;
@@ -41,14 +42,19 @@ fn profile_or(params: &Value, default: &str) -> Result<common::Profile, PluginEr
     common::load_profile(&profile_name(params, default)?, params["build_direction"].as_str())
 }
 
+/// The profile of an entry whose thresholds the part's material can change (#47).
+fn profile_with_material(params: &Value) -> Result<common::Profile, PluginError> {
+    let mut profile = profile_of(params)?;
+    if let Some(canon) = thread_depth::resolve_material(params)?.and_then(|m| m.canon) { profile.apply_material(&canon) }
+    Ok(profile)
+}
+
 fn edge_distance(design: &common::Design, params: &Value, profile: &common::Profile) -> Result<Value, PluginError> {
-    // an explicit factor wins over the profile's
-    let factor = params["factor"].as_f64().or(profile.cfg["hole_edge_distance_factor"].as_f64()).unwrap_or(1.5);
-    edge_distance::check(design, factor, params["debug"].as_bool().unwrap_or(false))
+    edge_distance::check(design, params["factor"].as_f64(), profile, params["debug"].as_bool().unwrap_or(false))
 }
 
 /// Every rule ported so far, results merged under the rule names (the shape of `design_rules.check` "rules").
-fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile) -> Result<Value, PluginError> {
+fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile, material: Option<&thread_depth::Material>) -> Result<Value, PluginError> {
     let design = design;
     let mut out = serde_json::Map::new();
     let ed = edge_distance(&design, params, &profile)?;
@@ -57,7 +63,7 @@ fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile)
     if let Some(d) = ed.get("debug") { out.insert("debug".into(), d.clone()); }
     out.insert(horizontal_hole::RULE.into(), horizontal_hole::check(&design, &profile));
     out.insert(hole_depth_ratio::RULE.into(), hole_depth_ratio::check(&design, &profile));
-    out.insert(thread_depth::RULE.into(), thread_depth::check(&design, &profile, thread_depth::resolve_material(params)?.as_ref()));
+    out.insert(thread_depth::RULE.into(), thread_depth::check(&design, &profile, material));
     out.insert(heat_set_insert::RULE.into(), heat_set_insert::check(&design, &profile));
     out.insert(countersink_clearance::RULE.into(), countersink_clearance::check(&design));
     out.insert(printability::RULE.into(), printability::check(&design, &profile));
@@ -75,14 +81,14 @@ fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile)
 
 /// The overall verdict and summary beside the rules, worded as `design_rules.check` does (`status`, `verdict`, `profile`, `summary`).
 /// A part without solid bodies is no pass.
-fn add_verdict(out: &mut Value, design: &common::Design, profile: &str) {
+fn add_verdict(out: &mut Value, design: &common::Design, profile: &str, notes: Vec<Value>) {
     // in the order of `design_rules.check` (the JSON map is sorted by name)
     const ORDER: [&str; 10] = ["min_wall_thickness", "hole_edge_distance", "thread_depth", "printability", "countersink_clearance",
         "horizontal_hole", "heat_set_insert", "pocket_corner_radius", "hole_depth_ratio", "undercut"];
     let rules: Vec<(String, String)> = ORDER.iter()
         .filter_map(|k| Some((k.to_string(), out[*k]["status"].as_str()?.to_string()))).collect();
     let names = |st: &str| rules.iter().filter(|(_, s)| s == st).map(|(k, _)| k.as_str()).collect::<Vec<_>>().join(", ");
-    let (verdict, summary) = if design.bodies.is_empty() {
+    let (verdict, mut summary) = if design.bodies.is_empty() {
         ("warn", format!("Design check ({profile}): WARN - the part has no solid bodies"))
     } else if !names("fail").is_empty() {
         ("fail", format!("Design check ({profile}): FAIL - failed rules: {}", names("fail")))
@@ -91,6 +97,10 @@ fn add_verdict(out: &mut Value, design: &common::Design, profile: &str) {
     } else {
         ("ok", format!("Design check ({profile}): OK - all rules passed"))
     };
+    if !notes.is_empty() { // no part of the verdict (#477)
+        summary += &format!("; {} not checked (see not_checked)", notes.len());
+        out["not_checked"] = json!(notes);
+    }
     out["status"] = json!(verdict);
     out["verdict"] = json!(verdict);
     out["profile"] = json!(profile);
@@ -103,10 +113,14 @@ impl Guest for Plugin {
         let params: Value = serde_json::from_str(&params).map_err(|e| invalid("params", e))?;
         let out = match entry.as_str() {
             "hole-edge-distance" => {
-                let (design, profile) = (common::load_design()?, profile_of(&params)?);
-                edge_distance(&design, &params, &profile)?
+                let (design, profile) = (common::load_design()?, profile_with_material(&params)?);
+                let factor = params["factor"].as_f64();
+                not_checked::beside(edge_distance::RULE, edge_distance(&design, &params, &profile)?, &design, &profile, factor)
             }
-            "min-wall-thickness" => json!({min_wall_thickness::RULE: min_wall_thickness::check(&common::load_design()?, &profile_of(&params)?)}),
+            "min-wall-thickness" => {
+                let (design, profile) = (common::load_design()?, profile_with_material(&params)?);
+                not_checked::beside(min_wall_thickness::RULE, json!({min_wall_thickness::RULE: min_wall_thickness::check(&design, &profile)}), &design, &profile, None)
+            }
             "horizontal-hole" => json!({horizontal_hole::RULE: horizontal_hole::check(&common::load_design()?, &profile_of(&params)?)}),
             "countersink-clearance" => json!({countersink_clearance::RULE: countersink_clearance::check(&common::load_design()?)}),
             "printability" => json!({printability::RULE: printability::check(&common::load_design()?, &profile_of(&params)?)}),
@@ -119,13 +133,16 @@ impl Guest for Plugin {
                 let design = common::load_design()?;
                 // the profile is chosen once: `component.metadata` is asked once, and the summary names the profile the rules ran with
                 let name = profile_name(&params, "fdm_0.4")?;
-                let profile = common::load_profile(&name, params["build_direction"].as_str())?;
-                let mut out = all_rules(&design, &params, &profile)?;
+                let mut profile = common::load_profile(&name, params["build_direction"].as_str())?;
+                let material = thread_depth::resolve_material(&params)?;
+                if let Some(canon) = material.as_ref().and_then(|m| m.canon.as_deref()) { profile.apply_material(canon) }
+                let mut out = all_rules(&design, &params, &profile, material.as_ref())?;
+                let notes = not_checked::notes(&design, &profile, params["factor"].as_f64());
                 // The findings panel is a side effect: the returned JSON is the same with or without it, and a host that
                 // refuses the panel calls (headless run, older host) must not turn a good check into an error; it is logged.
                 if let Err(e) = panel::publish(&out, &design) { craft::plugin::log::log(craft::plugin::log::Level::Warn, &format!("findings panel not updated: {e:?}")) }
                 // verdict and summary come after the panel, which reads the rules only
-                add_verdict(&mut out, &design, &name);
+                add_verdict(&mut out, &design, &name, notes);
                 out
             }
             panel::SELECT_ENTRY => panel::select(&params),

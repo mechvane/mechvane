@@ -7,12 +7,10 @@ use crate::invalid;
 use serde_json::{Value, json};
 
 /// Axial range along `axis` of the edges bordering `faces`, else centre ± length/2.
-pub fn axial_range(edges: &[Value], faces: &[String], axis: V, center: V, length: f64) -> (f64, f64) {
+pub fn axial_range(ex: &Extracted, faces: &[String], axis: V, center: V, length: f64) -> (f64, f64) {
     let mut lo = f64::INFINITY;
     let mut hi = f64::NEG_INFINITY;
-    for e in edges {
-        let en = e["name"].as_str().unwrap_or("");
-        if !faces.iter().any(|f| edge_touches(en, f)) { continue }
+    for e in faces.iter().flat_map(|f| ex.edges_of(f)) {
         for p in [v(&e["start"]), v(&e["end"])].into_iter().flatten() {
             let t = dot(p, axis);
             lo = lo.min(t);
@@ -24,8 +22,8 @@ pub fn axial_range(edges: &[Value], faces: &[String], axis: V, center: V, length
 
 /// design_rules._longest_run: how much of a hole one lug holds where it crosses separate lugs, None if it is in one piece. Pieces
 /// with material beside the gap on two opposite sides (a channel crossing the hole, not the web of a fork) belong together, without
-/// the gap. An error when SolidCraft refuses to look into the gaps: the pieces alone would be too short (#422).
-pub fn longest_run(body: &Value, h: &Hole, edges: &[Value], span: Option<(f64, f64)>) -> Result<Option<f64>, PluginError> {
+/// the gap. `standing`: where the hole's wall still stands (`standing_wall`), of each piece that counts. An error when SolidCraft refuses to look into the gaps: the pieces alone would be too short (#422).
+pub fn longest_run(body: &Value, h: &Hole, edges: &[Value], span: Option<(f64, f64)>, standing: Option<&[(f64, f64)]>) -> Result<Option<f64>, PluginError> {
     let axis = h.axis;
     let mut ranges: Vec<(f64, f64)> = Vec::new();
     for f in &h.faces {
@@ -55,10 +53,10 @@ pub fn longest_run(body: &Value, h: &Hole, edges: &[Value], span: Option<(f64, f
     }).collect();
     let inside: Vec<bool> = run("inspect.classify_points", json!({"body": body["name"], "points": probes}))?["results"].as_array()
         .map(|a| a.iter().map(|x| x["class"] == "inside").collect()).unwrap_or_default();
-    let length = |&(lo, hi): &(f64, f64)| match span {
-        Some((a, b)) => hi.min(a.max(b)) - lo.max(a.min(b)),
-        None => hi - lo,
-    }.max(0.0);
+    let length = |&(lo, hi): &(f64, f64)| {
+        let (lo, hi) = span.map_or((lo, hi), |(a, b)| (lo.max(a.min(b)), hi.min(a.max(b))));
+        standing.map_or((hi - lo).max(0.0), |s| s.iter().map(|(a, b)| (hi.min(*b) - lo.max(*a)).max(0.0)).sum())
+    };
     let mut held = vec![length(&runs[0])];
     for (i, r) in runs[1..].iter().enumerate() {
         let at = |k: usize| inside.get(24 * i + k).copied().unwrap_or(false);
@@ -69,11 +67,118 @@ pub fn longest_run(body: &Value, h: &Hole, edges: &[Value], span: Option<(f64, f
     Ok(Some(held.into_iter().fold(0.0, f64::max)))
 }
 
+/// design_rules._standing_wall: the stretches of `span` along a hole's axis where its wall still stands, when the hole was cut after
+/// tapping (#509). A rim that goes all the way round counts where the hole's axis meets the flat or round face it lies on. Where only such
+/// rims end the wall, nothing is asked (a run has a budget of calls). Else it is asked at 24 places round the wall, at most every
+/// millimetre: more than half of them must be material.
+pub fn standing_wall(body: &Value, h: &Hole, span: (f64, f64), ex: &Extracted) -> Result<Vec<(f64, f64)>, PluginError> {
+    use std::f64::consts::PI;
+    let (axis, c, d) = (h.axis, h.center, h.diameter());
+    let base = dot(c, axis);
+    let near: Vec<&Value> = ex.faces.iter().filter(|f| v(&f["plane_normal"]).is_some() || !f["cylinder"].is_null()).collect();
+    let mut heights: Vec<f64> = Vec::new();
+    let mut rims: Vec<Vec<f64>> = vec![Vec::new(); h.faces.len()];
+    let mut whole = true;
+    for e in &ex.edges {
+        let name = e["name"].as_str().unwrap_or("");
+        let mine: Vec<usize> = (0..h.faces.len()).filter(|k| edge_touches(name, &h.faces[*k])).collect();
+        if mine.is_empty() || h.faces.iter().any(|f| f == name) { continue } // not its edge, or the seam of a wall that goes all the way round
+        let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
+        let pts = [a, v(&e["mid"]).unwrap_or(a), b];
+        let at = pts.map(|p| dot(p, axis));
+        let off = |k: usize| sub(sub(pts[k], c), scale(axis, at[k] - base));
+        let round_it = norm(sub(a, b)) < 1e-6 && dot(off(0), off(1)) < 0.0;
+        let other = near.iter().find(|f| { let n = f["name"].as_str().unwrap_or_default(); !h.faces.iter().any(|x| x == n) && edge_touches(name, n) });
+        let mut meets: Vec<f64> = Vec::new(); // where the axis goes through the face behind the edge
+        if let Some(f) = other {
+            if let Some(n) = v(&f["plane_normal"]) {
+                if let Some(p) = v(&f["point"]).filter(|_| dot(n, axis).abs() > 0.1) { // not the side of a slot or a step
+                    meets.push(base + dot(sub(p, c), n) / dot(n, axis));
+                }
+            } else if let Some(cyl) = cyl_of(f).filter(|x| !parallel(axis, x.axis, 1e-3)) {
+                let (way, to) = (unit(cyl.axis), sub(cyl.origin, c));
+                let (u, w) = (sub(axis, scale(way, dot(axis, way))), sub(to, scale(way, dot(to, way))));
+                let mid = dot(u, w) / dot(u, u);
+                let left = sub(w, scale(u, mid));
+                let rest = cyl.radius.powi(2) - dot(left, left);
+                if rest > 0.0 { meets.extend([-1.0, 1.0].map(|s| base + mid + s * (rest / dot(u, u)).sqrt())) }
+            }
+        }
+        if round_it {
+            let t = meets.iter().copied().reduce(|x, y| if (y - at[0]).abs() < (x - at[0]).abs() { y } else { x }).unwrap_or((at[0] + at[1]) / 2.0);
+            heights.push(t);
+            for k in mine { rims[k].push(t) }
+        } else {
+            whole = false;
+            heights.extend(at);
+            heights.extend(meets);
+        }
+    }
+    if heights.is_empty() { return Err(invalid("model.edges", "no edge tells where the hole ends")) }
+    let by = |a: &f64, b: &f64| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal);
+    let mut pieces: Vec<(f64, f64, bool)> = Vec::new();
+    if whole && rims.iter().all(|r| r.len() == 2) {
+        pieces.extend(rims.iter().map(|r| (r[0].min(r[1]).max(span.0), r[0].max(r[1]).min(span.1), true)));
+        pieces.sort_by(|a, b| by(&a.0, &b.0));
+    } else {
+        heights.sort_by(by);
+        let (lo, hi) = (heights[0].max(span.0), heights[heights.len() - 1].min(span.1));
+        let mut cuts = vec![lo];
+        for t in heights.into_iter().chain([hi]) {
+            let last = cuts[cuts.len() - 1];
+            if last + 0.02 < t && t <= hi {
+                let steps = (t - last - 1e-6).ceil();
+                cuts.extend((0..steps as usize).map(|k| last + (t - last) * (k as f64 + 1.0) / steps));
+            }
+        }
+        let u = unit(cross(axis, if axis[0].abs() < 0.9 { [1.0, 0.0, 0.0] } else { [0.0, 1.0, 0.0] }));
+        let w = cross(axis, u);
+        let points: Vec<V> = cuts.windows(2).flat_map(|s| {
+            let mid = add(c, scale(axis, (s[0] + s[1]) / 2.0 - base));
+            (0..24).map(move |k| { let a = (k as f64 + 0.5) * PI / 12.0; add(mid, add(scale(u, 0.55 * d * a.cos()), scale(w, 0.55 * d * a.sin()))) })
+        }).collect();
+        let there = classes(body["name"].as_str().unwrap_or(""), &points)?;
+        pieces.extend(cuts.windows(2).zip(there.chunks(24)).map(|(s, at)| (s[0], s[1], at.iter().filter(|x| *x == "inside").count() > 12)));
+    }
+    let mut out: Vec<(f64, f64)> = Vec::new();
+    for (a, b, _) in pieces.into_iter().filter(|p| p.2 && p.1 > p.0) {
+        match out.last_mut() {
+            Some(last) if a <= last.1 + 0.05 => last.1 = last.1.max(b),
+            _ => out.push((a, b)),
+        }
+    }
+    Ok(out)
+}
+
+/// `edge_points` of an extracted body, looked up instead of compared with every edge.
+fn points_of(ex: &Extracted, face: &str) -> Vec<V> { ex.edges_of(face).flat_map(|e| [v(&e["start"]), v(&e["end"])]).flatten().collect() }
+
 pub fn edge_points(edges: &[Value], face: &str) -> Vec<V> {
     edges.iter().filter(|e| edge_touches(e["name"].as_str().unwrap_or(""), face))
         .flat_map(|e| [v(&e["start"]), v(&e["end"])]).flatten().collect()
 }
 
+
+/// design_rules._reach: range of a face's edges along the direction w. A circle all round has one point as its start and end and its
+/// middle opposite.
+pub fn reach(f: &Value, ex: &Extracted, w: V) -> Option<(f64, f64)> {
+    let n = v(&f["plane_normal"]).or_else(|| cyl_of(f).map(|c| c.axis)).or_else(|| cone_of(f).map(|c| c.axis));
+    let name = f["name"].as_str().unwrap_or_default();
+    let mut out: Option<(f64, f64)> = None;
+    let mut take = |t: f64| out = Some(out.map_or((t, t), |(lo, hi): (f64, f64)| (lo.min(t), hi.max(t))));
+    for e in ex.edges_of(name) {
+        let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
+        let m = v(&e["mid"]).unwrap_or(a);
+        for p in [a, m, b] { take(dot(p, w)) }
+        if let Some(n) = n.filter(|_| norm(sub(a, b)) < 1e-6) {
+            let half = norm(sub(m, a)) / 2.0 * (1.0 - dot(unit(n), w).powi(2)).max(0.0).sqrt();
+            let mid = (dot(a, w) + dot(m, w)) / 2.0;
+            take(mid - half);
+            take(mid + half);
+        }
+    }
+    out
+}
 
 /// What the loop finds for one hole or open round.
 pub struct Distances {
@@ -89,7 +194,11 @@ pub struct Dist {
     pub edge_dist: f64,
     /// wall thickness to the edge: the distance minus the radius, narrowed by hollow cylinders (domes)
     pub w_edge: f64,
+    /// that wall is beside the hole's countersink (#510)
+    pub at_csink: bool,
     #[allow(dead_code)] pub w_face: String,
+    /// the bounding box in the directions the hole is tilted against, where it is no side
+    pub box_unused: f64,
 }
 
 pub fn classes(body: &str, points: &[V]) -> Result<Vec<String>, PluginError> {
@@ -111,14 +220,29 @@ pub fn edges_unasked(rule: &str, body: &Value, why: &str) -> Value {
 
 /// Heights of an edge's stretch where the material beside it is asked for.
 const HEIGHTS: [f64; 3] = [0.25, 0.5, 0.75];
+/// Degrees off the way from a hole to an edge, where the material may end there (design_rules BESIDE_RAY, #551).
+const BESIDE_RAY: [f64; 7] = [0.0, 12.0, -12.0, 35.0, -35.0, 65.0, -65.0];
+/// Degrees off the edge's own face, to its open side: a notch narrower than the steps above (design_rules BESIDE_FLANK).
+const BESIDE_FLANK: f64 = 10.0;
 
 /// An edge beside a hole with its own round, with the points that tell whether the hole could break out to it.
-struct Corner { dist: f64, name: String, own: [bool; 3], points: Vec<V> }
+/// With fewer than three heights (a lying round has two) the points are fewer.
+/// `broken`: the countersink reaches the edge at that height (`broken_out`).
+/// `cut`: where a flat cuts a round off, asked on both sides of the flat: first away from the round's widest place, then towards it.
+/// `around`: asked on every way on from the edge (`BESIDE_RAY`), not only straight behind it: a radial or undercut flank leaves material there (#551).
+/// `gaps`: material just before the edge is enough, a keyway may lie between.
+/// `over`: that flat lies beyond the round's widest place, seen from the hole (#514).
+struct Corner { dist: f64, name: String, wall: f64, own: [bool; 3], broken: [bool; 3], cut: bool, over: bool, around: bool, gaps: bool, points: Vec<V> }
 
 impl Corner {
     /// The material reaches from the hole to the edge and ends there, and that end is not the round itself.
     fn free(&self, there: &[String]) -> bool {
-        (0..3).any(|m| { let c = &there[5 * m..5 * m + 5]; !self.own[m] && c[..4].iter().all(|x| x == "inside") && c[4] == "outside" })
+        let each = if self.around { 5 + BESIDE_RAY.len() } else { 5 };
+        let ends = |m: usize| { let c = &there[each * m..each * (m + 1)]; c[if self.gaps { 3 } else { 0 }..4].iter().all(|x| x == "inside") && c[4..].iter().any(|x| x == "outside") };
+        // where the round goes on towards its widest place, the flat does not cut it off here
+        if self.over { return ends(1) }
+        if self.cut { return self.broken[0] || ends(0) && !ends(1) }
+        (0..there.len() / each).any(|m| !self.own[m] && (self.broken[m] || ends(m)))
     }
 }
 
@@ -130,62 +254,158 @@ pub fn distances<'a>(body: &Value, ex: &'a Extracted) -> &'a (Vec<Distances>, Op
 }
 
 fn measure(body: &Value, ex: &Extracted) -> (Vec<Distances>, Option<String>) {
-    let mut found = walls(ex);
-    let points: Vec<V> = found.iter().flat_map(|w| w.asked.iter().flat_map(|c| c.points.iter().copied())).collect();
+    let mut unasked = None;
+    let mut found = walls(body, ex, &mut unasked);
+    let points: Vec<V> = found.iter().flat_map(|w| w.asked.iter().chain(&w.leaning).flat_map(|c| c.points.iter().copied())).collect();
     let (there, refused) = match classes(body["name"].as_str().unwrap_or(""), &points) {
         Ok(there) => (Some(there), None),
         Err(e) => (None, Some(reason(&e))),
     };
     let mut at = 0;
-    for w in &mut found {
+    for (w, h) in found.iter_mut().zip(ex.rounds()) {
         for c in std::mem::take(&mut w.asked) {
-            if there.as_ref().is_none_or(|t| c.free(&t[at..at + 15])) { w.dist_faces.push((c.dist, c.name)) }
-            at += 15;
+            if there.as_ref().is_none_or(|t| c.free(&t[at..at + c.points.len()])) { w.dist_faces.push((c.dist, c.name, c.wall)) }
+            at += c.points.len();
+        }
+        // a leaning side counts only when it is nearer than all the others, as in design_rules
+        let nearest = nearest_of(h, &w.dist_faces);
+        for c in std::mem::take(&mut w.leaning) {
+            let counts = c.points.is_empty() || there.as_ref().is_none_or(|t| c.free(&t[at..at + c.points.len()]));
+            if counts && c.dist < nearest - 1e-3 { w.dist_faces.push((c.dist, c.name, c.wall)) }
+            at += c.points.len();
         }
     }
-    (ex.holes.iter().chain(ex.open_rounds.iter()).zip(found).map(|(h, w)| closest(body, ex, h, w)).collect(), refused)
+    let mut out: Vec<Distances> = ex.rounds().zip(found).map(|(h, w)| closest(ex, h, w)).collect();
+    // a bore takes over the wall beside its countersinks (#510)
+    let mut k = ex.holes.len() + ex.open_rounds.len();
+    for i in 0..ex.holes.len() {
+        for _ in &ex.holes[i].csink {
+            let sunk = out[k].dist.as_ref().map(|d| d.w_edge);
+            k += 1;
+            if let (Some(w), Some(d)) = (sunk, out[i].dist.as_mut()) { if w < d.w_edge - 1e-4 { (d.w_edge, d.at_csink) = (w, true) } }
+        }
+    }
+    (out, unasked.or(refused))
 }
 
-/// What one hole has beside it: axial range, distance and face of every wall, the edges still to be asked about, the widest round.
-struct Walls { t_range: (f64, f64), dist_faces: Vec<(f64, String)>, asked: Vec<Corner>, around: f64 }
+/// design_rules._broken_out: whether a countersink that is all of its hole reaches a wall at this height, or all but reaches it (#488): there
+/// is nothing left between them to ask about. A face it merely passes above or below does not adjoin it, one behind the hole's axis (`dist` below 0)
+/// is another side's.
+fn broken_out(h: &Hole, dist: f64, height: f64, names: &[String], ex: &Extracted) -> bool {
+    let r = h.radius_at(height);
+    h.cone.is_some() && dist > 0.0 && dist <= r + 0.02 && (dist > r || names.iter().any(|n| ex.edges_of(n).any(|e| {
+        let en = e["name"].as_str().unwrap_or("");
+        h.faces.iter().any(|x| edge_touches(en, x))
+    })))
+}
 
-fn walls(ex: &Extracted) -> Vec<Walls> {
-    let Extracted { faces, edges, holes, open_rounds, ext, .. } = ex;
+/// Distance, face and wall thickness.
+type Side = (f64, String, f64);
+
+/// The nearest distance so far: sides further away need not be looked at, but beside a countersink one can have the thinner wall (#488).
+fn nearest_of(h: &Hole, sides: &[Side]) -> f64 {
+    if h.cone.is_some() { f64::INFINITY } else { sides.iter().fold(f64::INFINITY, |m, x| m.min(x.0)) }
+}
+
+/// What one hole has beside it: axial range, every wall, the edges still to be asked about, the leaning sides (no points where one counts without asking), the widest round.
+/// `d_box`: the bounding box beside the hole, infinite where it says nothing; `box_edge`: the bounding box beside the hole, without the sides that touch its own round (the round is no edge, #443).
+struct Walls { t_range: (f64, f64), dist_faces: Vec<Side>, asked: Vec<Corner>, leaning: Vec<Corner>, around: f64, d_box: f64, box_edge: f64, box_unused: f64 }
+
+/// design_rules._own_side: whether a flat face is the straight side of the cut-out an open round belongs to (a circle segment, a half
+/// round), not a wall behind the round (#476): the round begins and ends in the face's plane, the face adjoins it there, the round lies in
+/// front of the face, and behind the round, at the heights they share, is material. A face it meets with one end only (a step in the
+/// plate's outline) is a wall. When SolidCraft refuses to look, the face counts.
+fn own_side(body: &Value, h: &Hole, edges: &[Value], face: &str, at: V, n: V, span: (f64, f64), unasked: &mut Option<String>) -> bool {
+    let (c, axis) = (h.center, h.axis);
+    let mut adjoins = false;
+    for e in edges {
+        let name = e["name"].as_str().unwrap_or("");
+        if !h.faces.iter().any(|f| edge_touches(name, f)) { continue }
+        let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
+        let along = sub(b, a);
+        if norm(along) <= 1e-3 || norm(cross(along, axis)) >= 1e-3 { continue } // an end of the round runs along its axis
+        if [a, b].iter().any(|q| dot(sub(*q, at), n).abs() > 1e-3) { return false }
+        adjoins |= edge_touches(name, face);
+    }
+    if !adjoins { return false }
+    let signed = dot(sub(at, c), n);
+    let ways = h.points.iter().map(|p| { let to = sub(*p, c); sub(to, scale(axis, dot(to, axis))) });
+    let Some(way) = ways.reduce(|a, b| if dot(b, n) > dot(a, n) { b } else { a }) else { return false };
+    if dot(way, n) - signed < 1e-3 { return false }
+    let foot = add(c, scale(unit(way), h.radius + 1e-2));
+    let points = HEIGHTS.map(|part| add(foot, scale(axis, span.0 + part * (span.1 - span.0) - dot(c, axis))));
+    match classes(body["name"].as_str().unwrap_or(""), &points) {
+        Ok(there) => there.iter().all(|x| x == "inside"),
+        Err(e) => { unasked.get_or_insert(reason(&e)); false }
+    }
+}
+
+fn walls(body: &Value, ex: &Extracted, unasked: &mut Option<String>) -> Vec<Walls> {
+    let (bmin, bmax) = (v(&body["bbox"]["min"]).unwrap_or_default(), v(&body["bbox"]["max"]).unwrap_or_default());
+    let Extracted { faces, edges, ext, .. } = ex;
     let side_faces: Vec<&Value> = faces.iter().filter(|f| v(&f["plane_normal"]).is_some() && f["cylinder"].is_null()).collect();
     let mut out = Vec::new();
-    for h in holes.iter().chain(open_rounds.iter()) {
+    for h in ex.rounds() {
         let (c, r, axis) = (h.center, h.radius, h.axis);
         let closed = h.closed_side;
         let towards_wall = |dir: V| closed.is_none_or(|cs| dot(dir, cs) > 0.1);
-        let (th_min, th_max) = axial_range(&edges, &h.faces, axis, c, h.length);
+        let (th_min, th_max) = axial_range(ex, &h.faces, axis, c, h.length);
 
-        let mut dist_faces: Vec<(f64, String)> = Vec::new();
+        let mut dist_faces: Vec<Side> = Vec::new();
         // edges beside the hole: vector from the hole across its axis, face, stretch along it
         let mut corners: Vec<(V, String, (f64, f64))> = Vec::new();
+        // fillets beside the hole: distance, face, distance of the face's nearest point, stretch along the axis, reported face
+        let mut blends: Vec<(f64, String, f64, (f64, f64), String)> = Vec::new();
+        // planar chamfers ending beside the hole: vector from the hole across its axis, face, stretch along it, whether close
+        let mut flat_blends: Vec<(V, String, (f64, f64), bool)> = Vec::new();
+        // like corners, but at most a radius beside the hole's centre: the face stands before the hole, so its edge counts unasked
+        let mut close: Vec<(V, String, (f64, f64))> = Vec::new();
+        let mut ends: Vec<(V, String, (f64, f64))> = Vec::new(); // flat faces seen beside the hole only by their round outline (the end of a shaft)
         for sf in &side_faces {
             let Some(n) = v(&sf["plane_normal"]) else { continue };
-            if dot(n, axis).abs() >= 0.1 { continue }
+            if dot(n, axis).abs() > 1e-3 { continue } // leaning ones: `leaning_sides`
             let Some(p) = v(&sf["point"]) else { continue };
             let signed = dot(sub(p, c), n);
             // the face must look away from the hole, not into it as an inner step or pocket does
             if signed < -1e-4 || !towards_wall(n) { continue }
             let sname = sf["name"].as_str().unwrap_or_default();
-            let sp = edge_points(&edges, sname);
+            let sp = points_of(ex, sname);
+            let mut stretch = (f64::NEG_INFINITY, f64::INFINITY);
             if !sp.is_empty() {
                 let ts_min = sp.iter().map(|p| dot(*p, axis)).fold(f64::INFINITY, f64::min);
                 let ts_max = sp.iter().map(|p| dot(*p, axis)).fold(f64::NEG_INFINITY, f64::max);
-                if ts_max.min(th_max) - ts_min.max(th_min) < 1e-3 { continue } // no overlap along the axis
-                let u = unit(cross(axis, n));
-                let uh = dot(c, u);
-                let us_min = sp.iter().map(|p| dot(*p, u)).fold(f64::INFINITY, f64::min);
-                let us_max = sp.iter().map(|p| dot(*p, u)).fold(f64::NEG_INFINITY, f64::max);
-                if uh < us_min - r - 1e-4 || uh > us_max + r + 1e-4 { // beside the hole: the face's nearest edge counts
-                    let aside = if uh < us_min { us_min - uh } else { us_max - uh };
-                    corners.push((add(scale(n, signed), scale(u, aside)), sname.to_string(), (ts_min, ts_max)));
+                stretch = (ts_min, ts_max);
+                if ts_max.min(th_max) - ts_min.max(th_min) < 1e-3 { // no overlap along the axis
+                    let u = unit(cross(axis, n));
+                    let (lo, hi) = reach(sf, ex, axis).unwrap_or_default();
+                    let (left, right) = reach(sf, ex, u).unwrap_or_default();
+                    if hi.min(th_max) - lo.max(th_min) >= 1e-3 && left < dot(c, u) && dot(c, u) < right && signed > r + 1e-3 {
+                        ends.push((scale(n, signed), sname.to_string(), (lo, hi)));
+                    }
                     continue
                 }
+                if closed.is_some() && own_side(body, h, &edges, sname, p, n, (ts_min.max(th_min), ts_max.min(th_max)), unasked) { continue }
+                let u = unit(cross(axis, n));
+                let uh = dot(c, u);
+                let (us_min, us_max) = reach(sf, ex, u).unwrap_or((uh, uh));
+                if uh < us_min - 1e-4 || uh > us_max + 1e-4 { // beside the hole: the face's nearest edge counts (#397, #526)
+                    let aside = if uh < us_min { us_min - uh } else { us_max - uh };
+                    let p_near = add(scale(n, signed), scale(u, aside));
+                    // where the hole broke through the face its plane distance counts: the face then ends on the bore, or on the cone of a
+                    // countersink (#488) with no upright edge of its own left there
+                    let at_edge = |q: V| { let to = sub(q, c); norm(sub(sub(to, scale(axis, dot(to, axis))), p_near)) < 1e-2 };
+                    let upright = || ex.edges_of(sname)
+                        .filter_map(|e| Some((v(&e["start"])?, v(&e["end"])?)))
+                        .any(|(a, b)| dot(sub(b, a), axis).abs() > 1e-3 && at_edge(a) && at_edge(b));
+                    if norm(p_near) > r + 1e-3 && (norm(p_near) > h.widest(ts_min, ts_max) + 1e-3 || upright()) {
+                        let is_close = aside.abs() <= r + 1e-4;
+                        if is_blend(sname) { flat_blends.push((p_near, sname.to_string(), (ts_min, ts_max), is_close)); }
+                        else { (if is_close { &mut close } else { &mut corners }).push((p_near, sname.to_string(), (ts_min, ts_max))); }
+                        continue
+                    }
+                }
             }
-            dist_faces.push((signed.abs(), sname.to_string()));
+            dist_faces.push((signed.abs(), sname.to_string(), signed.abs() - h.widest(stretch.0, stretch.1)));
         }
 
         let mut around: f64 = 0.0; // the widest outer cylinder on the same axis: a tube, a bush, a boss
@@ -196,7 +416,7 @@ fn walls(ex: &Extracted) -> Vec<Walls> {
             if !parallel(axis, ec.axis, 1e-3) { continue }
             let d_axes = dist_to_line(c, ec.origin, ec.axis);
             if d_axes < 0.05 { // coaxial: a wall thickness matter, not an edge distance
-                let (te_min, te_max) = axial_range(&edges, &ec.faces, axis, ec.center, ec.length);
+                let (te_min, te_max) = axial_range(ex, &ec.faces, axis, ec.center, ec.length);
                 // not a pin standing in the hole
                 if ec.radius > r + 1e-4 && te_max.min(th_max) - te_min.max(th_min) >= 1e-3 {
                     own_rounds.push((ec, te_min, te_max));
@@ -207,90 +427,497 @@ fn walls(ex: &Extracted) -> Vec<Walls> {
             let facing = arcs_face(&ec.arcs, c, ec.origin, ec.axis);
             let to = sub(ec.center, c);
             if facing && !towards_wall(unit(sub(to, scale(axis, dot(to, axis))))) { continue }
-            let (te_min, te_max) = axial_range(&edges, &ec.faces, axis, ec.center, ec.length);
+            let (te_min, te_max) = axial_range(ex, &ec.faces, axis, ec.center, ec.length);
             if te_max.min(th_max) - te_min.max(th_min) < 1e-3 { continue }
             if !facing { // the round looks away from the hole: its ends count
-                for p in ec.faces.iter().flat_map(|f| edge_points(edges, f)) {
+                for p in ec.faces.iter().flat_map(|f| points_of(ex, f)) {
                     let to = sub(p, c);
                     corners.push((sub(to, scale(axis, dot(to, axis))), ec.faces[0].clone(), (te_min, te_max)));
                 }
                 continue
             }
-            let dist = if d_axes + r <= ec.radius + 1e-4 { ec.radius - d_axes } else { d_axes - ec.radius };
-            dist_faces.push((dist, ec.faces[0].clone()));
+            if d_axes + r <= ec.radius + 1e-4 { dist_faces.push((ec.radius - d_axes, ec.faces[0].clone(), ec.radius - d_axes - h.widest(te_min, te_max))) }
+            else { // the round lies beside the hole; each piece on its own: a step or a fork can leave gaps between them
+                for f in &ec.faces {
+                    let ts: Vec<f64> = points_of(ex, f).iter().map(|p| dot(*p, axis)).collect();
+                    let (lo, hi) = if ts.is_empty() { (te_min, te_max) }
+                        else { (ts.iter().copied().fold(f64::INFINITY, f64::min), ts.iter().copied().fold(f64::NEG_INFINITY, f64::max)) };
+                    if hi.min(th_max) - lo.max(th_min) >= 1e-3 {
+                        blends.push((d_axes - ec.radius, f.clone(), d_axes - ec.radius, (lo, hi), ec.faces[0].clone()));
+                    }
+                }
+            }
+        }
+
+        // a fillet or chamfer that begins on the hole's own round and leads away from it to a rib or an arm is no edge a screw could
+        // break out to, nor is the rib's side that begins there (#443)
+        let joint = |a: &str, b: &str| -> Vec<(V, V)> {
+            ex.edges_of(a).filter(|e| edge_touches(e["name"].as_str().unwrap_or(""), b))
+                .filter_map(|e| Some((v(&e["start"])?, v(&e["end"])?))).collect()
+        };
+        // only as high as the two meet: below, the edge of a plate can end in the same fillet
+        let mut seams: Vec<(String, (f64, f64))> = Vec::new();
+        for (dist, name, reach, (t_min, t_max), label) in blends {
+            let met: Vec<(V, V)> = if !is_blend(&name) { Vec::new() } else {
+                own_rounds.iter().filter(|(ec, _, _)| (reach - ec.radius).abs() < 1e-2)
+                    .flat_map(|(ec, _, _)| ec.faces.iter().flat_map(|f| joint(&name, f))).collect()
+            };
+            if met.is_empty() { dist_faces.push((dist, label, dist - h.widest(t_min, t_max))) }
+            for (p, q) in met {
+                let (a, b) = (dot(p, axis), dot(q, axis));
+                seams.push((name.clone(), (a.min(b), a.max(b))));
+            }
+        }
+        for (p, name, span, is_close) in flat_blends {
+            let reach = norm(p);
+            let met: Vec<(V, V)> = own_rounds.iter().filter(|(ec, _, _)| (reach - ec.radius).abs() < 1e-2)
+                .flat_map(|(ec, _, _)| ec.faces.iter().flat_map(|f| joint(&name, f))).collect();
+            if met.is_empty() { (if is_close { &mut close } else { &mut corners }).push((p, name, span)); }
+            else {
+                for (a, b) in met {
+                    let (ta, tb) = (dot(a, axis), dot(b, axis));
+                    seams.push((name.clone(), (ta.min(tb), ta.max(tb))));
+                }
+            }
+        }
+        let at_seam = |p: &V, name: &str, lo: f64, hi: f64| seams.iter().any(|(seam, (s_lo, s_hi))| {
+            s_lo - 1e-3 <= lo.max(th_min) && hi.min(th_max) <= s_hi + 1e-3
+                && joint(name, seam).iter().flat_map(|(a, b)| [a, b]).any(|q| { let to = sub(*q, c); norm(sub(sub(to, scale(axis, dot(to, axis))), *p)) < 1e-2 })
+        });
+        // as for the edges asked about at three heights (a foot rounding shortens the round): on its surface at all of them (true), in it at some (false)
+        let on_own_round = |p: &V, lo: f64, hi: f64| -> Option<bool> {
+            let (lo, hi) = (lo.max(th_min), hi.min(th_max));
+            let there = HEIGHTS.map(|part| {
+                let t = lo + part * (hi - lo);
+                own_rounds.iter().filter(|(ec, a, b)| a - 1e-3 <= t && t <= b + 1e-3 && arcs_face(&ec.arcs, add(c, *p), ec.origin, ec.axis))
+                    .map(|(ec, _, _)| ec.radius - norm(*p)).collect::<Vec<f64>>()
+            });
+            there.iter().all(|at| at.iter().any(|x| *x > -1e-2)).then(|| there.iter().all(|at| at.iter().any(|x| x.abs() < 1e-2)))
+        };
+        let mut buried: Vec<(V, String, (f64, f64))> = Vec::new();
+        for (p, name, (lo, hi)) in close {
+            if at_seam(&p, &name, lo, hi) { continue }
+            match on_own_round(&p, lo, hi) {
+                Some(true) => {}
+                // an arm that lies buried in a stepped or rounded hub, or a cut into it: the material tells (#551)
+                Some(false) => buried.push((p, name, (lo, hi))),
+                None => dist_faces.push((norm(p), name, norm(p) - h.widest(lo, hi))),
+            }
+        }
+        corners.retain(|(p, name, (lo, hi))| !at_seam(p, name, *lo, *hi));
+        let (mut d_box, mut box_edge, mut box_unused) = (f64::INFINITY, f64::INFINITY, f64::INFINITY);
+        for i in 0..3 {
+            if axis[i].abs() >= 0.5 { continue }
+            for (sign, lim) in [(-1.0, bmin[i]), (1.0, bmax[i])] {
+                let mut way = [0.0; 3];
+                way[i] = sign;
+                let side = (c[i] - lim).abs();
+                if !towards_wall(way) { continue }
+                if axis[i].abs() >= 1e-4 { box_unused = box_unused.min(side); continue }
+                if !box_side_beside(i, sign, lim, axis, (th_min, th_max), ex) { continue }
+                d_box = d_box.min(side);
+                // its own round on that side at every height, the widest one touches the box (a stepped or chamfered hub, #551)
+                let here: Vec<_> = own_rounds.iter().filter(|(ec, _, _)| arcs_face(&ec.arcs, add(c, way), ec.origin, ec.axis)).collect();
+                if !(here.iter().any(|(ec, _, _)| (side - ec.radius).abs() < 1e-3)
+                    && HEIGHTS.iter().all(|part| { let t = th_min + part * (th_max - th_min); here.iter().any(|(_, a, b)| a - 1e-3 <= t && t <= b + 1e-3) })) {
+                    box_edge = box_edge.min(side);
+                }
+            }
+        }
+
+        if d_box.is_infinite() { // the box says nothing: the hole's own round bounds it, also one cut by a keyway or a flat
+            around = own_rounds.iter().fold(around, |m, (ec, _, _)| m.max(ec.radius));
         }
 
         corners.retain(|(p, _, _)| norm(*p) > r + 1e-3 && towards_wall(unit(*p)));
-        let mut asked: Vec<Corner> = Vec::new();
+        let mut asked = lying_rounds(h, ex, (th_min, th_max), nearest_of(h, &dist_faces), &towards_wall);
+        asked.extend(sharp_edges(h, ex, (th_min, th_max), nearest_of(h, &dist_faces)));
+        let own = |dist: f64, heights: [f64; 3]| heights.map(|t| own_rounds.iter().any(|(ec, a, b)| (dist - ec.radius).abs() < 1e-2 && a - 1e-3 <= t && t <= b + 1e-3));
+        // four points between the hole and the edge, the last just before it, and some just behind it
+        let rays = |p: V, name: &str, heights: [f64; 3]| -> Vec<V> {
+            let (way, turn) = (unit(p), cross(axis, unit(p)));
+            let mut behind = BESIDE_RAY.map(|a| add(scale(way, a.to_radians().cos()), scale(turn, a.to_radians().sin()))).to_vec();
+            let flank = ex.planes().iter().rfind(|f| faces[f.0]["name"] == name).and_then(|(_, n, _)| {
+                let (along, turned) = (cross(axis, *n), BESIDE_FLANK.to_radians());
+                let aside = dot(p, along);
+                (aside.abs() > 1e-3).then(|| add(scale(along, turned.cos().copysign(aside)), scale(*n, turned.sin())))
+            });
+            behind.push(flank.unwrap_or(way));
+            heights.iter().flat_map(|t| {
+                let at = add(c, scale(axis, t - dot(c, axis)));
+                let behind: Vec<V> = behind.iter().map(|x| add(at, add(p, scale(*x, 1e-2)))).collect();
+                along_way(h.radius_at(*t), norm(p)).into_iter().take(4).map(move |x| add(at, scale(way, x))).chain(behind)
+            }).collect()
+        };
+        let ends: Vec<Corner> = ends.into_iter().map(|(p, name, (lo, hi))| {
+            let (lo, hi) = (lo.max(th_min), hi.min(th_max));
+            let heights = HEIGHTS.map(|part| lo + part * (hi - lo));
+            let broken = heights.map(|t| broken_out(h, norm(p), t, std::slice::from_ref(&name), ex));
+            { let points = rays(p, &name, heights); Corner { dist: norm(p), name, wall: norm(p) - h.widest(lo, hi), own: [false; 3], broken, cut: false, over: false, around: true, gaps: false, points } }
+        }).collect();
         if own_rounds.is_empty() {
-            dist_faces.extend(corners.into_iter().map(|(p, name, _)| (norm(p), name)));
+            dist_faces.extend(corners.into_iter().map(|(p, name, (lo, hi))| (norm(p), name, norm(p) - h.widest(lo, hi))));
         } else {
-            let nearest = dist_faces.iter().fold(f64::INFINITY, |m, x| m.min(x.0));
-            let mut seen: Vec<(V, f64, f64)> = Vec::new();
-            for (p, name, (lo, hi)) in corners {
+            let nearest = nearest_of(h, &dist_faces);
+            let mut seen: Vec<(V, f64, f64, bool)> = Vec::new();
+            for (gaps, (p, name, (lo, hi))) in buried.into_iter().map(|x| (true, x)).chain(corners.into_iter().map(|x| (false, x))) {
                 let (dist, lo, hi) = (norm(p), lo.max(th_min), hi.min(th_max));
-                if dist >= nearest || seen.iter().any(|s| norm(sub(s.0, p)) < 1e-3 && (s.1 - lo).abs() < 1e-3 && (s.2 - hi).abs() < 1e-3) { continue }
-                seen.push((p, lo, hi));
+                if dist >= nearest || seen.iter().any(|s| s.3 == gaps && norm(sub(s.0, p)) < 1e-3 && (s.1 - lo).abs() < 1e-3 && (s.2 - hi).abs() < 1e-3) { continue }
+                seen.push((p, lo, hi, gaps));
                 let heights = HEIGHTS.map(|part| lo + part * (hi - lo));
-                asked.push(Corner {
-                    dist, name,
-                    own: heights.map(|t| own_rounds.iter().any(|(ec, a, b)| (dist - ec.radius).abs() < 1e-2 && a - 1e-3 <= t && t <= b + 1e-3)),
-                    // four between the hole and the edge, the last just before it, and one just behind it
-                    points: heights.iter().flat_map(|t| {
-                        let at = add(c, scale(axis, t - dot(c, axis)));
-                        [r + 0.25 * (dist - r), r + 0.5 * (dist - r), r + 0.75 * (dist - r), dist - 1e-2, dist + 1e-2].map(|x| add(at, scale(unit(p), x)))
-                    }).collect(),
-                });
+                let broken = heights.map(|t| broken_out(h, dist, t, std::slice::from_ref(&name), ex));
+                let points = rays(p, &name, heights);
+                asked.push(Corner { dist, name, wall: dist - h.widest(lo, hi), own: own(dist, heights), broken, cut: false, over: false, around: true, gaps, points });
             }
         }
-        out.push(Walls { t_range: (th_min, th_max), dist_faces, asked, around });
+        if own_rounds.is_empty() { asked.extend(ends) } // with its own round: the end of a round arm on a boss, no edge
+        // measured against what is certain so far; the nearest of all counts in the end
+        let nearest = nearest_of(h, &dist_faces);
+        let leaning = leaning_sides(h, ex, &own_rounds, nearest, &towards_wall);
+        out.push(Walls { t_range: (th_min, th_max), dist_faces, asked, leaning, around, d_box, box_edge, box_unused });
     }
     out
 }
 
+/// Outer rounds that lie across the hole (design_rules `_lying_rounds`, #452): asked about where the round is widest, or where
+/// a flat cuts it off before (a flat cut from a bar, #501), for holes that reach that height. A fillet along an edge touches the flat side it belongs to, which is measured already.
+fn lying_rounds(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64, towards_wall: &dyn Fn(V) -> bool) -> Vec<Corner> {
+    let (c, axis) = (h.center, h.axis);
+    // at the widest place of the round; beside a countersink the thinnest at any height the round has (#488). `dist` for a bore: where a flat cuts
+    // the round off before its widest place, the round's end further away from there (#510)
+    let wall = |ec: &Hole, off: f64, t: f64, sine: f64, dist: f64, high: f64| -> f64 {
+        if h.cone.is_none() { return dist - h.radius }
+        let half = ec.radius / sine;
+        let ends = ex.faces.iter().filter(|f| ec.faces.iter().any(|n| f["name"] == n.as_str())).filter_map(|f| reach(f, ex, axis))
+            .reduce(|a, b| (a.0.min(b.0), a.1.max(b.1))).unwrap_or((f64::NEG_INFINITY, f64::INFINITY));
+        let (mut lo, mut hi) = (span.0.max(t - half).max(ends.0), span.1.min(t + half).min(ends.1));
+        if high > t { lo = lo.max(high) } else if high < t { hi = hi.min(high) }
+        // a cut that leans across the bar can meet the round above or below the whole hole: its nearest end counts
+        if lo > hi { return dist - h.radius_at(if high > t { hi } else { lo }) }
+        (0..17).map(|k| lo + k as f64 * (hi - lo) / 16.0)
+            .map(|x| off + (ec.radius.powi(2) - ((x - t) * sine).powi(2)).max(0.0).sqrt() - h.radius_at(x)).fold(f64::INFINITY, f64::min)
+    };
+    let base = dot(c, axis);
+    let flats: Vec<(&str, V, V)> = ex.planes().iter().filter(|f| dot(f.1, axis).abs() > 0.1).filter_map(|(i, n, p)| Some((ex.faces[*i]["name"].as_str()?, *n, *p))).collect();
+    let mut out = Vec::new();
+    for ec in &ex.ext {
+        if parallel(axis, ec.axis, 1e-3) { continue }
+        let (u, along) = (cross(axis, ec.axis), dot(axis, ec.axis));
+        let sine = norm(u);
+        let (u, to) = (scale(u, 1.0 / sine), sub(ec.origin, c));
+        // height at which the two axes pass each other: there the round is widest
+        let t = base + (dot(to, axis) - along * dot(to, ec.axis)) / sine.powi(2);
+        let up = scale(sub(axis, scale(ec.axis, along)), 1.0 / sine); // the hole's direction, across the round's axis
+        for way in [1.0, -1.0] {
+            let (side, off) = (scale(u, way), way * dot(to, u));
+            let round = |x: f64| off + (ec.radius.powi(2) - ((x - t) * sine).powi(2)).max(0.0).sqrt();
+            let whole = span.0 - 1e-2 <= t && t <= span.1 + 1e-2;
+            if !whole && h.cone.is_some() && towards_wall(side) { // a countersink that ends before the widest place is thinnest at its rim (#510)
+                let up_there = span.0 + span.1 > 2.0 * t;
+                let high = if up_there { span.1.min(t + ec.radius / sine) } else { span.0.max(t - ec.radius / sine) };
+                let (dist, r, more) = (round(high), h.radius_at(high), if up_there { -1e-2 } else { 1e-2 });
+                let foot = add(ec.origin, add(scale(side, dist - off), scale(up, (high - t) * sine)));
+                let broken = broken_out(h, dist, high, &ec.faces, ex) && arcs_face(&ec.arcs, foot, ec.origin, ec.axis);
+                // on a round bar the rim is sharp and lies on the round itself: only one that begins in a flat has a wall there
+                let flat_rim = flats.iter().any(|f| h.faces.iter().any(|n| ex.edges_of(n).any(|e| edge_touches(e["name"].as_str().unwrap_or(""), f.0))));
+                if flat_rim && span.0 - 1e-6 <= high && high <= span.1 + 1e-6 && (dist > r + 1e-3 || broken) {
+                    let points = along_way(h.radius_at(high + more), round(high + more)).map(|x| add(c, add(scale(side, x), scale(axis, high + more - base)))).to_vec();
+                    out.push(Corner { dist: round(t), name: ec.faces[0].clone(), wall: dist - r, own: [false; 3], broken: [broken; 3], cut: false, over: false, around: false, gaps: false, points });
+                }
+            }
+            // `level`: the height at a distance from the hole's axis
+            // `thin`: how near the round comes to a bore's axis at its other end; `over`: the flat cuts the round off beyond its widest place,
+            // seen from the hole, so that place counts (#514)
+            let mut ask = |high: f64, level: &dyn Fn(f64) -> f64, cut: bool, last: bool, thin: f64, over: bool| {
+                let (dist, r) = (round(if over { t } else { high }), h.radius_at(high));
+                let foot = add(ec.origin, add(scale(side, dist - off), scale(up, (high - t) * sine)));
+                let broken = last && !over && broken_out(h, dist, high, &ec.faces, ex) && arcs_face(&ec.arcs, foot, ec.origin, ec.axis);
+                if !broken && (dist <= r + 1e-3 || dist >= nearer_than - 1e-3) || !towards_wall(side) { return }
+                let away = if high >= t { 1e-2 } else { -1e-2 }; // the body can end at that very height; first away from the widest place
+                let points = [away, -away].into_iter().flat_map(|more| {
+                    let (mut r, far) = (h.radius_at(high + more), round(high + more));
+                    if cut && h.cone.is_some() { // where a countersink ends along a cut that leans across the bar
+                        let (mut near, mut end) = (0.0, far);
+                        for _ in 0..30 {
+                            r = (near + end) / 2.0;
+                            if r < h.radius_at(level(r) + more) { near = r } else { end = r }
+                        }
+                    }
+                    along_way(r, far).map(|x| add(c, add(scale(side, x), scale(axis, level(x) + more - base))))
+                }).collect();
+                out.push(Corner { dist, name: ec.faces[0].clone(), wall: wall(ec, off, t, sine, dist.min(thin), if over { t } else { high }), own: [false; 3], broken: [broken; 3], cut, over, around: false, gaps: false, points });
+            };
+            if whole { ask(t, &|_| t, false, true, f64::INFINITY, false) }
+            let mut cuts = Vec::new();
+            if ec.faces.iter().any(|n| is_blend(n)) { continue }
+            for (name, n, p) in &flats { // cut off before it gets that wide
+                let level = move |x: f64| base + dot(sub(*p, add(c, scale(side, x))), *n) / dot(axis, *n);
+                // the flat meets the round at x from its axis: x^2 + (sine * (rise + slope * x))^2 = radius^2
+                let (slope, rise) = (level(1.0) - level(0.0), level(off) - t);
+                let k = 1.0 + (sine * slope).powi(2);
+                let root = k * ec.radius.powi(2) - (sine * rise).powi(2);
+                if root < 0.0 { continue }
+                for sign in [1.0, -1.0] {
+                    let x = (-sine.powi(2) * rise * slope + sign * root.sqrt()) / k;
+                    let high = level(off + x);
+                    let near = (high - level(0.0)).abs() + 1e-2; // `span` comes from the ends of the hole's rims: on a leaning flat anywhere on it
+                    let here = x > 0.0 && (high - t).abs() > 1e-6 && (high - t).abs() < ec.radius / sine && span.0 - near <= high && high <= span.1 + near;
+                    if here && ec.faces.iter().any(|f| ex.edges_of(f).any(|e| edge_touches(e["name"].as_str().unwrap_or(""), name))) { cuts.push((high, level, *name)) }
+                }
+            }
+            let nearest = cuts.iter().map(|x| (x.0 - t).abs()).fold(f64::INFINITY, f64::min);
+            let middle = (span.0 + span.1) / 2.0;
+            for (high, level, _) in &cuts {
+                if !whole && (high - t) * (middle - t) < 0.0 { ask(*high, level, true, true, f64::INFINITY, true) }
+            }
+            // the ends of what is left of the round on this side, at the flats the bore goes through and where it does not break out through the round.
+            // Not where the bar has its widest place beside the bore: its rim is as sharp there as on any round bar, a rim and no wall
+            let entered = |flat: &str| h.faces.iter().any(|f| ex.edges_of(f).any(|e| edge_touches(e["name"].as_str().unwrap_or(""), flat)));
+            let left = if whole { f64::INFINITY } else {
+                cuts.iter().filter(|x| (x.0 - t) * (middle - t) > 0.0 && entered(x.2)).map(|x| round(x.0)).filter(|x| *x > h.radius + 1e-3).fold(f64::INFINITY, f64::min)
+            };
+            for (high, level, _) in &cuts { // a countersink broken out at the far flat of a bar says nothing about its widest place
+                ask(*high, level, true, !whole && (high - t).abs() <= nearest + 1e-6, left, false);
+            }
+        }
+    }
+    out
+}
+
+/// design_rules._sharp_edges: edges beside the hole where a top and a floor meet that lean too much to be sides of it: the material ends in a
+/// wedge there (#514); asked about half way between the two faces. Also on the open side of an open round: a leaning floor can open a bore half
+/// way down that is closed all round at its top.
+fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> Vec<Corner> {
+    let (c, axis) = (h.center, h.axis);
+    let base = dot(c, axis);
+    let flats: Vec<(&str, f64, V, V)> = ex.planes().iter().map(|(i, n, p)| (*i, dot(*n, axis), *n, *p)).filter(|f| f.1.abs() >= LEAN_MAX_DEG.to_radians().sin())
+        .filter_map(|(i, lean, n, p)| Some((ex.faces[i]["name"].as_str()?, lean, n, p))).collect();
+    if flats.iter().all(|f| f.1.abs() > 1.0 - 1e-6) { return Vec::new() } // nothing leans
+    let mut out = Vec::new();
+    for e in &ex.edges {
+        let two: Vec<_> = e["name"].as_str().unwrap_or("").split('|').filter_map(|n| flats.iter().find(|f| f.0 == n)).collect();
+        if two.len() != 2 || two[0].1 * two[1].1 > 0.0 { continue }
+        let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
+        let (a, b) = (sub(a, c), sub(b, c));
+        let (ta, tb) = (dot(a, axis), dot(b, axis));
+        let (a, way) = (sub(a, scale(axis, ta)), sub(sub(b, a), scale(axis, tb - ta)));
+        let part = if dot(way, way) > 1e-12 { (-dot(a, way) / dot(way, way)).clamp(0.0, 1.0) } else { 0.0 };
+        let (to, height) = (add(a, scale(way, part)), base + ta + part * (tb - ta));
+        let (dist, r) = (norm(to), h.radius_at(height));
+        if dist < 1e-3 || dist >= nearer_than - 1e-3 { continue }
+        let side = unit(to);
+        let level = |x: f64, f: &(&str, f64, V, V)| base + dot(sub(f.3, add(c, scale(side, x))), f.2) / f.1;
+        let near = two.iter().map(|f| (level(r, f) - height).abs()).fold(0.0, f64::max) + 1e-2;
+        if !(span.0 - near <= height && height <= span.1 + near) { continue }
+        let broken = broken_out(h, dist, height, &[two[0].0.to_string(), two[1].0.to_string()], ex);
+        if dist <= r + 1e-3 && !broken { continue }
+        let points = along_way(r, dist).map(|x| add(c, add(scale(side, x), scale(axis, (level(x, two[0]) + level(x, two[1])) / 2.0 - base)))).to_vec();
+        out.push(Corner { dist, name: two[0].0.to_string(), wall: dist - r, own: [false; 3], broken: [broken; 3], cut: false, over: false, around: false, gaps: false, points });
+    }
+    out
+}
+
+/// Sides leaning up to 45 degrees against a hole (design_rules LEAN_MAX); flatter ones are tops and floors.
+const LEAN_MAX_DEG: f64 = 45.5;
+/// A drafted wall leans up to 15 degrees, a chamfer more (design_rules DRAFT_MAX).
+const DRAFT_MAX_DEG: f64 = 15.0;
+
+/// design_rules._leaning_sides.is_chamfer: the edge between a side and the face above or below it, broken: at most 2 mm high or half
+/// of the two. The hole or its countersink breaking out through the side is no such face (#488).
+fn is_chamfer(h: &Hole, f: &Value, faces: &[Value], edges: &[Value], axis: V, lean: f64, height: f64, end: f64) -> bool {
+    if lean <= DRAFT_MAX_DEG.to_radians().sin() { return false }
+    let name = f["name"].as_str().unwrap_or_default();
+    let touch = |e: &Value, n: &str| edge_touches(e["name"].as_str().unwrap_or(""), n);
+    faces.iter().any(|o| {
+        let on = o["name"].as_str().unwrap_or_default();
+        let turned = cyl_of(o).map(|c| c.axis).or_else(|| cone_of(o).map(|c| c.axis));
+        let side = match turned {
+            Some(a) => parallel(axis, a, 1e-3),
+            None => v(&o["plane_normal"]).is_some_and(|n| dot(n, axis).abs() < LEAN_MAX_DEG.to_radians().sin()),
+        };
+        on != name && side && !on.contains(":csink:") && !h.faces.iter().any(|x| x == on)
+            && edges.iter().any(|e| touch(e, name) && touch(e, on) && ["start", "end"].iter().all(|k| v(&e[*k]).is_some_and(|p| (dot(p, axis) - end).abs() < 1e-3)))
+            && {
+                let (lo, hi) = edges.iter().filter(|e| touch(e, on)).flat_map(|e| ["start", "mid", "end"].map(|k| v(&e[k]))).flatten()
+                    .fold((f64::INFINITY, f64::NEG_INFINITY), |m, p| (m.0.min(dot(p, axis)), m.1.max(dot(p, axis))));
+                height <= (hi - lo).max(2.0) + 1e-3
+            }
+    })
+}
+
+/// A conical face as model.faces reports it.
+/// `widest`: its largest radius, endless until `Extracted::cones` knows its edges.
+pub struct Cone { pub apex: V, pub axis: V, half_deg: f64, pub widest: f64 }
+
+pub fn cone_of(f: &Value) -> Option<Cone> {
+    let c = &f["cone"];
+    Some(Cone { apex: v(&c["apex"])?, axis: unit(v(&c["axis"])?), half_deg: c["half_angle_deg"].as_f64()?, widest: f64::INFINITY })
+}
+
+/// design_rules._cone_radius: radius at the height t (point times axis) along `axis`, a direction of its own axis.
+pub fn cone_radius(c: &Cone, axis: V, t: f64) -> f64 { (t - dot(c.apex, axis)).abs() * c.half_deg.to_radians().tan() }
+
+/// design_rules._leaning_sides: sides that lean against the hole (a drafted wall, a conical rim around it), measured across the
+/// hole's axis (#477). One beside more than half of the hole (a quarter, up to 15 degrees) counts where it comes closest, a lower one and
+/// a chamfer along the edge of a side at its outer end; one within 5.7 degrees always, like a side along the hole.  One without points counts without asking.
+/// The wall is as thick as there; beside a hole that is all countersink (#488) its thinnest at any height counts, both sides lean.
+fn leaning_sides(h: &Hole, ex: &Extracted, own_rounds: &[(&Hole, f64, f64)], nearer_than: f64,
+                 towards_wall: &dyn Fn(V) -> bool) -> Vec<Corner> {
+    let Extracted { faces, edges, .. } = ex;
+    let (c, axis) = (h.center, h.axis);
+    let on_axis = |t: f64| add(c, scale(axis, t - dot(c, axis)));
+    let rims: Vec<&Value> = h.faces.iter().flat_map(|n| ex.edges_of(n)).collect();
+    // the middles too: a rim all round has one point as its start and end
+    let span = rims.iter().flat_map(|e| ["start", "mid", "end"].map(|k| v(&e[k]))).flatten()
+        .fold((f64::INFINITY, f64::NEG_INFINITY), |m, p| (m.0.min(dot(p, axis)), m.1.max(dot(p, axis))));
+    let own_cones: Vec<&Cone> = faces.iter().zip(ex.cones()).filter_map(|(f, k)| Some((f, k.as_ref()?)))
+        .filter(|(f, k)| parallel(axis, k.axis, 1e-3) && dist_to_line(c, k.apex, axis) < 0.05 && (h.cone.is_none() || !f["name"].as_str().unwrap_or("").contains(":csink:side")))
+        .map(|x| x.1).collect();
+    let mut planes = ex.planes().iter().peekable();
+    let mut asked = Vec::new();
+    for (i, f) in faces.iter().enumerate() {
+        // first what costs little: a body with 200 countersinks has a thousand faces for each of its holes
+        let plane = planes.next_if(|x| x.0 == i).map(|x| (x.1, x.2));
+        let cone = ex.cones()[i].as_ref();
+        if plane.map_or(cone.is_none(), |(n, _)| { let lean = dot(n, axis).abs(); lean <= 1e-3 || lean >= LEAN_MAX_DEG.to_radians().sin() }) { continue }
+        let lines = &ex.lines()[i];
+        if let Some(k) = cone.filter(|_| plane.is_none()) { // a cone the hole's axis lies outside of at every height looks away from it: another hole's countersink
+            if !parallel(axis, k.axis, 1e-3) { continue }
+            let off = dist_to_line(c, k.apex, axis);
+            if off > k.widest + 0.05 { continue }
+        }
+        if truthy(&f["cylinder"]) { continue }
+        let name = f["name"].as_str().unwrap_or_default();
+        let beside: Vec<&&Value> = rims.iter().filter(|e| edge_touches(e["name"].as_str().unwrap_or(""), name)).collect();
+        let whole = |e: &Value| v(&e["start"]).zip(v(&e["end"])).is_some_and(|(a, b)| norm(sub(a, b)) < 1e-6);
+        if lines.is_empty() || beside.iter().any(|e| whole(e)) { continue } // a whole rim on the face: the hole enters there
+        let lean_of: f64; // sine of the angle to the axis
+        let mut flat_along: Option<V> = None;
+        // from the axis to the nearest point of the face at a height, and whether the hole is on the material's side of it there
+        let side: Box<dyn Fn(f64) -> (V, bool)> = if let Some((n, p)) = plane {
+            let lean = dot(n, axis);
+            let flat = (1.0 - lean * lean).sqrt();
+            let across = scale(sub(n, scale(axis, lean)), 1.0 / flat);
+            let along = cross(axis, across);
+            (lean_of, flat_along) = (lean.abs(), Some(along));
+            Box::new(move |t| {
+                let off = dot(n, sub(p, on_axis(t)));
+                let mut cut = (f64::INFINITY, f64::NEG_INFINITY);
+                for (a, b) in lines {
+                    let (ta, tb) = (dot(*a, axis), dot(*b, axis));
+                    if (tb - ta).abs() > 1e-6 && ta.min(tb) - 1e-6 <= t && t <= ta.max(tb) + 1e-6 {
+                        let u = dot(sub(add(*a, scale(sub(*b, *a), (t - ta) / (tb - ta))), c), along);
+                        cut = (cut.0.min(u), cut.1.max(u));
+                    }
+                }
+                let aside = if cut.0.is_finite() { cut.0.max(cut.1.min(0.0)) } else { 0.0 };
+                (add(scale(across, off / flat), scale(along, aside)), off >= -1e-4)
+            })
+        } else if let Some(k) = cone.filter(|k| k.half_deg < LEAN_MAX_DEG && parallel(axis, k.axis, 1e-3)) {
+            let off = sub(c, k.apex);
+            let off = sub(off, scale(axis, dot(off, axis)));
+            if norm(off) < 0.05 { continue } // around the hole itself: a wall, no edge
+            lean_of = k.half_deg.to_radians().sin();
+            Box::new(move |t| {
+                let radius = cone_radius(k, axis, t);
+                (scale(unit(off), radius - norm(off)), radius >= norm(off) - 1e-4)
+            })
+        } else { continue };
+        let (lo, hi) = lines.iter().flat_map(|(a, b)| [a, b]).fold((f64::INFINITY, f64::NEG_INFINITY), |m, p| (m.0.min(dot(*p, axis)), m.1.max(dot(*p, axis))));
+        let whole = (lo, hi);
+        let (lo, hi) = (lo.max(span.0), hi.min(span.1));
+        if hi - lo < 1e-3 || !side(lo).1 || !side(hi).1 { continue } // above or below, or the hole enters through it
+        let (near, far) = if norm(side(hi).0) < norm(side(lo).0) { (hi, lo) } else { (lo, hi) };
+        let end = if far == hi { whole.1 } else { whole.0 };
+        let share = if lean_of <= DRAFT_MAX_DEG.to_radians().sin() { 0.25 } else { 0.5 };
+        let at = if is_chamfer(h, f, faces, edges, axis, lean_of, whole.1 - whole.0, end) { end }
+            else if hi - lo > share * (span.1 - span.0) + 1e-3 { near } else { far };
+        let way = side(at).0;
+        let dist = norm(way);
+        if dist >= nearer_than - 1e-3 || dist == 0.0 || !towards_wall(unit(way)) { continue }
+        let r = h.radius_at(at);
+        let wall = if h.cone.is_none() { dist - r } else {
+            (0..9).map(|k| lo + k as f64 * (hi - lo) / 8.0).map(|t| norm(side(t).0) - h.radius_at(t)).fold(f64::INFINITY, f64::min)
+        };
+        if dist <= r + if h.cone.is_some() { 0.05 } else { 0.02 } {
+            if !beside.is_empty() || h.cone.is_some() && dist > r { asked.push(Corner { dist, name: name.to_string(), wall, own: [false; 3], broken: [false; 3], cut: false, over: false, around: false, gaps: false, points: Vec::new() }) }
+            continue
+        }
+        let inner = at + ((hi - lo) / 2.0).min(0.02).copysign(lo + hi - 2.0 * at); // just inside the face, not on its rim
+        let to = side(inner).0;
+        let reach = norm(to);
+        // it begins on the hole's own round: a rib, no edge
+        if own_rounds.iter().any(|(ec, a, b)| (reach - ec.radius).abs() < 0.02 && a - 1e-3 <= inner && inner <= b + 1e-3)
+            || own_cones.iter().any(|k| (reach - cone_radius(k, axis, inner)).abs() < 0.02) { continue }
+        if lean_of < 0.1 && flat_along.is_some_and(|along| own_rounds.is_empty() || dot(to, along).abs() <= 1e-3) {
+            asked.push(Corner { dist, name: name.to_string(), wall, own: [false; 3], broken: [false; 3], cut: false, over: false, around: false, gaps: false, points: Vec::new() });
+            continue
+        }
+        asked.push(Corner { dist, name: name.to_string(), wall, own: [false; 3], broken: [false; 3], cut: false, over: false, around: false, gaps: false,
+                            points: along_way(h.radius_at(inner), reach).map(|x| add(on_axis(inner), scale(unit(to), x))).to_vec() });
+    }
+    asked
+}
+
+/// Distances from the axis: four between the hole and an edge at `dist`, the last just before it, and one just behind it.
+fn along_way(r: f64, dist: f64) -> [f64; 5] {
+    [r + 0.25 * (dist - r), r + 0.5 * (dist - r), r + 0.75 * (dist - r), dist - 1e-2, dist + 1e-2]
+}
+
+/// design_rules._box_side_beside: whether the body reaches this side of its bounding box beside the hole, not only above or below it
+/// (a shoulder further down a shaft, #477). True when nothing known touches the side.
+fn box_side_beside(i: usize, sign: f64, lim: f64, axis: V, span: (f64, f64), ex: &Extracted) -> bool {
+    let Extracted { faces, ext, .. } = ex;
+    let mut known: Vec<(f64, f64)> = Vec::new();
+    for ec in ext {
+        let mut way = [0.0; 3];
+        way[i] = sign;
+        if ec.axis[i].abs() < 1e-3 && (ec.origin[i] + sign * ec.radius - lim).abs() < 1e-3 && arcs_face(&ec.arcs, add(ec.origin, way), ec.origin, ec.axis) {
+            if !parallel(axis, ec.axis, 1e-3) { return true }
+            known.push(axial_range(ex, &ec.faces, axis, ec.center, ec.length));
+        }
+    }
+    let spans = ex.spans.get_or_init(|| faces.iter().map(|f| [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]].map(|w| reach(f, ex, w))).collect());
+    known.extend(faces.iter().zip(spans).filter(|(_, s)| s[i].is_some_and(|(lo, hi)| ((if sign > 0.0 { hi } else { lo }) - lim).abs() < 1e-3))
+        .filter_map(|(f, _)| reach(f, ex, axis)));
+    known.is_empty() || known.iter().any(|(lo, hi)| hi.min(span.1) - lo.max(span.0) >= 1e-3)
+}
+
 /// The nearest wall of one hole and the wall thickness to it.
-fn closest(body: &Value, ex: &Extracted, h: &Hole, found: Walls) -> Distances {
-    let Walls { t_range: (th_min, th_max), dist_faces, around, .. } = found;
-    let Extracted { edges, ext, .. } = ex;
-    let (bmin, bmax) = (v(&body["bbox"]["min"]).unwrap_or_default(), v(&body["bbox"]["max"]).unwrap_or_default());
+fn closest(ex: &Extracted, h: &Hole, found: Walls) -> Distances {
+    let Walls { t_range: (th_min, th_max), dist_faces, around, mut d_box, box_edge, box_unused, .. } = found;
+    let Extracted { ext, .. } = ex;
     let (c, r, axis, closed) = (h.center, h.radius, h.axis, h.closed_side);
     let towards_wall = |dir: V| closed.is_none_or(|cs| dot(dir, cs) > 0.1);
-    // bounding box, only across the axis
-    let mut d_box = f64::INFINITY;
-    for i in 0..3 {
-        if axis[i].abs() >= 0.5 { continue }
-        let mut e = [0.0; 3];
-        e[i] = 1.0;
-        let mut sides = f64::INFINITY;
-        if towards_wall(scale(e, -1.0)) { sides = sides.min((c[i] - bmin[i]).abs()) }
-        if towards_wall(e) { sides = sides.min((c[i] - bmax[i]).abs()) }
-        d_box = d_box.min(sides);
-    }
-
     // a tube, bush or boss: the bounding box touches the round itself or, across a tilted axis, means nothing. The round is no
     // edge a screw could break out to, only its wall counts; flat faces count as ever
     let tilted = axis.iter().fold(0.0_f64, |m, x| m.max(x.abs())) < 0.9999;
-    let tube = around > 0.0 && (d_box <= around + 1e-3 || tilted);
+    let tube = around > 0.0 && (d_box <= around + 1e-3 || d_box.is_infinite() || tilted);
     if tube { d_box = around }
     let face_dist = dist_faces.iter().fold(f64::INFINITY, |m, x| m.min(x.0));
 
     // Python's min() keeps the first of equal distances
-    let (min_dist, nearest) = match dist_faces.iter().fold(None::<&(f64, String)>, |best, x| match best {
+    let (min_dist, nearest) = match dist_faces.iter().fold(None::<&Side>, |best, x| match best {
         Some(b) if b.0 <= x.0 => Some(b),
         _ => Some(x),
     }) {
-        Some((dist, f)) => (dist.min(d_box), f.clone()),
+        Some((dist, f, _)) => (dist.min(d_box), f.clone()),
         None => (d_box, "bbox".to_string()),
     };
     if min_dist.is_infinite() { return Distances { t_range: (th_min, th_max), dist: None } }
 
     // wall thickness to the edge, narrowed by hollow cylinders (a dome: outer radius minus the hole radius)
-    let mut w_edge = (min_dist - r).max(0.0);
+    // a wall can be thinner than where its distance counts (#510)
+    let mut w_edge = dist_faces.iter().fold(min_dist - r, |m, x| m.min(x.2)).max(0.0);
+    if h.cone.is_some() { // its own round is measured below; the box is never nearer than the side at the widest place
+        let to_box = if tube { f64::INFINITY } else { d_box - h.widest(f64::NEG_INFINITY, f64::INFINITY) };
+        w_edge = dist_faces.iter().fold(to_box, |m, x| m.min(x.2)).max(0.0);
+    }
     let mut w_face = nearest.clone();
     for ec in ext.iter() {
         if !parallel(axis, ec.axis, 1e-3) { continue }
         let d_axes = dist_to_line(c, ec.origin, ec.axis);
-        let (te_min, te_max) = axial_range(&edges, &ec.faces, axis, ec.center, ec.length);
+        let (te_min, te_max) = axial_range(ex, &ec.faces, axis, ec.center, ec.length);
         if te_max.min(th_max) - te_min.max(th_min) < 1e-3 { continue }
         if d_axes >= 0.05 {
             if !arcs_face(&ec.arcs, c, ec.origin, ec.axis) { continue }
@@ -298,10 +925,13 @@ fn closest(body: &Value, ex: &Extracted, h: &Hole, found: Walls) -> Distances {
             if !towards_wall(unit(sub(to, scale(axis, dot(to, axis))))) { continue }
         }
         if d_axes < 0.05 && ec.radius <= r + 1e-4 { continue } // a pin standing in the hole
-        let w_cyl = if d_axes < 0.05 { (ec.radius - r).max(0.0) }
-            else if d_axes + r <= ec.radius + 1e-4 { (ec.radius - d_axes - r).max(0.0) }
-            else { (d_axes - ec.radius - r).max(0.0) };
+        let widest = h.widest(te_min, te_max);
+        let w_cyl = if d_axes < 0.05 { (ec.radius - widest).max(0.0) }
+            else if d_axes + r <= ec.radius + 1e-4 { (ec.radius - d_axes - widest).max(0.0) }
+            else { (d_axes - ec.radius - widest).max(0.0) };
         if w_cyl < w_edge { w_edge = w_cyl; w_face = ec.faces[0].clone(); }
     }
-    Distances { t_range: (th_min, th_max), dist: Some(Dist { edge_dist: if tube { face_dist } else { min_dist }, nearest, w_edge, w_face }) }
+    let edge_dist = if tube { face_dist } else { face_dist.min(box_edge) };
+    let nearest = if edge_dist < face_dist - 1e-3 { "bbox".to_string() } else { nearest };
+    Distances { t_range: (th_min, th_max), dist: Some(Dist { edge_dist, nearest, w_edge, at_csink: false, w_face, box_unused }) }
 }

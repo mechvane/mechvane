@@ -1,0 +1,1044 @@
+{
+ "comment": "Counter-test for #477: the edge distance to leaning sides is measured across the hole where they come closest. Draft3/6/Flat44: 6 mm at the top edge. Below/Above (8.95/9.05 mm, turned in space), ConeBelow/ConeAbove: the same around the limit of 9 mm. Broken: the hole breaks out. Chamfer: a drawn chamfer counts at its outer end. PlateAbove/PlateBelow: thin plates turned by 29 degrees, 10 and 9.8 mm (9.9 needed). Ribbed: a drafted rib begins on the boss, no edge.",
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkDraft3"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      10
+     ],
+     [
+      0.524078,
+      10
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkDraft3",
+    "distance": 40,
+    "operation": "new",
+    "body_name": "Draft3"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     6.524078,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Draft3"
+    ],
+    "translate": [
+     100,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkDraft6"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      10
+     ],
+     [
+      1.051042,
+      10
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkDraft6",
+    "distance": 40,
+    "operation": "new",
+    "body_name": "Draft6"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     7.051042,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Draft6"
+    ],
+    "translate": [
+     200,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkBelow"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      10
+     ],
+     [
+      2.679492,
+      10
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkBelow",
+    "distance": 40,
+    "operation": "new",
+    "body_name": "Below"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     11.629492,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Below"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Below"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "40 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Below"
+    ],
+    "translate": [
+     300,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkAbove"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      10
+     ],
+     [
+      2.679492,
+      10
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkAbove",
+    "distance": 40,
+    "operation": "new",
+    "body_name": "Above"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     11.729492,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Above"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Above"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "40 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Above"
+    ],
+    "translate": [
+     400,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkBroken"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      10
+     ],
+     [
+      2.679492,
+      10
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkBroken",
+    "distance": 40,
+    "operation": "new",
+    "body_name": "Broken"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     4.679492,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Broken"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Broken"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "40 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Broken"
+    ],
+    "translate": [
+     500,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkFlat44"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      10
+     ],
+     [
+      9.656888,
+      10
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkFlat44",
+    "distance": 40,
+    "operation": "new",
+    "body_name": "Flat44"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     15.656888,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Flat44"
+    ],
+    "translate": [
+     600,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "SkConeBelow"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      30,
+      0
+     ],
+     [
+      25,
+      -10
+     ],
+     [
+      0,
+      -10
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "SkConeBelow",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "ConeBelow"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     16.05,
+     0,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ConeBelow"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ConeBelow"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "40 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ConeBelow"
+    ],
+    "translate": [
+     800,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "SkConeAbove"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      30,
+      0
+     ],
+     [
+      25,
+      -10
+     ],
+     [
+      0,
+      -10
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "SkConeAbove",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "ConeAbove"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15.95,
+     0,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ConeAbove"
+    ],
+    "translate": [
+     900,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkEdge"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      0,
+      8
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkEdge",
+    "distance": 40,
+    "operation": "new",
+    "body_name": "Chamfer"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     10,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Chamfer"
+    ],
+    "translate": [
+     1000,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 80,
+    "width": 60,
+    "height": 2,
+    "operation": "new",
+    "body_name": "PlateAbove"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     10,
+     2
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6.6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "PlateAbove"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "29 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "PlateAbove"
+    ],
+    "translate": [
+     1100,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 80,
+    "width": 60,
+    "height": 2,
+    "operation": "new",
+    "body_name": "PlateBelow"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     9.8,
+     2
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6.6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "PlateBelow"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "29 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "PlateBelow"
+    ],
+    "translate": [
+     1200,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 60,
+    "height": 5,
+    "operation": "new",
+    "body_name": "Ribbed"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     30,
+     30,
+     5
+    ],
+    "diameter": 12,
+    "height": 15,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkRib"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      28,
+      5
+     ],
+     [
+      32,
+      5
+     ],
+     [
+      31.2,
+      20
+     ],
+     [
+      28.8,
+      20
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkRib",
+    "distance": 30,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     30,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 5
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Ribbed"
+    ],
+    "translate": [
+     1300,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

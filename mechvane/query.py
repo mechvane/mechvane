@@ -233,17 +233,24 @@ def _get_timeline_info(session):
 def _fetch_faces_and_edges(session, bt):
     try:
         faces = session.cmd("model.faces", {"body": bt["world_name"]}).get("faces", [])
+        face_body, tf_faces = bt["world_name"], False
     except Exception:
         faces = session.cmd("model.faces", {"body": bt["base_name"]}).get("faces", [])
-        if bt.get("transform"):
-            faces = [_transform_face(f, bt["transform"]) for f in faces]
+        face_body, tf_faces = bt["base_name"], bool(bt.get("transform"))
 
     try:
         edges = session.cmd("model.edges", {"body": bt["world_name"]}).get("edges", [])
+        tf_edges = False
     except Exception:
         edges = session.cmd("model.edges", {"body": bt["base_name"]}).get("edges", [])
-        if bt.get("transform"):
-            edges = [_transform_edge(e, bt["transform"]) for e in edges]
+        tf_edges = bool(bt.get("transform"))
+
+    if tf_faces == tf_edges:
+        g.fill_plane_normals(session, face_body, faces, edges)
+    if tf_faces:
+        faces = [_transform_face(f, bt["transform"]) for f in faces]
+    if tf_edges:
+        edges = [_transform_edge(e, bt["transform"]) for e in edges]
 
     return faces, edges
 
@@ -288,7 +295,8 @@ def _query_faces(doc, targets, where, tl_map, tl_by_name):
     for bt in targets:
         faces, _ = _fetch_faces_and_edges(doc.session, bt)
         for f in faces:
-            ftype = "plane" if f.get("plane_normal") else ("cylinder" if f.get("cylinder") else "other")
+            # a narrow piece of a round has a plane_normal too (#492)
+            ftype = "cylinder" if f.get("cylinder") else "plane" if f.get("plane_normal") and not f.get("cone") else "other"
             if want_type:
                 w_t = want_type.lower()
                 if w_t in ("plane", "planar") and ftype != "plane":
@@ -351,10 +359,9 @@ def _query_edges(doc, targets, where, tl_map, tl_by_name):
         faces, edges = _fetch_faces_and_edges(doc.session, bt)
         for e in edges:
             radius, diameter, center = None, None, None
-            name = re.sub(r"~\d+$", "", e["name"])  # "~2" counts the edges between the same two faces
             if abs(e["length"] - g.norm(g.sub(e["end"], e["start"]))) < 1e-3:
                 etype = "line"
-            elif _is_arc(e, beside := [f for f in faces if g.edge_touches(name, f["name"])]):
+            elif _is_arc(e, beside := [f for f in faces if g.edge_touches(e["name"], f["name"])]):
                 etype = "circle"
                 cyl = next((f["cylinder"] for f in beside if f.get("cylinder")), None)
                 if cyl:  # a circle on a cylinder goes round its axis: exact also for a short arc
@@ -432,7 +439,9 @@ def _query_holes(doc, targets, where, tl_map, tl_by_name):
     for bt in targets:
         faces, edges = _fetch_faces_and_edges(doc.session, bt)
         cyl_faces = [f for f in faces if f.get("cylinder")]
-        groups = g.group_cylindrical_faces(cyl_faces)
+        body = bt.get("world_name") or bt.get("base_name")
+        ends = g.edge_ends(edges)
+        groups = g.split_at_material(doc.session, body, g.group_cylindrical_faces(cyl_faces), faces, edges)
 
         all_pts = [f["point"] for f in faces if f.get("point")]
         bbox = None
@@ -442,8 +451,7 @@ def _query_holes(doc, targets, where, tl_map, tl_by_name):
                 "max": [max(p[0] for p in all_pts), max(p[1] for p in all_pts), max(p[2] for p in all_pts)],
             }
 
-        is_hole_list = g.classify_hole_groups(doc.session, bt.get("world_name") or bt.get("base_name"),
-                                              groups, tl_map, bbox=bbox,
+        is_hole_list = g.classify_hole_groups(doc.session, body, groups, tl_map, bbox=bbox,
                                               probe=doc.kind != "assembly")
 
         for grp, is_hole in zip(groups, is_hole_list):
@@ -468,17 +476,33 @@ def _query_holes(doc, targets, where, tl_map, tl_by_name):
 
             # Check matching seam edge length for exact depth
             grp_face_names = {f["name"] for f in grp}
-            seam_lens = []
+            seams = []  # (place around the axis, from, to along it)
             for e in edges:
                 fnames = {fn.split("~")[0] for fn in e["name"].split("|")}
                 if fnames and fnames <= grp_face_names:
                     d_end = g.norm(g.sub(e["end"], e["start"]))
                     if abs(e["length"] - d_end) < 1e-3:
-                        seam_lens.append(e["length"])
+                        rel = g.sub(e["start"], p0)
+                        t0, t1 = g.dot(rel, axis), g.dot(g.sub(e["end"], p0), axis)
+                        seams.append((g.sub(rel, g.scale(axis, t0)), min(t0, t1), max(t0, t1)))
 
             meas_len = g.cylinder_group_length(grp)
-            if seam_lens:
-                depth = max(seam_lens)
+            pieces = g.axial_pieces(grp, ends) or []
+            broken = len(pieces) > 1  # a slot, a cross hole or a wider pocket interrupts the bore
+            # from the first to the last end on one line of the wall, gaps included (#496)
+            lines = [[s for s in seams if g.norm(g.sub(s[0], one[0])) < 1e-3] for one in seams]
+            broken = broken or any(len(line) > 1 for line in lines)
+            if broken:
+                lines = [line for line in lines if min(s[1] for s in line) <= pieces[0][1] and max(s[2] for s in line) >= pieces[-1][0]] if pieces else lines
+            # a cross hole at the end of a bore can cut into that line (#496): where a flat straight across the bore ends it, that flat counts
+            def flat_end(at: float) -> bool:
+                return any(f.get("plane_normal") and f.get("point") and g.parallel(f["plane_normal"], axis) and abs(g.dot(g.sub(f["point"], p0), axis) - at) < 1e-3
+                           and any(g.edge_touches(e["name"], f["name"]) and any(g.edge_touches(e["name"], n) for n in grp_face_names) for e in edges) for f in faces)
+            if lines:
+                first, last = ((at if flat_end(at) else None) for at in (pieces[0][0], pieces[-1][1])) if broken and pieces else (None, None)
+                depth = max((max(s[2] for s in line) if last is None else last) - (min(s[1] for s in line) if first is None else first) for line in lines)
+            elif broken:
+                depth = pieces[-1][1] - pieces[0][0]
             elif feat_info.get("definition", {}).get("depth"):
                 d_val = _eval_length(doc.session, feat_info["definition"]["depth"], default=meas_len)
                 depth = min(d_val, meas_len) if d_val else meas_len
@@ -488,8 +512,10 @@ def _query_holes(doc, targets, where, tl_map, tl_by_name):
             else:
                 depth = meas_len
 
-            # Center along axis
+            # Center along axis; that of the whole bore, not of the wall left of it
             weighted_t = sum(f["area"] * g.dot(g.sub(f["centroid"], p0), axis) for f in grp) / total_area
+            if broken and pieces:
+                weighted_t, meas_len = (pieces[0][0] + pieces[-1][1]) / 2.0, depth
             center = g.add(p0, g.scale(axis, weighted_t))
 
             # Determine whether through hole or blind hole

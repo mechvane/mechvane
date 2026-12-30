@@ -1,0 +1,13 @@
+{
+ "comment": "Flat-to-cylinder walls where the planar floor intersects the outer cylinder (#525): Ø20 shaft with pocket z=5..15, width 8, floor at x=9.5 (0.50 mm web), Ø20 hub with Ø12 bore and blind 6 mm keyway z=3..17 to x=9.7 (0.30 mm web), and a good D-shaft with chamfered flat (no findings, no not_checked)",
+ "commands": [
+  {"command": "solid.cylinder", "params": {"base": [0, 0, 0], "axis": [0, 0, 1], "diameter": 20, "height": 20, "body_name": "ShaftPocket"}},
+  {"command": "solid.box", "params": {"length": 19.5, "width": 8, "height": 10, "corner": [-10, -4, 5], "operation": "cut"}},
+  {"command": "solid.cylinder", "params": {"base": [40, 0, 0], "axis": [0, 0, 1], "diameter": 20, "height": 20, "operation": "new", "body_name": "HubBreakout"}},
+  {"command": "solid.hole", "params": {"position": [40, 0, 20], "direction": [0, 0, -1], "diameter": 12}},
+  {"command": "solid.box", "params": {"length": 5.7, "width": 6, "height": 14, "corner": [44.0, -3, 3], "operation": "cut"}},
+  {"command": "solid.cylinder", "params": {"base": [80, 0, 0], "axis": [0, 0, 1], "diameter": 20, "height": 20, "operation": "new", "body_name": "ChamferFlat"}},
+  {"command": "solid.box", "params": {"length": 5, "width": 24, "height": 22, "corner": [88.5, -12, -1], "operation": "cut"}},
+  {"command": "solid.chamfer", "params": {"edges": [[88.5, 5.2678, 10], [88.5, -5.2678, 10]], "distance": 0.5}}
+ ]
+}

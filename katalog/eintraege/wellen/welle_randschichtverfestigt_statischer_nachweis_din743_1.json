@@ -1,0 +1,108 @@
+{
+  "id": "welle_randschichtverfestigt_statischer_nachweis_din743_1",
+  "aussage": "Beim statischen Tragfähigkeitsnachweis randschichtverfestigter Wellen (mit harter Randschicht, z. B. einsatzgehärtete Wellen) unter Maximalbelastung unterscheidet DIN 743-1 zwei getrennte Nachweise (Quelle 1, Quelle 2): (1) Nachweis gegen bleibende Verformung im Kern (Bauteilfließgrenze des Kerns): Die Bauteilfließgrenzen werden aus der Kernstreckgrenze σ_S(d_B) für den Bezugsdurchmesser d_B berechnet zu σ_zd,FK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B), σ_b,FK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B) und τ_t,FK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B) / √3, wobei bei harter Randschicht sowohl die statische Stützwirkung durch plastische Randschichtverformung entfällt (K_2F = 1) als auch der Mehrachsigkeitsfaktor γ_F = 1 gesetzt wird; die Sicherheit beträgt S = 1 / √((σ_zdmax / σ_zdFK + σ_bmax / σ_bFK)² + (τ_tmax / τ_tFK)²) mit der Mindestsicherheit S_min = 1,2 gegen bleibende Verformung (Quelle 1, Quelle 2). (2) Nachweis gegen Anriss oder Gewaltbruch in der harten Randschicht (örtliches Konzept, ebenso bei hochfesten Vergütungsstählen mit σ_B > 1300 N/mm² und örtlicher Dehnbarkeit unter 4 %): Mit den Formzahlen α_σzd, α_σb, α_τ und den Bauteilanrissgrenzen in der harten Randschicht σ_zdBRand, σ_bBRand, τ_tBRand wird die Sicherheit gegen Anriss bei kombinierter Beanspruchung berechnet zu S = 1 / (0,5 · [α_σzd · σ_zdmax / σ_zdBRand + α_σb · σ_bmax / σ_bBRand + √((α_σzd · σ_zdmax / σ_zdBRand + α_σb · σ_bmax / σ_bBRand)² + (2 · α_τ · τ_tmax / τ_tBRand)²)]), bzw. bei reiner Biegung S = σ_bBRand / (σ_bmax · α_σb) und bei reiner Torsion S = τ_tBRand / (τ_tmax · α_τ) (Quelle 1, Quelle 2); eine Mindestsicherheit für diesen Nachweis nennen die gelesenen freien Quellen nicht. Für spröde Werkstoffe gilt nach MESYS σ_zdBRand = σ_BRand und τ_tBRand = τ_BRand; die konkreten Berechnungsgleichungen bzw. Werkstoffwerte für σ_zdBRand, σ_bBRand und τ_tBRand selbst (z. B. aus Oberflächenhärte oder Eigenspannungen) sind in den frei zugänglichen Quellen nicht abgedruckt und verweisen auf die Norm DIN 743-1 (Quelle 1).",
+  "werte": [
+    {
+      "name": "Mindestsicherheit gegen bleibende Verformung nach DIN 743 (S_min)",
+      "wert": 1.2,
+      "einheit": ""
+    },
+    {
+      "name": "Statische Stützwirkung K_2F bei harter Randschicht (DIN 743-1)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Erhöhungsfaktor der Fließgrenze γ_F bei harter Randschicht (DIN 743-1)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Zugfestigkeitsschwelle für zusätzlichen Anrissnachweis bei Stählen mit < 4 % Dehnbarkeit (σ_B)",
+      "wert": 1300,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindest-Dehnbarkeit ohne zusätzlichen Anrissnachweis bei σ_B > 1300 N/mm²",
+      "wert": 4,
+      "einheit": "%"
+    },
+    {
+      "name": "Formel Bauteilfließgrenze des Kerns (Zug/Druck und Biegung)",
+      "wert": "σ_zd,bFK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B) mit K_2F = 1, γ_F = 1 und Kernstreckgrenze σ_S(d_B)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Bauteilfließgrenze des Kerns (Torsion)",
+      "wert": "τ_tFK = K_1(d_eff) · K_2F · γ_F · σ_S(d_B) / √3 mit K_2F = 1, γ_F = 1 und Kernstreckgrenze σ_S(d_B)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Sicherheit gegen Anriss in der harten Randschicht (kombinierte Beanspruchung)",
+      "wert": "S = 1 / (0,5 · [α_σzd · σ_zdmax / σ_zdBRand + α_σb · σ_bmax / σ_bBRand + √((α_σzd · σ_zdmax / σ_zdBRand + α_σb · σ_bmax / σ_bBRand)² + (2 · α_τ · τ_tmax / τ_tBRand)²)])",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Sicherheit gegen Anriss bei reiner Biegung",
+      "wert": "S = σ_bBRand / (σ_bmax · α_σb)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Sicherheit gegen Anriss bei reiner Torsion",
+      "wert": "S = τ_tBRand / (τ_tmax · α_τ)",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Einsatzstahl",
+      "Nitrierstahl",
+      "Vergütungsstahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis",
+      "Randschichthärten",
+      "Einsatzhärten",
+      "Nitrieren"
+    ],
+    "feature": [
+      "Welle",
+      "Achse",
+      "Randschicht",
+      "Wellenabsatz"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.mesys.ch/doc/DIN743_CalculationBasis.pdf",
+      "stelle": "MESYS Shaft Analysis – Calculation Basis: DIN 743, S. 4–5 (Evidence for avoidance of permanent deformation, of incipient crack or overload failure)",
+      "zitat": "𝑆 ≥ 𝑆𝑚𝑖𝑛 = 1.2 [...] σ𝑧𝑑,𝐹𝐾 = 𝐾1 (𝑑𝑒𝑓𝑓 ) ∙ 𝐾2𝐹 ∙ 𝛾𝐹 ∙ σ𝑠 (𝑑𝐵 ) σ𝑏,𝐹𝐾 = 𝐾1 (𝑑𝑒𝑓𝑓 ) ∙ 𝐾2𝐹 ∙ 𝛾𝐹 ∙ σ𝑠 (𝑑𝐵 ) σ𝑧𝑑,𝐹𝐾 = 𝐾1 (𝑑𝑒𝑓𝑓 ) ∙ 𝐾2𝐹 ∙ 𝛾𝐹 ∙ σ𝑠 (𝑑𝐵 )/√3 [...] 𝐾2𝐹 Enlargement factor for static support effect as a result of local plastic deformations of the outer layer of the material (only for bending/torsion and non-hardened outer layer). No effect when tension/compression (K2F=1). γF Enlargement factor of the yield point by means of multi-axial stress state at notches and local strain hardening. In case of hardened outer layers or in absence of notches, γF=1. σS(dB) Yield strength of a test piece for the reference diameter dB; in case of hardened outer layers the values for the core are valid. [...] This analysis is valid for hardened outer layers and heat-treated steels with σ𝐵 > 1300 N/mm2 and local extensibility under 4%. In case of brittle materials: σ𝑧𝑑𝐵𝑅𝑎𝑛𝑑 = σ𝐵𝑅𝑎𝑛𝑑 , τ𝑡𝐵𝑅𝑎𝑛𝑑 = τ𝐵𝑅𝑎𝑛𝑑 (please refer to the standard for specific values)",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Kap. 4 Nachweis des Vermeidens bleibender Verformung und 4.3 Nachweis des Vermeidens von Anriss oder Gewaltbruch (Folien 46–49)",
+      "zitat": "Annahmen und Berechnungsgrundsätze erfordern die Mindestsicherheit 𝑆𝑆min = 1,2 [...] Statische Stützwirkung 𝐾𝐾2F für Werkstoffe ohne harte Randschicht [...] Bei Stählen mit 𝜎𝜎B > 1.300 N ⋅ mm−2 ist zu prüfen (z.B. numerisch mittels FEM), ob die Duktilität ausreicht, Spannungsspitzen abzubauen [...] mind. 4% Dehnbarkeit [...] Ist dies nicht der Fall oder liegen harte Randschichten vor (z.B. einsatzgehärtete Wellen), so ist neben dem Nachweis gegen bleibende Verformung zu zeigen: [...] Formzahlen für Zug/Druck, Biegung und Torsion [...] 𝜎𝜎zdBRand , 𝜎𝜎bBRand , 𝜏𝜏tBRand Bauteilanrissgrenze in der harten Randschicht bei Zug/Druck, Biegung und Torsion  Örtliches Konzept",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "Bei randschichtverfestigten Wellen kann die sprödere, harte Randschicht Spannungsspitzen an Kerben nicht durch örtliches Fließen abbauen, weshalb einerseits der statische Anrissnachweis lokal mit den Formzahlen α gegen σ_zdBRand, σ_bBRand und τ_tBRand zu führen ist und andererseits für das Fließen des zähen Kerns die plastische Randschichtstützung (K_2F = 1, γ_F = 1) entfällt (Quelle 1, Quelle 2).",
+  "ausnahmen": "(1) Die statischen Kennwerte und konkreten Bestimmungsgleichungen der Bauteilanrissgrenzen σ_zdBRand, σ_bBRand und τ_tBRand selbst (jenseits des allgemeinen Hinweises σ_zdBRand = σ_BRand, τ_tBRand = τ_BRand für spröde Werkstoffe) sind in den frei zugänglichen Quellen nicht veröffentlicht und erfordern DIN 743-1 (Quelle 1). (2) Hinweis zur Quellennotation: In der PDF von MESYS steht in der dritten Bauteilfließgrenz-Gleichung (S. 4) druckfehlerhaft „σzd,FK“ statt „τt,FK“ für die Gleichung mit „/√3“, während die Folie 47 der HS Anhalt korrekt „τtFK“ ausweist (Quelle 1, Quelle 2). (3) Die Anrissformeln sind in beiden PDFs als Brüche gesetzt und im Zitat nicht wörtlich wiedergegeben; sie stehen bei MESYS auf S. 5 und bei der HS Anhalt auf Folie 49 (Quelle 1, Quelle 2).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_festigkeitsnachweis_vergleichsspannung_fliessen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din743_2_kv_eht_nht_oberflaechenhaerte"
+    }
+  ]
+}

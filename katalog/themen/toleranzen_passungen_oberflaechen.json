@@ -243,29 +243,46 @@
       "id": "f27",
       "frage": "Wie wird die Rechtwinkligkeitstoleranz nach DIN EN ISO 1101 für eine Fläche oder Achse gegenüber einer Bezugsebene bzw. Bezugsachse definiert?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "rechtwinkligkeit_flaeche_achse_iso1101"
+      ]
     },
     {
       "id": "f28",
       "frage": "Welche Ra-Werte und Vorschubsteigerungen lassen sich beim Drehen von Stahl mit Wiper-Wendeschneidplatten (Schleppschneiden) im Vergleich zu konventionellen Eckenradien erreichen?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "drehen_stahl_wiper_wendeschneidplatten_ra_vorschub"
+      ]
     },
     {
       "id": "f29",
       "frage": "Welche Modifikationssymbole und Größenmaß-Operatoren legt DIN EN ISO 14405-1 (z. B. Zweipunktmaß, Hüllmaß, Globalmaße) für Längengrößenmaße fest?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso14405_1_groessenmass_modifikationssymbole"
+      ]
     },
     {
       "id": "f30",
       "frage": "Wann und wie wird die Maximum-Material-Bedingung (M) nach DIN EN ISO 2692 zur Erweiterung von Form- oder Lagetoleranzen eingesetzt?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso2692_maximum_material_bedingung_m"
+      ]
+    },
+    {
+      "id": "f31",
+      "frage": "Welche Spezifikationsmodifikatoren und Grundregeln legt DIN EN ISO 14405-3 für Winkelgrößenmaße gegenüber DIN EN ISO 14405-2 (nicht-lineare Größenmaße) fest?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "iso14405_3_winkelgroessenmasse_modifikatoren_vs_14405_2"
+      ]
     }
   ],
   "verdrahtet_in": [],

@@ -1,0 +1,127 @@
+{
+  "id": "radialgleitlager_mindestschmierfilmhoehe_hlim_rauheit",
+  "aussage": "Beim hydrodynamischen Radialgleitlager muss die minimale betriebliche Schmierfilmdicke h_min (in µm) größer bleiben als die zulässige minimale Schmierfilmdicke h_lim (Übergangskennzahl zur Mischreibung nach ISO 7902-1:2020, 7.6 bzw. ISO 7902-3 / DIN 31652-3), um vollständige Flüssigkeitsreibung und möglichst geringen Verschleiß sicherzustellen (Quelle 1, Quelle 5). Analytisch wird h_lim aus den gemittelten Rautiefen von Lagerbohrung R_zB und Wellenzapfen R_zJ sowie Schmierstofffiltration und Geometrieabweichungen berechnet: h_lim = R_zB + R_zJ + f + 0,5 · B · tan(γ) + 0,5 · y_d + h_wav,eff (mit minimaler Partikelgröße f bzw. d_p, die den Ölfilter passiert, nominaler Lagerbreite B, Schiefstellungswinkel γ der verkanteten Welle, Wellendurchbiegung y_d bzw. f_b über der Lagerbreite und effektiver Welligkeit h_wav,eff bzw. w_w der Gleitfläche) (Quelle 1, Quelle 5). Übliche Oberflächenrauheiten liegen laut MITCalc beim Lager bei Ra = 0,4–1,6 µm (Rz = 1,6–6,3 µm) und bei Wellen bei Ra = 0,2–0,4 µm (Rz = 0,8–1,6 µm), bei üblichen Filterfeinheiten f von bis zu 1 µm (Industriefilter) bzw. 5 µm (Kfz-Filter) (Quelle 3, Quelle 4). Werden statt der analytischen Summe die empirisch zulässigen h_lim-Tabellenwerte nach ISO 7902-3 (DIN 31652-3) verwendet, setzen diese eine Wellenrautiefe Rz < 4 µm, kleine geometrische Gleitflächenfehler, sorgfältige Montage und entsprechende Schmierstofffiltration voraus (Quelle 2).",
+  "werte": [
+    {
+      "name": "Zulässige minimale Schmierfilmdicke h_lim aus Rauheit, Filtration und Geometriefehlern (ISO 7902-3 / DIN 31652-3)",
+      "wert": "h_lim = R_zB + R_zJ + f + 0,5 · B · tan(γ) + 0,5 · y_d + h_wav,eff",
+      "einheit": "µm"
+    },
+    {
+      "name": "Kriterium für vollständige Flüssigkeitsreibung (minimale Schmierfilmdicke h_min)",
+      "wert": "h_min >= h_lim",
+      "einheit": "µm"
+    },
+    {
+      "name": "Vorausgesetzte maximale Wellenrautiefe R_z für empirische ISO 7902-3-Tabellenwerte h_lim (Rz < 4 µm)",
+      "wert": 4,
+      "einheit": "µm"
+    },
+    {
+      "name": "Übliche gemittelte Rautiefe R_z des Wellenzapfens (MITCalc)",
+      "bereich": [
+        0.8,
+        1.6
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Übliche Mittenrauheit R_a des Wellenzapfens (MITCalc)",
+      "bereich": [
+        0.2,
+        0.4
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Übliche gemittelte Rautiefe R_z der Lagerbohrung (MITCalc)",
+      "bereich": [
+        1.6,
+        6.3
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Übliche Mittenrauheit R_a der Lagerbohrung (MITCalc)",
+      "bereich": [
+        0.4,
+        1.6
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Typische Filterfeinheit f bzw. Partikelgröße (Industriefilter bis 1 µm / Kfz-Filter 5 µm; MITCalc)",
+      "bereich": [
+        1,
+        5
+      ],
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Gleitlagerwerkstoff",
+      "Stahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Hydrodynamische Schmierung",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Radialgleitlager",
+      "Schmierspalt",
+      "Gleitlagerzapfen",
+      "Oberflächenrauheit"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc Hydrodynamische Radialgleitlager (ISO 7902 / DIN 31652) – Abschnitt ISO 7902-3 Zulässige minimale Schmierfilmdicke",
+      "zitat": "Ziel der Einhaltung der zulässigen minimalen Schmierfilmdicke ist es, eine vollständige Schmierung des Gleitlagers zu erhalten, um einen möglichst geringen Verschleiß und eine geringe Störanfälligkeit zu erreichen. Der Schmierstoff sollte frei von verunreinigenden Partikeln sein, da es sonst zu erhöhtem Verschleiß, Festfressen und örtlicher Überhitzung und dadurch zur Beeinträchtigung der richtigen Funktion des Gleitlagers kommen kann. Erforderlichenfalls ist eine geeignete Filtration des Schmierstoffs vorzusehen. Die zulässige minimale Schmierfilmdicke als charakteristische Kennzahl für den Übergang zur Mischreibung (siehe ISO 7902-1:2020, 7.6) lässt sich aus der folgenden Formel wie in der Abbildung dargestellt ermitteln. hlim = RzB + RzJ + f + 0.5 * B * tan(γ) + 0.5 * yd + hwav,eff RzB, RzJ ... Gemittelte Rautiefe des Lagers f ... Minimale Partikelgröße, die den Filter passieren kann B ... Nominale Lagerbreite γ ... Schiefstellungswinkel der verkanteten Welle yd ... Durchbiegung über der Lagerbreite hwav,eff ... Effektive Welligkeit der Gleitfläche",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc Hydrodynamische Radialgleitlager – Abschnitt 2.76 Minimal zulässige Schmierfilmdicke",
+      "zitat": "1.Tabelle (Table): In ISO7902-3 (DIN31652-3) werden empirisch zulässige hlim-Werte angegeben, bei denen Rz<4 [μm] für die Welle, kleine geometrische Fehler der Gleitflächen, sorgfältige Montage und entsprechende Schmierstofffiltration vorausgesetzt werden.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc Hydrodynamische Radialgleitlager – Abschnitt 7.3 Gemittelte Rautiefe des Lagers",
+      "zitat": "In Fällen, in denen eine Grenzreibung auftreten kann (häufiger Anlauf, hohe Drücke und niedrige Geschwindigkeiten, Schwingbewegung, mangelnde Schmierung), sollte die Rauheit auf ein Minimum beschränkt werden. Die Rauheit wird im Allgemeinen gewählt: Lager: Ra 0.4-1.6 (Rz 1.6-6.3) [μm] Wellen: Ra 0.2-0.4 (Rz 0.8-1.6) [μm]",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc Hydrodynamische Radialgleitlager – Abschnitt 7.5 Minimale Partikelgröße, die den Filter passieren kann",
+      "zitat": "Handelsübliche Industriefilter erreichen Filterfeinheiten von bis zu 1 [μm]. Kfz-Filter dann 5 [μm].",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.calculatetwice.com/radial-plain-bearing.html",
+      "stelle": "Calculate Twice – Radial Plain Bearing (ISO 7902), Abschnitte How It Works und Equations Used: Checks (Minimum allowable film)",
+      "zitat": "The film must stay thicker than hlim, the bearing cooler than its limit, the mean pressure F ÷ (B D) below plim, and the Reynolds number below 41.3 ÷ √ψ, above which the film becomes turbulent. [...] Minimum allowable filmhlim = RzB + RzJ + dp + B tan γ2 + fb2 + wwOr from ISO 7902-3 table 2 Symbols hlim Minimum allowable film µm RzB Roughness of the bush µm RzJ Roughness of the journal µm dp Largest particle passed µm B Width mm γ Tilt ° fb Bending µm ww Waviness µm",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Unterschreitet die minimale Schmierfilmdicke h_min die Grenzfilmdicke h_lim, treten Rauheitsspitzen von Zapfen und Lagerbohrung sowie Verunreinigungspartikel im Öl in Kontakt, was zu Mischreibung, erhöhtem Verschleiß, Festfressen und örtlicher Überhitzung führt (Quelle 1, Quelle 5). Da neben den gemittelten Rautiefen R_zB und R_zJ auch Schiefstellung, Wellendurchbiegung und Welligkeit den Schmierspalt örtlich einengen, summiert der Ansatz nach ISO 7902-3 alle Anteile zu h_lim (Quelle 1, Quelle 5).",
+  "ausnahmen": "(1) Die empirischen h_lim-Tabellenwerte nach ISO 7902-3 (DIN 31652-3) gelten nur unter den Voraussetzungen Rz < 4 µm für die Welle, kleiner geometrischer Gleitflächenfehler, sorgfältiger Montage und geeigneter Schmierstofffiltration (Quelle 2). (2) Bei Betriebsbedingungen mit möglicher Grenzreibung (häufiger Anlauf, hohe Drücke, niedrige Geschwindigkeiten, Schwingbewegung oder mangelnde Schmierung) ist die Rauheit auf ein Minimum zu beschränken (Quelle 3). (3) Konkrete tabellierte h_lim-Einzelwerte nach Bohrungsdurchmesser und Gleitgeschwindigkeit aus ISO 7902-3 Tabelle 2 sind in den frei zugänglichen Quellen nicht abgedruckt (Quelle 2, Quelle 5).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "radialgleitlager_uebergangsdrehzahl_sommerfeldzahl_hmin"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerzapfen_mischreibung_oberflaechenrauheit_ra_rz"
+    }
+  ]
+}

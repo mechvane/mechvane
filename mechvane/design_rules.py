@@ -8,7 +8,7 @@ import re
 import warnings
 from pathlib import Path
 
-from . import geometry as g, hole_tables, private_rules
+from . import geometry as g, hole_tables, private_rules, shaft_groove
 try:
     from . import katalog
 except ImportError:
@@ -64,6 +64,14 @@ def _format_build_direction(d: list[float]) -> str:
 # ISO metric coarse threads: (nominal_diameter_mm, pitch_mm, tap_drill_diameter_mm), in data/thread_engagement.json
 # (shared with the Rust plugin, #372)
 ISO_METRIC_THREADS = hole_tables.ISO_METRIC_THREADS
+
+# Series of model.threads that fasten and whose size is not metric (Unified, Whitworth): their major diameter is the nominal diameter.
+# Pipe threads (the size is the pipe's), trapezoidal and other forms have no engagement rule here (#476).
+INCH_SERIES = ("unc", "unf", "unef", "un_constant_pitch", "uns", "unj", "whitworth_bsw", "whitworth_bsf")
+
+
+# a feature name that marks its hole as one for a heat-set insert
+INSERT_NAME = re.compile(r"(?:^|[_ -])(insert|ruthex|gewindeeinsatz|einschmelz)(?:[_ -]|$)", re.IGNORECASE)
 
 
 def match_iso_tap_drill(diameter: float) -> tuple[float, float, float] | None:
@@ -250,10 +258,15 @@ def _profile_source(rule: str, src: dict, cfg: dict) -> dict:
     entry's statement (`aussage`) that contain the word. Without the catalog, or when the URL is not found, the
     source stays as it is. The Rust plugin (plugins/checks, `common::profile_source`) does the same."""
     sel = (cfg.get("source_select") or {}).get(rule)
-    if not sel or katalog is None:
+    if not sel:
+        return src
+    entry = sel.get("entry") or src.get("entry")
+    if entry != src.get("entry"):  # a material's value from another entry: the rule's own source does not state it
+        src = {"entry": entry, "url": sel["url"]}
+    if katalog is None:
         return src
     try:
-        e = katalog.get_entry(src.get("entry"), eintraege=katalog.load())
+        e = katalog.get_entry(entry, eintraege=katalog.load())
     except Exception:
         return src
     q = next((q for q in (e or {}).get("quellen", []) if q.get("url") == sel.get("url")), None)
@@ -267,6 +280,29 @@ def _profile_source(rule: str, src: dict, cfg: dict) -> dict:
             titel = ". ".join(parts)
             out["titel"] = titel if titel.endswith(".") else titel + "."
     return out
+
+
+# Rule -> the key of its threshold, for the rules a material can change (`material_rules` in design_profiles.json)
+# Plastics the engagement table has no value for; for edge distance and wall they are plastic like any other
+PLASTICS = ("pla", "petg", "abs", "asa")
+MATERIAL_THRESHOLDS = {"hole_edge_distance": "hole_edge_distance_factor", "min_wall_thickness": "min_wall_thickness"}
+
+
+def _apply_material_rules(cfg: dict, profile: str | dict, material: str) -> None:
+    """Edge distance and wall thickness of the material where the catalog has a value for it (#47); a gap leaves the profile's value.
+    `other_value`: the edge distance of slot ends, blind holes and threads, which the standard's bolt clearance holes do not cover
+    (a thread is measured by its tap drill). A value the caller set in a profile of their own stays. The Rust plugin (`common::Profile::apply_material`) does the same."""
+    for rule, m in ((cfg.get("material_rules") or {}).get(material) or {}).items():
+        key = MATERIAL_THRESHOLDS[rule]
+        if isinstance(profile, dict) and key in profile:
+            continue
+        cfg[key] = m["value"]
+        if "other_value" in m:
+            cfg["other_edge_distance_factor"] = m["other_value"]
+        if "note" in m:
+            cfg["material_notes"] = {**cfg.get("material_notes", {}), rule: m["note"]}
+        cfg["material_basis"] = {**cfg.get("material_basis", {}), rule: f" in {material}"}
+        cfg["source_select"] = {**(cfg.get("source_select") or {}), rule: {"entry": m["entry"], "url": m["url"]}}
 
 
 def _apply_private_rules(cfg: dict, profile: str | dict, material: str | None, problems: list) -> dict:
@@ -296,8 +332,13 @@ def _apply_private_rules(cfg: dict, profile: str | dict, material: str | None, p
     for rule, d in got.items():
         if d["privat"]:
             cfg[keys[rule]] = d["wert"]
+            cfg.get("material_basis", {}).pop(rule, None)
+            cfg.get("material_notes", {}).pop(rule, None)
+            if rule == "hole_edge_distance" and (other := cfg.pop("other_edge_distance_factor", None)) and d["grund"] != "replaces":
+                cfg["other_edge_distance_factor"] = max(other, d["wert"])  # stricter for bolt holes is not yet stricter for the others
             if rule == "thread_depth":
                 cfg["thread_depth_basis"] = (f" in {material}" if material else "") + ", private value"
+                cfg["thread_depth_any"] = False  # the entry does not say whether it holds beyond metric threads
     return got
 
 
@@ -313,11 +354,11 @@ def _private_message(rule: str, message: str, value: float) -> str:
     return message if "private value" in message else f"{message} [private value]"
 
 
-def _private_source(rule: str, decision: dict) -> dict:
+def _private_source(rule: str, decision: dict, cfg: dict) -> dict:
     """Source of a finding whose threshold comes from a private entry, with the public value it took the place of."""
     e = decision["privat"]
     out = _source_info(e, (e.get("quellen") or [{}])[0])
-    out["oeffentlich"] = {"entry": RULE_SOURCES.get(rule), "wert": decision["oeffentlich"]}
+    out["oeffentlich"] = {"entry": ((cfg.get("source_select") or {}).get(rule) or {}).get("entry") or RULE_SOURCES.get(rule), "wert": decision["oeffentlich"]}
     return out
 
 
@@ -358,7 +399,8 @@ _eval_length = g.eval_length
 
 
 def _extract_holes(session, body_name: str, faces: list[dict], bbox: dict,
-                   timeline_map: dict, threads: list[dict], problems: list[str] | None = None) -> tuple[list[dict], list[dict], list[dict]]:
+                   timeline_map: dict, threads: list[dict], problems: list[str] | None = None,
+                   edges: list[dict] | None = None, unsplit: list[str] | None = None) -> tuple[list[dict], list[dict], list[dict]]:
     """Group cylindrical faces sharing an axis and radius into logical holes, external cylinders and open
     rounds: the concave half of a slot end or an edge notch. Open rounds are no holes (#130), but the wall
     behind them is measured like a hole's, towards their closed side only (`closed_side`)."""
@@ -372,6 +414,8 @@ def _extract_holes(session, body_name: str, faces: list[dict], bbox: dict,
     groups = []
     for f_list in feat_cyl_faces.values():
         groups.extend(g.group_cylindrical_faces(f_list))
+    # a blind hole and its copy from the other side share the axis: two holes, not one twice as deep (#496)
+    groups = g.split_at_material(session, body_name, groups, faces, edges or [], unsplit)
 
     is_hole_list = g.classify_hole_groups(session, body_name, groups, timeline_map, threads, bbox, keep_open=True,
                                           problems=problems)
@@ -431,8 +475,10 @@ def _extract_holes(session, body_name: str, faces: list[dict], bbox: dict,
         closed_side = g.cylinder_group_closed_side(grp)
         (open_rounds if closed_side else holes).append({
             "closed_side": closed_side,
+            "arcs": g.cylinder_group_arcs(grp) if closed_side else None,
             "faces": [f["name"] for f in grp],
             "representative_point": grp[0]["point"],
+            "points": [f["point"] for f in grp if f.get("point")],
             "radius": r,
             "diameter": d,
             "axis": axis,
@@ -481,16 +527,88 @@ def _extract_holes(session, body_name: str, faces: list[dict], bbox: dict,
             used_holes.add(h_idx)
             used_threads.add(th_idx)
 
+    _mark_steps(holes)
+    holes += _bare_countersinks(session, faces, edges or [], holes, timeline_map)
     return holes, ext_cylinders, open_rounds
+
+
+def _mark_steps(holes: list[dict]) -> None:
+    """Steps of a hole made of separate cuts or read from a STEP file (#476). `stepped`: a narrower hole on the same axis goes on from the
+    end of this one. `head_recess`: diameters and depth are those of a bolt's clearance hole and its head recess (`head_recess` in
+    data/thread_engagement.json); then it counts like the counterbore of a hole feature. A thread, a heat-set insert, a dowel or a
+    bearing seat above a narrower bore is none: where the measures leave a doubt, the step stays a hole of its own."""
+    for h in holes:
+        feat = h["feature"]
+        threaded = h["thread"] or (feat.get("definition") or {}).get("thread")
+        for o in holes:
+            if (o["radius"] < h["radius"] - 0.05 and g.parallel(h["axis"], o["axis"], tol=1e-3) and g.dist_to_line(o["center"], h["center"], h["axis"]) < 0.05
+                    and abs(abs(g.dot(g.sub(o["center"], h["center"]), h["axis"])) - (h["length"] + o["length"]) / 2.0) < 0.05):
+                h["stepped"] = True
+                if not threaded and not o["thread"] and not INSERT_NAME.search(feat.get("name") or "") and any(
+                        b0 - 0.05 <= o["diameter"] <= b1 + 0.05 and d0 - 0.05 <= h["diameter"] <= d1 + 0.05 and t0 - 0.05 <= h["length"] <= t1 + 0.05
+                        for b0, b1, d0, d1, t0, t1 in hole_tables.HEAD_RECESS.values()):
+                    h["head_recess"] = True
+
+
+def _is_recess(h: dict) -> bool:
+    """A counterbore is the head recess of its bore, not a hole of its own."""
+    return bool(h.get("head_recess")) or any(":cbore:" in fn for fn in h["faces"])
+
+
+def _bare_countersinks(session, faces: list[dict], edges: list[dict], holes: list[dict], timeline_map: dict) -> list[dict]:
+    """Hole features whose countersink is as deep as the material or deeper (#476): only the cone is left, no cylinder. As holes of the
+    diameter their feature names; `cone`: see geometry.radius_at, walls are measured from it (#488); `narrow`: the diameter at the cone's narrow end; `unread`: the feature's diameter could not be read,
+    the narrow end's (at least as wide) stands in for it. A countersink whose bore is there goes to the bore as `csink`, one such hole per
+    cone: only the wall beside it counts, for the bore (#510)."""
+    out = []
+    for f in faces:
+        cone, feat_id = f.get("cone"), g._feature_id_from_name(f.get("name", ""))
+        feat = timeline_map.get(feat_id, {})
+        if not cone or ":csink:side" not in f["name"] or feat.get("type") != "HoleFeature":
+            continue
+        axis = g.unit(cone["axis"])
+        ends = [p for e in edges if g.edge_touches(e.get("name", ""), f["name"]) for p in (e["start"], e["end"])]
+        if not ends:
+            continue
+        ts = [g.dot(p, axis) for p in ends]
+        lo, hi, tip = min(ts), max(ts), g.dot(cone["apex"], axis)
+        end = lo if abs(lo - tip) < abs(hi - tip) else hi  # the narrow end
+        narrow = 2.0 * abs(end - tip) * math.tan(math.radians(cone["half_angle_deg"]))
+        # a wider hole there is a pocket the cone ends in, not its bore
+        bore = next((h for h in holes + out if h["diameter"] <= narrow + 0.05 and g.parallel(h["axis"], axis, tol=1e-3)
+                     and g.dist_to_line(h["center"], cone["apex"], axis) < 0.05 and abs(g.dot(h["center"], axis) - end) <= h["length"] / 2.0 + 0.05), None)
+        if bore and bore.get("cone"):
+            continue  # the cone's other piece
+        if bore:
+            slope = math.tan(math.radians(cone["half_angle_deg"]))
+            same = next((k for k in bore.setdefault("csink", []) if abs(k["cone"][0] - tip) < 1e-3), None)
+            if same:  # the cone's other piece
+                same["faces"].append(f["name"])
+                lo, hi = min(lo, same["cone"][2]), max(hi, same["cone"][3])
+            else:
+                bore["csink"].append(same := {**bore, "faces": [f["name"]], "axis": axis, "points": [], "thread": None, "csink": []})
+            same.update(center=g.add(cone["apex"], g.scale(axis, (lo + hi) / 2.0 - tip)), length=hi - lo, cone=(tip, slope, lo, hi))
+            continue
+        read = _eval_length(session, (feat.get("definition") or {}).get("diameter"), default=None)
+        d = read or narrow
+        center = g.add(cone["apex"], g.scale(axis, (lo + hi) / 2.0 - tip))
+        out.append({
+            "closed_side": None, "faces": [f["name"]], "representative_point": f.get("point") or center, "points": [],
+            "radius": d / 2.0, "diameter": d, "axis": axis, "center": center, "length": hi - lo, "feature": feat,
+            "is_blind": g.has_floor([x for x in faces if not x.get("cone")], feat_id, center, axis, d / 2.0, hi - lo), "thread": None,
+            "narrow": narrow, "unread": not read, "cone": (tip, math.tan(math.radians(cone["half_angle_deg"])), lo, hi),
+        })
+    return out
 
 
 OVERHANG_TOL = 0.5  # degrees: a 45 degree chamfer, the usual cure for an overhang, lies on the limit and not beyond it
 
 
-def _longest_run(session, body: str, hole: dict, edges: list[dict], span: tuple[float, float] | None = None) -> float | None:
+def _longest_run(session, body: str, hole: dict, edges: list[dict], span: tuple[float, float] | None = None,
+                 standing: list[tuple[float, float]] | None = None) -> float | None:
     """How much of a hole one lug holds, where it crosses separate lugs (a fork): its longest piece, within `span` along
     its axis if given. Pieces with material beside the gap on two opposite sides (a channel crossing the hole, not the web of
-    a fork) belong together, without the gap.
+    a fork) belong together, without the gap. `standing`: where the hole's wall still stands (`_standing_wall`), of each piece that counts.
     None if the hole is in one piece or a face has no edges to tell (#397). Raises when SolidCraft refuses to look into the gaps:
     the pieces alone would be too short (#422)."""
     axis, ranges = hole["axis"], []
@@ -518,9 +636,12 @@ def _longest_run(session, body: str, hole: dict, edges: list[dict], span: tuple[
     inside = [r.get("class") == "inside" for r in session.cmd("inspect.classify_points", {"body": body, "points": probes})["results"]]
     if span:
         runs = [[max(lo, min(span)), min(hi, max(span))] for lo, hi in runs]
-    held = [max(0.0, runs[0][1] - runs[0][0])]
+
+    def length_of(lo: float, hi: float) -> float:
+        return sum(max(0.0, min(hi, b) - max(lo, a)) for a, b in ([(lo, hi)] if standing is None else standing))
+    held = [length_of(*runs[0])]
     for i, (lo, hi) in enumerate(runs[1:]):
-        length = max(0.0, hi - lo)
+        length = length_of(lo, hi)
         at = inside[24 * i:24 * i + 24]
         if any(at[8 * m + k] and at[8 * m + k + 4] for m in range(3) for k in range(4) if at):
             held[-1] += length
@@ -529,36 +650,917 @@ def _longest_run(session, body: str, hole: dict, edges: list[dict], span: tuple[
     return max(held)
 
 
-def _free_edges(session, body: str, c: list[float], axis: list[float], r: float, corners: list[tuple], own_rounds: list[tuple],
-                span: tuple[float, float], nearer_than: float, unasked: list[str]) -> list[tuple]:
+def _standing_wall(session, body: str, hole: dict, span: tuple[float, float], faces: list[dict], edges: list[dict]) -> list[tuple[float, float]]:
+    """The stretches of `span` along a hole's axis where its wall still stands, when the hole was cut after tapping (#509).
+    A rim that goes all the way round counts where the hole's axis meets the flat or round face it lies on. Where only such rims end the
+    wall, nothing is asked. Else it is asked at 24 places round the wall, at most every millimetre: more than half of them must be material.
+    Raises when no edge tells where the hole ends or SolidCraft refuses to look."""
+    axis, c, d = hole["axis"], hole["center"], hole["diameter"]
+    base, near = g.dot(c, axis), {f["name"]: f for f in faces if f.get("plane_normal") or f.get("cylinder")}
+    heights, rims, whole = [], {fn: [] for fn in hole["faces"]}, True
+    for e in edges:
+        name = e.get("name", "")
+        mine = [fn for fn in hole["faces"] if g.edge_touches(name, fn)]
+        if not mine or name in hole["faces"]:
+            continue  # not its edge, or the seam of a wall that goes all the way round
+        pts = [e["start"], e.get("mid") or e["start"], e["end"]]
+        at = [g.dot(p, axis) for p in pts]
+        off = [g.sub(g.sub(p, c), g.scale(axis, t - base)) for p, t in zip(pts, at)]
+        round_it = g.norm(g.sub(pts[0], pts[2])) < 1e-6 and g.dot(off[0], off[1]) < 0
+        other = next((f for fn, f in near.items() if fn not in hole["faces"] and g.edge_touches(name, fn)), None)
+        meets = []  # where the axis goes through the face behind the edge
+        if other and other.get("plane_normal"):
+            n = other["plane_normal"]
+            if abs(g.dot(n, axis)) > 0.1:  # not the side of a slot or a step
+                meets = [base + g.dot(g.sub(other["point"], c), n) / g.dot(n, axis)]
+        elif other and not g.parallel(axis, other["cylinder"]["axis"], tol=1e-3):
+            way, to = g.unit(other["cylinder"]["axis"]), g.sub(other["cylinder"]["origin"], c)
+            u, v = g.sub(axis, g.scale(way, g.dot(axis, way))), g.sub(to, g.scale(way, g.dot(to, way)))
+            mid = g.dot(u, v) / g.dot(u, u)
+            rest = other["cylinder"]["radius"] ** 2 - g.dot(g.sub(v, g.scale(u, mid)), g.sub(v, g.scale(u, mid)))
+            if rest > 0:
+                meets = [base + mid + s * math.sqrt(rest / g.dot(u, u)) for s in (-1, 1)]
+        if round_it:
+            t = min(meets, key=lambda x: abs(x - at[0])) if meets else (at[0] + at[1]) / 2.0
+            heights.append(t)
+            for fn in mine:
+                rims[fn].append(t)
+        else:
+            whole = False
+            heights += at + meets
+    if not heights:
+        raise ValueError("no edge tells where the hole ends")
+    out = []
+    if whole and all(len(r) == 2 for r in rims.values()):
+        pieces = [(max(min(r), span[0]), min(max(r), span[1]), True) for r in sorted(rims.values(), key=min)]
+    else:
+        lo, hi = max(min(heights), span[0]), min(max(heights), span[1])
+        cuts = [lo]
+        for t in [*sorted(heights), hi]:
+            if cuts[-1] + 0.02 < t <= hi:
+                steps, last = math.ceil(t - cuts[-1] - 1e-6), cuts[-1]
+                cuts += [last + (t - last) * (k + 1) / steps for k in range(steps)]
+        u = g.unit(g.cross(axis, [1.0, 0.0, 0.0] if abs(axis[0]) < 0.9 else [0.0, 1.0, 0.0]))
+        w, turns = g.cross(axis, u), [(k + 0.5) * math.pi / 12 for k in range(24)]
+        classes = g._classes(session, body, [
+            g.add(c, g.add(g.scale(axis, (a + b) / 2.0 - base), g.add(g.scale(u, 0.55 * d * math.cos(x)), g.scale(w, 0.55 * d * math.sin(x)))))
+            for a, b in zip(cuts, cuts[1:]) for x in turns])
+        pieces = [(a, b, classes[24 * i:24 * i + 24].count("inside") > 12) for i, (a, b) in enumerate(zip(cuts, cuts[1:]))]
+    for a, b, stands in pieces:
+        if stands and b > a:
+            if out and a <= out[-1][1] + 0.05:
+                out[-1] = (out[-1][0], max(b, out[-1][1]))
+            else:
+                out.append((a, b))
+    return out
+
+
+def _broken_out(h: dict, dist: float, height: float, names: list[str], edges: list[dict]) -> bool:
+    """Whether a countersink that is all of its hole reaches a wall at this height, or all but reaches it (#488): there is nothing left between
+    them to ask about. A face it merely passes above or below does not adjoin it, one behind the hole's axis (`dist` below 0) is another side's."""
+    r = g.radius_at(h, height)
+    return bool(h.get("cone")) and 0 < dist <= r + 0.02 and (dist > r or any(
+        any(g.edge_touches(e["name"], n) for n in names) and any(g.edge_touches(e["name"], n) for n in h["faces"]) for e in edges))
+
+
+BESIDE_RAY = (0, 12, -12, 35, -35, 65, -65)  # degrees off the way from a hole to an edge, where the material may end there
+
+
+BESIDE_FLANK = 10.0  # degrees off the edge's own face, to its open side: a notch narrower than the steps above
+
+
+def _free_edges(session, body: str, h: dict, faces: list[dict], edges: list[dict], corners: list[tuple], own_rounds: list[tuple], span: tuple[float, float], nearer_than: float,
+                unasked: list[str], gaps: bool = False) -> list[tuple]:
     """Of the edges beside a hole that has its own round (a boss, a lug, a plate's round corner) those the hole could break out to (#407):
     at the edge's height the material reaches from the hole to the edge and ends there, and that end is not the round itself.
-    So a rib, a chamfer or a foot rounding on a boss is no edge. Only edges nearer than the nearest face matter.
+    It ends there where it is open on any way on from the edge: a radial or undercut flank leaves material straight behind it (#551).
+    So a rib, a chamfer or a foot rounding on a boss is no edge. `gaps`: material just before the edge is enough, a keyway may lie between. Only edges nearer than the nearest face matter.
     When SolidCraft refuses to look, all of them count and the reason goes to `unasked`."""
+    c, axis = h["center"], h["axis"]
     asked, points = {}, []
+    normals = {f["name"]: f["plane_normal"] for f in faces if f.get("plane_normal")}
     for p, name, (lo, hi) in corners:
         dist, lo, hi = g.norm(p), max(lo, span[0]), min(hi, span[1])
         key = tuple(round(x, 3) for x in (*p, lo, hi))
         if dist >= nearer_than or key in asked:
             continue
         asked[key] = (p, name, (lo, hi))
+        way, turn = g.unit(p), g.cross(axis, g.unit(p))
+        behind = [g.add(g.scale(way, math.cos(math.radians(a))), g.scale(turn, math.sin(math.radians(a)))) for a in BESIDE_RAY]
+        n = normals.get(name)
+        along = g.cross(axis, n) if n else None
+        aside = g.dot(p, along) if n else 0.0
+        behind.append(g.add(g.scale(along, math.copysign(math.cos(math.radians(BESIDE_FLANK)), aside)), g.scale(n, math.sin(math.radians(BESIDE_FLANK))))
+                      if abs(aside) > 1e-3 else way)
         for part in (0.25, 0.5, 0.75):
-            at = g.add(c, g.scale(axis, lo + part * (hi - lo) - g.dot(c, axis)))
-            points += [g.add(at, g.scale(g.unit(p), x)) for x in _along(r, dist)]
+            height = lo + part * (hi - lo)
+            at = g.add(c, g.scale(axis, height - g.dot(c, axis)))
+            points += [g.add(at, g.scale(way, x)) for x in _along(g.radius_at(h, height), dist)[:4]]
+            points += [g.add(at, g.add(p, g.scale(x, 1e-2))) for x in behind]
     try:
         classes = g._classes(session, body, points) if points else []
     except Exception as e:
         unasked.append(str(e).strip().split("\n")[0][:200])
         return list(asked.values())
+    each = 5 + len(BESIDE_RAY)
     out = []
     for k, (p, name, (lo, hi)) in enumerate(asked.values()):
         for m, part in enumerate((0.25, 0.5, 0.75)):
-            at, height = 5 * (3 * k + m), lo + part * (hi - lo)
+            at, height = each * (3 * k + m), lo + part * (hi - lo)
             own = any(abs(g.norm(p) - ec["radius"]) < 1e-2 and t0 - 1e-3 <= height <= t1 + 1e-3 for ec, t0, t1 in own_rounds)
-            if not own and classes[at:at + 4] == ["inside"] * 4 and classes[at + 4] == "outside":
+            if not own and (all(x == "inside" for x in classes[at + 3 * gaps:at + 4]) and "outside" in classes[at + 4:at + each] or _broken_out(h, g.norm(p), height, [name], edges)):
                 out.append((p, name, (lo, hi)))
                 break
     return out
+
+
+def _lying_rounds(session, body: str, h: dict, faces: list[dict], edges: list[dict], ext_cyls: list[dict], span: tuple[float, float],
+                  nearer_than: float, towards_wall, unasked: list[str]) -> list[tuple[float, str, float]]:
+    """Outer rounds that lie across the hole (a bar an eye sits on, a full round along a plate's edge): distance, face and wall of those that are
+    a wall beside it (#452). Measured where the round is widest, or where a flat cuts it off before (a flat cut from a bar, #501); it
+    counts where the material reaches from the hole to there and ends there. A hole that stops before (through one wall of a tube, shallow in a
+    shaft) has the wider rest of the body behind it. A fillet along an edge touches the flat side it belongs to, which is measured already."""
+    c, axis = h["center"], h["axis"]
+    base = g.dot(c, axis)
+    asked, points = [], []
+
+    def wall(ec: dict, off: float, t: float, sine: float, dist: float, high: float) -> float:
+        """At the widest place of the round; beside a countersink the thinnest at any height the round has (#488).
+        `dist` for a bore: where a flat cuts the round off before its widest place, the round's end further away from there (#510)."""
+        if not h.get("cone"):
+            return dist - h["radius"]
+        ends = [x for n in ec["faces"] for x in _reach({"name": n, "cylinder": ec}, edges, axis) or ()]
+        half = ec["radius"] / sine
+        lo, hi = max([span[0], t - half] + ([min(ends)] if ends else [])), min([span[1], t + half] + ([max(ends)] if ends else []))
+        if high > t:
+            lo = max(lo, high)
+        elif high < t:
+            hi = min(hi, high)
+        if lo > hi:  # a cut that leans across the bar can meet the round above or below the whole hole: its nearest end counts
+            return dist - g.radius_at(h, hi if high > t else lo)
+        at = (lo + k * (hi - lo) / 16 for k in range(17))
+        return min(off + math.sqrt(max(0.0, ec["radius"] ** 2 - ((x - t) * sine) ** 2)) - g.radius_at(h, x) for x in at)
+    flats = [(f["name"], f["plane_normal"], f["point"]) for f in faces if f.get("plane_normal") and f.get("point") and abs(g.dot(f["plane_normal"], axis)) > 0.1]
+    for ec in ext_cyls:
+        if g.parallel(axis, ec["axis"], tol=1e-3):
+            continue
+        u, along = g.cross(axis, ec["axis"]), g.dot(axis, ec["axis"])
+        sine = g.norm(u)
+        u, to = g.scale(u, 1.0 / sine), g.sub(ec["origin"], c)
+        # height at which the two axes pass each other: there the round is widest
+        t = base + (g.dot(to, axis) - along * g.dot(to, ec["axis"])) / sine ** 2
+        up = g.scale(g.sub(axis, g.scale(ec["axis"], along)), 1.0 / sine)  # the hole's direction, across the round's axis
+        beside = None
+        for way in (1.0, -1.0):
+            side, off = g.scale(u, way), way * g.dot(to, u)
+
+            def reach(x: float) -> float:
+                return off + math.sqrt(max(0.0, ec["radius"] ** 2 - ((x - t) * sine) ** 2))
+
+            def ask(high: float, level, cut: bool, last: bool = True, thin: float = math.inf, over: bool = False) -> None:
+                """`level`: the height at a distance from the hole's axis. `thin`: how near the round comes to a bore's axis at its other end.
+                `over`: the flat cuts the round off beyond its widest place, seen from the hole, so that place counts (#514)."""
+                dist, r = reach(t if over else high), g.radius_at(h, high)
+                foot = g.add(ec["origin"], g.add(g.scale(side, dist - off), g.scale(up, (high - t) * sine)))
+                broken = last and not over and _broken_out(h, dist, high, ec["faces"], edges) and g.arcs_face(ec["arcs"], foot, ec["origin"], ec["axis"])
+                if (r + 1e-3 < dist < nearer_than - 1e-3 or broken) and towards_wall(side):
+                    asked.append((dist, ec["faces"][0], wall(ec, off, t, sine, min(dist, thin), t if over else high), broken, "over" if over else cut))
+                    for more in (1e-2, -1e-2) if high >= t else (-1e-2, 1e-2):  # the body can end at that very height; first away from the widest place
+                        r, far = g.radius_at(h, high + more), reach(high + more)
+                        if cut and h.get("cone"):  # where a countersink ends along a cut that leans across the bar
+                            near, end = 0.0, far
+                            for _ in range(30):
+                                r = (near + end) / 2.0
+                                near, end = (r, end) if r < g.radius_at(h, level(r) + more) else (near, r)
+                        points.extend(g.add(c, g.add(g.scale(side, x), g.scale(axis, level(x) + more - base))) for x in _along(r, far))
+            whole = span[0] - 1e-2 <= t <= span[1] + 1e-2
+            if whole:
+                ask(t, lambda x: t, False)
+            elif h.get("cone") and towards_wall(side):  # a countersink that ends before the widest place is thinnest at its rim (#510)
+                up_there = span[0] + span[1] > 2.0 * t
+                # on a round bar the rim is sharp and lies on the round itself: only one that begins in a flat has a wall there
+                flat_rim = any(g.edge_touches(e.get("name", ""), f[0]) and any(g.edge_touches(e.get("name", ""), fn) for fn in h["faces"]) for f in flats for e in edges)
+                high = min(span[1], t + ec["radius"] / sine) if up_there else max(span[0], t - ec["radius"] / sine)
+                dist, r, more = reach(high), g.radius_at(h, high), -1e-2 if up_there else 1e-2
+                foot = g.add(ec["origin"], g.add(g.scale(side, dist - off), g.scale(up, (high - t) * sine)))
+                broken = _broken_out(h, dist, high, ec["faces"], edges) and g.arcs_face(ec["arcs"], foot, ec["origin"], ec["axis"])
+                if flat_rim and span[0] - 1e-6 <= high <= span[1] + 1e-6 and (dist > r + 1e-3 or broken):
+                    asked.append((reach(t), ec["faces"][0], dist - r, broken, "rim"))
+                    points.extend(2 * [g.add(c, g.add(g.scale(side, x), g.scale(axis, high + more - base)))
+                                       for x in _along(g.radius_at(h, high + more), reach(high + more))])
+            cuts = []
+            if any(g.blend_parts(n) is not None for n in ec["faces"]):
+                continue
+            for name, n, p in flats:  # cut off before it gets that wide
+                def level(x: float, n=n, p=p) -> float:
+                    return base + g.dot(g.sub(p, g.add(c, g.scale(side, x))), n) / g.dot(axis, n)
+                # the flat meets the round at x from its axis: x^2 + (sine * (rise + slope * x))^2 = radius^2
+                slope, rise = level(1.0) - level(0.0), level(off) - t
+                k = 1.0 + (sine * slope) ** 2
+                root = k * ec["radius"] ** 2 - (sine * rise) ** 2
+                if root < 0:
+                    continue
+                for x in ((-sine ** 2 * rise * slope + sign * math.sqrt(root)) / k for sign in (1, -1)):
+                    high = level(off + x)
+                    near = abs(high - level(0.0)) + 1e-2  # `span` comes from the ends of the hole's rims: on a leaning flat anywhere on it
+                    if not (x > 0 and 1e-6 < abs(high - t) < ec["radius"] / sine and span[0] - near <= high <= span[1] + near):
+                        continue
+                    if beside is None:
+                        beside = [e["name"] for e in edges if any(g.edge_touches(e.get("name", ""), n) for n in ec["faces"])]
+                    if any(g.edge_touches(e, name) for e in beside):
+                        cuts.append((high, level, name))
+            nearest = min((abs(high - t) for high, _, _ in cuts), default=0.0)
+            middle = (span[0] + span[1]) / 2.0
+            for high, level, _ in cuts:
+                if not whole and (high - t) * (middle - t) < 0:
+                    ask(high, level, True, over=True)
+            # the ends of what is left of the round on this side, at the flats the bore goes through and where it does not break out through the round.
+            # Not where the bar has its widest place beside the bore: its rim is as sharp there as on any round bar, a rim and no wall
+            left = [reach(high) for high, _, name in cuts if (high - t) * (middle - t) > 0 and reach(high) > h["radius"] + 1e-3
+                    and any(g.edge_touches(e.get("name", ""), name) and any(g.edge_touches(e.get("name", ""), fn) for fn in h["faces"]) for e in edges)]
+            for high, level, _ in cuts:  # a countersink broken out at the far flat of a bar says nothing about its widest place
+                ask(high, level, True, not whole and abs(high - t) <= nearest + 1e-6, math.inf if whole else min(left, default=math.inf))
+    try:
+        classes = g._classes(session, body, points) if points else []
+    except Exception as e:
+        unasked.append(str(e).strip().split("\n")[0][:200])
+        return [a[:3] for a in asked]
+
+    def ends_there(m: int) -> bool:
+        return classes[m:m + 4] == ["inside"] * 4 and classes[m + 4] == "outside"
+    # where the round goes on towards its widest place, the flat does not cut it off here
+    return [a[:3] for k, a in enumerate(asked) if a[3] or (ends_there(10 * k + 5) if a[4] in ("over", "rim") else ends_there(10 * k) and not ends_there(10 * k + 5) if a[4] else ends_there(10 * k) or ends_there(10 * k + 5))]
+
+
+def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dict], span: tuple[float, float], nearer_than: float,
+                 unasked: list[str]) -> list[tuple[float, str, float]]:
+    """Edges beside the hole where a top and a floor meet that lean too much to be sides of it (`LEAN_MAX`): the material ends in a wedge there
+    (#514). Distance, face and wall; asked about half way between the two faces. Also on the open side of an open round: a leaning floor can
+    open a bore half way down that is closed all round at its top."""
+    c, axis = h["center"], h["axis"]
+    base = g.dot(c, axis)
+    flats = {f["name"]: (g.dot(f["plane_normal"], axis), f["plane_normal"], f["point"]) for f in faces if f.get("plane_normal") and f.get("point")}
+    flats = {k: x for k, x in flats.items() if abs(x[0]) >= LEAN_MAX}
+    if all(abs(x[0]) > 1.0 - 1e-6 for x in flats.values()):
+        return []  # nothing leans
+    asked, points = [], []
+    for e in edges:
+        two = [n for n in e.get("name", "").split("|") if n in flats]
+        if len(two) != 2 or flats[two[0]][0] * flats[two[1]][0] > 0:
+            continue
+        a, b = (g.sub(p, c) for p in (e["start"], e["end"]))
+        ta, tb = g.dot(a, axis), g.dot(b, axis)
+        a, way = g.sub(a, g.scale(axis, ta)), g.sub(g.sub(b, a), g.scale(axis, tb - ta))
+        part = min(1.0, max(0.0, -g.dot(a, way) / g.dot(way, way))) if g.dot(way, way) > 1e-12 else 0.0
+        to, height = g.add(a, g.scale(way, part)), base + ta + part * (tb - ta)
+        dist, r = g.norm(to), g.radius_at(h, height)
+        if dist < 1e-3 or dist >= nearer_than - 1e-3:
+            continue
+        side = g.unit(to)
+
+        def level(x: float, name: str, side=side) -> float:
+            lean, n, p = flats[name]
+            return base + g.dot(g.sub(p, g.add(c, g.scale(side, x))), n) / lean
+        near = max(abs(level(r, n) - height) for n in two) + 1e-2
+        if not span[0] - near <= height <= span[1] + near:
+            continue
+        broken = _broken_out(h, dist, height, two, edges)
+        if dist <= r + 1e-3 and not broken:
+            continue
+        asked.append((dist, two[0], dist - r, broken))
+        points += [g.add(c, g.add(g.scale(side, x), g.scale(axis, (level(x, two[0]) + level(x, two[1])) / 2.0 - base))) for x in _along(r, dist)]
+    try:
+        classes = g._classes(session, body, points) if points else []
+    except Exception as e:
+        unasked.append(str(e).strip().split("\n")[0][:200])
+        return [a[:3] for a in asked]
+    return [a[:3] for k, a in enumerate(asked) if a[3] or classes[5 * k:5 * k + 5] == ["inside"] * 4 + ["outside"]]
+
+
+def _own_side(session, body: str, h: dict, sf: dict, edges: list[dict], span: tuple[float, float], unasked: list[str]) -> bool:
+    """Whether a flat face is the straight side of the cut-out an open round belongs to (a circle segment, a half round), not a wall behind
+    the round (#476): the round begins and ends in the face's plane, the face adjoins it there, the round lies in front of the face, and behind
+    the round, at the heights they share, is material. Where the round breaks out through the face, it lies behind the face; a face it meets
+    with one end only (a step in the plate's outline) is a wall. When SolidCraft refuses to look, the face counts and the reason goes to `unasked`."""
+    c, axis, n = h["center"], h["axis"], sf["plane_normal"]
+    # an end of the round runs along its axis
+    ends = [(e.get("name", ""), e["start"], e["end"]) for e in edges
+            if g.norm(g.sub(e["end"], e["start"])) > 1e-3 and g.norm(g.cross(g.sub(e["end"], e["start"]), axis)) < 1e-3]
+    ends = [e for e in ends if any(g.edge_touches(e[0], fn) for fn in h["faces"])]
+    if (not any(g.edge_touches(e[0], sf["name"]) for e in ends)
+            or any(abs(g.dot(g.sub(p, sf["point"]), n)) > 1e-3 for e in ends for p in e[1:])):
+        return False
+    ways = [g.sub(v, g.scale(axis, g.dot(v, axis))) for v in (g.sub(p, c) for p in h["points"])]
+    way = max(ways, key=lambda v: g.dot(v, n), default=None)
+    if way is None or g.dot(way, n) - g.dot(g.sub(sf["point"], c), n) < 1e-3:
+        return False
+    foot = g.add(c, g.scale(g.unit(way), h["radius"] + 1e-2))
+    try:
+        there = g._classes(session, body, [g.add(foot, g.scale(axis, span[0] + part * (span[1] - span[0]) - g.dot(c, axis)))
+                                           for part in (0.25, 0.5, 0.75)])
+    except Exception as e:
+        unasked.append(str(e).strip().split("\n")[0][:200])
+        return False
+    return there == ["inside"] * 3
+
+
+def _reach(f: dict, edges: list[dict], w: list[float]) -> tuple[float, float] | None:
+    """Range of a face's edges along the direction w. A circle all round has one point as its start and end and its middle opposite."""
+    n = f.get("plane_normal") or (f.get("cylinder") or f.get("cone") or {}).get("axis")
+    out = []
+    for e in edges:
+        if g.edge_touches(e.get("name", ""), f["name"]):
+            mid = e.get("mid") or e["start"]
+            ts = [g.dot(p, w) for p in (e["start"], mid, e["end"])]
+            if n and g.norm(g.sub(e["start"], e["end"])) < 1e-6:
+                half = g.norm(g.sub(mid, e["start"])) / 2.0 * math.sqrt(max(0.0, 1.0 - g.dot(g.unit(n), w) ** 2))
+                ts += [(ts[0] + ts[1]) / 2.0 - half, (ts[0] + ts[1]) / 2.0 + half]
+            out += ts
+    return (min(out), max(out)) if out else None
+
+
+def _box_side_beside(i: int, way: float, lim: float, axis: list[float], span: tuple[float, float], faces: list[dict], edges: list[dict],
+                     ext_cyls: list[dict], stretch) -> bool:
+    """Whether the body reaches this side of its bounding box beside the hole, not only above or below it: a shoulder or a flange
+    further down a shaft is no edge of the hole in its end (#477). True when nothing known touches the side (a free-form face)."""
+    known, up = [], [1.0 if k == i else 0.0 for k in range(3)]
+    for ec in ext_cyls:
+        e = [0.0, 0.0, 0.0]
+        e[i] = way
+        if abs(ec["axis"][i]) < 1e-3 and abs(ec["origin"][i] + way * ec["radius"] - lim) < 1e-3 \
+                and g.arcs_face(ec["arcs"], g.add(ec["origin"], e), ec["origin"], ec["axis"]):
+            if not g.parallel(axis, ec["axis"], tol=1e-3):
+                return True
+            known.append(stretch(ec))
+    for f in faces:
+        across = _reach(f, edges, up)
+        if across and abs(across[way > 0] - lim) < 1e-3:
+            known.append(_reach(f, edges, axis))
+    return not known or any(min(hi, span[1]) - max(lo, span[0]) >= 1e-3 for lo, hi in known)
+
+
+LEAN_MAX = math.sin(math.radians(45.5))  # sides leaning up to 45 degrees against a hole; flatter ones are tops and floors
+DRAFT_MAX = math.sin(math.radians(15.0))  # a drafted wall leans up to 15 degrees, a chamfer more
+
+
+def _cone_radius(f: dict, axis: list[float]):
+    """Radius of a conical face at the height t (point times axis) along `axis`, a direction of its own axis."""
+    k, tip = math.tan(math.radians(f["cone"]["half_angle_deg"])), g.dot(f["cone"]["apex"], axis)
+    return lambda t: abs(t - tip) * k
+
+
+def _leaning_sides(session, body: str, faces: list[dict], edges: list[dict], h: dict, own_rounds: list[tuple],
+                   nearer_than: float, towards_wall, unasked: list[str]) -> list[tuple[float, str, float]]:
+    """Sides that lean against the hole (a drafted wall, a conical rim around it): distance, face and wall, across the hole's axis (#477).
+    A side beside more than half of the hole (a quarter, up to 15 degrees) counts where it comes closest, a lower one and a chamfer
+    along the edge of a side at its outer end. It counts where the material reaches from the hole to it and ends there, or where the
+    hole breaks out through it; one within 5.7 degrees always, like a side along the hole.
+    The wall is as thick as there; beside a hole that is all countersink (#488) its thinnest at any height counts, both sides lean."""
+    c, axis = h["center"], h["axis"]
+    rims = [e for e in edges if any(g.edge_touches(e.get("name", ""), n) for n in h["faces"])]
+    # the middles too: a rim all round has one point as its start and end
+    heights = [g.dot(e.get(k) or e["start"], axis) for e in rims for k in ("start", "mid", "end")]
+    if not heights:
+        return []
+    span = (min(heights), max(heights))
+
+    def on_axis(t: float) -> list[float]:
+        return g.add(c, g.scale(axis, t - g.dot(c, axis)))
+
+    def heights_of(f: dict) -> list[float]:
+        return [g.dot(e.get(k) or e["start"], axis) for e in edges if g.edge_touches(e.get("name", ""), f["name"]) for k in ("start", "mid", "end")]
+
+    def is_chamfer(f: dict, lean: float, height: float, end: float) -> bool:
+        """The edge between a side and the face above or below it, broken: at most 2 mm high or half of the two. The hole or its
+        countersink breaking out through the side is no such face (#488)."""
+        if lean <= DRAFT_MAX:
+            return False
+        for o in faces:
+            n, turned = o.get("plane_normal"), o.get("cylinder") or o.get("cone")
+            if o is f or o["name"] in h["faces"] or ":csink:" in o["name"] or not (g.parallel(axis, turned["axis"], tol=1e-3) if turned else n and abs(g.dot(n, axis)) < LEAN_MAX):
+                continue
+            if any(g.edge_touches(e.get("name", ""), f["name"]) and g.edge_touches(e.get("name", ""), o["name"])
+                   and abs(g.dot(e["start"], axis) - end) < 1e-3 and abs(g.dot(e["end"], axis) - end) < 1e-3 for e in edges):
+                ts = heights_of(o)
+                if height <= max(2.0, max(ts) - min(ts)) + 1e-3:
+                    return True
+        return False
+
+    asked, points = [], []
+    own_cones = [_cone_radius(f, axis) for f in faces if f.get("cone") and not (h.get("cone") and ":csink:side" in f["name"])
+                 and g.parallel(axis, f["cone"]["axis"], tol=1e-3) and g.dist_to_line(c, f["cone"]["apex"], axis) < 0.05]
+    for f in faces:
+        n, cone = f.get("plane_normal"), f.get("cone")
+        lines = [ends for e in edges if g.edge_touches(e.get("name", ""), f["name"])
+                 for ends in ([(e["start"], e["mid"]), (e["mid"], e["end"])] if e.get("mid") else [(e["start"], e["end"])])]
+        beside = [e for e in rims if g.edge_touches(e.get("name", ""), f["name"])]
+        if not lines or f.get("cylinder") or any(g.norm(g.sub(e["start"], e["end"])) < 1e-6 for e in beside):
+            continue  # a whole rim on the face: the hole enters there
+        if n:
+            lean = g.dot(n, axis)
+            if not 1e-3 < abs(lean) < LEAN_MAX:
+                continue
+            flat = math.sqrt(1.0 - lean * lean)
+            across = g.scale(g.sub(n, g.scale(axis, lean)), 1.0 / flat)
+            along = g.cross(axis, across)
+
+            def side(t: float) -> list[float]:  # from the axis to the nearest point of the face at this height
+                out = g.scale(across, g.dot(n, g.sub(f["point"], on_axis(t))) / flat)
+                cut = []
+                for a, b in lines:
+                    ta, tb = g.dot(a, axis), g.dot(b, axis)
+                    if abs(tb - ta) > 1e-6 and min(ta, tb) - 1e-6 <= t <= max(ta, tb) + 1e-6:
+                        cut.append(g.dot(g.sub(g.add(a, g.scale(g.sub(b, a), (t - ta) / (tb - ta))), c), along))
+                return g.add(out, g.scale(along, max(min(cut), min(0.0, max(cut))))) if cut else out
+
+            def before(t: float) -> bool:  # the hole is on the material's side of the face
+                return g.dot(n, g.sub(f["point"], on_axis(t))) >= -1e-4
+        elif cone and cone["half_angle_deg"] < 45.5 and g.parallel(axis, cone["axis"], tol=1e-3):
+            off = g.sub(c, cone["apex"])
+            off = g.sub(off, g.scale(axis, g.dot(off, axis)))
+            if g.norm(off) < 0.05:
+                continue  # around the hole itself: a wall, no edge
+            radius = _cone_radius(f, axis)
+
+            def side(t: float) -> list[float]:
+                return g.scale(g.unit(off), radius(t) - g.norm(off))
+
+            def before(t: float) -> bool:
+                return radius(t) >= g.norm(off) - 1e-4
+        else:
+            continue
+        lean = abs(lean) if n else math.sin(math.radians(cone["half_angle_deg"]))
+        ts = [g.dot(p, axis) for line in lines for p in line]
+        lo, hi = max(min(ts), span[0]), min(max(ts), span[1])
+        if hi - lo < 1e-3 or not (before(lo) and before(hi)):  # above or below, or the hole enters through it
+            continue
+        near, far = sorted((lo, hi), key=lambda t: g.norm(side(t)))
+        end = max(ts) if far == hi else min(ts)
+        if is_chamfer(f, lean, max(ts) - min(ts), end):
+            at = end
+        else:
+            at = near if hi - lo > (0.25 if lean <= DRAFT_MAX else 0.5) * (span[1] - span[0]) + 1e-3 else far
+        dist = g.norm(side(at))
+        if dist >= nearer_than - 1e-3 or not dist or not towards_wall(g.unit(side(at))):
+            continue
+        r = g.radius_at(h, at)
+        wall = min(g.norm(side(t)) - g.radius_at(h, t) for t in (lo + k * (hi - lo) / 8 for k in range(9))) if h.get("cone") else dist - r
+        if dist <= r + (0.05 if h.get("cone") else 0.02):
+            if beside or h.get("cone") and dist > r:
+                asked.append((dist, f["name"], wall, True))
+            continue
+        inner = at + math.copysign(min(0.02, (hi - lo) / 2.0), lo + hi - 2.0 * at)  # just inside the face, not on its rim
+        to = side(inner)
+        if any(abs(g.norm(to) - ec["radius"]) < 0.02 and t0 - 1e-3 <= inner <= t1 + 1e-3 for ec, t0, t1 in own_rounds) \
+                or any(abs(g.norm(to) - radius(inner)) < 0.02 for radius in own_cones):
+            continue  # it begins on the hole's own round: a rib, no edge
+        if n and lean < 0.1 and not (own_rounds and abs(g.dot(to, along)) > 1e-3):
+            asked.append((dist, f["name"], wall, True))
+            continue
+        asked.append((dist, f["name"], wall, False))
+        points += [g.add(on_axis(inner), g.scale(g.unit(to), x)) for x in _along(g.radius_at(h, inner), g.norm(to))]
+    try:
+        classes = g._classes(session, body, points) if points else []
+    except Exception as e:
+        unasked.append(str(e).strip().split("\n")[0][:200])
+        return [a[:3] for a in asked]
+    out = []
+    for *found, certain in asked:
+        here, classes = ([], classes) if certain else (classes[:5], classes[5:])
+        if certain or here == ["inside"] * 4 + ["outside"]:
+            out.append(tuple(found))
+    return out
+
+
+def _slot_sides(open_rounds: list[dict], faces: list[dict], edges: list[dict], factor: float) -> list[dict]:
+    """Slots that lie lengthwise beside an edge, closer than a hole of their width may: the edge distance is judged at their ends
+    only (#130), so the result names them (#477)."""
+    def length_to(h: dict, o: dict) -> float | None:  # from one end to the other: only at the same height, two flanges can have a slot each
+        axis, way, to = h["axis"], g.scale(h["closed_side"], -1.0), g.sub(o["center"], h["center"])
+        length, height = g.dot(to, way), g.dot(to, axis)
+        if (abs(h["radius"] - o["radius"]) > 1e-3 or not g.parallel(axis, o["axis"], tol=1e-3) or g.dot(way, o["closed_side"]) < 0.999
+                or length <= 0 or g.norm(g.sub(g.sub(to, g.scale(way, length)), g.scale(axis, height))) > 0.05
+                or abs(height) > (h["length"] + o["length"]) / 2.0 - 1e-3):
+            return None
+        return length
+
+    out = []
+    for i, h in enumerate(open_rounds):
+        # the nearest one is the slot's other end, one further on belongs to the next slot in the same line
+        ends = [(length, j) for j, o in enumerate(open_rounds) for length in [length_to(h, o)] if length is not None]
+        if ends and min(ends)[1] > i:
+            length = min(ends)[0]
+            c, axis, way = h["center"], h["axis"], g.scale(h["closed_side"], -1.0)
+            near = None
+            for f in faces:
+                n = f.get("plane_normal")
+                if not n or f.get("cylinder") or abs(g.dot(n, axis)) >= 0.1 or abs(g.dot(n, way)) >= 0.1:
+                    continue
+                pts = [g.sub(p, c) for e in edges if g.edge_touches(e.get("name", ""), f["name"]) for p in (e["start"], e["end"])]
+                dist = g.dot(n, g.sub(f["point"], c))
+                us, ts = [g.dot(p, way) for p in pts], [g.dot(p, axis) for p in pts]
+                if (pts and dist > h["radius"] and max(us) > 0 and min(us) < length and max(ts) > -h["length"] / 2.0 + 1e-3
+                        and min(ts) < h["length"] / 2.0 - 1e-3 and (near is None or dist < near[0] - 1e-3)):
+                    near = (dist, f["name"])
+            need = factor * h["diameter"]
+            if near and near[0] < need - 1e-4:
+                out.append({"rule": "hole_edge_distance", "location": {"point": h["representative_point"], "face": h["faces"][0]},
+                            "message": (f"Slot of width {h['diameter']:.1f} mm runs {near[0]:.2f} mm (middle line) beside face {near[1]}: "
+                                        f"the edge distance is checked at slot ends only, not along a slot (a hole there would need {need:.2f} mm)")})
+    return out
+
+
+def _tapering_walls(session, body: str, faces: list[dict], edges: list[dict], min_wall: float, measured: set[str]) -> list[dict]:
+    """The thinnest wall no rule measures: between two flat faces at a small angle, two cones on one axis or a cone and a cylinder,
+    two spheres (#477). Only an estimate up to three times the wall wanted, for a note that the wall was not checked."""
+    close, found = 3.0 * min_wall, []
+
+    def corners(f: dict) -> list[list[float]]:
+        return [p for e in edges if g.edge_touches(e.get("name", ""), f["name"]) for p in (e["start"], e.get("mid") or e["start"], e["end"])]
+
+    flat = [f for f in faces if f.get("plane_normal") and f.get("centroid") and not f.get("cylinder")]
+    pts = {}
+    for i, a in enumerate(flat):
+        for b in flat[i + 1:]:
+            cos = g.dot(a["plane_normal"], b["plane_normal"])
+            if cos > -0.966 or g.norm(g.cross(a["plane_normal"], b["plane_normal"])) < 1e-3:
+                continue  # more than 15 degrees apart, or parallel: that one is measured
+            if any(g.edge_touches(e.get("name", ""), a["name"]) and g.edge_touches(e.get("name", ""), b["name"]) for e in edges):
+                continue  # a wedge: it runs out in a common edge
+            for one, two in ((a, b), (b, a)):
+                n, edge_pts = two["plane_normal"], [pts.setdefault(f["name"], corners(f)) for f in (one, two)]
+                if not all(edge_pts):
+                    continue
+                u = g.unit(g.cross(n, [1.0, 0.0, 0.0] if abs(n[0]) < 0.9 else [0.0, 1.0, 0.0]))
+                box = [(min(g.dot(p, w) for p in edge_pts[1]), max(g.dot(p, w) for p in edge_pts[1]), w) for w in (u, g.cross(n, u))]
+                for p in edge_pts[0]:
+                    depth = g.dot(n, g.sub(two["point"], p))
+                    if 1e-3 < depth <= close and all(lo - 1e-3 <= g.dot(p, w) <= hi + 1e-3 for lo, hi, w in box):
+                        q = g.add(p, g.scale(g.sub(one["centroid"], p), 0.05))
+                        found.append((depth, a["name"], b["name"], g.add(q, g.scale(n, g.dot(n, g.sub(two["point"], q)) / 2.0))))
+    turned = [f for f in faces if (f.get("cone") or f.get("cylinder")) and f["name"] not in measured]
+    for i, a in enumerate(turned):
+        for b in turned[i + 1:]:
+            if not (a.get("cone") or b.get("cone")):
+                continue
+            axis = g.unit((a.get("cone") or a["cylinder"])["axis"])
+            origin, other = ((f.get("cone") or {}).get("apex") or f["cylinder"]["origin"] for f in (a, b))
+            if not g.parallel(axis, (b.get("cone") or b["cylinder"])["axis"], tol=1e-3) or g.dist_to_line(other, origin, axis) > 0.05:
+                continue
+            ts = [[g.dot(p, axis) for p in pts.setdefault(f["name"], corners(f))] for f in (a, b)]
+            if not all(ts):
+                continue
+            lo, hi = max(map(min, ts)), min(map(max, ts))
+            ra, rb = (_cone_radius(f, axis) if f.get("cone") else (lambda t, r=f["cylinder"]["radius"]: r) for f in (a, b))
+            if hi - lo < 1e-3:
+                continue
+            la, lb = (math.atan((r(hi) - r(lo)) / (hi - lo)) for r in (ra, rb))
+            gaps = [(ra(t) - rb(t)) * math.cos((la + lb) / 2.0) for t in (lo, hi)]
+            thin = min(map(abs, gaps))
+            if gaps[0] * gaps[1] > 0 and 1e-3 < thin <= close and abs(la - lb) <= math.radians(15) and hi - lo >= 2 * max(map(abs, gaps)):
+                t = (lo + hi) / 2.0
+                foot = g.add(origin, g.scale(axis, t - g.dot(origin, axis)))
+                out = g.sub(a["point"], foot)
+                out = g.unit(g.sub(out, g.scale(axis, g.dot(out, axis))))
+                found.append((thin, a["name"], b["name"], g.add(foot, g.scale(out, (ra(t) + rb(t)) / 2.0))))
+    balls = [f for f in faces if f.get("sphere")]
+    for i, a in enumerate(balls):
+        for b in balls[i + 1:]:
+            ca, cb = a["sphere"]["center"], b["sphere"]["center"]
+            thin = abs(a["sphere"]["radius"] - b["sphere"]["radius"]) - g.norm(g.sub(ca, cb))
+            if 1e-3 < thin <= close:
+                found.append((thin, a["name"], b["name"], g.add(g.scale(g.add(ca, cb), 0.5), g.scale(
+                    g.unit(g.sub(a["point"], ca)), (a["sphere"]["radius"] + b["sphere"]["radius"]) / 2.0))))
+    pairs = {}  # each pair where it is thinnest
+    for x in sorted(found, key=lambda x: round(x[0], 4)):
+        pairs.setdefault(x[1:3], x)
+    pairs = list(pairs.values())[:256]
+    try:
+        there = g._classes(session, body, [x[3] for x in pairs]) if pairs else []
+    except Exception:  # nobody can say whether it is a wall or a gap: name it
+        there = ["inside"] * len(pairs)
+    walls = [x for x, cl in zip(pairs, there) if cl == "inside"]
+    if not walls:
+        return []
+    thin, a, b, point = walls[0]
+    more = f" and {len(walls) - 1} more like it" if len(walls) > 1 else ""
+    return [{"rule": "min_wall_thickness", "location": {"point": point, "body": body},
+             "message": (f"Wall between the tapering or curved faces {a} and {b} (about {thin:.2f} mm where it is thinnest){more} was not checked: "
+                         "only walls between parallel flat faces and around holes are measured")}]
+
+
+def _sharp_at_round(flat: dict, round_: dict, mid: list[float], tool: list[float]) -> bool:
+    """A flat and a round wall along the tool meet at `mid` in an inside corner, not in one line (a slot's end) (#477): from the edge the
+    round wall leads to the open side of the flat one, by more than 10 degrees."""
+    n, cyl = flat["plane_normal"], round_["cylinder"]
+    # a narrow piece of a cylinder carries a plane_normal too: two pieces of one round meet at a seam, not in a corner
+    if flat.get("cylinder") or abs(g.dot(n, tool)) >= 0.1 or abs(g.dot(cyl["axis"], tool)) <= 0.9 or not flat.get("centroid") or not round_.get("centroid"):
+        return False
+    axis = g.unit(cyl["axis"])
+    out = g.sub(mid, cyl["origin"])
+    along = g.unit(g.cross(axis, g.sub(out, g.scale(axis, g.dot(out, axis)))))
+    if g.dot(along, g.sub(round_["centroid"], mid)) < 0:
+        along = g.scale(along, -1.0)
+    rise = g.dot(along, n)
+    back = g.dot(along, g.sub(flat["centroid"], mid)) > 0  # folded back over the flat wall: a corner under 90 degrees
+    return rise > (1e-3 if back else math.sin(math.radians(10)))
+
+
+def _far_on_arc(e: dict, n: list[float], ax: list[float], steps: int) -> list[list[float]]:
+    """Points of a circular edge of a flat face (normal n), evenly from the direction across `ax`: the two farthest from an axis parallel
+    to the face are among them. Empty for any other edge: start, mid and end do not tell where it runs."""
+    a, m, b = e["start"], e.get("mid"), e["end"]
+    if not m:
+        return []
+    closed = g.norm(g.sub(a, b)) < 1e-6
+    if closed:
+        cen = g.scale(g.add(a, m), 0.5)
+    else:
+        u, w = g.sub(m, a), g.sub(b, a)
+        c = g.cross(u, w)
+        c2 = g.dot(c, c)
+        if c2 < 1e-12:
+            return []
+        cen = g.add(a, g.scale(g.cross(g.sub(g.scale(w, g.dot(u, u)), g.scale(u, g.dot(w, w))), c), 0.5 / c2))
+    out = g.sub(m, cen)
+    r = g.norm(out)
+    if r < 1e-6:
+        return []
+    cos_half = -1.0 if closed else max(-1.0, min(1.0, g.dot(g.sub(a, cen), out) / (r * r)))
+    if abs(e.get("length", 0.0) - 2.0 * r * math.acos(cos_half)) > 1e-3 * r:
+        return []  # no circle
+    q = g.unit(g.cross(n, ax))
+    s = g.cross(n, q)
+    dirs = [g.add(g.scale(q, math.cos(2.0 * math.pi * k / steps)), g.scale(s, math.sin(2.0 * math.pi * k / steps))) for k in range(steps)]
+    return [g.add(cen, g.scale(d, r)) for d in dirs if g.dot(d, out) >= r * cos_half - 1e-9]
+
+
+def _round_curve(e: dict, n: list[float]) -> list[list[float]]:
+    """Points around everything a curved edge of a flat face (normal n) can reach that is no circle (an ellipse, a spline): of such an edge only
+    start, mid, end and length are known. Each half lies in the ellipse with its ends as foci that its length allows. Empty for a straight one."""
+    a, m, b, length = e["start"], e.get("mid"), e["end"], e.get("length") or 0.0
+    if not m or length <= g.norm(g.sub(m, a)) + g.norm(g.sub(b, m)) + 1e-4:
+        return []
+    out = []
+    for p, q, rest in ((a, m, g.norm(g.sub(b, m))), (m, b, g.norm(g.sub(m, a)))):
+        chord, half = g.sub(q, p), (length - rest) / 2.0
+        if g.norm(chord) < 1e-6:
+            continue
+        way, cen = g.unit(chord), g.scale(g.add(p, q), 0.5)
+        side, wide = g.cross(n, way), math.sqrt(max(0.0, half ** 2 - g.dot(chord, chord) / 4.0))
+        out += [g.add(cen, g.add(g.scale(way, half * math.cos(k * math.pi / 12)), g.scale(side, wide * math.sin(k * math.pi / 12)))) for k in range(24)]
+    return out
+
+
+def _flat_to_cylinder_walls(session, body_name: str, faces: list[dict], edges: list[dict], ext_cyls: list[dict], min_wall: float,
+                            notes: list[dict] | None = None) -> list[tuple[float, str, str, list[float]]]:
+    """Thin walls between a planar face and an outer cylinder behind it (e.g. a hub keyway floor to the hub outside, #525).
+
+    Covers planar faces at any tilt up to 60 degrees to the cylinder axis (on a flat face the distance from the axis is largest on the
+    boundary), including faces that intersect the outer cylinder. Where such a face runs out through the cylinder and is at least
+    `min_wall` deep in the middle, there is no one thickness: `notes` gets one entry per body for `not_checked`, unless there is material
+    behind it (a rib). So it does for a face with an edge that is neither straight nor a circle and could come too close (#549).
+    Pre-indexes edges by face once, rejects non-overlapping face/cylinder pairs by AABB, finds points on the face's clipped boundary
+    within `min_wall` of the cylinder where the outward normal faces back toward the axis (`dot(u, n) < -0.5`) and the cylinder arc
+    covers that direction, then confirms all candidate spots in batched `inspect.classify_points` calls that material fills the gap
+    and ends at the cylinder. Returns at most one (thinnest) verified wall per (flat face, cylinder) pair. Raises if SolidCraft
+    refuses to classify the probe points, so callers report a warning instead of a false pass."""
+    edges_by_face: dict[str, list[dict]] = {f["name"]: [] for f in faces if f.get("name")}
+    for e in edges:
+        en = e.get("name", "")
+        if not en:
+            continue
+        base = g.edge_base(en)
+        names = set()
+        for nm in (en, base) if base != en else (en,):
+            names.add(nm)
+            idx = nm.find("|")
+            while idx != -1:
+                names.add(nm[:idx])
+                names.add(nm[idx + 1:])
+                idx = nm.find("|", idx + 1)
+            names.update(nm.split("|"))
+        for nm in names:
+            lst = edges_by_face.get(nm)
+            if lst is not None:
+                lst.append(e)
+
+    flat_data = []
+    for sf in faces:
+        n = sf.get("plane_normal")
+        if not n or sf.get("cylinder"):
+            continue
+        sname = sf["name"]
+        f_edges = edges_by_face.get(sname)
+        if not f_edges:
+            continue
+        pts = [pt for e in f_edges for pt in (e["start"], e.get("mid") or e["start"], e["end"])]
+        smin = [min(p[k] for p in pts) for k in range(3)]
+        smax = [max(p[k] for p in pts) for k in range(3)]
+        rings = []  # curves that are no circles, with the points around them and the box these fill
+        across = g.unit(g.cross(n, [1.0, 0.0, 0.0] if abs(n[0]) < 0.9 else [0.0, 1.0, 0.0]))
+        for e in f_edges:
+            ring = [] if _far_on_arc(e, n, across, 24) else _round_curve(e, n)
+            if ring:
+                for i in range(0, len(ring), 24):  # smaller ones too: a long curve's bounds can lie above and below the body
+                    cen = g.scale(g.add(ring[i], ring[i + 12]), 0.5)
+                    ring += [g.add(cen, g.scale(g.sub(p, cen), part)) for part in (0.75, 0.5) for p in ring[i:i + 24]]
+                rings.append((e, ring, [min(p[k] for p in ring) for k in range(3)], [max(p[k] for p in ring) for k in range(3)]))
+        flat_data.append((sname, n, f_edges, pts, smin, smax, rings))
+
+    groups = []  # (sf_name, ec_name, spots) where spot = (w, p_probe, u_probe, w_probe)
+    run_out = []  # (depth, sf_name, ec_name, point, places behind it at its deepest and where it runs out): faces that run out through the cylinder without a confirmed thin spot
+    curved = []  # (sf_name, ec_name, point, spots): faces whose outline is not known
+    probes = []
+    for ec in ext_cyls:
+        R, ax, orig = ec["radius"], ec["axis"], ec["origin"]
+        ec_spans = []
+        for fn in ec["faces"]:
+            ts = [g.dot(pt, ax) for e in edges_by_face.get(fn, ()) for pt in (e["start"], e["end"])]
+            if ts:
+                ec_spans.append((min(ts), max(ts)))
+        if not ec_spans:
+            mid = g.dot(ec["center"], ax)
+            half = ec.get("length", 0.0) / 2.0
+            ec_spans.append((mid - half, mid + half))
+        # start and end do not show how far a cylinder with a slanted or notched end reaches: along the axis the whole body counts
+        along = [g.dot(pt, ax) for e in edges for pt in (e["start"], e["end"])] or [t for s in ec_spans for t in s]
+        ec_t_lo, ec_t_hi = min(along), max(along)
+        orig_t = g.dot(orig, ax)
+        p_lo = g.add(orig, g.scale(ax, ec_t_lo - orig_t))
+        p_hi = g.add(orig, g.scale(ax, ec_t_hi - orig_t))
+        ec_min = [min(p_lo[k], p_hi[k]) - R - 1e-3 for k in range(3)]
+        ec_max = [max(p_lo[k], p_hi[k]) + R + 1e-3 for k in range(3)]
+
+        for sname, n, f_edges, pts, smin, smax, rings in flat_data:
+            na = g.dot(n, ax)
+            if na * na > 0.75:
+                continue  # more than 60 degrees: nowhere does the face look back at the axis (dot(u, n) < -0.5 below)
+            for e, ring, rmin, rmax in rings:
+                if any(rmax[k] < ec_min[k] or rmin[k] > ec_max[k] for k in range(3)) or any(g.edge_touches(e["name"], fn) for fn in ec["faces"]):
+                    continue  # out of reach, or it lies on the cylinder
+                side = g.unit(g.cross(ax, n))
+                # it ends on the cylinder: the face runs out there, as one with a straight edge does; that says nothing about its other places
+                exits = [p for p in (e["start"], e["end"]) if abs(g.dist_to_line(p, orig, ax) - R) < 1e-2]
+                near = []  # places on this curve's bounds with a thin wall behind them
+                for k, p in enumerate(ring):
+                    to = g.sub(ring[k + 1 if k % 24 < 23 else k - 23], p)
+                    steps = min(32, math.ceil(4.0 * g.norm(to) / min_wall))
+                    for q in (g.add(p, g.scale(to, m / steps)) for m in range(steps)):
+                        rad = g.sub(g.sub(q, orig), g.scale(ax, g.dot(g.sub(q, orig), ax)))
+                        w = R - g.norm(rad)
+                        if (1e-3 < w < min_wall - 1e-4 and g.dot(g.unit(rad), n) < -0.5 and ec_t_lo <= g.dot(q, ax) <= ec_t_hi
+                                and g.arcs_face(ec["arcs"], q, orig, ax) and not any(
+                                    g.dot(rad, side) * g.dot(g.sub(p, orig), side) > 0 and abs(g.dot(g.sub(q, p), ax)) <= 5.0 * min_wall for p in exits)):
+                            near.append((q, g.unit(rad), w))
+                if near:
+                    some = min(12, len(near))
+                    curved.append((sname, ec["faces"][0], e["start"], [near[m * len(near) // some] for m in range(some)]))
+            if (smax[0] < ec_min[0] or smin[0] > ec_max[0] or smax[1] < ec_min[1] or smin[1] > ec_max[1]
+                    or smax[2] < ec_min[2] or smin[2] > ec_max[2]):
+                continue
+            # Vector lying in the plane with dot(v_ax, ax) == 1 so axial clamping stays on tilted faces
+            n_perp = g.sub(n, g.scale(ax, na))
+            np2 = g.dot(n_perp, n_perp)
+            v_ax = g.sub(ax, g.scale(n_perp, na / np2)) if np2 > 1e-12 else ax
+            # start, mid and end of a round edge may lie side by side across the axis (a circle from a sketch)
+            ts = [g.dot(pt, ax) for pt in pts + [p for e in f_edges for p in _far_on_arc(e, n, ax, 24)]]
+            ts_min, ts_max = min(ts), max(ts)
+            spots, met, deep = [], [], None
+            # the whole face last: a slanted end hides part of the cylinder from its spans; the probes find where the wall ends
+            for k, (te_min, te_max) in enumerate(ec_spans + [(ts_min, ts_max)]):
+                lo, hi = max(ts_min, te_min), min(ts_max, te_max)
+                if hi - lo < 1e-3:
+                    continue
+                clipped = []
+                for e in f_edges:
+                    segs = [(e["start"], e["mid"]), (e["mid"], e["end"])] if e.get("mid") else [(e["start"], e["end"])]
+                    for a, b in segs:
+                        ta, tb = g.dot(a, ax), g.dot(b, ax)
+                        if max(ta, tb) < lo - 1e-6 or min(ta, tb) > hi + 1e-6:
+                            continue
+                        if abs(tb - ta) > 1e-6:
+                            ab = g.sub(b, a)
+                            pa = (g.add(a, g.scale(ab, (lo - ta) / (tb - ta))) if ta < lo else
+                                  g.add(a, g.scale(ab, (hi - ta) / (tb - ta))) if ta > hi else a)
+                            pb = (g.add(a, g.scale(ab, (lo - ta) / (tb - ta))) if tb < lo else
+                                  g.add(a, g.scale(ab, (hi - ta) / (tb - ta))) if tb > hi else b)
+                        else:
+                            pa, pb = a, b
+                        clipped.append(pa)
+                        clipped.append(pb)
+                        dab = g.sub(pb, pa)
+                        dab_perp = g.sub(dab, g.scale(ax, g.dot(dab, ax)))
+                        denom = g.dot(dab_perp, dab_perp)
+                        if denom > 1e-9:
+                            va = g.sub(pa, orig)
+                            va_perp = g.sub(va, g.scale(ax, g.dot(va, ax)))
+                            s_foot = -g.dot(va_perp, dab_perp) / denom
+                            if 1e-6 < s_foot < 1.0 - 1e-6:
+                                clipped.append(g.add(pa, g.scale(dab, s_foot)))
+                for e in f_edges:
+                    clipped += [p for p in _far_on_arc(e, n, ax, 2 if abs(na) < 1e-3 else 24) if lo <= g.dot(p, ax) <= hi]
+                eps_t = min(0.02, (hi - lo) / 4.0)
+                for p in clipped:
+                    tp = g.dot(g.sub(p, orig), ax)
+                    rad = g.sub(p, g.add(orig, g.scale(ax, tp)))
+                    rp = g.norm(rad)
+                    if rp <= 1e-3:
+                        continue
+                    w = R - rp
+                    u = g.scale(rad, 1.0 / rp)
+                    if w < -1e-3 or w >= 3.0 * min_wall and k == len(ec_spans) or g.dot(u, n) >= -0.5 or not g.arcs_face(ec["arcs"], p, orig, ax):
+                        continue
+                    if k < len(ec_spans):
+                        if w <= 1e-3:
+                            met.append((w, p))
+                        if deep is None or w > deep[0] + 1e-6:
+                            deep = (w, p)
+                    if not (1e-3 < w < min_wall - 1e-4):
+                        continue
+                    tp_abs = g.dot(p, ax)
+                    t_probe = min(max(tp_abs, lo + eps_t), hi - eps_t)
+                    if abs(t_probe - tp_abs) > 1e-9:
+                        p_probe = g.add(p, g.scale(v_ax, t_probe - tp_abs))
+                        if abs(na) > 1e-6:
+                            tp2 = g.dot(g.sub(p_probe, orig), ax)
+                            rad2 = g.sub(p_probe, g.add(orig, g.scale(ax, tp2)))
+                            rp2 = g.norm(rad2)
+                            if rp2 <= 1e-3:
+                                continue
+                            w_probe = R - rp2
+                            if w_probe <= 1e-3:
+                                continue
+                            u_probe = g.scale(rad2, 1.0 / rp2)
+                        else:
+                            w_probe, u_probe = w, u
+                    else:
+                        p_probe, w_probe, u_probe = p, w, u
+                    if not any(g.norm(g.sub(p_probe, q[1])) < 1e-2 for q in spots):
+                        spots.append((w, p_probe, u_probe, w_probe))
+            spots.sort(key=lambda x: round(x[0], 4))
+            is_chamfer = False
+            if spots and abs(na) > 0.48 and deep and deep[0] >= min_wall:
+                # a chamfer (about 30 degrees and more) at the cylinder's end: thin only there, for less than `min_wall` along the axis,
+                # is an edge and no wall, as at a chamfered round hole
+                t0 = g.dot(spots[0][1], ax)
+                if ((min_wall - spots[0][0]) * math.sqrt(1.0 - na * na) / abs(na) < min_wall
+                        and any(abs(t0 - t) < 0.03 for span in ec_spans for t in span)):
+                    spots, is_chamfer = [], True
+            if met and not is_chamfer and 1e-3 < deep[0] < 3.0 * min_wall - 1e-4:
+                run_out.append((deep[0], sname, ec["faces"][0], deep[1], [
+                    g.add(p, g.scale(g.unit(g.sub(g.sub(p, orig), g.scale(ax, g.dot(g.sub(p, orig), ax)))), w + 1e-2)) for w, p in [deep] + met]))
+            if spots:
+                groups.append((sname, ec["faces"][0], spots))
+                for _, p_probe, u_probe, w_probe in spots:
+                    near_end = max(0.9 * w_probe, w_probe - 1e-2)
+                    probes.extend(g.add(p_probe, g.scale(u_probe, x))
+                                  for x in (0.25 * w_probe, 0.5 * w_probe, 0.75 * w_probe, near_end, w_probe + 1e-2))
+
+    for x in run_out:
+        probes += x[4]
+    for x in curved:
+        probes += [g.add(p, g.scale(way, d)) for p, way, w in x[3] for d in (0.5 * w, w + 1e-2)]
+    cls = g._classes(session, body_name, probes) if probes else []
+    out, at = [], 0
+    for sname, ec_name, spots in groups:
+        hit = None
+        for w, p_probe, _, _ in spots:
+            if hit is None and cls[at:at + 5] == ["inside"] * 4 + ["outside"]:
+                hit = (w, sname, ec_name, p_probe)
+            at += 5
+        if hit is not None:
+            out.append(hit)
+    hits = {x[1:3] for x in out}
+    kept = []
+    for x in run_out:  # with a rib behind all of it there is no wall
+        if x[1:3] not in hits and any(there != "inside" for there in cls[at:at + len(x[4])]):
+            kept.append(x)
+        at += len(x[4])
+    run_out, unsure = kept, []
+    for x in curved:  # only where the material goes on to the cylinder and ends there
+        there = cls[at:at + 2 * len(x[3])]
+        at += len(there)
+        if ("inside", "outside") in zip(there[::2], there[1::2]) and x[:2] not in hits and x[:2] not in {y[1:3] for y in run_out} | {y[:2] for y in unsure}:
+            unsure.append(x)
+    curved = unsure
+    if curved and notes is not None:
+        sname, ec_name, point = curved[0][:3]
+        more = f" and {len(curved) - 1} more like it" if len(curved) > 1 else ""
+        notes.append({"rule": "min_wall_thickness", "location": {"point": point, "body": body_name},
+                      "message": (f"Wall between flat face {sname} and outer cylinder {ec_name}{more} was not checked: the face has a curved edge "
+                                  f"that is no circle and may come closer than {min_wall:.2f} mm to the cylinder")})
+    if run_out and notes is not None:
+        depth, sname, ec_name, point = min(run_out, key=lambda x: round(x[0], 4))[:4]
+        more = f" and {len(run_out) - 1} more like it" if len(run_out) > 1 else ""
+        notes.append({"rule": "min_wall_thickness", "location": {"point": point, "body": body_name},
+                      "message": (f"Wall between flat face {sname} and outer cylinder {ec_name}{more} was not checked: the face runs out through "
+                                  f"the cylinder, the wall is {depth:.2f} mm at its thickest and thins to nothing there")})
+    alone = []  # two faces that meet in an inner corner see the same wall there: the thinner one counts
+    for x in sorted(out, key=lambda x: round(x[0], 4)):
+        if not any(x[2] == y[2] and g.norm(g.sub(x[3], y[3])) < 0.05 for y in alone):
+            alone.append(x)
+    return [x for x in out if x in alone]
 
 
 def _along(r: float, dist: float) -> list[float]:
@@ -566,13 +1568,15 @@ def _along(r: float, dist: float) -> list[float]:
     return [r + part * (dist - r) for part in (0.25, 0.5, 0.75)] + [dist - 1e-2, dist + 1e-2]
 
 
-def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cfg: dict) -> dict:
+def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cfg: dict, not_checked: list[dict]) -> dict:
     faces = session.cmd("model.faces", {"body": body["name"]}).get("faces", [])
     # no fallback: without edges the distances to an edge are missing and a rule would say "ok" on them (#417)
     edges = session.cmd("model.edges", {"body": body["name"]}).get("edges", [])
+    g.fill_plane_normals(session, body["name"], faces, edges)
     bbox = body["bbox"]
     guessed: list[str] = []
-    holes, ext_cyls, open_rounds = _extract_holes(session, body["name"], faces, bbox, timeline_map, threads, guessed)
+    unsplit: list[str] = []
+    holes, ext_cyls, open_rounds = _extract_holes(session, body["name"], faces, bbox, timeline_map, threads, guessed, edges, unsplit)
 
     rules = {
         "min_wall_thickness": {"status": "ok", "findings": []},
@@ -597,6 +1601,13 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 "status": "warn", "location": {"body": body["name"]},
                 "message": f"Holes and pins could not be told apart for certain: {guessed[0]}", "value": None, "threshold": None}]}
 
+    if unsplit:  # two blind holes counted as one would be deep enough (#496)
+        for rule in ("thread_depth", *(("heat_set_insert",) if cfg.get("check_heat_set_inserts") else ())):
+            rules[rule]["status"] = "warn"
+            rules[rule]["findings"].append({
+                "status": "warn", "location": {"body": body["name"]},
+                "message": f"Holes drilled towards each other may count as one deep hole: {unsplit[0]}", "value": None, "threshold": None})
+
     if body.get("closed") is False:  # surfaces enclose no material: nothing to measure is no pass (#419)
         rules["min_wall_thickness"]["status"] = "warn"
         rules["min_wall_thickness"]["findings"].append({
@@ -615,15 +1626,32 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 "message": (f"Countersink cuts into material above its entry face (face {f['name']}): "
                             "a neighbouring wall is notched, move the hole away or use a counterbore"),
             })
+    for h in holes:  # the cone went through: its narrow end is wider than the bore it should lead into (#476)
+        if h.get("unread") or h.get("narrow", 0.0) > h["diameter"] + 0.02:
+            if rules["countersink_clearance"]["status"] == "ok":
+                rules["countersink_clearance"]["status"] = "warn"
+            rules["countersink_clearance"]["findings"].append({
+                "status": "warn",
+                "location": {"point": h["representative_point"], "face": h["faces"][0]},
+                "message": (f"Countersink is as deep as the material or deeper: nothing of the bore is left, the hole is Ø {h['narrow']:.2f} mm "
+                            "at its narrow end; the bore's own diameter could not be read") if h["unread"] else
+                           (f"Countersink is deeper than the material: nothing of the bore Ø {h['diameter']:.1f} mm is left, "
+                            f"the hole is Ø {h['narrow']:.2f} mm at its narrow end"),
+                "value": round(h["narrow"], 4),
+                "threshold": None if h["unread"] else round(h["diameter"], 4),
+            })
 
     min_wall = cfg["min_wall_thickness"]
-    edge_factor = cfg["hole_edge_distance_factor"]
+    wall_basis = cfg.get("material_basis", {}).get("min_wall_thickness", "")
+    edge_basis = cfg.get("material_basis", {}).get("hole_edge_distance", "")
 
     # 1. Hole edge distance and wall thickness to boundaries; an open round (slot end, notch) only towards the
     # side its wall is on: its open side faces the cut-out it belongs to, not material (#130)
     unasked: list[str] = []
-    for h in holes + open_rounds:
+    csinks = [k for h in holes for k in h.get("csink", ())]  # before their bores, which take over the wall beside them (#510)
+    for h in csinks + holes + open_rounds:
         c, r, d, axis = h["center"], h["radius"], h["diameter"], h["axis"]
+        at_csink = any(h is k for k in csinks)
         closed = h.get("closed_side")
 
         def towards_wall(direction) -> bool:
@@ -642,8 +1670,16 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
             t_h_max = c_proj + L / 2.0
         h["t_range"] = (t_h_min, t_h_max)
 
-        side_faces = [f for f in faces if f.get("plane_normal") and not f.get("cylinder") and abs(g.dot(f["plane_normal"], axis)) < 0.1]
-        dist_faces, corners = [], []  # corners: edges beside the hole, (vector from the hole across its axis, face, stretch along it)
+        side_faces = [f for f in faces if f.get("plane_normal") and not f.get("cylinder") and abs(g.dot(f["plane_normal"], axis)) <= 1e-3]
+        dist_faces, corners = [], []  # distance, face and wall; corners: edges beside the hole, (vector from the hole across its axis, face, stretch along it)
+        ends = []  # flat faces seen beside the hole only by their round outline (the end of a shaft): asked about
+        blends = []  # fillets beside the hole: (distance, face, distance of the face's nearest point, stretch along the axis, reported face)
+
+        def across(p) -> list[float]:
+            return g.sub(g.sub(p, c), g.scale(axis, g.dot(g.sub(p, c), axis)))
+
+        flat_blends = []  # planar chamfers ending beside the hole: (vector from the hole across its axis, face, stretch along it, whether close)
+        close = []  # like corners, but at most a radius beside the hole's centre: the face stands before the hole, so its edge counts unasked
         for sf in side_faces:
             n = sf["plane_normal"]
             v_to_plane = g.sub(sf["point"], c)
@@ -653,6 +1689,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 continue
 
             f_edges = [e for e in edges if g.edge_touches(e.get("name", ""), sf["name"])]
+            t_sf_min, t_sf_max = -math.inf, math.inf
             if f_edges:
                 sf_pts = [e["start"] for e in f_edges] + [e["end"] for e in f_edges]
                 t_sf_min = min(g.dot(pt, axis) for pt in sf_pts)
@@ -660,20 +1697,34 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 # Face must actually overlap the hole along the hole axis
                 overlap = min(t_sf_max, t_h_max) - max(t_sf_min, t_h_min)
                 if overlap < 1e-3:
+                    lo, hi = _reach(sf, edges, axis) or (0.0, 0.0)
+                    left, right = _reach(sf, edges, g.unit(g.cross(axis, n))) or (0.0, 0.0)
+                    if min(hi, t_h_max) - max(lo, t_h_min) >= 1e-3 and left < g.dot(c, g.unit(g.cross(axis, n))) < right and signed_dist > r + 1e-3:
+                        ends.append((g.scale(n, signed_dist), sf["name"], (lo, hi)))
                     continue
-
-                # Beside the hole in the transverse direction (the corner of a notch): the face's nearest edge counts (#397)
+                if closed and _own_side(session, body["name"], h, sf, edges, (max(t_sf_min, t_h_min), min(t_sf_max, t_h_max)), unasked):
+                    continue
+                # Beside the hole in the transverse direction (the corner of a notch, a rib's side): the face's nearest edge counts (#397, #526).
+                # Where the hole broke through the face, its plane distance counts: the face then ends on the bore, or on the cone of a
+                # countersink (#488) with no upright edge of its own left there.
                 u_trans = g.unit(g.cross(axis, n))
                 u_hole = g.dot(c, u_trans)
-                u_sf_min = min(g.dot(pt, u_trans) for pt in sf_pts)
-                u_sf_max = max(g.dot(pt, u_trans) for pt in sf_pts)
-                if u_hole < u_sf_min - r - 1e-4 or u_hole > u_sf_max + r + 1e-4:
+                u_sf_min, u_sf_max = _reach(sf, edges, u_trans)
+                if u_hole < u_sf_min - 1e-4 or u_hole > u_sf_max + 1e-4:
                     aside = u_sf_min - u_hole if u_hole < u_sf_min else u_sf_max - u_hole
-                    corners.append((g.add(g.scale(n, signed_dist), g.scale(u_trans, aside)), sf["name"], (t_sf_min, t_sf_max)))
-                    continue
+                    p_near = g.add(g.scale(n, signed_dist), g.scale(u_trans, aside))
+                    if g.norm(p_near) > r + 1e-3 and (g.norm(p_near) > g.widest_radius(h, t_sf_min, t_sf_max) + 1e-3 or any(
+                            abs(g.dot(g.sub(e["end"], e["start"]), axis)) > 1e-3 and all(g.norm(g.sub(across(q), p_near)) < 1e-2 for q in (e["start"], e["end"]))
+                            for e in f_edges)):
+                        beside = (p_near, sf["name"], (t_sf_min, t_sf_max))
+                        if g.blend_parts(sf["name"]) is not None:
+                            flat_blends.append((*beside, abs(aside) <= r + 1e-4))
+                        else:
+                            (close if abs(aside) <= r + 1e-4 else corners).append(beside)
+                        continue
 
             dist = abs(signed_dist)
-            dist_faces.append((dist, sf["name"]))
+            dist_faces.append((dist, sf["name"], dist - g.widest_radius(h, t_sf_min, t_sf_max)))
 
         def _stretch(ec) -> tuple[float, float]:
             """The cylinder's range along the hole's axis."""
@@ -723,54 +1774,164 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 continue
             if d_axes + r <= ec["radius"] + 1e-4:
                 dist = ec["radius"] - d_axes
-            else:
-                dist = d_axes - ec["radius"]
-            dist_faces.append((dist, ec["faces"][0]))
+                dist_faces.append((dist, ec["faces"][0], dist - g.widest_radius(h, t_ec_min, t_ec_max)))
+            else:  # the round lies beside the hole
+                for fn in ec["faces"]:  # each piece on its own: a step or a fork can leave gaps between them
+                    ts = [g.dot(p, axis) for e in edges if g.edge_touches(e.get("name", ""), fn) for p in (e["start"], e["end"])]
+                    lo, hi = (min(ts), max(ts)) if ts else (t_ec_min, t_ec_max)
+                    if min(hi, t_h_max) - max(lo, t_h_min) >= 1e-3:
+                        blends.append((d_axes - ec["radius"], fn, d_axes - ec["radius"], (lo, hi), ec["faces"][0]))
 
+        # a fillet or chamfer that begins on the hole's own round and leads away from it to a rib or an arm is no edge a screw could
+        # break out to, nor is the rib's side that begins there (#443)
+        def joint(a: str, b: str) -> list[dict]:
+            return [e for e in edges if g.edge_touches(e.get("name", ""), a) and g.edge_touches(e.get("name", ""), b)]
+
+        seams = []  # only as high as the two meet: below, the edge of a plate can end in the same fillet
+        for dist, name, reach, (t_min, t_max), label in blends:
+            met = [sorted((g.dot(e["start"], axis), g.dot(e["end"], axis))) for ec, _, _ in own_rounds if abs(reach - ec["radius"]) < 1e-2
+                   for fn in ec["faces"] for e in joint(name, fn)] if g.blend_parts(name) is not None else []
+            seams += [(name, lo, hi) for lo, hi in met]
+            if not met:
+                dist_faces.append((dist, label, dist - g.widest_radius(h, t_min, t_max)))
+        for p, name, span, is_close in flat_blends:
+            met = [sorted((g.dot(e["start"], axis), g.dot(e["end"], axis))) for ec, _, _ in own_rounds if abs(g.norm(p) - ec["radius"]) < 1e-2
+                   for fn in ec["faces"] for e in joint(name, fn)]
+            seams += [(name, lo, hi) for lo, hi in met]
+            if not met:
+                (close if is_close else corners).append((p, name, span))
+
+        def at_seam(p, name, lo, hi) -> bool:
+            return any(s_lo - 1e-3 <= max(lo, t_h_min) and min(hi, t_h_max) <= s_hi + 1e-3
+                       and any(g.norm(g.sub(across(q), p)) < 1e-2 for e in joint(name, seam) for q in (e["start"], e["end"]))
+                       for seam, s_lo, s_hi in seams)
+
+        def on_own_round(p, lo, hi) -> str:
+            # as in `_free_edges` at three heights (a foot rounding shortens the round): "on" its surface at all of them, "in" it at some
+            lo, hi = max(lo, t_h_min), min(hi, t_h_max)
+            there = [[ec["radius"] - g.norm(p) for ec, t0, t1 in own_rounds if t0 - 1e-3 <= lo + part * (hi - lo) <= t1 + 1e-3
+                      and g.arcs_face(ec["arcs"], g.add(c, p), ec["origin"], ec["axis"])] for part in (0.25, 0.5, 0.75)]
+            if not all(any(x > -1e-2 for x in at) for at in there):
+                return ""
+            return "on" if all(any(abs(x) < 1e-2 for x in at) for at in there) else "in"
+        buried = []
+        for p, name, (lo, hi) in close:
+            where = "on" if at_seam(p, name, lo, hi) else on_own_round(p, lo, hi)
+            if where == "in":  # an arm that lies buried in a stepped or rounded hub, or a cut into it: the material tells (#551)
+                buried.append((p, name, (lo, hi)))
+            elif not where:
+                dist_faces.append((g.norm(p), name, g.norm(p) - g.widest_radius(h, lo, hi)))
+        corners = [(p, name, (lo, hi)) for p, name, (lo, hi) in corners if not at_seam(p, name, lo, hi)]
         corners = [x for x in corners if g.norm(x[0]) > r + 1e-3 and towards_wall(g.unit(x[0]))]
-        if own_rounds:
-            corners = _free_edges(session, body["name"], c, axis, r, corners, own_rounds, (t_h_min, t_h_max),
-                                  min((d for d, _ in dist_faces), default=float("inf")), unasked)
-        dist_faces += [(g.norm(p), name) for p, name, _ in corners]
 
-        # Distance to bounding box only along lateral axes orthogonal to cylinder axis
-        d_box = []
+        def nearest() -> float:  # a side further away can have the thinner wall beside a countersink (#488)
+            return float("inf") if h.get("cone") else min((x[0] for x in dist_faces), default=float("inf"))
+
+        def measured(edges_beside: list[tuple]) -> list[tuple[float, str, float]]:
+            return [(g.norm(p), name, g.norm(p) - g.widest_radius(h, lo, hi)) for p, name, (lo, hi) in edges_beside]
+        near = nearest()
+        if buried:
+            dist_faces += measured(_free_edges(session, body["name"], h, faces, edges, buried, own_rounds, (t_h_min, t_h_max), near, unasked, gaps=True))
+        if own_rounds:
+            corners = _free_edges(session, body["name"], h, faces, edges, corners, own_rounds, (t_h_min, t_h_max), near, unasked)
+        dist_faces += _lying_rounds(session, body["name"], h, faces, edges, ext_cyls, (t_h_min, t_h_max), nearest(), towards_wall, unasked)
+        dist_faces += _sharp_edges(session, body["name"], h, faces, edges, (t_h_min, t_h_max), nearest(), unasked)
+        dist_faces += measured(corners)
+        if ends and not own_rounds:  # with its own round: the end of a round arm on a boss, no edge
+            dist_faces += measured(_free_edges(session, body["name"], h, faces, edges, ends, [], (t_h_min, t_h_max), nearest(), unasked))
+        dist_faces += _leaning_sides(session, body["name"], faces, edges, h, own_rounds, nearest(), towards_wall, unasked)
+
+        # Distance to bounding box only along lateral axes orthogonal to cylinder axis; in a direction the hole is tilted against it says nothing (#477)
+        box_unused = float("inf")
+        d_box, box_edge = [], float("inf")  # box_edge: without the sides that touch the hole's own round, the round is no edge (#443)
         for i in (0, 1, 2):
-            if abs(axis[i]) < 0.5:
+            if 1e-4 <= abs(axis[i]) < 0.5:
+                box_unused = min([box_unused] + [abs(c[i] - lim) for way, lim in ((-1.0, bbox["min"][i]), (1.0, bbox["max"][i]))
+                                                 if towards_wall([way if k == i else 0.0 for k in range(3)])])
+            elif abs(axis[i]) < 0.5:
                 e = [0.0, 0.0, 0.0]
                 e[i] = 1.0
-                sides = [abs(c[i] - bbox["min"][i])] if towards_wall(g.scale(e, -1.0)) else []
-                sides += [abs(c[i] - bbox["max"][i])] if towards_wall(e) else []
+                sides = []
+                for way, lim in ((g.scale(e, -1.0), bbox["min"][i]), (e, bbox["max"][i])):
+                    if towards_wall(way) and _box_side_beside(i, way[i], lim, axis, (t_h_min, t_h_max), faces, edges, ext_cyls, _stretch):
+                        sides.append(abs(c[i] - lim))
+                        # its own round on that side at every height, the widest one touches the box (a stepped or chamfered hub, #551)
+                        here = [(ec["radius"], t0, t1) for ec, t0, t1 in own_rounds if g.arcs_face(ec["arcs"], g.add(c, way), ec["origin"], ec["axis"])]
+                        if not (any(abs(sides[-1] - x[0]) < 1e-3 for x in here) and all(
+                                any(t0 - 1e-3 <= t_h_min + part * (t_h_max - t_h_min) <= t1 + 1e-3 for _, t0, t1 in here) for part in (0.25, 0.5, 0.75))):
+                            box_edge = min(box_edge, sides[-1])
                 if sides:
                     d_box.append(min(sides))
         dist_bbox = min(d_box) if d_box else float("inf")
+        if not d_box and own_rounds:  # the box says nothing: the hole's own round bounds it, also one cut by a keyway or a flat
+            around = max(ec["radius"] for ec, _, _ in own_rounds)
 
         # a tube, bush or boss: the bounding box touches the round itself or, across a tilted axis, means nothing. The round is no
         # edge a screw could break out to, only its wall counts (#397); flat faces count as ever
-        tube = around > 0 and (dist_bbox <= around + 1e-3 or max(map(abs, axis)) < 0.9999)
+        tube = around > 0 and (dist_bbox <= around + 1e-3 or not d_box or max(map(abs, axis)) < 0.9999)
         if tube:
             dist_bbox = around
         if dist_faces:
-            face_dist, nearest_face = min(dist_faces, key=lambda x: x[0])
+            face_dist, nearest_face, _ = min(dist_faces, key=lambda x: x[0])
             min_dist = min(face_dist, dist_bbox)
         else:
             face_dist, min_dist, nearest_face = float("inf"), dist_bbox, "bbox"
-        edge_dist = face_dist if tube else min_dist
+        edge_dist = face_dist if tube else min(face_dist, box_edge)
 
+        # a material's factor can hold for smooth through holes only (EN 1993-1-8, bolt clearance holes)
+        smooth = not (closed or h["is_blind"] or h["thread"] or (h["feature"].get("definition") or {}).get("thread"))
+        edge_factor = cfg["hole_edge_distance_factor"] if smooth else cfg.get("other_edge_distance_factor", cfg["hole_edge_distance_factor"])
+        edge_in = edge_basis if smooth else ""
         req_edge = edge_factor * d
         if min_dist == float("inf"):
+            if closed is None and not at_csink:
+                not_checked.append({"rule": "hole_edge_distance", "location": {"point": h["representative_point"], "face": h["faces"][0]},
+                                    "message": (f"Edge distance of the hole Ø {d:.1f} mm was not checked: "
+                                                "no side that can be measured was found beside it")})
             continue  # an open round with no wall in reach of the check (nothing on its closed side)
-        if any(":cbore:" in fn for fn in h["faces"]):
-            pass  # a counterbore is the head recess of its bore: the bore's own edge distance and the wall count
+        if edge_dist < face_dist - 1e-3:
+            nearest_face = "bbox"
+        if closed is None and not at_csink and box_unused < float("inf") and edge_dist >= req_edge - 1e-4:
+            # the box is no side in a direction the hole is tilted against: name a curved face that nobody measured and that may be too close
+            for f in faces:
+                if (f.get("plane_normal") or f.get("cylinder") or (f.get("cone") and g.parallel(axis, f["cone"]["axis"], tol=1e-3))
+                        or f["name"] in h["faces"] or g.blend_parts(f["name"]) is not None):
+                    continue
+                lo, hi = _reach(f, edges, axis) or (t_h_min, t_h_max)
+                if f.get("sphere"):
+                    near = f["sphere"]["radius"] - g.dist_to_line(f["sphere"]["center"], c, axis)
+                elif min(hi, t_h_max) - max(lo, t_h_min) >= 1e-3:
+                    near = min([box_unused] + [g.dist_to_line(p, c, axis) for e in edges if g.edge_touches(e["name"], f["name"])
+                                               and not any(g.edge_touches(e["name"], fn) for fn in h["faces"])
+                                               for p in (e["start"], e.get("mid") or e["start"], e["end"])])
+                else:
+                    continue
+                if near < req_edge - 1e-4:
+                    not_checked.append({"rule": "hole_edge_distance", "location": {"point": h["representative_point"], "face": h["faces"][0]},
+                                        "message": (f"Edge distance of the hole Ø {d:.1f} mm to the curved face {f['name']} was not checked: "
+                                                    "only flat, cylindrical and conical sides are measured")})
+                    break
+        if at_csink or _is_recess(h):
+            pass  # the bore's edge distance counts; a counterbore is the head recess of its bore: the bore's own edge distance and the wall count
         elif edge_dist == float("inf"):
             pass  # a tube without a flat face beside the hole
+        elif h.get("unread") and edge_dist < req_edge - 1e-4:  # the bore is narrower than `d`: no number to fail on
+            if rules["hole_edge_distance"]["status"] == "ok":
+                rules["hole_edge_distance"]["status"] = "warn"
+            rules["hole_edge_distance"]["findings"].append({
+                "status": "warn",
+                "location": {"point": h["representative_point"], "face": h["faces"][0]},
+                "message": f"Hole edge distance {edge_dist:.2f} mm to face {nearest_face} not checked: the hole's diameter could not be read",
+                "value": round(edge_dist, 4),
+                "threshold": None,
+            })
         elif edge_dist < req_edge - 1e-4:
             rules["hole_edge_distance"]["status"] = "fail"
             rules["hole_edge_distance"]["findings"].append({
                 "status": "fail",
                 "location": {"point": h["representative_point"], "face": h["faces"][0]},
                 "message": (f"{'Slot end' if closed else 'Hole'} edge distance {edge_dist:.2f} mm < {req_edge:.2f} mm "
-                            f"({_factor(edge_factor)} × d for Ø {d:.1f} mm) to face {nearest_face}"),
+                            f"({_factor(edge_factor)} × d{edge_in} for Ø {d:.1f} mm) to face {nearest_face}"),
                 "value": round(edge_dist, 4),
                 "threshold": round(req_edge, 4),
             })
@@ -779,13 +1940,14 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 "status": "ok",
                 "location": {"point": h["representative_point"], "face": h["faces"][0]},
                 "message": (f"{'Slot end' if closed else 'Hole'} edge distance {edge_dist:.2f} mm >= {req_edge:.2f} mm "
-                            f"({_factor(edge_factor)} × d for Ø {d:.1f} mm)"),
+                            f"({_factor(edge_factor)} × d{edge_in} for Ø {d:.1f} mm)"),
                 "value": round(edge_dist, 4),
                 "threshold": round(req_edge, 4),
             })
 
-        w_edge = max(0.0, min_dist - r)
-        w_face = nearest_face
+        w_edge = max(0.0, min([min_dist - r] + [x[2] for x in dist_faces]))  # a wall can be thinner than where its distance counts (#510)
+        if h.get("cone"):  # its own round is measured below; the box is never nearer than the side at the widest place
+            w_edge = max(0.0, min([x[2] for x in dist_faces] + ([] if tube else [dist_bbox - g.widest_radius(h)]), default=float("inf")))
 
         # Wall thickness check for hollow cylinders (Dom: R_outer - r_inner) and nearest external cylinder walls
         for ec in ext_cyls:
@@ -812,25 +1974,31 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 continue
             if d_axes < 0.05 and ec["radius"] <= r + 1e-4:
                 continue  # a pin standing in the hole
+            widest = g.widest_radius(h, t_ec_min, t_ec_max)
             if d_axes < 0.05:
                 # Coaxial hollow cylinder / Dom: wall = R_outer - r_inner
-                w_cyl = max(0.0, ec["radius"] - r)
+                w_cyl = max(0.0, ec["radius"] - widest)
             elif d_axes + r <= ec["radius"] + 1e-4:
-                w_cyl = max(0.0, ec["radius"] - d_axes - r)
+                w_cyl = max(0.0, ec["radius"] - d_axes - widest)
             else:
-                w_cyl = max(0.0, d_axes - ec["radius"] - r)
+                w_cyl = max(0.0, d_axes - ec["radius"] - widest)
 
             if w_cyl < w_edge:
                 w_edge = w_cyl
-                w_face = ec["faces"][0]
 
+        if at_csink:
+            h["wall"] = w_edge
+            continue
+        sunk = min((k["wall"] for k in h.get("csink", ()) if "wall" in k), default=float("inf"))
+        beside = " beside its countersink" if sunk < w_edge - 1e-4 else ""
+        w_edge = min(w_edge, sunk)
         if w_edge < min_wall - 1e-4:
             rules["min_wall_thickness"]["status"] = "fail"
             rules["min_wall_thickness"]["findings"].append({
                 "status": "fail",
                 "location": {"point": h["representative_point"], "face": h["faces"][0]},
-                "message": (f"Wall thickness to edge is {w_edge:.2f} mm < {min_wall:.2f} mm "
-                            f"for {'slot end' if closed else 'hole'} Ø {d:.1f} mm"),
+                "message": (f"Wall thickness to edge is {w_edge:.2f} mm < {min_wall:.2f} mm{wall_basis} "
+                            f"for {'slot end' if closed else 'hole'} Ø {d:.1f} mm{beside}"),
                 "value": round(w_edge, 4),
                 "threshold": round(min_wall, 4),
             })
@@ -838,10 +2006,13 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
             rules["min_wall_thickness"]["findings"].append({
                 "status": "ok",
                 "location": {"point": h["representative_point"], "face": h["faces"][0]},
-                "message": f"Wall thickness to edge is {w_edge:.2f} mm >= {min_wall:.2f} mm",
+                "message": f"Wall thickness to edge is {w_edge:.2f} mm >= {min_wall:.2f} mm{wall_basis}{beside}",
                 "value": round(w_edge, 4),
                 "threshold": round(min_wall, 4),
             })
+
+    not_checked += _slot_sides(open_rounds, faces, edges, cfg.get("other_edge_distance_factor", cfg["hole_edge_distance_factor"]))
+    not_checked += _tapering_walls(session, body["name"], faces, edges, min_wall, {n for h in holes + open_rounds for n in h["faces"]})
 
     if unasked and not guessed:
         for rule in ("min_wall_thickness", "hole_edge_distance"):
@@ -856,40 +2027,47 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
     thin_holes = {f["location"].get("face"): f["value"] for f in rules["min_wall_thickness"]["findings"] if f["status"] == "fail"}
     for i in range(len(holes)):
         for j in range(i + 1, len(holes)):
-            h1, h2 = holes[i], holes[j]
-            if g.parallel(h1["axis"], h2["axis"], tol=1e-3):
+            found = None  # the thinnest of bore and countersink against bore and countersink (#510)
+            for h1, h2 in ((a, b) for a in (holes[i], *holes[i].get("csink", ())) for b in (holes[j], *holes[j].get("csink", ()))):
+                if not g.parallel(h1["axis"], h2["axis"], tol=1e-3):
+                    continue
                 # Coaxial holes (e.g. counterbore and bore of the same stepped hole) are not adjacent holes
                 if g.dist_to_line(h1["center"], h2["center"], h1["axis"]) < 0.05:
                     continue
                 # Holes that do not overlap along their axis (e.g. blind holes from opposite sides)
                 # are separated by material along the axis, not by a wall between them
-                if "t_range" in h1 and "t_range" in h2:
-                    sign = 1.0 if g.dot(h1["axis"], h2["axis"]) > 0 else -1.0
-                    r2 = sorted(sign * t for t in h2["t_range"])
-                    if min(h1["t_range"][1], r2[1]) - max(h1["t_range"][0], r2[0]) < 1e-3:
-                        continue
+                sign = 1.0 if g.dot(h1["axis"], h2["axis"]) > 0 else -1.0
+                r2 = sorted(sign * t for t in h2["t_range"])
+                shared = max(h1["t_range"][0], r2[0]), min(h1["t_range"][1], r2[1])
+                if shared[1] - shared[0] < 1e-3:
+                    continue
                 delta = g.sub(h1["center"], h2["center"])
                 proj_dist = g.norm(g.sub(delta, g.scale(h1["axis"], g.dot(delta, h1["axis"]))))
-                w_between = proj_dist - (h1["radius"] + h2["radius"])
-                if w_between < min_wall - 1e-4:
-                    for h in (h1, h2):
-                        thin_holes[h["faces"][0]] = min(w_between, thin_holes.get(h["faces"][0], w_between))
-                    rules["min_wall_thickness"]["status"] = "fail"
-                    rules["min_wall_thickness"]["findings"].append({
-                        "status": "fail",
-                        "location": {"point": h1["representative_point"], "face": h1["faces"][0]},
-                        "message": (f"Wall thickness between holes is {w_between:.2f} mm < {min_wall:.2f} mm "
-                                    f"({h1['faces'][0]} to {h2['faces'][0]})"),
-                        "value": round(w_between, 4),
-                        "threshold": round(min_wall, 4),
-                    })
+                # both where they are widest together: beside a hole that is all countersink the wall gets thinner upwards (#488)
+                both = max(g.radius_at(h1, t) + g.radius_at(h2, sign * t) for t in shared)
+                w_between = max(0.0, proj_dist - both)
+                if found is None or w_between < found[0] - 1e-4:
+                    found = (w_between, h1, h2)
+            if found and found[0] < min_wall - 1e-4:
+                w_between, h1, h2 = found
+                for h in (holes[i], holes[j]):
+                    thin_holes[h["faces"][0]] = min(w_between, thin_holes.get(h["faces"][0], w_between))
+                rules["min_wall_thickness"]["status"] = "fail"
+                rules["min_wall_thickness"]["findings"].append({
+                    "status": "fail",
+                    "location": {"point": h1["representative_point"], "face": h1["faces"][0]},
+                    "message": (f"Wall thickness between holes is {w_between:.2f} mm < {min_wall:.2f} mm{wall_basis} "
+                                f"({h1['faces'][0]} to {h2['faces'][0]})"),
+                    "value": round(w_between, 4),
+                    "threshold": round(min_wall, 4),
+                })
 
     # Walls the distances above do not see: to slanted and curved faces, slot ends and crossing holes (#407). Where a wall is
     # reported already, only a thinner one counts.
-    rounds = holes + open_rounds
+    rounds = holes + open_rounds + csinks
+    named = [h["faces"][0] for h in holes + open_rounds] + [h["faces"][0] for h in holes for _ in h.get("csink", ())]
     try:
-        walls = g.thin_radial_walls(session, body["name"], rounds,
-                                    [min(min_wall, thin_holes.get(h["faces"][0], min_wall + 0.02) - 0.02) for h in rounds])
+        walls = g.thin_radial_walls(session, body["name"], rounds, [min(min_wall, thin_holes.get(n, min_wall + 0.02) - 0.02) for n in named])
     except Exception as e:
         walls = []
         if rules["min_wall_thickness"]["status"] == "ok":
@@ -908,7 +2086,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 "status": "fail",
                 "location": {"point": thin[1], "face": h["faces"][0]},
                 "message": (f"Wall beside {'slot end' if h.get('closed_side') else 'hole'} Ø {h['diameter']:.1f} mm is "
-                            f"{thin[0]:.2f} mm < {min_wall:.2f} mm at this point"),
+                            f"{thin[0]:.2f} mm < {min_wall:.2f} mm{wall_basis} at this point"),
                 "value": round(thin[0], 4),
                 "threshold": round(min_wall, 4),
             })
@@ -921,7 +2099,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
         rules["min_wall_thickness"]["findings"].append({
             "status": "fail",
             "location": {"point": body.get("center_of_mass", bbox["min"]), "body": body["name"]},
-            "message": f"Body minimum dimension {min_dim:.2f} mm < {min_wall:.2f} mm",
+            "message": f"Body minimum dimension {min_dim:.2f} mm < {min_wall:.2f} mm{wall_basis}",
             "value": round(min_dim, 4),
             "threshold": round(min_wall, 4),
         })
@@ -950,16 +2128,62 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
         rules["min_wall_thickness"]["findings"].append({
             "status": "fail",
             "location": {"point": issue.get("location"), "body": body["name"]},
-            "message": f"Wall between two flat faces is {w:.2f} mm < {min_wall:.2f} mm",
+            "message": f"Wall between two flat faces is {w:.2f} mm < {min_wall:.2f} mm{wall_basis}",
+            "value": round(w, 4),
+            "threshold": round(min_wall, 4),
+        })
+
+    # Thin walls between interior planar faces and outer cylinders (e.g. hub keyway floor to hub OD, #525)
+    try:
+        fc_walls = _flat_to_cylinder_walls(session, body["name"], faces, edges, ext_cyls, min_wall, not_checked)
+    except Exception as e:
+        fc_walls = []
+        if rules["min_wall_thickness"]["status"] == "ok":
+            rules["min_wall_thickness"]["status"] = "warn"
+        rules["min_wall_thickness"]["findings"].append({
+            "status": "warn",
+            "location": {"body": body["name"]},
+            "message": f"Walls between flat faces and outer cylinders were not measured: {str(e).strip().split(chr(10))[0][:200]}",
+            "value": None,
+            "threshold": round(min_wall, 4),
+        })
+    for w, sf_name, ec_name, point in fc_walls:
+        rules["min_wall_thickness"]["status"] = "fail"
+        rules["min_wall_thickness"]["findings"].append({
+            "status": "fail",
+            "location": {"point": point, "face": sf_name},
+            "message": f"Wall between flat face {sf_name} and outer cylinder {ec_name} is {w:.2f} mm < {min_wall:.2f} mm{wall_basis}",
             "value": round(w, 4),
             "threshold": round(min_wall, 4),
         })
 
     # 2. Thread engagement depth
     thread_factor = cfg["thread_depth_factor"]
+    for o in open_rounds:  # so much of the wall was cut away after tapping that the bore is open at its side (#509)
+        def on_axis(p, axis, o=o) -> bool:
+            return g.parallel(axis, o["axis"], tol=1e-3) and g.dist_to_line(p, o["center"], o["axis"]) < 0.05
+        if any(h["thread"] and on_axis(h["center"], h["axis"]) for h in holes):
+            continue  # another piece of the bore carries the thread
+        mid = g.dot(o["center"], o["axis"])
+        for x in threads:
+            if not x.get("internal") or x.get("body") != body["name"] or not on_axis(x["axis_point"], x.get("axis") or o["axis"]):
+                continue
+            t0, ta = g.dot(x["axis_point"], o["axis"]), g.dot(g.unit(x.get("axis") or o["axis"]), o["axis"])
+            lo, hi = sorted((t0 + ta * x["start"], t0 + ta * x["end"]))
+            if min(hi, mid + o["length"] / 2.0) - max(lo, mid - o["length"] / 2.0) > 0.05:
+                if rules["thread_depth"]["status"] == "ok":
+                    rules["thread_depth"]["status"] = "warn"
+                rules["thread_depth"]["findings"].append({
+                    "status": "warn",
+                    "location": {"point": o["representative_point"], "face": o["faces"][0]},
+                    "message": f"Thread engagement depth of {x.get('designation') or 'a thread'} not checked: its bore is open at the side",
+                    "value": None,
+                    "threshold": None,
+                })
+                break
     for h in holes:
-        # Counterbores are bolt head recesses, never threaded
-        if any(":cbore:" in fn for fn in h["faces"]):
+        # Counterbores are bolt head recesses, never threaded; a step taken for one by its measures can still be a tap drill (M16 and M8)
+        if _is_recess(h) and not (h.get("head_recess") and match_iso_tap_drill(h["diameter"])):
             continue
         th = h["thread"]
         feat_defn = h["feature"].get("definition", {})
@@ -973,17 +2197,25 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
         if thread_spec:
             if thread_spec.upper().startswith("M"):
                 try:
-                    nom_d = float(thread_spec[1:].split("X")[0].split("x")[0])
+                    nom_d = float(thread_spec.upper()[1:].removeprefix("J").split("X")[0])  # MJ6x1 is a 6 mm thread too
                 except ValueError:
                     pass
-        if not nom_d and (h["is_blind"] or h["thread"] or feat_defn.get("thread")):
+        scope = None  # why the factor says nothing about this thread
+        if thread_spec and not nom_d:  # not metric, so no tap drill of a metric thread either (#476)
+            if th and th.get("series") in INCH_SERIES and th.get("major_diameter"):
+                nom_d = th["major_diameter"]
+                if not cfg.get("thread_depth_any", True):
+                    scope = "the value used here is for metric threads only"
+            else:
+                scope = "there is no rule for this kind of thread"
+        elif not nom_d and (h["is_blind"] or h["thread"]):
             matched = match_iso_tap_drill(h["diameter"])
             if matched:
                 nom_d, pitch, tap_drill = matched
                 thread_spec = f"M{nom_d:.0f} tap drill (Kernloch Ø {tap_drill:.1f} mm)"
 
-        if nom_d:
-            req_depth = thread_factor * nom_d
+        if nom_d or scope:
+            req_depth = thread_factor * (nom_d or 0.0)
             unsure, ts = None, []
             if th:
                 act_depth = abs(th["end"] - th["start"])
@@ -992,17 +2224,27 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                     if x.get("internal") and x.get("body") == th.get("body") and g.dist_to_line(x["axis_point"], h["center"], h["axis"]) < 0.05:
                         t0, ta = g.dot(x["axis_point"], h["axis"]), g.dot(g.unit(x.get("axis") or h["axis"]), h["axis"])
                         ts += [t0 + ta * x["start"], t0 + ta * x["end"]]
+            elif "narrow" in h:
+                act_depth = 0.0  # only the countersink is left, nothing carries a thread
             else:
                 depth_val = _eval_length(session, feat_defn.get("depth"), default=h["length"])
                 act_depth = min(depth_val, h["length"]) if depth_val else h["length"]
+            standing = None
+            if ts:
+                try:
+                    standing = _standing_wall(session, body["name"], h, (min(ts), max(ts)), faces, edges)
+                except Exception as e:  # noqa: BLE001
+                    unsure = f"part of the hole's wall may be cut away and what is left could not be read: {e}"
             try:
-                run = _longest_run(session, body["name"], h, edges, (min(ts), max(ts)) if ts else None)
+                run = _longest_run(session, body["name"], h, edges, (min(ts), max(ts)) if ts else None, standing)
             except Exception as e:  # noqa: BLE001
                 run = None
                 unsure = f"the hole is in several pieces and what lies between them could not be read: {e}"
             if run is not None:  # a screw holds in one lug at a time
                 act_depth = run if th else min(act_depth, run)
-            unknown = cfg.get("thread_depth_unknown") or unsure
+            elif standing is not None:
+                act_depth = min(act_depth, sum(b - a for a, b in standing))  # on both sides of a cross hole
+            unknown = cfg.get("thread_depth_unknown") or scope or unsure
             if unknown:
                 # no number to compare with: say so, a pass or fail would come from another material
                 if rules["thread_depth"]["status"] != "fail":
@@ -1047,7 +2289,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 rules["thread_depth"]["findings"].append({
                     "status": "warn",
                     "location": {"point": h["representative_point"], "face": h["faces"][0]},
-                    "message": (f"Blind hole depth {act_depth:.1f} mm < {req_depth:.1f} mm "
+                    "message": (f"{'Hole step' if h.get('stepped') else 'Blind hole'} depth {act_depth:.1f} mm < {req_depth:.1f} mm "
                                 f"({_factor(thread_factor)} × d if intended for threaded fasteners)"),
                     "value": round(act_depth, 4),
                     "threshold": round(req_depth, 4),
@@ -1172,7 +2414,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
         RUTHEX_SPECS = kt_vals["ruthex_specs"]
         src_ruthex = kt_vals["src_ruthex"]
         for h in holes:
-            if any(":cbore:" in fn for fn in h["faces"]):
+            if _is_recess(h):
                 continue
             feat = h.get("feature") or {}
             feat_defn = feat.get("definition", {})
@@ -1197,7 +2439,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 insert_marker = True
             elif h.get("insert") or h.get("use_insert"):
                 insert_marker = h.get("insert") or True
-            elif re.search(r"(?:^|[_ -])(insert|ruthex|gewindeeinsatz|einschmelz)(?:[_ -]|$)", feat_name, re.IGNORECASE):
+            elif INSERT_NAME.search(feat_name):
                 insert_marker = feat_name
             elif cfg.get("insert_holes") or cfg.get("inserts"):
                 ins_cfg = cfg.get("insert_holes") or cfg.get("inserts")
@@ -1354,35 +2596,39 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 if abs(g.dot(e_u, tool_dir)) > 0.9:
                     t = e.get("touches", [])
                     if not t and "|" in e.get("name", ""):
-                        t = e["name"].split("|")
+                        t = g.edge_base(e["name"]).split("|")
                     if len(t) >= 2 and t[0] in f_map and t[1] in f_map:
                         f1, f2 = f_map[t[0]], f_map[t[1]]
                         n1, n2 = f1.get("plane_normal"), f2.get("plane_normal")
+                        mid = g.scale(g.add(p1, p2), 0.5)
+                        sharp = False
                         if n1 and n2:
                             if abs(g.dot(n1, tool_dir)) < 0.1 and abs(g.dot(n2, tool_dir)) < 0.1:
-                                mid = g.scale(g.add(p1, p2), 0.5)
                                 c1 = f1.get("centroid") or f1.get("point")
                                 c2 = f2.get("centroid") or f2.get("point")
                                 v1 = g.sub(c1, mid)
                                 v2 = g.sub(c2, mid)
-                                if g.dot(v1, n2) > 0.1 and g.dot(v2, n1) > 0.1:
-                                    rules["pocket_corner_radius"]["status"] = "fail"
-                                    rules["pocket_corner_radius"]["findings"].append({
-                                        "status": "fail",
-                                        "location": {"point": mid, "edge": e.get("name")},
-                                        "message": (f"Sharp vertical inside corner at {e.get('name', 'edge')} (radius 0 mm < {min_corner_r:.2f} mm): "
-                                                    "CNC end mills cannot cut sharp 90° internal corners; add a fillet or relief (Hubs CNC guide)"),
-                                        "value": 0.0,
-                                        "threshold": round(min_corner_r, 4),
-                                        "source": src_pcr,
-                                    })
+                                sharp = g.dot(v1, n2) > 0.1 and g.dot(v2, n1) > 0.1
+                        elif (n1 and f2.get("cylinder")) or (n2 and f1.get("cylinder")):
+                            sharp = _sharp_at_round(*((f1, f2) if n1 else (f2, f1)), mid, tool_dir)
+                        if sharp:
+                            rules["pocket_corner_radius"]["status"] = "fail"
+                            rules["pocket_corner_radius"]["findings"].append({
+                                "status": "fail",
+                                "location": {"point": mid, "edge": e.get("name")},
+                                "message": (f"Sharp vertical inside corner at {e.get('name', 'edge')} (radius 0 mm < {min_corner_r:.2f} mm): "
+                                            f"CNC end mills cannot cut sharp {'90° ' if n1 and n2 else ''}internal corners; add a fillet or relief (Hubs CNC guide)"),
+                                "value": 0.0,
+                                "threshold": round(min_corner_r, 4),
+                                "source": src_pcr,
+                            })
 
     # 7. CNC hole depth-to-diameter ratio (twist drill depth limit)
     max_depth_factor = cfg.get("max_hole_depth_factor")
     src_hdr = kt_vals["src_hole_depth_ratio"]
     if max_depth_factor is not None:
         for h in holes:
-            if any(":cbore:" in fn for fn in h["faces"]):
+            if _is_recess(h):
                 continue
             feat_defn = h["feature"].get("definition", {})
             depth_val = _eval_length(session, feat_defn.get("depth"), default=h["length"])
@@ -1481,13 +2727,17 @@ def check(session_or_doc, profile: str | dict | None = None,
 
     profile: without it the profile saved in the part file (save_rules) applies, else fdm_0.4.
     material: the part's material (steel, cast_iron, alu, alu_wrought, brass, ...): the thread depth
-    then follows the engagement table in hole_tables instead of the profile's flat factor. Without it
+    then follows the engagement table in hole_tables instead of the profile's flat factor, and edge distance and wall
+    thickness the material's value where the profile has one (`material_rules`; the finding then names the material, and
+    `material_limits` says where the material allows less than the profile). Without it
     the material saved in the part file applies, then the material assigned to the bodies in
     SolidCraft, if the table knows it. A material without a value in the table leaves threads unchecked
     (a warning per thread and `material_note`); all other rules run.
     verbose: by default, passing ('ok') checks are only counted in each rule's `ok_count` and full
     findings and `source` are included only for rules with warnings or failures; pass `verbose=True`
-    to include `ok` findings and their rule sources as well."""
+    to include `ok` findings and their rule sources as well.
+    `not_checked` in the result (only where there is something to say) names walls and edge distances a rule would cover but could
+    not measure, with the reason; they do not change the verdict."""
     session = getattr(session_or_doc, "session", session_or_doc)
     saved = saved_rules(session_or_doc)
     if profile is None:
@@ -1505,13 +2755,17 @@ def check(session_or_doc, profile: str | dict | None = None,
         try:
             mat = hole_tables.normalize_material(material)
         except ValueError as e:
-            # only the thread depth depends on the material: the other rules still apply (#391)
+            # no engagement value: the threads stay unchecked, the other rules still apply (#391)
             cfg["thread_depth_unknown"] = hole_tables.no_engagement_value(material)
             material_note = f"thread depth not checked: {e}"
+            if material.strip().lower() in PLASTICS:
+                _apply_material_rules(cfg, profile, "plastic")
         else:
             entry = hole_tables.MATERIAL_ENGAGEMENT_DEPTHS[mat]
             cfg["thread_depth_factor"] = entry["factor"]
+            cfg["thread_depth_any"] = bool(entry.get("any_thread"))
             cfg["thread_depth_basis"] = f" in {mat}" + ("" if entry.get("verified") else ", unverified value")
+            _apply_material_rules(cfg, profile, mat)
     private_problems: list = []
     private = _apply_private_rules(cfg, profile, mat, private_problems)
     profile_name = profile if isinstance(profile, str) else cfg.get("name", "custom")
@@ -1544,14 +2798,19 @@ def check(session_or_doc, profile: str | dict | None = None,
         "undercut": {"status": "ok", "ok_count": 0, "findings": []},
     }
 
+    not_checked: list[dict] = []  # what a rule would cover but does not measure on this part; no part of the verdict (#477)
     for body in bodies:
-        b_rules = _check_body(session, body, tl_map, threads, cfg)
+        b_rules = _check_body(session, body, tl_map, threads, cfg, not_checked)
         for r_name, r_data in b_rules.items():
             all_rules[r_name]["findings"].extend(r_data["findings"])
             if r_data["status"] == "fail":
                 all_rules[r_name]["status"] = "fail"
             elif r_data["status"] == "warn" and all_rules[r_name]["status"] != "fail":
                 all_rules[r_name]["status"] = "warn"
+
+    grooves = shaft_groove.stale(session_or_doc)
+    if grooves:
+        all_rules["shaft_groove"] = {"status": "fail", "ok_count": 0, "findings": grooves}
 
     sources = rule_sources()
     for r_name, r_data in all_rules.items():
@@ -1565,7 +2824,7 @@ def check(session_or_doc, profile: str | dict | None = None,
         if kept:
             src = sources.get(r_name)
             if private.get(r_name, {}).get("privat"):
-                rule_src = _private_source(r_name, private[r_name])
+                rule_src = _private_source(r_name, private[r_name], cfg)
             elif src:
                 rule_src = _profile_source(r_name, dict(src), cfg)
             else:
@@ -1601,6 +2860,8 @@ def check(session_or_doc, profile: str | dict | None = None,
         summary = f"Design check ({profile_name}): FAIL - failed rules: {', '.join(failed_rules)}"
     else:
         summary = f"Design check ({profile_name}): WARN - warnings in: {', '.join(warn_rules)}"
+    if not_checked:
+        summary += f"; {len(not_checked)} not checked (see not_checked)"
 
     return {
         "status": verdict,
@@ -1609,10 +2870,12 @@ def check(session_or_doc, profile: str | dict | None = None,
         "material": material,
         "material_source": material_source,
         **({"material_note": material_note} if material_note else {}),
+        **({"material_limits": cfg["material_notes"]} if cfg.get("material_notes") else {}),
         **({"private_rules": [{"rule": r, "value": d["wert"], "entry": d["privat"]["id"] if d["privat"] else None, "reason": d["grund"],
                                "public_value": d["oeffentlich"], "not_used": d["uebergangen"]} for r, d in private.items()]}
            if private else {}),
         **({"private_problems": private_problems} if private_problems else {}),
         "rules": all_rules,
+        **({"not_checked": not_checked} if not_checked else {}),
         "summary": summary,
     }

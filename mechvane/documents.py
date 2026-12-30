@@ -61,15 +61,16 @@ def reload_windows(path):
     """After Mechvane wrote `path`: show the new file in every window that has it open and in front, so a later
     save in the app does not write the old state back. Unsaved work in the app is never thrown away: such a
     window is left as it is, with a warning. Returns the names of the reloaded window documents."""
-    out = []
+    out, renewed = [], {}
     for w, st in _window_states(path):
         if st is None or st[0] != Path(path).resolve() or (w.document_id is not None and st[2] != w.document_id):
             continue
-        if st[1]:
-            warnings.warn(f"{Path(path).name} changed on disk, but the SolidCraft window {w.name!r} has unsaved "
-                          "changes and still shows the old state: do not save it there over the file")
-            continue
-        if w.reload():
+        if st[2] in renewed:  # a second connection to the same tab: already loaded, only its id is new
+            w.document_id = renewed[st[2]]
+            out.append(w.name)
+        elif w.reload(path):
+            if st[2] is not None and w.document_id is not None:
+                renewed[st[2]] = w.document_id
             out.append(w.name)
     return out
 
@@ -209,25 +210,35 @@ class WindowDocument(Document):
         st = self.state()
         return st[0] if st else None
 
-    def reload(self):
-        """Show the file on disk again. SolidCraft 0.43 has no revert and ignores `open` for the file it
-        already shows, so the window starts a new design and opens the file (its undo history ends here).
-        A failure is a warning, not an error: the file is written either way."""
-        path = self.file_path()
-        if path is None:
+    def reload(self, path):
+        """Show the file `path` in its new state, as File > Revert to Saved does (the undo history ends here).
+        The command never asks, so the window is looked at once more right before: unsaved work or another tab in
+        front stays as it is. Not `new_design` + `open` in a batch: a window refuses to run that with rollback
+        (#541). A failure is a warning, not an error: the file is written either way."""
+        path = Path(path).resolve()
+        stale = f"{path.name} changed on disk, but the SolidCraft window {self.name!r} "
+        advice = "and still shows the old state: do not save it there over the file"
+        before = self.state()
+        if before is None:
+            warnings.warn(stale + f"does not answer {advice}")
+            return False
+        if before[0] != path or (self.document_id is not None and before[2] != self.document_id):
+            warnings.warn(stale + f"has another design in front {advice}")
+            return False
+        if before[1]:
+            warnings.warn(stale + f"has unsaved changes {advice}")
             return False
         try:
-            self.session.batch([{"command": "new_design", "params": {}},
-                                {"command": "open", "params": {"path": str(path)}}])
+            self.session.cmd("file.revert_saved")
         except Exception as e:
-            warnings.warn(f"the SolidCraft window {self.name!r} could not open {path.name} again ({e}): open it "
-                          "in the app before saving there")
+            warnings.warn(stale + f"could not load it again ({e}) {advice}")
             return False
-        try:
-            self.document_id = self.session.cmd("document.revision").get("document_id")
-        except Exception:
-            self.document_id = None
-        self.pinned_path = path
+        after = self.state()
+        # the design that was read again has a new id; the same one in front means it did not take this tab
+        if after is None or after[0] != path or (before[2] is not None and after[2] == before[2]):
+            warnings.warn(stale + f"did not show it again {advice}")
+            return False
+        self.document_id, self.pinned_path = after[2], path
         return True
 
     def check_active(self):

@@ -1,0 +1,13 @@
+{
+ "comment": "Hub Ø20 x 20 with Ø12 bore and 4 mm keyway to x = 9.2 (0.59 mm wall at keyway corners) plus a second hub with a 1:100 tapered keyway to x ~ 9.2 (0.49 mm wall at the deeper end) (#525)",
+ "commands": [
+  {"command": "solid.cylinder", "params": {"base": [0, 0, 0], "axis": [0, 0, 1], "diameter": 20, "height": 20, "body_name": "HubKeyway"}},
+  {"command": "solid.hole", "params": {"position": [0, 0, 20], "direction": [0, 0, -1], "diameter": 12}},
+  {"command": "solid.box", "params": {"length": 5.2, "width": 4, "height": 22, "corner": [4.0, -2, -1], "operation": "cut"}},
+  {"command": "solid.cylinder", "params": {"base": [40, 0, 0], "axis": [0, 0, 1], "diameter": 20, "height": 20, "operation": "new", "body_name": "TaperKeyway"}},
+  {"command": "solid.hole", "params": {"position": [40, 0, 20], "direction": [0, 0, -1], "diameter": 12}},
+  {"command": "solid.box", "params": {"length": 5.2, "width": 4, "height": 24, "corner": [44.0, -2, -2], "operation": "new", "body_name": "TaperTool"}},
+  {"command": "solid.move", "params": {"bodies": ["TaperTool"], "axis": [0, 1, 0], "angle": "0.572939 deg", "origin": [49.2, 0, 10]}},
+  {"command": "solid.combine", "params": {"target": "TaperKeyway", "tools": ["TaperTool"], "operation": "cut"}}
+ ]
+}

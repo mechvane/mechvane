@@ -1,0 +1,157 @@
+{
+  "id": "schrumpfverbindung_stahl_gusseisen_querkontraktion_waermedehnung",
+  "aussage": "Bei der Auslegung von zylindrischen Schrumpf- und Dehnverbindungen (Querpressverbänden nach DIN 7190) werden für die elastische Fugendruckberechnung (Lamé-Gleichungen) die Querkontraktionszahl ν und für das thermische Fügen (erforderliche Temperaturdifferenz ΔT = (δ + j) / (α · d) aus Übermaß δ, Fügespiel j und Fugendurchmesser d) der lineare Längenausdehnungskoeffizient α in 1/K (= 1/°C, gebräuchlich in 10⁻⁶/K) benötigt (Quelle 1, Quelle 3, Quelle 4). Das eAssistant-Handbuch (Kap. 15.13.1, Pressverbände nach DIN 7190) führt in seiner Werkstofftabelle: beim Erwärmen für niedrig legierte C-Stähle ν ≈ 0,3 bis 0,31 sowie für Ni-Stähle ν ≈ 0,31 und α ≈ 11 · 10⁻⁶/K (Unterkühlen −8,5 · 10⁻⁶/K); für Gusseisen mit Lamellengraphit gelten GG-15 ν ≈ 0,24 und GG-25 ν ≈ 0,24 bis 0,26 bei α ≈ 10 · 10⁻⁶/K (Unterkühlen −8 · 10⁻⁶/K), für Gusseisen mit Kugelgraphit GGG-50 ν ≈ 0,28 bis 0,29 bei α ≈ 10 · 10⁻⁶/K (Unterkühlen −10 · 10⁻⁶/K) sowie für Temperguss ν ≈ 0,25 bei α ≈ 10 · 10⁻⁶/K (Unterkühlen −8 · 10⁻⁶/K) (Quelle 2). Baouch nennt für Baustahl und unlegierten Stahl (S235 bis S355, C45) den Rechenwert α = 12 · 10⁻⁶/K (typischer Bereich 11 bis 13 · 10⁻⁶/K bei 20–100 °C; sein Rechenbeispiel setzt für Stahl ν = 0,3 an) sowie für Grauguss (EN-GJL) α = 11 · 10⁻⁶/K (Bereich 10 bis 12 · 10⁻⁶/K) (Quelle 3, Quelle 4); Tabellenwerte bei Engineering ToolBox führen für Stähle ν = 0,265 (Stahlguss) bis 0,305 (rostfrei 18-8; kaltgewalzt 0,287; hochgekohlt 0,295; weich 0,303) und α = 10,8 bis 12,5 · 10⁻⁶/K sowie für Gusseisen ν = 0,211 (Grauguss) bzw. 0,22 bis 0,30 (Gusseisen allgemein), 0,26 bis 0,31 (duktil) und 0,271 (Temperguss) bei α = 10,4 bis 11 · 10⁻⁶/K (Grauguss 10,8 · 10⁻⁶/K) (Quelle 5, Quelle 6).",
+  "werte": [
+    {
+      "name": "Querkontraktionszahl ν niedrig legierte C-Stähle (eAssistant)",
+      "bereich": [0.3, 0.31],
+      "einheit": ""
+    },
+    {
+      "name": "Querkontraktionszahl ν Ni-Stähle (eAssistant)",
+      "wert": 0.31,
+      "einheit": ""
+    },
+    {
+      "name": "Querkontraktionszahl ν Stähle Spanne (Engineering ToolBox: Stahlguss 0,265 bis 18-8 rostfrei 0,305)",
+      "bereich": [0.265, 0.305],
+      "einheit": ""
+    },
+    {
+      "name": "Querkontraktionszahl ν Gusseisen GG-15 / EN-GJL (eAssistant)",
+      "wert": 0.24,
+      "einheit": ""
+    },
+    {
+      "name": "Querkontraktionszahl ν Gusseisen GG-25 / EN-GJL (eAssistant)",
+      "bereich": [0.24, 0.26],
+      "einheit": ""
+    },
+    {
+      "name": "Querkontraktionszahl ν Gusseisen mit Kugelgraphit GGG-50 / EN-GJS (eAssistant)",
+      "bereich": [0.28, 0.29],
+      "einheit": ""
+    },
+    {
+      "name": "Querkontraktionszahl ν Temperguss (eAssistant)",
+      "wert": 0.25,
+      "einheit": ""
+    },
+    {
+      "name": "Querkontraktionszahl ν Gusseisen Spanne (Engineering ToolBox: Grauguss 0,211 bis Sphäroguss 0,31)",
+      "bereich": [0.211, 0.31],
+      "einheit": ""
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α C- und Ni-Stähle beim Erwärmen (eAssistant)",
+      "wert": 11,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Baustahl/Vergütungsstahl 20–100 °C (Baouch; Rechenwert 12)",
+      "bereich": [11, 13],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Stahl (Engineering ToolBox)",
+      "bereich": [10.8, 12.5],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Gusseisen GG-15/GG-25, GGG-50 und Temperguss beim Erwärmen (eAssistant)",
+      "wert": 10,
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Grauguss EN-GJL 20–100 °C (Baouch; Rechenwert 11)",
+      "bereich": [10, 12],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Längenausdehnungskoeffizient α Gusseisen (Engineering ToolBox: Gusseisen 10,4–11; Grauguss 10,8)",
+      "bereich": [10.4, 11],
+      "einheit": "10^-6/K"
+    },
+    {
+      "name": "Erforderliche Temperaturdifferenz ΔT beim Warmschrumpfen der Nabe",
+      "wert": "(δ + j) / (α · d)",
+      "einheit": "K"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "C-Stahl",
+      "Ni-Stahl",
+      "Gusseisen",
+      "EN-GJL",
+      "EN-GJS",
+      "Temperguss"
+    ],
+    "verfahren": [
+      "Aufschrumpfen",
+      "Dehnsitz",
+      "Querpressverband"
+    ],
+    "feature": [
+      "Schrumpfverbindung",
+      "Pressverband",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.13.1 „Querpressverbände“ – Fügeverfahren und Temperaturgrenzen",
+      "zitat": "Die DIN 7190 legt die Berechnungsgrundlagen für Pressverbände mit zylindrischen Wirkflächen fest [...] Dehnverbände werden durch das Unterkühlen des Innenteils, Schrumpfverbände durch das Erwärmen des Außenteils gefügt. [...] Die höchste auftretende Fügetemperatur darf die erforderlichen Werkstückeigenschaften der zu fügenden wärmebehandelten Teile nicht überschreiten.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.13.1 „Querpressverbände“ – Tabelle „Querdehnzahl, Elastizitätsmodul, Längenausdehnungskoeffizient“ (DIN 7190)",
+      "zitat": "GG-151 0.6015 0,24 80 000 10 -8 GG-201 0.6020 105 000 GG-251 0.6025 0,24 bis 0,26 130 000 GGG-50 0.7050 0,28 bis 0,29 140 000 10 -10 Temperguss 0.25 > 90 000 bis 100 000 10 -8 C-Stähle niedrig legiert 0,3 bis 0,31 Ni-Stähle 0,31 200 000 bis 235 000 11 -8,5",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/ajustement-serre-frettage-calcul/",
+      "stelle": "Baouch Engineering Blog – Interference fit and shrink fit calculation, Section 1 (Lamé) und Section 4 (Shrink fit)",
+      "zitat": "p = δ / [ d/Eh · ((D² + d²)/(D² − d²) + νh) + d/Es · ((d² + di²)/(d² − di²) − νs) ] [...] Solid Ø 50 mm shaft, hub outside diameter 100 mm, contact length 50 mm, steel E = 210,000 MPa, ν = 0.3. [...] Shrink fit: the hub is heated until its bore exceeds the shaft by a clearance j: ΔT = (δ + j)/(α·d). The shaft can also be cooled (liquid nitrogen, dry ice): the same formula applies with the shaft's coefficient. [...] Elasticity: the Lamé equations assume that both parts stay elastic.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/dilatation-thermique-coefficient-materiaux/",
+      "stelle": "Baouch Engineering Blog – Thermal expansion: coefficients of materials, Section 2 (Chart) und FAQ (1/K = 1/°C)",
+      "zitat": "Mean linear expansion coefficients between 20 and 100 °C, in 10⁻⁶ /K [...] Structural and carbon steel (S235 to S355, C45) 12 11 to 13 [...] Grey cast iron (EN-GJL) 11 10 to 12 [...] In 1/K, which equals 1/°C, because a change of 1 K is a change of 1 °C.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.engineeringtoolbox.com/poissons-ratio-d_1224.html",
+      "stelle": "Engineering ToolBox – Poisson's Ratio, Tabelle „Poisson's Ratios common Materials“",
+      "zitat": "Iron, Cast - gray 0.211 Iron, Cast 0.22 - 0.30 Iron, Ductile 0.26 - 0.31 Iron, Malleable 0.271 [...] Stainless Steel 18-8 0.305 Steel, cast 0.265 Steel, Cold-rolled 0.287 Steel, high carbon 0.295 Steel, mild 0.303",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.engineeringtoolbox.com/linear-expansion-coefficients-d_95.html",
+      "stelle": "Engineering ToolBox – Linear Thermal Expansion Coefficients of Materials",
+      "zitat": "Cast Iron Gray 10.8 [...] Iron, cast 10.4 - 11 [...] Steel 10.8 - 12.5",
+      "abgerufen": "2026-12-26"
+    }
+  ],
+  "begruendung": "Beim Warmschrumpfen bestimmt der Längenausdehnungskoeffizient α (Einheit 1/K = 1/°C), welche Temperaturerhöhung ΔT = (δ + j) / (α · d) erforderlich ist, um die Nabenbohrung über das Wellenmaß zuzüglich Fügespiel zu weiten (Quelle 3, Quelle 4). Die Querkontraktionszahl ν geht zusammen mit dem Elastizitätsmodul in die elastische Auslegung von Welle und Nabe ein, wobei sich Gusseisenwerkstoffe (GG, GGG, Temperguss) gegenüber niedrig legierten Stählen durch niedrigere ν- und α-Werte unterscheiden (Quelle 2, Quelle 3).",
+  "ausnahmen": "(1) Maximale Fügetemperatur: Beim Warmschrumpfen darf die höchste auftretende Fügetemperatur die erforderlichen Werkstückeigenschaften wärmebehandelter Teile nicht überschreiten (Quelle 1). (2) Unterkühlen beim Dehnverband: Beim Unterkühlen des Innenteils gibt eAssistant abweichende, negativ notierte Ausdehnungskoeffizienten an (−8·10⁻⁶/°C für GG-15 und Temperguss, −10·10⁻⁶/°C für GGG-50, −8,5·10⁻⁶/°C für C-/Ni-Stähle), während Baouch dieselbe Formel ΔT = (δ + j)/(α·d) mit dem Wellenkoeffizienten nennt (Quelle 2, Quelle 3). (3) Abweichungen zwischen Quellen: Für Grauguss/Gusseisen nennt eAssistant ν = 0,24 bis 0,26 und α = 10·10⁻⁶/K sowie für Stahl α = 11·10⁻⁶/K, während Engineering ToolBox für Grauguss ν = 0,211 und α = 10,8·10⁻⁶/K (Gusseisen 10,4–11·10⁻⁶/K) sowie für Stahl α = 10,8–12,5·10⁻⁶/K und Baouch 11–13·10⁻⁶/K (Rechenwert 12) bzw. 10–12·10⁻⁶/K für EN-GJL (Rechenwert 11) angibt (Quelle 2, Quelle 4, Quelle 5, Quelle 6). (4) Die eAssistant-Tabelle führt α für Grauguss nur in der Zeile GG-15 und für die Stähle nur in der Zeile Ni-Stähle; die Anwendung auf GG-25 und niedrig legierte C-Stähle liest die Zellen als gemeinsam für die Werkstoffgruppe und ist eine Auslegung (Quelle 2).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waermedehnung_ausdehnungskoeffizienten_spielwahl"
+    }
+  ]
+}

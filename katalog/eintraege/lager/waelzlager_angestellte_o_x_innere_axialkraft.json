@@ -1,0 +1,111 @@
+{
+  "id": "waelzlager_angestellte_o_x_innere_axialkraft",
+  "aussage": "Bei einreihigen Schrägkugellagern und einreihigen Kegelrollenlagern wird eine radiale Belastung Fr infolge des Druckwinkels schräg zur Lagerachse übertragen und erzeugt im Lager eine innere Axialkraft, die bei angestellten Lagerungen in O-Anordnung (Back-to-back, DB: Drucklinien nach außen auseinanderlaufend, große Stützbasis H) oder X-Anordnung (Face-to-face, DF: Drucklinien nach innen zusammenlaufend, kleinere Stützbasis H) bei der Ermittlung der resultierenden Axialbelastung Fa berücksichtigt werden muss (Quelle 1, Quelle 3, Quelle 4, Quelle 5). Unter den Voraussetzungen spielfrei ohne Vorspannung gegeneinander angestellt, Radialkräfte FrA und FrB positiv in den Druckmittelpunkten (bei Schrägkugellagern zusätzlich gleicher Druckwinkel) beträgt die innere Axialkraft bei einreihigen Schrägkugellagern nach SKF R · Fr mit R = 0,50 (20°), 0,57 (25°), 0,66 (30°) bzw. 0,88 (40°) (Quelle 1) sowie bei einreihigen Kegelrollenlagern nach SKF 0,5 · Fr / Y (Quelle 2). Bei der Fallunterscheidung mit äußerer Axialkraft Ka >= 0 gilt in beiden Anordnungen (O und X) nach SKF für eine in Richtung von Lager B abgestützte Kraft Ka: (1) Fall 1a (FrA >= FrB bei Schrägkugellagern bzw. FrA/YA >= FrB/YB bei Kegelrollenlagern): FaA = innere Axialkraft(A), FaB = FaA + Ka; (2) Fall 1b (FrA < FrB bzw. FrA/YA < FrB/YB und Ka >= innere Axialkraft(B) - innere Axialkraft(A)): FaA = innere Axialkraft(A), FaB = FaA + Ka; (3) Fall 1c (FrA < FrB bzw. FrA/YA < FrB/YB und Ka < innere Axialkraft(B) - innere Axialkraft(A)): FaB = innere Axialkraft(B), FaA = FaB - Ka; bei entgegengesetzter Kraftrichtung Ka vertauschen sich die Indizes A und B symmetrisch in den Fällen 2a, 2b und 2c (Quelle 1, Quelle 2).",
+  "werte": [
+    {
+      "name": "Innere Axialkraft einreihiges Schrägkugellager (SKF)",
+      "wert": "R · Fr",
+      "einheit": "kN"
+    },
+    {
+      "name": "Faktor R für einreihiges Schrägkugellager, Druckwinkel 20° (SKF)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor R für einreihiges Schrägkugellager, Druckwinkel 25° (SKF)",
+      "wert": 0.57,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor R für einreihiges Schrägkugellager, Druckwinkel 30° (SKF)",
+      "wert": 0.66,
+      "einheit": ""
+    },
+    {
+      "name": "Faktor R für einreihiges Schrägkugellager, Druckwinkel 40° (SKF)",
+      "wert": 0.88,
+      "einheit": ""
+    },
+    {
+      "name": "Innere Axialkraft einreihiges Kegelrollenlager (SKF)",
+      "wert": "0,5 · Fr / Y",
+      "einheit": "kN"
+    },
+    {
+      "name": "Resultierende Axialkraft Lager B bei Lastfall 1a und 1b (Ka von Lager B aufgenommen, SKF)",
+      "wert": "FaA + Ka",
+      "einheit": "kN"
+    },
+    {
+      "name": "Resultierende Axialkraft Lager A bei Lastfall 1c (Ka < innere Axialkraft B - A, SKF)",
+      "wert": "FaB - Ka",
+      "einheit": "kN"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Schrägkugellager",
+      "Kegelrollenlager",
+      "Angestellte Lagerung",
+      "O-Anordnung",
+      "X-Anordnung",
+      "Innere Axialkraft"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Angular contact ball bearings: Loads und Table 11 (S. 400–401)",
+      "zitat": "angular contact ball bearing, the load is [...] transmitted from one raceway to the other at [...] an angle to the bearing axis and an internal [...] axial load is induced This must be con- [...] sidered when calculating the equivalent [...] bearing loads for bearings in adjusted [...] arrangements consisting of two single bear- [...] ings and/or bearing pairs arranged in [...] tandem [...] The equations (table 11) are only valid if [...] the bearings have identical contact angles [...] and are adjusted against each other to prac- [...] tically zero clearance, but without any [...] preload In the table, bearing A is subjected [...] These calculations can easily be done with [...] SKF’s online calculation tools When the [...] bearings are adjusted with clearance or [...] preload, or when bearings with different [...] contact angles are used, the equations [...] become more complex and can be done [...] using the SKF SimPro platform [...] (skf com/simpro) [...] Table 11 [...] Axial loading of bearing arrangements incorporating two single row angular contact ball bearings and/or bearing pairs in tandem [...] Bearing arrangement Load case Axial loads [...] Back-to-back Case 1a [...] B A FrA ≥ FrB FaA = R FrA FaB = FaA + Ka [...] Ka ≥ 0 [...] Ka 3 [...] FrB [...] FrA [...] Case 1b [...] Face-to-face [...] FrA < FrB FaA = R FrA FaB = FaA + Ka [...] A B [...] Ka ≥ R (FrB – FrA) [...] Ka [...] FrB [...] FrA [...] Case 1c [...] FrA < FrB FaA = FaB – Ka FaB = R FrB [...] Ka < R (FrB – FrA) [...] Back-to-back Case 2a [...] B A FrA ≤ FrB FaA = FaB + Ka FaB = R FrB [...] Ka ≥ 0 [...] Ka [...] FrB [...] FrA [...] Case 2b [...] Face-to-face [...] FrA > FrB FaA = FaB + Ka FaB = R FrB [...] A B [...] Ka ≥ R (FrA – FrB) [...] Ka [...] FrB [...] FrA [...] Case 2c [...] FrA > FrB FaA = R FrA FaB = FaA – Ka [...] Ka < R (FrA – FrB) [...] For bearings with: [...] • 20° contact angle † R = 0,50 [...] • 25° contact angle † R = 0,57 [...] • 30° contact angle † R = 0,66 [...] • 40° contact angle † R = 0,88",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Tapered roller bearings: Calculating the axial load und Table 7 (S. 681–682)",
+      "zitat": "When a radial load is applied to a single row tapered roller bearing, the load is transmit- ted from one raceway to the other at an angle to the bearing axis and an internal axial load is induced This should be con- sidered when calculating the equivalent bearing loads for bearing applications con- sisting of two single bearing arrangements and/or bearing pairs arranged in tandem Necessary equations for various bearing applications and load cases are provided in table 7, page 682 The equations are valid under the following conditions: • the bearings are adjusted against each other to practically zero clearance, but without any preload • bearing A is subjected to a radial load FrA and bearing B to a radial load FrB • both FrA and FrB are always considered positive, even when they act in a direction opposite to that shown in the figures • the radial loads act at the pressure centres of the bearings (distance a, refer to prod- uct tables, page 694) Ka is the external axial force acting on the 8 shaft or on the housing Load cases 1c and 2c are also valid when Ka = 0 Values of the calculation factor Y are listed in the product tables [...] Axial loading of bearing applications incorporating two single row tapered roller bearing arrangements and/or bearing pairs in tandem [...] Bearing arrangement Load case Axial loads [...] Back-to-back Case 1a [...] B A [...] FrA FrB 0,5 FrA [...] —– ≥ —– FaA = ——— FaB = FaA + Ka [...] YA YB YA [...] Ka [...] FrB Ka ≥ 0 [...] FrA [...] Face-to-face Case 1b [...] A B [...] FrA FrB 0,5 FrA [...] —– < —– FaA = ——— FaB = FaA + Ka [...] YA YB YA [...] Ka [...] q FrB FrA w [...] FrB Ka ≥ 0,5 —— – —— [...] FrA < YB YA z [...] Case 1c [...] FrA FrB 0,5 FrB [...] —– < —– FaA = FaB – Ka FaB = ——— [...] YA YB YB [...] q FrB FrA w [...] Ka < 0,5 —— – —— [...] < YB YA z [...] Back-to-back Case 2a [...] B A [...] FrA FrB [...] 8 —– ≤ —– FaA = FaB + Ka [...] 0,5 FrB [...] FaB = ——— [...] YA YB YB [...] Ka [...] FrB Ka ≥ 0 [...] FrA [...] Face-to-face Case 2b [...] A B [...] FrA FrB 0,5 FrB [...] —– > —– FaA = FaB + Ka FaB = ——— [...] YA YB YB [...] Ka [...] FrB q FrA FrB w [...] Ka ≥ 0,5 —— – —— [...] FrA < YA YB z [...] Case 2c [...] FrA FrB 0,5 FrA [...] —– > —– FaA = ——— FaB = FaA – Ka [...] YA YB YA [...] q FrA FrB w [...] Ka < 0,5 —— – —— [...] < YA YB z",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler FAG/INA Katalog HR 1 – Schrägkugellager: Ermittlung der inneren resultierenden Axialkraft Fa (S. 293)",
+      "zitat": "Einreihige Schrägkugellager übertragen radiale Kräfte schräg zur Lager- [...] achse von einer Laufbahn auf die andere. Bei einer Welle, die mit zwei [...] einreihigen Schrägkugellagern gleicher oder unterschiedlicher Größe [...] abgestützt wird, führt die radiale Belastung von Lager A durch die Neigung [...] der Laufbahnen (␣ ⫽ 0°) deshalb zu einer axialen Belastung von Lager B. [...] Ebenso wirkt sich die radiale Belastung des Lagers B in einer axialen [...] Belastung von Lager A aus; äußere Kräfte derartiger Lagersysteme [...] u293|q11 und u294|q12. Diese innere resultierende Axialkraft Fa [...] muss bei der Berechnung der dynamischen äquivalenten [...] Lagerbelastung P berücksichtigt werden. Formeln zur Berechnung der [...] resultierenden Axialkraft Fa u293|e7. Die Tabelle zeigt, wie groß die [...] resultierende Axialkraft – das ist die Summe bzw. Differenz von innerer [...] und äußerer Axialkraft – bei Lagerungen nach u293|q11 und [...] u294|q12 ist. Für die Tabelle gilt: Das Lager, auf das die äußere [...] Axialkraft Ka gerichtet ist, wird mit A bezeichnet, das Gegenlager mit B. [...] Lager A wird radial mit FrA, Lager B radial mit FrB belastet u293|q11 und [...] u294|q12. FrA und FrB greifen in den Druckmittelpunkten der Lager an [...] (Maß a in den Produkttabellen) und werden immer als positiv angesehen. [...] Die Lager sind spielfrei, jedoch ohne Vorspannung.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler FAG/INA Katalog HR 1 – Kegelrollenlager, Ermittlung der inneren resultierenden Axialkraft (S. 572; die Formeln der Tabelle 14 auf S. 573 sind Grafiken, am Seitenbild gelesen) und Einfluss der Wärmedehnung (S. 139)",
+      "zitat": "Einreihige Kegelrollenlager übertragen radiale Kräfte schräg zur Lager- [...] achse von einer Laufbahn auf die andere. Bei einer Welle, die mit zwei [...] einreihigen Kegelrollenlagern gleicher oder unterschiedlicher Größe abge- [...] stützt wird, führt die radiale Belastung von Lager A durch die Neigung der [...] Laufbahnen (␣0 ⫽ 0°) zu einer axialen Belastung von Lager B. Ebenso [...] wirkt sich die radiale Belastung des Lagers B in einer axialen Belastung [...] von Lager A aus; äußere Kräfte derartiger Lagersysteme u573|q17 und [...] u573|q18. Diese innere resultierende Axialkraft Fa muss bei der [...] Berechnung der dynamischen äquivalenten Lagerbelastung P berücksich- [...] tigt werden. [...] Formeln zur Berechnung der resultierenden Axialkraft Fa u573|e14. [...] Lager A wird radial mit FrA, Lager B radial mit FrB belastet u573|q17 und [...] u573|q18. FrA und FrB greifen in den Druckmittelpunkten der Lager an [...] und werden immer als positiv angesehen. Die Lager sind spielfrei, jedoch [...] ohne Vorspannung. [...] Die angegebenen Gleichungen zur Bestimmung der Axiallast entsprechen [...] einer Näherungslösung unter der Annahme einer Lastzone von 180° in [...] radial belasteten Lagern. Für eine genauere Berechnung empfiehlt sich die [...] Verwendung von BEARINX oder BEARINX-online. [...] Ist die Welle wärmer als das Gehäuse (TW ⬎ TG ), dehnt sich die Welle [...] in axialer und radialer Richtung stärker aus als das Gehäuse. [...] Dadurch wird bei X-Anordnung das eingestellte Spiel in jedem Fall kleiner [...] (Voraussetzung ist: Gleiche Werkstoffe von Welle und Gehäuse).",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.gmn.de/kugellager/technik/lageranordnung/",
+      "stelle": "GMN – O-Anordnung, X-Anordnung & Tandem-Anordnung, Abschnitt Technischer Aufbau",
+      "zitat": "O-Anordnung (DB): Drucklinien laufen zur Lagerachse hin auseinander; große Stützbasis H, hohe Steifigkeit gegen Kippmomente, axiale Kraftaufnahme in beide Richtungen. Standard für hochsteife Werkzeugmaschinenspindeln. X-Anordnung (DF): Drucklinien laufen zur Lagerachse hin zusammen; kleinere Stützbasis H und reduzierte Kippsteifigkeit, dafür unempfindlicher gegen Fluchtungsfehler; axiale Kraftaufnahme in beide Richtungen.",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Einreihige Schrägkugel- und Kegelrollenlager übertragen radiale Kräfte schräg zur Lagerachse von einer Laufbahn auf die andere; die radiale Belastung des einen Lagers führt so zu einer axialen Belastung des anderen (Quelle 3, Quelle 4). SKF gibt die Lastfälle für O- und X-Anordnung gemeinsam an (Quelle 1, Quelle 2); die Anordnungen unterscheiden sich in Stützbasis H, Kippsteifigkeit und Empfindlichkeit gegen Fluchtungsfehler (Quelle 5).",
+  "ausnahmen": "(1) Schaeffler HR 1 rechnet bei Kegelrollenlagern mit eigenen Gleichungen als Näherungslösung für eine Lastzone von 180° (Tabelle 14, dort als Grafik, hier nicht übernommen); für eine genauere Berechnung empfiehlt Schaeffler BEARINX oder BEARINX-online (Quelle 2, Quelle 4). (2) Die SKF-Gleichungen gelten nur bei praktisch spielfreier Anstellung ohne Vorspannung (Schrägkugellager zusätzlich nur bei gleichem Druckwinkel); bei Schrägkugellagern mit Spiel, Vorspannung oder unterschiedlichen Druckwinkeln werden die Gleichungen komplexer (z. B. SKF SimPro) (Quelle 1, Quelle 2). (3) Ist bei X-Anordnung die Welle wärmer als das Gehäuse (TW > TG, gleiche Werkstoffe), wird das eingestellte Spiel in jedem Fall kleiner (Quelle 4).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_aequivalente_dynamische_lagerbelastung_p"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_bauformen_belastungsarten_lagerwahl"
+    }
+  ]
+}

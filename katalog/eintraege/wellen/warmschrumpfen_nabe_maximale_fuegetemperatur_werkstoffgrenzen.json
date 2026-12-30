@@ -1,0 +1,95 @@
+{
+  "id": "warmschrumpfen_nabe_maximale_fuegetemperatur_werkstoffgrenzen",
+  "aussage": "Beim Warmschrumpfen einer Nabe (Querpressverband nach DIN 7190) darf die höchste auftretende Fügetemperatur die erforderlichen Werkstückeigenschaften der zu fügenden wärmebehandelten Teile nicht überschreiten, damit die Festigkeitswerte des Werkstoffs nicht beeinflusst werden (Quelle 1, Quelle 3). Bei gehärteten oder vergüteten Stählen begrenzt insbesondere die Anlasstemperatur bzw. der metallurgische Zustand (Anlassen, Oberflächenbehandlung) die zulässige Erwärmung, da ein gehärtetes Bauteil oberhalb seiner Anlasstemperatur erweicht (Quelle 4, Quelle 5). Nach der DIN-7190-Tabelle im eAssistant-Handbuch und bei Schweizer-FN gelten folgende maximal zulässige Fügetemperaturen für das Außenteil (Nabe): 350 °C für Baustahl niedriger Festigkeit, Stahlguss und Gusseisen mit Kugelgraphit, 300 °C für vergüteten Stahl und vergüteten Stahlguss, 250 °C für randschichtgehärteten Stahl sowie 200 °C für einsatzgehärteten Stahl und hochvergüteten Baustahl (Quelle 1, Quelle 2). Durch diese zulässige maximale Fügetemperatur wird zugleich das durch reine Nabenerwärmung maximal erzielbare Übermaß begrenzt (Quelle 3).",
+  "werte": [
+    {
+      "name": "Maximale Fügetemperatur Nabe aus Baustahl niedriger Festigkeit, Stahlguss oder Gusseisen mit Kugelgraphit (DIN 7190)",
+      "wert": 350,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Fügetemperatur Nabe aus vergütetem Stahl oder vergütetem Stahlguss (DIN 7190)",
+      "wert": 300,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Fügetemperatur Nabe aus randschichtgehärtetem Stahl (DIN 7190)",
+      "wert": 250,
+      "einheit": "°C"
+    },
+    {
+      "name": "Maximale Fügetemperatur Nabe aus einsatzgehärtetem Stahl oder hochvergütetem Baustahl (DIN 7190)",
+      "wert": 200,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "Stahlguss",
+      "Gusseisen mit Kugelgraphit",
+      "Vergütungsstahl",
+      "Einsatzstahl",
+      "Stahl randschichtgehärtet"
+    ],
+    "verfahren": [
+      "Warmschrumpfen",
+      "Aufschrumpfen",
+      "Querpressverband"
+    ],
+    "feature": [
+      "Schrumpfverbindung",
+      "Pressverband",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 15.13.1 „Querpressverbände“ – Temperaturgrenze und Tabelle „Fügetemperaturen“ nach DIN 7190",
+      "zitat": "Die höchste auftretende Fügetemperatur darf die erforderlichen Werkstückeigenschaften der zu fügenden wärmebehandelten Teile nicht überschreiten. In der nachfolgenden Tabelle nach DIN 7190 sind die für die maximalen Fügetemperaturen abhängig vom Werkstoff des Außenteils und der Wärmebehandlung geltenden Angaben aufgeführt. [...] Baustahl niedriger Festigkeit Stahlguss 350 Gusseisen mit Kugelgraphit Stahl oder Stahlguss vergütet 300 Stahl randschichtgehärtet 250 Stahl einsatzgehärtet oder hochvergüteter Baustahl 200",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/helpdat/pressverbindung/pv_hilfe.php",
+      "stelle": "Schweizer-FN – Eingabewerte für Pressverbindung, Tabelle „Max. Fügetemperatur“ (DIN 7190)",
+      "zitat": "Max. Fügetemperatur Werkstoff Nabe Max. Fügetemperatur Baustahl niedrige Festigkeit Stahlguss Gusseisen mit Kugelgraphit 350 °C Stahl vergütet Stahlguss vergütet 300 °C Stahl randschichtgehärtet 250 °C Stahl einsatzgehärtet Hochvergüteter Baustahl 200 °C",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/pressverbindung/pressverbindung.php",
+      "stelle": "Schweizer-FN – Zylindrische Pressverbindung, Abschnitte „Fügetemperatur“ und „Maximales Übermaß beim max. zul. Fügetemperatur“",
+      "zitat": "Bei der Erwärmung der Nabe dürfen bestimmte Temperaturen nicht überschritten werden, damit die Festigkeitswerte des Werkstoffes nicht beeinflusst werden. [...] Das maximale erzielbare Übermaß durch Erwärmung, wird begrenzt durch die zulässige maximale Fügetemperatur des jeweiligen Werkstoffs.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://caltuto.com/de/blog/pressverband-berechnen-uebermass-passung",
+      "stelle": "Caltuto – Pressverband berechnen: Übermaß, Passung und Fügetemperatur, Abschnitt „Montage: einpressen oder erwärmen?“",
+      "zitat": "Das liegt unter 300 °C, also behält der Stahl der Nabe seine Eigenschaften (oberhalb seiner Anlasstemperatur würde ein gehärtetes Zahnrad weich). Die Alternative ist, die Welle zu kühlen, z. B. in flüssigem Stickstoff.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/ajustement-serre-frettage-calcul/",
+      "stelle": "Baouch Engineering Blog – Interference fit and shrink fit calculation, Section 4 (Shrink fit)",
+      "zitat": "Check that the heating temperature has no effect on the part's metallurgical state (tempering, surface treatment).",
+      "abgerufen": "2026-12-26"
+    }
+  ],
+  "begruendung": "Beim Warmschrumpfen dürfen werkstoff- und wärmebehandlungsabhängige Maximaltemperaturen nicht überschritten werden, weil sonst Festigkeitswerte und erforderliche Werkstückeigenschaften wärmebehandelter Naben verloren gehen (Quelle 1, Quelle 3). Bei gehärteten und vergüteten Stählen begrenzen insbesondere die Anlasstemperatur und eventuelle Oberflächenbehandlungen die Erwärmung, da der Werkstoff oberhalb der Anlasstemperatur erweicht (Quelle 4, Quelle 5).",
+  "ausnahmen": "(1) Die Tabellenwerte von 200 bis 350 °C gelten nach DIN 7190 für die aufgeführten Eisenwerkstoffe in Abhängigkeit von ihrer Wärmebehandlung (Quelle 1, Quelle 2). (2) Wird durch die zulässige Fügetemperatur das durch reine Erwärmung erzielbare Übermaß begrenzt, lässt sich die erforderliche Temperatur der Nabe durch Kühlen der Welle (z. B. in flüssigem Stickstoff) ergänzen oder ersetzen (Quelle 3, Quelle 4). (3) Über die hier genannten Eisenwerkstoffe hinausgehende Werkstoffe (z. B. Aluminium- oder Kupferlegierungen) sind in den zitierten Tabellen nicht mit eigenen Höchsttemperaturen aufgeführt (Quelle 1, Quelle 2).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schrumpfverbindung_stahl_gusseisen_querkontraktion_waermedehnung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    }
+  ]
+}

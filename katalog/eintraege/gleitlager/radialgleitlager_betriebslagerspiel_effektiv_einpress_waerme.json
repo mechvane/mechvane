@@ -1,0 +1,126 @@
+{
+  "id": "radialgleitlager_betriebslagerspiel_effektiv_einpress_waerme",
+  "aussage": "Das effektive relative Betriebslagerspiel ψ_eff eines eingepressten hydrodynamischen Radialgleitlagers setzt sich nach MITCalc (ISO 7902 / DIN 31652) additiv aus dem mittleren relativen Ausgangslagerspiel ψ', der thermischen Änderung Δψ_T infolge unterschiedlicher Wärmeausdehnung von Lager und Welle sowie der Passungsänderung Δψ_P durch das Einpressen der Buchse in das Lagergehäuse zusammen: ψ_eff = ψ' + Δψ_T + Δψ_P (Quelle 1). Das mittlere relative Ausgangslagerspiel beträgt ψ' = 0,5 · (ψ_max + ψ_min) mit ψ_max = (D_max - D_J,min) / D und ψ_min = (D_min - D_J,max) / D (Quelle 1). Die thermische Änderung berechnet sich bei gemeinsamer effektiver Temperatur T_eff zu Δψ_T = (α_LB - α_LJ) · (T_eff - 20 °C) bzw. bei unterschiedlichen Temperaturen T_B (Lager) und T_J (Welle) zu Δψ_T = α_LB · (T_B - 20 °C) - α_LJ · (T_J - 20 °C) (Quelle 1). Die Einpressverengung ergibt sich aus dem Fugen-Kontaktdruck p_1 beim Einpressen, dem Elastizitätsmodul E_B des Lagers sowie Innen- und Außendurchmesser D und D_1 des Lagers zu Δψ_P = - (p_1 / E_B) · (2 / (1 - (D / D_1)²)) (Quelle 1). Für eingepresste Buchsen aus PERMAGLIDE P1 und P2 gilt für das theoretische absolute Lagerspiel nach dem Einpressen Δs_max = d_G,max - 2 · s_3,min - d_W,min bzw. Δs_min = d_G,min - 2 · s_3,max - d_W,max (ohne Gehäuseaufweitung), ergänzt um temperatur- und gehäusewerkstoffabhängige Korrekturen von d_W und d_G (Quelle 3).",
+  "werte": [
+    {
+      "name": "Formel effektives relatives Betriebslagerspiel ψ_eff (MITCalc / ISO 7902)",
+      "wert": "ψ_eff = ψ' + Δψ_T + Δψ_P",
+      "einheit": ""
+    },
+    {
+      "name": "Formel mittleres relatives Ausgangslagerspiel ψ' (MITCalc)",
+      "wert": "ψ' = 0,5 · (ψ_max + ψ_min) mit ψ_max = (D_max - D_J,min) / D und ψ_min = (D_min - D_J,max) / D",
+      "einheit": ""
+    },
+    {
+      "name": "Formel thermische Spieländerung Δψ_T bei gemeinsamer Temperatur T_eff (MITCalc)",
+      "wert": "Δψ_T = (α_LB - α_LJ) · (T_eff - 20 °C)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel thermische Spieländerung Δψ_T bei getrennten Temperaturen T_B und T_J (MITCalc)",
+      "wert": "Δψ_T = α_LB · (T_B - 20 °C) - α_LJ · (T_J - 20 °C)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Einpressverengung des relativen Lagerspiels Δψ_P (MITCalc)",
+      "wert": "Δψ_P = - (p_1 / E_B) · (2 / (1 - (D / D_1)²))",
+      "einheit": ""
+    },
+    {
+      "name": "Formeln theoretisches Lagerspiel nach Einpressen dünnwandiger Buchsen Δs_max / Δs_min (PERMAGLIDE)",
+      "wert": "Δs_max = d_G,max - 2 · s_3,min - d_W,min ; Δs_min = d_G,min - 2 · s_3,max - d_W,max",
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellen-Durchmesserverminderung je 100 °C über Raumtemperatur bei Stahl- oder Gusseisengehäuse (PERMAGLIDE)",
+      "wert": 0.008,
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlene Durchmesserveränderung d_G und d_W je 100 °C über Raumtemperatur bei Bronzegehäuse (PERMAGLIDE)",
+      "wert": -0.05,
+      "einheit": "%"
+    },
+    {
+      "name": "Empfohlene Durchmesserveränderung d_G und d_W je 100 °C über Raumtemperatur bei Aluminiumgehäuse (PERMAGLIDE)",
+      "wert": -0.1,
+      "einheit": "%"
+    },
+    {
+      "name": "Maximales Einpressübermaß von iglidur-Gleitlagern in H7-Aufnahmebohrung, bezogen auf den Innendurchmesser (igus)",
+      "wert": 2,
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Gleitlagerwerkstoff",
+      "Stahl",
+      "Bronze",
+      "Verbundwerkstoff",
+      "Kunststoff"
+    ],
+    "verfahren": [
+      "Einpressen",
+      "Auslegung",
+      "Hydrodynamische Schmierung"
+    ],
+    "feature": [
+      "Radialgleitlager",
+      "Gleitlagerbuchse",
+      "Betriebslagerspiel",
+      "Einpressverengung",
+      "Presssitz"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc – Hydrodynamische Radialgleitlager (ISO 7902 / DIN 31652), Abschnitte Effektives relatives Lagerspiel, Thermische Anderung und Einpressen",
+      "zitat": "Effektives relatives Lagerspiel ψeff = ψ' + ΔψT + ΔψP ψmax = (Dmax - DJmin) / D ψmin = (Dmin - DJmax) / D ψ' = 0.5 * (ψmax + ψmin) C = (Cmax + Cmin) / 2 Cmin = Dmin - DJmax Cmax = Dmax - DJmin Thermische Anderung des relativen Lagerspiels Wenn die Längenausdehnungskoeffizienten von Welle und Lager unterschiedlich sind, ergibt sich die Temperaturänderung des relativen Lagerspiels aus der Formel: ΔψT = (αLB - αLJ) * (Teff - 20°C) Für verschiedene T für Lager / Welle ΔψT = αLB * (TB - 20°C) - αLJ * (TJ - 20°C) Ändern des relativen Lagerspiels durch Einpressen der Buchse in das Lagergehäuse: ΔψP = - (p1 / EB) * (2 / (1 - (D / D1)²)",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc – Hydrodynamische Radialgleitlager, Abschnitte 2.42 Lagersitz im Lagergehäuse durch Einpressen und 2.43 Anwendung einer Einpresskupplung",
+      "zitat": "Ist das Lager im Lagergehäuse eingepresst (und nach dem Einpressen nicht weiter bearbeitet wird), ändert sich der Lager-Innendurchmesser D. [...] Anmerkung: Bei Verwendung einer Pressverbindung und unter der Annahme, dass die Lagerdicke deutlich geringer ist als die Dicke des Lagergehäuses, ist als Lagerwerkstoff [2.16] der Werkstoff des Lagergehäuses [2.20] auszuwählen.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.permaglide.com/de/technische-informationen/berechnung/konstruktive-auslegung-der-lagerstelle-lagerspiel-presssitz",
+      "stelle": "PERMAGLIDE® – Konstruktive Auslegung der Lagerstelle: Lagerspiel, Presssitz, Gleichungen [12]–[13] und Tab. 7",
+      "zitat": "Buchsen aus PERMAGLIDE® P1 und P2 werden in das Gehäuse gepresst [...] Das theoretische Lagerspiel berechnet sich wie folgt: [12] Δsmax = dGmax – 2 · s3min – dWmin [13] Δsmin = dGmin – 2 · s3max – dWmax [...] Die Aufweitung der Gehäusebohrung ist bei der Berechnung des Lagerspiels nicht berücksichtigt. [...] Gehäuse aus Stahl oder Gusseisen bei hohen Umgebungstemperaturen kleineres Spiel Wellendurchmesser dW je 100 °C über Raumtemperatur um 0,008 mm vermindern Gehäuse aus Bronze oder Kupferlegierungen bei hohen Umgebungstemperaturen schlechter Presssitz Gehäusebohrung dG verkleinern, empfohlene Durchmesserveränderung je 100 °C üer Raumtemperatur: dG -0,05% Wellendurchmesser dW um den gleichen Wert reduzieren, damit das Lagerspiel erhalten bleibt. Gehäuse aus Aluminiumlegierungen bei hohen Umgebungstemperaturen schlechter Presssitz Gehäusebohrung dG verkleinern, empfohlene Durchmesserveränderung je 100 °C üer Raumtemperatur: dG -0,1% Wellendurchmesser dW um den gleichen Wert reduzieren, damit das Lagerspiel erhalten bleibt. Bei Temperaturen unter 0 °C wird das Gehäuse stärker beansprucht; die zulässige Gehäusespannung darf nicht überschritten werden.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://ktw-gornau.de/media/files/PDF-Dateien/Broschuere_Kunststoffe_Gleitlager.pdf",
+      "stelle": "KTW Gornau – Gleitlager aus Kunststoff, Abschnitt 2.3 Zuschläge (S. 63)",
+      "zitat": "Für Gleitlager, die in Umgebungen mit erhöhten Temperaturen eingesetzt werden sollen, ist bei [...] der Dimensionierung eine entsprechende Maßverän- [...] derung aufgrund von Wärmedehnung zu berücksichti- [...] Die so rechnerisch bestimmte Maßänderung muss dem Betriebslagerspiel zugeschlagen werden.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.igus.de/gleitlager/wiki/toleranzen",
+      "stelle": "igus Gleitlager-Wiki – Einbau und Toleranzen",
+      "zitat": "iglidur Gleitlager sind Einpressbuchsen, die mit Übermaß in eine H7-tolerierte Aufnahme eingepresst werden. Für die Wellen wird mindestens eine h9 Toleranz empfohlen. Der Innendurchmesser der Gleitlager stellt sich erst nach dem Einpressen in die H7-Aufnahmebohrung ein. Das Einpressübermaß kann bis zu 2 % des Innendurchmessers betragen.",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "Beim Einpressen einer Lagerbuchse in ein Gehäuse ohne anschließende Nachbearbeitung schnürt der Fugen-Kontaktdruck p_1 den Buchsen-Innendurchmesser D ein, sodass sich das relative Lagerspiel um den negativen Anteil Δψ_P verringert (Quelle 1, Quelle 2, Quelle 5). Im Betrieb überlagert sich zusätzlich die unterschiedliche Wärmeausdehnung zwischen Lager bzw. Gehäuse (α_LB, T_B) und Welle (α_LJ, T_J) über Δψ_T, weshalb beide Anteile zum mittleren Ausgangsspiel ψ' addiert werden (Quelle 1, Quelle 3, Quelle 4).",
+  "ausnahmen": "(1) Dünnwandige eingepresste Buchsen: Ist die Lagerdicke deutlich geringer als die Dicke des Lagergehäuses, folgt die Buchse der Gehäusedehnung, weshalb in der Berechnung als Lagerwerkstoff der Gehäusewerkstoff anzusetzen ist (Quelle 2). (2) Nachbearbeitung nach dem Einpressen und Gehäuseaufweitung: MITCalc beschreibt die Änderung des Innendurchmessers durch das Einpressen nur für Lager, die danach nicht weiter bearbeitet werden; umgekehrt vernachlässigen die einfachen Gleichungen [12] und [13] bei PERMAGLIDE die elastische Aufweitung der Gehäusebohrung (Quelle 2, Quelle 3). (3) Temperatur- und Werkstoffeinflüsse: Bei hohen Temperaturen empfiehlt PERMAGLIDE je 100 °C Übertemperatur bei Stahl-/Gusseisengehäusen eine Verminderung von d_W um 0,008 mm, bei Bronze- oder Aluminiumgehäusen eine Reduktion von d_G und d_W um 0,05 % bzw. 0,1 % (bei Aluminiumgehäusen wird zudem unter 0 °C das Gehäuse stärker beansprucht); für Kunststoffgleitlager verlangt KTW Gornau, die rechnerisch bestimmte Maßänderung aus Wärmedehnung dem Betriebslagerspiel zuzuschlagen (Quelle 3, Quelle 4).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "radialgleitlager_uebergangsdrehzahl_sommerfeldzahl_hmin"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlagerbuchsen_wandstaerke_einpressuebermass_gehaeuse"
+    }
+  ]
+}

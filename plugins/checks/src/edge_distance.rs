@@ -15,7 +15,15 @@ use serde_json::{Value, json};
 const CATALOG_ENTRY: &str = include_str!("../../../katalog/eintraege/schrauben/randabstand_bohrung_kante.json");
 pub const RULE: &str = "hole_edge_distance";
 
-fn check_body(body: &Value, ex: &Extracted, factor: f64, source: &Value) -> Vec<Value> {
+/// The factor for one hole and whether the material's basis holds for it: an explicit factor wins over the profile's; a material's
+/// can hold for smooth through holes only (EN 1993-1-8, bolt clearance holes).
+pub fn factor_of(h: &Hole, factor: Option<f64>, profile: &Profile) -> (f64, bool) {
+    let smooth = h.closed_side.is_none() && !h.is_blind && h.thread.is_none() && !truthy(&h.feature["definition"]["thread"]);
+    let other = if smooth { None } else { profile.cfg["other_edge_distance_factor"].as_f64() };
+    (factor.or(other).or(profile.cfg["hole_edge_distance_factor"].as_f64()).unwrap_or(1.5), smooth)
+}
+
+fn check_body(body: &Value, ex: &Extracted, factor: Option<f64>, profile: &Profile, source: &Value) -> Vec<Value> {
     let (dists, unasked) = distances(body, ex);
     let mut out: Vec<Value> = ex.guess_finding(RULE, body).or(unasked.as_ref().map(|why| edges_unasked(RULE, body, why))).into_iter().collect();
     if !source.is_null() { for f in &mut out { f["source"] = source.clone() } }
@@ -25,20 +33,26 @@ fn check_body(body: &Value, ex: &Extracted, factor: f64, source: &Value) -> Vec<
         if dist.edge_dist.is_infinite() { continue }
         let (d, closed) = (h.diameter(), h.closed_side);
         let (min_dist, nearest) = (dist.edge_dist, &dist.nearest);
+        let (used, smooth) = factor_of(h, factor, profile);
+        let basis = if factor.is_some() || !smooth { "" } else { profile.basis(RULE) };
+        let factor = used;
         let req = factor * d;
         let what = if closed.is_some() { "Slot end" } else { "Hole" };
         let fail = min_dist < req - 1e-4;
-        let message = if fail {
-            format!("{what} edge distance {min_dist:.2} mm < {req:.2} mm ({factor:.1} × d for Ø {d:.1} mm) to face {nearest}")
+        let unread = fail && h.unread; // the bore is narrower than `d`: no number to fail on
+        let message = if unread {
+            format!("Hole edge distance {min_dist:.2} mm to face {nearest} not checked: the hole's diameter could not be read")
+        } else if fail {
+            format!("{what} edge distance {min_dist:.2} mm < {req:.2} mm ({factor:.1} × d{basis} for Ø {d:.1} mm) to face {nearest}")
         } else {
-            format!("{what} edge distance {min_dist:.2} mm >= {req:.2} mm ({factor:.1} × d for Ø {d:.1} mm)")
+            format!("{what} edge distance {min_dist:.2} mm >= {req:.2} mm ({factor:.1} × d{basis} for Ø {d:.1} mm)")
         };
         let mut finding = json!({
-            "status": if fail { "fail" } else { "ok" },
+            "status": if unread { "warn" } else if fail { "fail" } else { "ok" },
             "location": {"point": h.point, "face": h.faces[0]},
             "message": message,
             "value": round4(min_dist),
-            "threshold": round4(req),
+            "threshold": (!unread).then(|| round4(req)),
             "rule": RULE,
         });
         if !source.is_null() { finding["source"] = source.clone() }
@@ -47,12 +61,12 @@ fn check_body(body: &Value, ex: &Extracted, factor: f64, source: &Value) -> Vec<
     out
 }
 
-pub fn check(design: &Design, factor: f64, want_debug: bool) -> Result<Value, PluginError> {
-    let source = rule_source(CATALOG_ENTRY);
+pub fn check(design: &Design, factor: Option<f64>, profile: &Profile, want_debug: bool) -> Result<Value, PluginError> {
+    let source = if factor.is_some() { rule_source(CATALOG_ENTRY) } else { profile_source(CATALOG_ENTRY, RULE, profile) };
     let mut findings = Vec::new();
     let mut debug = Vec::new();
     for (body, ex) in &design.bodies {
-        findings.extend(check_body(body, ex, factor, &source));
+        findings.extend(check_body(body, ex, factor, profile, &source));
         debug.extend(ex.debug.iter().cloned());
     }
     let status = if findings.iter().any(|f| f["status"] == "fail") { "fail" }

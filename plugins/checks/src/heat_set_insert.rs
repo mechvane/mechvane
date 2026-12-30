@@ -64,7 +64,7 @@ fn m_size_in(text: &str) -> Option<String> {
 }
 
 /// `(?:^|[_ -])(insert|ruthex|gewindeeinsatz|einschmelz)(?:[_ -]|$)` (ignore case): the name has one of the words as a part.
-fn name_marks_insert(name: &str) -> bool {
+pub fn name_marks_insert(name: &str) -> bool {
     name.to_lowercase().split(['_', ' ', '-']).any(|p| matches!(p, "insert" | "ruthex" | "gewindeeinsatz" | "einschmelz"))
 }
 
@@ -103,6 +103,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
         let src = profile_source(CATALOG_ENTRY, RULE, profile);
         for (body, ex) in &design.bodies {
             findings.extend(ex.guess_finding(RULE, body).map(|f| finding(f, &src)));
+            findings.extend(ex.unsplit_finding(RULE, body).map(|f| finding(f, &src)));
             for h in &ex.holes {
                 if h.has_cbore() { continue }
                 let defn = &h.feature["definition"];

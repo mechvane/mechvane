@@ -1,0 +1,130 @@
+{
+  "id": "kegelverbindung_drehmoment_axialkraft_kegelwinkel_reibwert",
+  "aussage": "Bei einer Kegelpressverbindung erzeugt eine Schraube oder Mutter eine Axialkraft, die für die flächenförmige Fugenpressung sorgt (Quelle 1). Aus der Axialkraft F_a, dem mittleren Kegeldurchmesser d_m, dem eingeschlossenen (vollen) Kegelwinkel α und dem Reibwinkel ρ = arctan(μ) folgt das übertragbare Drehmoment M_t = F_a · d_m · sin ρ / (2 · sin(ρ + α/2)); bei N und mm ergibt sich Nmm (Quelle 1). Bei gegebenem Drehmoment ist die Fugenpressung p = 2 · M_t · cos(α/2) / (μ · π · d_m² · l_k) mit der Kegellänge l_k (Quelle 1). Selbsthemmung liegt bei α/2 < arctan(μ_a) vor (Quelle 1). Für Spannsätze gibt Hakon zur überschlägigen Prüfung die Normalkraft N = F_v · i / (tan β + μ_k) an, mit Vorspannkraft F_v je Schraube, Schraubenanzahl i und Konusreibwert μ_k; die Formel muss dem Aufbau des Spannsatzes angepasst werden (Quelle 2). β steht hier für den von Hakon mit α bezeichneten „Kegelwinkel der Konen“: Die Quelle sagt nicht, ob der volle oder der halbe Winkel gemeint ist; nach dem Kräftegleichgewicht ist es die Neigung der Konusfläche zur Achse (eigene Herleitung). Daraus folgt M_t = N · μ_W · d / 2 mit dem Wellenreibwert μ_W; bei gleichzeitiger Axialkraft F_ax bleibt M_tres = sqrt(M_t² − (F_ax · d / 2)²) (Quelle 2). Nm ergeben sich mit d in m, mit d in mm sind es Nmm. Für die erforderliche mittlere Fugenpressung unter Umfangskraft F_t = 2 · M_t / d_m und Axialkraft F_ax gibt Bladt mit H = tan(α/2) / μ < 1, A = π · ((d_max + d_min) / 2) · η · l_F und der Sicherheit S = 2,0 bis 3,0 an: p_erf = S / (μ · A · (1 − H²)) · [H · F_ax + sqrt(F_ax² + F_t² · (1 − H²))] (Quelle 3). Als Haftreibwert Stahl/Stahl legt Hakon seinen Katalogwerten geölt μ = 0,12 bis 0,14 zugrunde (Quelle 2); Bladt nennt für Stahl/Stahl μ ≈ 0,08 bis 0,15 (typisch 0,12) im Gesamtbereich 0,06 < μ < 0,35 (Quelle 3).",
+  "werte": [
+    {
+      "name": "Übertragbares Drehmoment M_t aus Axialkraft F_a, mittlerem Durchmesser d_m, Kegelwinkel α (voll) und Reibwinkel ρ (schweizer-fn)",
+      "wert": "F_a · d_m · sin ρ / (2 · sin(ρ + α/2))",
+      "einheit": "Nmm"
+    },
+    {
+      "name": "Fugenpressung p bei gegebenem Drehmoment M_t (schweizer-fn)",
+      "wert": "2 · M_t · cos(α/2) / (μ · π · d_m² · l_k)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Normalkraft N am Spannsatz aus Vorspannkraft F_v, Schraubenanzahl i, Konusneigung β und Konusreibwert μ_k (Hakon)",
+      "wert": "F_v · i / (tan β + μ_k)",
+      "einheit": "N"
+    },
+    {
+      "name": "Übertragbares Drehmoment M_t aus Normalkraft N, Wellenreibwert μ_W und Durchmesser d in m (Hakon)",
+      "wert": "N · μ_W · d / 2",
+      "einheit": "Nm"
+    },
+    {
+      "name": "Resultierendes übertragbares Drehmoment M_tres bei gleichzeitiger Axialkraft F_ax, d in m (Hakon)",
+      "wert": "sqrt(M_t² − (F_ax · d / 2)²)",
+      "einheit": "Nm"
+    },
+    {
+      "name": "Erforderliche mittlere Fugenpressung p_erf am Kegelpressverband unter kombinierter Last mit H = tan(α/2) / μ < 1 (Bladt)",
+      "wert": "S / (μ · A · (1 − H²)) · [H · F_ax + sqrt(F_ax² + F_t² · (1 − H²))]",
+      "einheit": "MPa"
+    },
+    {
+      "name": "Sicherheit S für die Kraftübertragung (Bladt)",
+      "bereich": [
+        2.0,
+        3.0
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Katalog-Haftreibungswert μ (Stahl/Stahl, geölt) bei Spannsätzen (Hakon)",
+      "bereich": [
+        0.12,
+        0.14
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Typischer Haftreibungswert μ (Stahl/Stahl) am Kegelpressverband (Bladt)",
+      "bereich": [
+        0.08,
+        0.15
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Gesamter Bereich des Haftreibungswerts μ am Kegelpressverband (Bladt)",
+      "bereich": [
+        0.06,
+        0.35
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Effektivitätsfaktor η der Pressungsfläche durch Fasen und Nuten (Bladt)",
+      "wert": "0,90 bis 0,95",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Metallische Werkstoffe"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Montage"
+    ],
+    "feature": [
+      "Kegelpressverbindung",
+      "Kegel",
+      "Spannsatz",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/kegelpressverbindung/kegelpressverbindung.php",
+      "stelle": "Abschnitte Kegelpressverbindung, Fugenpressung und Übertragbares Drehmoment; die Formeln stehen nur als Bilder (mt_axialkraft_form.png, pfuge_mt_form.png), vom Bild abgelesen",
+      "zitat": "Die Fugenpressung wird durch eine Schraube oder Mutter erzeugt die eine Axialkraft bewirkt, die für eine flächenförmige Fugenpressung sorgt. [...] Die Kegelverjüngung kann entweder als Kegelverhältnis 1 : x oder durch den eingeschlossenen Kegelwinkel α angegeben werden. [...] Selbsthemmung: α / 2 < arctan μa [...] lk = Kegellänge (mm) [...] Bei gegebener Drehmomentbelastung lässt sich die Fugenpressung wie folgt berechnen. [...] Bei gegebener Axialkraft z. B. durch das Anziehdrehmoment der Schraube, kann das übertragbare Drehmoment wie folgt berechnet werden. [...] ρ  = Reibwinkel (°) = arctan (μ)",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.hakon-spannsaetze.de/downloads/berechnung_spannsatz.pdf",
+      "stelle": "Seite 1 (Formelzeichen), Seite 2 (Haftreibungswert, Normalkraft) und Seite 3 (Drehmoment, Resultierendes Drehmoment); Formeln als Formelsatz, von der Seite abgelesen",
+      "zitat": "Die Schraubenvorspannkräfte erzeugen die notwendige [...] Normalkraft, die zur Übertragung des Drehmomentes [...] erforderlich ist. [...] Die Formel für die Normalkraft muss dem [...] Aufbau des Spannsatzes entsprechend ange- [...] passt werden. [...] Kegelwinkel der Konen [...] Die Katalogwerte basieren auf folgende [...] Haftreibungswerte: [...] geölt für Stahl / Stahl: µ = 0,12 bis 0,14 [...] Das vom Spannsatz übertragbare Drehmoment [...] Von der Spannverbindung übertragbares Drehmoment",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.jbladt.de/app/download/9672011022/3_required_pressure_01.pdf",
+      "stelle": "Seite 1 (Formelzeichen und Belastungsübertragung an einem Kegelpressverband); Formeln als Formelsatz, von der Seite abgelesen",
+      "zitat": "Erforderliche mittlere Pressung zur Kraftübertragung durch eine Kegelverbindung - Required mean pressure for the force transmission by means of a cone friction clutch [...] Effektivität der Pressungsfläche (Reduzierung durch Fasen, Nuten usw.) [...] 0,06 < 𝜇 < 0,35 (𝑆𝑡⁄𝑆𝑡 : 𝜇 ≈ 0,08 … 𝟎, 𝟏𝟐 … 0,15 ), tan 𝛼 = 1⁄10 … . 1/40, 𝑆 = 2,0 … 3,0 [...] 0,90. . .0,95 [...] Zylindrische Pressfuge / cylindrical joint : 𝛼 = 0",
+      "abgerufen": "2026-12-29"
+    }
+  ],
+  "begruendung": "Die durch Schraube oder Mutter erzeugte Axialkraft presst die geneigten Kegelflächen aufeinander; die Reibung in der Fuge überträgt das Drehmoment (Quelle 1, Quelle 2). Haftreibwert und Kegelwinkel bestimmen das übertragbare Moment und die Selbsthemmung (Quelle 1, Quelle 3).",
+  "ausnahmen": "(1) Ohne Selbsthemmung (α/2 >= arctan μ_a) muss die Fugenpressung dauerhaft durch Schraube oder Mutter gehalten werden (eigene Folgerung aus der Selbsthemmungsbedingung in Quelle 1). (2) Zylindrischer Grenzfall: Für α = 0 (d_max = d_min) ist H = 0, eine zylindrische Pressfuge (Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "nabenmutter_kegeliges_wellenende_vorspannen_sichern"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "din1448_1_kegelige_wellenenden_aussengewinde"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbindung_torsionsmoment_fugendruck_durchmesserverhaeltnis"
+    }
+  ]
+}

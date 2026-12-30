@@ -215,9 +215,10 @@ def move_params(m):
     """occurrence.move parameters that set an occurrence's local transform to `m`."""
     t = m[3][:3]
     cos_a = max(-1.0, min(1.0, (m[0][0] + m[1][1] + m[2][2] - 1.0) / 2.0))
-    angle = math.acos(cos_a)
+    axis = [m[1][2] - m[2][1], m[2][0] - m[0][2], m[0][1] - m[1][0]]  # 2 sin(angle) long
+    angle = math.atan2(norm(axis) / 2.0, cos_a)  # acos is blunt near 0: it gave a turn of 1e-8 about no axis (#485)
     out = {"translate": t, "space": "local", "base_transform": IDENTITY}
-    if abs(angle) < 1e-12:
+    if angle < 1e-9:
         return out
     if abs(math.pi - angle) < 1e-6:
         k = [math.sqrt(max(0.0, (m[i][i] + 1.0) / 2.0)) for i in range(3)]
@@ -226,8 +227,6 @@ def move_params(m):
             if j != i and m[i][j] + m[j][i] < 0:
                 k[j] = -k[j]
         axis = k
-    else:
-        axis = [m[1][2] - m[2][1], m[2][0] - m[0][2], m[0][1] - m[1][0]]
     return dict(out, axis=axis, angle=angle)
 
 
@@ -267,7 +266,8 @@ _eval_length = eval_length
 
 
 def group_cylindrical_faces(cyl_faces: list[dict]) -> list[list[dict]]:
-    """Group cylindrical faces sharing an axis line and radius into logical cylinder groups."""
+    """Group cylindrical faces sharing an axis line and radius into logical cylinder groups. Wherever they lie on that line:
+    holes from two sides come as one group, see split_at_material."""
     groups = []
     used = set()
     for i, f1 in enumerate(cyl_faces):
@@ -287,6 +287,142 @@ def group_cylindrical_faces(cyl_faces: list[dict]) -> list[list[dict]]:
                 used.add(j)
         groups.append(grp)
     return groups
+
+
+def edge_ends(edges: list[dict]) -> list[tuple[str, list]]:
+    """Each edge's name without its number and its known points (start, middle, end), for axial_pieces."""
+    return [(edge_base(e["name"]), [p for p in (e.get("start"), e.get("mid"), e.get("end")) if p]) for e in edges]
+
+
+def axial_pieces(grp: list[dict], ends: list[tuple[str, list]]) -> list[tuple[float, float, list[dict]]] | None:
+    """The pieces of a group of group_cylindrical_faces along its axis, in order: (from, to, faces), measured from the first face's
+    origin. More than one: a gap without any wall of this bore. None for a face with nothing to measure. `ends`: see edge_ends."""
+    o, axis = grp[0]["cylinder"]["origin"], unit(grp[0]["cylinder"]["axis"])
+    spans = []
+    for f in grp:
+        pts = [f["centroid"]] if f.get("centroid") else []
+        pts += [p for name, at in ends if edge_touches(name, f["name"]) for p in at]
+        at = [dot(sub(p, o), axis) for p in pts]
+        if not at:
+            return None
+        spans.append((min(at), max(at), f))
+    pieces = []
+    for lo, hi, f in sorted(spans, key=lambda s: s[:2]):
+        if pieces and lo < pieces[-1][1] + 1e-3:
+            pieces[-1] = (pieces[-1][0], max(pieces[-1][1], hi), pieces[-1][2] + [f])
+        else:
+            pieces.append((lo, hi, [f]))
+    return pieces
+
+
+def _in_wider_bore(a: list[dict], b: list[dict], faces: list[dict], ends: list[tuple[str, list]]) -> bool:
+    """Whether two pieces of a bore open into the same wider bore of a hole feature that crosses it: nothing but air between them."""
+    c = a[0]["cylinder"]
+    for f in faces:
+        o = f.get("cylinder")
+        if not o or ":bore:" not in f["name"] or parallel(c["axis"], o["axis"], tol=1e-3):
+            continue
+        apart = abs(dot(sub(o["origin"], c["origin"]), unit(cross(c["axis"], o["axis"]))))
+        if apart + c["radius"] < o["radius"] - 1e-3 and all(
+                any(edge_touches(n, f["name"]) and any(edge_touches(n, x["name"]) for x in piece) for n, _ in ends) for piece in (a, b)):
+            return True
+    return False
+
+
+def split_at_material(session, body_name: str, groups: list[list[dict]], faces: list[dict], edges: list[dict],
+                      problems: list[str] | None = None) -> list[list[dict]]:
+    """The groups of group_cylindrical_faces, cut where the body's material lies all around between two pieces: blind holes drilled
+    towards each other are two holes, and so are the recesses at both ends of a narrower bore. A bore interrupted by a slot, a cross
+    hole or a wider pocket stays one (#492, #496). When SolidCraft refuses to look, nothing is cut: a warning, or the reason in `problems`."""
+    parts, gaps, ends = [], [], None  # per group its pieces in order; (group, piece before the gap, points just inside the wall by place)
+    for gi, grp in enumerate(groups):
+        # a rounding is no hole, whatever lies between its pieces
+        if len(grp) > 1 and not any(blend_parts(f["name"]) is not None or is_bend_face(f["name"]) for f in grp):
+            ends = ends if ends is not None else edge_ends(edges)
+            pieces = axial_pieces(grp, ends) or [(0.0, 0.0, grp)]
+        else:
+            pieces = [(0.0, 0.0, grp)]
+        parts.append([fs for *_, fs in pieces])
+        if len(pieces) < 2:
+            continue
+        o, axis, r = grp[0]["cylinder"]["origin"], unit(grp[0]["cylinder"]["axis"]), grp[0]["cylinder"]["radius"]
+        u = unit(cross(axis, [1, 0, 0] if abs(axis[0]) < 0.7 else [0, 1, 0]))
+        w = cross(axis, u)
+        ring = [scale(d, 0.99 * r) for d in (u, w, scale(u, -1), scale(w, -1))]
+        everywhere = None
+        for k, (a, b) in enumerate(zip(pieces, pieces[1:])):
+            if _in_wider_bore(a[2], b[2], faces, ends):
+                continue
+            if everywhere is None:
+                everywhere = sorted(t for d in ([0.0, 0.0, 0.0], *ring) for t in _axis_stops(add(o, d), axis, faces))
+                steps = 1 if all(_solved(f) for f in faces) else 8
+            stops = sorted([a[1] + (b[0] - a[1]) * i / steps for i in range(steps + 1)] + [t for t in everywhere if a[1] < t < b[0]])
+            for t in ((x + y) / 2 for x, y in zip(stops, stops[1:]) if y - x > 1e-6):
+                gaps.append((gi, k, [add(add(o, scale(axis, t)), d) for d in ring]))
+    if not gaps:
+        return groups
+    # the axis alone is not enough: a pin may stand in a ring pocket or cross a slot, a narrower bore go on (#496); a wall is there
+    # all around. First one point per place, the others only where that one is in the material: a plugin run has a budget of them
+    try:
+        first = _classes(session, body_name, [pts[0] for *_, pts in gaps])
+        gaps = [x for x, c in zip(gaps, first) if c == "inside"]
+        rest = _classes(session, body_name, [p for *_, pts in gaps for p in pts[1:]])
+    except Exception as e:
+        if _needs_probe_fallback(e):  # an older SolidCraft
+            return groups
+        if problems is not None:
+            problems.append(str(e).strip().split("\n")[0][:200])
+        else:
+            warnings.warn(f"split_at_material: classify_points failed ({e}); holes drilled towards each other may be listed as one",
+                          UserWarning, stacklevel=2)
+        return groups
+    walls = {(gi, k) for i, (gi, k, _) in enumerate(gaps) if rest[3 * i:3 * i + 3] == ["inside"] * 3}
+    out = []
+    for gi, (grp, pieces) in enumerate(zip(groups, parts)):
+        if not any((gi, k) in walls for k in range(len(pieces))):
+            out.append(grp)
+            continue
+        split = [[]]
+        for k, piece in enumerate(pieces):
+            split[-1] += piece
+            if (gi, k) in walls:
+                split.append([])
+        order = {f["name"]: i for i, f in enumerate(grp)}  # as SolidCraft lists the faces, not along the axis
+        out += sorted((sorted(fs, key=lambda f: order[f["name"]]) for fs in split), key=lambda fs: order[fs[0]["name"]])
+    return out
+
+
+def _solved(f: dict) -> bool:
+    """Whether _axis_stops knows where a line meets this face's surface; the rest is searched in even steps."""
+    return bool(f.get("cylinder") or (f.get("cone") or {}).get("apex") or f.get("plane_normal") and f.get("point"))
+
+
+def _axis_stops(o: list[float], axis: list[float], faces: list[dict]) -> list[float]:
+    """Places along a line where it may change between material and air: where it meets the faces' surfaces."""
+    at = []
+    for f in faces:
+        c, cone, n, p = f.get("cylinder"), f.get("cone"), f.get("plane_normal"), f.get("point")
+        if c:
+            a = unit(c["axis"])
+            d, m = sub(axis, scale(a, dot(axis, a))), sub(o, c["origin"])
+            m = sub(m, scale(a, dot(m, a)))
+            dd, dm = dot(d, d), dot(d, m)
+            disc = dm * dm - dd * (dot(m, m) - c["radius"] ** 2)
+            if dd > 1e-12 and disc >= 0:
+                at += [(-dm + k * math.sqrt(disc)) / dd for k in (-1, 1)]
+        elif cone and cone.get("apex"):
+            a, m = unit(cone["axis"]), sub(o, cone["apex"])
+            k = math.cos(math.radians(cone["half_angle_deg"])) ** 2
+            da, ma = dot(axis, a), dot(m, a)
+            qa, qb, qc = da * da - k, da * ma - k * dot(axis, m), ma * ma - k * dot(m, m)
+            disc = max(0.0, qb * qb - qa * qc) if qb * qb - qa * qc > -1e-9 else -1.0  # through the apex it is zero
+            if abs(qa) > 1e-12 and disc >= 0:
+                at += [(-qb + s * math.sqrt(disc)) / qa for s in (-1, 1)]
+            elif abs(qb) > 1e-12 and disc >= 0:
+                at.append(-qc / (2 * qb))
+        elif n and p and abs(dot(n, axis)) > 1e-6:
+            at.append(dot(sub(p, o), n) / dot(axis, n))
+    return at
 
 
 def cylinder_group_length(grp: list[dict]) -> float:
@@ -590,6 +726,22 @@ def _classify_groups_probe_cuts(session, body_name: str, candidates: list[tuple]
                       UserWarning, stacklevel=3)
 
 
+def _thread_in_group(th: dict, grp: list[dict], body_name: str) -> bool:
+    """Whether an internal thread is cut into this cylinder. The same axis is not enough: the outside of a shaft or bush with a
+    thread in its end shares it (#476), so the thread's drill radius and its stretch along the axis must be the cylinder's."""
+    c = grp[0]["cylinder"]
+    axis = unit(c["axis"])
+    if (not th.get("internal") or th.get("body") not in (None, body_name) or dist_to_line(th["axis_point"], c["origin"], axis) >= 0.05
+            or (th.get("axis") and not parallel(th["axis"], axis, tol=1e-3)) or abs(th.get("radius", c["radius"]) - c["radius"]) >= 0.05):
+        return False
+    if not th.get("axis") or any(not f.get("centroid") for f in grp):
+        return True
+    ts = [dot(add(th["axis_point"], scale(unit(th["axis"]), th.get(k, 0.0))), axis) for k in ("start", "end")]
+    area = sum(f["area"] for f in grp)
+    mid, half = sum(f["area"] * dot(f["centroid"], axis) for f in grp) / area, cylinder_group_length(grp) / 2.0
+    return min(max(ts), mid + half) - max(min(ts), mid - half) > -0.05
+
+
 def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
                          timeline_map: dict, threads: list[dict] = None,
                          bbox: dict = None, probe: bool = True, keep_open: bool = False,
@@ -637,7 +789,7 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
 
         p0 = grp[0]["cylinder"]["origin"]
         axis = unit(grp[0]["cylinder"]["axis"])
-        if threads and any(th.get("internal") for th in threads if dist_to_line(th["axis_point"], p0, axis) < 0.05):
+        if any(_thread_in_group(th, grp, body_name) for th in threads or []):
             is_hole[idx] = True
             continue
 
@@ -727,12 +879,23 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
     return is_hole
 
 
+def edge_base(name: str) -> str:
+    """The edge name without the number that tells several edges between the same two faces apart ("F1:side:l1|F1:side:a1~2", #477)."""
+    return re.sub(r"~\d+$", "", name)
+
+
+def names_face(edge_name: str, face_name: str) -> bool:
+    """Whether face_name is one of the faces in an edge name taken as it is: see edge_touches."""
+    return (edge_name == face_name or edge_name.startswith(face_name + "|") or edge_name.endswith("|" + face_name)
+            or face_name in edge_name.split("|"))
+
+
 def edge_touches(edge_name: str, face_name: str) -> bool:
     """Whether an edge named "<face A>|<face B>" borders face_name. Face names can themselves contain "|"
     (a chamfer or fillet between two faces: "F2:blend:F1:+x|F1:+z"), so splitting the edge name at "|"
-    is not enough."""
-    return (edge_name == face_name or edge_name.startswith(face_name + "|") or edge_name.endswith("|" + face_name)
-            or face_name in edge_name.split("|"))
+    is not enough. The number at the end of one of several edges between the same two faces belongs to the edge, not to its second
+    face (#486); in designs of old versions a face name can end in such a number too, so the name is tried as it is first."""
+    return names_face(edge_name, face_name) or "~" in edge_name and names_face(edge_base(edge_name), face_name)
 
 
 def _classes(session, body_name: str, points: list[list[float]]) -> list[str]:
@@ -743,6 +906,113 @@ def _classes(session, body_name: str, points: list[list[float]]) -> list[str]:
     if len(out) != len(points):
         raise ValueError("inspect.classify_points: answers are missing")
     return out
+
+
+def planar_face_normal(face: dict, edges: list[dict]) -> tuple[list[float], float] | None:
+    """Unoriented unit plane normal and probe step for a face whose edges are all straight and coplanar,
+    or None when any edge is curved, degenerate, or out of plane (or the face's own point/centroid is).
+    Used when SolidCraft (>= 0.72) reports `surface_type == "other"` with `plane_normal: None` on planar chamfers (#518)."""
+    name = face.get("name")
+    if not name:
+        return None
+    f_edges = [e for e in edges if edge_touches(e.get("name", ""), name)]
+    if len(f_edges) < 3:
+        return None
+    dirs = []
+    pts = []
+    min_chord = math.inf
+    for e in f_edges:
+        s, t = e.get("start"), e.get("end")
+        if not s or not t:
+            return None
+        d = sub(t, s)
+        chord = norm(d)
+        if chord < 1e-6:
+            return None
+        tol = max(1e-4, 1e-5 * chord)
+        length, mid = e.get("length"), e.get("mid")
+        if length is None and mid is None:
+            return None
+        if length is not None and (length < 1e-6 or abs(length - chord) > tol):
+            return None
+        if mid is not None:
+            if dist_to_line(mid, s, d) > tol:
+                return None
+            along = dot(sub(mid, s), scale(d, 1.0 / chord))
+            if along < -tol or along > chord + tol:
+                return None
+            pts.append(mid)
+        dirs.append((d, chord))
+        pts.extend((s, t))
+        if chord < min_chord:
+            min_chord = chord
+    best = None
+    best_norm = 0.0
+    for i in range(len(dirs)):
+        di, li = dirs[i]
+        for dj, lj in dirs[i + 1:]:
+            c = cross(di, dj)
+            cn = norm(c)
+            # nearly parallel pairs drop out before the choice: two long sides of a narrow chamfer would beat its short edge
+            if cn > best_norm and cn / (li * lj) > 1e-3:
+                best_norm = cn
+                best = c
+    if best is None or best_norm <= 1e-9:
+        return None
+    n = unit(best)
+    p0 = face.get("point") or pts[0]
+    for k in ("point", "centroid"):
+        if face.get(k):
+            pts.append(face[k])
+    if any(abs(dot(sub(p, p0), n)) > 1e-3 for p in pts):
+        return None
+    eps = max(1e-4, min(0.01, 0.1 * min_chord))
+    return n, eps
+
+
+def fill_plane_normals(session, body_name: str, faces: list[dict], edges: list[dict]) -> list[dict]:
+    """Fill in `plane_normal` on planar `surface_type == "other"` faces where SolidCraft (>= 0.72) leaves it null (#518).
+    Only faces whose edges are all straight and coplanar qualify; the outward direction is verified via
+    `inspect.classify_points` on offset points (one batched call per body)."""
+    cands = []
+    for f in faces:
+        if (f.get("plane_normal") or f.get("surface_type") != "other"
+                or f.get("cylinder") or f.get("cone") or f.get("sphere") or f.get("torus")):
+            continue
+        pt = f.get("point") or f.get("centroid")
+        if not pt:
+            continue
+        res = planar_face_normal(f, edges)
+        if res is not None:
+            n, eps = res
+            cands.append((f, pt, n, eps))
+    if not cands or not session or not body_name:
+        return faces
+    points = [p for _, pt, n, eps in cands for p in (add(pt, scale(n, eps)), sub(pt, scale(n, eps)))]
+    try:
+        cls = _classes(session, body_name, points)
+    except Exception:
+        return faces
+    for i, (f, _, n, _) in enumerate(cands):
+        plus, minus = cls[2 * i], cls[2 * i + 1]
+        if plus == "outside" and minus == "inside":
+            f["plane_normal"] = n
+        elif plus == "inside" and minus == "outside":
+            f["plane_normal"] = scale(n, -1.0)
+    return faces
+
+
+def radius_at(h: dict, t: float) -> float:
+    """Radius of a hole at the height t (point times axis). A hole of which only the countersink is left has `cone`: (height of the tip,
+    radius per mm from there, lowest and highest height) (#488)."""
+    cone = h.get("cone")
+    return abs(t - cone[0]) * cone[1] if cone else h["radius"]
+
+
+def widest_radius(h: dict, lo: float = -math.inf, hi: float = math.inf) -> float:
+    """The largest radius of a hole between two heights, within the hole."""
+    cone = h.get("cone")
+    return max(radius_at(h, min(max(t, cone[2]), cone[3])) for t in (lo, hi)) if cone else h["radius"]
 
 
 def _nearest_between_axes(a: dict, b: dict) -> tuple[float, list[float]] | None:
@@ -773,7 +1043,7 @@ def thin_radial_walls(session, body_name: str, holes: list[dict], limits: list[f
     for j, h in enumerate(holes):
         if limits[j] <= 2 * skin:
             continue
-        axis, n = h["axis"], max(24, min(240, 4 * math.ceil(math.pi * h["radius"] / 2)))
+        axis, n = h["axis"], max(24, min(240, 4 * math.ceil(math.pi * widest_radius(h) / 2)))
         u = unit(cross(axis, [1.0, 0.0, 0.0] if abs(axis[0]) < 0.9 else [0.0, 1.0, 0.0]))
         v = cross(axis, u)
         for o in holes:
@@ -786,8 +1056,12 @@ def thin_radial_walls(session, body_name: str, holes: list[dict], limits: list[f
                 a = 2 * math.pi * i / n
                 rays.append((j, c, add(scale(u, math.cos(a)), scale(v, math.sin(a)))))
 
+    # where an open round (a circle segment) has no surface, there is no wall beside it (#476)
+    rays = [ray for ray in rays if arcs_face(holes[ray[0]].get("arcs"), add(ray[1], ray[2]), ray[1], holes[ray[0]]["axis"])]
+
     def at(ray, depth: float) -> list[float]:
-        return add(ray[1], scale(ray[2], holes[ray[0]]["radius"] + depth))
+        h = holes[ray[0]]
+        return add(ray[1], scale(ray[2], radius_at(h, dot(ray[1], h["axis"])) + depth))
 
     def ask(points):
         return _classes(session, body_name, points)
@@ -811,7 +1085,7 @@ def thin_radial_walls(session, body_name: str, holes: list[dict], limits: list[f
     beside = []
     for i, ray in enumerate(rays):
         j, c, way = ray
-        axis, r, step = holes[j]["axis"], holes[j]["radius"], hi[i] / 2
+        axis, r, step = holes[j]["axis"], radius_at(holes[j], dot(c, holes[j]["axis"])), hi[i] / 2
         a = min(step / r, math.pi / 4)
         across = cross(axis, way)
         for moved in ((j, add(c, scale(axis, step)), way), (j, add(c, scale(axis, -step)), way),

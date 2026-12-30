@@ -1,0 +1,1115 @@
+{
+ "comment": "Counter-test for #501: rounds that are widest at the very end of the hole, or cut off before they get that wide. Half, HalfTurned: the upper half of a bar with a diameter of 16 mm, 3 mm high; at the top its half width is sqrt(64 - 9) = 7.42 mm, less 6.6 mm of the countersink: 0.82 mm of wall. Below: the lower half. Segment: from 1 to 4 mm above the bar's axis, sqrt(64 - 16) - 6.6 = 0.33 mm. Shallow: a hole that stops 1 mm above the flat, the wider rest of the bar goes on below it. QuarterRound: an edge rounded over the whole thickness; the countersink breaks out. Near, Quarter: cut 0.02 and 0.25 mm above the bar's axis, still 0.82 mm. NearBelow: from 4 to 0.02 mm below the axis, 8 - 6.6 = 1.4 mm. Tilted: a bar leaning by 3 degrees, its axis 1 mm below the lower flat at the hole, sqrt(64 - (4 cos 3)^2) - 6.6 = 0.33 mm. Rising, Falling, Slab: cuts that lean across the bar by 26.6 and 19 degrees, 0.69 and 0.45 mm of wall at the top; Slab: both flats lean, 3.65 mm.",
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Half"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     -20,
+     -20
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     -20,
+     3
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     0,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     0,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     100,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "HalfTurned"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     80,
+     -20
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     80,
+     3
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     100,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     100,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "HalfTurned"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "25 deg",
+    "origin": [
+     0,
+     100,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     200,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Below"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     180,
+     -23
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     180,
+     0
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     200,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     200,
+     0
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 5
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Below"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "25 deg",
+    "origin": [
+     0,
+     200,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     300,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Segment"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     280,
+     -19
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     280,
+     4
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     300,
+     4
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     300,
+     4
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 5
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Segment"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "25 deg",
+    "origin": [
+     0,
+     300,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     400,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Shallow"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     380,
+     -20
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     380,
+     3
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     400,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 5,
+    "depth": 2
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Shallow"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "25 deg",
+    "origin": [
+     0,
+     400,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     500,
+     0
+    ],
+    "length": 40,
+    "width": 40,
+    "height": 3,
+    "operation": "new",
+    "body_name": "QuarterRound"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      20,
+      500,
+      3
+     ]
+    ],
+    "radius": 3
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     507.2,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "QuarterRound"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "25 deg",
+    "origin": [
+     0,
+     500,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     600,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Near"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     580,
+     -19.98
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     580,
+     3
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     600,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Near"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "25 deg",
+    "origin": [
+     0,
+     600,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     700,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Quarter"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     680,
+     -19.75
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     680,
+     3
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     700,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Quarter"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "25 deg",
+    "origin": [
+     0,
+     700,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     800,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "NearBelow"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     780,
+     -24
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     780,
+     -0.02
+    ],
+    "length": 70,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     800,
+     -0.02
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "NearBelow"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "25 deg",
+    "origin": [
+     0,
+     800,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     -29.9588859,
+     900,
+     -2.5700788
+    ],
+    "axis": [
+     0.99862953,
+     0,
+     0.05233596
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Tilted"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -45,
+     880,
+     3
+    ],
+    "length": 90,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -45,
+     880,
+     -20
+    ],
+    "length": 90,
+    "width": 40,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     900,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5,
+    "type": "countersink",
+    "cs_diameter": 13.2,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     1000,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Rising"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -15,
+     970,
+     -35.97507584
+    ],
+    "length": 90,
+    "width": 60,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Rising"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "26.565 deg",
+    "origin": [
+     0,
+     1000,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -15,
+     970,
+     7.1
+    ],
+    "length": 90,
+    "width": 60,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     1000,
+     7.1
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 1,
+    "type": "countersink",
+    "cs_diameter": 6,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     1100,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Falling"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -15,
+     1070,
+     -37.16344427
+    ],
+    "length": 90,
+    "width": 60,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Falling"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "19 deg",
+    "origin": [
+     0,
+     1100,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -15,
+     1070,
+     5
+    ],
+    "length": 90,
+    "width": 60,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     1099.5,
+     5
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 1,
+    "type": "countersink",
+    "cs_diameter": 10.6,
+    "cs_angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     1200,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Slab"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -15,
+     1170,
+     -39
+    ],
+    "length": 90,
+    "width": 60,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -15,
+     1170,
+     3
+    ],
+    "length": 90,
+    "width": 60,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Slab"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "angle": "26.565 deg",
+    "origin": [
+     0,
+     1200,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     1200,
+     3.35410047
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 1,
+    "type": "countersink",
+    "cs_diameter": 6,
+    "cs_angle": "90 deg"
+   }
+  }
+ ]
+}

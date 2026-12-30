@@ -76,6 +76,7 @@ Jedes fertige oder modifizierte Bauteil wird mit `check_design` gegen das gewäh
 Geprüfte Konstruktionsregeln:
 - **Randabstand von Bohrungen (`hole_edge_distance`):**
   - Regel: Lochachse zum freien Rand $e \ge 1{,}5 \times d$ (Bohrungsdurchmesser).
+  - Mit `profile="cnc_alu"` und `material="steel"` genügen für glatte Durchgangslöcher $1{,}2 \times d$ (EN 1993-1-8, Schraubenlöcher), in Kunststoff braucht die Wand dann $1{,}5\text{ mm}$.
   - Bei $d = 6\text{ mm}$ muss der Abstand Lochmitte zur Außenkante mindestens $9{,}0\text{ mm}$ betragen.
 - **Mindestwandstärke (`min_wall_thickness`):**
   - Regel: Wandstärke zwischen Bohrungswand und Außenkante ($e - r$) sowie zwischen zwei Bohrungen mindestens $1{,}2\text{ mm}$ (FDM, 3 Perimeter) bzw. $1{,}0\text{ mm}$ (CNC).

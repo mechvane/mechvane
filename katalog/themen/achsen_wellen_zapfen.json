@@ -143,8 +143,9 @@
       "id": "f16",
       "frage": "Welcher Mindestübergangsradius ist an reinen Wellenabsätzen ohne Freistich einzuhalten?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "Frei zugängliche Fachquellen (jus-spanntechnik.de, roymech.org, maschinenbau-wissen.de, hs-anhalt.de) belegen nur qualitatives Verrunden, Formzahl-Bereiche (r/d < 0,02 scharfkantig αk = 2,2–3,0; r/d ≈ 0,1 großer Radius αk = 1,3–1,6; Diagramme ab r/d = 0,01) oder Lager-Obergrenzen (r_a,max <= r_s,min), aber keinen belastbaren Mindestübergangsradius r/d (0,05 / d/20 nur in nicht zitierfähigen Lernkarten bzw. nicht erreichbarer TU-Dresden-Quelle zu wellenabsatz_mindest_uebergangsradius)."
     },
     {
       "id": "f17",
@@ -347,8 +348,19 @@
       "id": "f39",
       "frage": "Wie wird beim statischen bzw. Dauerfestigkeitsnachweis randschichtverfestigter Wellen nach DIN 743-1 ein Anriss unterhalb der gehärteten Randschicht im Übergang zum Kernwerkstoff nachgewiesen?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "Frei zugängliche Quellen (mesys.ch DIN743_CalculationBasis.pdf, hs-anhalt.de 06_1_Achsen_und_Wellen_DIN_743.pdf, baymp.de n743.pdf) belegen für randschichtverfestigte Wellen nach DIN 743-1 nur den statischen Fließnachweis im Kern (Kernstreckgrenze σ_S(d_B), K_2F = 1, γ_F = 1) sowie den statischen Anrissnachweis in der harten Randschicht (örtliches Konzept mit α und σ_zdBRand/σ_bBRand/τ_tBRand); für den Dauerfestigkeitsnachweis hält FVA 926 I (fva-net.de) fest, dass das K_V-Konzept der DIN 743 eine getrennte Bewertung der Rissinitiierung an der Oberfläche gegenüber dem Bereich unterhalb der Randschicht nicht ermöglicht, während weiterführende Regelungen aus DIN 743-1:2012-12 kostenpflichtig sind (und Hochschul-PDFs bei core.ac.uk, kluedo.ub.rptu.de, pure.unileoben.ac.at HTTP 403 bzw. rwth-aachen.de 973500.pdf pdftotext-Fehler lieferten)."
+    },
+    {
+      "id": "f40",
+      "frage": "Wie werden beim statischen Nachweis randschichtverfestigter Wellen nach DIN 743-1 die Bauteilanrissgrenze in der harten Randschicht (σ_zdBRand, σ_bBRand, τ_tBRand) und die Bauteilfließgrenze des Kerns berechnet?",
+      "art": "berechnung",
+      "status": "keine_quelle",
+      "eintraege": [
+        "welle_randschichtverfestigt_statischer_nachweis_din743_1"
+      ],
+      "notiz": "Teilantwort im verknüpften Eintrag: Bauteilfließgrenze des Kerns und Sicherheitsformeln gegen Anriss. Wie die Bauteilanrissgrenzen σ_zdBRand, σ_bBRand, τ_tBRand selbst berechnet werden, war in den gelesenen freien Quellen (mesys.ch DIN743_CalculationBasis.pdf, hs-anhalt.de 06_1_Achsen_und_Wellen_DIN_743.pdf) nicht belegt; MESYS verweist dafür auf DIN 743-1."
     }
   ],
   "verdrahtet_in": [],

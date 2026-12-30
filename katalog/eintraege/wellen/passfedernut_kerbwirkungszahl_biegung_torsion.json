@@ -1,0 +1,152 @@
+{
+  "id": "passfedernut_kerbwirkungszahl_biegung_torsion",
+  "aussage": "Die Kerbwirkungszahl β_k (bzw. β_σ / β_kb für Biegung und β_τ / β_kt für Torsion) einer Passfedernut beschreibt das Verhältnis der Dauerfestigkeit der glatten, polierten Rundprobe zur Dauerfestigkeit der gekerbten Probe und hängt von der Beanspruchungsart, der Kerbform (z. B. Nutform) sowie dem Werkstoff (insbesondere der Zugfestigkeit σ_B) und dem Wellendurchmesser ab (Quelle 1, Quelle 2, Quelle 3, Quelle 5). Als allgemeine Richtwertbereiche für eine Passfedernut gelten bei Biegung β_kb = 1,8 bis 2,5 und bei Torsion β_kt = 1,3 bis 2,2; für eine Auslaufnut werden bei Biegung β_kb = 1,3 bis 1,5 und bei Torsion β_kt = 1,3 bis 2,2 angegeben (Quelle 2). Für den Tragfähigkeitsnachweis nach DIN 743 (Bezugsdurchmesser d_BK = 40 mm, Bezugsrautiefe R_zB = 20 µm) werden die experimentellen Kerbwirkungszahlen einer Passfedernut näherungsweise aus der Zugfestigkeit σ_B(d) bestimmt zu β_σ(d_BK) ≈ 3 · (σ_B(d) / (1.000 N/mm²))^0,38 für Normalspannung/Biegung und β_τ(d_BK) ≈ 0,56 · β_σ(d_BK) + 0,1 für Torsion (Quelle 3). Bei zwei Passfedern gilt β_σ_2Passfedern = 1,15 · β_σ (Quelle 3). Weicht der Bauteildurchmesser d vom Bezugsdurchmesser d_BK ab, wird die Kerbwirkungszahl über den geometrischen Größeneinflussfaktor K_3 auf β_σ,τ(d) = β_σ,τ(d_BK) · K_3(d_BK) / K_3(d) umgerechnet (Quelle 4).",
+  "werte": [
+    {
+      "name": "Richtwertbereich Kerbwirkungszahl Passfedernut bei Biegung β_kb (Schweizer-FN)",
+      "bereich": [
+        1.8,
+        2.5
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwertbereich Kerbwirkungszahl Passfedernut bei Torsion β_kt (Schweizer-FN)",
+      "bereich": [
+        1.3,
+        2.2
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwertbereich Kerbwirkungszahl Auslaufnut bei Biegung β_kb (Schweizer-FN)",
+      "bereich": [
+        1.3,
+        1.5
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Richtwertbereich Kerbwirkungszahl Auslaufnut bei Torsion β_kt (Schweizer-FN)",
+      "bereich": [
+        1.3,
+        2.2
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Formel Kerbwirkungszahl Passfedernut Biegung/Normalspannung am Bezugsdurchmesser d_BK (DIN 743)",
+      "wert": "β_σ(d_BK) ≈ 3 · (σ_B(d) / (1.000 N/mm²))^0,38",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Kerbwirkungszahl Passfedernut Torsion am Bezugsdurchmesser d_BK (DIN 743)",
+      "wert": "β_τ(d_BK) ≈ 0,56 · β_σ(d_BK) + 0,1",
+      "einheit": ""
+    },
+    {
+      "name": "Faktor für Kerbwirkungszahl bei zwei Passfedern β_σ_2Passfedern / β_σ (HS Anhalt)",
+      "wert": 1.15,
+      "einheit": ""
+    },
+    {
+      "name": "Bezugsdurchmesser d_BK für experimentelle Kerbwirkungszahlen der Passfedernut (DIN 743)",
+      "wert": 40,
+      "einheit": "mm"
+    },
+    {
+      "name": "Bezugsrautiefe R_zB bei Passfederverbindungen (DIN 743)",
+      "wert": 20,
+      "einheit": "µm"
+    },
+    {
+      "name": "Formel Umrechnung der Kerbwirkungszahl auf Bauteildurchmesser d (DIN 743)",
+      "wert": "β_σ,τ(d) = β_σ,τ(d_BK) · K_3(d_BK) / K_3(d)",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "Vergütungsstahl",
+      "Einsatzstahl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis",
+      "Fräsen"
+    ],
+    "feature": [
+      "Passfedernut",
+      "Passfeder",
+      "Welle",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/wellen_achsen/wellen_achsen_start.php",
+      "stelle": "Schweizer Formelsammlung – Festigkeit: Wellen und Achsen, Abschnitt Kerbwirkungszahl",
+      "zitat": "Zur Auslegung dynamisch beanspruchter Bauteile wird die Kerbwirkungszahl βk als Verhältnis der Dauerfestigkeit σD eines glatten, polierten Stabes zur Dauerfestigkeit σDk der glatten gekerbten Probe herangezogen. Die Kerbwirkungszahl βk ist abhängig von der Beanspruchungsart, der Kerbform sowie vom Werkstoff und wird experimentell ermittelt.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/festigkeit/wellen_achsen/wellen_achsen_start.php",
+      "stelle": "Schweizer Formelsammlung – Festigkeit: Wellen und Achsen, Tabelle Kerbwirkungszahlen",
+      "zitat": "Kerbwirkungszahlen [...] Kerbform Biegung βkb Torsion βkt [...] Pass­federnut 1,8...2,5 1,3...2,2 [...] Aus­laufnut 1,3...1,5 1,3...2,2",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Achsen und Wellen: Tragfähigkeitsnachweis nach DIN 743, Folie 25 und 42",
+      "zitat": " Experimentell ermittelte Kerbwirkungszahlen • Passfedernuten − Nach Roloff/Matek Nach DIN 743 0,38 𝜎𝜎B 𝑑𝑑 𝛽𝛽σ 𝑑𝑑BK ≈3⋅ 1.000 N ⋅ mm−2 𝛽𝛽τ 𝑑𝑑BK ≈ 0,56 ⋅ 𝛽𝛽𝜎𝜎 𝑑𝑑BK + 0,1 𝑑𝑑BK = 40 mm 𝑅𝑅𝑅𝑅B = 20 µm − Bei zwei Passfedern gilt: 𝛽𝛽σ_2Passfedern = 1,15 ⋅ 𝛽𝛽σ [...]  Bei Passfeder- und Reibschlussverbindungen ist 𝑅𝑅𝑧𝑧B = 20 µm.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Achsen und Wellen: Tragfähigkeitsnachweis nach DIN 743, Folie 30",
+      "zitat": "• Die angegebenen experimentell ermittelten Kerbwirkungszahlen beziehen sich immer auf einen bestimmten Probendurchmesser 𝑑𝑑BK oder 𝑑𝑑Probe . • Die Kerbwirkungszahl für einen abweichenden Bauteildurchmesser 𝑑𝑑 ist gegeben durch 𝐾𝐾3 (𝑑𝑑BK ) 𝛽𝛽σ,τ (𝑑𝑑) = 𝛽𝛽σ,τ 𝑑𝑑BK ⋅ 𝐾𝐾3 (𝑑𝑑) • Dabei ist 𝐾𝐾3 (𝑑𝑑) bzw. 𝐾𝐾3 (𝑑𝑑BK ) der geometrische Größeneinflussfaktor.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 16.15.3–16.15.4 Wellenabsätze und Nutform in der Welle",
+      "zitat": "Das Einschneiden der Nut in den Wellenabsatz hinein verändert die Kerbwirkungszahl nicht. [...] Die Scheibenfräsernut (siehe Nutform N2 nach DIN 6885-1) reduziert die maximale Biegebeanspruchung gegenüber der rundstirnigen Nutform N1 am deutlichsten.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch4.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 4.2.12 Kerbwirkung (Voll- und Hohlwellen, Innenkontur)",
+      "zitat": "Die in der DIN 743 angegebenen Form- und Kerbwirkungszahlen gelten für Vollwellen oder Hohlwellen mit Wanddicken, bei denen noch keine Beeinflussung der Kerbe durch die Bohrung vorliegt. [...] Die Kerbfaktoren gemäß der DIN 743 sind für Kerbwirkungen an der Innenkontur nicht geeignet.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (Prof. Dr.-Ing. H. Gruss) – Formschlüssige Verbindungen, Folie 103",
+      "zitat": "Bruch der Welle durch Torsions- oder Biegebeanspruchung: Die Welle wird durch die Passfedernuten geschwächt und erleidet hohe Kerbwirkungen. In vielen Schadensfällen wird bei Passfederverbindungen unter Umlaufbiegung und schwellender Torsion ein Schwingungsverschleiß im Nutenendbereich festgestellt, der auf Mikrobewegungen der Passfeder gegen die Nutwand zurückzuführen ist.",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Die Welle wird durch die Passfedernuten geschwächt und erleidet hohe Kerbwirkungen; bei Passfederverbindungen unter Umlaufbiegung und schwellender Torsion wird in vielen Schadensfällen Schwingungsverschleiß im Nutenendbereich festgestellt, der auf Mikrobewegungen der Passfeder gegen die Nutwand zurückgeht (Quelle 7). Die Kerbwirkungszahl hängt von Beanspruchungsart, Kerbform und Werkstoff ab und gilt für einen bestimmten Probendurchmesser; deshalb gehen σ_B(d), das Verhältnis K_3(d_BK)/K_3(d) und die Nutform in die Auslegung ein (Quelle 1, Quelle 3, Quelle 4, Quelle 5).",
+  "ausnahmen": "(1) Hohlwellen und Innenkonturen: Die Form- und Kerbwirkungszahlen nach DIN 743 gelten nur für Vollwellen oder ausreichend dickwandige Hohlwellen ohne Bohrungsbeeinflussung der Kerbe und sind für Kerbwirkungen an der Innenkontur nicht geeignet (Quelle 6). (2) Nutform und Wellenabsatz: Eine Scheibenfräsernut (Nutform N2 nach DIN 6885-1) reduziert die maximale Biegebeanspruchung gegenüber der rundstirnigen Nutform N1 am deutlichsten; das Einschneiden der Nut in einen Wellenabsatz verändert die Kerbwirkungszahl nicht (Quelle 5). (3) Zwei Passfedern: Bei Anordnung zweier Passfedern ist gegenüber einer einzelnen Passfeder bei Biegung mit dem Faktor 1,15 (β_σ_2Passfedern = 1,15 · β_σ) zu rechnen (Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_dauerfestigkeitsnachweis_din743"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "wellen_dauerfestigkeit_oberflaeche_groesse_einflussfaktoren"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfeder_laenge_wellendurchmesser_verhaeltnis"
+    }
+  ]
+}

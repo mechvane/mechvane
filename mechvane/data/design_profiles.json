@@ -27,6 +27,26 @@
         "titel_contains": "CNC"
       }
     },
+    "material_rules": {
+      "steel": {
+        "hole_edge_distance": {
+          "value": 1.2,
+          "other_value": 1.5,
+          "note": "1.2 × d (EN 1993-1-8, bolt clearance holes) instead of 1.5 × d for smooth through holes in steel; a bore for a fit or a pin may need more",
+          "entry": "randabstand_bohrung_kante",
+          "werte": {"value": "Mindestrandabstand e1, e2 Standardloch (EN 1993-1-8)", "other_value": "Mindestrandabstand e3 bei Langlöchern (EN 1993-1-8)"},
+          "url": "https://www.schweizer-fn.de/maschinenelemente/schraube_ec3/schraubenverbindung_ec3.php"
+        }
+      },
+      "plastic": {
+        "min_wall_thickness": {
+          "value": 1.5,
+          "entry": "mindestwandstaerke_fraesen_hubs",
+          "werte": {"value": "Empfohlene Mindestwandstärke Kunststoffe"},
+          "url": "https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/"
+        }
+      }
+    },
     "check_pocket_corner_radius": true,
     "check_hole_depth_ratio": true,
     "check_undercuts": true

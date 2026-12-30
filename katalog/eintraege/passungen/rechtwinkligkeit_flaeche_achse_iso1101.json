@@ -1,0 +1,77 @@
+{
+  "id": "rechtwinkligkeit_flaeche_achse_iso1101",
+  "aussage": "Die Rechtwinkligkeit nach DIN ISO 1101 ist eine Richtungstoleranz für eine Gerade, Achse oder Ebene bezogen auf eine Gerade, Achse oder Ebene als Bezugselement (Quelle 1, Quelle 4). Im Toleranzrahmen ist stets ein Bezug (meist Großbuchstabe A, B, C im dritten Feld) erforderlich, und der Toleranzwert wird in Millimetern statt Grad angegeben (Quelle 4, Quelle 7). Je nach toleriertem Element und Zeichenangabe ist die Toleranzzone begrenzt durch: (1) zwei parallele, zur Bezugsfläche senkrechte Ebenen im Abstand t bei einer Ebene/Fläche (Quelle 2); (2) zwei parallele, zum Bezug senkrechte gerade Linien im Abstand t in der Messebene bei einer Linie oder Mantellinie (Quelle 2); (3) einen zur Bezugsfläche senkrechten Zylinder vom Durchmesser t bei vorangestelltem Ø (Quelle 3, Quelle 5) bzw. einen senkrechten Quader vom Querschnitt t1 × t2 bei Angabe in zwei zueinander senkrechten Richtungen (Quelle 3). In DIN ISO 1101 sind die Richtungstoleranzen so definiert, dass alle Punkte der Oberfläche bzw. der Achse innerhalb der Toleranzgrenzen liegen müssen (Quelle 8).",
+  "werte": [
+    {
+      "name": "Mindestabstand Toleranzpfeil zu Maßpfeil bei realem Geometrieelement (Fläche/Kante)",
+      "wert": 4,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": ["Metalle", "Stahl", "Aluminium", "Kunststoffe"],
+    "verfahren": ["Technisches Zeichnen", "CNC-Fräsen", "CNC-Drehen", "Schleifen", "Koordinatenmesstechnik"],
+    "feature": ["Rechtwinkligkeit", "Planfläche", "Achse", "Bezugsebene", "Bezugsachse", "Toleranzrahmen"],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.aukom.info/fileadmin/Webdata/el/deutsch/elearning/E1FormLage/ful_Rechtwinkligkeit.html",
+      "stelle": "AUKOM Stufe 1 – Rechtwinkligkeitstoleranz (Norm, Toleranzart, Tolerierte Elemente und Bezug)",
+      "zitat": "Norm: DIN ISO 1101 Toleranzart: Richtungstoleranz Tolerierte Elemente: Gerade, Achse, Ebene Bezug: Gerade, Achse, Ebene",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.aukom.info/fileadmin/Webdata/el/deutsch/elearning/E1FormLage/ful_Rechtwinkligkeit.html",
+      "stelle": "AUKOM Stufe 1 – Rechtwinkligkeitstoleranz (Definition Ebene zu Bezugsfläche und Linie in Messebene)",
+      "zitat": "Die Toleranzzone wird begrenzt durch zwei parallele und zur Bezugsfläche senkrechte Ebenen vom Abstand t. [...] Die Toleranzzone wird in der Messebene durch zwei parallele, gerade Linien vom Abstand t begrenzt, die zum Bezug senkrecht stehen.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.aukom.info/fileadmin/Webdata/el/deutsch/elearning/E1FormLage/ful_Rechtwinkligkeit.html",
+      "stelle": "AUKOM Stufe 1 – Rechtwinkligkeitstoleranz (Zylindrische und quaderförmige Toleranzzone für Achsen)",
+      "zitat": "Wenn vor dem Toleranzwert das Zeichen Ø steht, wird die Toleranzzone begrenzt durch einen zur Bezugsfläche senk- rechten Zylinder vom Durchmesser t. [...] Wenn die Toleranz in zwei zu- einander senkrechten Rich- tung angegeben ist, wird die Toleranzzone begrenzt durch einen zur Bezugsfläche senk- rechten Quader vom Quer- schnitt t1 *t2",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.keyence.de/ss/products/measure-sys/gd-and-t/type/orientation-tolerance.jsp",
+      "stelle": "Keyence – Grundlagen Form- und Lagetoleranzen: Ausrichtungstoleranz, Abschnitt Rechtwinkligkeit",
+      "zitat": "Die Ausrichtungstoleranz bestimmt die Ausrichtung der Form in Bezug auf eine Referenz. Ein Bezugspunkt ist immer notwendig, um die Ausrichtungstoleranz anzugeben. [...] Die Rechtwinkligkeitsbedingung gibt die Genauigkeit an, wie senkrecht ein Messobjekt zum Bezugspunkt (Bezugsebene oder -linie) steht. Anstelle von Grad werden Millimeter als Einheit für den Wert der Rechtwinkligkeitsanzeige verwendet.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.keyence.de/ss/products/measure-sys/gd-and-t/basic/tolerance-entry-frame.jsp",
+      "stelle": "Keyence – Grundlagen Form- und Lagetoleranzen: Toleranzrahmen (Durchmessersymbol)",
+      "zitat": "Durchmessersymbol (bei Bedarf) Die anzugebenden geometrischen Merkmale sind wie folgt: Fläche innerhalb eines Kreises auf einer zweidimensionalen Ebene: Position, Konzentrizität Fläche innerhalb eines Zylinders im dreidimensionalen Raum: Geradheit, Parallelität, Rechtwinkligkeit, Winkligkeit, Position, Koaxialität",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Leitregel 5.1 (S. 25–26) und Kap. 5.4.5 Zylindrische Bezugselemente (S. 38)",
+      "zitat": "Reales Geometrieelement: Bei der Tolerierung eines realen Geometrieele- mentes steht der Toleranzpfeil mindestens 4mm vom Maßpfeil entfernt (Abbil- dung 5.3 a). Reale Geometrieelemente sind Kanten und Flächen. Abgeleitetes Geometrieelement: Wenn ein abgeleitetes Geometrieelement toleriert wird, steht der Toleranzpfeil unmittelbar auf dem Maßpfeil (d.h. in der Verlängerung des Maßpfeils). Er kann auch mit dem Maßpfeil zusammenfallen (Abbildung 5.3 b). Abgeleitete Geometrieelemente sind Achsen, Symmetrieebenen o.Ä. [...] In der Praxis müssen Bezüge oft über zylindrische Geometrieelemente gebildet werden. Die ISO 5459 sagt über diesen wichtigen Fall nichts aus, demgegenüber geht die amerikanische ASME Y14.5M auf diesen Sonderfall ausführlich ein. Da diese Interpretation sehr praktikabel ist, soll sie hier auch übernommen werden. [...] Der Bezug einer Zylinderfläche ist somit die Achse des geometrisch genauen Gegenstücks des Bezugselementes und wird über die Achse eines Zylinders in der Fertigungsvorrichtung simuliert. Diese Achse ist auch Fixpunkt für die Messungen.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://anzinger-online.de/prof/pdf/tz_skript_6-8.pdf",
+      "stelle": "Hochschule München (Prof. Anzinger) – Technisches Zeichnen, Teil 2: Aufbau Toleranzrahmen und Bezugselement (S. 6.11)",
+      "zitat": "Bezug: meist durch Großbuchstaben (A,B,C,...) im dritten Feld des [...] Toleranzrahmens gekennzeichnet.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "http://www.dr-hernla.de/Hernla%20QZ%201994%20Form%20und%20Lage.pdf",
+      "stelle": "Dr. M. Hernla (QZ 1994) – Form- und Lagetoleranzen: Richtungstoleranzen und -abweichungen",
+      "zitat": "In DIN ISO 1101 werden die Richtungstoleranzen (Parallelität, Rechtwinkligkeit und Neigung) so definiert, dass alle Punkte der Oberfläche bzw. der Achse innerhalb der Toleranzgrenzen liegen müssen. Die entsprechenden Richtungsabweichungen sind dagegen überhaupt nicht erwähnt, und auch der Begriff Lageabweichung taucht an keiner Stelle auf. Diese Lücke der Norm führt zu einer Interpretation der Richtungsabweichung, die sich eng an die Definition der Toleranz anlehnt. In diesem Sinne wird die Richtungsabweichung als der geringste Abstand der einhüllenden Elemente des Oberflächenprofils gedeutet, die zum Bezugselement Nennlage einnehmen. Diese Art der Messung hat zwei wesentliche Nachteile. Einmal sind in den Ergebnissen immer Anteile der Formabweichung enthalten.",
+      "abgerufen": "2026-12-23"
+    }
+  ],
+  "begruendung": "Rechtwinkligkeit gibt an, wie senkrecht ein Messobjekt zum Bezug steht; als Ausrichtungstoleranz braucht sie immer einen Bezug (Quelle 4). Wird die Richtungsabweichung als geringster Abstand der einhüllenden Elemente des Oberflächenprofils in Nennlage zum Bezug gemessen, sind im Ergebnis immer Anteile der Formabweichung enthalten (Quelle 8).",
+  "ausnahmen": "(1) Zeichnungseintragung für reale Fläche gegenüber abgeleiteter Achse: Bei realen Flächen oder Kanten steht der Toleranzpfeil mindestens 4 mm vom Maßpfeil entfernt, bei abgeleiteten Elementen wie Achsen unmittelbar auf bzw. in Verlängerung des Maßpfeils (Quelle 6). (2) Zylindrische Bezugselemente: Der Bezug einer Zylinderfläche ist die Achse des geometrisch genauen Gegenstücks des Bezugselements; sie ist auch Fixpunkt für die Messungen. Diese Auslegung übernimmt Quelle 6 aus ASME Y14.5M, weil ISO 5459 zu dem Fall nach ihrer Angabe nichts aussagt (Quelle 6). (3) Zweidimensionale Achs-Tolerierung: Ist die Toleranz in zwei zueinander senkrechten Richtungen angegeben, begrenzt ein zur Bezugsfläche senkrechter Quader vom Querschnitt t1 × t2 die Toleranzzone (Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {"typ": "gilt_fuer", "ziel": "parallelitaet_flaeche_bezugsebene_iso1101"},
+    {"typ": "gilt_fuer", "ziel": "geradheit_toleranzzone_zeichnung_iso1101"}
+  ]
+}

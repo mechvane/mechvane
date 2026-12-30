@@ -4,9 +4,9 @@
 
 What works today, what comes next and what is planned. The same list is on [mechvane.dev/roadmap](https://mechvane.dev/roadmap/).
 
-## Next milestone: v0.2
+## Next milestone: v0.4
 
-Mechvane's engineering knowledge moves into SolidCraft's own app as plugins: design checks and bolted connections as entries in SolidCraft for you and as tools for your agent, on the same model.
+Drawing check: Mechvane sees which dimensions a SolidCraft drawing still needs so that a workshop can make the part, and adds them from the model.
 
 ## Foundation
 
@@ -33,6 +33,7 @@ Mechvane builds on SolidCraft, an open parametric CAD kernel and app where every
 - **Moves to SolidCraft 0.41** (Available): Mechvane switches to SolidCraft 0.41 (with the new solid kernel since 0.40), so offset, shell and loft cases that fail today work in your parts.
 - **Moves to SolidCraft 0.43** (Available): Mechvane follows SolidCraft to 0.43, with view tabs, new sketch and solid commands and file verification available to you and your agent.
 - **Moves to SolidCraft 0.66** (Available): Mechvane follows SolidCraft to 0.66, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.
+- **Moves to SolidCraft 0.73** (Available): Mechvane follows SolidCraft to 0.73.0, with every check and both plugins.
 - **Moves to SolidCraft 0.69** (Available): Mechvane follows SolidCraft to 0.69.1; every check and both plugins run on it unchanged.
 - **Moves to SolidCraft 0.68** (Available): Mechvane follows SolidCraft to 0.68; every check and the checks plugin run on it.
 - **Moves to SolidCraft 0.67** (Available): Mechvane follows SolidCraft to 0.67, which adds a code mode: your agent can run a whole build as one script that checks itself and rolls back on a wrong step, through the new run_script tool.
@@ -57,8 +58,10 @@ Ideas for working with your agent inside the SolidCraft app and its plugins, onc
 Rules and values with their sources, so the checks do not guess and your agent proposes what an experienced engineer would.
 
 - **Design checks** (Available): Wall thickness, hole edge distance, thread depth and printability, for 3D printing and CNC milling.
+- **Design checks you can rely on** (Available): Thin walls behind keyways, inside corners and countersinks are measured as they are, and a check that cannot be sure says so.
 - **Standard parts** (Available): Generated on demand: socket and countersunk screws, hex bolts, nuts, washers, ball bearings, heat-set inserts.
 - **Bolted connection assistant** (Available): Through holes, tapped blind holes and heat-set inserts with matching screw, washer and nut.
+- **Bolted connections follow exchanged parts** (Available): Link a plate to another version of its file and the connection notices: it names the new clamping length, and one repair call drills the plate and takes a screw that fits.
 - **Thread depth by material** (Available): Checks use the material assigned to the part, e.g. 1.0 × d in steel, 2.0 × d in soft aluminium.
 - **Open knowledge catalog** (In progress): Every value with its source, quotation and status, checked automatically against the source. A page to browse the catalog on mechvane.dev is planned.
 - **Private knowledge area** (In progress): Add your own works standards, test results and notes in a private folder. Checks can use them and cite them, and they are never published. A book can be named as a literature reference.
@@ -73,15 +76,18 @@ Rules and values with their sources, so the checks do not guess and your agent p
 Loaded only when a document needs them. Delivered as SolidCraft plugins or as contributions to SolidCraft itself, as the need comes up.
 
 - **Frame generator** (Planned): Aluminium profile frames (20/30/40 slot) and steel sections with connectors.
-- **Design accelerators** (Planned): Shafts, gears, springs and more as guided assistants.
+- **Keyways and retaining ring grooves** (Available): Cut to the standard into a shaft or hub, sized from its diameter, with the source named.
+- **Design accelerators** (In progress): Shafts with keyways, retaining ring grooves and their strength calculation are first, springs and more follow. For gears and belts the SolidCraft Workshop already has plugins.
 - **Named connection points** (Planned): Parts offer named anchors such as a shaft axis or a mounting face, for joints and for parts built to fit. Joints snap to them directly, and coupled joints (gears, rack, screw, belt) drive each other.
-- **Replicate parts** (Planned): Place a part with its joint on every matching spot at once, for example a screw in every hole of a hole pattern.
-- **Shared variables** (Planned): One table of variables for several parts and their assembly, such as wall thickness or gap; a change updates every linked file.
+- **Shared variables** (Available): One table of variables for several parts and their assembly, such as wall thickness or gap; a change updates every linked file.
 - **Skeleton modelling** (Planned): Take sketches, faces or coordinate systems from a skeleton part into other parts, linked and kept up to date, while parts stay separate files.
 - **Geometry projected across parts** (Planned): A part built to fit another one keeps the link and follows when the other part changes.
 - **Fit check across joints** (Available): Hole and shaft on a joint are compared with each other and against the kind of joint, with an ISO 286 fit if you name one.
-- **Tolerance stack-up** (Planned): Worst-case, statistical and Monte Carlo stack-ups for a closing dimension such as a gap, with the biggest contributors ranked and the reject rate against your spec. Dimensions and fits come from your joints.
-- **Clearance and collision check** (Planned): Find parts that overlap, at rest and along the range of each joint.
+- **Tolerance stack-up** (Available): Worst-case, statistical and Monte Carlo stack-ups for a closing dimension such as a gap, with the biggest contributors ranked and the reject rate against your spec. Enter the chain as a table, with tolerances or ISO fits, or pick two flat faces of an assembly and let Mechvane find it over the joints.
+- **Shaft calculation** (Available): Bearing forces, bending and torsion, stress, deflection, key pressure and bearing life of a stepped shaft on two bearings. You enter segments and loads as a table; the answer names its sources and what it leaves open, such as fatigue strength.
+- **Collision check** (Available): Find parts that run into each other where they stand, screws that are too long for their hole and gaps that are too small, also inside subassemblies.
+- **Collisions along the motion** (Available): Find parts that collide along the range of each joint.
+- **One part on every equal hole** (Available): Put a pin, bush or foot, with its joint, on all equal round holes or studs of a part in one step.
 - **Exploded view and parts list** (In progress): Exploded views from joint axes and bolted connections with an animated preview, and a parts list to export.
 - **Sheet metal additions** (Planned): Rules and helpers on top of SolidCraft's sheet metal. The 3D part and its flat pattern side by side, both live while you edit. Turn a solid into sheet metal by picking bend and rip edges, on top of SolidCraft's conversion.
 - **Slicer module** (Planned): Slice and send parts to your 3D printer from Mechvane.

@@ -1,0 +1,318 @@
+{
+ "comment": "Counter-test for #477: the bounding box beside a hole in a shaft end. Shoulder (d20, shoulder d25 further down), Lying (the same along Y), SquareFoot (28 mm square further down): no edge. IntoFoot: the hole reaches the foot, 14 mm. SquareBar: its own flat, 11 mm, not the foot's 13 mm. RoundAndLean: a full round 10 mm and a leaning side 9.9995 mm away; Python and Rust name the same one.",
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 20,
+    "height": 90,
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Shoulder"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 25,
+    "height": 30,
+    "base": [
+     0,
+     0,
+     30
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     90
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 10.2,
+    "depth": 18
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 20,
+    "height": 90,
+    "base": [
+     60,
+     0,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Lying"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 25,
+    "height": 30,
+    "base": [
+     60,
+     30,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     60,
+     90,
+     0
+    ],
+    "direction": [
+     0,
+     -1,
+     0
+    ],
+    "diameter": 10.2,
+    "depth": 18
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 20,
+    "height": 60,
+    "base": [
+     120,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "SquareFoot"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 28,
+    "width": 28,
+    "height": 20,
+    "corner": [
+     106,
+     -14,
+     -20
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     120,
+     0,
+     60
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 10.2,
+    "depth": 18
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 20,
+    "height": 60,
+    "base": [
+     180,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "IntoFoot"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 28,
+    "width": 28,
+    "height": 20,
+    "corner": [
+     166,
+     -14,
+     -20
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     180,
+     0,
+     60
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 10.2,
+    "depth": 65
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 22,
+    "width": 22,
+    "height": 60,
+    "corner": [
+     229,
+     -11,
+     0
+    ],
+    "operation": "new",
+    "body_name": "SquareBar"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 26,
+    "width": 26,
+    "height": 10,
+    "corner": [
+     227,
+     -13,
+     -10
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     240,
+     0,
+     60
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 10.2,
+    "depth": 18
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkRL",
+    "offset": 300
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      -11.762769807084648,
+      10
+     ],
+     [
+      -9.9995,
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkRL",
+    "distance": 40,
+    "operation": "new",
+    "body_name": "RoundAndLean"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     300,
+     5,
+     5
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 10,
+    "height": 40,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     320,
+     0,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8
+   }
+  }
+ ]
+}

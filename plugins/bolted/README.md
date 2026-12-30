@@ -5,7 +5,7 @@ Normteilbibliothek von SolidCraft ein und verbindet sie. Ein Aufruf ist ein Schr
 alles zurück. Eigenes Paket neben `mechvane-checks`, damit dessen Freigabe keinen Befehl enthält, der das Modell ändert.
 
 - **Bauen:** `./build.sh` (wie `plugins/checks`, gleiche WIT). **Tor:** `SOLIDCRAFT_CLI=… python3 plugins/bolted/gate.py [fall …]`,
-  Sollwerte vorher gerechnet, Ablehnungen müssen das Modell unverändert lassen. Grün auf SolidCraft 0.67.0, 0.68.0 und 0.69.1.
+  Sollwerte vorher gerechnet, Ablehnungen müssen das Modell unverändert lassen. Grün auf SolidCraft 0.67.0, 0.68.0, 0.69.1 und 0.73.0.
 - **Aufruf** `bolted-connection`: `at` (ebene Fläche, Skizzenpunkt oder kreisrunde Kante, dann deren Mitte; ist sie offen wie bei einer
   Flanschbohrung, geht nur ein Lochkreis), `size` M3 bis M12,
   `connection` `through`/`blind`, `head` `cap`/`countersunk`, `recess`, `washer_head`, `washer_nut`, `fit`, `material`,

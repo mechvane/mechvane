@@ -6,6 +6,7 @@ maturity is derived from those entries, never stored. Standard library only, no 
 
     python3 -m mechvane.themen status            maturity of every dossier
     python3 -m mechvane.themen naechste [--n 3]  open guiding questions for the next research run
+    python3 -m mechvane.themen backlog [--n 3]   open topics of katalog/backlog.md for the next research run
     python3 -m mechvane.themen deckel            new dossiers in the current quota week
     python3 -m mechvane.themen pruefen FILE...   check dossiers and new entries before a commit
 """
@@ -424,24 +425,52 @@ def naechste(n: int = 3, dossiers: Optional[List[Dict[str, Any]]] = None, eintra
     return out
 
 
-def vergebene(ordner: Path, nr: str, heute: dt.date, zweige: Optional[Iterable[str]] = None, tage: int = VERGEBEN_TAGE) -> set:
-    """(dossier, question) pairs the queue gave to a run in the last `tage` days (assign-<nr>-<yyyymmdd>.json). Their answers may
-    wait for review on a branch, so main still shows them open (#435); after that time an unanswered question comes back.
-    The own file of today does not count: a second attempt keeps its questions. zweige: the branches that exist; a run that left
-    none (`<prefix>/<nr>-<yyyymmdd>`) blocks nothing. An unreadable file is skipped."""
+def _zuteilungen(ordner: Path, art: str, nr: str, heute: dt.date, zweige: Optional[Iterable[str]], tage: int, lesen: Any) -> set:
+    """What the queue gave to runs in the last `tage` days, from its files <art>-<nr>-<yyyymmdd>.json. The results may wait for
+    review on a branch, so main still shows the work open (#435); after that time it comes back. The own file of today does not
+    count: a second attempt keeps its work. zweige: the branches that exist; a run that left none (`<prefix>/<nr>-<yyyymmdd>`)
+    blocks nothing. lesen turns the content of a file into a set. An unreadable file is skipped."""
     da = None if zweige is None else {z.rsplit("/", 1)[-1] for z in zweige}
     out = set()
-    for f in sorted(ordner.glob("assign-*-*.json")):
-        m = re.fullmatch(r"assign-(\d+)-(\d{8})\.json", f.name)
+    for f in sorted(ordner.glob(f"{art}-*-*.json")):
+        m = re.fullmatch(art + r"-(\d+)-(\d{8})\.json", f.name)
         try:
             tag = dt.datetime.strptime(m.group(2), "%Y%m%d").date() if m else None
             if tag is None or not 0 <= (heute - tag).days < tage or (m.group(1) == nr and tag == heute):
                 continue
             if da is not None and f"{m.group(1)}-{m.group(2)}" not in da:
                 continue
-            out |= {(p["dossier"], p["leitfrage"]) for p in json.loads(f.read_text(encoding="utf-8"))}
+            out |= lesen(json.loads(f.read_text(encoding="utf-8")))
         except (OSError, ValueError, TypeError, KeyError) as e:
             print(f"{f.name} skipped: {e}", file=sys.stderr)
+    return out
+
+
+def vergebene(ordner: Path, nr: str, heute: dt.date, zweige: Optional[Iterable[str]] = None, tage: int = VERGEBEN_TAGE) -> set:
+    """(dossier, question) pairs given to runs lately (assign-<nr>-<yyyymmdd>.json), see _zuteilungen."""
+    return _zuteilungen(ordner, "assign", nr, heute, zweige, tage, lambda data: {(p["dossier"], p["leitfrage"]) for p in data})
+
+
+def vergebene_backlog(ordner: Path, nr: str, heute: dt.date, zweige: Optional[Iterable[str]] = None, tage: int = VERGEBEN_TAGE) -> set:
+    """Topics of backlog.md given to runs lately (backlog-<nr>-<yyyymmdd>.json, a list of texts), see _zuteilungen (#442)."""
+    def lesen(data: Any) -> set:
+        if not isinstance(data, list) or not all(isinstance(x, str) for x in data):
+            raise ValueError("not a list of topics")
+        return {" ".join(x.split()) for x in data}
+    return _zuteilungen(ordner, "backlog", nr, heute, zweige, tage, lesen)
+
+
+def backlog_themen(text: str, n: int, vergeben: Iterable[str] = ()) -> List[str]:
+    """The next n open topics (`- [ ]`) of katalog/backlog.md from the top, without those another run works on. A topic is its
+    text; the same text twice counts once."""
+    weg = {" ".join(v.split()) for v in vergeben}
+    out: List[str] = []
+    for zeile in text.splitlines():
+        m = re.match(r"\s*- \[ \]\s+(.*\S)", zeile)
+        thema = " ".join(m.group(1).split()) if m else ""
+        if thema and thema not in weg and len(out) < n:
+            out.append(thema)
+            weg.add(thema)
     return out
 
 
@@ -566,14 +595,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m mechvane.themen", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status")
-    p_n = sub.add_parser("naechste")
-    p_n.add_argument("--n", type=int, default=3)
-    p_n.add_argument("--json", action="store_true")
-    p_n.add_argument("--ref", help="read dossiers and entries from this git ref (the queue: origin/main), not the working tree")
-    p_n.add_argument("--vergeben", type=Path, metavar="DIR", help="leave out questions given to other runs lately (the queue: build/queue)")
-    p_n.add_argument("--auftrag", default="", help="with --vergeben: number of the own standing order")
-    p_n.add_argument("--zweige", help="with --vergeben: existing branches, separated by white space; only runs that left one count")
-    p_n.add_argument("--heute", help="with --vergeben: date of the night, yyyymmdd (default: today)")
+    for name, was in (("naechste", "questions"), ("backlog", "topics of backlog.md")):
+        p_n = sub.add_parser(name)
+        p_n.add_argument("--n", type=int, default=3)
+        p_n.add_argument("--json", action="store_true")
+        p_n.add_argument("--ref", help="read katalog/ from this git ref (the queue: origin/main), not the working tree")
+        p_n.add_argument("--vergeben", type=Path, metavar="DIR", help=f"leave out {was} given to other runs lately (the queue: build/queue)")
+        p_n.add_argument("--auftrag", default="", help="with --vergeben: number of the own standing order")
+        p_n.add_argument("--zweige", help="with --vergeben: existing branches, separated by white space; only runs that left one count")
+        p_n.add_argument("--heute", help="with --vergeben: date of the night, yyyymmdd (default: today)")
     sub.add_parser("deckel")
     p_p = sub.add_parser("pruefen")
     p_p.add_argument("files", nargs="+", type=Path)
@@ -604,6 +634,20 @@ def main(argv: Optional[List[str]] = None) -> int:
         else:
             for p in picks:
                 print(f"- [{p['dossier']} / {p['leitfrage']}] ({p['art']}, Bereich {p['bereich']}) {p['frage']}")
+    elif a.cmd == "backlog":
+        heute = dt.datetime.strptime(a.heute, "%Y%m%d").date() if a.heute else dt.date.today()
+        belegt = vergebene_backlog(a.vergeben, a.auftrag, heute, a.zweige.split() if a.zweige else None) if a.vergeben else set()
+        with tempfile.TemporaryDirectory() as td:
+            if a.ref is not None and not _snapshot(REPO_ROOT, a.ref, Path(td)):
+                print(f"katalog/ not readable from git ref {a.ref!r}", file=sys.stderr)
+                return 2
+            try:
+                text = ((REPO_ROOT if a.ref is None else Path(td)) / "katalog" / "backlog.md").read_text(encoding="utf-8")
+            except (OSError, ValueError) as e:
+                print(f"backlog.md not readable: {e}", file=sys.stderr)
+                return 2
+        themen_liste = backlog_themen(text, a.n, belegt)
+        print(json.dumps(themen_liste, ensure_ascii=False, indent=1) if a.json else "\n".join(f"- {x}" for x in themen_liste))
     elif a.cmd == "deckel":
         print(json.dumps(deckel(), ensure_ascii=False))
     elif a.cmd == "pruefen":

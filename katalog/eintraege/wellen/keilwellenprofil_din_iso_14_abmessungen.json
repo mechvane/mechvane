@@ -1,0 +1,289 @@
+{
+  "id": "keilwellenprofil_din_iso_14_abmessungen",
+  "aussage": "Keilwellenprofile nach DIN ISO 14 (ISO 14:1982 bzw. BS 5686:1986) sind zylindrische, geradflankige Vielkeilverbindungen mit Innenzentrierung über den Innendurchmesser d, die nach Zähnezahl N × Innendurchmesser d × Außendurchmesser D bezeichnet werden und zusätzlich über die Flankenbreite B (in mm) festgelegt sind (Quelle 1, Quelle 4, Quelle 5). MÄDLER nennt DIN 5463 als alte Norm seines an DIN ISO 14 angelehnten Profils (Quelle 2). Im Bereich d = 11 bis 112 mm treten ausschließlich die Zähnezahlen N = 6 (für d = 11..28 mm), N = 8 (für d = 32..62 mm) und N = 10 (für d = 72..112 mm) auf, bei Flankenbreiten B von 3 bis 18 mm und Außendurchmessern D von 14 bis 125 mm (Quelle 1). Die mittlere Reihe deckt alle 20 Nenngrößen von d = 11 bis 112 mm ab (kleinste Größen 6×11×14 bis 6×21×25, darüber 6×23×28 bis 10×112×125), während die leichte Reihe erst ab d = 23 mm beginnt (6×23×26 bis 10×112×120) und bei gleichem d und B einen kleineren Außendurchmesser D aufweist (Quelle 1). Für die Nabe sind nach ISO 14 die Toleranzfelder B/D/d = H9/H10/H7 (nach dem Räumen nicht wärmebehandelt) bzw. H11/H10/H7 (wärmebehandelt) vorgesehen, für die Welle d10/a11/f7 (Schiebesitz), f9/a11/g7 (enger Sitz) und h10/a11/h7 (Festsitz) bei Symmetrietoleranzen IT7 von 0,010 mm (B = 3 mm), 0,012 mm (B = 3,5..6 mm), 0,015 mm (B = 7..10 mm) und 0,018 mm (B = 12..18 mm) (Quelle 1). MÄDLER führt Keilnaben aus C45 in 12 Größen von 6×11×14 bis 8×46×54 mit DH11, dH7 und bD9 (Quelle 3).",
+  "werte": [
+    {
+      "name": "Zähnezahl N Bereich (DIN ISO 14)",
+      "bereich": [
+        6,
+        10
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Innendurchmesser d Bereich (DIN ISO 14)",
+      "bereich": [
+        11,
+        112
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Außendurchmesser D Bereich (DIN ISO 14)",
+      "bereich": [
+        14,
+        125
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Flankenbreite B Bereich (DIN ISO 14)",
+      "bereich": [
+        3,
+        18
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×11×14 (mittlere Reihe): Außendurchmesser D",
+      "wert": 14,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×11×14 (mittlere Reihe): Flankenbreite B",
+      "wert": 3,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×13×16 (mittlere Reihe): Außendurchmesser D",
+      "wert": 16,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×13×16 (mittlere Reihe): Flankenbreite B",
+      "wert": 3.5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×16×20 (mittlere Reihe): Außendurchmesser D",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×16×20 (mittlere Reihe): Flankenbreite B",
+      "wert": 4,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×18×22 (mittlere Reihe): Außendurchmesser D",
+      "wert": 22,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×18×22 (mittlere Reihe): Flankenbreite B",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×21×25 (mittlere Reihe): Außendurchmesser D",
+      "wert": 25,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil 6×21×25 (mittlere Reihe): Flankenbreite B",
+      "wert": 5,
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=23 mm, N=6, B=6 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        26,
+        28
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=26 mm, N=6, B=6 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        30,
+        32
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=28 mm, N=6, B=7 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        32,
+        34
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=32 mm, N=8, B=6 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        36,
+        38
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=36 mm, N=8, B=7 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        40,
+        42
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=42 mm, N=8, B=8 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        46,
+        48
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=46 mm, N=8, B=9 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        50,
+        54
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=52 mm, N=8, B=10 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        58,
+        60
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=56 mm, N=8, B=10 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        62,
+        65
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=62 mm, N=8, B=12 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        68,
+        72
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=72 mm, N=10, B=12 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        78,
+        82
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=82 mm, N=10, B=12 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        88,
+        92
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=92 mm, N=10, B=14 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        98,
+        102
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=102 mm, N=10, B=16 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        108,
+        112
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Profil d=112 mm, N=10, B=18 mm: Außendurchmesser D (leicht / mittel)",
+      "bereich": [
+        120,
+        125
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Toleranzfelder Nabe B / D / d (ohne Wärmebehandlung nach Räumen, ISO 14)",
+      "wert": "H9 / H10 / H7",
+      "einheit": ""
+    },
+    {
+      "name": "Toleranzfelder Welle B / D / d (Schiebesitz / enger Sitz / Festsitz, ISO 14)",
+      "wert": "d10/a11/f7 (Sliding), f9/a11/g7 (Close), h10/a11/h7 (Fixed)",
+      "einheit": ""
+    },
+    {
+      "name": "Symmetrietoleranz t der Keilflanken (IT7, B = 3..18 mm)",
+      "wert": "0,010 (B 3), 0,012 (B 3,5..6), 0,015 (B 7..10), 0,018 (B 12..18)",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Edelstahl",
+      "Rotguss"
+    ],
+    "verfahren": [
+      "Räumen",
+      "Fräsen",
+      "Kaltziehen"
+    ],
+    "feature": [
+      "Keilwelle",
+      "Keilnabe",
+      "DIN ISO 14",
+      "Innenzentrierung"
+    ],
+    "groesse": [
+      "d = 11..112 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://roymech.org/Useful_Tables/Keyways/Spline.html",
+      "stelle": "RoyMech – ISO Straight Sided Spline (BS 5686:1986, ISO 14-1982): Straight Sided Spline Dimensions, Tolerances und Symmetry (vollständige Tabellen)",
+      "zitat": "The tables below show the dimensions of a straight sided spline in accordance with BS 5686:1986, ISO 14-1982: Specification for straight-sided splines for cylindrical shafts: metric nominal dimensions, tolerances and gauging requirements Straight Sided Spline Dimensions The profile of a straight sided spline is defined by N = Number of splines d = Minor Diameter D = Outside Diameter d Light Series Medium Series Designation..... N D B Designation..... N D B mm mm mm mm mm mm mm 11 6 x 11 x 14 6 14 3 13 6 x 13 x 16 6 16 3,5 16 6 x 16 x 20 6 20 4 18 6 x 18 x 22 6 22 5 21 6 x 21 x 25 6 25 5 23 6 x 23 x 26 6 26 6 6 x 23 x 28 6 28 6 26 6 x 26 x 30 6 30 6 6 x 26 x 32 6 32 6 28 6 x 28 x 32 6 32 7 6 x 28 x 34 6 34 7 32 8 x 32 x 36 8 36 6 8 x 32 x 38 8 38 6 36 8 x 36 x 40 8 40 7 8 x 36 x 42 8 42 7 42 8 x 42 x 46 8 46 8 8 x 42 x 48 8 48 8 46 8 x 46 x 50 8 50 9 8 x 46 x 54 8 54 9 52 8 x 52 x 58 8 58 10 8 x 52 x 60 8 60 10 56 8 x 56 x 62 8 62 10 8 x 56 x 66 8 65 10 62 8 x 62 x 68 8 68 12 8 x 62 x 72 8 72 12 72 10 x 72 x 78 10 78 12 10 x 72 x 82 10 82 12 82 10 x 82 x 88 10 88 12 10 x 82 x 92 10 92 12 92 10 x 92 x 98 10 98 14 10 x 92 x 102 10 102 14 102 10 x 102 x 108 10 108 16 10 x 102 x 112 10 112 16 112 10 x 112 x 120 10 120 18 10 x 112 x 125 10 125 18 Tolerances of Straight sided Splines Tolerances on Hole Tolerances on Shaft Type of Fit Not Treated After Broaching Treated After Broaching B D d B D d B D d H9 H10 H7 H11 H10 H7 d10 a11 f7 Sliding f9 a11 g7 Close fit h10 a11 h7 Fixed Tolerances Symmetry spline width B 3 3,5 4 5 6 7 8 9 10 12 14 16 18 Tolerance of Symmetry (t) 0,010 (IT7) 0,012 (IT7) 0,015 (IT7) 0,018 (IT7)",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.maedler.de/product/1643/344/2103/keilwellen-aehnlich-din-iso-14-stahl-c45-laenge-1000-mm",
+      "stelle": "MÄDLER – Keilwellen ähnlich DIN ISO 14, Stahl C45, Tabelle Profilabmessungen 11 x 14 bis 46 x 54",
+      "zitat": "Werkstoff: Stahl C45 kaltgezogen. Für hohe Verdrehkräfte bei axialer Verschiebbarkeit. Sonderlängen bis 6000 mm auf Anfrage (z.T. aus Vorrat). Länge gesägt mit Übermaß, Enden nicht entgratet. Toleranzen: Geradheit 0,8 mm/m, Torsion max. 0,5 mm/m. Auf Anfrage ist eine Geradheit von 0,1 mm/m möglich. Hinweis: Wie Profil DIN ISO 14 (alte DIN 5463), jedoch als gezogenes Material ohne Hohlkehle im Profilgrund. Passend zu MÄDLER-Keilnaben. Fremdgefertigte Keilnaben müssen eventuell am Innendurchmesser stärker angefast werden. [...] Artikel Menge Profil Bezeichnung [mm] Anzahl Nuten Ø D -0,07/-0,27 [mm] Ø d -0,03/-0,08 [mm] b -0,08 [mm] Gewicht [kg] 64840200 KW 11 x 14 6 14 11 3 0,949 64840400 KW 13 x 16 6 16 13 3,5 1,287 64840500 KW 16 x 20 6 20 16 4 1,911 64840100 KW 18 x 22 6 22 18 5 2,453 64840600 KW 21 x 25 6 25 21 5 3,139 64840300 KW 23 x 28 6 28 23 6 3,964 64840700 KW 26 x 32 6 32 26 6 5,008 64840900 KW 28 x 34 6 34 28 7 5,816 64840800 KW 32 x 38 8 38 32 6 7,433 64841200 KW 36 x 42 8 42 36 7 9,302 64841000 KW 42 x 48 8 48 42 8 12,371 64841400 KW 46 x 54 8 54 46 9 15,300",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.maedler.de/product/1643/344/keilnaben-din-iso-14-stahl-c45",
+      "stelle": "MÄDLER – Keilnaben DIN ISO 14, Stahl C45, Tabelle Profilabmessungen KN 11 x 14 bis KN 46 x 54",
+      "zitat": "Werkstoff: Stahl C45Pb. Lagetoleranz A/d bis Größe 18 x 22 = 0,15mm, darüber 0,2mm. [...] Artikel Menge Profil Bezeichnung [mm] Anzahl Nuten Ø DH11 [mm] Ø dH7 [mm] bD9 [mm] Ø A [mm] Länge [mm] Gewicht [kg] 64830200 KN 11 x 14 6 14 11 3 20 40 0,06 64830400 KN 13 x 16 6 16 13 3,5 28 45 0,16 64830500 KN 16 x 20 6 20 16 4 32 45 0,2 64830100 KN 18 x 22 6 22 18 5 40 50 0,27 64830600 KN 21 x 25 6 25 21 5 40 55 0,36 64830300 KN 23 x 28 6 28 23 6 50 55 0,47 64830700 KN 26 x 32 6 32 26 6 52 60 0,7 64830900 KN 28 x 34 6 34 28 7 60 60 0,76 64830800 KN 32 x 38 8 38 32 6 60 60 0,88 64831200 KN 36 x 42 8 42 36 7 70 65 1,08 64831000 KN 42 x 48 8 48 42 8 65 70 0,94 64831100 KN 42 x 48 8 48 42 8 80 70 1,88 64831400 KN 46 x 54 8 54 46 9 80 90 2,25",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch18.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 18 Kerbzahn- und Keilwellenverbindungen (Abschnitt 18.2.2)",
+      "zitat": "18.2.2 Keilwelle Bei den Keilwellen wird das Drehmoment über mehrere gerade, symmetrisch am Umfang verteilte, parallele Seitenflächen übertragen. Mit Keilwellen lassen sich wesentlich größere Kräfte übertragen, insbesondere Stoß- und Wechselkräfte. Die Keilwellen sind austauschbar und zentrieren die Naben auf den Wellen sehr genau. Hochleistungsfähige Bearbeitungsverfahren halten die Herstellungskosten niedrig. Keilwellen werden mit einem Scheibenfräser hergestellt. Die Berechnung für Keilwellenverbindungen erfolgt für Profile nach DIN ISO 14 leichte und mittlere Reihe, DIN 5464 sowie nach DIN 5471 und DIN 5472 gemäß Niemann „Maschinenelemente“ Band 1, Ausgabe 2001. [...] Der zentrische Sitz der Nabe auf der Welle wird erreicht durch: Innenzentrierung: als genaueste. Sie kommt für Werkzeugmaschinen ausschließlich in Betracht",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.antriebstechnik.shop/Keilnaben-Keilwellen/Keilnaben/Keilnaben-zylindrisch/Material-Stahl-C45/",
+      "stelle": "antriebstechnik.shop – Keilnaben zylindrisch Stahl C45 (KN11x14-C45): Kurzbeschreibung und Tabelle",
+      "zitat": "Die Keilnabe KN11x14-C45(Stahl) zylindrisch ist das Innenteil einer formschlüssigen Welle-Nabe-Verbindung mit geradflankigem Keilwellenprofil 11x14 nach DIN ISO 14 (leichte Reihe, früher DIN 5463). [...] Die Zentrierung erfolgt über den Innendurchmesser d = 11 mm (H7), der Eingriffsdurchmesser beträgt D = 14 mm (H11). Die geradflankigen Nuten gewährleisten einen formschlüssigen, spielarmen Sitz auf der zugehörigen Keilwelle.",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Das Drehmoment wird über parallele Seitenflächen übertragen; Keilwellen sind austauschbar und zentrieren die Naben genau, wobei die Innenzentrierung als die genaueste gilt (Quelle 4). Bei den Keilnaben der Quelle 5 erfolgt die Zentrierung über den Innendurchmesser d (H7). Die Toleranztabelle sieht am Außendurchmesser D H10/a11 und am Innendurchmesser d die engeren Felder H7 mit f7, g7 oder h7 vor (Quelle 1).",
+  "ausnahmen": "(1) Gezogene Keilwellen ohne Hohlkehle: Kaltgezogene Handels-Keilwellen ähnlich DIN ISO 14 (z. B. MÄDLER) werden ohne Hohlkehle im Profilgrund und mit Toleranzen D -0,07/-0,27, d -0,03/-0,08 und b -0,08 gefertigt, sodass fremdgefertigte Keilnaben eventuell am Innendurchmesser stärker angefast werden müssen (Quelle 2). (2) Abweichende Benennung der Reihe und Tabellen-Tippfehler: In der RoyMech-Tabelle steht bei d = 56 mm in der Spalte D zwar 65 mm, in der Bezeichnungs-Spalte der mittleren Reihe aber „8 x 56 x 66“ (Quelle 1); zudem ordnet antriebstechnik.shop die Größen 11×14 bis 46×54 im Fließtext der leichten Reihe (DIN 5463) zu, obwohl sie bei RoyMech in der Spalte Medium Series stehen und dort die leichte Reihe erst ab 6×23×26 beginnt (Quelle 1, Quelle 5). (3) DIN 5464 sowie DIN 5471 und DIN 5472 sind gesonderte Profile neben DIN ISO 14 und hier nicht erfasst (Quelle 4).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
+    }
+  ]
+}

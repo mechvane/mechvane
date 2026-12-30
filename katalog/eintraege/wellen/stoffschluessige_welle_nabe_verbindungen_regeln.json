@@ -1,0 +1,138 @@
+{
+  "id": "stoffschluessige_welle_nabe_verbindungen_regeln",
+  "aussage": "Stoffschlüssige Welle-Nabe-Verbindungen werden durch Kleben, Löten oder Schweißen hergestellt, eher selten eingesetzt und können nur durch Zerstörung gelöst werden (Quelle 1; zu Klebungen siehe Ausnahmen). Für anaerobe Fügeklebstoffe (Loctite) nennt Henkel drei Passungsarten: geklebte Spielpassung (Schiebesitz), Längspressverband und Querpressverband (höchste Festigkeit). Für die Spielpassung liegt der Richtwert des Spaltmaßes bei 0,025 bis 0,075 mm (produktabhängig; Höchstspalte siehe klebespalt_zylindrisch_loctite). Weiter: Fasen 15° bis 35° mit 1 bis 3 mm Länge (bei 45° oder ohne Fase wird der Klebstoff abgestreift), Fügelänge 0,8 bis 1,2 mal Fügedurchmesser, Rz = 6,3 bis 14 µm (Rz < 6,3 µm kann vor allem bei Spielpassungen zu Ausfällen führen), bei Sacklöchern Entlüftungsbohrung oder Dosieren in die Bohrung; Dauertemperaturen ab +150 bis 180 °C schädigen den Klebstoff, je nach Produkt verschieden (Quelle 2). Klebeverbindungen allgemein vor allem auf Scherung in Überlappung auslegen; Biegung erzeugt Zugspannungen senkrecht zur Klebeschicht und kann die Ränder ablösen (Quelle 4). Beim Löten muss der Schmelzpunkt des Lots mindestens 50 °C unter dem des Grundwerkstoffs liegen; die korrosiven Weichlötflussmittel Zink- und Ammoniumchlorid sind nach dem Löten vollständig zu entfernen (Quelle 4). Die Überlappung l = (3 bis 5) · s ist eine allgemeine Regel für Platten mit der Dicke s, nicht für Welle-Nabe-Sitze (Quelle 4). Die Schweißregeln sind allgemeine Gestaltungsregeln, nicht speziell für Welle-Nabe-Sitze: Jede Naht ist eine Stelle der Spannungskonzentration; möglichst Stumpf- statt Kehlnähte, lange dünne statt kurzer dicker Nähte, in sich geschlossene Nähte; T-Nähte und das Zusammentreffen mehrerer Nähte vermeiden, Querschnitte an der Naht angleichen, Nähte möglichst nur auf Zug oder Druck beanspruchen (Quelle 4).",
+  "werte": [
+    {
+      "name": "Richtwert Spaltmaß bei geklebter Spielpassung (Loctite, produktabhängig)",
+      "bereich": [
+        0.025,
+        0.075
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlener Fasenwinkel an Welle und Nabe für geklebte Verbindungen",
+      "bereich": [
+        15,
+        35
+      ],
+      "einheit": "°"
+    },
+    {
+      "name": "Empfohlene Fasenlänge für geklebte Welle-Nabe-Verbindungen",
+      "bereich": [
+        1,
+        3
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Ideale Fügelänge bezogen auf den Fügedurchmesser (Kleben)",
+      "bereich": [
+        0.8,
+        1.2
+      ],
+      "einheit": "x d"
+    },
+    {
+      "name": "Ideale Oberflächengüte R_z für geklebte Welle-Nabe-Verbindungen",
+      "bereich": [
+        6.3,
+        14
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Dauereinsatztemperatur, ab der anaerober Klebstoff geschädigt wird (Henkel, produktabhängig)",
+      "bereich": [
+        150,
+        180
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Lokale Erwärmungstemperatur zur Demontage geklebter Verbindungen",
+      "wert": 250,
+      "einheit": "°C"
+    },
+    {
+      "name": "Mindestabstand des Lot-Schmelzpunkts unter dem Grundwerkstoff-Schmelzpunkt",
+      "wert": 50,
+      "einheit": "°C"
+    },
+    {
+      "name": "Überlappungsverhältnis l / s bei gelöteten Platten (allgemein, nicht Welle-Nabe)",
+      "bereich": [
+        3,
+        5
+      ],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Edelstahl",
+      "Aluminium",
+      "Metalle"
+    ],
+    "verfahren": [
+      "Kleben",
+      "Löten",
+      "Schweißen"
+    ],
+    "feature": [
+      "Welle-Nabe-Verbindung",
+      "Klebefuge",
+      "Lötverbindung",
+      "Schweißnaht"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.askubal.de/de/wissen/welle-nabe-verbindungen/",
+      "stelle": "Abschnitt Aufbau",
+      "zitat": "Bei stoffschlüssigen Welle-Nabe-Verbindung wird die Verbindung durch Kleben, Löten oder Schweißen hergestellt. Diese Art der Verbindung wird eher selten eingesetzt. Diese Verbindung kann nur durch Zerstörung gelöst werden.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.tewipack.de/fileadmin/website/unternehmen/news/2024/2024-02-13-henkel-loctite-welle-nabe-fuege/henkel-loctite-richtlinie-welle-nabe.pdf",
+      "stelle": "Seiten 2–11, Abschnitte Passungsarten, Fügefase, Fügelänge, Oberflächengüte und „Wann sollte kein anaerober Klebstoff verwendet werden?“",
+      "zitat": "Die geklebte Spielpassung bezeichnet [...] einen geklebten Schiebesitz. [...] Längspressverband (II) und Querpressverband (III) [...] Die höchsten [...] Festigkeiten werden mit dem geklebten Querpressverband erreicht, da der [...] ausgehärtete Klebstoff unter Druckvorspannung steht. [...] Die Richtwertangabe für das Spaltmaß ist unabhängig vom Fügedurchmesser [...] liegt im Bereich zwischen 0,025 mm bis 0,075 mm. [...] Die Fügeteile sollen mit Fasen von 15°-35° und 1-3 mm Länge versehen sein, um ein [...] effektives Fügen und ausreichende Filmbildung in der Klebefuge zu gewährleisten. [...] Dies verhindert, dass der Klebstoff aus der Fuge herausgeschoben bzw. vor der Fuge [...] abgeschert wird. [...] Liegt keine Fügefase oder Fügefasen von 45° vor, wird der Klebstoff [...] abgestreift und erreicht nicht die relevanten Werkstückflächen. [...] Die ideale Fügelänge für eine maximale Kraftübertragung beträgt das 0,8 bis 1,2-fache [...] des Fügedurchmessers. [...] Werden Wellen oder Stifte in ein Sackloch geklebt, kann der Klebstoff durch die [...] komprimierte Luft verdrängt werden. Abhilfe ist eine Entlüftungsbohrung oder das [...] Dosieren des Klebstoffs in die Bohrung. [...] Ideal ist eine Oberflächengüte von Rz = 6,3 bis 14 µm. [...] Bei sehr glatten Oberflächen (Rz < 6,3 μm) kann es zu Adhäsionsbrüchen kommen, [...] insbesondere bei Spielpassungen zu Ausfällen führen. [...] Hohe Temperaturbelastung (die Dauer-einsatztemperatur von +150…180°C und [...] höher schädigt den Klebstoff).",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.tewipack.de/know-how/verarbeitungshinweise/loctite-fuegeklebstoffe",
+      "stelle": "Abschnitte 2. Aktivierung und 5. Demontage",
+      "zitat": "Wenn die Aushärtegeschwindigkeit aufgrund passiver Metalle, inaktiver Oberflächen, niedrigen Temperaturen unter 15 °C oder großen Spalten zu langsam ist, einen passenden Aktivator einsetzen, um die Aushärtung zu beschleunigen. [...] Sonst die Verbindung lokal auf ca. 250 °C erwärmen und im erwärmten Zustand demontieren.",
+      "abgerufen": "2026-12-28"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/assets/courses/media1/gepelemek-de-maschinenelemente-komprimiert.pdf",
+      "stelle": "Lektion 12 (Schweißnahtgestaltung), Lektion 14 (Löten) und Lektion 15 (Gestaltung von Klebeverbindungen)",
+      "zitat": "eine Schweißnaht ist immer eine Stelle der Spannungskonzentration; [...] zur Reduzierung der spannungskonzentrierenden Wirkung der Schweißnaht sollten statt Kehlnähten [...] möglichst Stumpfschweißnähte verwendet werden; [...] T-Nähte sollten besonders vermieden werden, da sie einer Festigkeitsbeanspruchung kaum standhalten; [...] lange, dünne Nähte sollten gegenüber kurzen, dicken Nähten bevorzugt werden; [...] die Begegnung von mehreren Schweißnähten sollte möglichst vermieden werden; [...] beim Verschweißen von Bauteilen mit verschiedenen Querschnitten sind die Querschnitte in der Umgebung [...] der Schweißnaht auszugleichen [...] da sonst das dünnere Bauteil verbrennt [...] aus Sicht der Festigkeit sind die in sich geschlossenen Schweißnähte am günstigsten; [...] Schweißnähte sollten vorzugsweise an Stellen erstellt werden, wo sie nur einer Zug- oder Druck- [...] beanspruchung ausgesetzt sind (Scherung, Torsion und Biegung sollten möglichst vermieden werden). [...] In jedem Fall muss die Bedingung erfüllt werden, dass der Schmelzpunkt des Lotmaterials um mindestens 50◦ C [...] niedriger sein muss als der Schmelzpunkt des Grundwerkstoffes. [...] Als Weichlötflussmittel hat sich in der Praxis am besten das Gemisch [...] von Zinkchlorid und Ammoniumchlorid bewehrt. Diese sind ziemlich radikale korrosive Materialien, die nach [...] dem Löten vollständig entfernt werden müssen. [...] In der Praxis wird die Überlappung im Allgemeinen mit einem Wert von l = (3 ...5) s festgelegt. [...] ab. Sie hängt zum großen Teil auch davon ab, ob die Verbindung richtig oder falsch gestaltet ist. Klebeverbindun- [...] gen können hauptsächlich einer Scherbeanspruchung ausgesetzt werden, deshalb empfiehlt es sich, Verbindun- [...] gen in überlappender oder Laschenausführung in Richtung der Belastungskraft zu gestalten [...] Unter der Wirkung einer Biegebeanspruchung treten in der Klebeschicht zusätzliche, senkrecht zur Oberfläche [...] wirkende Zugspannungen auf. Wenn diese groß genug sind, beginnt eine Ablösung, Abtrennung der Platten- [...] ränder, wodurch sich die Festigkeit der Verbindung reduziert",
+      "abgerufen": "2026-12-29"
+    }
+  ],
+  "begruendung": "Eine Schweißnaht ist immer eine Stelle der Spannungskonzentration, und Klebeverbindungen werden vor allem auf Scherung beansprucht (Quelle 4). Fasen an den Fügeteilen verhindern, dass der Klebstoff aus der Fuge geschoben oder abgeschert wird (Quelle 2).",
+  "ausnahmen": "(1) Passive Werkstoffe, große Spalte und Kälte beim Kleben: Wenn die Aushärtegeschwindigkeit aufgrund passiver Metalle, inaktiver Oberflächen, niedriger Temperaturen unter 15 °C oder großer Spalte zu langsam ist, muss ein passender Aktivator zur Beschleunigung eingesetzt werden (Quelle 3). (2) Thermische Demontage geklebter Verbindungen: Während stoffschlüssige Verbindungen grundsätzlich nur durch Zerstörung lösbar sind (Quelle 1), können geklebte Verbindungen zur Demontage lokal auf ca. 250 °C erwärmt und im erwärmten Zustand gelöst werden (Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "klebespalt_zylindrisch_loctite"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kleben_beanspruchungsarten_delo"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissgerechte_gestaltung_nahtarten_abstaende_verzug"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "keilwellenverbindung_flaechenpressung_traganteil",
+  "aussage": "Bei der überschlägigen Festigkeitsberechnung einer Keilwellenverbindung wird ausschließlich das zu übertragende Torsionsmoment M_t berücksichtigt, wobei die mittlere Flankenflächenpressung p das maßgebende Auslegungskriterium ist: p = 2 · M_t / (d_m · h · l_tr · i · cos(α) · φ) <= p_zul (bei geradflankigen Keilwellen α = 0°, cos(α) = 1) mit dem mittleren Durchmesser der tragenden Flächen d_m ≈ 0,5 · (D + d), der wirksamen Flankenhöhe h ≈ 0,5 · (D − d), der tragenden Nabenlänge l_tr, der Anzahl der Flankenpaare bzw. Keile i und der zulässigen Flächenpressung p_zul wie bei Passfederverbindungen (Quelle 1). Entsprechend löst Schweizer-FN nach der erforderlichen Nabenlänge L aus M_t, mittlerem Profildurchmesser d_m, tragender Flanke h_t, Mitnehmeranzahl i, zulässiger Flächenpressung p_zul und Traganteil φ auf (Quelle 3). Dass nicht alle Keile bzw. Flanken aufgrund von Teilungsfehlern gleichmäßig tragen, berücksichtigt der Lastverteilungsfaktor bzw. Traganteil φ, der in Abhängigkeit von Verzahnungsqualität, Steifigkeit, Werkstofffestigkeit und Zentrierart angesetzt wird (Quelle 1, Quelle 2, Quelle 3). Für Keilwellen gilt bei Innenzentrierung φ = 0,75 und bei Flankenzentrierung φ = 0,9 (bzw. 0,90) (Quelle 1, Quelle 3); für den rechnerischen Nachweis gegen Flankenpressung (DIN ISO 14, DIN 5464, DIN 5471/5472 nach Niemann) setzt eAssistant standardmäßig eine Mindestsicherheit von 1,2 an (Quelle 4).",
+  "werte": [
+    {
+      "name": "Mittlere Flankenflächenpressung Keil- und Zahnwellenverbindung p (vereinfacht)",
+      "wert": "p = 2 · M_t / (d_m · h · l_tr · i · cos(α) · φ) <= p_zul",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mittlerer Durchmesser der tragenden Flächen d_m (Keilwelle)",
+      "wert": "d_m ≈ 0,5 · (D + d)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Wirksame Flankenhöhe h (Keilwelle)",
+      "wert": "h ≈ 0,5 · (D − d)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Traganteil / Lastverteilungsfaktor φ bei Keilwelle mit Innenzentrierung",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Traganteil / Lastverteilungsfaktor φ bei Keilwelle mit Flankenzentrierung",
+      "wert": 0.9,
+      "einheit": ""
+    },
+    {
+      "name": "Standard-Mindestsicherheit gegen Flankenpressung bei Keilwellenverbindungen (eAssistant)",
+      "wert": 1.2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Gusseisen"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Keilwelle",
+      "Keilnabe",
+      "Welle-Nabe-Verbindung",
+      "DIN ISO 14"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (Prof. Dr.-Ing. H. Gruss) – Maschinenelemente: Formschlüssige Verbindungen, Folie 125 (Flächenpressung und Lastverteilungsfaktor φ)",
+      "zitat": "Die vereinfachte Berechnung für Zahn- und Keilwellenverbindungen berücksichtigt nur das Drehmoment. Dabei ist die Flächenpressung p das Dimensionskriterium. • Zulässige Flächenpressung wie bei Passfederverbindung. [...] d m: mittlerer Durchmesser der [...] tragenden Flächen [...] h: wirksame Flankenhöhe [...] ltr: tragende Länge [...] i: Anzahl der Flankenpaare [...] φ: Lastverteilungsfaktor [...] Innenzentrierung φ = 0,75 [...] Flankenzentrierung φ = 0,9",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (Prof. Dr.-Ing. H. Gruss) – Maschinenelemente: Formschlüssige Verbindungen, Folien 116, 119–120 (Teilungsfehler, Qualität, Kerbwirkung)",
+      "zitat": "Aufgrund Teilungsfehler trägt nicht jeder Zahn  Verdrehspiel (Klappern) [...] Keil- und Zahnwellenverbindungen werden in ihrer Festigkeit gleich behandelt (DIN 5466). Die Tragfähigkeit wird bestimmt durch : - Hohe Kerbwirkung im Zahn- oder Keilgrund sowie im Auslaufbereich [...] Die tragende Zahnzahl ist dabei eine Funktion der Qualität [...] Somit ist die Lastaufteilung und der Verschleiß abhängig von Verzahnungsqualität, der Steifigkeit, Werkstofffestigkeit einerseits sowie den äußeren Kräften",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/passfeder-bolzen/passfeder-bolzen.php",
+      "stelle": "Schweizer-FN – Abschnitt Profilwellenverbindung: Nabenlänge bei zul. Flächenpressung und Traganteil φ",
+      "zitat": "Die Beanspruchungsverhältnisse in Profilwellen sind so komplex, dass Sie durch ein einfaches Berechnungsmodell nur unzureichend erfasst werden. Bei kurzen Wellen ist eine überschlägige Berechnung auf Flächenpressung sinnvoll. Nabenlänge bei zul. Flächenpressung L = Nabenlänge (mm) Mt = Torsionsmoment (Nmm) dm = mittlerer Profildurchmesser (mm) ht = tragende Keil- oder Zahnflanke (mm) i = Anzahl der Mitnehmer (-) pzul = zul. Flächenpressung (N/mm2) φ = Traganteil (-) - Keilwelle mit Innenzentrierung φ = 0,75 - Keilwelle mit Flankenzentrierung φ = 0,90 - Kerbverzahnung φ = 0,50 - Evolventenverzahnung φ = 0,75",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch18.html",
+      "stelle": "eAssistant HTML-Handbuch Kap. 18 – Kerbzahn- und Keilwellenverbindungen nach Niemann (Abschnitte 18.2.2 und 18.14)",
+      "zitat": "Die Berechnung für Keilwellenverbindungen erfolgt für Profile nach DIN ISO 14 leichte und mittlere Reihe, DIN 5464 sowie nach DIN 5471 und DIN 5472 gemäß Niemann „Maschinenelemente“ Band 1, Ausgabe 2001. [...] Diese Mindestsicherheit ist standardmäßig mit dem Wert „1.2“ eingestellt.",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Aufgrund von Teilungsfehlern trägt bei einer Keilwellenverbindung nicht jeder Keil gleichmäßig, wobei die wirksame tragende Zahnzahl und Lastaufteilung von Verzahnungsqualität, Steifigkeit, Werkstofffestigkeit sowie äußeren Kräften abhängen (Quelle 2). Die Flankenzentrierung gewährleistet durch unmittelbare Flankenanlage ein kleines Verdrehspiel bei wechselnden Drehmomenten, während die auf genauen Rundlauf ausgelegte Innenzentrierung wegen Teilungsfehlern einen kleineren Lastverteilungsfaktor bzw. Traganteil erhält (φ = 0,75 gegenüber φ = 0,9) (Quelle 1, Quelle 2, Quelle 3).",
+  "ausnahmen": "(1) Die vereinfachte Flächenpressungsformel berücksichtigt nur das Torsionsmoment (ohne Querkräfte oder Biegemomente) und ist laut Schweizer-FN wegen der komplexen Beanspruchungsverhältnisse nur für kurze Wellen als überschlägige Berechnung sinnvoll (Quelle 1, Quelle 3). (2) Abweichende Traganteile für verwandte Profilwellen in den Quellen: Für Kerbverzahnung und Evolventenverzahnung nennt Hochschule Anhalt φ = 0,75 bzw. φ = 0,9, während Schweizer-FN dort φ = 0,50 bzw. φ = 0,75 aufführt; für Keilwellen stimmen beide Quellen mit φ = 0,75 (Innenzentrierung) und φ = 0,9 bzw. 0,90 (Flankenzentrierung) überein (Quelle 1, Quelle 3). (3) Neben der Flächenpressung wird die Tragfähigkeit von Keil- und Zahnwellenverbindungen nach DIN 5466 durch hohe Kerbwirkung im Zahn- oder Keilgrund sowie im Auslaufbereich begrenzt (Quelle 2).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "keilwellenprofil_din_iso_14_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "passfeder_nabennut_zulaessige_flaechenpressung"
+    }
+  ]
+}

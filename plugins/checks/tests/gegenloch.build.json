@@ -1,0 +1,341 @@
+{
+ "comment": "Counter-test for #496: a blind hole and its copy from the other side are two holes, each with its own depth. Tapped: M10, 8 mm deep from both ends of a 20 mm block (15 mm needed, 16 mm together). Smooth: a cut cylinder of a tap drill's size, 10 mm deep. Recessed: the head recesses at both ends of one bore. Star: four spokes of a round. Crossed: a cross hole between two blind holes that meets neither, and a thin channel that a wider bore interrupts (one hole). Slotted: a bore with a slot across it stays one.",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -10.0,
+     -20,
+     0
+    ],
+    "length": 20,
+    "width": 40,
+    "height": 40,
+    "operation": "new",
+    "body_name": "Tapped"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -10,
+     0,
+     20
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "name": "Tap",
+    "diameter": 8.5,
+    "depth": 8,
+    "thread": "M10"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Tap"
+    ],
+    "axis": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": 2,
+    "name": "TapCopy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -30.0,
+     80,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 40,
+    "operation": "new",
+    "body_name": "Smooth"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     -30,
+     100,
+     20
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 8.5,
+    "height": 10,
+    "operation": "cut",
+    "name": "Drill"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Drill"
+    ],
+    "axis": {
+     "origin": [
+      0,
+      100,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": 2,
+    "name": "DrillCopy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -30.0,
+     180,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 40,
+    "operation": "new",
+    "body_name": "Recessed"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -30,
+     200,
+     20
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "name": "Bolt",
+    "diameter": 5.5,
+    "depth": 30,
+    "type": "counterbore",
+    "cb_diameter": 10,
+    "cb_depth": 5.4
+   }
+  },
+  {
+   "command": "solid.mirror",
+   "params": {
+    "features": [
+     "Bolt"
+    ],
+    "plane": "YZ",
+    "name": "BoltCopy"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     300,
+     0
+    ],
+    "diameter": 60,
+    "height": 40,
+    "operation": "new",
+    "body_name": "Star"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -30,
+     300,
+     20
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "name": "Spoke",
+    "diameter": 5,
+    "depth": 10,
+    "thread": "M6"
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "features": [
+     "Spoke"
+    ],
+    "axis": {
+     "origin": [
+      0,
+      300,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    "count": 4,
+    "name": "SpokeCopy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -30.0,
+     380,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 40,
+    "operation": "new",
+    "body_name": "Crossed"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -30,
+     400,
+     20
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "name": "Left",
+    "diameter": 6,
+    "depth": 15
+   }
+  },
+  {
+   "command": "solid.mirror",
+   "params": {
+    "features": [
+     "Left"
+    ],
+    "plane": "YZ",
+    "name": "LeftCopy"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     400,
+     40
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 12,
+    "name": "Between"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     380,
+     30
+    ],
+    "direction": [
+     0,
+     1,
+     0
+    ],
+    "diameter": 3,
+    "name": "Channel"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -30.0,
+     480,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 40,
+    "operation": "new",
+    "body_name": "Slotted"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     -30,
+     500,
+     20
+    ],
+    "direction": [
+     1,
+     0,
+     0
+    ],
+    "name": "Bore",
+    "diameter": 8
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     -5,
+     480,
+     10
+    ],
+    "length": 10,
+    "width": 40,
+    "height": 30,
+    "operation": "cut"
+   }
+  }
+ ]
+}

@@ -205,6 +205,8 @@ _MATERIAL_ALIASES = _THREAD_DATA["aliases"]
 # edition at https://zencnc.com/fachwissen/gewindefreistich/. Shared with the plugin plugins/bolted (#424).
 BLIND_HOLE_OVERHANG = _THREAD_DATA["blind_hole_overhang"]["e1"]
 ISO_METRIC_THREADS = [tuple(t) for t in _THREAD_DATA["iso_metric_threads"]]
+# Size -> clearance hole from, to, head recess diameter from, to and depth from, to (see _comment there); the recess of a stepped hole that is no hole feature (#476)
+HEAD_RECESS = _THREAD_DATA["head_recess"]
 
 
 def normalize_material(material: str | None) -> str:

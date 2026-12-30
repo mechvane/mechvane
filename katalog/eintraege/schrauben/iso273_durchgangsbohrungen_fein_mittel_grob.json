@@ -1,0 +1,108 @@
+{
+  "id": "iso273_durchgangsbohrungen_fein_mittel_grob",
+  "aussage": "Durchgangslochdurchmesser (Durchgangsbohrungen) für metrische Schrauben nach ISO 273 / DIN EN 20273 für M2 bis M36 in den drei Reihen fein, mittel und grob (Quelle 1, Quelle 3, Quelle 6). Im Regelfall wird für Schraubverbindungen die Reihe mittel verwendet (Quelle 2, Quelle 3). Die Reihe fein ermöglicht eine präzise Passung und enge Passform zwischen Schraube und Werkstück, die Reihe mittel bietet Spielraum für eine flexiblere Positionierung, und die Reihe grob gewährt den größten Spielraum für eine lockerere Passung (Quelle 4, Quelle 5).",
+  "werte": [
+    {"name": "M2 Durchgangsbohrung fein", "wert": 2.2, "einheit": "mm"},
+    {"name": "M2 Durchgangsbohrung mittel", "wert": 2.4, "einheit": "mm"},
+    {"name": "M2 Durchgangsbohrung grob", "wert": 2.6, "einheit": "mm"},
+    {"name": "M2.5 Durchgangsbohrung fein", "wert": 2.7, "einheit": "mm"},
+    {"name": "M2.5 Durchgangsbohrung mittel", "wert": 2.9, "einheit": "mm"},
+    {"name": "M2.5 Durchgangsbohrung grob", "wert": 3.1, "einheit": "mm"},
+    {"name": "M3 Durchgangsbohrung fein", "wert": 3.2, "einheit": "mm"},
+    {"name": "M3 Durchgangsbohrung mittel", "wert": 3.4, "einheit": "mm"},
+    {"name": "M3 Durchgangsbohrung grob", "wert": 3.6, "einheit": "mm"},
+    {"name": "M4 Durchgangsbohrung fein", "wert": 4.3, "einheit": "mm"},
+    {"name": "M4 Durchgangsbohrung mittel", "wert": 4.5, "einheit": "mm"},
+    {"name": "M4 Durchgangsbohrung grob", "wert": 4.8, "einheit": "mm"},
+    {"name": "M5 Durchgangsbohrung fein", "wert": 5.3, "einheit": "mm"},
+    {"name": "M5 Durchgangsbohrung mittel", "wert": 5.5, "einheit": "mm"},
+    {"name": "M5 Durchgangsbohrung grob", "wert": 5.8, "einheit": "mm"},
+    {"name": "M6 Durchgangsbohrung fein", "wert": 6.4, "einheit": "mm"},
+    {"name": "M6 Durchgangsbohrung mittel", "wert": 6.6, "einheit": "mm"},
+    {"name": "M6 Durchgangsbohrung grob", "wert": 7.0, "einheit": "mm"},
+    {"name": "M8 Durchgangsbohrung fein", "wert": 8.4, "einheit": "mm"},
+    {"name": "M8 Durchgangsbohrung mittel", "wert": 9.0, "einheit": "mm"},
+    {"name": "M8 Durchgangsbohrung grob", "wert": 10.0, "einheit": "mm"},
+    {"name": "M10 Durchgangsbohrung fein", "wert": 10.5, "einheit": "mm"},
+    {"name": "M10 Durchgangsbohrung mittel", "wert": 11.0, "einheit": "mm"},
+    {"name": "M10 Durchgangsbohrung grob", "wert": 12.0, "einheit": "mm"},
+    {"name": "M12 Durchgangsbohrung fein", "wert": 13.0, "einheit": "mm"},
+    {"name": "M12 Durchgangsbohrung mittel", "wert": 13.5, "einheit": "mm"},
+    {"name": "M12 Durchgangsbohrung grob", "wert": 14.5, "einheit": "mm"},
+    {"name": "M14 Durchgangsbohrung fein", "wert": 15.0, "einheit": "mm"},
+    {"name": "M14 Durchgangsbohrung mittel", "wert": 15.5, "einheit": "mm"},
+    {"name": "M14 Durchgangsbohrung grob", "wert": 16.5, "einheit": "mm"},
+    {"name": "M16 Durchgangsbohrung fein", "wert": 17.0, "einheit": "mm"},
+    {"name": "M16 Durchgangsbohrung mittel", "wert": 17.5, "einheit": "mm"},
+    {"name": "M16 Durchgangsbohrung grob", "wert": 18.5, "einheit": "mm"},
+    {"name": "M18 Durchgangsbohrung fein", "wert": 19.0, "einheit": "mm"},
+    {"name": "M18 Durchgangsbohrung mittel", "wert": 20.0, "einheit": "mm"},
+    {"name": "M18 Durchgangsbohrung grob", "wert": 21.0, "einheit": "mm"},
+    {"name": "M20 Durchgangsbohrung fein", "wert": 21.0, "einheit": "mm"},
+    {"name": "M20 Durchgangsbohrung mittel", "wert": 22.0, "einheit": "mm"},
+    {"name": "M20 Durchgangsbohrung grob", "wert": 24.0, "einheit": "mm"},
+    {"name": "M24 Durchgangsbohrung fein", "wert": 25.0, "einheit": "mm"},
+    {"name": "M24 Durchgangsbohrung mittel", "wert": 26.0, "einheit": "mm"},
+    {"name": "M24 Durchgangsbohrung grob", "wert": 28.0, "einheit": "mm"},
+    {"name": "M30 Durchgangsbohrung fein", "wert": 31.0, "einheit": "mm"},
+    {"name": "M30 Durchgangsbohrung mittel", "wert": 33.0, "einheit": "mm"},
+    {"name": "M30 Durchgangsbohrung grob", "wert": 35.0, "einheit": "mm"},
+    {"name": "M36 Durchgangsbohrung fein", "wert": 37.0, "einheit": "mm"},
+    {"name": "M36 Durchgangsbohrung mittel", "wert": 39.0, "einheit": "mm"},
+    {"name": "M36 Durchgangsbohrung grob", "wert": 42.0, "einheit": "mm"}
+  ],
+  "geltungsbereich": {
+    "werkstoff": ["Metalle", "Stahl", "Aluminium", "Kunststoffe"],
+    "verfahren": ["Bohren", "CNC-Fräsen", "Laserschneiden", "Stanzen"],
+    "feature": ["Durchgangsbohrung", "Durchgangsloch", "Bohrung"],
+    "groesse": ["M2", "M2.5", "M3", "M4", "M5", "M6", "M8", "M10", "M12", "M14", "M16", "M18", "M20", "M24", "M30", "M36"],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://mvg-frankfurt.de/rechner/kernloch",
+      "stelle": "MVG Frankfurt – Tabelle Durchgangsbohrung für Schrauben (M2 bis M20, fein/mittel/grob nach ISO 273)",
+      "zitat": "Durchgangsbohrung für Schrauben Schraube fein mittel grob M2 Ø 2,2 mm Ø 2,4 mm Ø 2,6 mm M2,5 Ø 2,7 mm Ø 2,9 mm Ø 3,1 mm M3 Ø 3,2 mm Ø 3,4 mm Ø 3,6 mm M4 Ø 4,3 mm Ø 4,5 mm Ø 4,8 mm M5 Ø 5,3 mm Ø 5,5 mm Ø 5,8 mm M6 Ø 6,4 mm Ø 6,6 mm Ø 7 mm M8 Ø 8,4 mm Ø 9 mm Ø 10 mm M10 Ø 10,5 mm Ø 11 mm Ø 12 mm M12 Ø 13 mm Ø 13,5 mm Ø 14,5 mm M14 Ø 15 mm Ø 15,5 mm Ø 16,5 mm M16 Ø 17 mm Ø 17,5 mm Ø 18,5 mm M18 Ø 19 mm Ø 20 mm Ø 21 mm M20 Ø 21 mm Ø 22 mm Ø 24 mm",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://mvg-frankfurt.de/rechner/kernloch",
+      "stelle": "MVG Frankfurt – FAQ Durchgangsbohrung für Schrauben nach ISO 273",
+      "zitat": "Nach ISO 273 sind es 8,4 mm (fein), 9 mm (mittel) oder 10 mm (grob). Die Reihe „mittel“ ist der übliche Wert für Schraubverbindungen.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.neue-physik.de/353.9_Senkungen.php",
+      "stelle": "Neue Physik – Tabelle Durchgangslöcher (DIN EN 20273), M2 bis M64",
+      "zitat": "Durchgangslöcher (DIN EN 20273) In der Tabelle sind die gängigsten Gewindegrößen aufgeführt. Im Regelfall wird die Reihe „mittel” verwendet. (Alle Maße sind in mm). Gewinde- größe d Durch- gangs- loch dh fein Durch- gangs- loch dh mittel Durch- gangs- loch dh grob M2 2,2 2,4 2,6 M3 3,2 3,4 3,6 M4 4,3 4,5 4,8 M5 5,3 5,5 5,8 M6 6,4 6,6 7 M8 8,4 9,0 10 M10 10,5 11,0 12 M12 13 13,5 14,5 M16 17 17,5 18,5 M20 21 22 24 M24 25 26 28 M30 31 33 35 M36 37 39 42",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.anzugsmoment.de/durchgangsloch/",
+      "stelle": "Anzugsmoment.de – Durchgangsloch Regelgewinde, Abschnitt Toleranzklasse Fein",
+      "zitat": "Fein: Das Durchgangsloch mit einer feinen Toleranzklasse ermöglicht eine präzise Passung, um eine optimale Verbindung mit der Schraube sicherzustellen. Es gewährleistet eine hohe Genauigkeit und eine enge Passform zwischen Schraube und Werkstück.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.anzugsmoment.de/durchgangsloch/",
+      "stelle": "Anzugsmoment.de – Durchgangsloch Regelgewinde, Abschnitte Mittel und Grob",
+      "zitat": "Mittel: Das Durchgangsloch mit einer mittleren Toleranzklasse bietet einen gewissen Spielraum und erlaubt eine flexiblere Positionierung der Schraube. [...] Grob: Das Durchgangsloch mit einer groben Toleranzklasse bietet den größten Spielraum und ermöglicht eine lockerere Passung. Es kann nützlich sein, wenn eine lose Verbindung ausreicht oder wenn ein gewisser Bewegungsspielraum gewünscht wird.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.anzugsmoment.de/durchgangsloch/",
+      "stelle": "Anzugsmoment.de – Durchgangsloch Regelgewinde, Tabelle (M2 bis M36, fein/mittel/grob)",
+      "zitat": "Gewindegröße Durchgangsloch fein (mm) mittel (mm) grob (mm) [...] M2 2,2 2,4 2,6 M2,5 2,7 2,9 3,1 M3 3,2 3,4 3,6 M3,5 3,7 3,9 4,2 M4 4,3 4,5 4,8 M5 5,3 5,5 5,8 M6 6,4 6,6 7 M7 7,4 7,6 7,8 M8 8,4 9 10 M10 10,5 11 12 M12 13 13,5 14,5 M14 15 15,5 16,5 M16 17 17,5 18,5 M18 19 20 21 M20 21 22 24 M22 23 24 26 M24 25 26 28 M27 28 30 32 M30 31 33 35 M36 37 39 42",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Ein Durchgangsloch mit feiner Toleranzklasse gewährleistet eine hohe Genauigkeit und enge Passform, während im Regelfall die Reihe mittel verwendet wird, die einen gewissen Spielraum für eine flexiblere Positionierung der Schraube bietet (Quelle 3, Quelle 4, Quelle 5). Die Reihe grob bietet den größten Spielraum für eine lockerere Passung oder einen gewünschten Bewegungsspielraum (Quelle 5).",
+  "ausnahmen": "Auswahl nach Verbindungsart: Statt des Regelfalls mittel wird Reihe fein für enge Passform und hohe Genauigkeit gewählt, Reihe grob wenn eine lose Verbindung ausreicht oder ein gewisser Bewegungsspielraum gewünscht wird (Quelle 3, Quelle 4, Quelle 5).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {"typ": "ersetzt", "ziel": "iso273_durchgangsbohrungen"},
+    {"typ": "gilt_fuer", "ziel": "buehler_ifanger_iso273_din74_din974_1"}
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "radialgleitlager_betriebsdrehzahl_uebergangsdrehzahl_abstand",
+  "aussage": "Beim hydrodynamischen Radialgleitlager ist zwischen der Betriebsdrehzahl n und der Übergangsdrehzahl n_ü (Ausklinkpunkt zwischen Mischreibung und Flüssigkeitsreibung) ein Mindest-Sicherheitsabstand einzuhalten, für den zwei frei zugängliche Lehrbuchquellen unterschiedliche Richtwerte nennen (Quelle 1, Quelle 2). Nach ingenieurkurse.de wird wegen Berechnungsunsicherheiten bei der Bestimmung von n_ü für uneingeschränkte Flüssigkeitsreibung im Betrieb bei Gleitgeschwindigkeiten v_u <= 3 m/s eine minimale Betriebsdrehzahl n_min >= 3 · n_ü (Verhältnis n_min / n_ü >= 3) gefordert, während für v_u > 3 m/s gilt n_min >= v_u · n_ü (Verhältnis n_min / n_ü >= v_u mit v_u in m/s) (Quelle 1). Nach Schlecht (Maschinenelemente 2, Gl. 14.1) sollte die Betriebsdrehzahl eines Gleitlagers ohne Staffelung nach der Umfangsgeschwindigkeit üblicherweise mindestens doppelt so groß sein wie die Übergangsdrehzahl am Ausklinkpunkt: n >= 2 · n_ü (Verhältnis n / n_ü >= 2) (Quelle 2).",
+  "werte": [
+    {
+      "name": "Mindestverhältnis Betriebsdrehzahl zu Übergangsdrehzahl n_min / n_ü bei Gleitgeschwindigkeit v_u <= 3 m/s (ingenieurkurse.de)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Grenz-Gleitgeschwindigkeit v_u für den Übergang von Faktor 3 auf Faktor v_u (ingenieurkurse.de)",
+      "wert": 3,
+      "einheit": "m/s"
+    },
+    {
+      "name": "Formel minimale Betriebsdrehzahl n_min bei Gleitgeschwindigkeit v_u > 3 m/s (ingenieurkurse.de)",
+      "wert": "n_min >= v_u · n_ü (mit v_u in m/s)",
+      "einheit": "1/s (bzw. 1/min)"
+    },
+    {
+      "name": "Übliches Mindestverhältnis Betriebsdrehzahl zu Übergangsdrehzahl n / n_ü am Ausklinkpunkt (Schlecht, Gl. 14.1)",
+      "wert": 2,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Gleitlagerwerkstoff",
+      "Schmieröl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Hydrodynamische Schmierung",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Radialgleitlager",
+      "Übergangsdrehzahl",
+      "Betriebsdrehzahl"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-1/verbindungen-und-verbindungselemente/kraftschluessige-verbindungen/reibschluessige-verbindungen/reibungszustaende.html",
+      "stelle": "ingenieurkurse.de – Maschinenelemente 1, Abschnitt „Einflussfaktor Betriebsverhalten“ (Übergangsdrehzahl und minimale Betriebsdrehzahl)",
+      "zitat": "Eine exakte Berechnung der sogenannten Übergangsdrehzahl, also der Drehzahl, bei dem in einem Gleitlager von der Mischreibung in die Flüssigkeitsreibung übergegangen wird (Welle und Nabe sich beim Drehen also nicht mehr berühren) ist wegen einer Vielzahl von zu berücksichtigenden Einflussfaktoren nicht möglich. [...] Wegen der Unsicherheiten in der Berechnung wird bei einem Gleitlager für uneingeschränkte Flüssigkeitsreibung im Betrieb eine minimale Betriebsdrehzahl $\\ n_{min} $ gefordert, die nach folgender Formel ermittelt werden kann: $\\ n_{min} ≥ 3 \\cdot n_{ü}$ bei $\\ v_{u}≤ 3 m/s $ bzw. $\\ n_{min} ≥ v_{u} \\cdot n_{ü}$ für $\\ v_{u}>3 m/s $ $\\ v_{u}$ ist dabei die Gleitgeschwindigkeit im Lager (in m/s).",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://api.pageplace.de/preview/DT0400.9783863268251_A43776155/preview-9783863268251_A43776155.pdf",
+      "stelle": "Berthold Schlecht: Maschinenelemente 2 (Pearson Education Leseprobe), Kap. 14.2.1 „Reibungszustände, Stribeck-Kurve und mittlere Lagerbelastung“, Gl. (14.1)",
+      "zitat": "Da der Ausklinkpunkt ein Punkt mit einer labilen Gleichgewichtslage ist, legt man trotz der günstigen Reibungszahl keine Betriebsdrehzahl n in den Bereich der Übergangsdrehzahl nü, da bereits mit der kleinsten Absenkung dieser Drehzahl sofort das Gebiet der Mischreibung mit entsprechend starkem Verschleiß erreicht wird. Üblicherweise sollte die Betriebsdrehzahl eines Gleitlagers deshalb mindestens doppelt so groß sein wie die Übergangsdrehzahl am Ausklinkpunkt: n ≥ 2⋅ nü (14.1)",
+      "abgerufen": "2026-12-26"
+    }
+  ],
+  "begruendung": "Der Ausklinkpunkt bei der Übergangsdrehzahl n_ü stellt eine labile Gleichgewichtslage dar, sodass bereits die kleinste Drehzahlabsenkung sofort in das Mischreibungsgebiet mit starkem Verschleiß führt (Quelle 2). Wegen der Vielzahl von Einflussfaktoren ist eine exakte Berechnung von n_ü zudem nicht möglich, weshalb für uneingeschränkte Flüssigkeitsreibung ein Sicherheitsabstand oberhalb von n_ü gefordert wird (Quelle 1).",
+  "ausnahmen": "(1) Abweichung zwischen den Quellen: ingenieurkurse.de verlangt gestaffelt nach der Gleitgeschwindigkeit n_min >= 3 · n_ü für v_u <= 3 m/s und n_min >= v_u · n_ü für v_u > 3 m/s, während Schlecht ohne Geschwindigkeitsstaffelung üblicherweise mindestens das Doppelte (n >= 2 · n_ü) angibt (Quelle 1, Quelle 2). (2) Die Richtwerte gelten als Auslegungsabstand für den Betrieb in Flüssigkeitsreibung; beim Absinken unter n_ü wird das Gebiet der Mischreibung mit entsprechend starkem Verschleiß erreicht (Quelle 1, Quelle 2).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "radialgleitlager_uebergangsdrehzahl_sommerfeldzahl_hmin"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "radialgleitlager_betriebsbereich_sommerfeldzahl_exzentrizitaet"
+    }
+  ]
+}

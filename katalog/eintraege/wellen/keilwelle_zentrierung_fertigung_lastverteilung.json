@@ -1,0 +1,104 @@
+{
+  "id": "keilwelle_zentrierung_fertigung_lastverteilung",
+  "aussage": "Keilwellenverbindungen mit geraden Flanken übertragen Drehmomente formschlüssig über mehrere parallele Mitnehmer und werden zwischen Welle und Nabe in der Regel innen- oder flankenzentriert, während eine Außenzentrierung im europäischen Maschinenbau kaum genutzt wird (Quelle 1, Quelle 2, Quelle 3, Quelle 4, Quelle 5). (1) Innenzentrierung (Merkmal: Zentrierung über den Innendurchmesser bzw. Fußkreis, Grundlage der DIN ISO 14): Sie ist das gängigste und genaueste Verfahren mit sehr gutem Rundlauf, das für Werkzeugmaschinen und Schieberadwellen bevorzugt wird (Quelle 1, Quelle 2, Quelle 3, Quelle 4). Durch die entstehende Doppelpassung tragen wegen unvermeidbarer Teilungsfehler nicht alle Zähne gleichzeitig, sodass Verdrehspiel (Klappern) auftreten kann; für die Flächenpressung wird bei HS Anhalt der Lastverteilungsfaktor φ = 0,75 angesetzt (Quelle 2). (2) Flankenzentrierung (Merkmal: Zentrierung über die Keilflanken mit Spiel am Bohrungs- und Wellendurchmesser): Sie gewährleistet ein kleines Verdrehspiel und eignet sich besonders für stoßhaften Betrieb sowie wechselnde Drehmomente, führt die Nabe radial jedoch ungenauer mit höherer Verschleißneigung unter Querkraft; HS Anhalt gibt hierfür den Lastverteilungsfaktor φ = 0,9 an, während ingenieurkurse.de allgemein je nach Qualität einen Traganteil φ = 0,4 bis 0,75 (sowie unter Last verschieblich p_zul = 5 bis 15 N/mm²) nennt (Quelle 1, Quelle 2, Quelle 3, Quelle 4, Quelle 5). (3) Außenzentrierung (Merkmal: Zentrierung über den Außendurchmesser bzw. Kopfkreis): Sie wird laut FVA bei Keilwellen nicht angewendet und von ingenieurkurse.de als ungewöhnlich und sehr selten eingestuft, laut Steinbach jedoch als fertigungstechnisch einfacher, aber weniger verbreitet beschrieben (Quelle 3, Quelle 4, Quelle 5). (4) Fertigung: Keilwellenprofile werden an der Welle durch Scheibenfräsen, Wälzfräsen, Rollen, Schleifen oder Räumen und an der Nabe durch Stoßen oder Räumen hergestellt (Quelle 1, Quelle 2, Quelle 5).",
+  "werte": [
+    {
+      "name": "Lastverteilungsfaktor φ bei Innenzentrierung (HS Anhalt)",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Lastverteilungsfaktor φ bei Flankenzentrierung (HS Anhalt)",
+      "wert": 0.9,
+      "einheit": ""
+    },
+    {
+      "name": "Traganteil φ bei Keil- und Zahnwellen je nach Qualität (ingenieurkurse.de)",
+      "bereich": [
+        0.4,
+        0.75
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Flächenpressung p_zul unter Last verschieblicher Profilwellen (ingenieurkurse.de)",
+      "bereich": [
+        5,
+        15
+      ],
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Einsatzstahl"
+    ],
+    "verfahren": [
+      "Scheibenfräsen",
+      "Wälzfräsen",
+      "Rollen",
+      "Schleifen",
+      "Räumen",
+      "Stoßen"
+    ],
+    "feature": [
+      "Keilwelle",
+      "Keilnabe",
+      "Innenzentrierung",
+      "Flankenzentrierung",
+      "Außenzentrierung",
+      "DIN ISO 14"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch18.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 18.2.2 Keilwelle",
+      "zitat": "Keilwellen werden mit einem Scheibenfräser hergestellt. [...] Der zentrische Sitz der Nabe auf der Welle wird erreicht durch: Innenzentrierung: als genaueste. Sie kommt für Werkzeugmaschinen ausschließlich in Betracht oder Flankenzentrierung: mit Spiel zwischen Bohrungs- und Wellendurchmesser. Sie ist schwieriger herzustellen als die Innenzentrierung. Die Flankenanlage macht sie aber für Stoß- und Wechselbelastung besonders geeignet.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (H. Gruss) – Maschinenelemente, Formschlüssige Verbindungen, Folien 112, 115–116 und 125",
+      "zitat": "Die formschlüssige Übertragung des Drehmoments basiert auf dem Prinzip der Passfeder und erfolgt über die Profilierung von • Welle mittels Wälzfräsen, Rollen, Schleifen, Räumen • Nabe mittels Stoßen oder Räumen [...] Bei der Zentrierung der Welle in der Nabe wird zwischen Innen- und Flankenzentrierung unterschieden. [...] Innenzentrierung gewährleistet einen genauen Rundlauf, Anwendung in Werkzeugmaschinen und bei Schieberadwellen. Doppelpassung! - Aufgrund Teilungsfehler trägt nicht jeder Zahn  Verdrehspiel (Klappern) • Flankenzentrierung gewährleistet eine kleines Verdrehspiel und ist besser für wechselnde Drehmomente geeignet. - jedoch Zentrierung zur Welle schlecht  Verschleiß - billigere Herstellung [...] Innenzentrierung φ = 0,75 [...] Flankenzentrierung φ = 0,9",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://adoc.fva-service.de/help/11.0/de/attr/PMID_201579.htm?count=false",
+      "stelle": "FVA Workbench Hilfe – Attribut Zentrierung der Welle (PMID_201579)",
+      "zitat": "Die Zentrierung der Welle in der Nabe kann je nach Verbindungstyp und Verwendungszweck über Innenzentrierung, Flankenzentrierung oder Außenzentrierung erfolgen. Speziell bei Keilwellenverbindungen wird nur Innenzentrierung oder Flankenzentrierung angewendet. Durch Innenzentrierung wird ein guter Rundlauf erreicht. Deshalb erfolgt der Einsatz häufig im Werkzeugmaschinenbau. Durch Flankenzentrierung wird ein niedriges Verdrehspiel erreicht. Das wirkt sich bei wechselnden und stoßartigen Drehmomenten günstig aus. [...] Bei Keilwellenverbindungen geht über den Tragfaktor φ die Zentrierung der Welle in die Berechnung der mittleren Flächenpressung pm nach SCHLECHT ein.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.steinbach-kugellager.de/news/keilwellenverbindung-aufbau-profile-normen/",
+      "stelle": "Steinbach GmbH – Keilwellenverbindung: Aufbau, Profile und Normen (Abschnitte Zentrierung und DIN ISO 14)",
+      "zitat": "Innenzentrierung: Die Zentrierung erfolgt über den Innendurchmesser. Sie ist das gängigste und genaueste Verfahren und liegt auch DIN ISO 14 zugrunde. Außenzentrierung: Die Zentrierung läuft über den Außendurchmesser der Keile – fertigungstechnisch einfacher, aber weniger verbreitet. Flankenzentrierung: Die Zentrierung geschieht über die Keilflanken. Sie eignet sich für stark wechselnde Drehmomente, führt die Nabe radial aber weniger genau.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-1/verbindungen-und-verbindungselemente/formschluessige-welle-nabe-verbindungen/profilwellenverbindungen.html",
+      "stelle": "ingenieurkurse.de – Maschinenelemente 1: Profilwellenverbindungen",
+      "zitat": "Bei der Welle fräst oder rollt man das Profil. Bei der Nabe stösst oder räumt man das Profil. [...] Innenzentrierung: Wenn ein genauer Rundlauf gefordert wird. Flankenzentrierung: bei stoßhaftem Betrieb oder wechselnden Drehmomenten. Außenzentrierung: Ist ungewöhnlich und wird sehr selten verwendet. [...] $ \\varphi $ = Traganteil (0,4 bis 0,75 je nach Qualität) [...] zulässige Flächenpressung unter Last: $$\\ p_{zul} = 5, ...,15 \\frac{N}{mm^2} $$",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Bei Innenzentrierung verhindert die Doppelpassung am Innendurchmesser infolge unvermeidbarer Teilungsfehler, dass alle Keile gleichmäßig tragen, wodurch Verdrehspiel entsteht, während die Flankenzentrierung durch Flankenanlage das Verdrehspiel klein hält (Quelle 2). Über den Trag- bzw. Lastverteilungsfaktor φ geht die Zentrierart direkt in die Berechnung der mittleren Flächenpressung ein (Quelle 2, Quelle 3).",
+  "ausnahmen": "(1) Widerspruch zum Fertigungsaufwand der Flankenzentrierung: Das eAssistant-Handbuch stuft die Flankenzentrierung als schwieriger herzustellen ein als die Innenzentrierung, während das Vorlesungsskript der Hochschule Anhalt (Gruss) für sie eine billigere Herstellung angibt (Quelle 1, Quelle 2). (2) Widerspruch zur Außenzentrierung: Laut FVA-Hilfe wird bei Keilwellenverbindungen nur Innen- oder Flankenzentrierung angewendet, während Steinbach die Außenzentrierung als fertigungstechnisch einfacher, aber weniger verbreitet beschreibt und ingenieurkurse.de sie als ungewöhnlich und sehr selten einstuft (Quelle 3, Quelle 4, Quelle 5). (3) Abweichung beim Tragfaktor φ: Das Skript der Hochschule Anhalt ordnet der Flankenzentrierung φ = 0,9 und der Innenzentrierung φ = 0,75 zu, während ingenieurkurse.de allgemein φ = 0,4 bis 0,75 je nach Qualität angibt (Quelle 2, Quelle 5).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "keilwellenprofil_din_iso_14_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
+    }
+  ]
+}

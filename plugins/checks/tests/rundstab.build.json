@@ -1,0 +1,453 @@
+{
+ "comment": "Counter-test for #452: outer rounds that lie across a hole are walls beside it. ForkBar, EyeRod: a round bar through a forked eye and as the arm of an eye. FullRound: a plate's edge rounded all over. BarOffset, BarBlind: a hole beside the bar's middle, and one that ends above it: the body goes on below, no wall there. TubeOneWall, TubeBothWalls: a tube bored through one wall and through both. SlimBar: the arm is slimmer than the eye, the eye's own round is no edge. Rounded: fillets along the edges change nothing.",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 10,
+    "height": 20,
+    "corner": [
+     -40,
+     -5,
+     0
+    ],
+    "operation": "new",
+    "body_name": "ForkBar"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 20,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 20,
+    "height": 10,
+    "corner": [
+     -20,
+     -10,
+     5
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     -15,
+     0,
+     10
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 30,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     200,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 20,
+    "operation": "new",
+    "body_name": "EyeRod"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     200,
+     0,
+     10
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 60,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     200,
+     0,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 30,
+    "height": 10,
+    "corner": [
+     300,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "FullRound"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     300,
+     30,
+     5
+    ],
+    "diameter": 10,
+    "height": 40,
+    "operation": "join",
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     320,
+     26,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     400,
+     0,
+     0
+    ],
+    "diameter": 20,
+    "height": 60,
+    "operation": "new",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "body_name": "BarOffset"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     430,
+     3,
+     9.539392014169456
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     500,
+     0,
+     0
+    ],
+    "diameter": 20,
+    "height": 60,
+    "operation": "new",
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "body_name": "BarBlind"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     530,
+     0,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8,
+    "depth": 6
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     600,
+     0,
+     0
+    ],
+    "diameter": 24,
+    "height": 12,
+    "operation": "new",
+    "body_name": "SlimBar"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     600,
+     0,
+     6
+    ],
+    "diameter": 8,
+    "height": 60,
+    "operation": "join",
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     600,
+     0,
+     12
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 14,
+    "height": 10,
+    "corner": [
+     700,
+     -7,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Rounded"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      720,
+      -7,
+      10
+     ],
+     [
+      720,
+      7,
+      10
+     ]
+    ],
+    "radius": 3
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     720,
+     0,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 8
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     800,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 40,
+    "height": 80,
+    "operation": "new",
+    "body_name": "TubeOneWall"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     800,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 36,
+    "height": 80,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     840,
+     0,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6,
+    "depth": 8
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     900,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 40,
+    "height": 80,
+    "operation": "new",
+    "body_name": "TubeBothWalls"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     900,
+     0,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 36,
+    "height": 80,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     940,
+     0,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  }
+ ]
+}

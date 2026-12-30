@@ -1,0 +1,132 @@
+{
+  "id": "polygonprofil_p3g_din32711_abmessungen",
+  "aussage": "Das genormte Polygonprofil P3G nach DIN 32711 ist ein dreizähliges Gleichdick-Unrundprofil (Eckenzahl n = 3; daneben normt DIN 32712 das P4C-Profil als Viereck) für ruhende, formschlüssige und selbstzentrierende Welle-Nabe-Verbindungen (Quelle 3, Quelle 4, Quelle 6). Geometrisch festgelegt wird es durch den Nenndurchmesser bzw. Gleichdickdurchmesser d_1 (bei INKOMA als D_M geführt) und die Exzentrizität bzw. Exzentergröße e (halbe Zahnhöhe, e = Zahnhöhe / 2) (Quelle 1, Quelle 3, Quelle 4). HEIDENHAIN tabelliert die Nenngrößen d_1 = 14 mm bis 100 mm mit Exzentergrößen e von 0,44 mm (bei d_1 = 14 mm) bis 4,5 mm (bei d_1 = 100 mm); HEXAGON nennt zusätzlich neue Größen von 110 mm bis 180 mm nach DIN 32711-1:2009 (Gesamtbereich 14 mm bis 180 mm) (Quelle 1, Quelle 3). Für die kleinste Normgröße P3-14 (D_M = 14 mm, e = 0,44 mm) weist INKOMA im Querschnitt als zugehörige Maße 14,88 mm und 13,12 mm (Ersatzkreisbögen R = 9,86 mm und r = 4,14 mm) aus; INKOMA bezeichnet diese Außen- und Innenmaße als d1 und d2, sein d1 ist also nicht der Gleichdickdurchmesser d_1 (Quelle 4). Die exakte Profilkontur in kartesischen Koordinaten beschreibt der Parameterwinkel α (Parameter Q35 im NC-Programm, über den geschlossenen Umlauf Q35 bis Q35 + 360,5°) mit x(α) = ((d_1 / 2) − e · cos(3 · α)) · cos(α) − 3 · e · sin(3 · α) · sin(α) und y(α) = ((d_1 / 2) − e · cos(3 · α)) · sin(α) + 3 · e · sin(3 · α) · cos(α) (Quelle 2). Als größtmögliche Exzentrizität für eine harmonische Kurve ohne Kreisbogenbegrenzung gilt e_lim = d_1 / 16 = 0,0625 · d_1; als optimale Exzentrizität nach Ziaei wird e = 0,036 · d_m genannt (Quelle 3). Ein eigener Kennwert „Mittenwinkel“ ist in den ausgewerteten frei zugänglichen Quellen zu DIN 32711 nicht belegt; die dreizählige Symmetrie (Eckenzahl 3) folgt unmittelbar aus dem Term 3 · α (Quelle 2, Quelle 3).",
+  "werte": [
+    {
+      "name": "Eckenzahl n (Polygonprofil P3G nach DIN 32711)",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Nenndurchmesser / Gleichdickdurchmesser d_1 (DIN 32711-1:2009)",
+      "bereich": [
+        14,
+        180
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Nenndurchmesser-Bereich der HEIDENHAIN-Tabelle (DIN 32711)",
+      "bereich": [
+        14,
+        100
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Exzentergröße e für d_1 = 14 bis 100 mm (DIN 32711)",
+      "bereich": [
+        0.44,
+        4.5
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Grenz-Exzentrizitätsverhältnis für harmonische P3G-Kurve (e_lim / d_1 = 1 / 16)",
+      "wert": 0.0625,
+      "einheit": ""
+    },
+    {
+      "name": "Optimales Exzentrizitätsverhältnis P3G nach Ziaei (e / d_m)",
+      "wert": 0.036,
+      "einheit": ""
+    },
+    {
+      "name": "Formel P3G-Kontur x(α) mit Gleichdickdurchmesser d_1 und Exzentergröße e",
+      "wert": "x(α) = ((d_1 / 2) - e * cos(3 * α)) * cos(α) - 3 * e * sin(3 * α) * sin(α)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel P3G-Kontur y(α) mit Gleichdickdurchmesser d_1 und Exzentergröße e",
+      "wert": "y(α) = ((d_1 / 2) - e * cos(3 * α)) * sin(α) + 3 * e * sin(3 * α) * cos(α)",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel maximale harmonische Exzentrizität e_lim für P3G",
+      "wert": "e_lim = d_1 / 16 = 0,0625 · d_1",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "C 45",
+      "Vergütungsstahl"
+    ],
+    "verfahren": [
+      "Polygonschleifen",
+      "Fräsen",
+      "Räumen",
+      "Unrunddrehen"
+    ],
+    "feature": [
+      "Polygonwelle",
+      "Polygonnabe",
+      "Polygonprofil P3G",
+      "DIN 32711"
+    ],
+    "groesse": [
+      "d_1 = 14..180 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.klartext-portal.de/fileadmin/Klartext_Portal/solutions/beschreibung/Beschreibung_NC-Programm_2135.pdf",
+      "stelle": "HEIDENHAIN NC-Solutions, Beschreibung zum NC-Programm 2135_de.h (8/2017), S. 1, 3–4",
+      "zitat": "NC-Programm, um einen Zapfen in Form eines P3G Polygons nach DIN 32711 zu erstellen. [...] Q30 GLEICHDICKDURCHMESSER (d1) Gleichdickdurchmesser des Polygons, siehe \"P3G Polygon nach DIN 32711\", Seite 4 Q31 EXZENTERGROESSE (e) Exzentergröße des Polygons, siehe \"P3G Polygon nach DIN 32711\", Seite 4 [...] Nenngröße Gleichdickdurchmesser (d1)1) Exzentergröße (e)1) 14 14 0,44 [...] 100 100 4,5 1) Maße in mm",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.klartext-portal.de/fileadmin/Klartext_Portal/solutions/datei/2135_de.h",
+      "stelle": "HEIDENHAIN NC-Programm 2135_de.h (P3G Polygonprofil nach DIN 32711), Zeilen 26–27 und 43–45",
+      "zitat": "26 Q35 = Q32 ;STARTPOSITION 27 Q40 = Q35 + 360.5 ;END POSITION [...] 44 Q41 = ( ( Q30 / 2 ) - Q31 * COS ( 3 * Q35 ) ) * COS Q35 - 3 * Q31 * SIN ( 3 * Q35 ) * SIN Q35 45 Q42 = ( ( Q30 / 2 ) - Q31 * COS ( 3 * Q35 ) ) * SIN Q35 + 3 * Q31 * SIN ( 3 * Q35 ) * COS Q35",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.hexagon.de/info182/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 182 – WN6 (P3G nach DIN 32711), WN13 und GEO1+",
+      "zitat": "Selbstzentrierung von Welle und Nabe unter Drehmoment. Tatsächlich ist die Exzentrizität (e=Zahnhöhe/2) der DIN-Größen relativ klein, vermutlich wegen der Herstellbarkeit mit Polygonschleifmaschinen. Deshalb verklemmen sich Welle und Nabe bei Torsion. Bei wechselnder Last ist das nicht so gut: dann löst sich die Klemmung und verklemmt auf der anderen Seite. Gleitverschleiß, Aufweitung und Verdrehspiel sind die Folgen bei Drehrichtungsumkehr. [...] Mit Polygonschleifmaschinen kann das Nabenprofil dann vielleicht nicht mehr hergestellt werden [...] Dann muss man die Kurve wie beim P4C-Profil mit einem Kreisbogen begrenzen. [...] Die größtmögliche Exzentrizität für eine harmonische Kurve ist elim = d /16 = 0.0625*d1. WN6: Datenbank erweitert bis 180 mm Neue Größen 110mm bis 180mm nach DIN 32711-1:2009 wurden in die Datenbank p3g.dbf übernommen. [...] Dazu gibt es eine Publikation von Prof. Masoud Ziaei, der P3G und P4C Verbindungen untersuchte und daraus optimale Abmessungen ableitete: P3G: Exzentrizität e = 0.036 * dm [...] Ein Polygon-Trochoid mit 2 Ecken ergibt eine Ellipse. Mit 3 Ecken ein P3G Profil.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.inkoma-albert.com/wp-content/uploads/2024/04/INKOMA_GROUP_INKOMA_Welle-Nabe_Verbindungen.pdf",
+      "stelle": "INKOMA Welle-Nabe Verbindungen, S. 371 und S. 374 (P3G-Polygonprofil DIN 32711)",
+      "zitat": "1. Das P3G-Polygonprofil eignet sich für ruhende Welle-Nabe Verbindungen. D.h. es ist nicht geeignet für unter Drehmoment längsverschiebbare Verbindungen. 2. Selbstzentrierend [...] Maß r und R für zeichnerische Darstellung anstelle einer Zykloide. [...] DM DM g6 d1 d2 e R r [...] P3-14 14 -0,006 / -0,017 14,88 13,12 0,44 9,86 4,14",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.tebeki.de/ing/Polygonverbindung",
+      "stelle": "tebeki.de – Berechnung einer Polygonverbindung, Eingabedaten Nenngröße d nach DIN 32711",
+      "zitat": "Dieser Online-Rechner dimensioniert eine Polygonverbindung nach DIN 32711 (Polygonprofil P3G) oder nach DIN 32712 (Polygonprofil P4C).",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Polygonwelle",
+      "stelle": "Wikipedia – Polygonverbindung, Einleitung und Abschnitt Auslegung",
+      "zitat": "Die Abmessungen von Polygonprofilen mit Dreieck- und Viereckform sind in der DIN 32711 und DIN 32712 veröffentlicht. Diese werden P3G-Profil (Dreieck) und P4C-Profil (Viereck) genannt. [...] sehr geringe Kerbwirkung Selbstzentrierung (Flankenzentriert)",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "Als Vorteile der Polygonverbindung nennt Wikipedia eine sehr geringe Kerbwirkung und die Selbstzentrierung (Flankenzentrierung) (Quelle 6). Die Exzentrizität der DIN-Größen ist relativ klein, laut HEXAGON vermutlich wegen der Herstellbarkeit mit Polygonschleifmaschinen (Quelle 3).",
+  "ausnahmen": "(1) P3G-Profile nach DIN 32711 sind nicht für unter Drehmoment längsverschiebbare Verbindungen geeignet, da sich Welle und Nabe durch die kleine Exzentrizität unter Torsion verklemmen; bei Drehrichtungsumkehr neigen sie zu Gleitverschleiß und Verdrehspiel (Quelle 3, Quelle 4). (2) Wird eine zu große Exzentrizität gewählt, verlässt die Polygonkurve die harmonische Bahn und muss wie beim P4C-Profil durch einen Kreisbogen begrenzt werden, wobei Polygonschleifmaschinen das Nabenprofil ggf. nicht mehr fertigen können (Quelle 3). (3) Ein normierter Kennwert „Mittenwinkel“ ist in den ausgewerteten frei zugänglichen Quellen zu DIN 32711 nicht belegt (Quelle 1, Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
+    }
+  ]
+}

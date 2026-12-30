@@ -28,7 +28,8 @@ PARTS = ("flansch", "gehaeuse", "rippenplatte", "fehlerplatte")
 # counter-tests without a baseline, only compared with design_rules.check (plugins/checks/tests/)
 EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2", "gewinde", "blech", "dom",
          "ecken", "zapfen", "schale", "gabel", "kerbe", "rundungen", "unauffaellig", "flaechenkoerper", "wandschraeg", "eckenkerbe",
-         "domrippen")
+         "domrippen", "naht", "rundstab", "locherkennung", "schraegseite", "rundecke", "nichtgemessen", "wellenende", "randfaelle", "senkung",
+         "gegenloch", "halbstab", "nabennut", "nutsteg", "nutrand", "seitenende", "nabenecke", "gewinderest", "senkbohrung", "eckenrest")
 PROFILES = ("fdm_0.4", "cnc_alu")
 # extra runs with an explicit build_direction: (part, profile, build_direction)
 DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), ("flaechenregeln", "cnc_alu", "+X"))
@@ -36,11 +37,51 @@ DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), 
 RULES = ("min_wall_thickness", "hole_edge_distance", "horizontal_hole", "hole_depth_ratio", "countersink_clearance", "printability",
          "pocket_corner_radius", "undercut", "thread_depth", "heat_set_insert")
 # findings a counter-test must give, so that an empty list on both sides cannot pass: (part, profile, rule) -> count
-MUST = {# wandschraeg (#407): both crossing bores, the bore and the slot end beside each other, the bore under the leaning wall
+MUST = {# locherkennung (#476): the shafts' outsides are no holes, three bare countersinks are, a circle segment has no wall at its missing side; a
+        # thread, a dowel hole and an insert above a narrower bore and slot ends beside a step of the outline are measured
+        **{("locherkennung", p, r): n for p in PROFILES for r, n in (("hole_edge_distance", 30), ("min_wall_thickness", 34), ("thread_depth", 13),
+                                                                     ("countersink_clearance", 3))},
+        # wandschraeg (#407): both crossing bores, the bore and the slot end beside each other, the bore under the leaning wall
+        # (one finding since #477: 0.3 mm at the hole's end; before, "ok" 1.28 mm across to the face and "fail" 0.80 mm at three quarters)
         ("wandschraeg", "fdm_0.4", "thread_depth"): 1, ("wandschraeg", "cnc_alu", "thread_depth"): 1,
-        ("wandschraeg", "fdm_0.4", "min_wall_thickness"): 12, ("wandschraeg", "cnc_alu", "min_wall_thickness"): 12,
+        ("wandschraeg", "fdm_0.4", "min_wall_thickness"): 11, ("wandschraeg", "cnc_alu", "min_wall_thickness"): 11,
         # eckenkerbe (#407): the corner beside a hole in a rounded plate corner, and the one below the boss a hole goes through
         ("eckenkerbe", "fdm_0.4", "hole_edge_distance"): 2, ("eckenkerbe", "cnc_alu", "hole_edge_distance"): 2,
+        # naht (#443): four holes in a boss or lug with a blended rib or arm (ok), two beside a rounded
+        # notch and two in a lug whose foot plate ends in the fillet or chamfer (fail)
+        ("naht", "fdm_0.4", "hole_edge_distance"): 8, ("naht", "cnc_alu", "hole_edge_distance"): 8,
+        # rundstab (#452): a bar through a forked eye and as an eye's arm, a plate's full round, beside a bar's middle, a blind hole in a
+        # bar and one between rounded edges, a tube bored through one wall and through both; the eye with the slimmer bar has none
+        ("rundstab", "fdm_0.4", "hole_edge_distance"): 8, ("rundstab", "cnc_alu", "hole_edge_distance"): 8,
+        # schraegseite (#477): leaning sides, turned plates; rundecke: four D bores with two sharp corners each, the other three bodies have none
+        ("schraegseite", "fdm_0.4", "hole_edge_distance"): 12, ("schraegseite", "cnc_alu", "hole_edge_distance"): 12,
+        ("randfaelle", "fdm_0.4", "hole_edge_distance"): 11, ("randfaelle", "cnc_alu", "hole_edge_distance"): 11,
+        ("wellenende", "fdm_0.4", "hole_edge_distance"): 3, ("wellenende", "cnc_alu", "hole_edge_distance"): 3,
+        # senkung (#488): holes of which only the countersink is left, one ring without an edge; a pair with a wall between them
+        **{("senkung", p, r): n for p in PROFILES for r, n in (("hole_edge_distance", 17), ("countersink_clearance", 17))},
+        # gegenloch (#496): blind holes from both sides and four spokes count one by one, each with its thread
+        **{("gegenloch", p, r): n for p in PROFILES for r, n in (("hole_edge_distance", 14), ("min_wall_thickness", 16), ("thread_depth", 8))},
+        # halbstab (#501): every hole in a flat cut from a bar has a side (fdm_0.4: and the 1 mm floor under the shallow one)
+        **{("halbstab", p, "hole_edge_distance"): 18 for p in PROFILES}, ("halbstab", "fdm_0.4", "min_wall_thickness"): 19, ("halbstab", "cnc_alu", "min_wall_thickness"): 18,
+        # nabennut (#525): straight and 1:100 tapered hub keyway walls to the hub OD (2 fail + 2 bore ok)
+        **{("nabennut", p, "min_wall_thickness"): 4 for p in PROFILES},
+        # nutsteg (#525): flat floors intersecting the outer cylinder (0.50 mm shaft web, 0.30 mm blind hub web + bore ok; chamfered flat silent)
+        **{("nutsteg", p, "min_wall_thickness"): 3 for p in PROFILES},
+        # nutrand (#525): two round floors, slanted end and tilted floor fail (5 bores ok), the chamfered pocket is silent; the floor that runs out, 1.10 mm in
+        # the middle, is a note in cnc_alu (1.0 mm, compared in verdict_runs) and fails in fdm_0.4 (1.2 mm)
+        ("nutrand", "fdm_0.4", "min_wall_thickness"): 10, ("nutrand", "cnc_alu", "min_wall_thickness"): 9,
+        # seitenende (#526): inner corners nearer than r, narrow chamfered rib, sharp lug arm, stepped-plate breakthrough, cone through a step, cone at a corner
+        **{("seitenende", p, r): 7 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
+        # nabenecke (#526): an undercut notch, a radial tooth face, a skewed window, a keyed hub, a corner on a buried round, an arm on a rounded foot
+        **{("nabenecke", p, r): 6 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
+        # gewinderest (#509): fourteen threads, eleven of them cut after tapping, two so far that the bore is open at its side, and the wider bore over one of them, a guess by its size
+        **{("gewinderest", p, "thread_depth"): 15 for p in PROFILES},
+        # senkbohrung (#510, #514): one wall per hole (ten), two at the hole beside the axis of a shaft, and the one between the two countersinks
+        **{("senkbohrung", p, "min_wall_thickness"): 12 for p in PROFILES},
+        # eckenrest (#551, #549): two notches, three arms, two cuts through a chamfer and a narrow notch; the floor that runs out fails in fdm_0.4 and is a note in cnc_alu
+        **{("eckenrest", p, "hole_edge_distance"): 8 for p in PROFILES}, ("eckenrest", "fdm_0.4", "min_wall_thickness"): 9,
+        ("eckenrest", "cnc_alu", "min_wall_thickness"): 8,
+        ("rundecke", "cnc_alu", "pocket_corner_radius"): 8, ("rundecke", "fdm_0.4", "pocket_corner_radius"): 0,
         # flaechenkoerper (#419): the open surface body is one warning, the flat one also fails with its thickness 0, the box none
         ("flaechenkoerper", "fdm_0.4", "min_wall_thickness"): 3, ("flaechenkoerper", "cnc_alu", "min_wall_thickness"): 3,
         # rundungen (#397): the lying cylinder and the bottom rounding (warnings) and the flat ceilings of two forks; four 1 mm pocket corners
@@ -55,7 +96,7 @@ MUST = {# wandschraeg (#407): both crossing bores, the bore and the slot end bes
         ("schale", "fdm_0.4", "min_wall_thickness"): 6, ("schale", "cnc_alu", "min_wall_thickness"): 6,
         # zapfen: the ring cut is one hole, not two; the three tubes (plain, flanged, tilted) have a wall and no edge distance
         ("zapfen", "fdm_0.4", "min_wall_thickness"): 5, ("zapfen", "cnc_alu", "hole_edge_distance"): 2,
-        # gabel: the forked eye fails to the side of the arm, the hole behind the grooved corner to the groove
+        # gabel: the hole behind the grooved corner fails to the groove, the forked eye is as good as an unforked one (#443)
         ("gabel", "fdm_0.4", "hole_edge_distance"): 2, ("gabel", "cnc_alu", "hole_edge_distance"): 2,
         # printability: the flange underside, the countersink's downward face and the 1.5 mm hole; pocket_corner_radius: four
         # sharp pocket corners and four 0.8 mm corner blends; undercut: the flange underside and the countersink's face
@@ -176,6 +217,9 @@ def verdict_runs(s, folder, profile, direction, raw):
     """The overall result beside the rules (#221): verdict, status, profile, summary and each rule's `ok_count` equal design_rules.check."""
     msgs = []
     ref = design_rules.check(s, profile, build_direction=direction, verbose=True)
+    notes = [[(n["rule"], n["message"], where(n)) for n in x.get("not_checked", [])] for x in (raw, ref)]
+    if notes[0] != notes[1]:
+        msgs.append(f"not_checked: plugin {notes[0]} / check {notes[1]}")
     for k in ("verdict", "status", "profile", "summary"):
         if raw.get(k) != ref[k]:
             msgs.append(f"{k}: plugin {raw.get(k)!r} / check {ref[k]!r}")
@@ -283,6 +327,66 @@ def material_runs(s, folder, profile, label):
     return msgs
 
 
+def material_limit_runs(s, folder, label):
+    """Edge distance and wall thickness under a material (#47), every rule against design_rules.check, and the single entries against
+    all-rules: steel changes the edge distance of smooth through holes but not that
+    of slot ends, blind and threaded holes, plastic the walls, brass has no value and changes neither."""
+    msgs, seen = [], {}
+    for m in (None, "brass", "steel", "plastic", "ABS", "Copper"):
+        got, _ = run_plugin(s, str(folder), "cnc_alu", material=m)
+        ref = python_rules(s, "cnc_alu", material=m)
+        for rule in RULES:
+            live = [{k: v for k, v in c.items() if k != "face"} for c in ref[rule]["findings"]]
+            if got[rule]["status"] != ref[rule]["status"] or not same_as_check(live, got[rule]["findings"]):
+                msgs.append(f"{label} material {m}: {rule} differs from design_rules.check")
+        for rule in ("hole_edge_distance", "min_wall_thickness"):
+            if run_plugin(s, str(folder), "cnc_alu", rule.replace("_", "-"), material=m)[0][rule] != got[rule]:
+                msgs.append(f"{label} material {m}: entry {rule} differs from all-rules")
+        seen[m] = got
+    for m, rule, changed in (("brass", "hole_edge_distance", False), ("brass", "min_wall_thickness", False), ("steel", "hole_edge_distance", True),
+                             ("steel", "min_wall_thickness", False), ("plastic", "hole_edge_distance", False), ("plastic", "min_wall_thickness", True)):
+        if (seen[m][rule] != seen[None][rule]) != changed:
+            msgs.append(f"{label} material {m}: {rule} {'did not change' if changed else 'changed'}")
+    # saved in the part file and assigned to the bodies: the same as the argument
+    names = [b["name"] for b in s.cmd("inspect.measure", {}).get("bodies", [])]
+    for how, on, off in (("saved", ("document.metadata.set", {"key": "dev.mechvane", "value": {"rules": {"material": "steel"}}}),
+                          ("document.metadata.set", {"key": "dev.mechvane", "value": {}})),
+                         ("assigned", ("material.assign", {"bodies": names, "material": "Steel"}), ("material.assign", {"bodies": names, "material": "Default"}))):
+        s.cmd(*on)
+        for entry in ("all-rules", "hole-edge-distance"):
+            if run_plugin(s, str(folder), "cnc_alu", entry)[0]["hole_edge_distance"] != seen["steel"]["hole_edge_distance"]:
+                msgs.append(f"{label} steel {how}: {entry} differs from the argument")
+        s.cmd(*off)
+    factors = {(f["message"].split()[0], f["message"].split("(")[1].split(" for")[0]) for f in seen["steel"]["hole_edge_distance"]["findings"]}
+    if factors != {("Hole", "1.2 × d in steel"), ("Hole", "1.5 × d"), ("Slot", "1.5 × d")}:
+        msgs.append(f"{label} steel: factors {factors}")
+    return msgs
+
+
+def countersink_expression_runs(folder):
+    """A bore diameter given as an expression (#476), of which only the countersink is left: a read entry may not ask `expr.evaluate`, so the
+    plugin warns like design_rules.check but does not know the diameter; an edge distance too short for the cone's narrow end (5.96 mm)
+    is "not checked", never a failure or a pass. Holes 20, 7 (enough for 4.5 mm only) and 5 mm from the edge."""
+    msgs = []
+    for expression in ("bore", "bore*1", "9 mm/2"):
+        with Session(allow_paths=[str(Path(folder).parent)]) as s:
+            s.batch([{"command": "parameters.add", "params": {"name": "bore", "expression": "4.5 mm"}},
+                     {"command": "solid.box", "params": {"length": 90, "width": 40, "height": 2}}] + [
+                {"command": "solid.hole", "params": {"position": [x, y, 2], "direction": [0, 0, -1], "diameter": expression, "type": "countersink",
+                                                     "cs_diameter": "9.96 mm", "cs_angle": "90 deg"}} for x, y in ((20, 20), (45, 7), (70, 5))])
+            got = run_plugin(s, str(folder), "cnc_alu")[0]
+            ref = python_rules(s, "cnc_alu")
+        for who, res, edge in (("plugin", got, [("ok", 20), ("warn", 5), ("warn", 7)]), ("check", ref, [("fail", 5), ("ok", 7), ("ok", 20)])):
+            sunk = [(f["status"], round(f["value"], 2)) for f in res["countersink_clearance"]["findings"]]
+            found = sorted((f["status"], round(f["value"], 2)) for f in res["hole_edge_distance"]["findings"])
+            if sunk != [("warn", 5.96)] * 3 or found != edge:
+                msgs.append(f"countersink with diameter {expression!r}, {who}: {sunk} {found}")
+        if sum("not checked" in f["message"] for f in got["hole_edge_distance"]["findings"]) != 2:
+            msgs.append(f"countersink with diameter {expression!r}: the plugin does not say that the edge distance is not checked")
+    print("locherkennung countersinks with an expression", "DIFF" if msgs else "ok")
+    return msgs
+
+
 def load_runs(folder):
     """Many holes (#407): a run has 256 commands. 100 and 225 holes and 40 bodies are measured like in Python; with 90 bodies
     the plugin may leave out measurements with a warning, but it must finish (#422)."""
@@ -311,6 +415,37 @@ def load_runs(folder):
                 elif got[rule]["status"] != ref[rule]["status"] or not same_as_check(live, got[rule]["findings"]):
                     msgs.append(f"{label}: {rule} differs from design_rules.check {[f['message'] for f in gave_up]}")
             print(f"{label}: {ms:.0f} ms")
+    # countersinks have a second round to measure each: 200 used up the run limit (#510). Python takes too long for them, 100 are compared
+    for count in (100, 200):
+        with Session(allow_paths=[str(Path(folder).parent)]) as s:
+            s.cmd("solid.box", {"length": 420, "width": 420, "height": 8})
+            for k in range(0, count, 20):
+                s.batch([{"command": "solid.hole", "params": {"position": [20 + 27 * (i % 15), 20 + 27 * (i // 15), 8], "direction": [0, 0, -1], "diameter": 4.5,
+                                                              "type": "countersink", "cs_diameter": 9, "cs_angle": "90 deg"}} for i in range(k, k + 20)])
+            try:
+                got, ms = run_plugin(s, str(folder), "cnc_alu")
+            except Exception as e:  # noqa: BLE001
+                msgs.append(f"{count} countersinks: the run was stopped: {str(e)[:200]}")
+                continue
+            if any(len(got[r]["findings"]) != count or got[r]["status"] != "ok" for r in ("min_wall_thickness", "hole_edge_distance")):
+                msgs.append(f"{count} countersinks: not one ok each {[(r, got[r]['status'], len(got[r]['findings'])) for r in ('min_wall_thickness', 'hole_edge_distance')]}")
+            print(f"{count} countersinks: {ms:.0f} ms")
+            if count == 100:
+                ref = python_rules(s, "cnc_alu")
+                msgs += [f"{count} countersinks: {rule} differs from design_rules.check" for rule in RULES
+                         if not same_as_check([{k: v for k, v in c.items() if k != "face"} for c in ref[rule]["findings"]], got[rule]["findings"])]
+    # many edges that are no circle beside many bosses: each pair has to be ruled out cheaply (#549)
+    with Session(allow_paths=[str(Path(folder).parent)]) as s:
+        s.batch([{"command": "solid.box", "params": {"length": 300, "width": 300, "height": 10, "corner": [0, 0, 0]}}] + [
+            {"command": "solid.cylinder", "params": {"base": [10 + 18 * (i % 16), 10 + 18 * (i // 16), 10], "diameter": 8, "height": 6, "operation": "join"}} for i in range(100)])
+        s.batch([{"command": "sketch.create", "params": {"plane": {"origin": [0, 0, 10], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}, "name": "Engraving"}}] + [
+            {"command": "sketch.ellipse", "params": {"center": [6 + 7 * (i % 41), 290 - 6 * (i // 41)], "major": [8 + 7 * (i % 41), 290 - 6 * (i // 41)], "minor_radius": 1}} for i in range(320)] + [
+            {"command": "sketch.finish", "params": {}}, {"command": "solid.extrude", "params": {"sketch": "Engraving", "distance": -1, "operation": "cut"}}])
+        try:
+            got, ms = run_plugin(s, str(folder), "cnc_alu")
+            print(f"100 bosses and 320 engraved ellipses: {ms:.0f} ms")
+        except Exception as e:  # noqa: BLE001
+            msgs.append(f"100 bosses and 320 engraved ellipses: the run was stopped: {str(e)[:200]}")
     # 85 threads crossed by a channel: refused probes must not make short pieces of them; 90 plain bodies stay under the 64 of one
     # command; 125 bodies are more than one run can read and say so
     for label, count, thread in (("85 threads across a channel", 85, True), ("90 plain bodies", 90, False), ("125 plain bodies", 125, False)):
@@ -357,6 +492,11 @@ def main(parts):
             for m in msgs:
                 print("   ", m)
             bad += len(msgs)
+        if "locherkennung" in parts:
+            msgs = countersink_expression_runs(folder)
+            for m in msgs:
+                print("   ", m)
+            bad += len(msgs)
         for part in parts:
             build = HERE / "tests" / f"{part}.build.json" if part in EXTRA else ROOT / f"tests/reference/{part}.build.json"
             commands = json.loads(build.read_text(encoding="utf-8"))["commands"]
@@ -389,7 +529,9 @@ def main(parts):
                     msgs += verdict_runs(s, folder, profile, direction, raw)
                     if part == "flaechenregeln" and direction is None and profile == PROFILES[0]:
                         msgs += saved_profile_runs(s, folder, part)
-                    if part == "gewinde" and direction is None:
+                    if part == "wandschraeg" and profile == "cnc_alu":
+                        msgs += material_limit_runs(s, folder, part)
+                    if part in ("gewinde", "locherkennung") and direction is None:
                         msgs += material_runs(s, folder, profile, f"{part} {profile}")
                     n = "/".join(str(len(got[r]["findings"])) for r in RULES)
                     run_label = f"{profile} {direction}" if direction else profile

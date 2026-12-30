@@ -6,7 +6,7 @@ import math
 import re
 import zipfile
 
-from . import geometry as g, links, sc_errors, sc_locate, sketch_rule, state_delta
+from . import geometry as g, links, sc_errors, sc_locate, shaft_groove, sketch_rule, state_delta
 from .documents import PART
 from .solidcraft import MEASURE_WORLD_FROM, SessionDead
 
@@ -138,6 +138,9 @@ def run_commands(doc, commands: list[dict], verbose: bool = False, script: str |
             still = sorted(failing_before & set(_failing(insp)))
             if still:
                 out.setdefault("warnings", []).append(f"Still failing from before: {', '.join(still)}.")
+            grooves = shaft_groove.stale(doc)
+            if grooves:
+                out.setdefault("warnings", []).extend(x["message"] for x in grooves)
             back = rolled_back(doc, insp)
             if back:
                 msg = back.pop("message")
@@ -477,6 +480,7 @@ def bodies_measured_in_world(session, items) -> bool:
                 if f.get(k):
                     pts_world.append(f[k])
         if edges and faces:
+            g.fill_plane_normals(session, name, faces, edges)
             axes = ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0],
                     m[0][:3], m[1][:3], m[2][:3])
             for e in edges:
@@ -844,11 +848,16 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
     face, body, face_edges = None, None, []
     for b in doc.session.cmd("document.inspect").get("bodies", []):
         name = b.get("name") if isinstance(b, dict) else b
-        for f in doc.session.cmd("model.faces", {"body": name}).get("faces", []):
+        body_faces = doc.session.cmd("model.faces", {"body": name}).get("faces", [])
+        body_edges = None
+        if any(f.get("surface_type") == "other" and not f.get("plane_normal") for f in body_faces):
+            body_edges = doc.session.cmd("model.edges", {"body": name}).get("edges", [])
+            g.fill_plane_normals(doc.session, name, body_faces, body_edges)
+        for f in body_faces:
             pn = f.get("plane_normal")
-            if pn and g.dot(g.unit(pn), n) > 0.999 and abs(g.dot(g.sub(pos, f["point"]), n)) < 1e-4:
-                edges = [e for e in doc.session.cmd("model.edges", {"body": name}).get("edges", [])
-                         if g.edge_touches(e["name"], f["name"])]
+            if pn and not f.get("cylinder") and not f.get("cone") and g.dot(g.unit(pn), n) > 0.999 and abs(g.dot(g.sub(pos, f["point"]), n)) < 1e-4:
+                all_edges = body_edges if body_edges is not None else doc.session.cmd("model.edges", {"body": name}).get("edges", [])
+                edges = [e for e in all_edges if g.edge_touches(e["name"], f["name"])]
                 if edges:
                     pts = [e[k] for e in edges for k in ("start", "end")]
                     lo = [min(p[i] for p in pts) - 1e-4 for i in range(3)]
@@ -878,6 +887,44 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
     hole.update({"sketch": sketch, "points": ["c"]})
 
     lines = [e for e in face_edges if abs(g.norm(g.sub(e["end"], e["start"])) - e["length"]) < 1e-6]
+    # one of several pieces of a side (a notch lies between them) does not have the side's middle (#486)
+    sides = len(lines)
+    lines = [e for e in lines if not any(o is not e and all(g.dist_to_line(o[k], e["start"], g.unit(g.sub(e["end"], e["start"]))) < 1e-4
+                                                            for k in ("start", "end")) for o in lines)]
+    notched = len(lines) < sides
+    rim = [e[k] for e in face_edges for k in ("start", "mid", "end") if e.get(k)]
+
+    def outside(a: dict, b: dict, da: list[float]) -> bool:
+        """Whether the whole face lies between the two lines: they are its sides, not those of a notch or a window."""
+        across = g.sub(g.sub(b["mid"], a["mid"]), g.scale(da, g.dot(g.sub(b["mid"], a["mid"]), da)))
+        gap, way = g.norm(across), g.unit(across)
+        return all(-1e-4 <= g.dot(g.sub(p, a["mid"]), way) <= gap + 1e-4 for p in rim)
+    # the largest circular edge, where it goes round the whole face: a notch, a bore or a rounded corner has its middle elsewhere (#501)
+    circles = [c for c in map(_circle_from_edge, face_edges) if c is not None]
+    largest = circle = max(circles, key=lambda c: (round(c[0], 6), round(c[2]["length"], 6), c[2]["name"]), default=None)
+    if circle and any(g.norm(g.sub(p, circle[1])) > circle[0] + 1e-4 for p in rim):
+        circle = None
+
+    def material(points: list[list[float]]) -> list[bool] | None:
+        """Whether the body is there just below these points of the face; None where SolidCraft cannot say (a mesh, an older version)."""
+        try:
+            return [x == "inside" for x in g._classes(doc.session, body, [g.sub(p, g.scale(n, 1e-2)) for p in points])]
+        except Exception as e:
+            if g._needs_probe_fallback(e):
+                return None
+            raise
+
+    def clear(middle: list[float]) -> None:
+        """Refuses a middle in a cutout, where the hole would remove nothing (a U-shaped plate, a window)."""
+        r = max((g.eval_length(doc.session, params[k], default=0.0) or 0.0 for k in ("diameter", "cb_diameter", "cs_diameter") if params.get(k)), default=0.0) / 2
+        if r <= 0:
+            return
+        u = g.unit(g.cross(n, [1, 0, 0] if abs(n[0]) < 0.7 else [0, 1, 0]))
+        w = g.cross(n, u)
+        ring = [g.add(middle, g.add(g.scale(u, 0.99 * r * math.cos(k * math.pi / 8)), g.scale(w, 0.99 * r * math.sin(k * math.pi / 8)))) for k in range(16)]
+        there = material([middle, *ring])
+        if there is not None and not any(there):
+            raise ValueError("the middle of this face lies in a cutout, a hole there would remove nothing. Place the hole with solid.hole at a position")
     best = None
     for i, a in enumerate(lines):
         da = g.unit(g.sub(a["end"], a["start"]))
@@ -885,10 +932,11 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
             db = g.unit(g.sub(b["end"], b["start"]))
             if abs(abs(g.dot(da, db)) - 1) < 1e-6:
                 gap = g.norm(g.sub(g.sub(b["mid"], a["mid"]), g.scale(da, g.dot(g.sub(b["mid"], a["mid"]), da))))
-                if gap > 1e-6 and (best is None or a["length"] + b["length"] > best[0]):
+                if gap > 1e-6 and (not notched and not circle or outside(a, b, da)) and (best is None or a["length"] + b["length"] > best[0]):
                     best = (a["length"] + b["length"], a, b, da)
     if best is not None:
         _, ea, eb, xd = best
+        clear(g.scale(g.add(ea["mid"], eb["mid"]), 0.5))
         yd = g.cross(n, xd)
         origin = g.add(pos, g.scale(n, -g.dot(g.sub(pos, face["point"]), n)))
         uv = lambda q: [round(g.dot(g.sub(q, origin), xd), 6), round(g.dot(g.sub(q, origin), yd), 6)]
@@ -907,12 +955,16 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
             {"command": "solid.hole", "params": hole},
         ]
 
-    circles = [_circle_from_edge(e) for e in face_edges]
-    circles = [c for c in circles if c is not None]
-    if circles:
-        # Largest circular edge of the face (the outer edge on a ring)
-        best_circ = max(circles, key=lambda c: (round(c[0], 6), round(c[2]["length"], 6), c[2]["name"]))
-        circ_radius, circ_center, circ_edge = best_circ
+    if not circle and largest:  # a disc with ears: more than half of its edge is left, and the material lies within it (#501)
+        r, mid = largest[:2]
+        left = sum(c[2]["length"] for c in circles if abs(c[0] - r) < 1e-4 and g.norm(g.sub(c[1], mid)) < 1e-4)
+        if left > 1.01 * math.pi * r:
+            way = g.unit(g.sub(largest[2]["mid"], mid))
+            if material([g.add(mid, g.scale(way, r - 1e-2)), g.add(mid, g.scale(way, r + 1e-2))]) == [True, False]:
+                circle = largest
+    if circle:
+        clear(circle[1])
+        circ_radius, circ_center, circ_edge = circle
         xd = g.unit(g.sub(circ_edge["mid"], circ_center))
         yd = g.cross(n, xd)
         origin = g.add(pos, g.scale(n, -g.dot(g.sub(pos, face["point"]), n)))
@@ -929,4 +981,10 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
             {"command": "solid.hole", "params": hole},
         ]
 
+    if notched:
+        raise ValueError("the middle of this face is not clear: notches interrupt its sides, no two opposite straight edges are whole. "
+                         "Place the hole with solid.hole at a position, or before the notches")
+    if largest:
+        raise ValueError("the middle of this face is not clear: no circular edge goes round it or most of it, and it has no two opposite straight edges. "
+                         "Place the hole with solid.hole at a position")
     raise ValueError("the middle of this face needs two opposite straight edges or a circular edge")

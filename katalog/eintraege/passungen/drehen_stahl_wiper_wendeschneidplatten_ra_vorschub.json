@@ -1,0 +1,173 @@
+{
+  "id": "drehen_stahl_wiper_wendeschneidplatten_ra_vorschub",
+  "aussage": "Wiper-Wendeschneidplatten haben an der Nebenschneide einen Wiper-Anschliff mit Schleppschneide (Quelle 1) bzw. bei Sandvik Coromant einen innerhalb der ISO-Toleranzen in fünf Radien aufgeteilten Eckenradius, bei dem die zurückliegenden Radien die Schlichtfunktion übernehmen (Quelle 3). Herstellerangaben zufolge erlaubt das bei gleicher Oberflächengüte den doppelten Vorschub (Quelle 1, Quelle 3). Die Oberfläche wird laut Sandvik bei gleicher Bearbeitungszeit doppelt so gut (Quelle 3), laut Ingersoll im Vergleich zu Standardplatten 2- bis 3-mal so gut (Quelle 1). Bei der GoldRhino-WA-Wiper-Serie (C-, D-, T-, W-Platten mit Eckenradien 0,4 / 0,8 / 1,2 mm) liegt der abgedeckte Vorschubbereich bei 0,1 bis 0,4 mm/U und die Schnitttiefe bei 0,3 bis 3 mm (Quelle 2). Beim Hartdrehen von Stahl mit Sandvik-Wiper-Geometrien werden mit -WH und -WG bei etwa 0,1 mm radialer Schnitttiefe bis f = 0,3 mm/U (Xcel bis 0,4 mm/U) sicher Rz < 6,3 µm sowie mit -WG bei f = 0,15 mm/U typischerweise Ra 0,3 µm erreicht (Quelle 4). Im Vergleichsversuch beim Präzisionshartdrehen von legiertem Stahl AISI 4340 (43,5 HRC, Eckenradius 0,4 mm; Quelle 10) senkte die Wiper-Platte Ra gegenüber der konventionellen Platte um 50,1 % bis 71,8 % und hielt Ra über den gesamten untersuchten Schnittparameterbereich zwischen 0,129 und 0,788 µm (Quelle 5, Quelle 7); bei verdoppeltem Vorschub f = 0,1 mm/U (Vc = 150 m/min, ap = 0,25 mm) erzielte die Wiper-Platte mit Ra = 0,447 µm eine geringere Rauheit als der Bestwert der konventionellen Platte (Ra = 0,454 µm bei f = 0,05 mm/U, Vc = 75 m/min, ap = 0,1 mm) bei zehnfachem Zeitspanvolumen (Quelle 6).",
+  "werte": [
+    {
+      "name": "Vorschubsteigerung (Faktor) bei gleicher Oberflächengüte gegenüber Standard-Eckenradius",
+      "wert": 2,
+      "einheit": ""
+    },
+    {
+      "name": "Verbesserung der Oberflächengüte (Faktor) gegenüber Standardplatte (Herstellerangabe Ingersoll)",
+      "bereich": [
+        2,
+        3
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Ra-Reduktion durch Wiper- gegenüber konventioneller Platte (Hartdrehen AISI 4340)",
+      "bereich": [
+        50.1,
+        71.8
+      ],
+      "einheit": "%"
+    },
+    {
+      "name": "Erreichter Mittenrauwert Ra beim Präzisionshartdrehen von AISI 4340 mit Wiper-Platte",
+      "bereich": [
+        0.129,
+        0.788
+      ],
+      "einheit": "µm"
+    },
+    {
+      "name": "Ra beim Hartdrehen von AISI 4340 mit Wiper bei f = 0,1 mm/U (vs. 0,454 µm konventionell bei f = 0,05 mm/U)",
+      "wert": 0.447,
+      "einheit": "µm"
+    },
+    {
+      "name": "Typischer Vorschub für Ra 0,3 µm beim Hartdrehen mit Wiper-Geometrie -WG",
+      "wert": 0.15,
+      "einheit": "mm/U"
+    },
+    {
+      "name": "Produktionssicherer Rz-Grenzwert beim Hartdrehen bis f = 0,3 mm (-WH/-WG) bzw. f = 0,4 mm (Xcel)",
+      "wert": 6.3,
+      "einheit": "µm"
+    },
+    {
+      "name": "Abgedeckter Vorschubbereich Wiper-Wendeschneidplatte (GoldRhino WA)",
+      "bereich": [
+        0.1,
+        0.4
+      ],
+      "einheit": "mm/U"
+    },
+    {
+      "name": "Zulässiger Schnitttiefenbereich ap (GoldRhino WA)",
+      "bereich": [
+        0.3,
+        3
+      ],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "AISI 4340",
+      "gehärteter Stahl"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Hartdrehen",
+      "Schlichten",
+      "Feindrehen"
+    ],
+    "feature": [
+      "Oberflächenrauheit",
+      "Drehteil",
+      "Funktionsfläche"
+    ],
+    "groesse": [
+      "r = 0,4 mm",
+      "r = 0,8 mm",
+      "r = 1,2 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "versuch",
+  "quellen": [
+    {
+      "url": "https://www.zerspanungstechnik.de/wendeschneidplatte-fuer-top-oberflaechen/",
+      "stelle": "Zerspanungstechnik.de – Wendeschneidplatte für Top-Oberflächen (Ingersoll GoldRhino WA Wiper)",
+      "zitat": "Die neue Wendeschneidplatte mit einem speziellen „Wiper-Anschliff“ an der Nebenschneide erzielt im Vergleich zu den Standard-Wendeschneidplatten eine 2 – 3 mal bessere Oberflächengüte. Weiterhin erzeugt die Schleppschneide an der Nebenschneide auch gleiche Oberflächengüten wie die Standardausführung bei doppeltem Vorschub.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.zerspanungstechnik.de/wendeschneidplatte-fuer-top-oberflaechen/",
+      "stelle": "Zerspanungstechnik.de – GoldRhino WA Schnittwerte und Plattengrößen",
+      "zitat": "Durch die Geometrie der Nebenschneide deckt die neue GoldRhino-Serie einen breiten Vorschubbereich von 0,1 mm/U bis 0,4 mm/U ab. Der zulässige Schnitttiefenbereich erstreckt sich von etwa 0,3 mm bis 3 mm. Die neuen Wendeschneidplatten der GoldRhino-Serie werden als C-, D-, T- und W-Plattentypen mit den Eckenradien R 0,4 / 0,8 / 1,2 mm angeboten.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.zerspanungstechnik.de/news/produktionskosten-sparen-mit-hartdrehen/",
+      "stelle": "Zerspanungstechnik.de – Produktionskosten sparen mit Hartdrehen (Sandvik Coromant Wiper-Technologie)",
+      "zitat": "Der Wiper-Effekt wird dadurch erzielt, dass der Eckenradius innerhalb der ISO-Toleranzen in fünf Radien aufgeteilt wird, wobei die zurückliegenden Radien die Schlichtfunktion übernehmen. Das ermöglicht eine Verdoppelung des Vorschubes bei gleichbleibender Oberflächengüte bzw. eine doppelt so gute Oberfläche bei gleicher Bearbeitungszeit – und damit eine erhebliche Steigerung der Produktivität.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.zerspanungstechnik.de/news/produktionskosten-sparen-mit-hartdrehen/",
+      "stelle": "Zerspanungstechnik.de – Hartdreh-Wipergeometrien -WH, -WG und Xcel",
+      "zitat": "Mit -WH und -WG wurden zwei speziell für das Hartdrehen optimierte Wipergeometrien entwickelt. Mit diesen Geometrien lassen sich bei Schnitttiefen von radial ca. 0,1 mm und Vorschübe von bis zu 0,3 mm realisieren – und das Ergebnis kann sich sehen lassen: Rz-Werte kleiner als 6,3 µm sind bei f = 0,3 mm produktionssicher darstellbar. Die neueste Entwicklung von Sandvik Coromant in diesem Bereich ist die so genannte Xcel-Geometrie, die Vorschübe bis 0,4 mm erlaubt und dabei immer noch Rz-Werte kleiner als 6,3 µm erreicht. Bei höheren Anforderungen an die Oberflächengüte muss der Vorschub entsprechend verkleinert werden: Für Ra 0,3 µm ist f = 0,15 mm ein typischer Vorschub beim Einsatz der –WG-Geometrie.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.mdpi.com/1996-1944/13/9/2036",
+      "stelle": "Materials 2020, 13(9), 2036 – Section 3.1 Generated Surface Roughness (AISI 4340, DCMX 11 T304-WF vs. DCMT 11 T304-PF)",
+      "zitat": "The reduction of achievable surface roughness varies between 71.8% (maximum improvement) when turning with Vc = 75 m/min, f = 0.1 mm/rev, ap = 0.1 mm; and 50.1% (minimum improvement) with Vc = 150 m/min, f = 0.15 mm/rev, ap = 0.1 mm.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.mdpi.com/1996-1944/13/9/2036",
+      "stelle": "Materials 2020, 13(9), 2036 – Section 3.1 & Conclusions (doppelter Vorschub und 10-faches MRR)",
+      "zitat": "In particular, using wiper inserts enables the application of higher values for the cutting parameters: Vc up to 150 m/min, f up to 0.1 mm/rev, and ap up to 0.25 mm, which produces a very high value of MRR (3.75 mm 3/min), while the roughness increased only slightly to Ra = 0.447 µm. This roughness value is less than the global minimum achieved using the conventional insert, Ra 0.454 µm at Vc = 75 m/min, f = 0.05 mm/rev, and ap = 0.1 mm, while the corresponding MRR is ten times that obtained with the conventional insert, MRR = 0.375 mm3/min.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.mdpi.com/1996-1944/13/9/2036",
+      "stelle": "Materials 2020, 13(9), 2036 – Section 3.1 (Ra-Spanne der Wiper-Platte)",
+      "zitat": "Looking at Figure 8, one can observe that the difference between the maximum and minimum surface roughness (Ra) obtained when turning AISI 4340 using wiper inserts is relatively small (0.788 to 0.129 µm) for the whole range of applied cutting conditions.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.mdpi.com/1996-1944/13/9/2036",
+      "stelle": "Materials 2020, 13(9), 2036 – Section 1 Introduction (Schnittkraft, Leistung, Spanflächentemperatur)",
+      "zitat": "Compared with conventional inserts, better surface topography with higher metal removal rates are achieved by wiper inserts [41], but cutting force and power consumed are increased [12]. Furthermore, wiper inserts when compared with conventional inserts were found to have the negative effect of increasing temperature on the tool rake face during machining, which will generate higher residual stresses and increase tool wear [42].",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.mdpi.com/1996-1944/13/22/5233",
+      "stelle": "Materials 2020, 13(22), 5233 – Section 4 Conclusions (spezifische Schnittenergie und Spanablagerung)",
+      "zitat": "Due to its irregular geometry compared to the conventional round nose, and the higher tendency of chip accumulation, the wiper inserts required a higher specific cutting energy when compared with the conventional inserts.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.mdpi.com/1996-1944/13/9/2036",
+      "stelle": "Materials 2020, 13(9), 2036 – Titel, Abstract und Section 2 Experimental Work (Verfahren, Werkstoffhärte, Platten)",
+      "zitat": "This article reports an experimental assessment of surface quality generated in the precision turning of AISI 4340 steel alloy using conventional round and wiper nose inserts for different cutting conditions. [...] This clearly indicates the tremendous advantages of high surface quality and productivity that wiper inserts can offer when compared with the conventional round nose type in precision hard turning of AISI 4340 alloy steel. [...] The material used in this study is AISI 4340 alloy steel [19,43,44]. The measured hardness was 43.5 HRC [...] Both types of inserts had 0.4 mm nose radius, 55° cutting edge angle, 7° clearance angle, and positive rake angle of (6°).",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.mdpi.com/1996-1944/13/22/5233",
+      "stelle": "Materials 2020, 13(22), 5233 – Section 4 Conclusions (Freiflächenverschleiß und Spanablagerung)",
+      "zitat": "Conventional inserts always exhibited higher values of maximum flank wear than wiper inserts for all cutting lengths. Regarding the average flank wear, again, the conventional inserts showed higher wear, with an exemption for cutting lengths of L = 200–400 mm, where wiper inserts gave higher values of average flank wear than conventional inserts. [...] Higher levels of deposited chip accumulation were observed on the flank face of the wiper inserts compared to the conventional inserts, which could be attributed to the thicker chip load for the wiper inserts.",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Die Wiper-Geometrie (Wiper-Anschliff mit Schleppschneide an der Nebenschneide bzw. aufgeteilter Eckenradius) lässt die Schleppschneide bzw. die zurückliegenden Radien die Schlichtfunktion übernehmen (Quelle 1, Quelle 3). Dadurch lässt sich bei gleicher Bearbeitungszeit die Oberfläche verbessern oder bei gleicher Oberflächengüte der Vorschub verdoppeln (Quelle 1, Quelle 3).",
+  "ausnahmen": "(1) Wiper-Wendeschneidplatten erzeugen gegenüber konventionellen Rundnasenplatten höhere Schnittkräfte und Leistungsaufnahmen sowie eine höhere spezifische Schnittenergie (Quelle 8, Quelle 9). (2) Laut der in Quelle 8 zitierten Literatur erhöht sich die Temperatur auf der Spanfläche, was höhere Eigenspannungen und mehr Werkzeugverschleiß erzeugt (Quelle 8). Die eigene Messung an AISI 4340 in Quelle 11 fand dagegen an der Freifläche der Wiper-Platten einen geringeren maximalen Verschleiß (mittlerer Verschleiß bei Schnittlängen von 200 bis 400 mm höher) und mehr abgelagerte Späne, was nach den Autoren an der dickeren Spanlast liegen könnte (Quelle 11). (3) Bei sehr hohen Oberflächengüteanforderungen wie Ra 0,3 µm muss der Vorschub auch mit Wiper-Geometrie entsprechend reduziert werden (z. B. f = 0,15 mm/U bei -WG gegenüber 0,3–0,4 mm/U für Rz < 6,3 µm) (Quelle 4).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "drehen_stahl_rauheit_ra_vorschub_eckenradius"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schleifen_rauheit_ra_verfahren_schleifkorn"
+    }
+  ]
+}

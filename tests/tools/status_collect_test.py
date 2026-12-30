@@ -5,6 +5,7 @@ Usage: python3 tests/tools/status_collect_test.py
 """
 import datetime as dt
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -34,7 +35,33 @@ def main():
         runs = sc.queue_runs(d, now)
         assert [r["nr"] for r in runs] == [173, 206, 287], runs  # old, empty and foreign logs left out
     ver, items = sc.v01_items()
-    assert ver != "v0.1" and items and {"done", "title"} <= set(items[0]), (ver, items)  # topmost list = current milestone
+    assert ver.startswith("v") and all({"done", "title"} <= set(i) for i in items), (ver, items)
+    repo, sc.REPO = sc.REPO, None
+    with tempfile.TemporaryDirectory() as d:  # topmost list = current milestone; no list between two milestones
+        sc.REPO = Path(d)
+        road = Path(d, "ROADMAP.md")
+        road.write_text("Bis v0.3 fehlt noch:\n- [x] **A** (#1)\n- [ ] **B** (#2)\n\nBis v0.2 fehlt noch:\n- [x] **C**\n")
+        assert sc.v01_items() == ("v0.3", [{"done": True, "title": "A"}, {"done": False, "title": "B"}])
+        road.write_text("# Roadmap\n")
+        assert sc.v01_items()[1] == []
+    sc.REPO = repo
+
+    with tempfile.TemporaryDirectory() as d:
+        log = Path(d, "CHANGELOG.md")
+        log.write_text("# Changelog\n\n## [Unreleased]\n")
+        assert sc.last_release(Path(d)) is None
+        log.write_text("## [Unreleased]\n\n## [0.3.1] - 2026-12-23\n\n## [0.3.0] - 2026-12-22\n")
+        assert sc.last_release(Path(d)) == {"version": "0.3.1", "at": "2026-12-23T21:00:00+00:00"}  # no git: that evening
+        env = {**os.environ, "GIT_COMMITTER_DATE": "2026-12-23T11:32:00+00:00"}
+        git = lambda *a: subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", *a], env=env, check=True,
+                                        capture_output=True)
+        git("init", "-q"); git("add", "-A"); git("commit", "-qm", "release")
+        log.write_text(log.read_text() + "\nlater edit\n")
+        env["GIT_COMMITTER_DATE"] = "2026-12-24T08:00:00+00:00"
+        git("commit", "-qam", "edit")
+        r = sc.last_release(Path(d))
+        assert r["version"] == "0.3.1" and dt.datetime.fromisoformat(r["at"].replace("Z", "+00:00")) == \
+            dt.datetime(2026, 12, 23, 11, 32, tzinfo=utc), r
     print("status_collect_test: ok")
 
 

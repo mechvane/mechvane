@@ -1,0 +1,98 @@
+{
+  "id": "waelzlager_oszillierende_schwenkbewegung_p_osz_drehzahl",
+  "aussage": "Bei einer oszillierenden Schwenkbewegung eines Wälzlagers ist nach FAU Erlangen kein einheitlich genormtes Verfahren in DIN ISO 281 festgelegt; stattdessen werden zwei verwandte Umrechnungen über den Schwenkwinkel φ (Winkel von einer Umkehrlage zur anderen, bei SKF als 2·γ mit Amplitude γ bezeichnet, vollständige Hin- und Herbewegung = 2·φs = 4·γ) und die Oszillationsfrequenz n_osz (Hin- und Herbewegungen je Minute) eingesetzt (Quelle 1, Quelle 2, Quelle 3, Quelle 4): (1) Ansatz über die äquivalente Drehzahl n (Schaeffler HR 1 S. 44, SKF Table 4, FAU Gl. 11): Man bildet n = n_osz · φ / 180° (bzw. bei SKF die Umrechnung 1 Mio. Oszillationszyklen = (2·γ / 180) Mio. Umdrehungen) und setzt n mit der unveränderten äquivalenten dynamischen Lagerbelastung P in die nominelle Lebensdauer nach DIN ISO 281 ein (Quelle 2, Quelle 3, Quelle 4). (2) Ansatz über eine modifizierte äquivalente Belastung P_osz bzw. P_RE (Harris Methode 1 in FAU Gl. 2–3, HS Anhalt Folie 24): Hier wird die Last mit P_RE = (φ / 180°)^(1/p_H) · P (nach Harris mit p_H = 3 für Kugel- und p_H = 4 für Rollenlager) bzw. P_osz = (φ / 180°)^(1/p) · P (nach HS Anhalt mit DIN-ISO-281-Exponent p = 3 für Kugel-, p = 10/3 für Rollenlager) abgemindert; in L_Osc = (C / P_RE)^p eingesetzt ergibt sich die Lebensdauer direkt in 10^6 Oszillationszyklen mit Bezug auf n_osz (Quelle 1, Quelle 4). (3) Mindestwinkel: Der Schwenkwinkel φ sollte größer als der doppelte Teilungswinkel der Wälzkörper sein, da sonst mangels Schmierfilmaufbau Riffelbildung (False Brinelling) droht; SKF schließt Amplituden γ < 10° aus der Umrechnungstabelle aus (Quelle 1, Quelle 2, Quelle 3, Quelle 4).",
+  "werte": [
+    {
+      "name": "Äquivalente Drehzahl n bei oszillierender Schwenkbewegung (Schaeffler HR 1 / FAU / HS Anhalt)",
+      "wert": "n = n_osz · φ / 180°",
+      "einheit": "min⁻¹"
+    },
+    {
+      "name": "Äquivalente dynamische Lagerbelastung P_osz (HS Anhalt, für Lebensdauer in 10^6 Oszillationszyklen)",
+      "wert": "P_osz = (φ / 180°)^(1/p) · P",
+      "einheit": "kN"
+    },
+    {
+      "name": "Modifizierte dynamische Lagerbelastung P_RE nach Harris Methode 1 (FAU Erlangen, p_H = 3 Kugel / 4 Rolle)",
+      "wert": "P_RE = (φ / 180°)^(1/p_H) · P",
+      "einheit": "kN"
+    },
+    {
+      "name": "Nominelle Oszillationslebensdauer L_Osc in 10^6 Zyklen mit P_RE (FAU Erlangen)",
+      "wert": "L_Osc = (C / P_RE)^p",
+      "einheit": "10^6 Zyklen"
+    },
+    {
+      "name": "Lebensdauerexponent p nach DIN ISO 281 (Kugellager / Rollenlager)",
+      "wert": "3 (Kugellager), 10/3 (Rollenlager)",
+      "einheit": ""
+    },
+    {
+      "name": "Mindest-Oszillationsamplitude γ für SKF-Umrechnungstabelle (Table 4)",
+      "wert": 10,
+      "einheit": "°"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Schwenkbewegung",
+      "Oszillierende Bewegung",
+      "Äquivalente Drehzahl",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 24",
+      "zitat": "Bei einer oszillierenden Bewegung des Lagers (Schwenkbewegung) ist die äquivalente Lagerbelastung 𝑃𝑃osz und eine äquivalente Drehzahl 𝑛𝑛 zu ermitteln: 𝜑𝜑 1/𝑝𝑝 𝜑𝜑 𝑃𝑃osz = ⋅ 𝑃𝑃 𝑛𝑛 = 𝑛𝑛osz ⋅ 180° 180° • Dabei ist 𝑛𝑛osz die Frequenz der Oszillation und 𝜑𝜑 der Schwenkwinkel. Dieser sollte größer als der doppelte Teilungswinkel des Lagers sein. Andernfalls droht Riffelbildung.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler FAG/INA Katalog HR 1 – Oszillierende Bewegung (S. 44, Gleichung f20 und Bild q7 am Seitenbild gelesen)",
+      "zitat": "Oszillierende Bewegung Die äquivalente Drehzahl errechnet sich nach u44|w20. Wenn der Schwenkwinkel kleiner als der doppelte Teilungswinkel der Wälzkörper ist, besteht die Gefahr der Riffelbildung. [...] p – Lebensdauerexponent; für Rollenlager: p = 10/3 für Kugellager: p = 3 [...] nosc min–1 Frequenz der Hin- und Herbewegung [...] Vollständige [...] Schwenkbewegung = 2 · ␸s",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Table 4: Unit conversion factors for bearing life (S. 91)",
+      "zitat": "The complete oscillation = 4 γ [...] (= from point 0 to point 4) [...] 1 million oscillation [...] γ = oscillation amplitude (angle of max. deviation from centre position) [°] 1) Not valid for small amplitudes (y < 10°).",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://d-nb.info/1346889341/34",
+      "stelle": "Halmos, Wartzack, Bartz (FAU Erlangen-Nürnberg, Lubricants 2024, 12, 271) – Sections 1.1.1 und 1.1.4 (S. 1–3)",
+      "zitat": "1964, there is still no standardized method for calculating the life of rolling bearings under [...] oscillating movements, only different calculation approaches [3,4]. [...] Harris introduces a modified load PRE that depends on the oscillation angle φ and the life exponent pH , with pH = 3 for point contact (ball bearings) and pH = 4 for line contact (roller bearings) [5]: [...] PRE can be inserted into the basic rating life equation LOsc and gives the number of oscillations in 106 cycles: [...] Another approach, which can also be found in the catalogs of various rolling bearing manufacturers, uses the oscillation angle φ and the oscillation frequency nOsc to form an equivalent speed n that can be used in the basic rating life calculation according to DIN ISO 281: [...] All calculation approaches based on the basic rating life calculation according to DIN ISO 281 can be modified using the coefficient aISO to calculate the extended rating life. However, the use of this calculation for oscillating movements is controversial because lubrication cannot be guaranteed, especially with small oscillating movements and the use of grease. As a result, the parameter for the lubrication condition (viscosity ratio) κ is less than 0.1 under the usual operating conditions for oscillating movements [6]. According to DIN ISO 281, this means that the calculation of the aISO factor is no longer valid [8].",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Je Oszillationszyklus (Hin- und Herbewegung) überrollen die Wälzkörper nur den Winkelanteil φ / 180° einer vollen Umdrehung, sodass die Lebensdauerrechnung auf Basis von DIN ISO 281 diesen Faktor entweder auf die äquivalente Drehzahl n oder alternativ auf die äquivalente Belastung P_RE bzw. P_osz überträgt (Quelle 2, Quelle 3, Quelle 4). Bei zu kleinen Schwenkwinkeln bildet sich kein tragfähiger Schmierfilm mehr aus, sodass statt klassischer Wälzermüdung Riffelbildung (False Brinelling) auftritt (Quelle 1, Quelle 2, Quelle 4).",
+  "ausnahmen": "(1) Widerspruch zur gleichzeitigen Verwendung von P_osz und n: Schaeffler HR 1, SKF und FAU wenden entweder die äquivalente Drehzahl n mit unverändertem P oder die modifizierte Last P_RE für die Lebensdauer in Schwingungszyklen an, während das Skript der Hochschule Anhalt P_osz und n gemeinsam in einem Kasten aufführt (würden beide zugleich in L_10h = 10^6/(60·n)·(C/P_osz)^p eingesetzt, ginge φ / 180° doppelt ein) (Quelle 1, Quelle 2, Quelle 3, Quelle 4). (2) Abweichender Exponent bei Harris: Der Last-Ansatz nach Harris (P_RE) setzt für Rollenlager p_H = 4 statt des DIN-ISO-281-Exponenten p = 10/3 an (Quelle 4). (3) Ungültigkeit bei kleinen Winkeln und für a_ISO: Für Amplituden γ < 10° (SKF) bzw. Schwenkwinkel kleiner als der doppelte Teilungswinkel der Wälzkörper (Schaeffler, HS Anhalt) gelten die Umrechnungen wegen Riffelbildung nicht; zudem sinkt bei oszillierendem Betrieb häufig das Viskositätsverhältnis κ < 0,1, wodurch der Faktor a_ISO nach DIN ISO 281 seine Gültigkeit verliert (Quelle 1, Quelle 2, Quelle 3, Quelle 4).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_aequivalente_dynamische_lagerbelastung_p"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10h_berechnung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_aequivalente_lagerbelastung_stufenbelastung_lastkollektiv"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "pressverbindung_torsionsmoment_fugendruck_durchmesserverhaeltnis",
+  "aussage": "Das übertragbare Torsionsmoment einer zylindrischen Pressverbindung berechnet sich aus der Reibkraft auf der Fugenfläche (Haftbeiwert μ mal Fugendruck p mal π · d · L) multipliziert mit dem Hebelarm d / 2 zu T = μ · p · π · d² · L / 2 bzw. umgekehrt für den mit Sicherheitsfaktor S erforderlichen Mindestfugendruck p_min = S · F / (π · d · l · μ) (aus der Umfangskraft F); die Berechnung der Drehmomentübertragung erfolgt mit dem Kleinstübermaß (kleinster Fugendruck) (Quelle 1, Quelle 2). Die Durchmesserverhältnisse von Nabe (Q_p = d / D_z bzw. Q_A) und Welle (Q_I bzw. Verhältnis d_i / d) gehen über die Lamé-Gleichungen ein: Sie bestimmen die Nachgiebigkeiten von Nabe C_p = (1 + Q_p²) / (1 − Q_p²) + ν_p und Welle (bei Vollwelle C_w = 1 − ν_w) und damit den Fugendruck aus dem wirksamen Übermaß δ (bzw. N − u) zu p = δ / [ d/E_h · ((D² + d²)/(D² − d²) + ν_h) + d/E_s · ((d² + d_i²)/(d² − d_i²) − ν_s) ], was sich für Vollwelle und Nabe aus gleichem Werkstoff auf p = E · δ / (2 · d) · (D² − d²) / D² vereinfacht (Quelle 1, Quelle 2, Quelle 3). Zugleich begrenzt die Beanspruchung an der Nabenbohrung als am stärksten beanspruchter Stelle bzw. in der Welle den maximal zulässigen Fugendruck, bevor Nabe oder Welle plastisch werden (Quelle 2).",
+  "werte": [
+    {
+      "name": "Übertragbares Torsionsmoment T einer zylindrischen Pressverbindung (ohne Sicherheitsfaktor)",
+      "wert": "μ · p · π · d² · L / 2",
+      "einheit": "Nmm (bzw. Nm)"
+    },
+    {
+      "name": "Erforderlicher Mindestfugendruck p_min aus Umfangskraft F = 2·T/d und Sicherheit S",
+      "wert": "S · F / (π · d · l · μ)",
+      "einheit": "MPa (N/mm²)"
+    },
+    {
+      "name": "Durchmesserverhältnis Nabe Q_p",
+      "wert": "d / D_z",
+      "einheit": ""
+    },
+    {
+      "name": "Fugendruck p aus wirksamem Übermaß δ (allgemein für Hohlwelle und unterschiedliche Werkstoffe, Lamé)",
+      "wert": "δ / [ d/E_h · ((D² + d²)/(D² − d²) + ν_h) + d/E_s · ((d² + d_i²)/(d² − d_i²) − ν_s) ]",
+      "einheit": "MPa (N/mm²)"
+    },
+    {
+      "name": "Fugendruck p für Vollwelle und Nabe aus gleichem Werkstoff (Lamé vereinfacht)",
+      "wert": "E · δ / (2 · d) · (D² − d²) / D²",
+      "einheit": "MPa (N/mm²)"
+    },
+    {
+      "name": "Naben-Nachgiebigkeitsbeiwert C_p (bzw. Wellenbeiwert C_w für Vollwelle)",
+      "wert": "C_p = (1 + Q_p²)/(1 − Q_p²) + ν_p; C_w = 1 − ν_w",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Gusseisen",
+      "Metallische Werkstoffe"
+    ],
+    "verfahren": [
+      "Längspressen",
+      "Aufschrumpfen",
+      "Querpressverband"
+    ],
+    "feature": [
+      "Pressverband",
+      "Welle-Nabe-Verbindung",
+      "Vollwelle",
+      "Hohlwelle"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.baouch.fr/en/blog/ajustement-serre-frettage-calcul/",
+      "stelle": "Baouch Engineering Blog – Interference fit and shrink fit calculation, Summary, Section 1 (Lamé) und FAQ",
+      "zitat": "In short: a shaft larger than the hub bore by an interference δ creates a contact pressure p at the interface. For a solid shaft and a hub of the same material, p = E·δ/(2d) × (D² − d²)/D² (Lamé equations). The joint then transmits by friction an axial force F = μ·p·π·d·L and a torque T = F·d/2. Check torque with the minimum interference and hub stresses with the maximum interference. [...] p = δ / [ d/Eh · ((D² + d²)/(D² − d²) + νh) + d/Es · ((d² + di²)/(d² − di²) − νs) ] [...] T = μ·p·π·d²·L/2: the torque equals the friction force on the contact surface (μ·p·π·d·L) times the radius d/2. Calculate it with the fit's minimum interference, the one that gives the lowest pressure.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://caltuto.com/de/blog/pressverband-berechnen-uebermass-passung",
+      "stelle": "Caltuto – Pressverband berechnen: Übermaß, Passung und Fügetemperatur, FAQ „Wie berechnet man einen Pressverband?“ und „Wie berechnet man den Fugendruck eines Pressverbands?“",
+      "zitat": "Die Nabe ist ein dickwandiges Rohr unter Innendruck, und ihre Bohrung ist die am stärksten beanspruchte Stelle. [...] Zuerst den Fugendruck, der zum Übertragen der Last nötig ist, pmin = S·F/(π·d·l·μ), dann den größten Druck, bei dem weder Nabe noch Welle plastisch werden (Lamé-Gleichungen und Hypothese von Mises). Aus beiden Drücken berechnet man das Übermaß δ = p·d·(Cp/Ep + Cw/Ew), addiert die Glättung der Rauheit und wählt eine Passung, deren kleinstes und größtes Übermaß in diesem Fenster liegen. [...] Aus dem Übermaß: p = (N − u)/(d·(Cp/Ep + Cw/Ew)), wobei N das Übermaß der Passung, u die Glättung der Rauheit, Cp = (1 + Qp²)/(1 − Qp²) + νp und Cw = 1 − νw für eine Vollwelle ist, mit Qp = d/Dz.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/05_Zylindrische_Pressverbaende_DIN_7190.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Zylindrische Pressverbände: Tragfähigkeitsnachweis nach DIN 7190, Folien 36, 37, 39, 44 und 78",
+      "zitat": "Somit ist der Zusammenhang zwischen Übermaß und Fugendruck (Pressung) hergestellt. Einflussgrößen sind die Abmessungen der zu fügenden Teile (𝐷𝐷F , 𝑄𝑄I , 𝑄𝑄A ) sowie werkstoffspezifische Größen wie E-Modul und Poisson-Zahl. [...] Bei Außenteilen aus spröden Werkstoffen ist nur rein elastische Beanspruchung zulässig. [...] Durch die mit steigender Drehzahl größer werdende Fliehkraft nimmt der Fugendruck ab, wodurch sich die übertragbaren Kräfte verringern.",
+      "abgerufen": "2026-12-26"
+    }
+  ],
+  "begruendung": "Das übertragbare Drehmoment ergibt sich aus der über den Haftbeiwert μ an der zylindrischen Fugenfläche π · d · L wirkenden Reibkraft mit dem Hebelarm d / 2, während die Durchmesserverhältnisse von Nabe und Welle nach den Lamé-Gleichungen die radiale Steifigkeit der Fügepartner bestimmen und somit den Fugendruck aus dem wirksamen Übermaß festlegen (Quelle 1, Quelle 2, Quelle 3). Die Nabenbohrung ist die am stärksten beanspruchte Stelle; der größte Druck ist der, bei dem weder Nabe noch Welle plastisch werden (Quelle 2).",
+  "ausnahmen": "(1) Elastische Gültigkeit und spröde Werkstoffe: Die Lamé-Gleichungen setzen voraus, dass beide Teile elastisch bleiben; bei Außenteilen aus spröden Werkstoffen ist nur rein elastische Beanspruchung zulässig (Quelle 2, Quelle 3). (2) Vergleichsspannungshypothese für den Grenzfugendruck: Caltuto bestimmt den größten Druck mit den Lamé-Gleichungen und der Hypothese von Mises (Quelle 2). (3) Drehzahl- und Übermaßgrenzen: Bei steigender Drehzahl verringert Fliehkraft den Fugendruck und damit die übertragbaren Kräfte; die Momentübertragung ist stets mit dem Kleinstübermaß nachzuweisen (Quelle 1, Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverband_stahl_stahl_haftbeiwert_reibwert"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schrumpfverbindung_stahl_gusseisen_querkontraktion_waermedehnung"
+    }
+  ]
+}

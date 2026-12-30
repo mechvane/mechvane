@@ -1,0 +1,103 @@
+{
+  "id": "zahnwellenverbindung_din5480_kennwerte",
+  "aussage": "Zahnwellenverbindungen (Passverzahnungen) nach DIN 5480 sind Bezugsdurchmesser-bezogene Welle-Nabe-Verbindungen mit Evolventenflanken für lösbare, verschiebbare oder feste Verbindungen (Quelle 1, Quelle 2, Quelle 3). Sie sind gekennzeichnet durch den Modulbereich m = 0,5 bis 10 mm, Zähnezahlen z = 6 bis 82 und einen einheitlichen Eingriffswinkel von α = 30° bei für alle Teilungen gleichem Bezugsprofil (Quelle 1, Quelle 3). Zur Erzielung definierter Bezugsdurchmesser d_B werden Profilverschiebungen x · m eingesetzt; nach KISSsoft gilt für den Teilkreisdurchmesser d = m · z, den Bezugsdurchmesser d_B = m · z + 2 · x · m + 1,1 · m und den Wellen-Kopfkreisdurchmesser d_a1 = m · z + 2 · x · m + 0,9 · m (Quelle 3). Die Zentrierart ist standardmäßig die Flankenzentrierung, bei der die Evolventenflanken sowohl das Drehmoment übertragen als auch Welle und Nabe zueinander zentrieren; im Ausnahmefall ist Durchmesserzentrierung (über Kopf- oder Fußkreisdurchmesser) zulässig (Quelle 1, Quelle 2, Quelle 3). Die Normbezeichnung nennt Bauform (N für Nabe, W für Welle), Bezugsdurchmesser d_B, Modul m, Zähnezahl z sowie Toleranzklasse und Abmaßreihe (z. B. DIN 5480 – N 120 × 3 × 38 × 9H bzw. W 120 × 3 × 38 × 8f) (Quelle 3).",
+  "werte": [
+    {
+      "name": "Modul m (DIN 5480)",
+      "bereich": [
+        0.5,
+        10
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Eingriffswinkel α (DIN 5480)",
+      "wert": 30,
+      "einheit": "°"
+    },
+    {
+      "name": "Zähnezahl z (DIN 5480)",
+      "bereich": [
+        6,
+        82
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Zentrierart (DIN 5480)",
+      "wert": "Flankenzentrierung (Standard), Durchmesserzentrierung (Ausnahmefall)",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Teilkreisdurchmesser d (DIN 5480)",
+      "wert": "d = m · z",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Bezugsdurchmesser d_B (DIN 5480)",
+      "wert": "d_B = m · z + 2 · x · m + 1,1 · m",
+      "einheit": "mm"
+    },
+    {
+      "name": "Formel Wellen-Kopfkreisdurchmesser d_a1 (DIN 5480)",
+      "wert": "d_a1 = m · z + 2 · x · m + 0,9 · m",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Einsatzstahl"
+    ],
+    "verfahren": [
+      "Wälzfräsen",
+      "Wälzstoßen",
+      "Räumen",
+      "Kaltwalzen"
+    ],
+    "feature": [
+      "Zahnwelle",
+      "Zahnnabe",
+      "Passverzahnung",
+      "DIN 5480",
+      "Flankenzentrierung"
+    ],
+    "groesse": [
+      "m = 0,5..10 mm",
+      "z = 6..82"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://doc.fva-service.de/knowledgebase/en/root-spline-connection.html",
+      "stelle": "FVA-Workbench KnowledgeBase – Spline connections, Abschnitt Geometry acc. to DIN 5480",
+      "zitat": "DIN 5480 spline connections are based on reference diameters for connecting hubs and shafts with a separable connection, a sliding fit, or a fixed fit. The basic principles from DIN 5480 for estimating spline connection geometry are listed below: The standard covers interlocking spline gears with a module of 0.5 to 10, a number of teeth between 6 and 82, and a pressure angle of 30°. The basic rack profile is the same for all pitches, so a uniform design rule applies for all profiles. The centering (flank or diameter) can be selected based on the design requirements of the spline connection.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch17.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 17 Zahnwelle nach DIN 5480 und weiteren Normen, Abschnitt 17.5.8",
+      "zitat": "Passverzahnungen mit Evolventenflanken verwenden die Zahnflanken sowohl für die Übertragung des Drehmomentes als auch für die Zentrierung von Nabe und Welle zueinander. Die Differenz der Zahnlücke zur Zahndicke bestimmt das Drehflankenspiel.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.kisssoft.cz/file.php?nid=21287&oid=11448756",
+      "stelle": "KISSsoft AG – Spline connections (Folien 3, 5 und 7 zu DIN 5480-1)",
+      "zitat": "DIN 5480, Scope of application Involute flanks Pressure angle 30° Usually flank centered, sometimes major or minor diameter fit The reference diameters are adapted through profile shift [...] DIN 5480 – N 120 x 3 x 38 x 9H DIN 5480 – W 120 x 3 x 38 x 8f N, W: Hub or Shaft nominal diameter dB module number of teeth tolerance class and allowance [...] Pitch diameter: d = m*z Nominal diameter: dB=m*z+2*x*m+1.1*m [...] Tip diameter shaft da1 = m*z+2*x*m+0.9*m",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "Durch das einheitliche 30°-Bezugsprofil für alle Teilungen lassen sich Zahnwellen mit Profilverschiebung auf definierte Bezugsdurchmesser d_B auslegen (Quelle 1, Quelle 3). Bei Flankenzentrierung legen die Zahndickenabmaße und Toleranzklassen über die Differenz von Zahnlücke und Zahndicke unmittelbar das Drehflankenspiel und die Zentriergenauigkeit fest (Quelle 2, Quelle 3).",
+  "ausnahmen": "(1) Durchmesserzentrierung: Neben der üblichen Flankenzentrierung kann je nach konstruktiver Anforderung über den Kopf- oder Fußkreisdurchmesser zentriert werden (Quelle 1, Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
+    }
+  ]
+}

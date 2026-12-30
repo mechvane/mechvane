@@ -1,0 +1,193 @@
+{
+  "id": "waelzlager_drehzahlkennwert_ndm_langsamlauf_schnelllauf_additive",
+  "aussage": "Der Drehzahlkennwert n · d_m (Betriebsdrehzahl n [min⁻¹], mittlerer Lagerdurchmesser d_m = 0,5 · (d + D) [mm]) kennzeichnet die Drehzahlbedingung eines Wälzlagers (Quelle 3, Quelle 13). SKF Diagramm 14: Langsamlauf („Low ndm area“) bei n · d_m ≤ 10 000 mm/min, dort sind AW- oder EP-Additive zur Verschleißminderung nötig (Quelle 1) und eine hohe Ölviskosität, damit der Schmierfilm die Wälzkörperlast trägt (Quelle 13); Schnelllauf („High ndm area“) bei n · d_m ≥ 500 000 mm/min für d_m ≤ 200 mm bzw. ≥ 400 000 mm/min für d_m > 200 mm, dort ist die Betriebstemperatur besonders zu beachten (Quelle 2). Zur Fettauswahl für fettgeschmierte Radiallager teilt SKF Tabelle 4 nach n · d_m ein (mm/min): Kugellager niedrig (L) < 100 000, mittel (M) < 300 000, hoch (H) < 500 000, sehr hoch (VH) ≤ 700 000, extrem hoch (EH) > 700 000; Pendelrollen-, Kegelrollen- und CARB-Lager sehr niedrig (VL) < 30 000, L < 75 000, M ≤ 210 000, H > 210 000; Zylinderrollenlager VL < 30 000, L < 75 000, M ≤ 270 000, H > 270 000 (Quelle 3). Nach Schaeffler sind für schnell laufende Wälzlager oder bei kleinem Anlaufmoment Fette mit hohem Drehzahlkennwert, für langsam laufende Lager Fette mit niedrigem Drehzahlkennwert zu verwenden (Quelle 4); Fette mit gering viskosem Grundöl eignen sich für niedrige Temperaturen und hohe Drehzahlen (Quelle 9). Bei Zentrifugalbeschleunigungen > 500 · g kann sich das Fett separieren (Quelle 6). Ölbadschmierung: Die Drehzahleignung geht allgemein bis n · dM = 300 000 min⁻¹·mm, bei n · dM < 150 000 min⁻¹·mm darf das Lager auch voll eintauchen (Quelle 7). Die für die Umlaufschmierung sinnvolle Obergrenze n · dM = 1 000 000 min⁻¹·mm bei geeigneten Lagern (z. B. Spindellager) kann mit Einspritzschmierung erheblich überschritten werden (Quelle 8). Bei κ < 0,4 (Grenzschichtreibung) haben Additive starken, bei κ > 4 (hydrodynamische Trennung) keinen Einfluss (Quelle 10, Quelle 11). Für das Misch- und Grenzreibungsgebiet sind Fette mit Festschmierstoffen bevorzugt; deren Partikelgröße darf 5 µm nicht überschreiten (Quelle 5).",
+  "werte": [
+    {
+      "name": "Langsamlaufbereich n·dm (Low ndm area, AW-/EP-Additive erforderlich, SKF Diagramm 14, entspricht 10 000 mm/min)",
+      "wert": 10,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Schnelllaufbereich n·dm für d_m <= 200 mm (High ndm area, SKF Diagramm 14, entspricht 500 000 mm/min)",
+      "wert": 500,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Schnelllaufbereich n·dm für d_m > 200 mm (High ndm area, SKF Diagramm 14, entspricht 400 000 mm/min)",
+      "wert": 400,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Fettschmierung Kugellager Grenze Niedrig L (SKF Table 4, entspricht 100 000 mm/min)",
+      "wert": 100,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Fettschmierung Kugellager Grenze Mittel M / Übergang zu Hoch H (SKF Table 4, entspricht 300 000 mm/min)",
+      "wert": 300,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Fettschmierung Kugellager Grenze Sehr Hoch VH / Extrem Hoch EH (SKF Table 4, entspricht 700 000 mm/min)",
+      "wert": 700,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Fettschmierung Rollenlager Grenze Sehr Niedrig VL (SKF Table 4, entspricht 30 000 mm/min)",
+      "wert": 30,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Fettschmierung Rollenlager Grenze Niedrig L (SKF Table 4, entspricht 75 000 mm/min)",
+      "wert": 75,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Fettschmierung Pendelrollen-/Kegelrollen-/CARB-Lager Grenze Mittel M zu Hoch H (SKF Table 4, entspricht 210 000 mm/min)",
+      "wert": 210,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Fettschmierung Zylinderrollenlager Grenze Mittel M zu Hoch H (SKF Table 4, entspricht 270 000 mm/min)",
+      "wert": 270,
+      "einheit": "10³ mm/min"
+    },
+    {
+      "name": "Ölbadschmierung Grenze für Voll-Eintauchen des Lagers n·dM (Schaeffler HR 1, entspricht 150 000 min⁻¹·mm)",
+      "wert": 150,
+      "einheit": "10³ min⁻¹·mm"
+    },
+    {
+      "name": "Ölbadschmierung allgemeine Drehzahleignung n·dM (Schaeffler HR 1, entspricht 300 000 min⁻¹·mm)",
+      "wert": 300,
+      "einheit": "10³ min⁻¹·mm"
+    },
+    {
+      "name": "Ölumlaufschmierung sinnvolle Obergrenze n·dM vor Öleinspritzschmierung (Schaeffler HR 1, entspricht 1 000 000 min⁻¹·mm)",
+      "wert": 1,
+      "einheit": "10⁶ min⁻¹·mm"
+    },
+    {
+      "name": "Grenze Zentrifugalbeschleunigung für Fettseparierung Verdicker/Grundöl (Schaeffler HR 1)",
+      "wert": 500,
+      "einheit": "g"
+    },
+    {
+      "name": "Maximale Partikelgröße von Festschmierstoffen in Schmierfetten (Schaeffler HR 1)",
+      "wert": 5,
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Schmierungsauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Fettschmierung",
+      "Ölschmierung",
+      "Schmierfilm"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.3 Bearing size, Diagram 14 (Low ndm area), S. 101",
+      "zitat": "Low ndm area, where ndm ≤ 10 000 mm/min. At these lower ndm values, AW or EP additives are needed to reduce wear.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.3 Bearing size, Diagram 14 (High ndm area), S. 101",
+      "zitat": "High ndm area, where ndm ≥ 500 000 mm/min for dm ≤ 200 mm, and ndm ≥ 400 000 mm/min for dm > 200 mm. At these higher ndm values, operating temperature must be given more attention.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.4 Lubrication, Table 4 (Speed ranges for grease lubricated radial bearings, mit Spaltenkopf und Legende), S. 116",
+      "zitat": "Speed ranges for grease lubricated radial bearings [...] Speed range Speed factor [...] Ball bearings Spherical roller, tapered Cylindrical roller [...] roller, CARB toroidal bearings [...] roller bearings [...] – mm/min [...] VL Very low – < 30 000 < 30 000 [...] L Low < 100 000 < 75 000 < 75 000 [...] M Medium < 300 000 ≤ 210 000 ≤ 270 000 [...] H High < 500 000 > 210 000 > 270 000 [...] VH Very high ≤ 700 000 – – [...] EH Extremely high > 700 000 – – [...] n = rotational speed [r/min] [...] dm = bearing mean diameter [mm] = 0,5 (d + D)",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 – Wälzlager, Kapitel Fettschmierung (Drehzahlkennwert n·dM), S. 71",
+      "zitat": "Die Schmierfette sind nach dem Drehzahlkennwert n · dM für Fett auszuwählen u88|e6: ■ für schnell laufende Wälzlager oder bei kleinem Anlaufmoment sind Fette mit einem hohen Drehzahlkennwert zu nehmen ■ für langsam laufende Lager sind Fette mit einem niedrigen Drehzahlkennwert zu verwenden.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 – Wälzlager, Kapitel Fettschmierung (Festschmierstoffe), S. 71",
+      "zitat": "Schmierfette mit Festschmierstoffen sind bevorzugt für Anwendungen im Misch- und Grenzreibungsgebiet zu verwenden. Die Festschmierstoff-Partikelgröße darf 5 µm nicht überschreiten.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 – Wälzlager, Kapitel Fettschmierung (Zentrifugalbeschleunigung), S. 71",
+      "zitat": "Bei Zentrifugalbeschleunigungen > 500 · g kann es zu einer Separierung (Trennung von Verdicker und Grundöl) kommen. In diesem Fall beim Schmierstoffhersteller rückfragen.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 – Wälzlager, Kapitel Ölschmierung (Ölbadschmierung n·dM-Werte), S. 82",
+      "zitat": "Die Drehzahleignung geht allgemein bis n · dM = 300 000 min–1 · mm. Bei n · dM < 150 000 min–1 · mm darf das Lager auch voll eintauchen.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler Katalog HR 1 – Wälzlager, Kapitel Ölschmierung (Öleinspritzschmierung), S. 85",
+      "zitat": "Die für die Umlaufschmierung sinnvolle Obergrenze des Drehzahlkennwerts n · dM = 1 000 000 min–1 · mm bei geeigneten Lagern (zum Beispiel Spindellager) kann mit der Einspritzschmierung erheblich überschritten werden.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://waelzlagerwissen.de/lagerauswahl-berechnungsgrundlagen/schmierung/",
+      "stelle": "NTN Wälzlagerwissen – Schmierung, Abschnitt Fettschmierung (Grundölviskosität und Additive)",
+      "zitat": "Es wird zwischen Fetten mit gering viskosem Grundöl, die für niedrige Temperaturen und hohe Drehzahlen geeignet sind, und Fetten mit hochviskosem Grundöl unterschieden. Letztere kommen bei Anwendungen mit hohen Temperaturen und hohen Belastungen zum Einsatz.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager nach DIN ISO 76 und 281, Folie 34 (Grenzschichtreibung)",
+      "zitat": "𝜅𝜅 < 0,4 Grenzschichtreibung: Berührung der metallischen Körper, Verschleiß überwiegt (Additive haben starken Einfluss)",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager nach DIN ISO 76 und 281, Folie 34 (Hydrodynamische Reibung)",
+      "zitat": "𝜅𝜅 > 4 Hydrodynamische Reibung: metallische Körper sind vollständig durch Schmierfilm getrennt, Schmierfilmdicke ℎ > 2 ⋅ 𝑅𝑅a (Additive haben keinen Einfluss)",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.gmn.de/de/wissen/lagerkenndaten/",
+      "stelle": "GMN – Lagerkenndaten, Abschnitt Drehzahlgrenzen",
+      "zitat": "Im Bereich der Kontaktflächen zwischen den Kugeln und den Ringen erhöht sich mit der Drehzahl progressiv die Laufreibung und somit die Lagertemperatur.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Chapter B.3 Bearing size, Lubrication condition – the viscosity ratio κ (low-speed conditions), S. 102",
+      "zitat": "If the ndm of the bearing is lower than [...] 10 000, the application is operating under [...] low-speed conditions (diagram 14, [...] page 101). This regimen requires high oil [...] viscosity to ensure that the rolling element [...] load is carried by the lubricant film.",
+      "abgerufen": "2026-12-23"
+    }
+  ],
+  "begruendung": "Bei n · d_m unter 10 000 mm/min ist eine hohe Ölviskosität nötig, damit der Schmierfilm die Wälzkörperlast trägt, und AW-/EP-Additive mindern den Verschleiß (Quelle 1, Quelle 13). Mit der Drehzahl steigen progressiv Laufreibung und Lagertemperatur (Quelle 12), deshalb ist im Schnelllaufbereich die Betriebstemperatur besonders zu beachten (Quelle 2).",
+  "ausnahmen": "(1) Die Grenzen hängen von Betrachtung und Bauart ab: SKF Diagramm 14 (Bezugsviskosität) nennt ≤ 10 000 mm/min sowie ≥ 500 000 bzw. ≥ 400 000 mm/min, SKF Tabelle 4 (Fettauswahl) bauartabhängige Bereiche (Quelle 1, Quelle 2, Quelle 3). (2) Bei Zentrifugalbeschleunigungen über 500 · g ist wegen möglicher Fettseparierung beim Schmierstoffhersteller rückzufragen (Quelle 6). (3) Bei κ > 4 haben Additive keinen Einfluss (Quelle 11).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_viskositaetsverhaeltnis_kappa_mischreibung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_fettschmierung_fuellmenge_nachschmierung_drehzahl"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "biegedrillknicken_i_profile_chi_lt_mb_rd_en1993_1_1",
+  "aussage": "Nach DIN EN 1993-1-1 (Abschnitt 6.3.2) wird ein seitlich nicht ausreichend am Druckgurt gehaltener Träger unter Biegung um die Hauptachse durch Vergleich des Bemessungswerts des einwirkenden Biegemoments M_Ed mit dem Biegedrillknickmoment M_b,Rd = χ_LT · W_y · f_y / γ_M1 nachgewiesen (W_y = W_pl,y für Querschnittsklasse 1 und 2, W_y = W_el,y für Klasse 3, W_y = W_eff,y für Klasse 4; empfohlener Teilsicherheitsbeiwert γ_M1 = 1,0 nach EN 1993-1-1, in Deutschland nach DIN EN 1993-1-1/NA γ_M1 = 1,1) (Quelle 1, Quelle 2, Quelle 4). Aus dem idealen Biegedrillknickmoment M_cr = C_1 · (π² · E · I_z / L²) · sqrt(I_w / I_z + L² · G · I_t / (π² · E · I_z)) (L = Abstand der seitlichen Halterungen des Druckgurts, C_1 = Beiwert für den Momentenverlauf zwischen den Halterungen, 1,0 bei konstantem Moment und im Zweifel; für doppeltsymmetrische, im Schubmittelpunkt belastete Querschnitte, die C_1-Werte der Quelle gelten für gelenkig gelagerte Träger; EN 1993-1-1 selbst gibt keine Formel für M_cr an, sie stammt aus NCCI SN003) folgt die bezogene Schlankheit λ̄_LT = sqrt(W_y · f_y / M_cr) (Quelle 2). Der Abminderungsfaktor χ_LT wird mit dem Imperfektionsbeiwert α_LT der maßgebenden Biegedrillknicklinie entweder nach dem allgemeinen Fall (Abschn. 6.3.2.2: λ̄_LT,0 = 0,2 und β = 1,0) oder für gewalzte und gleichartige geschweißte Profile nach dem Sonderverfahren (Abschn. 6.3.2.3: Φ_LT = 0,5 · [1 + α_LT · (λ̄_LT − 0,4) + 0,75 · λ̄_LT²], χ_LT = 1 / (Φ_LT + sqrt(Φ_LT² − 0,75 · λ̄_LT²)) mit χ_LT <= 1,0 und χ_LT <= 1 / λ̄_LT² sowie λ̄_LT,0 = 0,4 und β = 0,75) ermittelt (Quelle 2, Quelle 3, Quelle 5). Im Sonderverfahren darf die Momentenverteilung zusätzlich über χ_LT,mod = χ_LT / f <= 1,0 mit f = 1 − 0,5 · (1 − k_c) · [1 − 2,0 · (λ̄_LT − 0,8)²] <= 1,0 berücksichtigt werden (k_c nach EN 1993-1-1 Tabelle 6.6; k_c = 1,0 bei konstantem Moment) (Quelle 2). Bei λ̄_LT <= λ̄_LT,0 (0,4 im Sonderfall) oder M_Ed / M_cr <= λ̄_LT,0² (0,16 im Sonderfall) darf der Biegedrillknicknachweis entfallen, sodass allein der Querschnittsnachweis genügt (Quelle 3).",
+  "werte": [
+    {
+      "name": "Biegedrillknickmoment M_b,Rd (EN 1993-1-1 Abschn. 6.3.2)",
+      "wert": "χ_LT · W_y · f_y / γ_M1",
+      "einheit": "Nmm"
+    },
+    {
+      "name": "Bezogene Schlankheit Biegedrillknicken λ̄_LT",
+      "wert": "sqrt(W_y · f_y / M_cr)",
+      "einheit": ""
+    },
+    {
+      "name": "Ideales Biegedrillknickmoment M_cr (NCCI SN003; doppeltsymmetrisch, Last im Schubmittelpunkt)",
+      "wert": "C_1 · (π² · E · I_z / L²) · sqrt(I_w / I_z + L² · G · I_t / (π² · E · I_z))",
+      "einheit": "Nmm"
+    },
+    {
+      "name": "Hilfswert Φ_LT Sonderfall (Abschn. 6.3.2.3)",
+      "wert": "0,5 · [1 + α_LT · (λ̄_LT − 0,4) + 0,75 · λ̄_LT²]",
+      "einheit": ""
+    },
+    {
+      "name": "Abminderungsfaktor χ_LT Sonderfall (Abschn. 6.3.2.3)",
+      "wert": "min(1 / (Φ_LT + sqrt(Φ_LT² − 0,75 · λ̄_LT²)); 1,0; 1 / λ̄_LT²)",
+      "einheit": ""
+    },
+    {
+      "name": "Modifizierter Abminderungsfaktor χ_LT,mod (Abschn. 6.3.2.3)",
+      "wert": "min(χ_LT / f; 1,0)",
+      "einheit": ""
+    },
+    {
+      "name": "Korrekturfaktor f für Momentenverteilung (Abschn. 6.3.2.3)",
+      "wert": "min(1 − 0,5 · (1 − k_c) · [1 − 2,0 · (λ̄_LT − 0,8)²]; 1,0)",
+      "einheit": ""
+    },
+    {
+      "name": "Plateaulänge λ̄_LT,0 Allgemeiner Fall (EN 1993-1-1 Abschn. 6.3.2.2)",
+      "wert": 0.2,
+      "einheit": ""
+    },
+    {
+      "name": "Plateaulänge λ̄_LT,0 Sonderfall gewalzte / gleichartige geschweißte Profile (Abschn. 6.3.2.3)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Kurvenfaktor β Allgemeiner Fall (EN 1993-1-1 Abschn. 6.3.2.2)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Kurvenfaktor β Sonderfall gewalzte / gleichartige geschweißte Profile (Abschn. 6.3.2.3)",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Maximaler Abminderungsfaktor χ_LT (Obergrenze)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Lastverhältnisgrenze M_Ed / M_cr <= λ̄_LT,0² ohne Biegedrillknicknachweis (Sonderfall λ̄_LT,0 = 0,4)",
+      "wert": 0.16,
+      "einheit": ""
+    },
+    {
+      "name": "Teilsicherheitsbeiwert γ_M1 empfohlen (EN 1993-1-1)",
+      "wert": 1.0,
+      "einheit": ""
+    },
+    {
+      "name": "Teilsicherheitsbeiwert γ_M1 Deutschland (DIN EN 1993-1-1/NA)",
+      "wert": 1.1,
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "S235",
+      "S275",
+      "S355",
+      "S420",
+      "S460"
+    ],
+    "verfahren": [
+      "Stahlbau",
+      "Warmwalzen",
+      "Schweißkonstruktion"
+    ],
+    "feature": [
+      "Biegeträger",
+      "I-Profil",
+      "Biegedrillknicken"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://bauforumstahl.de/wp-content/uploads/2024/10/Bemessungshilfen_Stuetzen_im_Geschossbau.pdf",
+      "stelle": "bauforumstahl Nr. B 503 – Stützen im Geschossbau, Abschnitt 2.2 (S. 22, Teilsicherheitsbeiwert γM1 nach EN 1993-1-1 vs. DIN EN 1993-1-1/NA)",
+      "zitat": "Der empfohlene Teilsicherheitswert [...] nach EN 1993-1-1 beträgt γM1 = 1,0, dagegen gilt nach [...] DIN EN 1993-1-1/NA [2] in Deutschland für alle Stabi- [...] litätsfälle γM1 = 1,1.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://civilsimple.com/articles/steel-design/lateral-torsional-buckling-eurocode-3-guide",
+      "stelle": "CivilSimple – Lateral Torsional Buckling in Eurocode 3: Step-by-Step Guide (Overview, Glossary und Step 3–6)",
+      "zitat": "The reduction factor is applied to the section's bending capacity to get the design buckling resistance moment (Mb,Rd). This is then compared with the design bending moment (MEd): [...] Wpl,y for Class 1–2, Wel,y for Class 3, Weff,y for Class 4 [...] For a doubly symmetric section, loaded at the shear centre, a commonly used form is: [...] Eurocode 3 does not give a formula for Mcr. It is normally calculated from published non-contradictory guidance such as NCCI SN003 [...] Mcr = C1 · (π²·E·Iz / L²) · √( Iw/Iz + L²·G·It / (π²·E·Iz) ) [...] Distance between lateral restraints of the compression flange [...] Accounts for the shape of the bending moment diagram (1.0 for uniform moment) [...] Moment diagram between restraints (simply supported) [...] λ̄LT = √( Wy · fy / Mcr ) [...] ΦLT = 0.5 [ 1 + αLT (λ̄LT − 0.4) + 0.75·λ̄LT² ] χLT = 1 / ( ΦLT + √(ΦLT² − 0.75·λ̄LT²) ), where χLT ≤ 1.0 and χLT ≤ 1/λ̄LT². [...] Optional refinement (special case): the moment diagram shape can be taken into account by increasing χLT: χLT,mod = χLT / f ≤ 1.0, where f = 1 − 0.5·(1 − kc)·[ 1 − 2.0·(λ̄LT − 0.8)² ] ≤ 1.0. [...] kc comes from EN 1993-1-1 Table 6.6 [...] Mb,Rd = χLT · Wy · fy / γM1",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://civilsimple.com/articles/steel-design/lateral-torsional-buckling-eurocode-3-guide",
+      "stelle": "CivilSimple – Lateral Torsional Buckling in Eurocode 3, Step 3 und FAQ 5 (Ausnahmegrenzen und allgemeiner vs. Sonderfall)",
+      "zitat": "For λ̄LT ≤ λ̄LT,0 (0.4), or MEd/Mcr ≤ λ̄LT,0² (0.16), LTB can be ignored and only the cross-section bending check is needed. [...] The general case (Cl. 6.3.2.2) uses λ̄LT,0 = 0.2 and β = 1.0 and applies to any section. The special case (Cl. 6.3.2.3) uses λ̄LT,0 = 0.4 and β = 0.75, applies to rolled and equivalent welded sections, and gives a less conservative result.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://steelconstruction.info/topics/design/member-design/",
+      "stelle": "SteelConstruction.info – Member design, Section Lateral-torsional buckling (Wy und Ausnahmekriterien)",
+      "zitat": "Beams with sufficient restraint to the compression flange are not susceptible to lateral-torsional buckling. [...] Wy = Wpl,y for Class 1 and 2 cross-sections Wy = Wel,y for Class 3 cross-sections",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/flanged-steel-beam-column-uls-design",
+      "stelle": "EurocodeApplied – ULS Design of steel member with doubly-symmetric flanged cross-section (EN 1993-1-1 §6.3.2.3)",
+      "zitat": "According to EN1993-1-1 §6.3.2.3(1) and the National Annex. The default value λLT,0 = 0.4 corresponds to the specific method for rolled sections or equivalent welded sections (EN1993-1-1 §6.3.2.3). The general value λLT,0 = 0.2 corresponds to the general method (EN1993-1-1 §6.3.2.2).",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/flanged-steel-beam-column-uls-design",
+      "stelle": "EurocodeApplied – Option f = 1 für modifizierten Abminderungsfaktor",
+      "zitat": "If the option 'f=1' is specified then χLT,mod = χLT.",
+      "abgerufen": "2026-12-26"
+    }
+  ],
+  "begruendung": "Der Abminderungsfaktor χ_LT mindert die Biegetragfähigkeit W_y · f_y / γ_M1 in Abhängigkeit von der bezogenen Schlankheit λ̄_LT und dem Imperfektionsbeiwert α_LT auf das Biegedrillknickmoment M_b,Rd ab (Quelle 2, Quelle 4). Das Sonderverfahren nach 6.3.2.3 liefert durch die längere Plateaulänge λ̄_LT,0 = 0,4, den Kurvenfaktor β = 0,75 und die optionale Modifikation mit f eine weniger konservative Tragfähigkeit als der allgemeine Fall nach 6.3.2.2 mit λ̄_LT,0 = 0,2 und β = 1,0 (Quelle 2, Quelle 3, Quelle 5).",
+  "ausnahmen": "(1) Entbehrlichkeit des Nachweises: Ist der gedrückte Flansch ausreichend gegen seitliches Ausweichen gehalten oder gilt λ̄_LT <= λ̄_LT,0 bzw. M_Ed / M_cr <= λ̄_LT,0² (0,16 im Sonderfall), entfällt der Biegedrillknicknachweis und es genügt der Querschnittsnachweis (Quelle 3, Quelle 4). (2) Nationale Anhänge: EN 1993-1-1 empfiehlt γ_M1 = 1,0, während DIN EN 1993-1-1/NA in Deutschland für alle Stabilitätsfälle γ_M1 = 1,1 festlegt (Quelle 1). (3) Option f = 1: Auf die Erhöhung über den Momentenverlaufsfaktor f kann verzichtet werden, indem f = 1 und damit χ_LT,mod = χ_LT gesetzt wird (Quelle 6).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "leitet_ab",
+      "ziel": "biegedrillknicklinien_i_profile_en1993_1_1"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "knicknachweis_druckstab_en1993_1_1"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "baustahl_en1993_1_1_streckgrenze_zugfestigkeit"
+    }
+  ]
+}

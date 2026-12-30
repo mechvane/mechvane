@@ -1,0 +1,120 @@
+{
+  "id": "waelzlager_aequivalente_lagerbelastung_stufenbelastung_lastkollektiv",
+  "aussage": "Bei Stufenbelastung wird die äquivalente dynamische Lagerbelastung P aus den Lasten P_k der Belastungsabschnitte und deren Anteilen q_k (∑ q_k = 1) mit dem Lebensdauerexponenten p (3 für Kugellager, 10/3 für Rollenlager) gebildet. (1) Veränderliche Last bei konstanter Drehzahl: P = (∑ P_k^p · q_k)^(1/p) (Quelle 1, Quelle 3). (2) Veränderliche Last und Drehzahl n_k: P = ((1 / n_m) · ∑ (P_k^p · n_k · q_k))^(1/p) mit n_m = ∑ (n_k · q_k) (Quelle 2); alternativ über die Lebensdauern der Abschnitte: L_10m = 1 / ∑ (U_i / L_10mi) in 10^6 Umdrehungen mit den Anteilen U_i = N_i / N der Umdrehungen (∑ U_i = 1, Quelle 5). (3) Beliebiger Verlauf P(t), n(t) über die Zeit T: P = (∫_0^T n(t) · P^p(t) dt / ∫_0^T n(t) dt)^(1/p) (Quelle 2). (4) Konstante Drehzahl, Last zwischen P_min und P_max: linear ansteigend P_e = (P_min + 2 · P_max) / 3 (Quelle 4, Quelle 6), sinusförmig P_e = 0,32 · P_min + 0,68 · P_max (Quelle 4). Schwere und normale Lasten verbrauchen Lebensdauer schneller als leichte; Lastspitzen sind im Lastdiagramm gut abzubilden, auch wenn sie selten und kurz sind (Quelle 5).",
+  "werte": [
+    {
+      "name": "Äquivalente dynamische Lagerbelastung P bei Stufenbelastung und konstanter Drehzahl (∑ q_k = 1)",
+      "wert": "P = (∑ P_k^p · q_k)^(1/p)",
+      "einheit": "kN"
+    },
+    {
+      "name": "Äquivalente dynamische Lagerbelastung P bei Stufenbelastung mit veränderlicher Drehzahl n_k (n_m = ∑ n_k · q_k)",
+      "wert": "P = ((1 / n_m) · ∑ (P_k^p · n_k · q_k))^(1/p)",
+      "einheit": "kN"
+    },
+    {
+      "name": "Äquivalente dynamische Lagerbelastung P bei stetigem Verlauf P(t) und n(t)",
+      "wert": "P = (∫_0^T n(t) · P^p(t) dt / ∫_0^T n(t) dt)^(1/p)",
+      "einheit": "kN"
+    },
+    {
+      "name": "Äquivalente mittlere Last P_e bei linear veränderlicher Last zwischen P_min und P_max",
+      "wert": "P_e = (P_min + 2 · P_max) / 3",
+      "einheit": "kN"
+    },
+    {
+      "name": "Äquivalente mittlere Last P_e bei sinusförmiger Last zwischen P_min und P_max",
+      "wert": "P_e = 0,32 · P_min + 0,68 · P_max",
+      "einheit": "kN"
+    },
+    {
+      "name": "Lebensdauer bei variabler Last und Drehzahl mit Umdrehungsanteilen U_i (SKF, ∑ U_i = 1)",
+      "wert": "L_10m = 1 / ∑ (U_i / L_10mi)",
+      "einheit": "10^6 Umdrehungen"
+    },
+    {
+      "name": "Lebensdauerexponent p für Kugellager",
+      "wert": 3,
+      "einheit": ""
+    },
+    {
+      "name": "Lebensdauerexponent p für Rollenlager",
+      "wert": "10/3",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Lastkollektiv",
+      "Stufenbelastung",
+      "Wechsellast",
+      "Lebensdauerberechnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 21 (Abschnitt 2.4 Wechsellast)",
+      "zitat": " Bei nicht konstanter Lagerbelastung gilt: 𝑝𝑝 n 𝑝𝑝 𝑝𝑝 𝑝𝑝 𝑝𝑝 𝑝𝑝 𝑃𝑃 = 𝑃𝑃1 ⋅ 𝑞𝑞1 + 𝑃𝑃2 ⋅ 𝑞𝑞2 + ⋯ + 𝑃𝑃n ⋅ 𝑞𝑞n = � 𝑃𝑃k ⋅ 𝑞𝑞k k=1  Dabei sind • 𝑃𝑃k äquivalente Lagerbelastung des k-ten Belastungsabschnittes • 𝑞𝑞k Wirkungsdauer des k-ten Belastungsabschnittes mit ∑k 𝑞𝑞k = 1 • 𝑝𝑝 Lebensdauerexponent 𝑝𝑝 = 3 für Kugellager 𝑝𝑝 = 10/3 für Rollenlager",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Folien 23–24 (Veränderliche Drehzahl, beliebiger Zeitverlauf, Schwenkbewegung)",
+      "zitat": " Unterliegt neben der Belastung auch die Drehzahl einer zeitlichen Veränderung, so gilt: 𝑝𝑝 n 𝑝𝑝 𝑝𝑝 𝑛𝑛1 𝑝𝑝 𝑛𝑛2 𝑝𝑝 𝑛𝑛n 1 𝑝𝑝 𝑃𝑃 = 𝑃𝑃1 ⋅ ⋅ 𝑞𝑞1 + 𝑃𝑃2 ⋅ ⋅ 𝑞𝑞2 + ⋯ + 𝑃𝑃n ⋅ ⋅ 𝑞𝑞n = ⋅ � 𝑃𝑃k ⋅ 𝑛𝑛k ⋅ 𝑞𝑞k 𝑛𝑛m 𝑛𝑛m 𝑛𝑛m 𝑛𝑛m k=1  Dabei sind • 𝑛𝑛k Drehzahl des k-ten Belastungsabschnittes • 𝑛𝑛m mittlere Drehzahl 𝑛𝑛m = ∑k 𝑛𝑛k ⋅ 𝑞𝑞k [...]  Die dargelegten Berechnungen gelten strenggenommen nur bei einer stufenweise Veränderung von Drehzahl bzw. Belastung oder wenn entsprechende Lastkollektive vorliegen.  Bei beliebigem Belastungs- 𝑃𝑃 𝑡𝑡 und Drehzahlverlauf 𝑛𝑛(𝑡𝑡) gilt: 𝑇𝑇 𝑝𝑝 ∫0 𝑛𝑛 𝑡𝑡 ⋅ 𝑃𝑃𝑝𝑝 𝑡𝑡 ⋅ d𝑡𝑡 𝑃𝑃 = 𝑇𝑇 ∫0 𝑛𝑛 𝑡𝑡 ⋅ d𝑡𝑡",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://schleer.de/wp-content/uploads/2021/09/03lebensdauer.pdf",
+      "stelle": "Schleer Wälzlager – 03 Lebensdauer, S. 64 (Last- bzw. Drehzahlschwankungen)",
+      "zitat": "왎 Wenn ein Wälzlager bei Last- oder Drehzahlschwankungen betrieben wird, wird eine äquiva- lente Last und Drehzahl festgelegt, um die Lebensdauer zu berechnen. [...] Äquivalente Drehzahl Ne = t1 . N1 + t2 . N2 + ... +tz . Nz mit [...] Äquivalente Last Pe = (t1 . P1n + t2 . P2n + ... +tz . Pzn)1/n mit ti = 1",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://schleer.de/wp-content/uploads/2021/09/03lebensdauer.pdf",
+      "stelle": "Schleer Wälzlager – 03 Lebensdauer, S. 64–65 (Zyklische Last und Variable Last und variable Drehzahl)",
+      "zitat": "◗ Zyklische Last und konstante Drehzahl [...] Sinusförmige Last [...] Pe = 0,32 Pmin + 0,68 Pmax [...] Linear ansteigende Last [...] Pe = 1 / 3 (Pmin + 2 Pmax) [...] 왎 Wenn Drehzahl und Last variabel sind, berechnet man die Lebensdauer pro Einsatzperiode und anschließend die gewichtete Lebensdauer für den gesamten Zyklus. [...] Gewichtete Lebensdauer L = (t1 / L1 + t2 / L2+ ... + tz / Lz)-1 mit [...] ti Einsatzperiode Ni Drehzahl für Einsatzperiode ti Pi Last für Einsatzperiode ti Li Lebensdauer für Einsatzperiode ti",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Calculating bearing life with variable operating conditions, fluctuating load (S. 90)",
+      "zitat": "In some applications – for example, industrial [...] gearboxes, vehicle transmissions or wind- [...] mills – the operating conditions, such as the [...] magnitude and direction of loads, speeds, [...] temperatures and lubrication conditions, are [...] continually changing. In these types of appli- [...] cations, bearing life cannot be calculated [...] without first reducing the load spectrum or [...] duty cycle of the application to a limited [...] number of simplified load cases (diagram 3). [...] time-fraction during operation. Heavy and [...] normal loads consume bearing life at a [...] faster rate than light loads. Therefore, it is [...] important to have peak loads well repre- [...] sented in the load diagram, even if the [...] occurrence of these loads is relatively rare [...] and of relatively short duration. [...] required under the load condition P1, and N [...] is the expected number of revolutions for the [...] completion of all variable loading cycles, [...] then the cycle fraction U1 = N1/N is used by [...] the load condition P1, which has a calculated [...] life of L10m1. Under variable operating condi- [...] tions, bearing life can be rated using [...] L10m = ————————— [...] —+—+— [...] + ... [...] L10m1 L10m2 L10m3 [...] L10m1, L10m2, ... = SKF rating lives (at 90% [...] reliability) under constant [...] conditions 1, 2, ... [million [...] revolutions] [...] U1, U2, ... [...] = life cycle fraction under [...] the conditions 1, 2, ... [...] U1 + U2 + ... Un = 1",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Equivalent mean load: Mean load within a duty interval und Peak load (S. 92)",
+      "zitat": "Mean load within a duty interval [...] Within each loading interval, the operating [...] conditions can vary slightly from the nominal [...] value. Assuming that the operating conditions, [...] such as speed and load direction, are fairly [...] constant and the magnitude of the load [...] constantly varies between a minimum value [...] Fmin and a maximum value Fmax (diagram 4), [...] the mean load can be calculated using [...] Fmin + 2Fmax [...] High loads acting for short times (diagram 7) [...] may not influence the mean load used in a [...] fatigue life calculation. Evaluate such peak [...] loads against the bearing static load rating [...] C0, using a suitable static safety factor [...] s0 (Size selection based on static load, [...] page 104).",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Schwere und normale Lasten verbrauchen die Lagerlebensdauer schneller als leichte (Quelle 5); deshalb werden die Laststufen über den Exponenten p bzw. über die Lebensdauern der Abschnitte gewichtet statt linear gemittelt (Quelle 1, Quelle 2, Quelle 5).",
+  "ausnahmen": "(1) Kurzzeitige hohe Lasten beeinflussen die mittlere Last der Ermüdungsrechnung unter Umständen nicht; solche Spitzen sind gegen die statische Tragzahl C_0 mit einem geeigneten statischen Sicherheitsfaktor s_0 zu prüfen (Quelle 6). (2) Die lineare Mittelung (P_min + 2 · P_max) / 3 setzt näherungsweise konstante Drehzahl und Lastrichtung voraus (Quelle 6). (3) Die Stufenformeln gelten strenggenommen nur bei stufenweiser Änderung bzw. vorliegenden Lastkollektiven; bei beliebigem Verlauf ist das Integral zu bilden (Quelle 2). (4) Schleer schreibt die gewichtete Lebensdauer als L = (∑ t_i / L_i)^(-1) mit Einsatzperioden t_i (Quelle 4). Zeitanteile passen nur zu Lebensdauern in Stunden; bei L_i in 10^6 Umdrehungen sind Umdrehungsanteile U_i einzusetzen (Quelle 5).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "leitet_ab",
+      "ziel": "waelzlager_aequivalente_dynamische_lagerbelastung_p"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10h_berechnung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_nominelle_lebensdauer_l10"
+    }
+  ]
+}

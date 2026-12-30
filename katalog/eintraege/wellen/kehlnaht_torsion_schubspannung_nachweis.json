@@ -1,0 +1,110 @@
+{
+  "id": "kehlnaht_torsion_schubspannung_nachweis",
+  "aussage": "Bei einer Kehlnaht unter Torsion wird zunächst die rechnerische Nahtdicke a als Höhe des einbeschreibbaren rechtwinkligen, gleichschenkligen Dreiecks sowie die wirksame Nahtlänge l festgelegt (Quelle 2, Quelle 5). Wegen Einbrandfehlern an Ecken wird bei nicht umlaufenden Nähten ein Endkraterabzug angesetzt, während bei Rundumschweißungen bzw. geschlossenen umlaufenden Kehlnähten kein Endkraterabzug erfolgt (Quelle 2, Quelle 5). Für geschlossene umlaufende Kehlnähte an Welle-Nabe-Anschlüssen bzw. Hebeln bestehen mehrere Berechnungswege für die Schubspannung: (1) Als Scherspannung aus der Umfangskraft F = 2 · M / d und der Schweißnahtfläche A_w = ∑(a · l) gilt τ_ws = F / A_w = F / ((π / 4) · ((d + a)² − (d − a)²)) (Quelle 1). (2) Als Torsionsspannung aus dem Moment M bzw. T und dem polaren Widerstandsmoment W_wt = (π / 16) · ((d + a)⁴ − (d − a)⁴) / (d + a) der in die Anschlussebene geklappten Schweißnahtquerschnittsfläche gilt τ_wt = M / W_wt, wobei sich beide Näherungen wie τ_ws / τ_wt = (a² + d²) / (d · (a + d)) verhalten (Quelle 1, Quelle 3). (3) Vereinfachend kann für geschlossene umlaufende Nähte die Bredtsche Formel τ_w,t = M_t / (2 · A_m · a) angewandt werden, wobei A_m der Inhalt der von der Mittellinie der Schweißnaht umgrenzten Fläche ist (Quelle 2, Quelle 3). (4) Bei zusammengesetzten Stirn- und Flankenkehlnähten unter Drehmoment und Querkraft werden die Schwerpunktkoordinate x̄_S = ∑(A_i · x̄_i) / A_w und das polare Flächenträgheitsmoment I_wp = I_wx + I_wy bestimmt, woraus sich die resultierende Schubspannung τ_w = sqrt(τ_wt² + τ_wq²) = sqrt((M_w / I_wp · r)² + (F / A_w)²) ergibt (Quelle 1); das gilt nur, wo beide Anteile senkrecht aufeinander stehen, sonst sind sie vektoriell zu addieren (siehe Ausnahmen). Der Nachweis erfolgt durch Vergleich der vorhandenen (Vergleichs-)Spannung mit der zulässigen Schweißnahtspannung (auftretende Spannungen kleiner zulässige Spannungen bzw. Vergleichsnennspannung kleiner als zulässige Schweißnahtspannung) oder bei überlagerten Beanspruchungen über den Interaktionsnachweis (σ_w / σ_w,zul)² + (τ_w / τ_w,zul)² <= 1 (Quelle 1, Quelle 4, Quelle 5).",
+  "werte": [
+    {
+      "name": "Formel Schweißnahtfläche A_w einer umlaufenden Kehlnaht (HS Anhalt)",
+      "wert": "A_w = (π / 4) · ((d + a)² − (d − a)²)",
+      "einheit": "mm²"
+    },
+    {
+      "name": "Formel Scherspannung τ_ws in umlaufender Kehlnaht aus Umfangskraft F = 2 · M / d (HS Anhalt)",
+      "wert": "τ_ws = F / A_w = F / ∑(a · l)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Torsionsschubspannung τ_wt in umlaufender Kehlnaht über polares Widerstandsmoment (HS Anhalt)",
+      "wert": "τ_wt = M / W_wt mit W_wt = (π / 16) · ((d + a)⁴ − (d − a)⁴) / (d + a)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Verhältnis Scherspannung zu Torsionsspannung bei umlaufender Kehlnaht (HS Anhalt)",
+      "wert": "τ_ws / τ_wt = (a² + d²) / (d · (a + d))",
+      "einheit": ""
+    },
+    {
+      "name": "Formel Torsionsschubspannung geschlossener umlaufender Kehlnähte nach Bredt (HS Anhalt / INGGO)",
+      "wert": "τ_w,t = M_t / (2 · A_m · a)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel resultierende Schubspannung Stirn- und Flankenkehlnähte aus Torsion und Querkraft, nur wenn beide Anteile senkrecht aufeinander stehen (HS Anhalt)",
+      "wert": "τ_w = sqrt((M_w / I_wp · r)² + (F / A_w)²) mit I_wp = I_wx + I_wy",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Interaktionsnachweis bei zusammengesetzter Schweißnahtbeanspruchung (HS Anhalt)",
+      "wert": "(σ_w / σ_w,zul)² + (τ_w / τ_w,zul)² <= 1",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "Stahl"
+    ],
+    "verfahren": [
+      "Schweißen",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Kehlnaht",
+      "umlaufende Kehlnaht",
+      "Welle-Nabe-Verbindung",
+      "Schweißnaht"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/02_Schweissverbindungen.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Übung Maschinenelemente: Schweißverbindungen, Folien 10–11 und 17",
+      "zitat": "Schubbeanspruchter Hebel mit umlaufender Kehlnaht  Berechnung als Scherspannung aus Umfangskraft 𝐹𝐹 = 2 ⋅ 𝑀𝑀/𝑑𝑑 und Schweißnahtfläche 𝐹𝐹 𝐹𝐹 𝐹𝐹 𝜏𝜏ws = = = 𝜋𝜋 𝐴𝐴w ∑(𝑎𝑎 ⋅ 𝑙𝑙) ⋅ 𝑑𝑑 + 𝑎𝑎 2 − 𝑑𝑑 − 𝑎𝑎 2 4  Berechnung als Torsionsspannung aus Moment und polarem Widerstandsmoment 𝑀𝑀 𝑀𝑀 𝜏𝜏wt = = 𝑊𝑊wt 𝜋𝜋 𝑑𝑑 + 𝑎𝑎 4 − 𝑑𝑑 − 𝑎𝑎 4 ⋅ 16 𝑑𝑑 + 𝑎𝑎  Es ist 𝜏𝜏ws 𝑎𝑎2 + 𝑑𝑑 2 = 𝜏𝜏wt 𝑑𝑑 ⋅ (𝑎𝑎 + 𝑑𝑑) [...] Schubbeanspruchte Stirn- und Flankenkehlnähte infolge eines Drehmomentes  Schwerpunktkoordinate 𝑥𝑥̅S der Schweißnahtfläche ∑ 𝐴𝐴i ⋅ 𝑥𝑥̅i 𝑥𝑥̅S = 𝐴𝐴w  Polares Widerstandsmoment der Schweißnahtfläche 𝐼𝐼wp = 𝐼𝐼wx + 𝐼𝐼wy  Resultierende Schubspannungen 2 2 2 2 𝑀𝑀w 𝐹𝐹 𝜏𝜏w = 𝜏𝜏wt + 𝜏𝜏wq = ⋅ 𝑟𝑟 + 𝐼𝐼wp 𝐴𝐴w [...]  Außerdem üblich: Interaktionsnachweis (Überlagerung der Teilbelastungen) 2 2 2 2 𝜎𝜎w 𝜏𝜏w 𝜎𝜎 𝜏𝜏 + ≤1 bzw. + ≤1 Ellipse zeichnen! 𝜎𝜎wzul 𝜏𝜏wzul 𝜎𝜎zul 𝜏𝜏zul",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/02_ME_Schweissverbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (Prof. Dr.-Ing. H. Gruss) – Maschinenelemente: Schweißverbindungen, Folien 83, 85, 89, 91 und 106",
+      "zitat": "Die für die Nachrechnung erforderlichen Querschnitte basieren auf sogenannten rechnerischen Schweißnahtmodellen, die sich durch Vereinfachungen, Vereinbarungen und Vorschriften aus dem wirklichen Schweißnahtbild ermitteln lassen. Dabei wird gedanklich durch die Schweißnaht oder durch die gemeinsam tragenden Schweißnähte ein senkrechter Schnitt gelegt und dieser in die Anschlussebene umgeklappt. [...] Bei Kehlnähten ist a die Höhe des einbeschreibbaren rechtwinkligen, gleichschenkligen Dreiecks, das gedanklich in die Ebene senkrecht zur Hauptbeanspruchungsebene geklappt wird [...] Wegen Schweißnahtfehler (Einbrand) an Ecken wird nur die wirksame Nahtlänge l berücksichtigt. [...] Nur wenn Kraterfreiheit garantiert werden kann (z. B. umlaufende Kehlnähte oder bei Verwendung von Auslaufblechen, werden die Endkrater nicht berücksichtigt. [...] Wegen der nicht immer exakt festliegenden Einbrandtiefe wird besonders im Stahlbau nach DIN 18800 die theoretische Wurzellinie [...] Für geschlossene umlaufende Nähte kann vereinfachend die Bredtsche Formel angewandt werden.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.inggo.com/teachnet/maschinenelemente/schweissen/schweissverbindungen/berechnungsgrundlagen/berechnungsgang-im-allgemeinen-maschinenbau/nennspannungen",
+      "stelle": "INGGO teachnet (Steinhilper/Röper) – Nennspannungen bei Torsionsbeanspruchung",
+      "zitat": "Die Nennspannungen sind die in den Schweißnähten aufgrund der äußeren Belastungen mit den Methoden und Gesetzen der Festigkeitslehre rein rechnerisch zu ermittelnden Spannungen. [...] T = Torsionsmoment It,w = Torsionsträgheitsmoment der in die Anschlussebene geklappten Schweißnahtquerschnittsfläche Wt,w = Torsionswiderstandsmoment der in die Anschlussebene geklappten Schweißnahtquerschnittsfläche emax = maximaler Randfaserabstand Am = Inhalt der von der Mittellinie der Schweißnaht umgrenzten Fläche a = Schweißnahtdicke",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.inggo.com/teachnet/maschinenelemente/schweissen/schweissverbindungen/berechnungsgrundlagen/berechnungsgang-im-allgemeinen-maschinenbau/festigkeitsnachweis-und-zulaessige-spannungen",
+      "stelle": "INGGO teachnet (Steinhilper/Röper) – Festigkeitsnachweis und zulässige Spannungen",
+      "zitat": "Eine Schweißnaht ist dann als ausreichend dimensioniert anzusehen, wenn die Vergleichsnennspannung kleiner ist als die für die Schweißnaht zulässige Spannung.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schweissnaht/schweissverbindung.php",
+      "stelle": "Schweizer-FN – Schweißnahtverbindung, Abschnitte Berechnungsgang, Nahtlänge Kehlnaht und Spannungsberechnung",
+      "zitat": "Spannungsnachweis, auftretende Spannungen kleiner zulässige Spannungen. [...] Für Kehlnähte ist sie die Länge der Wurzellinie. Krater, Nahtanfänge und Nahtenden, die die verlangte Nahtdicke nicht erreichen, zählen nicht zur Nahtlänge. [...] Bei Rundumschweißung kein Endkraterabzug [...] - Stahlbau DIN 18800 - Die Mittellinie der Schweißnaht wird auf die Nahtwurzel gelegt. Scherspannungen quer zur Nahtrichtung werden nicht berücksichtigt. - Stahlbau Eurocode 3 - Beim richtungsbezogenen Verfahren werden die Beanspruchungen auf die Fläche der Seitenhalbierenden des Kehlnahtdreiecks bezogen. - Maschinenbau - Als Mittellinie der Schweißnaht wird die tatsächliche Schwerachse der Naht genommen.",
+      "abgerufen": "2026-12-29"
+    }
+  ],
+  "begruendung": "Weil die Einbrandtiefe nicht exakt festliegt, werden Schweißnahtberechnungen auf gedanklich in die Anschlussebene geklappte rechnerische Nahtmodelle mit der Nahtdicke a als Höhe des einbeschreibbaren gleichschenkligen Dreiecks bezogen (Quelle 2, Quelle 3). Bei nicht umlaufenden Nähten werden Endkrater abgezogen, weil sie die verlangte Nahtdicke nicht erreichen, während bei geschlossenen Rundumschweißungen kein Endkraterabzug nötig ist und vereinfachend die Bredtsche Formel angewandt werden kann (Quelle 2, Quelle 5).",
+  "ausnahmen": "(1) Abweichende Bezugsachse zwischen Stahlbau und Maschinenbau: Nach Schweizer-FN legt der Maschinenbau die Nahtmittellinie in die tatsächliche Schwerachse der Naht, während der Stahlbau nach DIN 18800 die theoretische Wurzellinie ansetzt und Eurocode 3 die Fläche der Seitenhalbierenden des Kehlnahtdreiecks nutzt (Quelle 5). (2) Geltung der Bredtschen Formel: Die Bredtsche Formel gilt vereinfachend nur für geschlossene umlaufende Nähte (Quelle 2). (3) Begriffsabweichung bei der Fläche: Während Quelle 1 mit A_w die Schweißnahtfläche ∑(a · l) bezeichnet, steht A_m in Quelle 3 eindeutig für den Inhalt der von der Mittellinie der Schweißnaht umgrenzten Fläche; Quelle 2 schreibt die Bredtsche Formel als M_t / (2 · A_W · a) und meint mit A_W dieselbe umschlossene Fläche (Quelle 1, Quelle 2, Quelle 3). (4) Richtung der Anteile (eigene Anmerkung, nicht aus den Quellen): Die Wurzelformel aus Quelle 1 setzt voraus, dass τ_wt und τ_wq senkrecht aufeinander stehen. Am äußersten Nahtpunkt hat τ_wt meist auch einen Anteil in Richtung der Querkraft; dann ist vektoriell zu addieren, τ_w = sqrt(τ_wt² + τ_wq² + 2 · τ_wt · τ_wq · cos θ) mit θ als Winkel zwischen beiden, höchstens τ_wt + τ_wq. Die Wurzelformel allein läge dort auf der unsicheren Seite.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kehlnaht_nahtfaktor_zulaessige_spannung_iso5817"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kehlnaht_tragfaehigkeit_en1993_1_8"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stoffschluessige_welle_nabe_verbindungen_regeln"
+    }
+  ]
+}

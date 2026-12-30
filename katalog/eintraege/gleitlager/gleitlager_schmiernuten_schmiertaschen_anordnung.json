@@ -1,0 +1,119 @@
+{
+  "id": "gleitlager_schmiernuten_schmiertaschen_anordnung",
+  "aussage": "In fett- und ölgeschmierten Gleitlagern müssen Schmierbohrungen, Schmiernuten und eingearbeitete Schmiertaschen außerhalb der Hauptlastzone (im unbelasteten Bereich) angeordnet werden, da eine Nut in der Hochdruckzone die tragende Fläche unterbricht, die Tragfähigkeit senkt und den Schmierfilm stört (Quelle 1, Quelle 3, Quelle 4). Bei horizontalen Wellen liegt die Zufuhr typischerweise oben oder seitlich gegenüber der Lastrichtung; geteilte Lager erhalten häufig zwei parallele Axialnuten um 90° zur Lastlinie in der Teilungsebene (Quelle 1, Quelle 2). Abstand zum Lagerrand: Axiale, ovale und sonstige Längsnuten sowie Schmiertaschen dürfen nicht bis zu den Stirnenden durchlaufen, sondern enden vor dem Lagerrand – laut Machine Design reichen sie von der Lagermitte aus über rund 80 % der Lagerbreite L, laut National Bronze 1/8\" bis 1/4\" vor jedem Buchsenende (Quelle 1, Quelle 2, Quelle 3, Quelle 4). Für kurze Lager mit L/D <= 0,5 genügt oft eine mittige Schmierbohrung im unbelasteten Bereich, während gerade Axialnuten ab L/D > 1,5 eingesetzt werden und Ringnuten exakt mittig anzuordnen sind (Quelle 3). Querschnitt und Kanten: Scharfe Nutkanten müssen verrundet oder angefast werden, damit sie den Schmierfilm nicht abstreifen (Quelle 1, Quelle 3, Quelle 4). Für Ölschmierung eignen sich verrundete bzw. V-förmige Querschnitte zur Schmierfilmbildung (Richtwerte nach Machine Design: Nutbreite >= D/10, Nuttiefe >= D/30, Winkelbreite bis 30° bei hohem Durchfluss), während bei Fettschmierung rechteckige Querschnitte bzw. Schmiertaschen ein größeres Volumen und Haftfläche als Schmierstoffdepot bereitstellen (Quelle 1, Quelle 2, Quelle 3, Quelle 4).",
+  "werte": [
+    {
+      "name": "Länge axialer Schmiernuten bezogen auf die Lagerbreite L, mittig angeordnet (Machine Design)",
+      "wert": 80,
+      "einheit": "%"
+    },
+    {
+      "name": "Winkelversatz paralleler Axialnuten zur Lastlinie bei geteilten Lagern (Machine Design)",
+      "wert": 90,
+      "einheit": "°"
+    },
+    {
+      "name": "Mindest-Nutbreite als Formel bezogen auf den Wellendurchmesser D (Machine Design)",
+      "wert": "b_G >= D / 10",
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindest-Nuttiefe als Formel bezogen auf den Wellendurchmesser D (Machine Design)",
+      "wert": "t_G >= D / 30",
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Winkelbreite von Schmiernuten bei hohem Öldurchfluss (Machine Design)",
+      "wert": 30,
+      "einheit": "°"
+    },
+    {
+      "name": "Längen-Durchmesser-Verhältnis L/D bis zu dem eine reine Ölbohrung ausreicht (National Bronze)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Längen-Durchmesser-Verhältnis L/D ab dem gerade Axialnuten verwendet werden (National Bronze)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Traganteil gerollter Bronzebüchsen mit Rauten-Schmiertaschen (DIN 1494 / ISO 3547, Ø <= 16 mm / Ø > 16 mm)",
+      "bereich": [
+        75,
+        78
+      ],
+      "einheit": "%"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Bronze",
+      "CuSn8",
+      "Gleitlagerwerkstoff",
+      "Kunstkohle"
+    ],
+    "verfahren": [
+      "Fräsen",
+      "Drehen",
+      "Auslegung",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Schmiernut",
+      "Schmiertasche",
+      "Gleitlager",
+      "Hauptlastzone",
+      "Schmierbohrung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://precisionbronze.com/de/wissen/schmiernuten-auslegung/",
+      "stelle": "Precision Bronze – Schmierung und Schmiernut-Gestaltung für Bronzelager",
+      "zitat": "Hersteller von Bronzebuchsen weisen übereinstimmend darauf hin, dass Nuten und Ölbohrungen nach Möglichkeit im unbelasteten Bereich liegen sollten. Die Zone mit dem höchsten Druck braucht Lagerfläche und einen tragenden Schmierfilm. Eine Nut, die direkt durch diese Zone verläuft, kann die Tragfähigkeit senken und die Schmierung stören. [...] Scharfe Nutkanten vermeiden, die Schmierstoff abstreifen oder die Welle beschädigen können; Kanten bei Bedarf anfasen oder verrunden. Nuten vor den Buchsenenden auslaufen lassen, sofern das Schmierverfahren keine stirnseitige Zufuhr erfordert. [...] Bei ölgeschmierten Bronzelagern sind Kantenform der Nut und Verhalten des Ölfilms wichtig. Bei fettgeschmierten Buchsen braucht die Nut genügend Volumen und Zugang für die Nachschmierung im Betrieb, ohne übermäßig Lagerfläche wegzunehmen.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.machinedesign.com/archive/article/21816106/grooves-move-more-lube",
+      "stelle": "Machine Design (Khonsari / Booser) – Grooves Move More Lube, Abschnitt Grooved bearings",
+      "zitat": "Axial grooves typically locate opposite load lines and extend axially from a bearing midplane to about 80% of bearing length, L. Some cylindrical bearings (to ease manufacture) may use two parallel axial grooves 90° to a load line at the split between halves. [...] Circumferential grooves are appropriate when applied loads change direction over a fairly wide circumferential angle (>90°). [...] As a rule, groove width and depth should be at least one-tenth and one-thirtieth that of shaft diameter, respectively. Angular width can be extended up to 30° for smooth lubricant flow exceeding 100 gpm in high-speed turbine or compressor bearings.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.nationalbronze.com/News/410/",
+      "stelle": "National Bronze Mfg. – Oil Grooves for Bronze Bushings",
+      "zitat": "Oil Hole: A single oil hole without any grooving is commonly used in short bearings with an L/D ratio of 0.5 or less. [...] The oil hole should be centrally located and in the unloaded area to ensure that oil is distributed equally to both sides. [...] Straight Axial Groove: Is used when the bearing length exceeds an L/D ratio of 1.5 but stops short of each end by 1/8” to 1/4”. The groove must be located in the unloaded area. [...] When an annular or circumferential groove is used, it is important that it is placed exactly along the center of the bearing. [...] Oval Groove: A single or double oval groove connected with an oil entry hole will distribute the lubricant more positively and more copiously. Although the groove passes angularly through the loaded area, only a small measure of load pressure will be affected. The oval groove also should run short of each end by 1/8” to 1/4″ unless the lubricant is introduced from the bearing end, then that groove side should be open into the reservoir. [...] The “V-Shaped” Groove: and radiuses, cross-sectional grooves are best suited for oil lubrication since the groove edges, blended or rounded, promote the formation of the oil film. The Rectangular, Cross Sectioned Groove: is better suited for grease and graphite or other solid lubricants since it offers a larger surface area for the grease or graphite to adhere of offer a larger reservoir of grease.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.tooltip.eu/post/schmiernutenfr%C3%A4ser-schmiertaschenfr%C3%A4ser",
+      "stelle": "TOOLTIP – Schmiernutenfräser, Abschnitt Schmiernutenformen",
+      "zitat": "Um die Bearbeitung der Schmiernuten zu erleichtern und die Entstehung von Graten zu vermeiden, sollten alle scharfen Kanten mit einer kleinen Bruchkante oder einem Radius versehen werden. Schmiertaschen, die größere Schmierräume bieten, werden dann eingeplant, wenn eine erhöhte Schmiermittelaufnahme erforderlich ist. Form K ist besonders geeignet für Gleitlager, die einer geradlinig hin- und hergehenden Bewegung unterliegen. Dabei ist es wichtig, Schmierlöcher, -nuten und -taschen nicht in den belasteten Zonen des Lagers zu platzieren, um die Funktionalität und Langlebigkeit des Lagers nicht zu beeinträchtigen. Es ist zudem üblich, dass Schmiernuten und Schmiertaschen – außer bei Lagerbuchsen aus Kunstkohle – nicht über die gesamte Länge des Lagers geführt werden.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.bronze.ch/de/Produkte/Wieland-B09/",
+      "stelle": "Wieland-B09 (bronze.ch) – Büchsen mit Schmiertaschen",
+      "zitat": "Die Schmiertaschen, die bereits in die Bänder eingewalzt werden, sind über die gesamte Lauffläche gleichmässig verteilt. Vor der Montage der Welle mit Fett gefüllt, verhelfen sie der Lagerstelle zu einem gleichmässigen Fettfilm über die gesamte Lagerstelle. Schmiertasche Nr. 3 – Traganteil ca. 75% Rautenform für Büchsen Ø ≤ 16 mm, DIN 1494/ISO 3547, Teil 3, Ausführung N2 Schmiertasche Nr. 4 – Traganteil ca. 78% Rautenform für Büchsen Ø > 16 mm, DIN 1494/ISO 3547, Teil 3, Ausführung N2",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "Schmiernuten in der Hauptlastzone unterbrechen die tragende Fläche, senken die Tragfähigkeit und stören die Schmierung, während scharfe Nutkanten den Schmierstoff abstreifen oder die Welle beschädigen können (Quelle 1, Quelle 3). Das Auslaufen der Nuten vor den Buchsenenden hält den Schmierstoff in der Lagerfläche zurück (Quelle 1, Quelle 3).",
+  "ausnahmen": "(1) Gerollte Buchsen mit eingewalzten Rauten-Schmiertaschen nach DIN 1494 / ISO 3547: Dort sind die Schmiertaschen gleichmäßig über die gesamte Lauffläche verteilt und ergeben einen Traganteil von ca. 75 % (Ø <= 16 mm) bzw. ca. 78 % (Ø > 16 mm) (Quelle 5). (2) Lagerbuchsen aus Kunstkohle sowie stirnseitige Schmierstoffzufuhr: Bei Kunstkohle-Lagerbuchsen oder stirnseitiger Zufuhr aus einem Reservoir dürfen Nuten bis zum Buchsenende durchgehen (Quelle 1, Quelle 3, Quelle 4). (3) Wechselnde Lastrichtung: Wenn sich die Lastrichtung über einen Winkelbereich > 90° ändert, werden mittige Umfangsnuten verwendet, und Ovalnuten können schräg durch den belasteten Bereich geführt werden (Quelle 2, Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "radialgleitlager_uebergangsdrehzahl_sommerfeldzahl_hmin"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    }
+  ]
+}

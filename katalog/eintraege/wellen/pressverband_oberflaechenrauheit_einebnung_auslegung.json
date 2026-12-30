@@ -1,0 +1,102 @@
+{
+  "id": "pressverband_oberflaechenrauheit_einebnung_auslegung",
+  "aussage": "Beim Fügen von Längs- und Querpressverbänden werden die Rauheitsspitzen der Fügeflächen eingeebnet (geglättet), sodass gegenüber dem geometrischen Übermaß U (bzw. U_o oder Passungsübermaß N) ein Übermaßverlust bzw. eine Setzung U_V (auch s oder u) auftritt und im gefügten Zustand nur noch das wirksame Übermaß U_w = U − U_V (in Quelle 3 als U = U_o − s notiert) zur Erzeugung des Fugendrucks zur Verfügung steht (Quelle 1, Quelle 2, Quelle 3, Quelle 4). Sofern keine experimentellen Werte vorliegen, wird die Glättung nach DIN 7190 aus den gemittelten Rautiefen von Außenteil (R_zA) und Innenteil (R_zI) berechnet: nach älterer Normausgabe mit U_V = 0,8 · (R_zA + R_zI) bzw. s = 0,8 · (R_zA + R_zI) (Quelle 1, Quelle 3), nach der neuesten Normausgabe laut schweizer-fn.de mit einer Glättung von 0,4 (Quelle 2). Bei der Auslegung wird diese Einebnung in beiden Richtungen berücksichtigt: Zur Passungsauswahl aus den erforderlichen bzw. zulässigen Fugendrücken wird der Übermaßverlust zum elastischen Übermaß addiert (U_erf = (p_F,erf · D_F / E_A) · K + U_V und U_zul = (p_F,zul · D_F / E_A) · K + U_V, sodass U_erf < U_k < U_g < U_zul einzuhalten ist) (Quelle 1, Quelle 4); umgekehrt wird bei der Nachrechnung einer gewählten Passung die Glättung vom Mindest-, Höchst- oder Ist-Übermaß subtrahiert, bevor der Fugendruck berechnet wird (Quelle 2, Quelle 4).",
+  "werte": [
+    {
+      "name": "Wirksames Übermaß U_w nach Einebnung",
+      "wert": "U − U_V",
+      "einheit": "µm (oder mm)"
+    },
+    {
+      "name": "Übermaßverlust U_V durch Rauheitsglättung (ältere DIN 7190)",
+      "wert": "0,8 · (R_zA + R_zI)",
+      "einheit": "µm (oder mm)"
+    },
+    {
+      "name": "Glättungsfaktor s / (R_zA + R_zI) (ältere DIN 7190: HS Anhalt, eAssistant)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Glättungsfaktor s / (R_zA + R_zI) (neueste Normausgabe laut schweizer-fn.de)",
+      "wert": 0.4,
+      "einheit": ""
+    },
+    {
+      "name": "Erforderliches Mindestübermaß U_erf mit Übermaßverlust U_V",
+      "wert": "(p_F,erf · D_F / E_A) · K + U_V",
+      "einheit": "µm (oder mm)"
+    },
+    {
+      "name": "Zulässiges Höchstübermaß U_zul mit Übermaßverlust U_V",
+      "wert": "(p_F,zul · D_F / E_A) · K + U_V",
+      "einheit": "µm (oder mm)"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Gusseisen"
+    ],
+    "verfahren": [
+      "Längspressen",
+      "Aufschrumpfen",
+      "Querpressverband"
+    ],
+    "feature": [
+      "Pressverband",
+      "Übermaßpassung",
+      "Oberflächenrauheit",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/05_Zylindrische_Pressverbaende_DIN_7190.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Zylindrische Pressverbände: Tragfähigkeitsnachweis nach DIN 7190, Folien 39, 42, 46 und 52–53",
+      "zitat": "Infolge der Einebnung der Oberflächen beim Fügen (Längspress- oder Querpressverband) ist der sogenannte Übermaßverlust 𝑈𝑈V zu berücksichtigen: 𝑈𝑈V ≈ 0,8 ⋅ 𝑅𝑅z Ai + 𝑅𝑅z Ia [...] Damit ist 𝑈𝑈w = 𝑈𝑈 − 𝑈𝑈V das wirksame Übermaß bzw. Haftmaß (nach dem Fügen). [...] Die Formel für 𝑈𝑈V gilt streng genommen nur für die Paarungen aus Stahl/Stahl und Stahl/Guss. [...] und dem Übermaßverlust 𝑈𝑈V folgt das erforderliche Mindestübermaß 𝑝𝑝F erf ⋅ 𝐷𝐷F 𝑈𝑈erf = ⋅ 𝐾𝐾 + 𝑈𝑈V 𝐸𝐸A [...] Mit einem werkstoff- und geometrieabhängigen zulässigen Höchstwert des Fugendruckes 𝑝𝑝F zul und dem Übermaßverlust 𝑈𝑈V folgt das zulässige Höchstübermaß 𝑝𝑝F zul ⋅ 𝐷𝐷F 𝑈𝑈zul = ⋅ 𝐾𝐾 + 𝑈𝑈V 𝐸𝐸A [...] Für das Höchst- und Mindestübermaß der gewählten Passung muss gelten: 𝑈𝑈erf < 𝑈𝑈k < 𝑈𝑈g < 𝑈𝑈zul",
+      "abgerufen": "2026-12-27"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/pressverbindung/pressverbindung.php",
+      "stelle": "Schweizer-FN – Zylindrische Pressverbindung, Abschnitt „Wirksames Übermaß abzüglich Glättung“",
+      "zitat": "Infolge der Glättung von Rauheitsspitzen beim Fügen steht im gefügten Zustand nur noch das wirksame Übermaß Uw zur Verfügung. Die neueste Normausgabe berücksichtigt nur eine Glättung von 0.4 , gegenüber früher 0,8. Je nach Berechnung ist für U das Mindest-, Höchst- oder Ist Übermaß einzusetzen.",
+      "abgerufen": "2026-12-27"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch15.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 15.10 „Setzung/Oberflächenglättung“",
+      "zitat": "Infolge von Glättung der Rauheitsspitzen beim Fügen steht im gefügten Zustand nur noch das wirksame Übermaß \\(U_{w}\\) zur Verfügung. Sofern keine experimentellen Werte vorliegen, gilt nach DIN 7190 für Längs- und Querpressverbände \\[U = U_{o} - s \\quad \\mbox {und}\\quad s = 0,8(R_{zA} + R_{zI})\\] Dabei ist \\(s\\) die Setzung, die sich aus den gemittelten Rauhtiefen \\(R_{z}\\) von Außen- und Innenteil ergibt. \\(U_{o}\\) ist jeweils das mittlere, kleinste oder größte Übermaß.",
+      "abgerufen": "2026-12-27"
+    },
+    {
+      "url": "https://caltuto.com/de/blog/pressverband-berechnen-uebermass-passung",
+      "stelle": "Caltuto – Pressverband berechnen: Übermaß, Passung und Fügetemperatur, Abschnitt „Vom Druck zum Übermaß“ und FAQ",
+      "zitat": "Beim Fügen werden die Rauheitsspitzen eingeebnet, und ein Teil des Übermaßes „verschwindet“. [...] Aus beiden Drücken berechnet man das Übermaß δ = p·d·(Cp/Ep + Cw/Ew), addiert die Glättung der Rauheit und wählt eine Passung, deren kleinstes und größtes Übermaß in diesem Fenster liegen. [...] Aus dem Übermaß: p = (N − u)/(d·(Cp/Ep + Cw/Ew)), wobei N das Übermaß der Passung, u die Glättung der Rauheit, Cp = (1 + Qp²)/(1 − Qp²) + νp und Cw = 1 − νw für eine Vollwelle ist, mit Qp = d/Dz.",
+      "abgerufen": "2026-12-27"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/shaftconf/help/en/shaftconf.htm",
+      "stelle": "MITcalc – Force couplings of shafts with hubs, Section 2.30 (Longitudinal vs. Transverse press)",
+      "zitat": "In case of shrink-fit couplings, the effective interference also decreases to a certain level due to coupling \"subsidence\". This decrease, however, is significantly smaller than in case of longitudinal press.",
+      "abgerufen": "2026-12-27"
+    }
+  ],
+  "begruendung": "Durch die Einebnung der Rauheitsspitzen beim Fügen geht ein Anteil U_V des Übermaßes verloren (Quelle 1, Quelle 4). Bei der Auslegung muss daher das Übermaß um U_V größer sein, als es der Fugendruck allein verlangt, während in der Nachrechnung U_V vom Nenn- bzw. Grenzübermaß abgezogen wird (Quelle 1, Quelle 2, Quelle 4).",
+  "ausnahmen": "(1) Abweichende Normfaktoren: Für die pauschale Glättung nennen HS Anhalt und eAssistant den Faktor 0,8, schweizer-fn.de für die neueste Normausgabe hingegen 0,4 (Quelle 1, Quelle 2, Quelle 3). (2) Werkstoffpaarung: Die pauschale Näherungsformel für U_V gilt laut HS Anhalt streng genommen nur für die Paarungen Stahl/Stahl und Stahl/Guss (Quelle 1). (3) Fügeverfahren: Beim Querpressverband (Schrumpfen/Dehnen) fällt die Abnahme des wirksamen Übermaßes durch Glättung nach MITcalc deutlich kleiner aus als beim Längseinpressen (Quelle 5).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverband_waelzlager_uebermassverlust_glaettung_geschliffen_gedreht"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbaende_uebermass_fugendruck_fuegekraft"
+    }
+  ]
+}

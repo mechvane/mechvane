@@ -18,6 +18,7 @@ from . import hole_tables
 from . import links
 from . import sketch_rule
 from . import standard_parts
+from . import interference
 from .documents import ASSEMBLY, PART, check_windows_writable, reload_windows
 from .solidcraft import SolidCraftError
 
@@ -581,6 +582,123 @@ def _point_in_face(x_loc: list[float], f: dict, f_edges: list[dict], cyl_faces: 
     return (crossings % 2) == 1
 
 
+def _ray_faces(ws, file, session=None) -> dict:
+    """What a ray through a part file needs: its faces, per body the edges and the bounding box, and the ids of its features.
+    `session`: where the part is open, when its unsaved state counts."""
+    reader = session or ws.reader(file)
+    try:
+        info = reader.cmd("document.inspect", {"measure": True})
+        bodies = info.get("bodies", [])
+        return {"faces": links._part_faces(reader), "boxes": {b["name"]: b.get("bbox") for b in bodies},
+                "edges": {b["name"]: reader.cmd("model.edges", {"body": b["name"]}).get("edges", []) for b in bodies},
+                "features": {f["name"]: f["id"] for f in info.get("timeline", [])}}
+    finally:
+        if session is None:
+            reader.close()
+
+
+def _drilled_as(ws, file, names, session=None) -> dict:
+    """{name: how it is drilled} of the hole features `names` in a part file: "shape" (simple, counterbore or countersink), "thread", "position",
+    and in mm "diameter", "depth" (None: through everything), "cb_diameter", "cb_depth" and "cs_diameter"; None for a feature that is no hole or
+    is suppressed. `session` as in _ray_faces."""
+    out, reader = {}, session or ws.reader(file)
+    try:
+        for name in names:
+            f = reader.cmd("timeline.inspect", {"feature": name})
+            d = f.get("definition") or {}
+            how = d.get("hole") or {}
+
+            def mm(x):
+                return None if x is None else round(g.eval_length(reader, x, default=-1.0), 4)
+
+            out[name] = None if f.get("type") != "hole" or f.get("suppressed") or f.get("error") else {
+                "shape": how.get("type") if how.get("type") in ("counterbore", "countersink") else "simple", "thread": d.get("thread"),
+                "position": d.get("position"), "diameter": mm(d.get("diameter")), "depth": mm(d.get("depth")),
+                **{k: mm(how.get(k)) for k in ("cb_diameter", "cb_depth", "cs_diameter")}}
+        return out
+    finally:
+        if session is None:
+            reader.close()
+
+
+def _wrong_hole(conn: dict, first: bool, last: bool, hole: dict | None, reach: float) -> tuple[str | None, str | None]:
+    """(why `hole` (_drilled_as) is not the one `conn` needs in this plate, else None; what is to be drilled anew in it, else None). `first`
+    and `last`: the plate's place in the stack. `reach`: how deep a hole must go to leave the plate."""
+    if hole is None:
+        return "is no drilled hole, or suppressed", None
+    size, kind = conn["size"], conn.get("type", "through") if last else "through"
+    sunk = conn.get("countersink") or conn.get("head") == "countersunk"
+    bored = not sunk and (conn.get("parameters") or {}).get("counterbore", conn.get("counterbore"))
+    shape = "countersink" if first and sunk else "counterbore" if first and bored else "simple"
+    if hole["shape"] != shape:
+        return f"is a {hole['shape']} hole, not a {shape} one", None
+    try:
+        thread = hole["thread"] and hole_tables.normalize_size(hole["thread"])
+    except ValueError:
+        thread = hole["thread"]
+    if thread != (size if kind == "blind" else None):
+        return f"has {'a ' + str(thread) if thread else 'no'} thread", None
+    if kind == "through":
+        lo, hi = (hole_tables.clearance_hole(size, f) for f in ("close", "loose"))
+    else:
+        lo = hi = hole_tables.tap_drill(size) if kind == "blind" else conn.get("mounting_hole_diameter") or hole["diameter"]
+    if not lo - 0.05 <= hole["diameter"] <= hi + 0.05:
+        return f"has a diameter of {hole['diameter']:g} mm, not {f'{lo:g}' if lo == hi else f'{lo:g} to {hi:g}'} mm", None
+    if kind == "through":
+        if hole["depth"] is not None and hole["depth"] < reach - 1e-2:
+            return f"is {hole['depth']:g} mm deep and does not go through", None
+    elif (need := conn.get("drill_depth" if kind == "blind" else "mounting_hole_depth")) and hole["depth"] is not None and hole["depth"] < need - 1e-2:
+        return None, f"is {hole['depth']:g} mm deep, it was {need:g} mm for this screw"
+    want = {}
+    if shape == "counterbore":
+        cb = hole_tables.counterbore(size, with_washer=bool(conn.get("washer_head")))
+        want = {"cb_diameter": cb["diameter"], "cb_depth": cb["depth"]}
+    elif shape == "countersink" and conn.get("cs_diameter"):
+        want = {"cs_diameter": conn["cs_diameter"]}
+    off = [f"{hole[k] or 0:g} instead of {v:g} mm" for k, v in want.items() if abs((hole[k] or 0) - v) > 0.05]
+    return None, f"has another {shape} ({', '.join(off)})" if off else None
+
+
+def _own_faces(part: dict, p_info: dict) -> set[int]:
+    """The ids of the features a connection drilled into a part: `p_info` is its entry in `parts`, `part` what `_ray_faces` returned."""
+    return {part["features"][n] for n in p_info.get("hole_features") or [p_info.get("hole_feature")] if n in part["features"]}
+
+
+def _ray_hits(part: dict, t_occ, p0: list[float], dir_w: list[float], without=()) -> list[tuple]:
+    """Where the line p0 + s * dir_w meets the planar faces of a part (`_ray_faces`), sorted: (s, direction * face normal, face name,
+    world point, part point). Holes in a face are ignored; faces of the features `without` (ids), such as the floor of a counterbore,
+    are left out, so a drilled part gives the same as before."""
+    t_inv = g.invert_rigid(t_occ)
+    cyl_faces = {f["name"]: f for f in part["faces"] if f.get("cylinder")}
+    hits = []
+    for f in part["faces"]:
+        norm_loc = f.get("plane_normal")
+        pt_loc = f.get("point")
+        if not norm_loc or not pt_loc or g._feature_id_from_name(f["name"]) in without:
+            continue
+        norm_w = g.unit(g.apply_dir(t_occ, norm_loc))
+        pt_w = g.apply_point(t_occ, pt_loc)
+        denom = g.dot(dir_w, norm_w)
+        if abs(denom) < 1e-6:
+            continue
+        s_val = g.dot(g.sub(pt_w, p0), norm_w) / denom
+        x_w = g.add(p0, g.scale(dir_w, s_val))
+        x_loc = g.apply_point(t_inv, x_w)
+
+        b_name = f.get("body")
+        # A hit on the extended plane of a face whose edges were not found (e.g. a chamfer) would pass
+        # _point_in_face; outside its body's box it cannot be on the face
+        box = part["boxes"].get(b_name)
+        if box and any(not (box["min"][i] - 1e-3 <= x_loc[i] <= box["max"][i] + 1e-3) for i in range(3)):
+            continue
+        f_edges = [e for e in part["edges"].get(b_name, []) if g.edge_touches(e["name"], f["name"])]
+        if not _point_in_face(x_loc, f, f_edges, cyl_faces):
+            continue
+        hits.append((s_val, denom, f["name"], x_w, x_loc))
+    hits.sort(key=lambda h: h[0])
+    return hits
+
+
 def _find_penetrations(ws, doc, p0: list[float], dir_w: list[float]) -> list[dict]:
     """Find all linked part occurrences penetrated by ray p0 + s * dir_w, sorted along the ray."""
     s = doc.session
@@ -592,51 +710,7 @@ def _find_penetrations(ws, doc, p0: list[float], dir_w: list[float]) -> list[dic
         if occ["component"] not in lmap:
             continue
         link = lmap[occ["component"]]
-        reader = ws.reader(link["file"])
-        try:
-            faces = links._part_faces(reader)
-            cyl_faces = {f["name"]: f for f in faces if f.get("cylinder")}
-            binfo = reader.cmd("document.inspect", {"measure": True}).get("bodies", [])
-            edges_by_body = {}
-            bbox_by_body = {b["name"]: b.get("bbox") for b in binfo}
-            for b in binfo:
-                edges_by_body[b["name"]] = reader.cmd("model.edges", {"body": b["name"]}).get("edges", [])
-        finally:
-            reader.close()
-
-        t_occ = occ["transform"]
-        t_inv = g.invert_rigid(t_occ)
-
-        hits = []
-        for f in faces:
-            norm_loc = f.get("plane_normal")
-            pt_loc = f.get("point")
-            if not norm_loc or not pt_loc:
-                continue
-            norm_w = g.unit(g.apply_dir(t_occ, norm_loc))
-            pt_w = g.apply_point(t_occ, pt_loc)
-            denom = g.dot(dir_w, norm_w)
-            if abs(denom) < 1e-6:
-                continue
-            s_val = g.dot(g.sub(pt_w, p0), norm_w) / denom
-            if s_val < -1e-4:
-                continue
-            x_w = g.add(p0, g.scale(dir_w, s_val))
-            x_loc = g.apply_point(t_inv, x_w)
-
-            b_name = f.get("body")
-            # A hit on the extended plane of a face whose edges were not found (e.g. a chamfer) would pass
-            # _point_in_face; outside its body's box it cannot be on the face
-            box = bbox_by_body.get(b_name)
-            if box and any(not (box["min"][i] - 1e-3 <= x_loc[i] <= box["max"][i] + 1e-3) for i in range(3)):
-                continue
-            body_edges = edges_by_body.get(b_name, [])
-            f_edges = [e for e in body_edges if g.edge_touches(e["name"], f["name"])]
-            if not _point_in_face(x_loc, f, f_edges, cyl_faces):
-                continue
-            hits.append((s_val, denom, f["name"], x_w, x_loc))
-
-        hits.sort(key=lambda h: h[0])
+        hits = [h for h in _ray_hits(_ray_faces(ws, link["file"]), occ["transform"], p0, dir_w) if h[0] >= -1e-4]
         if len(hits) >= 2:
             entry = hits[0]
             exit_pt = hits[-1]
@@ -694,10 +768,267 @@ def _filter_penetrations_by_parts(penetrations: list[dict], parts: list[str]) ->
     return filtered
 
 
-def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penetrations: list[dict]) -> dict:
+def linked_files(s) -> dict[str, str]:
+    """{occurrence: the part file it is linked to now} of the assembly in session `s`."""
+    files = {c: ln["file"] for c, ln in links._links(s).items() if ln.get("file")}
+    return {o["name"]: files[o["component"]] for o in links._occurrences(s).values() if o["component"] in files}
+
+
+def _as_linked(conn: dict, files: dict) -> dict:
+    """`conn` with its plates and anchors on the files their parts are linked to now (`files`: linked_files), which can have been
+    exchanged (component.relink) since it was made (#499); an exchanged plate keeps the recorded one as `made_in`. `conn` itself when
+    nothing was exchanged."""
+    def now(entry):
+        file = files.get((entry or {}).get("occurrence"))
+        if not file or not entry.get("file") or Path(file).resolve() == Path(entry["file"]).resolve():
+            return entry
+        return {**entry, "file": str(file), "made_in": entry["file"]}
+
+    parts = [now(p) for p in conn.get("parts") or []]
+    if not any("made_in" in p for p in parts):
+        return conn
+    out = {**conn, "parts": parts}
+    if conn.get("anchor"):
+        out["anchor"] = now(conn["anchor"])
+    if conn.get("anchors"):
+        out["anchors"] = [now(a) for a in conn["anchors"]]
+    if conn.get("instances"):
+        out["instances"] = [{**i, "anchor": now(i.get("anchor"))} for i in conn["instances"]]
+    return out
+
+
+def _with_holes(ws, doc, id: str, conn: dict, faces: dict, live: dict | None = None) -> dict:
+    """Connection `id` as `conn` (from _as_linked), its exchanged plates with `no_hole`, the holes that the file linked now does not have for it,
+    and `why`: no hole of that name at the place, another connection's, or one the screw does not fit. `misfit`: what is to be drilled anew in
+    holes that are there. `faces`: {file: _ray_faces}, filled here; `live`: {file: session} of parts whose unsaved state counts."""
+    parts = conn.get("parts") or []
+    if not any("made_in" in p for p in parts):
+        return conn
+    occs = {o["name"]: o["transform"] for o in links._occurrences(doc.session).values()}
+    records, live = _hole_records(ws, doc), live or {}
+    me = (doc.path.resolve(), id)
+
+    def drilled(p):
+        return [n for n in p.get("hole_features") or [p.get("hole_feature")] if n]
+
+    def along(p):
+        """The way the screw goes in the coordinates of plate `p`: from the anchor, else from the screw; None when both are gone."""
+        a = conn.get("anchor") or {}
+        screw, d = conn.get("screw") or next(iter(conn.get("screws") or ()), None), a.get("recorded_dir_local") or a.get("local_dir")
+        t, d = (occs[a["occurrence"]], d) if d and a.get("occurrence") in occs else (occs.get(screw), [0, 0, 1])
+        way = g.unit(g.apply_dir(g.invert_rigid(occs[p["occurrence"]]), g.apply_dir(t, d))) if t else None
+        return way if way is None or t is not occs.get(screw) else g.scale(way, -1.0)  # a screw points at its head
+
+    def places(p):
+        if p.get("local_pos"):
+            return p.get("pattern_pos") or [p["local_pos"]]
+        # a record from before #399 has no places: where the screws are
+        screws = conn.get("screws") or [conn.get("screw")]
+        if p["occurrence"] not in occs or any(x not in occs for x in screws):
+            return []
+        inv = g.invert_rigid(occs[p["occurrence"]])
+        return [g.apply_point(inv, g.apply_point(occs[x], [0, 0, 0])) for x in screws]
+
+    def owner(file, name, at, way):
+        """The other connection whose hole this is: one drilled in this very file, else the first of those exchanged for it too."""
+        for (path, cid), q in sorted(records, key=lambda x: ("made_in" in x[1], str(x[0][0]), x[0][1])):
+            if (path, cid) == me or name not in drilled(q) or Path(q["file"]).resolve() != file:
+                continue
+            if "made_in" in q:
+                if (str(path), cid) > (str(me[0]), me[1]):
+                    continue
+                there = dict(zip(drilled(q), q.get("pattern_pos") or [q.get("local_pos")])).get(name)
+                if there and g.dist_to_line(there, at, way) > 1e-2:
+                    continue  # its own hole is missing there
+            return f"{cid!r}" + ("" if path == me[0] else f" of {path.name}")
+        return None
+
+    def look(p, i):
+        """({hole: why it is not there}, [what is to be drilled anew]) of plate `p`, the `i`th."""
+        file, way = Path(p["file"]).resolve(), along(p)
+        if file not in faces:
+            faces[file] = _ray_faces(ws, str(file), live.get(file))
+        part, why, misfit = faces[file], {}, []
+        round_ids = {g._feature_id_from_name(f["name"]) for f in part["faces"] if f.get("cylinder")}
+        at_of = dict(zip(drilled(p), places(p)))
+        for name in drilled(p):
+            at, fid = at_of.get(name), part["features"].get(name)
+            on_axis = {g._feature_id_from_name(f["name"]) for f in part["faces"]
+                       if way and at and (c := f.get("cylinder")) and g.parallel(way, c["axis"], 1e-3) and g.dist_to_line(at, c["origin"], g.unit(c["axis"])) < 1e-2}
+            # drilled where a hole of the same or a larger size was already, it left no face of its own
+            if fid is None or not on_axis or fid not in on_axis and fid in round_ids:
+                why[name] = "that part does not have the hole{s} {n} on the screw axis"
+                continue
+            if other := owner(file, name, at, way):
+                why[name] = f"its hole{{s}} {{n}} there belong{{v}} to {other}"
+                continue
+            hole = _drilled_as(ws, str(file), [name], live.get(file))[name]
+            start = 0.0
+            if hole and p.get("local_pos") and all(isinstance(x, (int, float)) for x in hole["position"] or ["?"]):
+                start = g.dot(g.sub(hole["position"], at), way)
+            hits = _ray_hits(part, g.IDENTITY, at, way)
+            wrong, anew = _wrong_hole(conn, i == 0, i == len(parts) - 1, hole, (hits[-1][0] if hits else 0.0) - start)
+            if (wrong or anew) and hole:
+                try:  # as it was in the plate it was made in: changed there by hand, or by a version with other values
+                    was = _drilled_as(ws, p["made_in"], [name])[name]
+                    if was and {**was, "position": None} == {**hole, "position": None}:
+                        wrong = anew = None
+                except (OSError, ValueError, SolidCraftError):
+                    pass
+            if wrong:
+                why[name] = f"its hole{{s}} {{n}} there {wrong}"
+            elif anew or abs(start) > 1e-2:
+                misfit.append(f"the hole {name!r} in {file.name} {anew or 'does not start on the face the screw enters'}")
+        return why, misfit
+
+    out, misfit = [], []
+    for i, p in enumerate(parts):
+        if "made_in" in p:
+            try:
+                why, anew = look(p, i)
+                misfit += anew
+                texts: dict = {}
+                for name, text in why.items():
+                    texts.setdefault(text, []).append(name)
+                p = {**p, "no_hole": list(why), "why": "; ".join(
+                    x.format(n=", ".join(map(repr, n)), s="s" if len(n) > 1 else "", v="" if len(n) > 1 else "s") for x, n in texts.items())}
+            except (OSError, ValueError, SolidCraftError):
+                p = {**p, "no_hole": drilled(p), "unreadable": True, "why": "that file cannot be read"}
+        out.append(p)
+    return {**conn, "parts": out, "misfit": "; ".join(misfit)}
+
+
+def _exchanged_text(conn: dict) -> str | None:
+    """Which exchanged plates of `conn` (from _with_holes) lack its holes, and what to do; None when they have them."""
+    said = [f"{p['occurrence']} is linked to {Path(p['file']).name} now, no longer to {Path(p['made_in']).name}, and {p['why']}"
+            for p in conn.get("parts") or [] if p.get("no_hole")]
+    return "; ".join(said) + ": link the former file or a copy of it again, or delete the connection and make a new one, which drills the " \
+        "plates as they are" if said else None
+
+
+def holes_named(ws, doc, part_doc, feature: str) -> list[tuple[str, int]]:
+    """(connection, index of the plate) in assembly `doc` whose hole the feature `feature` of the open part is. In a plate that was exchanged
+    only one at the connection's place counts: another of that name has nothing to do with it (#499)."""
+    out, file = [], part_doc.path.resolve()
+    conns = doc.metadata().get("bolted_connections", {})
+    files = linked_files(doc.session) if conns else {}
+    faces: dict = {}
+    for cid, c in conns.items():
+        c = _as_linked(c, files)
+        mine = [i for i, p in enumerate(c.get("parts") or []) if p.get("file") and Path(p["file"]).resolve() == file
+                and feature in (p.get("hole_features") or [p.get("hole_feature")])]
+        if any("made_in" in c["parts"][i] for i in mine):
+            c = _with_holes(ws, doc, cid, c, faces, {file: part_doc.session})
+        out += [(cid, i) for i in mine if feature not in c["parts"][i].get("no_hole", ())]
+    return out
+
+
+def _hole_records(ws, doc) -> list[tuple]:
+    """((assembly file, connection id), entry of its `parts`) of every bolted connection that can have drilled a part of `doc`: its own,
+    those of the subassemblies in it and of the other open assemblies."""
+    out = []
+    open_docs = [doc] + [d for d in ws.file_docs() if d is not doc and d.kind == ASSEMBLY and not d.dead()]
+    seen = {d.path.resolve() for d in open_docs}
+
+    def add(path, meta, files):
+        for cid, c in (meta.get("bolted_connections") or {}).items():
+            out.extend(((path, cid), p) for p in _as_linked(c, files).get("parts") or [])
+        for info in (meta.get("subassemblies") or {}).values():
+            file = Path(info.get("file") or "").resolve()
+            if file in seen:
+                continue
+            seen.add(file)
+            try:
+                inner = interference._file_metadata(ws, file)
+            except (OSError, ValueError, SolidCraftError):
+                continue  # a missing subassembly is reported by update_links
+            add(file, inner, {n: p["file"] for n, p in (info.get("parts") or {}).items() if p.get("file")})
+
+    for d in open_docs:
+        meta = d.metadata()
+        add(d.path.resolve(), meta, linked_files(d.session) if meta.get("bolted_connections") else {})
+    return out
+
+
+def _drilled_ids(features: dict, file, parts) -> set[int]:
+    """The ids of the features in a part file (`features`: {name: id}) that bolted connections (`parts`: their entries) drilled."""
+    return set().union(*(_own_faces({"features": features}, p) for p in parts if Path(p["file"]).resolve() == Path(file).resolve()))
+
+
+def _is_hole_face(name: str) -> bool:
+    return any(k in name.lower() for k in (":bore:", ":cut:", "hole"))
+
+
+def _anchor_state(ws, doc, conn_id: str, conn: dict, anchor: dict, records: list, faces: dict) -> tuple[str | None, str | None]:
+    """(state, id of the other connection in `doc` or None) of an anchor that is, or was before #491, the hole of another connection.
+    That hole comes and goes with the other connection, so the place where this one was drilled counts instead (`_axis_anchor`):
+    'other'. 'left' when the other connection has gone to another axis since. 'lost' when the anchor's face is gone but the connection's
+    own hole is still there; whose face it was is not guessed from a hole beside it. None: the anchor is to be resolved as it is.
+    `records`: _hole_records; `faces`: {file: _ray_faces}, filled here."""
+    if anchor.get("kind") not in ("cylinder", "axis") or not (anchor.get("recorded_pos_local") and anchor.get("recorded_dir_local")):
+        return None, None
+    mate = anchor.get("with")
+    if anchor["kind"] == "axis" and not mate:
+        return None, None
+    file, here = Path(anchor.get("file", "")).resolve(), doc.path.resolve()
+    if file not in faces:
+        if not file.is_file():
+            return None, None
+        try:
+            faces[file] = _ray_faces(ws, str(file))
+        except (OSError, SolidCraftError):
+            return None, None
+    part, name = faces[file], anchor.get("face") or ""
+    at, along = anchor["recorded_pos_local"], anchor["recorded_dir_local"]
+    there = {g._feature_id_from_name(f["name"]) for f in part["faces"] if (c := f.get("cylinder"))
+             and g.parallel(c["axis"], along, 1e-4) and g.dist_to_line(at, c["origin"], g.unit(c["axis"])) < 1e-2}
+    drilled = {}
+    for owner, p in records:
+        if owner != (here, conn_id):
+            drilled.setdefault(owner, set()).update(_drilled_ids(part["features"], file, [p]))
+    if anchor["kind"] == "axis":
+        ids = drilled.get((here, mate))
+        return ("left", mate) if ids and not there & ids else (None, None)
+    for owner, ids in drilled.items():
+        if g._feature_id_from_name(name) in ids:
+            return "other" if there & ids else "left", owner[1] if owner[0] == here else None
+    if any(links._base(f["name"]) == links._base(name) for f in part["faces"]):
+        return None, None
+    return "lost" if there & _drilled_ids(part["features"], file, conn.get("parts", [])) else None, None
+
+
+def _axis_anchor(anchor: dict, mate: str | None = None) -> dict:
+    """`anchor` without its face: the place in the part where the connection was drilled. `mate`: the connection in whose hole it sat,
+    kept as `with` so that it is noticed when that one goes elsewhere."""
+    return {**({"with": mate} if mate else {}), **{k: v for k, v in anchor.items() if k not in ("face", "body", "axial", "radius", "dir_sign")}, "type": "drilled", "kind": "axis"}
+
+
+def _free_other_anchors(ws, doc, id: str) -> None:
+    """Before connection `id` goes: anchors of the others in `doc` that sit in a hole of a connection keep their place without it (#491)."""
+    meta, faces, changed = doc.metadata(), {}, False
+    records, files = None, linked_files(doc.session)
+    for cid, c in meta.get("bolted_connections", {}).items():
+        if cid == id:
+            continue
+        places = [(c, "anchor"), *((c["anchors"], k) for k in range(len(c.get("anchors") or ()))), *((i, "anchor") for i in c.get("instances") or ())]
+        for holder, key in places:
+            anchor = holder.get(key) if isinstance(holder, dict) else holder[key]
+            if not anchor or anchor.get("kind") != "cylinder":
+                continue
+            records = _hole_records(ws, doc) if records is None else records
+            anchor = {**anchor, "file": files.get(anchor.get("occurrence")) or anchor.get("file", "")}
+            state, mate = _anchor_state(ws, doc, cid, _as_linked(c, files), anchor, records, faces)
+            if state in ("other", "left"):
+                holder[key], changed = _axis_anchor(anchor, mate), True
+    if changed:
+        doc.set_metadata(meta)
+
+
+def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penetrations: list[dict], drilled: list[dict]) -> dict:
     """Determine geometric anchor for a bolted connection instance.
     Priority 1: Coaxial cylindrical face (boss/dome or pre-existing hole) in carrier/penetrated part.
-    Priority 2: Entry face of topmost part with edge distances / local offset in part coordinates."""
+    Priority 2: Entry face of topmost part with edge distances / local offset in part coordinates.
+    `drilled`: `parts` entries of bolted connections, others and this one once its holes are there: their holes are no anchor (#491)."""
     # Priority 1: Check penetrated parts for a coaxial cylinder (carrier part penetrations[-1] first)
     check_order = [penetrations[-1]] + penetrations[:-1] if penetrations else []
     for pen in check_order:
@@ -710,6 +1041,8 @@ def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penet
         reader = ws.reader(pen["file"])
         try:
             faces = links._part_faces(reader)
+            holes = _drilled_ids({f["name"]: f["id"] for f in reader.cmd("document.inspect", {"measure": False}).get("timeline", [])},
+                                 pen["file"], drilled)
         finally:
             reader.close()
 
@@ -717,6 +1050,8 @@ def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penet
         for f in faces:
             c = f.get("cylinder")
             if not c:
+                continue
+            if g._feature_id_from_name(f["name"]) in holes:
                 continue
             c_axis = g.unit(c["axis"])
             if not g.parallel(d_loc, c_axis, 1e-4):
@@ -726,10 +1061,7 @@ def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penet
                 cyl_matches.append(f)
 
         if cyl_matches:
-            hole_cyls = [
-                f for f in cyl_matches
-                if any(k in f.get("name", "").lower() for k in (":bore:", ":cut:", "hole"))
-            ]
+            hole_cyls = [f for f in cyl_matches if _is_hole_face(f["name"])]
             if hole_cyls:
                 selected_cyl = hole_cyls[0]
             elif len(cyl_matches) > 1:
@@ -790,7 +1122,7 @@ def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penet
 
     b_name = f.get("body") if f else None
     body_edges = edges_by_body.get(b_name, [])
-    f_edges = [e for e in body_edges if entry_face_name and (g.edge_touches(e["name"], entry_face_name) or links._base(entry_face_name) in [links._base(x) for x in e["name"].split("|")])]
+    f_edges = _outline(body_edges, entry_face_name) if entry_face_name else []
     n = g.unit(f.get("plane_normal", [0, 0, 1])) if f else [0, 0, 1]
     abs_n = [abs(x) for x in n]
     w_axis = abs_n.index(max(abs_n))
@@ -835,6 +1167,7 @@ def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penet
 
         anchor_data.update({
             "axes": [u_axis, v_axis, w_axis],
+            "numbered_edges": True,
             "ref_u": ref_u,
             "offset_u": round(offset_u, 6),
             "ref_v": ref_v,
@@ -842,6 +1175,14 @@ def _determine_anchor(ws, doc, ray_pos: list[float], ray_dir: list[float], penet
         })
 
     return anchor_data
+
+
+def _outline(edges: list[dict], face: str, numbered: bool = True) -> list[dict]:
+    """The edges of a face or of another piece of it. `numbered` False: as an anchor recorded before #486 was measured, without the numbered
+    edges ("~1") the face comes second in; from other edges its offset would mean another place."""
+    touches = g.edge_touches if numbered else g.names_face
+    return [e for e in edges if touches(e["name"], face)
+            or links._base(face) in [links._base(x) for x in (g.edge_base(e["name"]) if numbered else e["name"]).split("|")]]
 
 
 def _resolve_anchor(ws, doc, anchor: dict) -> tuple[str, list[float] | None, list[float] | None]:
@@ -856,6 +1197,10 @@ def _resolve_anchor(ws, doc, anchor: dict) -> tuple[str, list[float] | None, lis
     fpath = Path(anchor.get("file", ""))
     if not fpath.is_file():
         return "anchor_lost", None, None
+
+    if anchor.get("kind") == "axis":
+        t_occ = occ["transform"]
+        return "ok", g.apply_point(t_occ, anchor["recorded_pos_local"]), g.unit(g.apply_dir(t_occ, anchor["recorded_dir_local"]))
 
     try:
         reader = ws.reader(str(fpath))
@@ -903,7 +1248,7 @@ def _resolve_anchor(ws, doc, anchor: dict) -> tuple[str, list[float] | None, lis
         if "axes" in anchor and "ref_u" in anchor and "ref_v" in anchor:
             u_axis, v_axis, w_axis = anchor["axes"]
             b_edges = edges_by_body.get(f.get("body"), [])
-            f_edges = [e for e in b_edges if g.edge_touches(e["name"], f["name"]) or links._base(f["name"]) in [links._base(x) for x in e["name"].split("|")]]
+            f_edges = _outline(b_edges, f["name"], bool(anchor.get("numbered_edges")))
             if f_edges:
                 pts = [e["start"] for e in f_edges] + [e["end"] for e in f_edges]
                 u_min = min(pt[u_axis] for pt in pts)
@@ -1020,15 +1365,23 @@ def _check_part_collisions(doc, penetrated: list[dict]) -> None:
 STACK_GAP = 0.05  # mm between two plates still taken as touching
 
 
+def _stack_height(plates: list[dict], into_last: bool) -> float:
+    """What the screw spans, from the first plate to the far side of the last, or with a thread or insert in the last one to its near
+    side: the plates and any air between them. `plates` have `thickness`, `s_entry` and `s_exit`."""
+    gaps = sum(max(0.0, b["s_entry"] - a["s_exit"]) for a, b in zip(plates, plates[1:]))
+    return sum(p["thickness"] for p in (plates[:-1] if into_last else plates)) + (gaps if gaps > STACK_GAP else 0.0)
+
+
+def _gap_notes(penetrated: list[dict]) -> list[str]:
+    return [f"air gap of {b['s_entry'] - a['s_exit']:.2f} mm between {a['occurrence']['name']} and {b['occurrence']['name']}: it counts to the "
+            "screw length, and tightening bends the plates; move them together or add a spacer part"
+            for a, b in zip(penetrated, penetrated[1:]) if b["s_entry"] - a["s_exit"] > STACK_GAP]
+
+
 def _check_stack(ws, doc, p0, dir_w, penetrated, parts, head_room=0.0) -> list[str]:
     """Warnings about a stack the screw may not clamp (#399): an air gap between two plates (it counts to the grip length),
     or a plate in front of the start point that covers the screw head (`head_room`: its height above the first plate)."""
-    notes = []
-    for a, b in zip(penetrated, penetrated[1:]):
-        gap = b["s_entry"] - a["s_exit"]
-        if gap > STACK_GAP:
-            notes.append(f"air gap of {gap:.2f} mm between {a['occurrence']['name']} and {b['occurrence']['name']}: it counts to the "
-                         "screw length, and tightening bends the plates; move them together or add a spacer part")
+    notes = _gap_notes(penetrated)
     if parts:
         return notes  # the caller chose the plates
     names = {p["occurrence"]["name"] for p in penetrated}
@@ -1050,13 +1403,21 @@ def _screw_length(size: str, required: float, norm: str, notes: list[str], limit
         length = hole_tables.preferred_screw_length(size, required, norm=norm)
     except ValueError as e:
         gaps = [n for n in notes if n.startswith("air gap")]
-        raise ValueError("; ".join([str(e), *gaps])) from None
+        raise ValueError("; ".join([f"{e}: use a larger size, or name a length of {required:.1f} mm or more that can be bought "
+                                    "(fasteners={'length_override': mm})", *gaps])) from None
     step = math.ceil((required - 1e-4) / 5.0) * 5.0
     if step < length and _shank(norm, size, length) > limit + 1e-4 >= _shank(norm, size, step):
         notes.append(f"{step:g} mm is not a preferred length of {norm} {size}, check that it can be bought: the next preferred one, "
                      f"{length:g} mm, has its thread too far down")
         return step
     return length
+
+
+def _shorter_screw(required: float, longest: float) -> str:
+    """The way out when the screw that was picked is too long: the lengths that fit, if there are any."""
+    if longest < required - 1e-4:
+        return ""
+    return f"; a screw of {required:.1f} to {longest:.1f} mm fits (fasteners={{'length_override': mm}}), check that it can be bought"
 
 
 def _shank(norm: str, size: str, length: float) -> float:
@@ -1141,6 +1502,8 @@ def preview_bolted_connection(
     stack_notes = _check_stack(ws, doc, rays[0][0], rays[0][1], penetrated, parts,
                                head_room=0.0 if counterbore or is_countersunk else float(canon_size[1:]))
 
+    into_last = is_blind or is_insert
+    heights = [_stack_height(penetrated, into_last)]
     # Validate all pattern positions for uniform penetration
     for k in range(1, len(rays)):
         pk, dk = rays[k]
@@ -1165,6 +1528,12 @@ def preview_bolted_connection(
                     f"pattern position {k} has plate thickness {pk_part['thickness']:.2f} mm in "
                     f"{pk_part['occurrence']['name']}, expected {p0_part['thickness']:.2f} mm"
                 )
+        stack_notes += [n for n in _gap_notes(pen_k) if n not in stack_notes]
+        heights.append(_stack_height(pen_k, into_last))
+        if into_last and abs(heights[-1] - heights[0]) > STACK_GAP:
+            raise ValueError(f"pattern position {k}: the plates the screw clamps are {heights[-1]:.2f} mm high there with the air between them, "
+                             f"{heights[0]:.2f} mm at the start position, so one screw length would go to different depths; make "
+                             "separate connections")
 
     total_thickness = sum(p["thickness"] for p in penetrated)
     clamped_thickness = sum(p["thickness"] for p in penetrated[:-1]) if (is_blind or is_insert) else total_thickness
@@ -1206,8 +1575,8 @@ def preview_bolted_connection(
             )
 
     h_head_w = standard_parts.ISO_7089[canon_size]["h"] if washer_head else 0.0
-    gaps = sum(max(0.0, b["s_entry"] - a["s_exit"]) for a, b in zip(penetrated, penetrated[1:]))
-    grip_length = clamped_thickness + (gaps if gaps > STACK_GAP else 0.0) - cb_depth + h_head_w
+    grip_length = max(heights) - cb_depth + h_head_w  # the longest way decides on the length, the shortest on the plain shank
+    grip_least = min(heights) - cb_depth + h_head_w
 
     blind_info = None
     insert_info = None
@@ -1244,6 +1613,7 @@ def preview_bolted_connection(
                 f"drill total depth including tip ({blind_info['total_depth']:.1f} mm) exceeds bottom plate thickness ({last_thickness:.1f} mm): "
                 f"{blind_info['thread_depth']:.1f} mm thread for the {screw_length:g} mm screw + {blind_info['runout']:.1f} mm overhang "
                 f"(DIN 76-1 e1) + {blind_info['point_depth']:.1f} mm drill point; use a thicker plate, a smaller size or a through connection"
+                + _shorter_screw(req_length, screw_length - (blind_info["total_depth"] - last_thickness))
             )
     elif is_insert:
         r_spec = standard_parts.spec("Ruthex", canon_size)["standard"]
@@ -1272,7 +1642,7 @@ def preview_bolted_connection(
         if penetration_in_hole > m_hole["min_depth"] + 1e-4:
             raise ValueError(
                 f"screw length {screw_length:.1f} mm penetrates {penetration_in_hole:.2f} mm into insert hole, "
-                f"exceeding mounting hole depth ({m_hole['min_depth']:.1f} mm)"
+                f"exceeding mounting hole depth ({m_hole['min_depth']:.1f} mm)" + _shorter_screw(req_length, grip_length + m_hole["min_depth"])
             )
 
         insert_info = {
@@ -1301,7 +1671,7 @@ def preview_bolted_connection(
                 )
         else:
             try:
-                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes, grip_length + h_nut_w)
+                screw_length = _screw_length(canon_size, req_length, screw_norm, stack_notes, grip_least + h_nut_w)
             except ValueError as e:
                 if parts is None:
                     pen_names = [p["occurrence"]["name"] for p in penetrated]
@@ -1310,7 +1680,7 @@ def preview_bolted_connection(
                     ) from None
                 raise
 
-        _check_thread_reach(screw_norm, canon_size, screw_length, req_length, grip_length + h_nut_w, "the nut sits")
+        _check_thread_reach(screw_norm, canon_size, screw_length, req_length, grip_least + h_nut_w, "the nut sits")
 
     clearance_d = hole_tables.clearance_hole(canon_size, sc_fit)
 
@@ -1505,6 +1875,72 @@ def _rollback_guard(ws, doc, initial_paths):
         scope.cleanup()
 
 
+def _pattern_in_part(doc, pattern: dict | None, anchors: list[dict]) -> dict | None:
+    """`pattern` with its axis and directions also in the coordinates of the part that holds the first anchor, which gets a copy."""
+    stored_pattern = None
+    if pattern:
+        stored_pattern = dict(pattern)
+        t_occ = None
+        if anchors and anchors[0].get("occurrence"):
+            occs = {o["name"]: o for o in links._occurrences(doc.session).values()}
+            occ_a = occs.get(anchors[0]["occurrence"])
+            if occ_a:
+                t_occ = occ_a.get("transform")
+        if t_occ:
+            t_inv = g.invert_rigid(t_occ)
+            pat_type = (stored_pattern.get("type") or "").strip().lower()
+            if pat_type in ("circular", "circle"):
+                axis_w = stored_pattern.get("axis", [0.0, 0.0, 1.0])
+                axis_loc = g.unit(g.apply_dir(t_inv, axis_w))
+                stored_pattern["axis_local"] = [round(x, 6) for x in axis_loc]
+
+                axis_pt_w = stored_pattern.get("axis_point", [0.0, 0.0, 0.0])
+                axis_pt_loc = g.apply_point(t_inv, axis_pt_w)
+                stored_pattern["axis_point_local"] = [round(x, 6) for x in axis_pt_loc]
+            elif pat_type in ("rectangular", "grid"):
+                dirs_w = stored_pattern.get("directions", [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+                dirs_loc = [g.unit(g.apply_dir(t_inv, d)) for d in dirs_w]
+                stored_pattern["directions_local"] = [[round(x, 6) for x in d] for d in dirs_loc]
+                if "direction" in stored_pattern:
+                    dir_loc = g.unit(g.apply_dir(t_inv, stored_pattern["direction"]))
+                    stored_pattern["direction_local"] = [round(x, 6) for x in dir_loc]
+            elif pat_type in ("linear", "line"):
+                if "direction" in stored_pattern:
+                    dir_loc = g.unit(g.apply_dir(t_inv, stored_pattern.get("direction", [1.0, 0.0, 0.0])))
+                    stored_pattern["direction_local"] = [round(x, 6) for x in dir_loc]
+                if "directions" in stored_pattern:
+                    dirs_loc = [g.unit(g.apply_dir(t_inv, d)) for d in stored_pattern["directions"]]
+                    stored_pattern["directions_local"] = [[round(x, 6) for x in d] for d in dirs_loc]
+
+        if anchors:
+            anchors[0]["pattern"] = dict(stored_pattern)
+    return stored_pattern
+
+
+def _seat(ws, doc, jp: dict) -> None:
+    """Create and record the rigid joint `jp` of a fastener (side b) that was inserted where it belongs, and keep it that way up. Which
+    way a circle reference points depends on the kernel and on which edge it takes (a plate's face, a counterbore floor), so `flip`
+    is set from where the fastener lies afterwards, never assumed (#475)."""
+    s = doc.session
+
+    def lies():
+        """The fastener's axis and origin in the coordinates of the part it sits on, which may move too."""
+        now = {o["name"]: o["transform"] for o in links._occurrences(s).values()}
+        inv, t = g.invert_rigid(now[jp["a"]["occurrence"]]), now[jp["b"]["occurrence"]]
+        return g.apply_dir(inv, g.apply_dir(t, [0.0, 0.0, 1.0])), g.apply_point(inv, g.apply_point(t, [0.0, 0.0, 0.0]))
+
+    axis, at = lies()
+    s.cmd("joint.create", jp)
+    if g.dot(lies()[0], axis) < 0:
+        jp["flip"] = not jp.get("flip", False)
+        s.cmd("joint.edit", {"joint": jp["name"], "flip": jp["flip"]})
+    axis_now, at_now = lies()
+    if g.dot(axis_now, axis) < 0.999 or g.norm(g.sub(at_now, at)) > 1e-2:
+        raise SolidCraftError(f"{jp['b']['occurrence']} did not stay in its place on {jp['a']['occurrence']}: joint {jp['name']} moved it by "
+                              f"{g.norm(g.sub(at_now, at)):.3f} mm")
+    links.record(ws, doc, jp["name"], jp)
+
+
 def bolted_connection(
     ws,
     assembly: str,
@@ -1555,52 +1991,17 @@ def bolted_connection(
 
     # Determine anchor for each instance before drilling holes into component files
     anchors = []
+    drilled = [p for _, p in _hole_records(ws, doc)]
     for k in range(N):
         pen_k = all_penetrations[k]
-        anchor_k = _determine_anchor(ws, doc, rays[k][0], rays[k][1], pen_k)
+        anchor_k = _determine_anchor(ws, doc, rays[k][0], rays[k][1], pen_k, drilled)
         anchors.append(anchor_k)
-
-    stored_pattern = None
-    if pattern:
-        stored_pattern = dict(pattern)
-        t_occ = None
-        if anchors and anchors[0].get("occurrence"):
-            occs = {o["name"]: o for o in links._occurrences(doc.session).values()}
-            occ_a = occs.get(anchors[0]["occurrence"])
-            if occ_a:
-                t_occ = occ_a.get("transform")
-        if t_occ:
-            t_inv = g.invert_rigid(t_occ)
-            pat_type = (stored_pattern.get("type") or "").strip().lower()
-            if pat_type in ("circular", "circle"):
-                axis_w = stored_pattern.get("axis", [0.0, 0.0, 1.0])
-                axis_loc = g.unit(g.apply_dir(t_inv, axis_w))
-                stored_pattern["axis_local"] = [round(x, 6) for x in axis_loc]
-
-                axis_pt_w = stored_pattern.get("axis_point", [0.0, 0.0, 0.0])
-                axis_pt_loc = g.apply_point(t_inv, axis_pt_w)
-                stored_pattern["axis_point_local"] = [round(x, 6) for x in axis_pt_loc]
-            elif pat_type in ("rectangular", "grid"):
-                dirs_w = stored_pattern.get("directions", [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
-                dirs_loc = [g.unit(g.apply_dir(t_inv, d)) for d in dirs_w]
-                stored_pattern["directions_local"] = [[round(x, 6) for x in d] for d in dirs_loc]
-                if "direction" in stored_pattern:
-                    dir_loc = g.unit(g.apply_dir(t_inv, stored_pattern["direction"]))
-                    stored_pattern["direction_local"] = [round(x, 6) for x in dir_loc]
-            elif pat_type in ("linear", "line"):
-                if "direction" in stored_pattern:
-                    dir_loc = g.unit(g.apply_dir(t_inv, stored_pattern.get("direction", [1.0, 0.0, 0.0])))
-                    stored_pattern["direction_local"] = [round(x, 6) for x in dir_loc]
-                if "directions" in stored_pattern:
-                    dirs_loc = [g.unit(g.apply_dir(t_inv, d)) for d in stored_pattern["directions"]]
-                    stored_pattern["directions_local"] = [[round(x, 6) for x in d] for d in dirs_loc]
-
-        if anchors:
-            anchors[0]["pattern"] = dict(stored_pattern)
 
     # Back up the assembly, every linked/bolted part file, and any overwritten standard parts for rollback
     asm_dir = doc.path.parent
     with _rollback_guard(ws, doc, _assembly_backup_paths(doc, [p["file"] for p in all_penetrations[0]])):
+        in_place = links.in_place(ws, doc)
+
         # Step 1: Write holes into each component file
         parts_meta = []
         num_plates = len(all_penetrations[0])
@@ -1699,6 +2100,23 @@ def bolted_connection(
             msgs = "; ".join(f"{b.get('name') or b.get('component')}: {b.get('error')}" for b in bolted_blocked)
             raise SolidCraftError(f"component.update_links failed for bolted part(s): {msgs}")
 
+        # what the connection looks like now that its holes are there: later checks compare with this, like with like (#475)
+        occs_now, faces = {o["name"]: o for o in links._occurrences(s).values()}, {}
+        stack = []
+        try:
+            for k in range(N):
+                stack.append(_stack_now(ws, doc, {"parts": parts_meta, "type": effective_type}, occs_now, rays[k][0], rays[k][1], faces, k))
+        except ValueError:
+            stack = []  # the hole took all of a plate that a ray could meet: checked as a connection of an earlier version
+        for k, now in enumerate(stack):
+            # the hole can take the face its anchor sits on (a smaller hole that was there, a spot face below a counterbore): another one
+            part = faces[Path(anchors[k]["file"]).resolve()]
+            if any(links._base(f["name"]) == links._base(anchors[k]["face"]) for f in part["faces"]):
+                continue
+            pens = [dict(all_penetrations[k][0], entry_loc=now["loc"], entry_face=now["faces"][0]), *all_penetrations[k][1:]]
+            anchors[k] = _determine_anchor(ws, doc, rays[k][0], rays[k][1], pens, drilled + parts_meta)
+        stored_pattern = _pattern_in_part(doc, pattern, anchors)
+
         # Step 2: Ensure standard parts next to the assembly so project subfolders stay self-contained (#196)
         part_notes: list[str] = []
         screw_path = _ensure_standard_part(ws, screw_norm, canon_size, length=screw_length, folder=asm_dir, notes=part_notes)
@@ -1766,7 +2184,8 @@ def bolted_connection(
             if effective_type == "insert" and insert_path:
                 ins_cname = links._unique_comp_name(s, f"{inst_prefix}_Insert")
                 p_ins_bearing = last_p_k["entry_world"]
-                ins_ruthex = links.insert(ws, doc, str(insert_path), name=ins_cname, translate=p_ins_bearing, rotate=fastener_rot)
+                ins_ruthex = links.insert(ws, doc, str(insert_path), name=ins_cname, translate=p_ins_bearing,
+                                         rotate=_rotation_to_dir(g.scale(dir_k, -1.0)))  # its body goes up from its origin, into the hole
                 all_created_components.append(ins_ruthex["component"])
                 r_occs = links._occurrences(s)
                 inst_insert = r_occs[ins_ruthex["occurrence"]]["name"]
@@ -1780,8 +2199,7 @@ def bolted_connection(
                     "a": {"occurrence": last_p_k["occurrence"]["name"], "circle": p_ins_bearing},
                     "b": {"occurrence": inst_insert, "circle": p_ins_bearing},
                 }
-                s.cmd("joint.create", ins_jp)
-                links.record(ws, doc, ins_jname, ins_jp)
+                _seat(ws, doc, ins_jp)
                 inst_joints.append(ins_jname)
                 all_created_joints.append(ins_jname)
 
@@ -1804,8 +2222,7 @@ def bolted_connection(
                     "a": {"occurrence": top_p_k["occurrence"]["name"], "circle": p_screw_bearing},
                     "b": {"occurrence": head_washer_occ, "circle": p_screw_bearing},
                 }
-                s.cmd("joint.create", hw_jp)
-                links.record(ws, doc, hw_jname, hw_jp)
+                _seat(ws, doc, hw_jp)
                 inst_joints.append(hw_jname)
                 all_created_joints.append(hw_jname)
                 p_screw_bearing = g.add(p_screw_bearing, g.scale(dir_k, -standard_parts.ISO_7089[canon_size]["h"]))
@@ -1827,20 +2244,6 @@ def bolted_connection(
                     "a": {"occurrence": screw_target_occ, "point": p_screw_bearing, "z": g.scale(dir_k, -1.0)},
                     "b": {"occurrence": inst_screw, "point": p_screw_bearing, "z": g.scale(dir_k, -1.0)},
                 }
-                s.cmd("joint.create", screw_jp)
-
-                # Verify screw shank orientation in world coordinates: shank extends along dir_k
-                occs_now = {o["name"]: o for o in links._occurrences(s).values()}
-                if inst_screw in occs_now:
-                    shank_w = g.unit(g.apply_dir(occs_now[inst_screw]["transform"], [0.0, 0.0, -1.0]))
-                    if g.dot(shank_w, dir_k) < 0.5:
-                        needed_flip = not screw_jp.get("flip", False)
-                        s.cmd("joint.edit", {"joint": screw_jname, "flip": needed_flip})
-                        screw_jp["flip"] = needed_flip
-
-                links.record(ws, doc, screw_jname, screw_jp)
-                inst_joints.append(screw_jname)
-                all_created_joints.append(screw_jname)
             else:
                 screw_target_occ = head_washer_occ if head_washer_occ else top_p_k["occurrence"]["name"]
                 screw_jp = {
@@ -1850,32 +2253,9 @@ def bolted_connection(
                     "a": {"occurrence": screw_target_occ, "circle": p_screw_bearing},
                     "b": {"occurrence": inst_screw, "circle": p_screw_bearing},
                 }
-                s.cmd("joint.create", screw_jp)
-
-                # Determine alignment from the actual axis of the chosen joint reference against ray direction
-                joints_list = s.cmd("joint.list").get("joints", [])
-                created_j = next((j for j in joints_list if j.get("name") == screw_jname), None)
-                if created_j and "frame_a" in created_j and "z" in created_j["frame_a"]:
-                    fa_z = created_j["frame_a"]["z"]
-                    needed_flip = (g.dot(fa_z, dir_k) < 0)
-                    if screw_jp["flip"] != needed_flip:
-                        s.cmd("joint.edit", {"joint": screw_jname, "flip": needed_flip})
-                        screw_jp["flip"] = needed_flip
-
-                # Verify screw shank orientation in world coordinates: shank extends along dir_k. The flip from
-                # frame_a alone is not enough: which way a circle reference points depends on the kernel (truck
-                # and solidcore orient the screw's and the plate's circles differently)
-                occs_now = {o["name"]: o for o in links._occurrences(s).values()}
-                if inst_screw in occs_now:
-                    shank_w = g.unit(g.apply_dir(occs_now[inst_screw]["transform"], [0.0, 0.0, -1.0]))
-                    if g.dot(shank_w, dir_k) < 0.5:
-                        needed_flip = not screw_jp["flip"]
-                        s.cmd("joint.edit", {"joint": screw_jname, "flip": needed_flip})
-                        screw_jp["flip"] = needed_flip
-
-                links.record(ws, doc, screw_jname, screw_jp)
-                inst_joints.append(screw_jname)
-                all_created_joints.append(screw_jname)
+            _seat(ws, doc, screw_jp)
+            inst_joints.append(screw_jname)
+            all_created_joints.append(screw_jname)
 
             # Exit face of last plate (only for through connection)
             if effective_type == "through":
@@ -1902,8 +2282,7 @@ def bolted_connection(
                         "a": {"occurrence": last_p_k["occurrence"]["name"], "circle": p_exit},
                         "b": {"occurrence": nut_washer_occ, "circle": p_exit},
                     }
-                    s.cmd("joint.create", nw_jp)
-                    links.record(ws, doc, nw_jname, nw_jp)
+                    _seat(ws, doc, nw_jp)
                     inst_joints.append(nw_jname)
                     all_created_joints.append(nw_jname)
                     p_nut_bearing = p_washer_init
@@ -1927,8 +2306,7 @@ def bolted_connection(
                     "a": {"occurrence": nut_target_occ, "circle": p_nut_bearing},
                     "b": {"occurrence": inst_nut, "circle": p_nut_bearing},
                 }
-                s.cmd("joint.create", nut_jp)
-                links.record(ws, doc, nut_jname, nut_jp)
+                _seat(ws, doc, nut_jp)
                 inst_joints.append(nut_jname)
                 all_created_joints.append(nut_jname)
 
@@ -1945,7 +2323,7 @@ def bolted_connection(
             })
 
         # Step 4: Update links & check joints
-        links_res = links.update_links(ws, doc, repair_moved=True)
+        links_res = links.update_links(ws, doc, repair_moved=True, drilled=in_place)
 
         # Step 5: Store metadata in assembly document
         conn_record = {
@@ -1974,6 +2352,7 @@ def bolted_connection(
             "screw_norm": screw_norm,
             "screw_length": screw_length,
             "grip_length": prev["grip_length"],
+            "stack": [{key: now[key] for key in ("height", "mouth", "last", "faces")} for now in stack],
             "washers": all_washers,
             "washer_head": washer_head,
             "washer_nut": washer_nut,
@@ -2006,7 +2385,7 @@ def bolted_connection(
         doc.set_metadata(curr_meta)
         doc.save()
 
-        warnings = prev["warnings"] + part_notes + list(links_res.get("warnings", []))
+        warnings = prev["warnings"] + part_notes + list(links_res.get("warnings", [])) + _others_rebuilt(links_res)
         warnings += moved_parts_warnings(poses_before, links._occurrences(s), "the bolted connection", session=s)
         return dict(conn_record, warnings=warnings)
 
@@ -2015,8 +2394,9 @@ def list_bolted_connections(ws, assembly: str) -> dict:
     """List all bolted connections recorded in `assembly`."""
     doc = ws.get(assembly, ASSEMBLY)
     conns = doc.metadata().get("bolted_connections", {})
+    files = linked_files(doc.session) if conns else {}
     return {
-        "connections": dict(conns),
+        "connections": {cid: _as_linked(c, files) for cid, c in conns.items()},
         "count": len(conns),
     }
 
@@ -2028,19 +2408,23 @@ def delete_bolted_connection(ws, assembly: str, id: str) -> dict:
     conn = doc.metadata().get("bolted_connections", {}).get(id)
     if conn is None:
         raise KeyError(f"no bolted connection {id!r} in assembly {assembly!r}")
+    conn = _with_holes(ws, doc, id, _as_linked(conn, linked_files(doc.session)), {})
+
+    def written(p):  # not a plate without a hole of this connection, nor one exchanged for a part that does not have it (#499)
+        return bool(set(p.get("hole_features") or [p.get("hole_feature")]) - {None, *p.get("no_hole", ())})
+
     # every file this writes, checked before the first change: no half-deleted connection when one is refused (#190).
     # Only parts that get a hole removed are written; an open copy of one that was saved elsewhere since it was
     # loaded is reloaded here (or refused, with unsaved changes) rather than in the middle of the deletion
     for p_info in conn.get("parts", []):
-        if not (p_info.get("hole_features") or p_info.get("hole_feature")):
+        if not written(p_info):
             continue
         check_windows_writable(p_info["file"])
         _open_part_doc(ws, p_info["file"])  # an open copy is read again here, or refused with unsaved changes
     check_windows_writable(doc.path)
     for p_info in conn.get("parts", []):
         # a part without a hole of this connection is not written: its file may be gone
-        has_hole = p_info.get("hole_features") or p_info.get("hole_feature")
-        if has_hole and p_info.get("file") and not Path(p_info["file"]).is_file():
+        if written(p_info) and p_info.get("file") and not Path(p_info["file"]).is_file():
             raise FileNotFoundError(f"part file {p_info['file']!r} of {id!r} not found: put it back before deleting, nothing was changed")
     with _rollback_guard(ws, doc, _assembly_backup_paths(doc)):
         return _delete_bolted_connection(ws, assembly, id)
@@ -2053,12 +2437,16 @@ def _delete_bolted_connection(ws, assembly: str, id: str) -> dict:
     conns = meta.get("bolted_connections", {})
     if id not in conns:
         raise KeyError(f"no bolted connection {id!r} in assembly {assembly!r}")
-    conn = conns[id]
+    files = linked_files(doc.session)
+    conn = _with_holes(ws, doc, id, _as_linked(conns[id], files), {})
 
     removed_joints = []
     removed_components = []
     removed_holes = {}
     missing_holes = {}
+
+    in_place = links.in_place(ws, doc)
+    _free_other_anchors(ws, doc, id)
 
     # 1. Delete joints
     for j in conn.get("joints", []):
@@ -2104,14 +2492,35 @@ def _delete_bolted_connection(ws, assembly: str, id: str) -> dict:
                 pass
 
     # 3. Delete hole features in component files
+    exchanged, gone = [], set()
+    in_use = {Path(p["file"]).resolve() for p in conn.get("parts", [])}
+    linked = {Path(f).resolve() for f in files.values()}
+
+    def feats_of(p):
+        return list(p.get("hole_features") or [p["hole_feature"]] if p.get("hole_feature") or p.get("hole_features") else [])
+
     for p_info in conn.get("parts", []):
         fpath = Path(p_info["file"])
+        if p_info.get("made_in") and Path(p_info["made_in"]).resolve() not in in_use and Path(p_info["made_in"]).is_file():
+            exchanged.append(f"{Path(p_info['made_in']).name}, which {p_info['occurrence']} was linked to when {id!r} was made, was not "
+                             "changed: its hole is still in it")
+        if p_info.get("no_hole"):
+            exchanged.append(f"{fpath.name}, which {p_info['occurrence']} is linked to now, "
+                             + (f"could not be read: a hole of {id!r} in it stays" if p_info.get("unreadable") else
+                                f"keeps its holes, none there is one of {id!r}: {p_info['why']}" if len(p_info["no_hole"]) == len(feats_of(p_info)) else
+                                f"keeps some of its holes: {p_info['why']}"))
+        if p_info["occurrence"] not in files and fpath.resolve() not in linked:
+            exchanged.append(f"no part of the assembly is called {p_info['occurrence']} or linked to {fpath.name} any more: the hole of {id!r} was "
+                             "taken out of that file; if the part was renamed and linked to another file, the hole is still in the other one")
         part_name = fpath.stem
-        part_doc = _part_doc(ws, fpath)
-        feats = list(p_info.get("hole_features", []))
-        if not feats and "hole_feature" in p_info:
-            feats = [p_info["hole_feature"]]
+        feats = feats_of(p_info)
+        # a hole of that name elsewhere in an exchanged plate is not ours; two plates can have become one file with one hole
+        feats = [f for f in feats if f not in p_info.get("no_hole", ()) and (fpath.resolve(), f) not in gone]
+        if not feats:
+            continue
+        gone.update((fpath.resolve(), f) for f in feats)
         deleted_for_part, missing = [], []
+        part_doc = _part_doc(ws, fpath)
         for feat in reversed(feats):
             try:
                 sketch_rule.delete_with_owned(part_doc.session, feat)
@@ -2127,6 +2536,9 @@ def _delete_bolted_connection(ws, assembly: str, id: str) -> dict:
         if deleted_for_part:
             sketch_rule.enforce(part_doc.session)
             part_doc.save()
+            if p_info.get("made_in"):  # a connection in an assembly that is not open is not seen by _hole_records
+                exchanged.append(f"{', '.join(reversed(deleted_for_part))} was taken out of {fpath.name}, which {p_info['occurrence']} is linked "
+                                 f"to now; if a bolted connection of an assembly that is not open uses it too, run update_links there")
             removed_holes[part_name] = deleted_for_part
 
     # 4. Clean up metadata before updating links so check/repair ignores the deleted connection
@@ -2135,7 +2547,7 @@ def _delete_bolted_connection(ws, assembly: str, id: str) -> dict:
     doc.set_metadata(curr_meta)
 
     # 5. Update links in assembly and repair any remaining joints shifted by hole removal
-    links_res = links.update_links(ws, doc, repair_moved=True)
+    links_res = links.update_links(ws, doc, repair_moved=True, drilled=in_place)
     doc.save()
 
     return {
@@ -2145,8 +2557,14 @@ def _delete_bolted_connection(ws, assembly: str, id: str) -> dict:
         "removed_components": removed_components,
         "removed_holes": removed_holes,
         "missing_holes": missing_holes,
-        "warnings": list(links_res.get("warnings", [])) + ([_missing_text(missing_holes)] if missing_holes else []),
+        "warnings": list(links_res.get("warnings", [])) + _others_rebuilt(links_res) + ([_missing_text(missing_holes)] if missing_holes else []) + exchanged,
     }
+
+
+def _others_rebuilt(links_res: dict) -> list[str]:
+    """update_links also repairs the other connections of the assembly: say so, a screw can have been exchanged."""
+    return [f"bolted connection {b['id']!r} was made again too: {b.get('changed') or 'it follows its parts, which had moved'}"
+            for b in links_res.get("bolted_connections", []) if b["status"] == "moved_repaired"]
 
 
 def _missing_text(missing: dict) -> str:
@@ -2168,7 +2586,9 @@ def _edit_bolted_connection(ws, assembly: str, id: str, changes: dict, keep_part
     conns = meta.get("bolted_connections", {})
     if id not in conns:
         raise KeyError(f"no bolted connection {id!r} in assembly {assembly!r}")
-    old_conn = conns[id]
+    old_conn = _with_holes(ws, doc, id, _as_linked(conns[id], linked_files(doc.session)), {})
+    if why := _exchanged_text(old_conn):
+        raise ValueError(f"cannot edit {id!r}: {why}")
 
     old_params = dict(old_conn.get("parameters", {}))
     if not old_params:
@@ -2211,10 +2631,13 @@ def _edit_bolted_connection(ws, assembly: str, id: str, changes: dict, keep_part
         # the stored placement is a world position: after a move it would drill beside the old hole (#399)
         places = {}
         state = next((r for r in check_and_update_bolted_connections(ws, doc, places=places) if r["id"] == id), {})
+        lost = state.get("status") == "anchor_lost"
         if state.get("displaced"):
-            raise ValueError(f"the parts of {id!r} have moved against each other since it was made: call update_links with repair=True "
-                             "first, or pass a new placement")
-        if state.get("status") == "moved":  # all plates together, or the face the screw starts on: follow it
+            raise ValueError(f"the parts of {id!r} have moved against each other since it was made: "
+                             + ("" if lost else "call update_links with repair=True first, or ") + "pass a new placement")
+        if lost and "parts" not in changes:
+            keep_parts = True  # the place is the old one: it must still go through every plate
+        if id in places:  # all plates together, or the face the screw starts on: follow it
             new_params["placement"], pattern = places[id]
             if "pattern" not in changes:
                 new_params["pattern"] = pattern
@@ -2247,6 +2670,7 @@ def _edit_bolted_connection(ws, assembly: str, id: str, changes: dict, keep_part
 
         # 2. Recreate with new_params
         new_conn = bolted_connection(ws, assembly, **new_params)
+        new_conn["warnings"] += [w for w in gone["warnings"] if isinstance(w, str)]  # another connection made again on the way
         if keep_parts:
             # by file, as a component can have been renamed; every plate of a stack has its own
             now = {Path(p["file"]).resolve() for p in new_conn["parts"]}
@@ -2257,23 +2681,112 @@ def _edit_bolted_connection(ws, assembly: str, id: str, changes: dict, keep_part
         return new_conn
 
 
+def _stack_now(ws, doc, conn: dict, occs: dict, pos: list[float], dir_w: list[float], faces: dict, k: int = 0) -> dict:
+    """The recorded plates of `conn` as they are now on the line pos + s * dir_w of its screw `k`, without the holes of the connection:
+    `height` (_stack_height), `was` (s where the screw entered the first plate when it was made), `mouth` (from there to the first
+    plate's face), `last` (thickness of the last plate), `plates` (thickness of each), `faces` (where each begins), `loc` (the point on
+    the first). ValueError when a plate is not there. `faces` as argument: {file: _ray_faces}, filled here."""
+    linked, lmap = {}, links._links(doc.session)
+    for o in occs.values():
+        if ln := lmap.get(o["component"]):
+            linked.setdefault(Path(ln["file"]).resolve(), []).append(o)
+    known = (conn.get("stack") or [{}] * (k + 1))[k].get("faces")
+    anchor = conn.get("anchor") or {}
+    out, first = [], None
+    for i, p in enumerate(conn.get("parts", [])):
+        file = Path(p["file"]).resolve()
+        same = linked.get(file, [])
+        occ = occs.get(p["occurrence"]) or (same[0] if len(same) == 1 else None)  # its component may have been renamed
+        if occ is None:
+            raise ValueError(f"{p['occurrence']} is not in the assembly any more")
+        if file not in faces:
+            faces[file] = _ray_faces(ws, str(file))
+        hits = _ray_hits(faces[file], occ["transform"], pos, dir_w, _own_faces(faces[file], p))
+        local = p["pattern_pos"][k] if p.get("pattern_pos") else p.get("local_pos")
+        # records from before #399 do not say where the screw entered: the first plate at the anchor, the others behind the one before
+        was = g.dot(g.sub(g.apply_point(occ["transform"], local), pos), dir_w) if local else out[-1]["s_exit"] if out else 0.0
+        # the face it entered through, also when that moved (the floor of a pocket); else the nearest
+        face = known[i] if known else anchor.get("face") if i == 0 and anchor.get("kind") == "plane" else None
+        into = [h for h in hits if h[1] < 0]
+        named = [h for h in into if face and links._base(h[2]) == links._base(face)]
+        hit = min(named or into, key=lambda h: abs(h[0] - was), default=None)
+        if hit is None or hits[-1][0] - hit[0] <= 1e-3:
+            raise ValueError(f"{p['occurrence']} no longer lies on the screw axis")
+        out.append({"thickness": hits[-1][0] - hit[0], "s_entry": hit[0], "s_exit": hits[-1][0], "face": hit[2]})
+        first = first or {"was": was, "mouth": round(hit[0] - was, 6), "loc": hit[4]}
+    return {**first, "height": round(_stack_height(out, conn.get("type", "through") != "through"), 6), "last": round(out[-1]["thickness"], 6),
+            "plates": [p["thickness"] for p in out], "faces": [p["face"] for p in out]}
+
+
+def _stack_change(conn: dict, now: dict, k: int, first: dict) -> str | None:
+    """Why screw `k` of `conn` no longer suits its plates `now` (`_stack_now`, `first` for screw 0): their height is not the one its length
+    was chosen for, or the plate with the thread or insert has become too thin for the hole. None when it does (#475)."""
+    kind, size = conn.get("type", "through"), conn["size"]
+    into_last = kind != "through"
+    here, thinner = now["height"], True
+    if base := conn.get("stack"):
+        was, thinner = base[k]["height"], now["last"] < base[k]["last"] - 1e-2
+        same = abs(here - was) <= 1e-2
+        # from where the screw entered, not from the face a ray meets now that the hole is there
+        here, was = here + base[k]["mouth"], was + base[k]["mouth"]
+    elif conn.get("grip_length") is None:
+        same = True
+    elif k:  # an earlier version measured the first screw only, and saw to it that the plates are as thick at the others
+        was = here - sum(now["plates"]) + sum(first["plates"])
+        same = all(abs(a - b) <= 1e-2 for a, b in zip(now["plates"], first["plates"]))
+    else:  # it recorded only the grip, first without the air between the plates
+        washer = bool(conn.get("washer_head"))
+        sunk = (conn.get("parameters") or {}).get("counterbore", conn.get("counterbore")) and conn.get("head", "cap") == "cap"
+        was = conn["grip_length"] + (hole_tables.counterbore(size, with_washer=washer)["depth"] if sunk else 0.0) \
+            - (standard_parts.ISO_7089[size]["h"] if washer else 0.0)
+        same = min(abs(here - was), abs(sum(now["plates"][:-1] if into_last else now["plates"]) - was)) <= 1e-2
+        if not same and abs(now["mouth"]) > 1e-2 and abs(here + now["mouth"] - was) <= 1e-2:
+            raise ValueError(f"the face the screw starts on in {conn['parts'][0]['occurrence']} is gone, and this connection of an earlier version "
+                             "does not say whether its own hole took it or the part changed; if the screw is right, call "
+                             "edit_bolted_connection without changing anything, else pass a new placement")
+    if not same:
+        return f"the plates the screw clamps are {here:g} mm high, the {size}x{conn.get('screw_length', 0):g} screw was chosen for {was:g} mm"
+    deep = (conn.get("drill_depth") or 0.0) + hole_tables.drill_point_depth(size, 118.0) if kind == "blind" else \
+        conn.get("mounting_hole_depth") or 0.0 if kind == "insert" else 0.0
+    if thinner and deep > now["last"] + 1e-2:
+        return f"{conn['parts'][-1]['occurrence']} is now {now['last']:g} mm thick, the hole for the {'thread' if kind == 'blind' else 'insert'} is {deep:.1f} mm deep"
+    return None
+
+
+# set while check_and_update_bolted_connections rebuilds one connection: the update_links in there only reports the others, the loop comes to
+# them itself. Otherwise n connections that cannot be rebuilt were tried in every order.
+_REBUILDING: contextvars.ContextVar[bool] = contextvars.ContextVar("_bolted_rebuilding", default=False)
+
+
 def check_and_update_bolted_connections(ws, doc, repair: bool = False, places: dict | None = None) -> list[dict]:
     """Check every recorded bolted connection in `doc` against its anchor.
     If an anchor has moved (> 1e-3 mm), rebuilds it via edit_bolted_connection when repair=True.
     When repair=False, reports 'moved' without modifying files.
-    Lost anchors are reported as 'anchor_lost' without guessing.
-    `places` takes {id: (placement, pattern)} at the present position of each moved connection.
-    Returns: [{'id': id, 'status': 'ok'|'moved'|'moved_repaired'|'anchor_lost'|'failed',
-               'shifted_by': [dx, dy, dz], 'error'?: str}]"""
+    A connection whose plates became thicker or thinner is reported as 'stack_changed' (`error` says how) and rebuilt with a screw
+    that fits when repair=True (#475); 'stack_unknown' when a plate is gone from the screw axis or the assembly.
+    Plates are read from the file they are linked to now; 'hole_missing' when one was exchanged for a part
+    without the hole, with another connection's or with one the screw does not fit (#499).
+    Lost anchors are reported as 'anchor_lost' without guessing; `error` says what to do. An anchor in the hole of another connection,
+    as recorded before #491, is no anchor: the place where the connection was drilled counts.
+    `places` takes {id: (placement, pattern)} at the present position of each moved or changed connection.
+    Returns: [{'id': id, 'status': 'ok'|'moved'|'stack_changed'|'stack_unknown'|'hole_missing'|'moved_repaired'|'anchor_lost'|'failed',
+               'shifted_by': [dx, dy, dz], 'error'?: str, 'changed'?: str}]"""
     meta = doc.metadata()
     conns = meta.get("bolted_connections", {})
     results = []
+    repair = repair and not _REBUILDING.get()
+    faces: dict = {}
+    records = None
 
     for conn_id in sorted(list(conns.keys())):
         curr_meta = doc.metadata().get("bolted_connections", {})
         if conn_id not in curr_meta:
             continue
-        conn_meta = curr_meta[conn_id]
+        conn_meta = _with_holes(ws, doc, conn_id, _as_linked(curr_meta[conn_id], linked_files(doc.session)), faces)
+        exchanged = any("made_in" in p for p in conn_meta.get("parts") or [])
+        if why := _exchanged_text(conn_meta):
+            results.append({"id": conn_id, "status": "hole_missing", "shifted_by": [0.0, 0.0, 0.0], "error": why})
+            continue
 
         anchor = conn_meta.get("anchor")
         if not anchor and conn_meta.get("instances"):
@@ -2282,17 +2795,33 @@ def check_and_update_bolted_connections(ws, doc, repair: bool = False, places: d
         if not anchor:
             results.append({
                 "id": conn_id,
-                "status": "ok",
+                "status": "stack_unknown" if exchanged else "ok",
                 "shifted_by": [0.0, 0.0, 0.0],
+                **({"error": "a plate was exchanged, and this connection of an earlier version does not say where it was placed: if the screw no "
+                             "longer fits, pass a new placement to edit_bolted_connection"} if exchanged else {}),
             })
             continue
 
+        lost = None
+        if anchor.get("kind") in ("cylinder", "axis"):
+            records = _hole_records(ws, doc) if records is None else records
+            state, mate = _anchor_state(ws, doc, conn_id, conn_meta, anchor, records, faces)
+            if state:
+                anchor = _axis_anchor(anchor, mate)
+            if state in ("left", "lost"):
+                why = f"the face of {anchor['occurrence']} that {conn_id!r} was placed on is gone" if state == "lost" else \
+                    f"{conn_id!r} was placed on the axis of {mate or 'another connection'!r}, which is elsewhere now"
+                lost = {"id": conn_id, "status": "anchor_lost", "shifted_by": [0.0, 0.0, 0.0],
+                        "error": f"{why}; its own hole is still where it was: edit_bolted_connection without changes makes it again there, "
+                                 "for the plates as they are; or pass a new placement"}
         st, new_pos, new_dir = _resolve_anchor(ws, doc, anchor)
         if st != "ok":
             results.append({
                 "id": conn_id,
                 "status": "anchor_lost",
                 "shifted_by": [0.0, 0.0, 0.0],
+                "error": f"the face of {anchor.get('occurrence')} that {conn_id!r} was placed on is gone: pass a new placement to "
+                         "edit_bolted_connection, or delete the connection",
             })
             continue
 
@@ -2356,8 +2885,34 @@ def check_and_update_bolted_connections(ws, doc, repair: bool = False, places: d
             if off:
                 displaced.append(p_info["occurrence"])
 
-        if not has_moved and not pattern_changed and not displaced:
-            results.append({
+        in_place = not has_moved and not pattern_changed and not displaced
+        # a thicker plate in the place of another moves the face the screw starts on: say what it clamps now, not only that (#499)
+        compare = in_place or exchanged and not pattern_changed
+        change = None
+        try:
+            if conn_meta.get("parts"):
+                first = _stack_now(ws, doc, conn_meta, occs, new_pos, new_dir, faces)
+                # where to start the ray of a rebuild: as far from the first plate's face as when the connection was made
+                if conn_meta.get("stack"):
+                    here = first["was"] + first["mouth"] - conn_meta["stack"][0]["mouth"]
+                else:
+                    here = min(0.0, first["was"], first["was"] + first["mouth"])
+                start = min([here, *(g.dot(g.sub(g.apply_point(t, p["local_pos"]), new_pos), new_dir) for p, t in plates
+                                     if p is not conn_meta["parts"][0])])
+                change = _stack_change(conn_meta, first, 0, first) if compare else None
+                for k in range(1, len(ref.get("pattern_pos") or ()) if compare and ref and not change else 0):
+                    at = g.apply_point(ref_t, ref["pattern_pos"][k])
+                    change = change or _stack_change(conn_meta, _stack_now(ws, doc, conn_meta, occs, at, new_dir, faces, k), k, first)
+        except (ValueError, OSError, SolidCraftError) as e:
+            if in_place:
+                results.append(lost or {"id": conn_id, "status": "stack_unknown", "shifted_by": [0.0, 0.0, 0.0],
+                                "error": f"cannot tell whether the screw still fits: {e}"})
+                continue
+
+        if compare and conn_meta.get("misfit"):
+            change = change or conn_meta["misfit"]
+        if in_place and not change:
+            results.append(lost or {
                 "id": conn_id,
                 "status": "ok",
                 "shifted_by": [0.0, 0.0, 0.0],
@@ -2365,7 +2920,7 @@ def check_and_update_bolted_connections(ws, doc, repair: bool = False, places: d
             continue
 
         # a point placement whatever the old one was: `occurrence` and `face` of a hole placement do not belong to it
-        # `start` (0 or less) lies before a plate that was lifted off the others
+        # `start` lies on the first plate, or before a plate that was lifted off the others
         new_placement = {"type": "point", "position": [round(x, 6) for x in g.add(new_pos, g.scale(new_dir, start))],
                          "direction": [round(x, 6) for x in new_dir]}
 
@@ -2413,15 +2968,23 @@ def check_and_update_bolted_connections(ws, doc, repair: bool = False, places: d
         if places is not None:
             places[conn_id] = (new_placement, new_pattern)
 
+        if lost:
+            results.append({**lost, "shifted_by": shifted_by, **({"displaced": displaced} if displaced else {})})
+            continue
+
         if not repair:
             results.append({
                 "id": conn_id,
-                "status": "moved",
+                "status": "stack_changed" if change else "moved",
                 "shifted_by": shifted_by,
                 **({"displaced": displaced} if displaced else {}),
+                **({"error": f"{change}; update_links with repair=True makes the connection again for the plates as they are"} if change else {}),
             })
             continue
 
+        token = _REBUILDING.set(True)
+        faces.clear()  # the rebuild drills the plates
+        records = None
         try:
             new_conn = _edit_bolted_connection(ws, doc.name, conn_id, {"placement": new_placement, "pattern": new_pattern}, keep_parts=True)
             notes = [w for w in new_conn["warnings"] if isinstance(w, str)]
@@ -2429,6 +2992,7 @@ def check_and_update_bolted_connections(ws, doc, repair: bool = False, places: d
                 "id": conn_id,
                 "status": "moved_repaired",
                 "shifted_by": shifted_by,
+                **({"changed": f"{change}; now {new_conn['size']}x{new_conn['screw_length']:g}"} if change else {}),
                 **({"warnings": notes} if notes else {}),
             })
         except Exception as e:
@@ -2436,8 +3000,10 @@ def check_and_update_bolted_connections(ws, doc, repair: bool = False, places: d
                 "id": conn_id,
                 "status": "failed",
                 "shifted_by": shifted_by,
-                "error": str(e),
+                "error": f"{change}: {e}" if change else str(e),
             })
+        finally:
+            _REBUILDING.reset(token)
 
     return results
 

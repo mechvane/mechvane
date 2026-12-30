@@ -1,0 +1,352 @@
+{
+  "id": "kehlnaht_nahtfaktor_zulaessige_spannung_iso5817",
+  "aussage": "Im Maschinenbau gibt es keine Vorschriften für die Schweißnahtberechnung; es sollten jedoch die anderen vorhandenen Regelwerke berücksichtigt werden (Quelle 4). Um die unterschiedliche Güte der Schweißung, Schweißeigenspannungen, Störungen des Kraftlinienverlaufs durch Nahtformen bzw. Kerben, unterschiedliche Nahtsteifigkeiten sowie die geringere Gestaltfestigkeit gegenüber Probestäben abzubilden, wird die zulässige Schweißnahtspannung häufig über den Verschwächungsbeiwert v = v1 · v2 (Produkt aus Nahtbeiwert v1 und Gütebeiwert v2) auf die zulässige Spannung des Grundwerkstoffs bezogen (Quelle 1). Für Bauteile aus Stahl liegt der Nahtbeiwert v1 bei statischer Belastung im Bereich 0,8 bis 1 und beträgt für Kehlnähte bei jeder Beanspruchung v1 = 0,8, berechnet aus der Streckgrenze unter Beachtung einer Sicherheit gegen zu hohe Verformung von S = 1,2 bis 2 (Quelle 2). Bei dynamischer Belastung liegen die Nahtbeiwerte v1 unter den Werten der statischen Belastung, und die zulässige Spannung wird aus der Dauerfestigkeit mit einer Sicherheit gegen Dauerbruch von S = 2 bis 3 berechnet (Quelle 3). Für den Gütebeiwert v2 gelten: Güteklasse I (Schweißer und fehlerfreie Ausführung werksneutral geprüft) v2 = 1; Güteklasse II (Schweißer werksneutral geprüft, aber ohne werksneutralen Nachweis einer fehlerfreien Ausführung) v2 = 0,8; Güteklasse III (Schweißer und fehlerfreie Ausführung werksneutral nicht geprüft) v2 = 0,5 (Quelle 1). In der FKM-Richtlinie fließen zusätzlich der Beanspruchungsfaktor v3 zur Umrechnung von Zugfestigkeit in Schubfestigkeit (Stahl 0,8; Aluminium 0,65) und die Bewertungsgruppe v2 (B, C, D) ein (Quelle 6). Als Anhaltswerte für zulässige Schweißnahtspannungen im Maschinenbau in N/mm² (Bewertungsgruppen B, C, D; Lastfälle ruhend / schwellend / wechselnd; Bauteilwerkstoff S235 / S355) nennt Schweizer-FN für die Doppel-Flachkehlnaht bzw. umlaufende Kehlnaht bei jeder Spannungsart: Bewertungsgruppe B ruhend 140 / 190 N/mm², schwellend 90 / 120 N/mm², wechselnd 50 / 55 N/mm²; Gruppe C ruhend 110 / 150 N/mm², schwellend 70 / 95 N/mm², wechselnd 40 / 45 N/mm²; Gruppe D ruhend 100 / 130 N/mm², schwellend 60 / 85 N/mm², wechselnd 35 / 40 N/mm² (Quelle 4). Für eine Flachkehlnaht gelten entsprechend B: 90 / 110, 60 / 70, 30 / 35 N/mm²; C: 70 / 85, 50 / 55, 25 / 30 N/mm²; D: 60 / 75, 40 / 50, 20 / 25 N/mm², und für eine Hohlkehlnaht B: 120 / 150, 75 / 90, 40 / 45 N/mm²; C: 95 / 120, 60 / 70, 30 / 35 N/mm²; D: 85 / 100, 50 / 60, 25 / 30 N/mm² (Quelle 4). Schweizer-FN nennt zudem bei Belastungsannahmen S = 1,3 (ständige Belastung), S = 1,5 (veränderliche Belastung) und den Werkstoff-Sicherheitsfaktor γM = 1,1 bei abgesicherten Werkstoffwerten (Quelle 4). Die Nahtgüte (Bewertungsgruppen B hoch, C mittel, D niedrig für Unregelmäßigkeiten an Schmelzschweißverbindungen ab Werkstückdicken über 0,5 mm) regelt die Norm DIN EN ISO 5817 (ISO 5817, Quelle 5; in Quelle 6 als DIN EN 25817 genannt).",
+  "werte": [
+    {
+      "name": "Formel Verschwächungsbeiwert v der zulässigen Schweißnahtspannung (inggo.com)",
+      "wert": "v = v1 · v2",
+      "einheit": ""
+    },
+    {
+      "name": "Nahtbeiwert v1 für Bauteile aus Stahl bei statischer Belastung (inggo.com)",
+      "bereich": [
+        0.8,
+        1
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Nahtbeiwert v1 für Kehlnähte bei statischer Belastung, jede Beanspruchung (inggo.com)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Gütebeiwert v2 bei Güteklasse I (Schweißer und Naht werksneutral geprüft, inggo.com)",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Gütebeiwert v2 bei Güteklasse II (Schweißer geprüft, Naht ungeprüft, inggo.com)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Gütebeiwert v2 bei Güteklasse III (Schweißer und Naht ungeprüft, inggo.com)",
+      "wert": 0.5,
+      "einheit": ""
+    },
+    {
+      "name": "Beanspruchungsfaktor v3 Zugfestigkeit zu Schubfestigkeit für Stahl (FKM-Richtlinie, HS Anhalt)",
+      "wert": 0.8,
+      "einheit": ""
+    },
+    {
+      "name": "Beanspruchungsfaktor v3 Zugfestigkeit zu Schubfestigkeit für Aluminium (FKM-Richtlinie, HS Anhalt)",
+      "wert": 0.65,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheit S gegen zu hohe Verformung bei statischer Belastung (inggo.com)",
+      "bereich": [
+        1.2,
+        2
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheit S gegen Dauerbruch bei dynamischer Belastung (inggo.com)",
+      "bereich": [
+        2,
+        3
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsfaktor bei ständiger Belastung S (schweizer-fn.de)",
+      "wert": 1.3,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsfaktor bei veränderlicher Belastung S (schweizer-fn.de)",
+      "wert": 1.5,
+      "einheit": ""
+    },
+    {
+      "name": "Sicherheitsfaktor für Werkstoffunsicherheiten γM bei abgesicherten Werkstoffwerten (schweizer-fn.de)",
+      "wert": 1.1,
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe B, ruhend (S235)",
+      "wert": 140,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe B, ruhend (S355)",
+      "wert": 190,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe B, schwellend (S235)",
+      "wert": 90,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe B, schwellend (S355)",
+      "wert": 120,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe B, wechselnd (S235)",
+      "wert": 50,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe B, wechselnd (S355)",
+      "wert": 55,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe C, ruhend (S235)",
+      "wert": 110,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe C, ruhend (S355)",
+      "wert": 150,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe C, schwellend (S235)",
+      "wert": 70,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe C, schwellend (S355)",
+      "wert": 95,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe C, wechselnd (S235)",
+      "wert": 40,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe C, wechselnd (S355)",
+      "wert": 45,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe D, ruhend (S235)",
+      "wert": 100,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe D, ruhend (S355)",
+      "wert": 130,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe D, schwellend (S235)",
+      "wert": 60,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe D, schwellend (S355)",
+      "wert": 85,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe D, wechselnd (S235)",
+      "wert": 35,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Doppel-Flachkehlnaht / umlaufende Kehlnaht, Bewertungsgruppe D, wechselnd (S355)",
+      "wert": 40,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Flachkehlnaht, Bewertungsgruppen D bis B, ruhend (S235)",
+      "bereich": [
+        60,
+        90
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Flachkehlnaht, Bewertungsgruppen D bis B, ruhend (S355)",
+      "bereich": [
+        75,
+        110
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Flachkehlnaht, Bewertungsgruppen D bis B, schwellend (S235)",
+      "bereich": [
+        40,
+        60
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Flachkehlnaht, Bewertungsgruppen D bis B, schwellend (S355)",
+      "bereich": [
+        50,
+        70
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Flachkehlnaht, Bewertungsgruppen D bis B, wechselnd (S235)",
+      "bereich": [
+        20,
+        30
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Flachkehlnaht, Bewertungsgruppen D bis B, wechselnd (S355)",
+      "bereich": [
+        25,
+        35
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Hohlkehlnaht, Bewertungsgruppen D bis B, ruhend (S235)",
+      "bereich": [
+        85,
+        120
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Hohlkehlnaht, Bewertungsgruppen D bis B, ruhend (S355)",
+      "bereich": [
+        100,
+        150
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Hohlkehlnaht, Bewertungsgruppen D bis B, schwellend (S235)",
+      "bereich": [
+        50,
+        75
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Hohlkehlnaht, Bewertungsgruppen D bis B, schwellend (S355)",
+      "bereich": [
+        60,
+        90
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Hohlkehlnaht, Bewertungsgruppen D bis B, wechselnd (S235)",
+      "bereich": [
+        25,
+        40
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige Schweißnahtspannung Hohlkehlnaht, Bewertungsgruppen D bis B, wechselnd (S355)",
+      "bereich": [
+        30,
+        45
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Mindestwerkstückdicke im Anwendungsbereich DIN EN ISO 5817 (dp-konstruktion.ch)",
+      "wert": 0.5,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Baustahl",
+      "Stahl",
+      "S235",
+      "S355"
+    ],
+    "verfahren": [
+      "Schweißen",
+      "Schmelzschweißen",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Kehlnaht",
+      "umlaufende Kehlnaht",
+      "Welle-Nabe-Verbindung",
+      "Schweißnaht",
+      "Bewertungsgruppe"
+    ],
+    "groesse": [
+      "t > 0,5 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.inggo.com/teachnet/maschinenelemente/schweissen/schweissverbindungen/berechnungsgrundlagen/berechnungsgang-im-allgemeinen-maschinenbau/festigkeitsnachweis-und-zulaessige-spannungen",
+      "stelle": "INGGO teachnet (Steinhilper/Röper) – Festigkeitsnachweis und zulässige Spannungen",
+      "zitat": "Die zulässige Spannung ist vornehmlich von der zulässigen Festigkeit des Grundwerkstoffes bzw. des Schweißzusatzwerkstoffes abhängig, berücksichtigt aber auch besondere schweißtechnische Gesichtspunkte, welche im besonderen die unterschiedliche Güte der Schweißung (Schweißnahtausführung) die Schweißeigenspannungen die Störungen des Kraftlinienverlaufs durch die Nahtformen und/ oder Kerben die unterschiedliche Tragfähigkeit der einzelnen Schweißnähte infolge ihrer unterschiedlichen Steifigkeit sowie die geringere Gestaltfestigkeit der Schweißkonstruktion gegenüber der Festigkeit von Probestäben erfassen. Alle diese Einflüsse werden im Maschinenbau in Ermangelung einer genormten speziellen Berechnungsvorschrift für Schweißverbindungen sehr oft in einem Verschwächungsbeiwert zusammengefasst, der das Verhältnis der für die Schweißnaht zulässigen Spannung zur zulässigen Spannung des Grundwerkstoffes angibt. [...] Der Verschwächungsbeiwert v liegt aufgrund von Erfahrungen mit gleichartig belasteten Schweißkonstruktionen als Produkt von zwei Einzelbeiwerten v1 und v2 vor, die als Nahtbeiwert (Nahtform und Beanspruchungsart!) und als Gütebeiwert (Ausführung der Schweißnaht!) gedeutet werden. Somit gilt: v = v1 · v2 [...] Güteklasse I v2 = 1 Schweißer und fehlerfreie Ausführung der Schweißnaht werksneutral geprüft. Güteklasse II v2 = 0,8 Schweißer werksneutral geprüft, aber werksneutraler Nachweis einer fehlerfreien Ausführung der Schweißnaht nicht durchgeführt. Güteklasse III v2 = 0,5 Schweißer und fehlerfreie Ausführung der Schweißnaht werksneutral nicht geprüft.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.inggo.com/teachnet/maschinenelemente/schweissen/schweissverbindungen/berechnungsgrundlagen/berechnungsgang-im-allgemeinen-maschinenbau/statische-belastung",
+      "stelle": "INGGO teachnet (Steinhilper/Röper) – Statische Belastung",
+      "zitat": "Der Nahtbeiwert v1 für Bauteile aus Stahl liegt im Bereich 0,8 - 1 (siehe folgende Tabelle). [...] Kehlnähte jede Beanspruchung 0,8 Die zulässige Spannung ist aus der Streckgrenze unter Beachtung einer Sicherheit gegen zu hohe Verformung von S = 1,2 bis 2 zu berechnen.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.inggo.com/teachnet/maschinenelemente/schweissen/schweissverbindungen/berechnungsgrundlagen/berechnungsgang-im-allgemeinen-maschinenbau/dynamische-belastung",
+      "stelle": "INGGO teachnet (Steinhilper/Röper) – Dynamische Belastung",
+      "zitat": "Die bei der dynamischen Belastung geltenden Nahtbeiwerte v1 liegen unter den Werten der statischen Belastung. [...] Die zulässige Spannung wird aus der Dauerfestigkeit unter Beachtung einer Sicherheit gegen Dauerbruch von S = 2 bis 3 berechnet.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schweissnaht/schweissverbindung.php",
+      "stelle": "Schweizer-FN – Schweißnahtverbindung, Abschnitte Vorschriften, Zulässige Spannungen und Anhaltswerte für zulässige Spannungen im Maschinenbau",
+      "zitat": "Im Maschinenbau gibt es keine Vorschriften für die Schweißnahtberechnung. Es sollten jedoch die anderen vorhandenen Regelwerke berücksichtigt werden. [...] Sicherheitsfaktoren bei Belastungsannahmen: Ständige Belastung : S = 1,3 Veränderliche Belastung : S = 1,5 Sicherheitsfaktor für Werkstoffunsicherheiten: γ M = 1,1 - bei abgesicherten Werkstoffwerten [...] σ w = zulässige Spannung (N/mm²) [...] Anhaltswerte für zulässige Spannungen im Maschinenbau Nahtart Spannungsart Bewertungsgruppe Lastfall ruhend schwellend wechselnd Bauteilwerkstoff S235 S355 S235 S355 S235 S335 [...] Flachkehlnaht jede B 90 110 60 70 30 35 C 70 85 50 55 25 30 D 60 75 40 50 20 25 Hohlkehlnaht jede B 120 150 75 90 40 45 C 95 120 60 70 30 35 D 85 100 50 60 25 30 Doppel-Flachkehlnaht, umlaufende Kehlnaht jede B 140 190 90 120 50 55 C 110 150 70 95 40 45 D 100 130 60 85 35 40",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.dp-konstruktion.ch/iso-5817-bewertungsgruppen-schweissnahte-erklaert/",
+      "stelle": "DP Konstruktion – ISO 5817: Bewertungsgruppen für Schweißnähte ausführlich erklärt",
+      "zitat": "Die ISO 5817, in Deutschland als DIN EN ISO 5817 veröffentlicht, ist eine internationale Norm, die die Bewertungsgruppen für Unregelmäßigkeiten an Schmelzschweißverbindungen festlegt. [...] Es gibt drei Hauptbewertungsgruppen: B (hoch), C (mittel), D (niedrig). [...] Die Norm gilt für Werkstückdicken über 0,5 mm und verschiedene Schweißprozesse.",
+      "abgerufen": "2026-12-29"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/02_ME_Schweissverbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (Prof. Dr.-Ing. H. Gruss) – Maschinenelemente: Schweißverbindungen, Folien 50–52 und 92",
+      "zitat": "Dynamisches Festigkeitsverhalten (z.B. Dauerschwingfestigkeit) einer Schweißverbindung von Art und Güte der Schweißnaht abhängig. [...] Allgemeine Grundsätze für Schweißnahtgüte (DIN EN 719, DIN EN 25817) beinhalten Anforderungen: [...] (Bachte: Regelung der Fertigungsqualität, aber nicht, ob die konstruktive Ausführung den Anforderungen aus dem Betriebseinsatz entspricht) [...] Bewertungsgruppe D: geringe Beanspruchung, überdimensionierte Bauteile (Verschleiß, Stabilität), Festigkeitswerte betragen nur 50% von B, Geprüfter Schweißer, nur Sichtprüfung. [...] Fazit: - hohe Bewertungsgruppe  höherer Prüfaufwand und Herstellkosten höhere Festigkeits- und Dauerfestigkeitswerte geringere Massen und Werkstoffkosten [...] -Nahtform und Beanspruchungsart durch Beanspruchungsfaktor (in FKM-Richtlinie v3): „Umrechnung“ von Zugfestigkeit in Schub- festigkeit, Stahl: 0,8 / Al: 0,65 -Bewertungsgruppe (in FKM-Richtlinie v2): B, C, D",
+      "abgerufen": "2026-12-29"
+    }
+  ],
+  "begruendung": "Der Verschwächungsbeiwert erfasst im allgemeinen Maschinenbau die Güte der Schweißung, Schweißeigenspannungen, Störungen des Kraftlinienverlaufs durch Nahtformen bzw. Kerben, unterschiedliche Nahtsteifigkeiten sowie die geringere Gestaltfestigkeit gegenüber Probestäben (Quelle 1). Eine höhere Bewertungsgruppe bringt höheren Prüfaufwand und Herstellkosten mit sich, ermöglicht aber höhere Festigkeits- und Dauerfestigkeitswerte, während in Bewertungsgruppe D die Festigkeitswerte nur 50 % von Gruppe B betragen (Quelle 6).",
+  "ausnahmen": "(1) Geltung für dynamische Last und fehlende Normung im Maschinenbau: Der Wert v1 = 0,8 für Kehlnähte gilt bei statischer Belastung, während dynamische Nahtbeiwerte v1 unter den statischen Werten liegen; im Maschinenbau gibt es keine Vorschriften für die Schweißnahtberechnung (Quelle 2, Quelle 3, Quelle 4). (2) Fertigungsqualität statt Konstruktionsnachweis: Die Bewertungsgruppen nach DIN EN 25817 bzw. DIN EN ISO 5817 regeln die Fertigungsqualität hinsichtlich Unregelmäßigkeiten, aber nicht, ob die konstruktive Ausführung den Anforderungen aus dem Betriebseinsatz entspricht (Quelle 5, Quelle 6). (3) Abweichungen der Sicherheitsbeiwerte und Druckfehler in der Tabelle: Quelle 2 nennt statisch S = 1,2 bis 2 und Quelle 3 dynamisch S = 2 bis 3, während Quelle 4 ständige Belastung mit S = 1,3, veränderliche Belastung mit S = 1,5 und den Materialbeiwert γM = 1,1 angibt; im Tabellenkopf von Quelle 4 steht unter „wechselnd“ der Druckfehler „S335“ statt S355 (Quelle 2, Quelle 3, Quelle 4). (4) Gruppe D gegen B: Quelle 6 nennt für D nur 50 % der Festigkeitswerte von B, die Anhaltswerte aus Quelle 4 liegen für D je nach Nahtart und Lastfall bei 62 bis 73 % von B (Quelle 4, Quelle 6).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schweissnaehte_bewertungsgruppen_iso5817"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kehlnaht_korrelationsbeiwert_betaw_en1993_1_8"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "stoffschluessige_welle_nabe_verbindungen_regeln"
+    }
+  ]
+}

@@ -63,8 +63,10 @@
       "id": "f7",
       "frage": "Welche Durchgangsbohrungsdurchmesser gelten für Schrauben nach ISO 273 in den Reihen fein, mittel und grob?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "iso273_durchgangsbohrungen_fein_mittel_grob"
+      ]
     },
     {
       "id": "f8",
@@ -323,8 +325,10 @@
       "id": "f36",
       "frage": "Wie berechnet sich die Durchstanztragfähigkeit Bp,Rd eines Schraubenkopfes oder einer Mutter im Stahlbau nach EN 1993-1-8, und ab welcher Mindestblechdicke ist der Nachweis nicht mehr maßgebend?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "durchstanztragfaehigkeit_bp_rd_mindestblechdicke_ec3"
+      ]
     }
   ],
   "verdrahtet_in": [],

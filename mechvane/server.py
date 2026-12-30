@@ -11,7 +11,7 @@ import struct
 
 from mcp.server.fastmcp import FastMCP, Image
 
-from . import bom, bolted, buch, design_rules, step_import, modeling, geometry as g, iso286, joint_fit, katalog, katalog_suche, links, query, sc_errors, script_scope, sketch_rule, standard_parts, state_delta, themen, tree
+from . import bom, bolted, buch, design_rules, step_import, modeling, geometry as g, interference, iso286, joint_fit, katalog, katalog_suche, links, motion, query, sc_errors, script_scope, sketch_rule, standard_parts, state_delta, themen, tolerance_stack as tol_stack, tree, variables, tolerance_chain as tol_chain, multiply, shaft_calc
 from .documents import ASSEMBLY, PART, Document, Workspace, check_windows_writable, reload_windows
 from .solidcraft import SolidCraftError
 
@@ -121,6 +121,36 @@ def iso_fit(nominal: float, fit: str) -> dict:
     if len(found) > 6:
         out["katalog_weitere"] = f"{len(found) - 6} more entries mention it: knowledge_search"
     return out
+
+
+@mcp.tool()
+def tolerance_stack(links: list[dict], spec: dict | None = None, samples: int = 100000, seed: int = 1) -> dict:
+    """1-D linear tolerance stack-up (worst-case, RSS and Monte-Carlo) for a closing dimension (gap, protrusion).
+    Each link in `links` takes `name`, `nominal` (mm, > 0), `direction` (1 or -1, default 1) and exactly one
+    tolerance: `tol` (±mm), `upper` and `lower` (signed deviations in mm), or `fit` (one ISO 286 class such as
+    'H7' or 'g6'). Optional per link: `distribution` ('normal', 'uniform', 'triangular'; default 'normal') and
+    `cp` (default 1.0, normal only). Optional `spec` (`{"min": ..., "max": ...}` in mm, one side may be omitted)
+    checks worst-case compliance and estimates scrap rates (normal distribution and Monte-Carlo)."""
+    return tol_stack.analyze(links, spec=spec, samples=samples, seed=seed)
+
+
+@mcp.tool()
+def shaft_calculation(segments: list[dict], bearings: list[dict], loads: list[dict], e_modulus: float | None = None,
+                      material: str | None = None, yield_strength: float | None = None, speed_rpm: float | None = None,
+                      notches: list[dict] | None = None, keys: list[dict] | None = None) -> dict:
+    """Stepped shaft on two bearings, from a table (no CAD access): reactions, bending and torsion in two planes, equivalent
+    stress per cross-section, deflection, slope at the bearings, key pressure and basic bearing life (ISO 281).
+    x runs along the shaft from its left end in mm, y and z across it; forces in N and moments in N·m act on the shaft.
+    `segments` from left to right: `length`, `d`, optional `bore`. `bearings`, exactly two: `x`, `locating` (true for the one that
+    takes axial force), for the life also `type` ('ball'/'roller') and `c` (dynamic load rating, N), with axial force also `e`,
+    `x_factor`, `y_factor` from the maker's tables, and `y1_factor` (Y up to Fa/Fr = e) for double-row or spherical roller bearings. `loads`: `name`, `x` and any of `fx`, `fy`, `fz`, `torque`, `my`, `mz`; the torques
+    must add up to 0, and an axial force beside the axis needs its moment as my/mz. Give `e_modulus` (MPa) or `material` (catalog
+    name such as 'C45'); `yield_strength` (MPa) adds a safety against yield, `speed_rpm` the life in hours. `notches`: `x` and your factors
+    `k_bending`, `k_torsion`, `k_axial`. `keys`: `load` (whose torque it carries), `b`, `h`, `t1` in mm, `length` and/or
+    `p_allow_shaft` with `p_allow_hub` (MPa, give the length it needs), `form` (A, B, AB), `count` (1 or 2), `x` (its middle).
+    `not_checked` lists what this leaves open, above all fatigue: pass it on with the result."""
+    return shaft_calc.analyze(segments, bearings, loads, e_modulus=e_modulus, material=material, yield_strength=yield_strength,
+                              speed_rpm=speed_rpm, notches=notches, keys=keys)
 
 
 @mcp.tool()
@@ -620,31 +650,22 @@ def rename_feature(document: str, feature: str, name: str) -> dict:
         raise KeyError(f"feature {feature!r} not found in {document}")
     if name in existing and name != feature:
         raise ValueError(f"another feature is called {name!r}")
+    # before the renaming: a plate can have been exchanged for this part, whose hole of that name need not be the connection's (#499)
+    named = [(d, holes) for d in ws.file_docs() if d.kind == ASSEMBLY and (holes := bolted.holes_named(ws, d, doc, feature))]
     r = doc.session.cmd("timeline.rename", {"feature": feature, "name": name})
     follow = []
-    for other in ws.file_docs():
-        if other.kind == ASSEMBLY:
-            meta = other.metadata()
-            conns = meta.get("bolted_connections", {})
-            changed = False
-            for c in conns.values():
-                for p in c.get("parts", []):
-                    try:
-                        p_file = Path(p.get("file", "")).resolve()
-                        if p_file == doc.path.resolve():
-                            if p.get("hole_feature") == feature:
-                                p["hole_feature"] = name
-                                changed = True
-                            if "hole_features" in p and feature in p["hole_features"]:
-                                p["hole_features"] = [name if f == feature else f for f in p["hole_features"]]
-                                changed = True
-                    except Exception:
-                        pass
-            if changed:
-                # not saved: that would write the user's unsaved work in the assembly, and a part closed without
-                # saving would leave the file naming a hole that does not exist (#426)
-                other.set_metadata(meta)
-                follow.append(other.name)
+    for other, holes in named:
+        meta = other.metadata()
+        for cid, i in holes:
+            p = meta["bolted_connections"][cid]["parts"][i]
+            if p.get("hole_feature") == feature:
+                p["hole_feature"] = name
+            if "hole_features" in p:
+                p["hole_features"] = [name if f == feature else f for f in p["hole_features"]]
+        # not saved: that would write the user's unsaved work in the assembly, and a part closed without
+        # saving would leave the file naming a hole that does not exist (#426)
+        other.set_metadata(meta)
+        follow.append(other.name)
     out = {"feature": feature, "name": name, "result": r}
     if follow:
         out["save_too"] = follow
@@ -712,6 +733,19 @@ def edit_joint(assembly: str, joint: str, params: dict) -> dict:
 
 @mcp.tool()
 @sc_errors.explained
+def multiply_part(assembly: str, occurrence: str, at: list[list[float]] | None = None, preview: bool = False) -> dict:
+    """Put a placed part (pin, bush, foot ...), with its joint, on every equal place of the part it is joined to. The template
+    `occurrence` has exactly one joint, on a round hole or a round stud. Equal means the same diameters, depth, steps, thread and direction;
+    each copy is the template moved, not turned, and its joint keeps type, offset, angle, values and limits and is followed by update_links and
+    check_joints. Returns `placed` (occurrence, joint, `at`), `occupied` (`by` which parts) and `different` (places of the same diameter
+    that do not match, and `why`). `at` [[x, y, z], ...] takes only the places at these points; preview=True changes nothing and
+    lists the `free` ones. All or nothing. `collisions`: what the placed copies run into and the template does not (not known in a
+    preview); they stay placed, delete or move them. Screws belong in bolted_connection."""
+    return multiply.multiply(ws, ws.get(assembly, ASSEMBLY), occurrence, at, preview)
+
+
+@mcp.tool()
+@sc_errors.explained
 def add_constraint(assembly: str, params: dict) -> dict:
     """Constrain two parts by a rule between a reference on each (params as SolidCraft
     assembly.constraint.create takes them: type mate, flush, distance, concentric, insert, parallel,
@@ -756,7 +790,8 @@ def update_links(assembly: str, repair: bool = False) -> dict:
     """Read the linked part files again, check every joint made with add_joint against its part face,
     and check every bolted connection against its geometric anchor. `warnings` lists joints and bolted
     connections that moved or whose anchor is lost, and parts saved or open while rolled back with part_end; repair=true repairs moved joints and rebuilds moved
-    bolted connections at their new anchor position."""
+    bolted connections at their new anchor position, and those whose plates became thicker or thinner (`stack_changed`) with a
+    screw that fits. `hole_missing`: a plate was exchanged for a part without the connection's hole; its `error` says what to do."""
     doc = ws.get(assembly, ASSEMBLY)
     out = links.update_links(ws, doc, repair_moved=repair)
     out["warnings"] += _rolled_back_parts(ln.get("file") for ln in doc.session.cmd("component.links").get("links", []))
@@ -780,6 +815,68 @@ def check_joints(assembly: str, fits: dict[str, str] | None = None) -> dict:
     fits={"Shaft in bearing": "H7/g6"}. `not_checked` says why a joint could not be judged."""
     doc = ws.get(assembly, ASSEMBLY)
     return {"joints": links.check(ws, doc), "fits": joint_fit.check(ws, doc, fits)}
+
+
+@mcp.tool()
+@sc_errors.explained
+def set_variables(assembly: str, values: dict[str, str | float | int | None] | None = None, bind: list[dict] | None = None,
+                  unbind: list[dict] | None = None, overwrite: bool = False) -> dict:
+    """Shared variables: one value in the assembly drives user parameters in several part files. `values`: {"wall": "3 mm", "holes": 4}
+    (lengths and angles with unit; null removes a variable, the parts keep their value). `bind`: [{"variable": "wall", "part": "Plate:1",
+    "parameter": "t"}] (part as an occurrence, in a subassembly "Sub:1/Plate:1"; the parameter takes the variable's value at once);
+    `unbind`: [{"part", "parameter"}]. Writes and saves the part files, then update_links: all or nothing, a part that does not build
+    leaves everything as it was. Refused while a part is open with unsaved changes, and when a bound parameter was changed in the part
+    since (overwrite=True replaces it). With only `assembly` every variable is applied again. `warnings` as in update_links
+    (a joint on a face that moved: update_links with repair=true puts it back); `also_update`: other assemblies that still show the old parts. The assembly is saved unless it had unsaved changes before."""
+    return variables.set_variables(ws, ws.get(assembly, ASSEMBLY), values, bind, unbind, overwrite)
+
+
+@mcp.tool()
+def list_variables(assembly: str) -> dict:
+    """The assembly's shared variables and the part parameters they drive, each with its value in the part and a status: ok, changed
+    (somebody changed it in the part), overridden (the assembly's link sets another value), outdated (the part file is newer than what
+    the assembly shows: update_links), parameter_missing, file_missing, not_in_assembly or unreadable. Changes nothing."""
+    return variables.list_variables(ws, ws.get(assembly, ASSEMBLY))
+
+
+@mcp.tool()
+@sc_errors.explained
+def check_interference(assembly: str, clearance: float = 0.0, tolerance: float = interference.MIN_VOLUME) -> dict:
+    """Do the parts of an assembly run into each other where they stand? `collisions`: pairs that share volume (volume, centre, bbox),
+    screws that stand on the bottom of their hole or, in a bolted_connection, run past its thread. Threads in their tapped hole and the
+    pressed-in inserts of a bolted_connection are `intended`; parts that only touch (up to `tolerance` mm³ in common) are not listed. With `clearance` (mm) also `too_close`: pairs with a smaller gap; parts that touch and the
+    fasteners of a bolted_connection are left out. Bolted connections of subassemblies count too. `status`: ok, fail or incomplete (`not_checked` says which pairs could not be measured). Only the current pose is
+    checked; check_motion does the same along the way a joint moves."""
+    return interference.check(ws, ws.get(assembly, ASSEMBLY), clearance, tolerance)
+
+
+@mcp.tool()
+@sc_errors.explained
+def check_motion(assembly: str, joint: str | None = None, range: list[float] | None = None, value: str | None = None,
+                 travel: float = motion.TRAVEL, tolerance: float = interference.MIN_VOLUME, seconds: float = motion.SECONDS) -> dict:
+    """Do parts run into each other while a joint moves? Drives `joint` (default: every joint that can move, one at a time, the others
+    where they stand) through its limits, a full turn for an angle without limits, or `range` [from, to] in degrees or mm (needed for a
+    travel without limits; `value` names which one when a joint has several). Each motion has `free` (the range around the start in which
+    nothing new collides) and `collisions`: pairs with first_contact, the ranges `between` which they collide and the `worst` pose;
+    `at_start` true means they collide before anything moves (a tight fit), `deeper_from` where such a pair then runs into each other further. `stopped`: a limit or closed loop ends the motion earlier. Threads, inserts
+    and declared contacts count as in check_interference. Between two poses no part travels more than `travel` mm: something thinner can
+    be missed. Works on a copy, the open design does not move. `status`: fail with any collision, else incomplete with anything in `not_checked` (also when `seconds` ran out), else ok."""
+    return motion.check(ws, ws.get(assembly, ASSEMBLY), joint, range, value, travel, tolerance, seconds)
+
+
+@mcp.tool()
+@sc_errors.explained
+def tolerance_chain(assembly: str, start: dict, end: dict, tolerances: dict | None = None, general: str | None = None,
+                    spec: dict | None = None, samples: int = 100000, seed: int = 1) -> dict:
+    """Tolerance chain between two parallel flat faces of an assembly, found over the joints: one dimension per part, nominal sizes from
+    the model. `start` and `end`: {"occurrence": "Plate:1", "face": name from find}. Call it without `tolerances` first: `chain` lists the
+    links and `missing` the tolerances to give, nothing is assumed. `tolerances` per part or joint: ±mm, an ISO 286 class ("h9") or a
+    dict as in tolerance_stack; for a joint on a hole and shaft across the direction the fit ("H7/g6") or its play as ±mm; for a joint on
+    touching faces optionally the gap, {"lower": 0, "upper": 0.1}. `general`: "ISO 2768-m" or "ISO 2768-f" for parts without their own, only
+    when the drawings say so; standard parts always need their own. With everything given `stack` has the result of tolerance_stack, checked against
+    `spec`. `distance_is`: gap (the faces look at each other), outside (they look away: an outer size, or parts that overlap) or step.
+    Refused with a reason: more than one way over the joints, joints that slide or turn in the direction, faces that are not parallel."""
+    return tol_chain.analyze(ws, ws.get(assembly, ASSEMBLY), start, end, tolerances, general, spec, samples, seed)
 
 
 @mcp.tool()
@@ -1161,6 +1258,23 @@ def export_gltf(document: str, path: str) -> dict:
 
 
 @mcp.tool()
+@sc_errors.explained
+def shaft_groove(document: str, kind: str, at: list[float], distance: float | None = None, length: float | None = None,
+                 end: list[float] | None = None, torque: float | None = None, hub_material: str | None = None) -> dict:
+    """Cut a keyway or a retaining ring groove to the standard into a shaft or bore that is there. The dimensions follow from the
+    diameter and come from the knowledge catalog, named with source and check status; a size it does not have is refused.
+    `kind` 'keyway' (DIN 6885-1): in a shaft a form A slot of the key's `length`, in a bore a keyway right through the hub (no distance, no
+    length). 'retaining_ring': DIN 471 on a shaft, DIN 472 in a bore, normal series.
+    `at` is a point on the round face; a keyway lies on that side. `distance` runs from the end of that round (where a chamfer starts) to
+    the near side of the groove; from the nearer end, or the one at the point `end` (a ring groove that is there is no end). A ring too close to a free end is refused.
+    `torque` (Nm) with `hub_material` (steel, cast_iron, malleable_iron, bronze, brass, alu_alcumg, alu_almg, alu_alsi) adds the simplified pressure
+    on the key with its assumptions (shaft keyway only, diameters over 22 mm).
+    The groove is a parametric feature that follows the part; when the diameter leaves the table row it was made for or the round gets too short, run and check_design say so."""
+    from . import shaft_groove as grooves
+    return grooves.cut(ws.get(document, PART), kind, at, distance=distance, length=length, end=end, torque=torque, hub_material=hub_material)
+
+
+@mcp.tool()
 def check_design(document: str, profile: str | None = None, build_direction: str = "+Z",
                  material: str | None = None, remember: bool = False, verbose: bool = False) -> dict:
     """Check a part against design rules (wall thickness, hole edge distance, thread depth, printability).
@@ -1169,10 +1283,13 @@ def check_design(document: str, profile: str | None = None, build_direction: str
     `material` (steel, cast_iron, alu, alu_wrought, alu_cast, brass, ...) sets the thread engagement depth
     from the same table as bolted_connection; without it the material saved in the part file applies,
     then the material assigned to the bodies (SolidCraft material.assign), else the profile's 1.5 × d.
+    With profile cnc_alu it also sets the edge distance of smooth through holes in steel (1.2 × d) and the wall in plastic (1.5 mm); such findings
+    name the material, and `material_limits` says where less is asked for than by the profile.
     `remember=True` saves the given profile and material in the part file (the review page shows and
     uses them too).
     `verbose=True` includes full findings and rule sources for passing ('ok') checks as well; by default
-    passing checks are counted per rule (`ok_count`) and only warnings/failures include findings and sources."""
+    passing checks are counted per rule (`ok_count`) and only warnings/failures include findings and sources.
+    `not_checked`, if present, names what could not be measured and why; the verdict does not cover it: tell the user."""
     vec = design_rules.parse_build_direction(build_direction, allow_vector=False)
     doc = ws.get(document, PART)
     if remember:

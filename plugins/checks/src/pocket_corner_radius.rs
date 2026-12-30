@@ -8,6 +8,20 @@ const CATALOG_ENTRY: &str = include_str!("../../../katalog/eintraege/cnc/innenra
 pub const RULE: &str = "pocket_corner_radius";
 const DEFAULT_MIN: f64 = 1.5;
 
+/// design_rules._sharp_at_round: a flat and a round wall along the tool meet at `mid` in an inside corner, not in one line (a slot's
+/// end) (#477): from the edge the round wall leads to the open side of the flat one, by more than 10 degrees.
+fn sharp_at_round(n: V, flat: &Value, round: &Value, mid: V, tool: V) -> bool {
+    let (Some(cyl), Some(cf), Some(cr)) = (cyl_of(round), v(&flat["centroid"]), v(&round["centroid"])) else { return false };
+    let axis = unit(cyl.axis);
+    // a narrow piece of a cylinder carries a plane_normal too: two pieces of one round meet at a seam, not in a corner
+    if truthy(&flat["cylinder"]) || dot(n, tool).abs() >= 0.1 || dot(axis, tool).abs() <= 0.9 { return false }
+    let out = sub(mid, cyl.origin);
+    let mut along = unit(cross(axis, sub(out, scale(axis, dot(out, axis)))));
+    if dot(along, sub(cr, mid)) < 0.0 { along = scale(along, -1.0) }
+    let back = dot(along, sub(cf, mid)) > 0.0; // folded back over the flat wall: a corner under 90 degrees
+    dot(along, n) > if back { 1e-3 } else { 10f64.to_radians().sin() }
+}
+
 pub fn check(design: &Design, profile: &Profile) -> Value {
     let src = rule_source(CATALOG_ENTRY);
     let mut findings = Vec::new();
@@ -97,19 +111,26 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                 let ename = e["name"].as_str();
                 let mut t: Vec<String> = e["touches"].as_array()
                     .map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect()).unwrap_or_default();
-                if t.is_empty() { if let Some(n) = ename.filter(|n| n.contains('|')) { t = n.split('|').map(str::to_string).collect() } }
+                if t.is_empty() { if let Some(n) = ename.filter(|n| n.contains('|')) { t = edge_base(n).split('|').map(str::to_string).collect() } }
                 if t.len() < 2 { continue }
                 let (Some(f1), Some(f2)) = (f_map.get(&t[0]), f_map.get(&t[1])) else { continue };
-                let (Some(n1), Some(n2)) = (v(&f1["plane_normal"]), v(&f2["plane_normal"])) else { continue };
-                if dot(n1, tool).abs() >= 0.1 || dot(n2, tool).abs() >= 0.1 { continue }
                 let mid = scale(add(p1, p2), 0.5);
-                let (Some(c1), Some(c2)) = (centroid_or_point(f1), centroid_or_point(f2)) else { continue };
-                if dot(sub(c1, mid), n2) > 0.1 && dot(sub(c2, mid), n1) > 0.1 {
+                let (sharp, angle) = match (v(&f1["plane_normal"]), v(&f2["plane_normal"])) {
+                    (Some(n1), Some(n2)) => {
+                        if dot(n1, tool).abs() >= 0.1 || dot(n2, tool).abs() >= 0.1 { continue }
+                        let (Some(c1), Some(c2)) = (centroid_or_point(f1), centroid_or_point(f2)) else { continue };
+                        (dot(sub(c1, mid), n2) > 0.1 && dot(sub(c2, mid), n1) > 0.1, "90° ")
+                    }
+                    (Some(n), None) => (sharp_at_round(n, f1, f2, mid, tool), ""),
+                    (None, Some(n)) => (sharp_at_round(n, f2, f1, mid, tool), ""),
+                    _ => continue,
+                };
+                if sharp {
                     findings.push(finding(json!({
                         "rule": RULE,
                         "status": "fail",
                         "location": {"point": mid, "edge": e["name"]},
-                        "message": format!("Sharp vertical inside corner at {} (radius 0 mm < {min_r:.2} mm): CNC end mills cannot cut sharp 90° internal corners; add a fillet or relief (Hubs CNC guide)", ename.unwrap_or("edge")),
+                        "message": format!("Sharp vertical inside corner at {} (radius 0 mm < {min_r:.2} mm): CNC end mills cannot cut sharp {angle}internal corners; add a fillet or relief (Hubs CNC guide)", ename.unwrap_or("edge")),
                         "value": 0.0,
                         "threshold": round4(min_r),
                     }), &src));

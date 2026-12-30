@@ -124,10 +124,15 @@ def _format_check_short(result: dict) -> str:
         lines.append(line)
     lines.extend(_format_private_lines(result))
     lines.extend(f"[WARN] {w}" for w in result.get("warnings") or [])
+    lines.extend(_format_not_checked(result))
     if result.get("material"):
         lines.append(f"material: {result['material']}")
     lines.append(result["summary"])
     return "\n".join(lines)
+
+
+def _format_not_checked(result: dict) -> list[str]:
+    return [f"[NOT CHECKED] {n['rule']}: {n['message']}" for n in result.get("not_checked") or []]
 
 
 def _format_private_lines(result: dict) -> list[str]:
@@ -190,6 +195,7 @@ def _format_check_text(result: dict, short: bool = False) -> str:
         return _format_check_short(result)
     lines = [result["summary"]]
     lines.extend(f"[WARN] {w}" for w in result.get("warnings") or [])
+    lines.extend(_format_not_checked(result))
     lines.extend(_format_private_lines(result))
     if result.get("material"):
         mat_src = result.get("material_source")

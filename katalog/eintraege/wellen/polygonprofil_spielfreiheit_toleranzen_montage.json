@@ -1,0 +1,160 @@
+{
+  "id": "polygonprofil_spielfreiheit_toleranzen_montage",
+  "aussage": "Eine generelle Spielfreiheit von Polygonprofilen ist nicht belegt. P3G-Profile nach DIN 32711 zentrieren Welle und Nabe unter Drehmoment selbst und verklemmen sie bei den DIN-Größen wegen der relativ kleinen Exzentrizität e = Zahnhöhe / 2 unter Torsion; bei wechselnder Last löst sich die Klemmung, und bei Drehrichtungsumkehr entstehen Gleitverschleiß, Aufweitung und Verdrehspiel (Quelle 1). Ein spielfreier Sitz mit zusätzlichem Kraftschluss ergibt sich bei konisch ausgeführtem Wellenprofil beim Aufpressen der Nabe (Quelle 2). Bei INKOMA wird das P3G-Wellenprofil geschliffen, das Nabenprofil teils geräumt oder gefräst; sehr gute Rundlaufeigenschaften ergeben sich, wenn Welle und Nabe geschliffen sind (Quelle 4). Für P3G-Verbindungen nach DIN 32711 nennt INKOMA die Paarung DM H7 in der Nabe (z. B. +0,018 / 0 mm bei DM = 14 bis 18 mm; +0,021 / 0 mm bei DM = 22 bis 28 mm; +0,025 / 0 mm bei DM = 32 bis 36 mm) und DM g6 auf der geschliffenen Welle (z. B. -0,006 / -0,017 mm bei DM = 14 bis 18 mm; -0,007 / -0,020 mm bei DM = 22 bis 28 mm; -0,009 / -0,025 mm bei DM = 32 bis 45 mm; -0,010 / -0,029 mm bei DM = 55 bis 65 mm) (Quelle 5). In der Nabe gelten außerdem +0,025 / 0 mm auch bei DM = 40 und 45 mm und +0,030 / 0 mm bei DM = 55 bis 65 mm (Quelle 5). Rechnerisch ist H7/g6 eine Spielpassung (bei DM = 14 bis 18 mm 0,006 bis 0,035 mm Spiel): Sie erlaubt die Montage, ist also im unbelasteten Zustand nicht spielfrei. Für gezogene P4C-Wellen (für unter Drehmoment längsverschiebbare Verbindungen, Welle gezogen oder geschliffen, Nabe geräumt oder erodiert) nennt INKOMA Geradheits- und Verwindungstoleranzen von höchstens 1 mm/m bzw. 1 °/m (Quelle 6, Quelle 7). Zudem lässt sich durch Kombination einer Polygonhülse mit einem Klemmring die Sitzqualität gezielt als drehspielarmer, Übergangs- oder Festsitz einstellen (Quelle 3).",
+  "werte": [
+    {
+      "name": "Passungssystem P3G mittlerer Durchmesser DM (DIN 32711, Nabe / Welle, INKOMA)",
+      "wert": "H7 / g6",
+      "einheit": ""
+    },
+    {
+      "name": "Wellen-Abmaß DM g6 bei DM = 14 bis 18 mm (P3G geschliffen, INKOMA)",
+      "bereich": [
+        -0.017,
+        -0.006
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellen-Abmaß DM g6 bei DM = 22 bis 28 mm (P3G geschliffen, INKOMA)",
+      "wert": "-0,007 / -0,020",
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellen-Abmaß DM g6 bei DM = 32 bis 45 mm (P3G geschliffen, INKOMA)",
+      "bereich": [
+        -0.025,
+        -0.009
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Wellen-Abmaß DM g6 bei DM = 55 bis 65 mm (P3G geschliffen, INKOMA)",
+      "bereich": [
+        -0.029,
+        -0.01
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Naben-Abmaß DM H7 bei DM = 14 bis 18 mm (P3G-Hülse, INKOMA)",
+      "bereich": [
+        0,
+        0.018
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Naben-Abmaß DM H7 bei DM = 22 bis 28 mm (P3G-Hülse, INKOMA)",
+      "bereich": [
+        0,
+        0.021
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Naben-Abmaß DM H7 bei DM = 32 bis 45 mm (P3G-Hülse, INKOMA)",
+      "bereich": [
+        0,
+        0.025
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Naben-Abmaß DM H7 bei DM = 55 bis 65 mm (P3G-Hülse, INKOMA)",
+      "wert": "+0,030 / 0",
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Geradheitsabweichung gezogene P4C-Welle (INKOMA)",
+      "wert": 1,
+      "einheit": "mm/m"
+    },
+    {
+      "name": "Maximale Verwindung gezogene P4C-Welle (INKOMA)",
+      "wert": 1,
+      "einheit": "°/m"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "C45",
+      "42CrMo4",
+      "Bronze"
+    ],
+    "verfahren": [
+      "Polygonschleifen",
+      "Räumen",
+      "Fräsen",
+      "Kaltziehen"
+    ],
+    "feature": [
+      "Polygonprofil",
+      "P3G",
+      "P4C",
+      "Welle-Nabe-Verbindung",
+      "DIN 32711",
+      "DIN 32712"
+    ],
+    "groesse": [
+      "DM = 14..65 mm"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.hexagon.de/info182/index_d.htm",
+      "stelle": "HEXAGON Infobrief Nr. 182 (Juli/August 2020) – Abschnitt „WN6: Einsatzmöglichkeit von P3G-Polygonprofilen“",
+      "zitat": "In der DIN 32711 steht, dass P3G-Profile nicht geeignet sind für unter Drehmoment längsverschiebbare Verbindungen. Wieso das so ist, steht davor als Vorteil: Selbstzentrierung von Welle und Nabe unter Drehmoment. Tatsächlich ist die Exzentrizität (e=Zahnhöhe/2) der DIN-Größen relativ klein, vermutlich wegen der Herstellbarkeit mit Polygonschleifmaschinen. Deshalb verklemmen sich Welle und Nabe bei Torsion. Bei wechselnder Last ist das nicht so gut: dann löst sich die Klemmung und verklemmt auf der anderen Seite. Gleitverschleiß, Aufweitung und Verdrehspiel sind die Folgen bei Drehrichtungsumkehr.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://de.wikipedia.org/wiki/Polygonprofil",
+      "stelle": "Wikipedia – Polygonprofil, Abschnitt „Aufbau“",
+      "zitat": "Zusätzlich kann das Polygonprofil der Welle konisch ausgeführt werden. Dadurch ergibt sich beim Aufpressen einer entsprechenden Nabe ein spielfreier Sitz mit zusätzlichem Kraftschluss.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.inkoma-albert.com/wp-content/uploads/2024/04/INKOMA_GROUP_INKOMA_Welle-Nabe_Verbindungen.pdf",
+      "stelle": "INKOMA – Welle-Nabe-Verbindungen, Produktbeschreibung (S. 370)",
+      "zitat": "Durch Kombination der Hülsen mit einem Klemmring kann z.B. die Qualität des erforderlichen Sitzes (drehspielarmer, Übergangs- oder Festsitz) leicht eingestellt werden.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.inkoma-albert.com/wp-content/uploads/2024/04/INKOMA_GROUP_INKOMA_Welle-Nabe_Verbindungen.pdf",
+      "stelle": "INKOMA – Welle-Nabe-Verbindungen, Produktbeschreibung P3G-Polygonprofil (S. 371)",
+      "zitat": "1. Das P3G-Polygonprofil eignet sich für ruhende Welle-Nabe Verbindungen. D.h. es ist nicht geeignet für unter Drehmoment längsverschiebbare Verbindungen. 2. Selbstzentrierend 3. Gegenüber Keilwellenprofilen gleicher Größe hat das INKOMA P3G-Polygonprofil eine um 30 % höhere Dauerfestigkeit. 4. Das Profil der Welle wird grundsätzlich durch Schleifen hergestellt. 5. Beim Nabenprofil kann die Herstellung teils durch Räumen oder Fräsen erfolgen. 6. Sehr gute Rundlaufeigenschaften, wenn Welle und Nabe durch Schleifen hergestellt werden.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.inkoma-albert.com/wp-content/uploads/2024/04/INKOMA_GROUP_INKOMA_Welle-Nabe_Verbindungen.pdf",
+      "stelle": "INKOMA – Welle-Nabe-Verbindungen, Maß- und Toleranztabellen P3G-Welle (S. 374) und P3G-Hülse (S. 375)",
+      "zitat": "DM DM g6 d1 d2 e R r [...] P3-14 14 -0,006 / -0,017 [...] P3-18 18 -0,006 / -0,017 [...] P3-22 22 -0,007 / -0,020 [...] P3-28 28 -0,007 / -0,020 [...] P3-32 32 -0,009 / -0,025 [...] P3-45 45 -0,009 / -0,025 [...] P3-55 55 -0,010 / -0,029 [...] P3-65 65 -0,010 / -0,029 [...] DM H7 [...] 14 +0,018 / 0 [...] 18 +0,018 / 0 [...] PH-3-22 22 +0,021 / 0 [...] PH-3-28 28 +0,021 / 0 [...] PH-3-32 32 +0,025 / 0 [...] PH-3-36 36 +0,025 / 0 [...] PH-3-40 40 +0,025 / 0 [...] PH-3-45 45 +0,025 / 0 [...] PH-3-55 55 +0,030 / 0 [...] PH-3-65 65 +0,030 / 0",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.inkoma-albert.com/wp-content/uploads/2024/04/INKOMA_GROUP_INKOMA_Welle-Nabe_Verbindungen.pdf",
+      "stelle": "INKOMA – Welle-Nabe-Verbindungen, P4C-Polygon – Welle (kaltgezogen) (S. 383)",
+      "zitat": "Standardmäßig in Längen von max. 4-6 m lieferbar oder nach Ihren Zeichnungen bearbeitet. Geradheit: ≤1 mm / m, Verwindung: ≤1° / m",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.inkoma-albert.com/wp-content/uploads/2024/04/INKOMA_GROUP_INKOMA_Welle-Nabe_Verbindungen.pdf",
+      "stelle": "INKOMA – Welle-Nabe-Verbindungen, Produktbeschreibung P4C-Polygonprofil (S. 380) und Überschrift P4C-Polygonprofil DIN 32712",
+      "zitat": "1. Das P4C-Polygonprofil eignet sich für Welle- Nabe-Verbindungen, die axial verschoben werden. Besonders für Anwendungen, die unter Dreh- moment längs verschoben werden. 2. Selbstzentrierend 3. Gegenüber Keilwellenprofilen gleicher Größe hat das INKOMA P4C-Polygonprofil eine um 30 % höhere Dauerfestigkeit. 4. Die P4C-Polygonwelle kann gezogen oder geschliffen ausgeführt werden. 5. Die Innenprofile der Naben werden wirtschaftlich durch Räumen oder Erodieren hergestellt, ein Schleifen ist nicht möglich. [...] P4C-Polygonprofil DIN 32712",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "Unter Drehmoment zentrieren sich Welle und Nabe und verklemmen bei den DIN-Größen wegen der kleinen Exzentrizität (Quelle 1); diese Klemmung hält nur bei gleichbleibender Lastrichtung. Spielfrei auch ohne Last wird der Sitz erst durch eine konische Ausführung mit Aufpressen (Quelle 2). Für die Fertigung nennt INKOMA Schleifen der Welle sowie Räumen oder Fräsen der Nabe (Quelle 4) und die Toleranzen DM g6 (Welle) und DM H7 (Nabe) (Quelle 5).",
+  "ausnahmen": "(1) Wechselnde Drehrichtung und Längsverschiebbarkeit: Genormte P3G-Profile sind nicht für unter Drehmoment längsverschiebbare Verbindungen geeignet; bei wechselnder Last löst sich die Klemmung und verklemmt auf der Gegenseite, was zu Gleitverschleiß, Aufweitung und Verdrehspiel führt, während für unter Drehmoment axial verschiebbare Verbindungen P4C-Profile eingesetzt werden (Quelle 1, Quelle 4, Quelle 7). (2) Einstellbarer Sitz und gezogene P4C-Profile: Über eine Polygonhülse mit Klemmring lässt sich der Sitz als drehspielarmer, Übergangs- oder Festsitz einstellen, während gezogene P4C-Wellen Geradheits- und Verwindungstoleranzen bis 1 mm/m bzw. 1 °/m aufweisen und bei P4C-Naben ein Schleifen nicht möglich ist (Quelle 3, Quelle 6, Quelle 7). (3) Weitergehende normierte Form- und Exzentrizitätstoleranzen aus den kostenpflichtigen Normen DIN 32711 und DIN 32712 sind in den frei zugänglichen Quellen nicht veröffentlicht (nicht belegt) (Quelle 1, Quelle 5).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
+    }
+  ]
+}

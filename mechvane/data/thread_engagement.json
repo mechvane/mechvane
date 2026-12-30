@@ -1,10 +1,11 @@
 {
- "_comment": "Shared by mechvane/hole_tables.py, mechvane/design_rules.py and the checks plugin (plugins/checks/src/thread_depth.rs, include_str). One table, no second truth (#372). engagement_depths: minimum thread engagement as factor x nominal diameter by material group (the Python error message lists the groups in this order, the plugin's alphabetically); aliases: spellings and SolidCraft material names -> group; blind_hole_overhang: drilled depth of a tapped blind hole beyond its thread in mm, also read by plugins/bolted (#424); iso_metric_threads: [nominal diameter, pitch, tap drill diameter] in mm.",
+ "_comment": "Shared by mechvane/hole_tables.py, mechvane/design_rules.py and the checks plugin (plugins/checks/src/thread_depth.rs, include_str). One table, no second truth (#372). engagement_depths: minimum thread engagement as factor x nominal diameter by material group (the Python error message lists the groups in this order, the plugin's alphabetically); aliases: spellings and SolidCraft material names -> group; blind_hole_overhang: drilled depth of a tapped blind hole beyond its thread in mm, also read by plugins/bolted (#424); iso_metric_threads: [nominal diameter, pitch, tap drill diameter] in mm; any_thread: the factor also holds for inch threads, because the rule of thumb of EcomFasteners (1 x d in steel, 1.5 in cast iron and brass, 2 in aluminium, https://www.ecomfasteners.com/pages/thread-engagement-chart), which speaks of the nominal diameter of any bolt, gives the same factor; without it the factor is one for metric threads only (#476); head_recess: a bolt's clearance hole (ISO 273 fine to coarse), the diameter of its head recess (head diameter ISO 4762 + 1 to DIN 974-1 without washer) and its depth (head height ISO 4762 + 0.4 to + 1), each from and to in mm, narrow on purpose: a dowel, bearing or insert seat has other measures (#476).",
  "engagement_depths": {
   "steel": {
    "factor": 1.0,
    "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): S235, Rm > 360",
-   "verified": true
+   "verified": true,
+   "any_thread": true
   },
   "cast_iron": {
    "factor": 1.0,
@@ -14,7 +15,8 @@
   "alu": {
    "factor": 2.0,
    "source": "Bossard, Technische Information Einschraubtiefe 01/2025, Tabelle 8.8 Regelgewinde (https://assets.eu.ctfassets.net/0vp0u5uh75zd/3wPlDC2XQOYT3XOdwCk6lz/78349182054251c341bf2565b01f69c9/052_Einschraubtiefe_Fastening_DE_01_2025.pdf): AlMg3 F18 (softest aluminium row), used when the alloy is unknown",
-   "verified": true
+   "verified": true,
+   "any_thread": true
   },
   "alu_cast": {
    "factor": 2.0,
@@ -30,7 +32,8 @@
   "brass": {
    "factor": 1.5,
    "source": "EcomFasteners, Thread Engagement Chart (https://www.ecomfasteners.com/pages/thread-engagement-chart): about 1.5x in cast iron, brass or bronze; a rule of thumb without a property class",
-   "verified": true
+   "verified": true,
+   "any_thread": true
   },
   "plastic": {
    "factor": 2.5,
@@ -87,6 +90,16 @@
    "M10": 7.3,
    "M12": 8.3
   }
+ },
+ "head_recess": {
+  "M2.5": [2.7, 3.1, 5.5, 5.5, 2.9, 3.5],
+  "M3": [3.2, 3.6, 6.5, 6.5, 3.4, 4.0],
+  "M4": [4.3, 4.8, 8.0, 8.0, 4.4, 5.0],
+  "M5": [5.3, 5.8, 9.5, 10.0, 5.4, 6.0],
+  "M6": [6.4, 7.0, 11.0, 11.0, 6.4, 7.0],
+  "M8": [8.4, 10.0, 14.0, 15.0, 8.4, 9.0],
+  "M10": [10.5, 12.0, 17.0, 18.0, 10.4, 11.0],
+  "M12": [13.0, 14.5, 19.0, 20.0, 12.4, 13.0]
  },
  "iso_metric_threads": [
   [

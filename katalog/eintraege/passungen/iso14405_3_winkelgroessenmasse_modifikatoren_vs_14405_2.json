@@ -1,0 +1,126 @@
+{
+  "id": "iso14405_3_winkelgroessenmasse_modifikatoren_vs_14405_2",
+  "aussage": "DIN EN ISO 14405-3 legt Spezifikationsoperatoren (Tolerierungsregeln) für Winkelgrößenmaße (Kegel, Kegelstumpf, Keil) fest (Quelle 1). Gegenüber DIN EN ISO 14405-2 für nicht-lineare Größenmaße bzw. Nicht-Größenmaße (Mittenabstände, Stufenmaße, Radien, Bogenmaße, Fasen, Konturen) ermöglicht ISO 14405-3 eine Klassifizierung der funktionalen Anforderungen über einen Default- und spezielle Spezifikationsoperatoren mit geringer Spezifikationsmehrdeutigkeit, während bei Nicht-Größenmaßen nach ISO 14405-2 Maßtoleranzen mehrdeutig bleiben und geometrische Tolerierung (Form- und Lagetoleranzen) vorzuziehen ist (Quelle 1, Quelle 3). Als ISO-Default-Spezifikationsoperator gilt das Zweilinien-Winkelgrößenmaß (Quelle 4). Modifikatoren nach DIN EN ISO 14405-3: (1) Örtlich (Zwei-Linien): LC (Minimax), LG (Gauß / kleinste Abweichungsquadrate); (2) Global: GG (Gauß), GC (Minimax); (3) Rangordnung (ergänzend): SX (Max), SN (Min), SA (Mittelwert), SM (Median), SD (Spannweitenmitte), SR (Spanne), SQ (Standardabweichung); (4) Bereich/Element/Zustand: SCS (festgelegter Querschnitt), CT (gemeinsam toleriert), F (freier Zustand) und Teilbereiche wie /20 bzw. /30° (Quelle 2, Quelle 5, Quelle 6).",
+  "werte": [
+    {
+      "name": "Gegenstand ISO 14405-3",
+      "wert": "Winkelgrößenmaße (Kegel, Kegelstumpf, Keil)",
+      "einheit": ""
+    },
+    {
+      "name": "Default-Operator ISO 14405-3",
+      "wert": "Zweilinien-Winkelgrößenmaß",
+      "einheit": ""
+    },
+    {
+      "name": "Örtliche Zwei-Linien-Modifikatoren",
+      "wert": "LC (Minimax), LG (Gauß)",
+      "einheit": ""
+    },
+    {
+      "name": "Globale Modifikatoren",
+      "wert": "GG (Gauß), GC (Minimax)",
+      "einheit": ""
+    },
+    {
+      "name": "Rangordnungs-Modifikatoren",
+      "wert": "SX, SN, SA, SM, SD, SR, SQ",
+      "einheit": ""
+    },
+    {
+      "name": "Bereichs-/Elementmodifikatoren",
+      "wert": "SCS, CT, F, /20, /30°",
+      "einheit": ""
+    },
+    {
+      "name": "Gegenstand ISO 14405-2",
+      "wert": "Nicht-Größenmaße (Mittenabstände, Stufenmaße, Radien, Fasen, Konturen)",
+      "einheit": ""
+    },
+    {
+      "name": "Grundregel ISO 14405-2",
+      "wert": "Keine Operatoren; geometrische Tolerierung vorziehen",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Technisches Zeichnen",
+      "CNC-Drehen",
+      "CNC-Fräsen",
+      "Koordinatenmesstechnik"
+    ],
+    "feature": [
+      "Winkelgrößenmaß",
+      "Kegel",
+      "Kegelstumpf",
+      "Keil",
+      "Modifikationssymbol"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/Downloads/L%C3%A4ngen-%20und%20Winkelma%C3%9Ftoleranzen/2026_06_GPS_04_Dimensionelle%20Tolerierung_ISO%2014405.pdf&cid=2845",
+      "stelle": "Quality Office – ISO-GPS: Dimensionelle Tolerierung nach DIN EN ISO 14405, Kap. 1.1 (Stand 06-2026)",
+      "zitat": "DIN EN ISO 14405-2 legt Tolerierungsregeln (geometrische Tolerierung) für nicht-lineare Größenmaße fest. Nicht-lineare Größenmaße sind z.B.: Lineare oder winklige Mittenabstände Stufenmaße Radien, Bogenmaße Fasen, Abschrägungen Maße zur Bestimmung von Profilformen und Konturen Hier führen Maßtoleranzen zu einer Spezifikationsmehrdeutigkeit. Deshalb ist die „geometrische Tolerierung“ (Form- und Lagetoleranzen) der Maßtolerierung vorzuziehen! DIN EN ISO 14405-3 legt Spezifikationsoperatoren (Tolerierungsregeln) für Winkelgrößenmaße fest. Winkelgrößenmaße sind die Maße von Geometrieelementen (Größenmaßelemente) wie: Kegel Kegelstumpf Keil",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/Downloads/L%C3%A4ngen-%20und%20Winkelma%C3%9Ftoleranzen/2026_06_GPS_04_Dimensionelle%20Tolerierung_ISO%2014405.pdf&cid=2845",
+      "stelle": "Quality Office – ISO-GPS: Dimensionelle Tolerierung nach DIN EN ISO 14405, Kap. 1.5 Fußnote 1",
+      "zitat": "1) Das Rangordnungswinkelgrößenmaß kann zusätzlich zum berechneten Teilbereich-Winkelgrößenmaß oder globalen Teilbereich-Winkelgrößenmaß oder örtlichen Winkelgrößenmaß verwendet werden.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.toleranzen-beratung.de/infothek/iso-gps/",
+      "stelle": "Steinbeis-Beratungszentrum toleranzen-beratung.de – ISO GPS, Kap. 6.1",
+      "zitat": "Winkelgrößenmaße: Klassifizierung der funktionalen Anforderungen möglich, daher in ISO 14405-3 (ISO-GPS-Norm) Definition eines standardmäßigen (Default-)Spezifikationsoperators sowie diverser spezieller Spezifikationsoperatoren. Die Spezifikation einer grundlegenden Größenmaßspezifikation für Winkelgrößenmaße führt daher zu einer geringen Spezifikationsmehrdeutigkeit [...] Nicht-Größenmaße (u. a. lineare Abstände, Radien, Winkelabstände): Klassifizierung der funktionalen Anforderungen nicht möglich, daher ist die Definition eines standardmäßigen (Default-)Spezifikationsoperators nicht sinnvoll sowie diverser spezieller Spezifikationsoperatoren nicht möglich. [...] Mit Ausnahme von linearen Größenmaßelementen und Winkelgrößenmaßelementen ist die Beschreibung der funktionalen Anforderungen nur mit Hilfe geometrischer Toleranzen und den darauf basierenden Operatoren möglich.",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.toleranzen-beratung.de/online-seminare/offene-online-seminare/mass-form-und-lagetoleranzen-iso-gps-vertiefungsseminar/",
+      "stelle": "Steinbeis-Beratungszentrum toleranzen-beratung.de – Vertiefungsseminar ISO GPS",
+      "zitat": "Winkelgrößenmaße (ISO 14405-3:2016): Zweilinien-Winkelgrößenmaß (ISO-Default-Spezifikationsopera­tor), Modifikato­ren für Winkelgrößenmaße (z. B. LG, GG, GC) und Rangordnungs-Winkelgrößenmaße, Bei­spiele",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://wiki.elias-gmbh.de/de/infra-convert/user/terms.html",
+      "stelle": "ELIAS GmbH infra CONVERT Dokumentation – Modifikatoren für Winkelgrößenmaße (DIN EN ISO 14405-3:2017-07)",
+      "zitat": "Modifikatoren für Winkelgrößenmaße (nach DIN EN ISO 14405-3:2017-07; Merkmalsklasse: Winkel) LC Zwei-Linien-Winkelgrößenmaß mit Minimax-Assoziationskriterium LG Zwei-Linien-Winkelgrößenmaß mit Assoziationskriterium kleinste Abweichungsquadrate GG Globales Winkelgrößenmaß mit Assoziationskriterium kleinste Abweichungsquadrate GC Globales Winkelgrößenmaß mit Minimax-Assoziationskriterium SX Größtes Winkelgrößenmaß SN Kleinstes Winkelgrößenmaß SA Mittleres Winkelgrößenmaß SM Median Winkelgrößenmaß SD Mittelwert aus größtem und kleinsten Winkelgrößenmaß SR Spanne der Winkelgrößenmaße SQ Standardabweichung der Winkelgrößenmaße SCS Festgelegte Querschnittsfläche CT Gemeinsam toleriertes Winkelgrößenmaßelement F Bedingung des freien Zustands",
+      "abgerufen": "2026-12-26"
+    },
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/steckbriefe/GPS-Symbole/GPS_Symbole_Abk%C3%BCrzungen_Bezeichnungen_2026_06_01.pdf&cid=2849",
+      "stelle": "Quality Office – Symbole, Abkürzungen und Benennungen (Stand 01.06.2025), S. 7",
+      "zitat": "beliebiger eingeschränkter Teilbereich DIN EN ISO 14405-1 /20 eines Geometrieelementes/Winkelgrößenmaßelementes DIN EN ISO 14405-3 beliebiger eingeschränkter Teilbereich eines /30° Winkelgrößenmaßelementes DIN EN ISO 14405-3",
+      "abgerufen": "2026-12-26"
+    }
+  ],
+  "begruendung": "Winkelgrößenmaße erlauben über Default- und spezielle Operatoren eine funktionsgerechte Tolerierung mit geringer Mehrdeutigkeit (Quelle 1, Quelle 3). Nicht-Größenmaße (ISO 14405-2) sind dagegen nicht klassifizierbar, sodass Maßtoleranzen mehrdeutig bleiben (Quelle 1, Quelle 3).",
+  "ausnahmen": "(1) Das Rangordnungswinkelgrößenmaß kann zusätzlich zum berechneten oder globalen Teilbereich-Winkelgrößenmaß oder zum örtlichen Winkelgrößenmaß verwendet werden (Quelle 2). (2) Für Nicht-Größenmaße (ISO 14405-2) definiert ISO GPS keine standardmäßigen oder speziellen Operatoren (Quelle 3). (3) Mit Ausnahme linearer Größenmaßelemente und Winkelgrößenmaßelemente ist die Funktionsbeschreibung nur mit geometrischen Toleranzen möglich (Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso14405_1_groessenmass_modifikationssymbole"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso8015_unabhaengigkeitsprinzip_huellbedingung_e"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso2768_1_allgemeintoleranzen_winkelmasse"
+    }
+  ]
+}

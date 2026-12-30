@@ -1,0 +1,597 @@
+{
+ "comment": "Counter-test for #477: a flat and a round pocket wall that meet at an angle leave a sharp inside corner. DBore, DBlind, DSmall: two corners each; Just: 12 degrees, two; Nearly: 8 degrees, none; Slot: tangent, none; DShaft: outer corners, none. Relief6, Relief4: rectangular openings with round corner reliefs, no sharp corner (the seams inside the rounds are none).",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "operation": "new",
+    "body_name": "DBore"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkDBore"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      11.0,
+      18
+     ],
+     [
+      19.0,
+      18
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     11.0,
+     18
+    ],
+    "through": [
+     15,
+     10
+    ],
+    "end": [
+     19.0,
+     18
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkDBore",
+    "distance": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     50,
+     0,
+     0
+    ],
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "operation": "new",
+    "body_name": "DBlind"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkDBlind"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      61.0,
+      18
+     ],
+     [
+      69.0,
+      18
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     61.0,
+     18
+    ],
+    "through": [
+     65,
+     10
+    ],
+    "end": [
+     69.0,
+     18
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkDBlind",
+    "distance": 4,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     100,
+     0,
+     0
+    ],
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "operation": "new",
+    "body_name": "DSmall"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkDSmall"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      110.417424305,
+      13
+     ],
+     [
+      119.582575695,
+      13
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     110.417424305,
+     13
+    ],
+    "through": [
+     115,
+     10
+    ],
+    "end": [
+     119.582575695,
+     13
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkDSmall",
+    "distance": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     150,
+     0,
+     0
+    ],
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "operation": "new",
+    "body_name": "Nearly"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkNearly"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      164.304134495,
+      19.95134034370785
+     ],
+     [
+      165.695865505,
+      19.95134034370785
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     164.304134495,
+     19.95134034370785
+    ],
+    "through": [
+     165,
+     10
+    ],
+    "end": [
+     165.695865505,
+     19.95134034370785
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkNearly",
+    "distance": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     200,
+     0,
+     0
+    ],
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "operation": "new",
+    "body_name": "Just"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkJust"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      213.960441546,
+      19.89073800366903
+     ],
+     [
+      216.039558454,
+      19.89073800366903
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     213.960441546,
+     19.89073800366903
+    ],
+    "through": [
+     215,
+     10
+    ],
+    "end": [
+     216.039558454,
+     19.89073800366903
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkJust",
+    "distance": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     250,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 10,
+    "operation": "new",
+    "body_name": "Slot"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkSlot"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     270,
+     20
+    ],
+    "p1": [
+     290,
+     20
+    ],
+    "width": 6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkSlot",
+    "distance": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkShaft"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      346,
+      3
+     ],
+     [
+      354,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     346,
+     3
+    ],
+    "through": [
+     350,
+     -5
+    ],
+    "end": [
+     354,
+     3
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkShaft",
+    "distance": 20,
+    "operation": "new",
+    "body_name": "DShaft"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     400,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 60,
+    "height": 10,
+    "operation": "new",
+    "body_name": "Relief6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     415,
+     15,
+     0
+    ],
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     415,
+     15,
+     0
+    ],
+    "diameter": 6,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     415,
+     45,
+     0
+    ],
+    "diameter": 6,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     445,
+     15,
+     0
+    ],
+    "diameter": 6,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     445,
+     45,
+     0
+    ],
+    "diameter": 6,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     500,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 60,
+    "height": 10,
+    "operation": "new",
+    "body_name": "Relief4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     515,
+     15,
+     0
+    ],
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     516,
+     16,
+     0
+    ],
+    "diameter": 4,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     516,
+     44,
+     0
+    ],
+    "diameter": 4,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     544,
+     16,
+     0
+    ],
+    "diameter": 4,
+    "height": 10,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     544,
+     44,
+     0
+    ],
+    "diameter": 4,
+    "height": 10,
+    "operation": "cut"
+   }
+  }
+ ]
+}

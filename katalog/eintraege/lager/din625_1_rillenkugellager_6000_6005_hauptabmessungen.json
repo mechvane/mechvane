@@ -1,0 +1,198 @@
+{
+  "id": "din625_1_rillenkugellager_6000_6005_hauptabmessungen",
+  "aussage": "Hauptabmessungen (Bohrungsdurchmesser d, Außendurchmesser D, Breite B) und kleinster Kantenabstand r min der einreihigen Rillenkugellager 6000 bis 6005 nach Herstellerkatalog (Quelle 3). Schaeffler gibt für die Hauptabmessungen seiner einreihigen Rillenkugellager DIN 625-1:2011 und für die Grenzmaße der Kantenabstände DIN 620-6:2004 an (Quelle 1), SKF für die Boundary dimensions ISO 15 (Quelle 5). r min beträgt 0,3 mm für 6000 bis 6003 und 0,6 mm für 6004 und 6005 (Quelle 3).",
+  "werte": [
+    {
+      "name": "6000 Bohrung d",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "6000 Außendurchmesser D",
+      "wert": 26,
+      "einheit": "mm"
+    },
+    {
+      "name": "6000 Breite B",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "6000 Kantenabstand r_min",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "6001 Bohrung d",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "6001 Außendurchmesser D",
+      "wert": 28,
+      "einheit": "mm"
+    },
+    {
+      "name": "6001 Breite B",
+      "wert": 8,
+      "einheit": "mm"
+    },
+    {
+      "name": "6001 Kantenabstand r_min",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "6002 Bohrung d",
+      "wert": 15,
+      "einheit": "mm"
+    },
+    {
+      "name": "6002 Außendurchmesser D",
+      "wert": 32,
+      "einheit": "mm"
+    },
+    {
+      "name": "6002 Breite B",
+      "wert": 9,
+      "einheit": "mm"
+    },
+    {
+      "name": "6002 Kantenabstand r_min",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "6003 Bohrung d",
+      "wert": 17,
+      "einheit": "mm"
+    },
+    {
+      "name": "6003 Außendurchmesser D",
+      "wert": 35,
+      "einheit": "mm"
+    },
+    {
+      "name": "6003 Breite B",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "6003 Kantenabstand r_min",
+      "wert": 0.3,
+      "einheit": "mm"
+    },
+    {
+      "name": "6004 Bohrung d",
+      "wert": 20,
+      "einheit": "mm"
+    },
+    {
+      "name": "6004 Außendurchmesser D",
+      "wert": 42,
+      "einheit": "mm"
+    },
+    {
+      "name": "6004 Breite B",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "6004 Kantenabstand r_min",
+      "wert": 0.6,
+      "einheit": "mm"
+    },
+    {
+      "name": "6005 Bohrung d",
+      "wert": 25,
+      "einheit": "mm"
+    },
+    {
+      "name": "6005 Außendurchmesser D",
+      "wert": 47,
+      "einheit": "mm"
+    },
+    {
+      "name": "6005 Breite B",
+      "wert": 12,
+      "einheit": "mm"
+    },
+    {
+      "name": "6005 Kantenabstand r_min",
+      "wert": 0.6,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Wälzlagerstahl",
+      "100Cr6"
+    ],
+    "verfahren": [
+      "Drehen",
+      "Schleifen",
+      "Wälzlagermontage"
+    ],
+    "feature": [
+      "Rillenkugellager",
+      "Lagersitz",
+      "Wälzlager"
+    ],
+    "groesse": [
+      "6000",
+      "6001",
+      "6002",
+      "6003",
+      "6004",
+      "6005"
+    ],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler FAG/INA Katalog HR 1, Kap. 1.11 Abmessungen, Toleranzen (S. 222)",
+      "zitat": "Die Hauptabmessungen der einreihigen Rillenkugellager entsprechen DIN 625-1:2011. [...] Die Grenzmaße für Kantenabstände entsprechen DIN 620-6:2004.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/Katatoge2020/Sch%C3%A4ffler_FAG_INA/hr1_de_de_W%C3%A4lzlager.pdf",
+      "stelle": "Schaeffler FAG/INA Katalog HR 1, Produkttabelle einreihige Rillenkugellager, d = 25 mm (6005, 16005, Dichtungsausführungen)",
+      "zitat": "d = 25 – 25 mm Hauptabmessungen Tragzahlen Ermüdungs- Grenz- Bezugs- Faktor Masse Kurzzeichen grenz- drehzahl drehzahl belastung d D B dyn. stat. Cur nG n␽r f0 m u223|1.12 Cr C0r u224|1.13 N N N min–1 min–1 ⬇ kg [...] 47 12 10 700 5 900 305 21 900 15 200 14,6 0,081 6005 47 8 7 700 4 650 234 22 900 12 000 15,5 0,052 16005 47 12 10 700 5 900 305 8 400 – 14,6 0,085 6005-2RSR 47 12 10 700 5 900 305 18 600 15 200 14,6 0,083 6005-2Z",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.concar.de/fileadmin/user_upload/Download_PDF/DE_Waelzlager_Gesamtauflage.pdf",
+      "stelle": "NSK / Concar Wälzlager-Gesamtauflage, Tabelle einreihige Rillenkugellager, Zeilen d = 10 bis 25 mm mit Tabellenkopf (d, D, B, r min; S. B7–B9)",
+      "zitat": "Hauptabmessungen Tragzahlen Faktor Drehzahlgrenzen (min -1 ) Kurzzeichen (mm) (N) {kgf} Fett Öl offen d D B r Cr C 0r Cr C 0r f0 Z ZZ DU offen min V VV DDU Z [...] 10 19 5 0,3 1 720 840 175 86 14,8 34 000 24 000 40 000 6800 ZZ VV DD 22 6 0,3 2 700 1 270 275 129 14,0 32 000 22 000 38 000 6900 ZZ VV DD 26 8 0,3 4 550 1 970 465 201 12,4 30 000 22 000 36 000 6000 ZZ VV DDU [...] 12 21 5 0,3 1 920 1 040 195 106 15,3 32 000 20 000 38 000 6801 ZZ VV DD 24 6 0,3 2 890 1 460 295 149 14,5 30 000 20 000 36 000 6901 ZZ VV DD 28 7 0,3 5 100 2 370 520 241 13,0 28 000 – 32 000 16001 – – – 28 8 0,3 5 100 2 370 520 241 13,0 28 000 18 000 32 000 6001 ZZ VV DDU [...] 15 24 5 0,3 2 070 1 260 212 128 15,8 28 000 17 000 34 000 6802 ZZ VV DD 28 7 0,3 4 350 2 260 440 230 14,3 26 000 17 000 30 000 6902 ZZ VV DD 32 8 0,3 5 600 2 830 570 289 13,9 24 000 – 28 000 16002 – – – 32 9 0,3 5 600 2 830 570 289 13,9 24 000 15 000 28 000 6002 ZZ VV DDU [...] 17 26 5 0,3 2 630 1 570 268 160 15,7 26 000 15 000 30 000 6803 ZZ VV DD 30 7 0,3 4 600 2 550 470 260 14,7 24 000 15 000 28 000 6903 ZZ VV DDU 35 8 0,3 6 000 3 250 610 330 14,4 22 000 – 26 000 16003 – – – 35 10 0,3 6 000 3 250 610 330 14,4 22 000 13 000 26 000 6003 ZZ VV DDU [...] 20 32 7 0,3 4 000 2 470 410 252 15,5 22 000 13 000 26 000 6804 ZZ VV DD 37 9 0,3 6 400 3 700 650 375 14,7 19 000 12 000 22 000 6904 ZZ VV DDU 42 8 0,3 7 900 4 450 810 455 14,5 18 000 – 20 000 16004 – – – 42 12 0,6 9 400 5 000 955 510 13,8 18 000 11 000 20 000 6004 ZZ VV DDU [...] Hauptabmessungen Tragzahlen Faktor Drehzahlgrenzen (min -1 ) Kurzzeichen (mm) (N) {kgf} Fett Öl offen d D B r Cr C 0r Cr C 0r f0 Z ZZ DU offen min V VV DDU Z [...] 25 37 7 0,3 4 500 3 150 455 320 16,1 18 000 10 000 22 000 6805 ZZ VV DD 42 9 0,3 7 050 4 550 715 460 15,4 16 000 10 000 19 000 6905 ZZ VV DDU 47 8 0,3 8 850 5 600 905 570 15,1 15 000 – 18 000 16005 – – – 47 12 0,6 10 100 5 850 1 030 595 14,5 15 000 9 500 18 000 6005 ZZ VV DDU",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.concar.de/fileadmin/user_upload/Download_PDF/DE_Waelzlager_Gesamtauflage.pdf",
+      "stelle": "NSK / Concar Wälzlager-Gesamtauflage, Tabelle 7.1 Abmessungen für Radiallager, Anmerkungen (S. A43)",
+      "zitat": "Tabelle 7.1 Abmessungen für Radiallager (außer Kegelrollenlager) [...] Anmerkungen Die in dieser Tabelle aufgeführten Kantenkürzungen gelten nicht notwendigerweise für die folgenden Kanten: (a) Kanten der Sicherungsringnuten der Außenringe.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue, Bearing data deep groove ball bearings (Boundary dimensions) und Produkttabelle 6000 / 6000-2RSH",
+      "zitat": "Stainless steel deep groove ball bearings Single row deep groove ball bearings Double row deep groove ball [...] Boundary dimensions: ISO 15 Boundary dimensions: ISO 15 Boundary dimensions: ISO 15 [...] Principal dimensions Basic load ratings Fatigue Speed ratings Mass Designations dynamic static load limit Reference Limiting Bearing speed speed1) open or capped capped on one d D B C C0 Pu on both sides side1) mm kN kN r/min kg – [...] 26 8 4,75 1,96 0,083 67 000 40 000 0,019 ▶ 6000 – 26 8 4,75 1,96 0,083 – 19 000 0,019 ▶ 6000-2RSH 6000-RSH",
+      "abgerufen": "2026-12-23"
+    }
+  ],
+  "begruendung": "Genormte Hauptabmessungen (Quelle 1, Quelle 5) legen Bohrung, Außendurchmesser und Breite fest, an die Wellensitz, Gehäusebohrung und Einbaubreite angepasst werden.",
+  "ausnahmen": "(1) Abgedichtete bzw. abgedeckte Ausführungen (z. B. 2Z, 2RSR, ZZ, VV, DDU, 2RSH) stehen in den Tabellen mit denselben d, D und B wie die offene Ausführung (Quelle 2, Quelle 3, Quelle 5). (2) Die Nebenreihe 16000 ist schmaler: 16005 hat wie 6005 d = 25 mm und D = 47 mm, aber B = 8 mm statt 12 mm (Quelle 2, Quelle 3). (3) Die Kantenkürzungen der Maßtabelle für Radiallager gelten nicht notwendigerweise für Kanten der Sicherungsringnuten der Außenringe (Quelle 4).",
+  "haerte": "fehler",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "ersetzt",
+      "ziel": "din625_rillenkugellager_hauptabmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "skf_lagersitze_6000_schulter_radius"
+    }
+  ]
+}

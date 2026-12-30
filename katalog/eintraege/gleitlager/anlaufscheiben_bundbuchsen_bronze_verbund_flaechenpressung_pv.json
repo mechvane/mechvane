@@ -1,0 +1,222 @@
+{
+  "id": "anlaufscheiben_bundbuchsen_bronze_verbund_flaechenpressung_pv",
+  "aussage": "Für axiale Anlaufscheiben und den Bund von Bundbuchsen wird die spezifische Flächenpressung aus der Axialkraft bezogen auf die ringförmige Gleitfläche berechnet: p = 4 · F / ((D_o² − D_i²) · π) bzw. F / (π/4 · (D² − d²) abzüglich Nuten), und der pv-Wert pv = p · v wird gegen den werkstoffspezifischen Grenzwert geprüft (Quelle 1, Quelle 3, Quelle 8). Bei PTFE-Verbundwerkstoffen (wartungsfrei, Trockenlauf; z. B. Permaglide P1 als Anlaufscheibe PAW und Bundbuchse PAF, GGT11, JBM-10WC) beträgt die maximal zulässige statische Flächenpressung 250 MPa bzw. 250 N/mm²; die dynamisch zulässige Flächenpressung liegt bei Permaglide P1 bei 56 MPa (Punktlast ruhend, rotierend, oszillierend bis v <= 0,025..0,035 m/s) bzw. 140–160 MPa (Punktlast ruhend, gleichmäßige Bewegung bis v <= 0,010..0,013 m/s), bei Bushing MFG für PTFE-Verbund-Anlaufscheiben bei 60 N/mm² drehend und bei GGT11 bei 140 N/mm² dynamisch, während der zulässige pv-Wert im Trockenlauf zwischen 1,4 und 2,2 MPa·m/s (Permaglide P147: 1,4; P14: 1,6; P10/P11: 1,8; P180: 2,2 MPa·m/s) bzw. bei GGT11 bei 1,8 N/mm²·m/s (Dauerbetrieb) bis 3,6 N/mm²·m/s (kurzzeitig) bei v_max = 0,8 bis 2 m/s liegt (Quelle 1, Quelle 3, Quelle 4). Für geschmierte POM-Verbundwerkstoffe (Permaglide P2 als PAW, GGT20, JBM-20WC) gelten statisch ebenfalls 250 MPa bzw. 250 N/mm², dynamisch 70 MPa bzw. 70 N/mm² (Permaglide P2 bis v <= 0,042..0,047 m/s; GGT20 rotierend/oszillierend, bei sehr niedriger Gleitgeschwindigkeit 140 N/mm²) bzw. 140 N/mm² (Bushing MFG) und pv_zul = 3,0 bis 3,3 MPa·m/s (Permaglide P20: 3,0; P200: 3,3 MPa·m/s; GGT20: 3 N/mm²·m/s) bei v_max = 2 bis 3,3 m/s (Quelle 1, Quelle 3, Quelle 4, Quelle 6). Für Bronze- und Bimetallbauarten liegen die zulässigen Grenzwerte bei gerollter CuSn8-Bronze (Anlaufscheibe, Bundbuchse, GGT090) bei 120 N/mm² statisch, 40 N/mm² dynamisch, v_max = 2 m/s geschmiert und pv = 2,8 N/mm²·m/s, bei gefetteter Gussbronze C93200 bei 45 N/mm² statisch (25 N/mm² bewegt, v_max = 0,5 m/s), bei Bimetall CuPb10Sn10 bei 150 N/mm² dynamisch (3,5 m/s Fett, 8 m/s Öl) und bei Bronze mit Graphiteinlagen bei 50 bis 100 N/mm² (0,5 m/s trocken) (Quelle 3, Quelle 5). Im Vergleich zu Anlaufscheiben, die nahezu 100 % tragende Planfläche für höhere Axiallasten bieten, sind Bundbuchsen (z. B. Permaglide PAF nur in P1; dünne Bunde Reihe 1 zur Fixierung) nur für geringe bis mittlere Axiallasten geeignet (Quelle 2, Quelle 7, Quelle 8).",
+  "werte": [
+    {
+      "name": "Zulässige statische Flächenpressung PTFE- und POM-Verbundgleitlager (Permaglide P1/P2, GGT11/GGT20, Bushing MFG)",
+      "wert": 250,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige dynamische Flächenpressung PTFE-Verbund P1 bei v <= 0,025..0,035 m/s (Permaglide)",
+      "wert": 56,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige dynamische Flächenpressung PTFE-Verbund Anlaufscheibe drehend (Bushing MFG)",
+      "wert": 60,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige dynamische Flächenpressung PTFE-Verbund bei sehr kleiner Geschwindigkeit bzw. GGT11",
+      "bereich": [
+        140,
+        160
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässiger pv-Wert Trockenlauf PTFE-Verbund Dauerbetrieb (Permaglide P147 bis P180, GGT11)",
+      "bereich": [
+        1.4,
+        2.2
+      ],
+      "einheit": "N/mm²·m/s"
+    },
+    {
+      "name": "Maximaler pv-Wert Trockenlauf PTFE-Verbund kurzzeitig (GGT11)",
+      "wert": 3.6,
+      "einheit": "N/mm²·m/s"
+    },
+    {
+      "name": "Maximale Gleitgeschwindigkeit PTFE-Verbund Trockenlauf (Permaglide P147 bis P180, GGT11, Bushing MFG)",
+      "bereich": [
+        0.8,
+        2
+      ],
+      "einheit": "m/s"
+    },
+    {
+      "name": "Zulässige dynamische Flächenpressung POM-Verbund rotierend/oszillierend (Permaglide P2, GGT20)",
+      "wert": 70,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässige dynamische Flächenpressung POM-Verbund bei sehr kleiner Geschwindigkeit bzw. Bushing MFG",
+      "wert": 140,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Zulässiger pv-Wert POM-Verbund fettgeschmiert (Permaglide P20/P200, GGT20)",
+      "bereich": [
+        3.0,
+        3.3
+      ],
+      "einheit": "N/mm²·m/s"
+    },
+    {
+      "name": "Maximale Gleitgeschwindigkeit POM-Verbund (GGT20, Bushing MFG, Permaglide P2)",
+      "bereich": [
+        2,
+        3.3
+      ],
+      "einheit": "m/s"
+    },
+    {
+      "name": "Zulässige Flächenpressung gerollte CuSn8-Bronze (statisch / dynamisch)",
+      "bereich": [
+        40,
+        120
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximaler pv-Wert gerollte CuSn8-Bronze geschmiert (GGT090)",
+      "wert": 2.8,
+      "einheit": "N/mm²·m/s"
+    },
+    {
+      "name": "Maximale Gleitgeschwindigkeit gerollte CuSn8-Bronze geschmiert (GGT090, Bushing MFG)",
+      "wert": 2,
+      "einheit": "m/s"
+    },
+    {
+      "name": "Zulässige Flächenpressung gefettete Gussbronze C93200 Anlaufscheibe (bewegt / statisch)",
+      "bereich": [
+        25,
+        45
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Gleitgeschwindigkeit gefettete Gussbronze C93200 Anlaufscheibe",
+      "wert": 0.5,
+      "einheit": "m/s"
+    },
+    {
+      "name": "Zulässige dynamische Flächenpressung Bimetall CuPb10Sn10 Anlaufscheibe",
+      "wert": 150,
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Maximale Gleitgeschwindigkeit Bimetall CuPb10Sn10 Anlaufscheibe (Fett / Öl)",
+      "bereich": [
+        3.5,
+        8
+      ],
+      "einheit": "m/s"
+    },
+    {
+      "name": "Zulässige Flächenpressung Bronze mit Graphiteinlagen Anlaufscheibe (trocken)",
+      "bereich": [
+        50,
+        100
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel spezifische Lagerlast Anlaufscheibe (KS Permaglide)",
+      "wert": "p = 4 · F / ((D_o² − D_i²) · π)",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Gleitgeschwindigkeit Anlaufscheibe rotierend bezogen auf Außendurchmesser D_o (KS Permaglide)",
+      "wert": "v = D_o · π · n / (60 · 10³)",
+      "einheit": "m/s"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "CuSn8",
+      "Gussbronze",
+      "Bimetall",
+      "Graphitbronze",
+      "PTFE-Verbund",
+      "POM-Verbund"
+    ],
+    "verfahren": [
+      "Gleitlagerung",
+      "Einpressen"
+    ],
+    "feature": [
+      "Anlaufscheibe",
+      "Bundbuchse",
+      "Axiallager",
+      "Flächenpressung",
+      "pv-Wert"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.werthenbach.de/fileadmin/landingpages/Permaglide_Gleitlager/KS-Permaglide-Katalog.pdf",
+      "stelle": "KS Permaglide Katalog – Kap. 2 Werkstoffübersicht P1/P2 (S. 6–7), Kap. 3 Spezifische Lagerlast Tab. 1 (S. 13) und Kap. 6.1 Formeln (S. 36–37)",
+      "zitat": "PERMAGLIDE® P2-GLEITLAGER • wartungsarm • für fett- oder flüssigkeitsgeschmierte Anwendungen Kennwerte Einheit P200, P202*, P203* P20**, P22*, P23* Eigenschaften bleifrei – ja nein pv max. MPa · m/s 3,3 3 pmax.stat. MPa 250 250 pmax.dyn. MPa 70 bei v ≤ 0,047 m/s 70 bei v ≤ 0,042 m/s v max. m/s 3,3 bei p ≤ 1,00 MPa 3 bei p ≤ 1,00 MPa [...] Bei der maximal zulässigen spezifischen Lagerlast und jeweils maximal zulässigen Gleitgeschwindigkeit gelten für ein wartungs- freies, trockenlaufendes P1-Gleitlager folgende Eckwerte: maximale spezifische Lagerbelastung p[MPa] Gleitgeschwindigkeit v [m/s] P10, P11 P14 P147 P180 statisch 250 MPa – – Punktlast ruhend, gleichmäßige Bewegung 140 MPa ≤ 0,013 m/s ≤ 0,011 m/s ≤ 0,010 m/s 160 Mpa ≤ 0,013 m/s Punktlast ruhend, rotierend, ­oszillierend 56 MPa ≤ 0,032 m/s ≤ 0,029 m/s ≤ 0,025 m/s ≤ 0,035 m/s Punktlast, Umfangslast; schwellend, rotierend, oszillierend 28 MPa ≤ 0,064 m/s ≤ 0,057 m/s ≤ 0,050 m/s ≤ 0,070 m/s Tab. 1: Eckwerte der spezifischen Lagerbelastung [...] 4·F [ 5 ] Spezifische Lagerlast, Anlaufscheibe p= [MPa] (Do2–Di2) · π [...] Do · Π · n [ 7 ] Gleitgeschwindigkeit, Anlaufscheibe, rotierend v= [m/s] 60 · 103 [...] pvzul. für P10, P11 ….. ≤ 1,8 MPa · m/s P14 ….. ≤ 1,6 MPa · m/s P147 ….. ≤ 1,4 MPa · m/s P180 ….. ≤2,2 MPa · m/s P20 ….. ≤ 3,0 MPa · m/s P200 ….. ≤ 3,3 MPa · m/s",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.permaglide.com/de/gleitlager/bauformen/bundbuchsen-paf",
+      "stelle": "Permaglide – Gleitlager Bundbuchsen PAF",
+      "zitat": "PERMAGLIDE® Bundbuchsen PAF stehen nur in der wartungsfreien P1-Gleitlager-Werkstoffgruppe zur Verfügung [...] Höhere Axiallasten können wegen möglicher Reduzierung der tragenden Flächen am Bund die Lebensdauer einschränken.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://bushingmfg.com/de/produkte/anlaufscheiben/",
+      "stelle": "Bushing MFG – Anlaufscheiben (Abschnitt Auslegung einer Anlaufscheibe und Werkstofftabelle)",
+      "zitat": "Die spezifische Belastung ist die Axialkraft geteilt durch die ringförmige Gleitfläche, π/4 × (D² − d²) abzüglich der Nuten (D Außen-, d Innendurchmesser), und wird mit der statischen oder dynamischen Tragfähigkeit des Werkstoffs verglichen: 45 N/mm² gefettete Gussbronze, 120 N/mm² gerolltes CuSn8, 150 N/mm² dynamisch Bimetall im Öl, 250 N/mm² statisch Verbund. Die Gleitgeschwindigkeit wird am mittleren Durchmesser bestimmt, und der pv-Wert an diesem Durchmesser wird wie bei einer Buchse gegen die Werkstoffgrenze geprüft. Anders als eine Buchse hat eine Scheibe keine Keilgeometrie, die einen Ölfilm aufbauen könnte – es sei denn, sie ist genutet oder angeschrägt. Die meisten Scheiben laufen deshalb in Mischreibung und werden mit den niedrigeren Mischreibungswerten ausgelegt. [...] Gussbronze C93200 45 N/mm² (25 bewegt) 0,5 m/s gefettet −40 … +250 °C Fett oder Öl Gerollte Bronze CuSn8 120 N/mm² (40 dynamisch) 2 m/s geschmiert −100 … +200 °C Fett in Taschen Bimetall CuPb10Sn10 150 N/mm² dynamisch 3,5 m/s Fett · 8 m/s Öl Bis 250 °C im Öl Fett oder Öl PTFE-Verbund 250 N/mm² (60 drehend) 2 m/s trocken −195 … +280 °C Keine POM-Verbund 250 N/mm² (140 dynamisch) 2,5 m/s geölt −40 … +130 °C Fett bei der Montage Bronze mit Graphiteinlagen 50–100 N/mm² 0,5 m/s trocken −40 … +400 °C Einlagen Veröffentlichte Grenzwerte; Einzelwerte, kein gemeinsamer Betriebspunkt.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://gleitlager.ch/de/produkte/gleitlager/gerollte-gleitlager/ggt11",
+      "stelle": "GGT Gleitlager AG – Gerollte Gleitlager GGT11 (Zylindrische Gleitlager, Bundbuchsen, Anlaufscheiben)",
+      "zitat": "max. PV-Wert Trockenlauf Dauerbetrieb kurzzeitig PV 1.8 N/mm² x m/s² 3.6 N/mm² x m/s Zulässige spezifische Lagerbelastung statisch dynamisch pmax 250 N/mm2 140 N/mm2 Zulässige Gleitgeschwindigkeit Trockenlauf hydrodynamisch vmax 2 m/s >2 m/s",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://gleitlager.ch/de/produkte/gleitlager/gerollte-gleitlager/ggt090",
+      "stelle": "GGT Gleitlager AG – Gerollte Bronzegleitlager GGT090 CuSn8 (Zylindrische Gleitlager, Bundbuchsen, Anlaufscheiben)",
+      "zitat": "max. PV-Wert geschmiert PV 2.8 N/mm² x m/s Zulässige Lagerbelastung statisch dynamisch p max 120 N/mm² 40 N/mm² Zulässige Gleitgeschwindigkeit geschmiert v max 2 m/s",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://gleitlager.ch/de/produkte/gleitlager/gerollte-gleitlager/ggt20",
+      "stelle": "GGT Gleitlager AG – Gerollte POM-Verbundgleitlager GGT20 (Zylindrische Gleitlagerbuchsen, Anlaufscheiben)",
+      "zitat": "max. PV-Wert fettgeschmiert PV 3 N/mm² x m/s Zulässige spezifische Lagerbelastung statisch sehr niedrige Gleitgeschwindigkeit rotierend, oszillierend p max 250 N/mm² 140 N/mm2 70 N/mm² Zulässige Gleitgeschwindigkeit fettgeschmiert hydrodynamischer Betrieb (ölgeschmiert) v max 2 m/s >2 m/s",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.permaglide.com/de/gleitlager/bauformen/anlaufscheiben-paw",
+      "stelle": "Permaglide – Anlaufscheiben PAW",
+      "zitat": "Im Gegensatz zur Bundbuchse hat die Anlaufscheibe nahezu 100% tragende Flächen zur Verfügung und kann somit höhere Axiallasten aufnehmen",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://bushingmfg.com/de/produkte/bundbuchsen/",
+      "stelle": "Bushing MFG – Bundbuchsen (FAQ Wie viel Axiallast trägt der Bund?)",
+      "zitat": "Behandeln Sie den Bund wie eine Anlaufscheibe: Axialkraft ÷ Ringfläche des Bundes, verglichen mit der statischen Tragfähigkeit des Werkstoffs (45 N/mm² gefettete Gussbronze, 120 N/mm² gerolltes CuSn8, 250 N/mm² PTFE-Verbund). Dünne Bunde der Reihe 1 dienen der Fixierung; für echte Axiallast nehmen Sie einen schweren Bund der Reihe 2 oder eine separate Anlaufscheibe.",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "Anders als eine zylindrische Buchse hat eine Anlaufscheibe keine Keilgeometrie, die einen Ölfilm aufbauen könnte (außer bei Nutung oder Anschrägung), weshalb sie meist in Mischreibung läuft (Quelle 3). Bei Bundbuchsen können höhere Axiallasten wegen möglicher Reduzierung der tragenden Flächen am Bund die Lebensdauer einschränken, während die Anlaufscheibe nahezu 100 % tragende Planfläche bietet (Quelle 2, Quelle 7).",
+  "ausnahmen": "(1) Abweichender Bezugsdurchmesser der Gleitgeschwindigkeit: KS Permaglide setzt bei rotierenden Anlaufscheiben den Außendurchmesser D_o an, während Bushing MFG die Gleitgeschwindigkeit am mittleren Durchmesser bestimmt (Quelle 1, Quelle 3). (2) Abweichende Dynamik- und pv-Grenzwerte zwischen Herstellern: Für PTFE-Verbund nennt Bushing MFG 60 N/mm² drehend, KS Permaglide 56 MPa bei v <= 0,025..0,035 m/s (140–160 MPa bei v <= 0,010..0,013 m/s) und pv_zul = 1,4..2,2 MPa·m/s, GGT11 hingegen 140 N/mm² dynamisch sowie pv = 1,8 (Dauerbetrieb) bis 3,6 N/mm²·m/s (kurzzeitig); bei POM-Verbund nennt Bushing MFG 140 N/mm² dynamisch, GGT20 70 N/mm² rotierend/oszillierend (140 N/mm² bei sehr niedriger Geschwindigkeit, pv = 3) und Permaglide P2 70 MPa (pv = 3,0..3,3) (Quelle 1, Quelle 3, Quelle 4, Quelle 6). (3) Veröffentlichte Grenzwerte für p_max und v_max sind Einzelwerte und kein gemeinsamer Betriebspunkt (Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    }
+  ]
+}

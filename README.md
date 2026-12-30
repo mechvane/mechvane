@@ -9,7 +9,7 @@
 
 **[Website](https://mechvane.dev/)** · **[Roadmap](https://mechvane.dev/roadmap/)** · [PyPI](https://pypi.org/project/mechvane/)
 
-> **New in 0.2:** Mechvane's engineering knowledge works inside SolidCraft's own app. Two plugins bring the design checks with their sources and the bolted connection into the ribbon, for you as a form and for your agent as a tool. Mechvane also connects to the SolidCraft window you have open. Next come more standard parts and assistants as plugins.
+> **New in 0.3:** Assemblies on SolidCraft get their checks. Mechvane finds parts that run into each other, also while a joint moves, calculates tolerance chains over the joints, cuts keyways and ring grooves to the standard and keeps shared dimensions in step across files. The design checks measure many more shapes as they are and say what they could not check. Both plugins for SolidCraft's own app come along.
 
 The mechanical engineering layer for [SolidCraft](https://github.com/tangency-labs/solidcraft), for
 individual engineers, makers and small and medium-sized companies: design checks with cited sources,
@@ -50,7 +50,7 @@ MCP server. SolidCraft stays unchanged as a dependency; Mechvane adds its own la
 ## Quick start
 
 Requirements: Python ≥ 3.11. Everything else comes with `mechvane setup`: it downloads the
-pinned `solidcraft-cli` (v0.69.1) from the
+pinned `solidcraft-cli` (v0.73.0) from the
 [SolidCraft release](https://github.com/tangency-labs/solidcraft/releases) for your platform
 (Linux x86_64/aarch64, Windows x64/arm64, macOS) and checks its SHA256. No build needed;
 rendering works headless too.
@@ -106,12 +106,14 @@ Step by step for Windows and Linux: [docs/installation.md](https://github.com/me
 
 ## Status
 
-Version 0.1: Mechvane runs as a Python layer on top of SolidCraft and as an MCP server for your agent, and it connects to the
+Version 0.3: Mechvane runs as a Python layer on top of SolidCraft and as an MCP server for your agent, and it connects to the
 SolidCraft app you have open (see the note at the top and the [roadmap](https://mechvane.dev/roadmap/)).
 
 - **Parts and assemblies** as separate files, joints across files that `update_links` checks and repairs.
 - **Your open SolidCraft window:** your agent and you work on the same design, and `mechvane check` runs the design checks there.
 - **Standard parts** (screws, nuts, washers, ball bearings) and a **bolted connection assistant** that creates a connection in one call and takes it back in one call.
+- **Assembly checks:** parts that run into each other, at rest or while a joint moves, fits across joints and tolerance chains.
+- **Shafts and shared variables:** keyways, retaining ring grooves, a shaft calculation, and one table of variables for several parts.
 - **Design check** with sourced rules, ISO 286 fits and an open knowledge catalog; every finding shows
   its source and quoted passage.
 - **MCP server** for your agent with clear error messages, a short report after every step and

@@ -1,0 +1,642 @@
+{
+ "comment": "Counter-test for #477 (review of PR 484). Shaft, Disc, Dome, TiltedShaft: bores at 30 degrees round the axis, 5, 4, 7 and 5 mm from the end. Countersunk, Blind, Sheet: the chamfer along an edge is judged at its outer end, 7, 8 and 7 mm. Draft: a small hole between the bore and the drafted wall, 29 mm. DraftedPocket: a wall leaning 10 degrees beside 9 of 20 mm, 7.83 mm. TiltedDome: the curved end is named as not checked.",
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 20,
+    "height": 60,
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Shaft"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     8.660254037844387,
+     4.999999999999999,
+     55
+    ],
+    "direction": [
+     -0.8660254037844387,
+     -0.49999999999999994,
+     0
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Shaft"
+    ],
+    "translate": [
+     0,
+     400,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 80,
+    "height": 8,
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Disc"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     34.641016,
+     20,
+     4
+    ],
+    "direction": [
+     -0.8660254,
+     -0.5,
+     0
+    ],
+    "diameter": 6,
+    "depth": 15
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Disc"
+    ],
+    "translate": [
+     0,
+     550,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 40,
+    "height": 20,
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Dome"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "diameter": 40,
+    "center": [
+     0,
+     0,
+     20
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 50,
+    "width": 50,
+    "height": 5,
+    "corner": [
+     -25,
+     -25,
+     0
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     13.162446581088185,
+     7.599342076785331,
+     33
+    ],
+    "direction": [
+     -0.8660254037844387,
+     -0.49999999999999994,
+     0
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Dome"
+    ],
+    "translate": [
+     0,
+     700,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 20,
+    "height": 60,
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "TiltedShaft"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     8.660254037844387,
+     4.999999999999999,
+     55
+    ],
+    "direction": [
+     -0.8660254037844387,
+     -0.49999999999999994,
+     0
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "TiltedShaft"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "TiltedShaft"
+    ],
+    "translate": [
+     0,
+     850,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 40,
+    "height": 3,
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Countersunk"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     7,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "clearance": "M4",
+    "head": "ISO 10642"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      20,
+      0,
+      0
+     ]
+    ],
+    "distance": 1
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Countersunk"
+    ],
+    "translate": [
+     0,
+     1000,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 40,
+    "height": 8,
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Blind"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 5,
+    "height": 2,
+    "base": [
+     20,
+     8,
+     6
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      20,
+      0,
+      8
+     ]
+    ],
+    "distance": 1.5
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Blind"
+    ],
+    "translate": [
+     0,
+     1150,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 40,
+    "height": 2,
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Sheet"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     7,
+     2
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.5
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "edges": [
+     [
+      20,
+      0,
+      2
+     ]
+    ],
+    "distance": 1.2
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Sheet"
+    ],
+    "translate": [
+     0,
+     1300,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "DraftS22"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -1.0481555856608242,
+      0
+     ],
+     [
+      80,
+      0
+     ],
+     [
+      80,
+      20
+     ],
+     [
+      0,
+      20
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "DraftS22",
+    "distance": 80,
+    "operation": "new",
+    "body_name": "Draft"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     29,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 20
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     40,
+     9,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 3
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Draft"
+    ],
+    "translate": [
+     0,
+     1450,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 60,
+    "height": 20,
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "DraftedPocket"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "DraftedPocketS11"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      6.586942826376185,
+      11
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      20.0
+     ],
+     [
+      8.17388565275237,
+      20
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "DraftedPocketS11",
+    "distance": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     10,
+     16,
+     20
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "DraftedPocket"
+    ],
+    "translate": [
+     0,
+     1600,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": 40,
+    "height": 20,
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "TiltedDome"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "diameter": 40,
+    "center": [
+     0,
+     0,
+     20
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     13.162446581088185,
+     7.599342076785331,
+     33
+    ],
+    "direction": [
+     -0.8660254037844387,
+     -0.49999999999999994,
+     0
+    ],
+    "diameter": 6
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "TiltedDome"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "TiltedDome"
+    ],
+    "translate": [
+     0,
+     1750,
+     0
+    ]
+   }
+  }
+ ]
+}

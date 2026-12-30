@@ -1,0 +1,189 @@
+{
+  "id": "gleitlagerbuchsen_wandstaerke_einpressuebermass_gehaeuse",
+  "aussage": "Wandstärken, Einpressübermaße und Anforderungen an die Gehäusewandstärke unterscheiden sich zwischen eingepressten Gleitlagerbuchsen aus Sinterbronze, Metall-Polymer-Verbundwerkstoffen und Vollkunststoff deutlich: (1) Sinterbronze (ISO 2795 / DIN 1850-3): AMTAG staffelt die Einpressfase nach der Wandstärke (<= 1, 1–2, 2–3, 3–4, 4–5 und > 5 mm), Aladin unterscheidet Längentoleranzen bis 2 mm und über 2 mm, z. B. bei Buchsen 2×4 bis 100×120 mm (Quelle 1, Quelle 2). Das Einpressen erfolgt in eine starre Gehäusebohrung H7 mittels Einpressdorn m5/m6 (oder s5 bei GGT E7/r7) bei einem Buchsen-Außendurchmesser im Bereich r6 bis s7 (<= 50 mm) bzw. r7 bis s8 (> 50 mm; Standardsortiment bei GGT und Aladin r7, bei SKF Dr7), wobei sich die Lagerbohrung auf F7 (GGT bei E7/r7) bzw. H7 (< 50 mm) und H8 (>= 50 mm, AMTAG) verengt (Quelle 1, Quelle 2, Quelle 3, Quelle 4). AMTAG setzt dafür ein massives Stahlgehäuse sowie gut wärmeleitende metallische Gehäusewerkstoffe voraus; ein fester Zahlenwert für die Gehäuse-Mindestwandstärke von Sinterbronzelagern ist in den erreichten Herstellerquellen nicht angegeben (Quelle 1). (2) Metall-Polymer-Verbundwerkstoffe (ISO 3547-1): Die Nenn-Wanddicke s3 beträgt bei PTFE-Verbund (E40 / P10, Reihe B) 0,75 mm (Di < 5 mm; bei E40-B / P11 1 mm), 1 mm (5 <= Di < 20 mm), 1,5 mm (20 <= Di < 28 mm), 2 mm (28 <= Di < 45 mm) und 2,5 mm (Di >= 45 mm) sowie bei POM-Verbund (E50 / P20, Reihe D) 1 mm (8 <= Di < 20 mm), 1,5 mm (20 <= Di < 28 mm), 2 mm (28 <= Di < 45 mm) und 2,5 mm (45 <= Di) (Quelle 5, Quelle 6). Für den Presssitz in der Gehäusebohrung H6 (dG <= 5,5 mm) bzw. H7 (dG > 5,5 mm) weisen die Außendurchmesser Do (Prüfung A nach ISO 3547-2) bei E40/E50/P10/P20 Übermaße von +0,025 bis +0,055 mm (Do <= 10 mm), +0,030 bis +0,065 mm (10 < Do <= 18 mm), +0,035 bis +0,075 mm (18 < Do <= 30 mm), +0,045 bis +0,085 mm (30 < Do <= 50 mm) und +0,055 bis +0,100 mm (50 < Do <= 80 mm) auf, bei E40 bis +0,125 bis +0,255 mm (180 < Do <= 305 mm) (bei E40-B / P11 größer, ab +0,045 bis +0,075 mm für Do <= 10 mm) (Quelle 5, Quelle 6). Für die Einpresskraft-Berechnung im Stahlgehäuse legt Permaglide ein Verhältnis Gehäusedurchmesser zu Buchsenaußendurchmesser DG : DO ≈ 1,5 bis 2 zugrunde (entspricht einer radialen Gehäusewandstärke von etwa 0,25 bis 0,5 · DO) (Quelle 7). (3) Vollkunststoff: Thermoplastische iglidur-Buchsen (iglidur J, in Anlehnung an ISO 3547-1) decken im Standardsortiment z. B. Abmessungen von 6 × 7 mm (s = 0,5 mm) und 4 × 5,5 mm (s = 0,75 mm) über 8 × 10 mm (s = 1 mm, Referenzwandstärke im pv-Diagramm) bis 25 × 32 mm (s = 3,5 mm) ab, während geschlitzte PA-6.6-Buchsen (Bosch Rexroth R1320) Wanddicken von s = 0,6 mm (d = 3..6 mm), 0,8 mm (d = 8..20 mm) und 1,2 mm (d = 25 mm) aufweisen (Quelle 8, Quelle 9). Bei iglidur-Einpressbuchsen beträgt das Einpressübermaß in eine H7-Aufnahmebohrung bis zu 2 % des Innendurchmessers (Quelle 10); eine feste metrische Gehäuse-Mindestwandstärke für eingepresste Vollkunststoffbuchsen ist in den erreichten Herstellerquellen nicht angegeben (die Kennwerte setzen ein Stahlgehäuse voraus; nur geschlitzte PA-6.6-Schnappbuchsen Typ R1320-7 sind für Blechlagerschilde bis maximal 2 mm Stärke bestimmt) (Quelle 8, Quelle 9, Quelle 10).",
+  "werte": [
+    {
+      "name": "Nenn-Wanddicke s3 Verbundgleitbuchsen PTFE E40 / P10 (ISO 3547-1 Reihe B, Di < 5 bis Di >= 120 mm)",
+      "bereich": [
+        0.75,
+        2.5
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Nenn-Wanddicke s3 Verbundgleitbuchsen POM E50 / P20 (ISO 3547-1 Reihe D, Di >= 8 mm)",
+      "bereich": [
+        1,
+        2.5
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Außendurchmesser-Übermaß Do Verbundbuchsen E40/E50/P10/P20 bei Do <= 10 mm (Prüfung A ISO 3547-2)",
+      "bereich": [
+        0.025,
+        0.055
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Außendurchmesser-Übermaß Do Verbundbuchsen E40/E50/P10/P20 bei 18 < Do <= 30 mm (Prüfung A ISO 3547-2)",
+      "bereich": [
+        0.035,
+        0.075
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Außendurchmesser-Übermaß Do Verbundbuchsen E40/E50/P10/P20 bei 50 < Do <= 80 mm (Prüfung A ISO 3547-2)",
+      "bereich": [
+        0.055,
+        0.1
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Außendurchmesser-Übermaß Do Verbundbuchsen E40 (Schaeffler TPI 211) bei 180 < Do <= 305 mm (Prüfung A ISO 3547-2)",
+      "bereich": [
+        0.125,
+        0.255
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Verhältnis Gehäusedurchmesser zu Buchsenaußendurchmesser DG / DO im Stahlgehäuse (Permaglide)",
+      "bereich": [
+        1.5,
+        2
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Referenz-Wandstärke iglidur Vollkunststoffbuchsen für pv-Kennwerte",
+      "wert": 1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximales Einpressübermaß Vollkunststoff-Einpressbuchsen iglidur (% vom Innendurchmesser)",
+      "wert": 2,
+      "einheit": "%"
+    },
+    {
+      "name": "Wanddicke s geschlitzte PA-6.6-Kunststoffbuchsen (Bosch Rexroth Typ R1320)",
+      "bereich": [
+        0.6,
+        1.2
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Blechlagerschild-Stärke für PA-6.6-Schnappbuchse Typ R1320-7 (Bosch Rexroth)",
+      "wert": 2,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Sinterbronze",
+      "PTFE-Verbund",
+      "POM-Verbund",
+      "Vollkunststoff",
+      "PA 6.6",
+      "iglidur"
+    ],
+    "verfahren": [
+      "Einpressen",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Gleitlager",
+      "Einpressbuchse",
+      "Wandstärke",
+      "Einpressübermaß",
+      "Gehäusebohrung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://amtag.de/media/files/Sintermetall-Gleitlager-Technische-Informationen.pdf",
+      "stelle": "AMTAG Sintermetall-Gleitlager AMS – Einbaurichtlinien und Lager nach dem Einpressen (S. 6, 8–9)",
+      "zitat": "Die Lager werden mit einer Presse und einem [...] Dorn m5 in das Aufnahmegehäuse eingepresst. [...] sind für einen Festsitz in einem massiven Stahlge- [...] häuse mit Aufnahmebohrung H7 ausgelegt. [...] Deshalb sollten Gehäuse zweckmäßigerweise aus metallischen gut wärmeleitenden Materialien vorge- [...] sehen werden. Schlecht wärmeleitende Gehäuse, wie z. B. aus Kunststoff, erfordern zusätzliche konst- [...] Einpressfase C [...] 2 3 0,4 [...] 3 4 0,6 [...] 4 5 0,7 [...] Die Toleranz des Lagers nach dem Einpressen mit einem Dorn m5 bzw. m6 in ein Stahlgehäuse mit der Toleranz H7 beträgt: [...] < 50 mm: H7 [...] ≥ 50 mm: H8",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.aladinag.ch/fileadmin/user_upload/pdf/media/files/gleitlager_katalog_271124-de.pdf",
+      "stelle": "Aladin AG Gleitlager-Sortiment – GLIBRO Toleranzen und zylindrische Lager (S. 9–12)",
+      "zitat": "Aussendurchmesser für Bohrung H7 r7 Länge bei Wandstärke bis und mit 2 mm h14 Länge bei Wandstärke über 2 mm h13 [...] 2E7 4r7 4 [...] 100E8 120r8 80",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://gleitlager.ch/de/produkte/gleitlager/sinterlager",
+      "stelle": "GGT Gleitlager AG – Sinterlager: Toleranzen",
+      "zitat": "Für Gehäusesitz und Aussendurchmesser des Lagers hat sich die Passungspaarung H7/r7 bewährt. Um die hohe Masshaltigkeit und Oberflächengüte zu erhalten, werden sie mit Hilfe eines besonderen Einpressdornes eingepresst (siehe Katalog). Da nach dem Einpressen der Lagerbuchse in das Aufnahmegehäuse eine leichte Verengung des Bohrungsdurchmessers erfolgt, werden Sintergleitlager der Form J und V nach DIN 1850-3 mit einer Anlieferungstoleranz von E7/r7 hergestellt. Die Bohrung verengt sich nach dem Einpressen auf die Toleranz F7.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.boie.de/INTERSHOP/static/WFS/BOIE-Site/BOIE_DE/BOIE-BOIE_DE/de_DE/Kataloge/SKF/4741I_G.pdf",
+      "stelle": "SKF Gleitlager-Katalog – Sinterbronze-Gleitlager (S. 14)",
+      "zitat": "sowohl Buchsen als auch Bundbuchsen [...] entsprechend DIN 1850-3:1998 bzw. [...] D1js13 Dr7 [...] Gehäusebohrungstoleranz H7",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.schaeffler.de/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/tpi/downloads_8/tpi_211_de_de.pdf",
+      "stelle": "Schaeffler TPI 211 – Einbautoleranzen, Abmaße Do und Wanddicke s3 (S. 49–51)",
+      "zitat": "Bei Aluminiumgehäusen werden Einbautoleranzen M7 e empfohlen! [...] Die Abmaße für den Außendurchmesser Do entsprechen ISO 3547-1, [...] Do ⬉ 10 +0,055 +0,025 +0,075 +0,045 10 ⬍ Do ⬉ 18 +0,065 +0,030 +0,080 +0,050 18 ⬍ Do ⬉ 30 +0,075 +0,035 +0,095 +0,055 30 ⬍ Do ⬉ 50 +0,085 +0,045 +0,110 +0,065 50 ⬍ Do ⬉ 80 +0,100 +0,055 [...] Tabelle 5, Reihe B, siehe Tabelle. [...] Di ⬍ 5 0,75 [...] 5 ⬉ Di ⬍ 20 1 [...] 20 ⬉ Di ⬍ 28 1,5 [...] 28 ⬉ Di ⬍ 45 2 [...] 45 ⬉ Di ⬍ 80 2,5",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.permaglide.com/Motorservice/permaglide/perm_si_1423-01_web_ePaper_lowresPdf_download.pdf",
+      "stelle": "KS PERMAGLIDE SI 1423 – Lagerspiel, Presssitz, Tabellen 2–4 und 7 (S. 1–4)",
+      "zitat": "Tab. 2: Abmaße für den Außendurchmesser Do [...] Do≤ 10 +0,055 +0,025 +0,075 +0,045 20 ≤Di< 28 1,5 –0,025 –0,055 [...] 10 <Do≤ 18 +0,065 +0,030 +0,080 +0,050 28 ≤Di< 45 2 –0,030 –0,065 [...] 18 <Do≤ 30 +0,075 +0,035 +0,095 +0,055 45 ≤Di< 80 2,5 –0,040 –0,085 [...] 30 <Do≤ 50 +0,085 +0,045 +0,110 +0,065 80 ≤Di 2,5 –0,050 –0,115 [...] Tab. 4: Wanddicke s3 für Buchsen aus KS PERMAGLIDE® P20/P200 [...] 180 <Do≤ 250 +0,210 +0,130 +0,230 +0,150 [...] 250 <Do≤ 305 +0,260 +0,170 +0,280 +0,190 [...] Tabelle 3, Reihe D, P20, P200 [...] 8 ≤Di< 20 1 –0,020 [...] Leichtmetall- oder dünnwandige [...] Gehäusebohrung dG verkleinern [...] die zulässige Gehäusespannung darf nicht überschritten werden.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.permaglide.com/de/technische-informationen/gleitlagermontage/gleitlagermontage-einpresskraft-und-fugendruck",
+      "stelle": "KS PERMAGLIDE – Gleitlagermontage: Einpresskraft und Fugendruck",
+      "zitat": "Basis der Berechnung ist ein Stahlgehäuse, dessen Durchmesser DG im Verhältnis zum Buchsenaußendurchmesser DO angepasst wurde. Gewählt wurde das Verhältnis DG : DO ≈ 1,5...2.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.tme.eu/Document/86fbca866bb1e73a376a88d86a7e15e1/iglidur-J-EN.pdf",
+      "stelle": "igus – iglidur J Katalogauszug, Diagramm 01 und Product Range (S. 112, 117–118)",
+      "zitat": "Diagram 01: Permissible pv values for iglidur® J with a wall thickness of 1 mm dry running against a steel shaft at +20 °C, mounted in a steel housing [...] JSM-0607-03 6.0 +0.010 +0.058 7.0 3.0 [...] JSM-2532-25 25.0 +0.065 +0.195 32.0 25.0",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.boschrexroth.com/media/1feddb90-2414-4884-a131-0d7160434130",
+      "stelle": "Bosch Rexroth – Kunststoffgleitlager R999000469, Einfluss der Wandstärke und Typen R1320 (S. 9–11, 18)",
+      "zitat": "Da Polyamid 6.6 ein schlechter Wär- [...] meleiter ist, würde bei zunehmender [...] Wanddicke die entstehende Wärme [...] gestaut werden [...] Lager wäre die Folge. [...] Die Type R1320-7.. ist mit zwei im Durchmesser verschieden großen Flanschen versehen. Diese Type ist speziell für den Einbau in Blechlagerschilde bis zu einer maximalen Stärke von 2 mm [...] R132050400 4 7 4,6 0,6 -0,06 [...] R132050800 8 12 8,8 0,8 -0,06 [...] R132052500 25 37,5 26,2 1,2 [...] Auf keinen Fall dürfen Kunststoffgleitlager auf die Wellen oder in die Gehäuse eingeklebt werden.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.igus.de/gleitlager/wiki/toleranzen",
+      "stelle": "igus Gleitlager-Wiki – Einbau und Toleranzen",
+      "zitat": "iglidur Gleitlager sind Einpressbuchsen, die mit Übermaß in eine H7-tolerierte Aufnahme eingepresst werden. Für die Wellen wird mindestens eine h9 Toleranz empfohlen. Der Innendurchmesser der Gleitlager stellt sich erst nach dem Einpressen in die H7-Aufnahmebohrung ein. Das Einpressübermaß kann bis zu 2 % des Innendurchmessers betragen. Dadurch wird der sichere Presssitz der Buchsen gewährleistet.",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Das Übermaß am Buchsenaußendurchmesser gegenüber der H7-Gehäusebohrung sichert den Festsitz gegen axiales und radiales Wandern und bestimmt zusammen mit der Gehäuseaufweitung das Betriebslagerspiel (Quelle 6, Quelle 10). Bei Kunststoffen muss die Wandstärke wegen der geringen Wärmeleitfähigkeit begrenzt bleiben, damit kein Wärmestau entsteht (Quelle 9).",
+  "ausnahmen": "(1) Keine pauschale Gehäuse-Mindestwandstärke für Sinterbronze und Vollkunststoff in den erreichten Herstellerquellen: Für Sinterbronze (AMTAG: massives Stahlgehäuse) und Vollkunststoff (iglidur: Stahlgehäuse H7) fehlen dort feste Zahlenwerte zur Gehäuse-Mindestwandstärke; nur für Verbundbuchsen nennt Permaglide DG : DO ≈ 1,5 bis 2 im Stahlgehäuse und Bosch Rexroth maximal 2 mm Blechdicke für geschlitzte PA-6.6-Schnappbuchsen (Quelle 1, Quelle 7, Quelle 8, Quelle 9). (2) Abweichende Gehäusetoleranzen bei Leichtmetall- und dünnwandigen Gehäusen: Wegen stärkerer Aufweitung empfiehlt Schaeffler bei Aluminiumgehäusen M7 statt H7 und Permaglide eine Verkleinerung von dG (Quelle 5, Quelle 6). (3) Abweichungen und Tabellenfehler bei Sinterbronze: GGT gibt für Standard-Sinterlager E7/r7 mit Bohrung F7 nach dem Einpressen an, AMTAG dagegen H7 (< 50 mm) bzw. H8 (>= 50 mm) nach Einpressen mit Dorn m5/m6; geschlitzte PA-6.6-Lager nach Bosch Rexroth werden nicht mit Übermaß verpresst, sondern in Spielpassung montiert und dürfen nicht eingeklebt werden (Quelle 1, Quelle 3, Quelle 9). (4) Übermaß großer Verbundbuchsen: Für P10/P20 nennt KS PERMAGLIDE +0,130 bis +0,210 mm (180 < Do <= 250 mm) und +0,170 bis +0,260 mm (250 < Do <= 305 mm), abweichend von Schaeffler E40 (Quelle 5, Quelle 6).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "gleitlager_bronze_kunststoff_spiel_einbau_pv"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iglidur_einpressmasse_toleranzen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "kohlegraphit_vollkunststoff_gleitlager_spiel_wandstaerke_laenge"
+    }
+  ]
+}

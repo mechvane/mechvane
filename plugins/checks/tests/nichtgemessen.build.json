@@ -1,0 +1,733 @@
+{
+ "comment": "Counter-test for #477: what the rules cannot measure is named in `not_checked`. SlotNear (8.95 mm beside the edge), ThinCone (0.63 mm), TaperBore (1 mm), Ball (0.5 mm), Rib (0.6 mm, turned in space) are; SlotFar (9.05 mm), ThickCone and Wedge are not; Groove: only the thin wall outside the conical groove, not the groove itself. SlotRow: two slots in one line, two notes. SlotLevels: a slot in each of two flanges, two notes. BallBore: an oblique bore in a ball has no measurable side.",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 40,
+    "width": 30,
+    "height": 4,
+    "operation": "new",
+    "body_name": "Rib"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkTaper"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      14.5,
+      4
+     ],
+     [
+      15.5,
+      4
+     ],
+     [
+      15.3,
+      14
+     ],
+     [
+      14.7,
+      14
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkTaper",
+    "distance": 40,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Rib"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Rib"
+    ],
+    "translate": [
+     650,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 5,
+    "operation": "new",
+    "body_name": "SlotNear"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkSlotNear"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     20,
+     8.95
+    ],
+    "p1": [
+     40,
+     8.95
+    ],
+    "width": 6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkSlotNear",
+    "distance": 5,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     100,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 5,
+    "operation": "new",
+    "body_name": "SlotFar"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkSlotFar"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     120,
+     9.05
+    ],
+    "p1": [
+     140,
+     9.05
+    ],
+    "width": 6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkSlotFar",
+    "distance": 5,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "SkThinCone"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      20,
+      0
+     ],
+     [
+      20.7,
+      0
+     ],
+     [
+      10.7,
+      20
+     ],
+     [
+      10,
+      20
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "SkThinCone",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "ThinCone"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ThinCone"
+    ],
+    "translate": [
+     250,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "SkThickCone"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      20,
+      0
+     ],
+     [
+      30,
+      0
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      10,
+      20
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "SkThickCone",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "ThickCone"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "ThickCone"
+    ],
+    "translate": [
+     350,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "SkTaperBore"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      8,
+      0
+     ],
+     [
+      10,
+      0
+     ],
+     [
+      10,
+      30
+     ],
+     [
+      9,
+      30
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "SkTaperBore",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "TaperBore"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "TaperBore"
+    ],
+    "translate": [
+     450,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "diameter": 30,
+    "center": [
+     550,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Ball"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "diameter": 29,
+    "center": [
+     550,
+     0,
+     0
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkWedge"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      40,
+      7
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkWedge",
+    "distance": 30,
+    "operation": "new",
+    "body_name": "Wedge"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Wedge"
+    ],
+    "translate": [
+     750,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "name": "SkGroove"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      5,
+      0
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      30,
+      20
+     ],
+     [
+      29,
+      20
+     ],
+     [
+      38,
+      2
+     ],
+     [
+      37,
+      2
+     ],
+     [
+      28,
+      20
+     ],
+     [
+      5,
+      20
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "sketch": "SkGroove",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Groove"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Groove"
+    ],
+    "translate": [
+     900,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     1000,
+     0,
+     0
+    ],
+    "length": 100,
+    "width": 40,
+    "height": 5,
+    "operation": "new",
+    "body_name": "SlotRow"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkRow1"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     1020,
+     8.95
+    ],
+    "p1": [
+     1040,
+     8.95
+    ],
+    "width": 6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkRow1",
+    "distance": 5,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkRow2"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     1060,
+     8.95
+    ],
+    "p1": [
+     1080,
+     8.95
+    ],
+    "width": 6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkRow2",
+    "distance": 5,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     1200,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 5,
+    "operation": "new",
+    "body_name": "SlotLevels"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     1200,
+     35,
+     5
+    ],
+    "length": 60,
+    "width": 5,
+    "height": 10,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     1200,
+     0,
+     15
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 5,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkLow"
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     1220,
+     8.95
+    ],
+    "p1": [
+     1240,
+     8.95
+    ],
+    "width": 6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkLow",
+    "distance": 5,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "SkHigh",
+    "offset": 15
+   }
+  },
+  {
+   "command": "sketch.slot.center_to_center",
+   "params": {
+    "p0": [
+     1220,
+     8.95
+    ],
+    "p1": [
+     1240,
+     8.95
+    ],
+    "width": 6
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkHigh",
+    "distance": 5,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.sphere",
+   "params": {
+    "diameter": 30,
+    "center": [
+     1400,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "BallBore"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     1408.6602540378444,
+     8.660254037844387,
+     8.660254037844387
+    ],
+    "direction": [
+     -1,
+     -1,
+     -1
+    ],
+    "diameter": 6
+   }
+  }
+ ]
+}

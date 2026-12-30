@@ -1,0 +1,116 @@
+{
+  "id": "iso2692_maximum_material_bedingung_m",
+  "aussage": "Die Maximum-Material-Bedingung (MMR, in technischen Zeichnungen nach DIN EN ISO 2692 mit dem Symbol M im Kreis gekennzeichnet) erlaubt eine größere Lage- oder Richtungsabweichung (Bonustoleranz), wenn das Maß des Elements vom Maximum-Material abweicht (Quelle 1). Für eine Bohrung ist das Maximum-Material der kleinste Durchmesser, für eine Welle der größte (Quelle 1). Eingesetzt wird (M) bei der Konstruktion von Paarungsteilen wie Welle und Bohrung oder bei Schraubenlöchern, wenn die sichere Montage bzw. Fügbarkeit Vorrang hat und unnötig enge Maßtoleranzen vermieden werden sollen (Quelle 1, Quelle 3, Quelle 4). Zur Anwendung wird das M-im-Kreis-Symbol im Toleranzrahmen hinter dem geometrischen Toleranzwert oder in einigen Fällen nach dem Bezugspunktsymbol eingetragen (Quelle 5). Solange die Maßtoleranz eingehalten wird, kann die Differenz zwischen Maß und Maximum-Material-Maß zu einer geometrischen Toleranz addiert werden (Quelle 3). Nach der Oberflächeninterpretation darf die Bohrungsfläche die virtuelle Grenze, einen Zylinder mit dem virtuellen Maß, nicht verletzen; das entspricht der Prüfung mit einer Funktionslehre, also einem Dorn mit dem virtuellen Maß (Quelle 2). Beispiel: Bohrung Ø10 +0,2/0 mit Positionstoleranz Ø 0,1 – bei 10,00 mm darf die Position um Ø 0,1 abweichen, bei 10,12 mm um Ø 0,22; das virtuelle Maß ist 10,0 - 0,1 = 9,9 mm (Quelle 7).",
+  "werte": [
+    {
+      "name": "Zeichnungskennzeichnung Maximum-Material-Bedingung nach DIN EN ISO 2692",
+      "wert": "M im Kreis (MMR) hinter dem Toleranzwert, in einigen Fällen hinter dem Bezugssymbol im Toleranzrahmen",
+      "einheit": ""
+    },
+    {
+      "name": "Maximum-Material-Größenmaß (MMS) Bohrung (Innenelement)",
+      "wert": "kleinster zulässiger Durchmesser",
+      "einheit": ""
+    },
+    {
+      "name": "Maximum-Material-Größenmaß (MMS) Welle (Aussenelement)",
+      "wert": "größter zulässiger Durchmesser",
+      "einheit": ""
+    },
+    {
+      "name": "Erweiterung der geometrischen Toleranz (Bonustoleranz)",
+      "wert": "Betrag der Abweichung des Ist-Maßes vom MMS (bei eingehaltener Maßtoleranz)",
+      "einheit": ""
+    },
+    {
+      "name": "Virtuelles Maß Bohrung (Funktionslehre)",
+      "wert": "Maximum-Material-Maß - geometrische Toleranz",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Technisches Zeichnen",
+      "CNC-Drehen",
+      "CNC-Fräsen",
+      "Koordinatenmesstechnik",
+      "Lehrenprüfung"
+    ],
+    "feature": [
+      "Maximum-Material-Bedingung",
+      "Positionstoleranz",
+      "Lagetoleranz",
+      "Richtungstoleranz",
+      "Bohrung",
+      "Welle",
+      "Bezug"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://metronq.com/de/blog/form-und-lagetoleranzen",
+      "stelle": "MetronQ – Form- und Lagetoleranzen: Arten und Symbole, Kap. 8 Maximum-Material-Bedingung und die Achsinterpretation",
+      "zitat": "Die Maximum-Material-Bedingung, gekennzeichnet mit einem M im Kreis nach ISO 2692, erlaubt eine größere Lage- oder Richtungsabweichung, wenn das Maß des Elements vom Maximum-Material abweicht. Für eine Bohrung ist das Maximum-Material der kleinste Durchmesser, für eine Welle der größte. Man nutzt sie dort, wo es auf die Montage ankommt, etwa bei Schraubenlöchern.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://metronq.com/de/blog/form-und-lagetoleranzen",
+      "stelle": "MetronQ – Form- und Lagetoleranzen, Kap. 8 Achsinterpretation und Oberflächeninterpretation",
+      "zitat": "Nach der Achsinterpretation muss die Bohrungsachse in der zylindrischen Toleranzzone liegen. Nach der Oberflächeninterpretation darf die Bohrungsfläche die virtuelle Grenze, einen Zylinder mit dem virtuellen Maß, nicht verletzen. Bei einer geraden Bohrung liefern beide dasselbe Ergebnis. Die Achsinterpretation entspricht dem, was ein Koordinatenmessgerät berechnet, die Oberflächeninterpretation dem, was eine Funktionslehre prüft, also ein Dorn mit dem virtuellen Maß. Bei einer krummen oder kegeligen Bohrung können die Ergebnisse abweichen. [...] ISO 2692 definiert die Maximum-Material-Bedingung über die virtuelle Grenze, praktisch gilt also auch dort die Oberflächeninterpretation.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.keyence.de/ss/products/measure-sys/gd-and-t/advanced/mmr.jsp",
+      "stelle": "KEYENCE – Grundlagen Form- und Lagetoleranzen: Maximum-Material-Bedingung (MMC)",
+      "zitat": "Die Maximum-Material-Bedingung wird bei der Konstruktion von zwei Gegenstücken angewendet. Diese Spezifikation stellt sicher, beispielweise bei einer Welle, die so konstruiert ist, dass sie in eine Bohrung passt, dass die Welle unter der Maximum-Material-Bedingung (MMC) auch wirklich in die Bohrung passt. Sie verhindert gleichzeitig, dass eine zu enge Maßtoleranz angewendet wird, um zu vermeiden, dass die Welle eventuell nicht in die Bohrung passt. [...] Bei Anwendung der Maximum-Material-Bedingung wird die Maßtoleranz immer eingehalten. Wenn jedoch eine Maßtoleranz vom Maximum-Material-Maß abweicht, kann die Differenz zu einer geometrischen Toleranz addiert werden, um ein virtuelles Maß zu erhalten.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.keyence.de/ss/products/measure-sys/gd-and-t/type/mmr-lmr.jsp",
+      "stelle": "KEYENCE – Arten von geometrischen Toleranzen: Maximum-Material-Bedingung (MMC) und Minimum-Material-Bedingung (LMC)",
+      "zitat": "Die Maximum-Material-Bedingung wird verwendet, um die Toleranzen für Gegenteile wie eine Welle und ihr Gehäuse anzugeben. Die Minimum-Material-Bedingung wird angewendet, um die Festigkeit von Löchern in der Nähe von Kanten sowie die Dicke von Rohren anzugeben. [...] So kann beispielsweise die Verwendung der Maximum/Minimum-Material-Bedingung für Toleranzen von Wellen und Bohrungen das Volumen der Teile genau anzeigen. Dies bietet den Vorteil, die Bearbeitungskosten zu senken und die Qualität zu verbessern.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.keyence.de/ss/products/measure-sys/gd-and-t/type/mmr-lmr.jsp",
+      "stelle": "KEYENCE – Angabe der Maximum-Material-Bedingung am Toleranzwert und Bezugspunkt",
+      "zitat": "Um die Maximum-Material-Bedingung auf ein bestimmtes Maß anzuwenden, schreiben Sie nach dem geometrischen Toleranzwert oder in einigen Fällen nach dem Bezugspunktsymbol im Merkmalsteuerrahmen.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/steckbriefe/GPS-Symbole/GPS_Symbole_Abk%C3%BCrzungen_Bezeichnungen_2026_06_01.pdf&cid=2849",
+      "stelle": "Quality Office – GPS-Symbole, Abkürzungen und Benennungen (Stand 01.06.2025), S. 8",
+      "zitat": "Symbol Erklärung Norm / Referenz Abkürzung [...] Maximum-Material-Bedingung MMR (Maximum material requirement) DIN EN ISO 2692 LMR Minimum- Material-Bedingung (least material requirement) DIN EN ISO 2692 [...] MMS Maximum-Material-Größenmaß (maximum material size) DIN EN ISO 2692 [...] Wirksames Maximum-Material-Größenmaß, Paarungsmaß MMVS (maximum material virtual size) DIN EN ISO 2692",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://metronq.com/de/blog/form-und-lagetoleranzen",
+      "stelle": "MetronQ – Form- und Lagetoleranzen, Kap. 8 Beispiel und Minimum-Material-Bedingung",
+      "zitat": "Beispiel (Beispielwerte): eine Bohrung Ø10 +0,2/0 mit Positionstoleranz Ø 0,1 und Maximum-Material-Bedingung. Bei 10,00 mm Durchmesser darf die Position um Ø 0,1 abweichen. Bei einem wirklichen Durchmesser von 10,12 mm ist Position Ø 0,22 zulässig, weil 0,12 mm zur Toleranz hinzukommen. Das virtuelle Maß ist 10,0 - 0,1 = 9,9 mm, und ein Lehrdorn dieses Maßes muss in die Bohrung passen. Die Minimum-Material-Bedingung, ein L im Kreis, wirkt umgekehrt und sichert eine Mindestwanddicke. Ihre zusätzliche Toleranz wächst, wenn sich das Element dem Maximum-Material nähert. In beiden Fällen hängt die Toleranz vom wirklichen Maß ab, sodass Teile desselben Loses unterschiedliche zulässige Abweichungen haben.",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Die zulässige geometrische Abweichung hängt vom wirklichen Maß ab: Was das Element vom Maximum-Material abweicht, kommt zur Toleranz hinzu (Quelle 7), die virtuelle Grenze bleibt einzuhalten (Quelle 2). Angewendet wird das bei Gegenstücken, damit etwa eine Welle auch unter der Maximum-Material-Bedingung in die Bohrung passt, ohne eine zu enge Maßtoleranz vorzugeben (Quelle 3); Quelle 4 nennt als Vorteil der Maximum- und Minimum-Material-Bedingung geringere Bearbeitungskosten und bessere Qualität.",
+  "ausnahmen": "(1) Abgrenzung zur Minimum-Material-Bedingung (L): Soll statt der Montierbarkeit eine Mindestwanddicke oder die Festigkeit randnaher Bohrungen gesichert werden, wird statt (M) die Minimum-Material-Bedingung (L im Kreis) nach ISO 2692 angewendet, bei der die Zusatztoleranz bei Annäherung an das Maximum-Material wächst (Quelle 4, Quelle 6, Quelle 7). (2) Achs- vs. Oberflächeninterpretation bei Formfehlern: Bei einer geraden Bohrung liefern KMG-Achsinterpretation und lehrenbasierte Oberflächeninterpretation dasselbe Ergebnis, bei einer krummen oder kegeligen Bohrung können sie jedoch voneinander abweichen, wobei ISO 2692 über die virtuelle Grenze praktisch der Oberflächeninterpretation folgt (Quelle 2). (3) Maßtoleranz bleibt bindend: Auch bei Anwendung der Maximum-Material-Bedingung muss die eingetragene Maßtoleranz selbst stets eingehalten werden (Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso8015_unabhaengigkeitsprinzip_huellbedingung_e"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "geradheit_toleranzzone_zeichnung_iso1101"
+    }
+  ]
+}

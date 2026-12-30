@@ -1,0 +1,92 @@
+{
+  "id": "pressverband_vollwelle_hilfsgroesse_k",
+  "aussage": "Bei zylindrischen Pressverbänden nach DIN 7190 fasst die dimensionslose Hilfsgröße K die Abmessungen (Durchmesserverhältnisse Q_A = D_F / D_Aa der Nabe und Q_I = D_Ii / D_F der Welle) sowie die Elastizitätskennwerte (E-Moduln E_A, E_I und Querdehnzahlen ν_A, ν_I) zusammen und verknüpft den Fugendruck p_F mit dem wirksamen Übermaß U_w über U_w = (p_F · D_F / E_A) · K (Quelle 1, Quelle 4). Allgemein gilt für Hohl- und Vollwellen K = (1 + Q_A²) / (1 − Q_A²) + ν_A + (E_A / E_I) · ((1 + Q_I²) / (1 − Q_I²) − ν_I) (Quelle 1). Bei einer Vollwelle ist kein Welleninnendurchmesser vorhanden (Q_I = 0), wodurch (1 + Q_I²) / (1 − Q_I²) = 1 wird und sich für unterschiedliche Werkstoffe von Vollwelle und Nabe K = (1 + Q_A²) / (1 − Q_A²) + ν_A + (E_A / E_I) · (1 − ν_I) ergibt (Quelle 1; äquivalent zur Nachgiebigkeitssumme C_p / E_p + C_w / E_w mit C_p = (1 + Q_p²) / (1 − Q_p²) + ν_p, Q_p = d / D_z und C_w = 1 − ν_w in Quelle 2). Bestehen Vollwelle (z. B. aus Stahl, ν = 0,3) und Nabe aus demselben bzw. einem elastisch gleichen Werkstoff (E_A = E_I = E und ν_A = ν_I = ν), heben sich die Querdehnzahlen (+ν − ν) gegeneinander auf und die Hilfsgröße vereinfacht sich auf K = (1 + Q_A²) / (1 − Q_A²) + 1 (Quelle 1, Quelle 3).",
+  "werte": [
+    {
+      "name": "Durchmesserverhältnis Nabe (Außenteil) Q_A",
+      "wert": "D_F / D_Aa",
+      "einheit": ""
+    },
+    {
+      "name": "Durchmesserverhältnis Vollwelle (Innenteil) Q_I",
+      "wert": 0,
+      "einheit": ""
+    },
+    {
+      "name": "Hilfsgröße K für Vollwelle (unterschiedliche Werkstoffe von Nabe E_A, ν_A und Vollwelle E_I, ν_I)",
+      "wert": "(1 + Q_A²) / (1 − Q_A²) + ν_A + (E_A / E_I) · (1 − ν_I)",
+      "einheit": ""
+    },
+    {
+      "name": "Hilfsgröße K für Vollwelle und Nabe aus gleichem Werkstoff (z. B. Stahl/Stahl)",
+      "wert": "(1 + Q_A²) / (1 − Q_A²) + 1",
+      "einheit": ""
+    },
+    {
+      "name": "Wirksames Übermaß U_w aus Fugendruck p_F und Hilfsgröße K",
+      "wert": "(p_F · D_F / E_A) · K",
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Gusseisen",
+      "Metallische Werkstoffe"
+    ],
+    "verfahren": [
+      "Längspressen",
+      "Aufschrumpfen",
+      "Querpressverband"
+    ],
+    "feature": [
+      "Pressverband",
+      "Vollwelle",
+      "Nabe",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/05_Zylindrische_Pressverbaende_DIN_7190.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Zylindrische Pressverbände: Tragfähigkeitsnachweis nach DIN 7190, Folien 36, 52 und 57",
+      "zitat": "𝑝𝑝F ⋅ 𝐷𝐷F 1 + 𝑄𝑄A2 𝐸𝐸A 1 + 𝑄𝑄I2 = ⋅ 𝐾𝐾 mit 𝐾𝐾 = + 𝜈𝜈A + ⋅ − 𝜈𝜈I 𝐸𝐸A 1 − 𝑄𝑄A2 𝐸𝐸I 1 − 𝑄𝑄I2 [...] Somit ist der Zusammenhang zwischen Übermaß und Fugendruck (Pressung) hergestellt. Einflussgrößen sind die Abmessungen der zu fügenden Teile (𝐷𝐷F , 𝑄𝑄I , 𝑄𝑄A ) sowie werkstoffspezifische Größen wie E-Modul und Poisson-Zahl. [...] 1 + 𝑄𝑄A2 𝐸𝐸A 1 + 𝑄𝑄I2 𝐾𝐾 = + 𝜈𝜈A + ⋅ − 𝜈𝜈I 1 + 𝑄𝑄𝐴𝐴2 1 − 𝑄𝑄A2 𝐸𝐸I 1 − 𝑄𝑄I2 𝐾𝐾 = + 1 = 3,08 1 − 𝑄𝑄𝐴𝐴2 (wobei 𝑄𝑄A = 𝐷𝐷F /𝐷𝐷Aa = 0,592 ist) [...] Volles Innenteil  𝑄𝑄I = 0 [...] Welle und Nabe bestehen aus ähnlichen Werkstoffen  𝐸𝐸A = 𝐸𝐸I = 𝐸𝐸 und 𝜈𝜈A = 𝜈𝜈I = 𝜈𝜈",
+      "abgerufen": "2026-12-27"
+    },
+    {
+      "url": "https://caltuto.com/de/blog/pressverband-berechnen-uebermass-passung",
+      "stelle": "Caltuto – Pressverband berechnen: Übermaß, Passung und Fügetemperatur, FAQ „Wie berechnet man den Fugendruck eines Pressverbands?“",
+      "zitat": "Aus beiden Drücken berechnet man das Übermaß δ = p·d·(Cp/Ep + Cw/Ew), addiert die Glättung der Rauheit und wählt eine Passung, deren kleinstes und größtes Übermaß in diesem Fenster liegen. [...] Aus dem Übermaß: p = (N − u)/(d·(Cp/Ep + Cw/Ew)), wobei N das Übermaß der Passung, u die Glättung der Rauheit, Cp = (1 + Qp²)/(1 − Qp²) + νp und Cw = 1 − νw für eine Vollwelle ist, mit Qp = d/Dz.",
+      "abgerufen": "2026-12-27"
+    },
+    {
+      "url": "https://www.baouch.fr/en/blog/ajustement-serre-frettage-calcul/",
+      "stelle": "Baouch Engineering Blog – Interference fit and shrink fit calculation, Section 1 (Lamé) und Section 2 (Metric example)",
+      "zitat": "Pressure, same material, solid shaft p = E·δ/(2d) × (D² − d²)/D² ν drops out of the formula [...] Solid Ø 50 mm shaft, hub outside diameter 100 mm, contact length 50 mm, steel E = 210,000 MPa, ν = 0.3.",
+      "abgerufen": "2026-12-27"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/pressverbindung/pressverbindung.php",
+      "stelle": "Schweizer-FN – Zylindrische Pressverbindung, Abschnitt „Berechnungs- und Hilfsgrössen“",
+      "zitat": "Zur einfacheren Berechnung werden folgende Hilfgrößen verwendet. [...] Q A = Durchmesserverhältnis Außenteil (-) Q I = Durchmesserverhältnis Innenteil (-) D F = Fugendurchmesser (mm) D aA = Außendurchmesser Außenteil (mm) D iI = Innendurchmesser Innenteil (mm) ξ w = bezogenes wirksames Übermaß (-) U w = wirksames Übermaß (mm) K = Hilfsgröße (-) E A = E-Modul Außenteil (N/mm²) E I = E-Modul Innenteil (N/mm²) μ A = Querzahl Außenteil (-) μ I = Querzahl Innenteil (-)",
+      "abgerufen": "2026-12-27"
+    }
+  ],
+  "begruendung": "Die Hilfsgröße K fasst die radialen Nachgiebigkeiten von Nabe und Welle aus den Lamé-Gleichungen für dickwandige Zylinder dimensionslos bezüglich E_A zusammen, sodass das erforderliche Übermaß oder umgekehrt der Fugendruck direkt berechnet werden kann (Quelle 1, Quelle 2, Quelle 4). Bei einer Vollwelle entfällt wegen Q_I = 0 die Innenbohrungsaufweitung der Welle, und bei gleichem Werkstoff von Stahlwelle und Stahlnabe hebt sich der Querkontraktionsterm ν auf (Quelle 1, Quelle 3).",
+  "ausnahmen": "(1) Unterschiedliche Werkstoffe: Besteht die Nabe nicht aus Stahl (z. B. Gusseisen oder Leichtmetall mit E_A ≠ E_I und ν_A ≠ ν_I), darf die vereinfachte Formel K = (1 + Q_A²) / (1 − Q_A²) + 1 nicht verwendet werden, sondern es muss K = (1 + Q_A²) / (1 − Q_A²) + ν_A + (E_A / E_I) · (1 − ν_I) angesetzt werden (Quelle 1, Quelle 2). (2) Hohlwelle: Hat die Welle eine Innenbohrung (Q_I = D_Ii / D_F > 0), geht der volle Wellenterm (1 + Q_I²) / (1 − Q_I²) − ν_I in K ein (Quelle 1, Quelle 4). (3) Elastischer Bereich: Die Herleitung über E-Modul und Querdehnzahl setzt rein elastisches Verhalten der Fügepartner voraus (Quelle 1).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbindung_torsionsmoment_fugendruck_durchmesserverhaeltnis"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "schrumpfverbindung_stahl_gusseisen_querkontraktion_waermedehnung"
+    }
+  ]
+}

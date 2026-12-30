@@ -1,0 +1,96 @@
+{
+  "id": "radialgleitlager_betriebsbereich_sommerfeldzahl_exzentrizitaet",
+  "aussage": "Für den Flüssigkeitsreibungsbetrieb hydrodynamischer Radialgleitlager nennen zwei Quellen eng verwandte Bereiche der Sommerfeldzahl So (MITCalc rechnet nach ISO 7902 / DIN 31652): Nach MITCalc arbeitet das Lager bei 1 < So < 15 stabil in der Flüssigkeitsreibung, während bei So < 1 durch geringen spezifischen Druck bei hoher Gleitgeschwindigkeit die Gefahr eines ungleichmäßigen Laufs besteht und bei So > 15 die Gefahr des Gleitflächenkontakts auftritt (Quelle 1). Nach ingenieurkurse.de liegen die Sollgrenzen in der Praxis bei 1 < So < 10 (So ≤ 1 Schnelllaufbereich, 1 < So < 3 Mittellastbereich, So > 3 Schwerlastbereich), während 10 ≤ So ≤ ∞ bereits das Mischreibungsgebiet markiert (Quelle 2). Für die relative Exzentrizität ε = 2·e / (D − D_J) nennt MITCalc den Bereich von 0,70 bis 0,96: Unterhalb ε < 0,70 droht unruhiger Lauf durch selbsterregte Schwingungen, oberhalb ε > 0,96 entsteht Grenzreibung zwischen den Spitzen der Oberflächenrauheit (Quelle 1). Bezüglich des Sicherheitsabstands zwischen Betriebsdrehzahl n und Übergangsdrehzahl n_ü hält MITCalc (Abschnitt 2.82) lediglich fest, dass bei sehr präziser Fertigung, Montage und Gleitflächenqualität die tatsächliche Mischreibungs-Grenzdrehzahl halb so hoch liegen kann wie der Richtwert; ein allgemeines Mindestverhältnis n / n_ü konnte in den frei zugänglichen, technisch abrufbaren Quellen nicht belegt werden (Quelle 1).",
+  "werte": [
+    {
+      "name": "Zulässiger stabiler Bereich Sommerfeldzahl So (MITCalc)",
+      "bereich": [
+        1,
+        15
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Sollgrenzen Sommerfeldzahl So in der Praxis (ingenieurkurse.de)",
+      "bereich": [
+        1,
+        10
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Mittellastbereich Sommerfeldzahl So (ingenieurkurse.de)",
+      "bereich": [
+        1,
+        3
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Untere Grenze Sommerfeldzahl So für stabilen Betrieb / Schnelllaufgrenze",
+      "wert": 1,
+      "einheit": ""
+    },
+    {
+      "name": "Grenze Sommerfeldzahl So zum Mischreibungsgebiet (ingenieurkurse.de)",
+      "wert": 10,
+      "einheit": ""
+    },
+    {
+      "name": "Obere Grenze Sommerfeldzahl So vor Gleitflächenkontakt (MITCalc)",
+      "wert": 15,
+      "einheit": ""
+    },
+    {
+      "name": "Zulässiger Bereich relative Exzentrizität ε (MITCalc)",
+      "bereich": [
+        0.7,
+        0.96
+      ],
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Gleitlagerwerkstoff",
+      "Schmieröl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Hydrodynamische Schmierung",
+      "Gleitlagerung"
+    ],
+    "feature": [
+      "Radialgleitlager",
+      "Sommerfeldzahl",
+      "Relative Exzentrizität"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc Hydrodynamische Radialgleitlager (ISO 7902 / DIN 31652) – Abschnitte 2.82, 2.98 und 2.99",
+      "zitat": "2.82 Grenzdrehzahl - Mischreibung Richtdrehzahlen, bei denen die Flüssigkeitsreibung in Grenzreibung übergeht. Anmerkung: Bei sehr präziser Fertigung, Montage, Gleitflächenqualität usw. können die Drehzahlen halb so hoch sein. [...] 2.98 Sommerfeldzahl Charakteristischer Parameter für die Tragfähigkeit. 1 < So < 15 ... Das Lager arbeitet im Bereich der Flüssigkeitsreibung, der Lauf ist bei normaler Ausführung und unter normalen Betriebsbedingungen stabil. So < 1 ... Durch geringen spezifischen Druck besteht die Gefahr eines ungleichmäßigen Laufs bei hoher Gleitgeschwindigkeit. Notwendigkeit der Änderung der dynamischen Viskosität oder des B/D-Verhältnisses. So > 15 ... Gefahr des Gleitflächenkontakts. [...] 2.99 Relative Exzentrizität [ε = 2e/(D - DJ)] ε < 0.70 … führt zu unruhigem Lauf durch selbsterregte Schwingungen ε > 0.96 … es entsteht Grenzreibung zwischen den Spitzen der Oberflächenrauhigkeit Größere ε-Werte finden sich bei größeren Lagerdurchmessern mit guter Oberflächenqualität.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-2/gleitlager/betriebszustand-und-hoehe-des-schmierspalts.html",
+      "stelle": "Maschinenelemente 2 – Betriebszustand und Höhe des Schmierspalts, Tabelle Sommerfeldzahl / Geltungsbereich",
+      "zitat": "Sommerfeldzahl Geltungsbereich So ≤ 1 Schnelllaufbereich 1 So < 3 Mittellastbereich So > 3 Schwerlastbereich 1 So < 10 Sollgrenzen in der Praxis 10 So ≤ ∞ Mischreibungsgebiet So = ∞ Stillstand (Haftreibung)",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "MITCalc nennt für So < 1 die Gefahr eines ungleichmäßigen Laufs bei hoher Gleitgeschwindigkeit und für So > 15 die Gefahr des Gleitflächenkontakts; bei ε < 0,70 läuft das Lager wegen selbsterregter Schwingungen unruhig, bei ε > 0,96 entsteht Grenzreibung zwischen den Rauheitsspitzen (Quelle 1). ingenieurkurse.de führt 10 ≤ So ≤ ∞ als Mischreibungsgebiet (Quelle 2).",
+  "ausnahmen": "(1) Abweichung bei der oberen So-Grenze: MITCalc setzt den stabilen Flüssigkeitsreibungsbereich bis So < 15 an, während ingenieurkurse.de bereits bei 10 ≤ So ≤ ∞ das Mischreibungsgebiet ausweist (Quelle 1, Quelle 2). (2) Größere ε-Werte oberhalb des üblichen Bereichs treten laut MITCalc bei größeren Lagerdurchmessern mit guter Oberflächenqualität auf (Quelle 1). (3) Konkrete Zahlenwerte für das Drehzahl-Sicherheitsverhältnis n / n_ü (z. B. nach Umfangsgeschwindigkeit gestaffelt) sind in den frei zugänglichen, abrufbaren Quellen nicht belegt (Quelle 1).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "radialgleitlager_uebergangsdrehzahl_sommerfeldzahl_hmin"
+    }
+  ]
+}

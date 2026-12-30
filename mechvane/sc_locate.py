@@ -137,6 +137,7 @@ class Model:
                 edges = session.cmd("model.edges", {"body": body["name"]}).get("edges", [])
             except Exception:
                 continue
+            g.fill_plane_normals(session, body["name"], faces, edges)
             names = {f["name"] for f in faces}
             by_name = {}
             for f in faces:

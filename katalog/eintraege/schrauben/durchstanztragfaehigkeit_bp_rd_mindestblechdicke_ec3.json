@@ -1,0 +1,137 @@
+{
+  "id": "durchstanztragfaehigkeit_bp_rd_mindestblechdicke_ec3",
+  "aussage": "Im Stahlbau nach Eurocode 3 (EN 1993-1-8, Tabelle 3.4) ist der Bemessungswert der Durchstanztragfähigkeit B_p,Rd eines Schraubenkopfes oder einer Mutter gegen die einwirkende Zugkraft F_t,Ed nachzuweisen und berechnet sich zu B_p,Rd = 0,6 · π · d_m · t_p · f_u / γ_M2 (Quelle 1, Quelle 2). Dabei ist d_m der kleinere Mittelwert aus Eckmaß und Schlüsselweite des Schraubenkopfes oder der Mutter (ohne Kantenabrundung eines idealen Sechskants näherungsweise d_m ≈ 1,07735 · s mit Schlüsselweite s), t_p die Blechdicke unter Schraubenkopf oder Mutter, f_u die Zugfestigkeit des Blechwerkstoffs und γ_M2 der Teilsicherheitsbeiwert (empfohlen γ_M2 = 1,25) (Quelle 2, Quelle 3). Bei konstruktiv sinnvollen Abmessungen im Stahlbau ist der Durchstanznachweis im Normalfall nicht maßgebend (Quelle 4). Für die Schraubengrößen M12 / M16 / M20 / M24 / M27 / M30 / M36 gibt Quelle 5 als Mindestblechdicken t_min, ab denen B_p,Rd > F_t,Rd gilt, an: bei Festigkeitsklasse 4.6 in S235 3 / 4 / 5 / 5 / 7 / 8 / 8 mm und in S355 2 / 3 / 4 / 4 / 6 / 6 / 6 mm, bei Festigkeitsklasse 5.6 in S235 3 / 5 / 6 / 7 / 9 / 9 / 10 mm und in S355 3 / 4 / 4 / 5 / 7 / 7 / 7 mm.",
+  "werte": [
+    {
+      "name": "Formel Durchstanztragfähigkeit B_p,Rd nach EN 1993-1-8 (Tabelle 3.4)",
+      "wert": "0,6 · π · d_m · t_p · f_u / γ_M2",
+      "einheit": "N"
+    },
+    {
+      "name": "Näherung mittlerer Durchmesser d_m aus Schlüsselweite s (ideales Sechskant ohne Kantenabrundung)",
+      "wert": "1,07735 · s",
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlener Teilsicherheitsbeiwert γ_M2 für Schraubenverbindungen nach EN 1993-1-8",
+      "wert": 1.25,
+      "einheit": ""
+    },
+    {
+      "name": "Mindestblechdicke t_min für B_p,Rd > F_t,Rd (M12–M36, FK 4.6, S235)",
+      "bereich": [3, 8],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestblechdicke t_min für B_p,Rd > F_t,Rd (M12–M36, FK 4.6, S355)",
+      "bereich": [2, 6],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestblechdicke t_min für B_p,Rd > F_t,Rd (M12–M36, FK 5.6, S235)",
+      "bereich": [3, 10],
+      "einheit": "mm"
+    },
+    {
+      "name": "Mindestblechdicke t_min für B_p,Rd > F_t,Rd (M12–M36, FK 5.6, S355)",
+      "bereich": [3, 7],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Baustahl",
+      "S235",
+      "S355"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Stahlbau",
+      "Festigkeitsnachweis"
+    ],
+    "feature": [
+      "Schraubverbindung",
+      "Bohrung",
+      "Blech"
+    ],
+    "groesse": [
+      "M12",
+      "M16",
+      "M20",
+      "M24",
+      "M27",
+      "M30",
+      "M36"
+    ],
+    "festigkeitsklasse": [
+      "4.6",
+      "5.6"
+    ]
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/bolt-design-properties",
+      "stelle": "Abschnitt Punching strength of bolts (EN 1993-1-8 Table 3.4)",
+      "zitat": "The punching resistance of the bolt Bp,Rd should be verified against the applied tensile load Ft,Ed in accordance with EN1993-1-8 Table 3.4: Bp,Rd = 0.6⋅π ⋅ dm ⋅ tp ⋅ fu / γM2",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/bolt-design-properties",
+      "stelle": "Abschnitt Punching strength of bolts (Parameterdefinitionen dm, tp, fu, γM2)",
+      "zitat": "dm is the mean of the across points and across flats dimensions of the bolt head or the nut, whichever is smaller. tp is the plate thickness under the bolt or nut. fu is the ultimate tensile strength of the steel plate. γM2 is the partial safety factor for the resistance of bolts in accordance with EN1993-1-8 §2.2(2) Table 2.1 and the National Annex. The recommended value in EN1993-1-8 is γM2 = 1.25.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/bolt-design-properties",
+      "stelle": "Abschnitt Punching strength of bolts (Schätzung von dm aus Schlüsselweite s)",
+      "zitat": "By approximately ignoring the corner rounding for a perfect hexagon the relation of the distance across points s' and the distance across flats s is s' = s / cos(30°) = 1.1547⋅s. Therefore the mean diameter dm is approximately: $$ d_{\\mathrm{m}} = \\frac{s + 1.1547 \\cdot s}{2} = 1.07735 \\cdot s $$",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube_ec3/schraubenverbindung_ec3.php",
+      "stelle": "Abschnitt Durchstanztragfähigkeit",
+      "zitat": "Bei konstruktiv sinnvollen Abmessungen im Stahlbau ist der Durchstanznachweis im Normalfall nicht maßgebend. Hält man zum Beispiel die unten genannte konstruktive Regel ein, wird immer der Zugnachweis gegenüber dem Durchstanznachweis maßgebend.",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube_ec3/schraubenverbindung_ec3.php",
+      "stelle": "Tabelle Mindestblechdicke tmin (mm) wenn Bp,Rd > Ft,Rd (M12 bis M36, 4.6/5.6/10.9, S235/S355)",
+      "zitat": "Mindestblechdicke tmin (mm) wenn Bp,Rd > Ft,Rd Erforderlich Mindestblechdicke wenn die Durchstanztragfähigkeit größer ist als die Grenzzugtragfähigkeit. Schraubengröße M12 M16 M20 M24 M27 M30 M36 4.6 S235 3 4 5 5 7 8 8 S355 2 3 4 4 6 6 6 5.6 S235 3 5 6 7 9 9 10 S355 3 4 4 5 7 7 7 10.9 S235 5 8 10 11 16 17 18 S355 4 6 8 8 12 13 13",
+      "abgerufen": "2026-12-23"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/bolt-design-properties",
+      "stelle": "Abschnitt Tensile strength of bolts (EN 1993-1-8 Table 3.4)",
+      "zitat": "The tension resistance of the bolt Ft,Rd is provided in EN1993-1-8 Table 3.4: Ft,Rd = k2 ⋅ fub ⋅ As / γM2 where: k2 is a coefficient that takes values k2 = 0.63 for countersunk bolts or k2 = 0.9 otherwise.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://eurocodeapplied.com/design/en1993/bolt-design-properties",
+      "stelle": "Tabelle der Bemessungswerte, Kopfzeile und Zeilen M12 bis M36 (Schlüsselweite der Mutter s, Spannungsquerschnitt As)",
+      "zitat": "Punching resistance per mm of plate thickness under bolt or nut Bp,Rd / tp [kN/mm] Size Nominal diameter d [mm] Nut width across flats s [mm] Normal round hole Oversize round hole Short slotted hole Long slotted hole Gross area (unthreaded part) Ag [mm2] Stress area (threaded part) As [mm2] [...] M12 12 18 13 15 16×13 30.0×13 113 84.3 [...] M16 16 24 18 20 22×18 40.0×18 201 157 [...] M20 20 30 22 24 26×22 50.0×22 314 245 [...] M24 24 36 26 30 32×26 60.0×26 452 353 [...] M27 27 41 30 35 37×30 67.5×30 573 459 [...] M30 30 46 33 38 40×33 75.0×33 707 561 [...] M36 36 55 39 44 46×39 90.0×39 1020 817",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.schweizer-fn.de/maschinenelemente/schraube_ec3/schraubenverbindung_ec3.php",
+      "stelle": "Abschnitte Streckgrenze und Zugfestigkeit von Schrauben und von Baustahl",
+      "zitat": "Schraubenfestigkeitsklasse 4.6 5.6 8.8 10.9 Zugfestigkeit fub (N/mm2) 400 500 800 1000 [...] Stahlsorte S 235 S 275 S 355 Zugfestigkeit fuk (N/mm2) 360 430 490",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Beim Durchstanznachweis nach EN 1993-1-8 (Tabelle 3.4) wird die einwirkende Schraubenzugkraft F_t,Ed gegen den Scher- bzw. Durchstanzwiderstand B_p,Rd des Blechs der Dicke t_p und Zugfestigkeit f_u entlang des mittleren Kopf- bzw. Mutterdurchmessers d_m geprüft (Quelle 1, Quelle 2). Übersteigt B_p,Rd durch Einhaltung der jeweiligen Mindestblechdicke t_min die Schraubenzugtragfähigkeit F_t,Rd = 0,9 · f_ub · A_s / γ_M2 (Faktor 0,9 für alle Schrauben außer Senkschrauben, Quelle 6), wird rechnerisch der Zugnachweis der Schraube maßgebend und nicht das Durchstanzen (Quelle 5).",
+  "ausnahmen": "(1) Für γ_M2 empfiehlt EN 1993-1-8 den Wert 1,25, verbindlich ist jedoch die Festlegung im jeweiligen Nationalen Anhang (Quelle 2). (2) Für d_m ist stets der kleinere Mittelwert aus Eckmaß und Schlüsselweite von Schraubenkopf oder Mutter anzusetzen; die Formel d_m = 1,07735 · s ist eine Näherung ohne Kantenabrundung (Quelle 2, Quelle 3). (3) Die tabellierten Mindestblechdicken t_min decken in der Quelle nur die Größen M12 bis M36, die Festigkeitsklassen 4.6, 5.6 und 10.9 und die Stahlsorten S235 und S355 ab (Quelle 5); hier übernommen sind nur die Festigkeitsklassen 4.6 und 5.6. (4) Die 10.9-Werte der Tabelle sind nicht übernommen: Eine Nachrechnung von B_p,Rd ≥ F_t,Rd mit d_m = 1,07735 · s, den Schlüsselweiten der Mutter und A_s aus Quelle 7 sowie f_ub und f_u aus Quelle 8 ergibt für S235 bei M12, M16, M20, M24 und M36 und für S355 bei M12, M24 und M36 größere Mindestdicken als die Tabelle (z. B. M12 in S235: rund 5,8 mm statt 5 mm; bei M16 und M20 in S235 nur um rund 0,05 mm). Die Quelle 5 nennt nicht, mit welchem d_m ihre Tabelle gerechnet ist.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "abschertragfaehigkeit_zug_interaktion_ec3"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "lochleibungstragfaehigkeit_alpha_b_k1_ec3_ec9"
+    }
+  ]
+}

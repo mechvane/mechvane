@@ -1,0 +1,126 @@
+{
+  "id": "iso14405_1_groessenmass_modifikationssymbole",
+  "aussage": "DIN EN ISO 14405-1 legt Spezifikationsoperatoren (Tolerierungsregeln) für lineare Größenmaße fest, also Maße von Größenmaßelementen wie Zylinderdurchmessern (Wellen, Bohrungen), Kugeldurchmessern, Kreisdurchmessern, Torusquerschnitten sowie Abständen gegenüberliegender paralleler Geraden oder Ebenen wie Nut- und Federbreiten (Quelle 1). Nach ISO 8015 und ISO 14405-1 gilt standardmäßig (Default) das Unabhängigkeitsprinzip mit dem örtlichen Zweipunktgrößenmaß (LP) als Standard-Größenmaß (Quelle 1, Quelle 4). Durch ergänzende Modifikationssymbole nach DIN EN ISO 14405-1 am Maß oder global im Schriftfeld lassen sich Anforderungen gezielt steuern (Quelle 1, Quelle 3, Quelle 4): (1) Örtliche Größenmaße: (LP) Zweipunktgrößenmaß und (LS) örtliches sphärisches Größenmaß bzw. Kugelmaß (Quelle 3, Quelle 4, Quelle 7). (2) Globale Zuordnungs- bzw. Assoziationskriterien über das gesamte Element: (GG) Gauß-Assoziationskriterium nach der Methode der kleinsten Quadrate, (GX) größtes einbeschriebenes Geometrieelement (Pferchelement) und (GN) kleinstes umschriebenes Geometrieelement (Hüllelement) (Quelle 3, Quelle 4, Quelle 7). (3) Berechnete Größenmaße: (CC) Umfangsdurchmesser und (CA) Flächendurchmesser (örtlich je Querschnitt) sowie (CV) Volumendurchmesser (global) (Quelle 3, Quelle 4). (4) Rangordnungs- bzw. statistische Modifikatoren auf Mengen von Werten eines Elements (standardmäßig Zweipunktmaße): (SX) Maximalgröße, (SN) Mindestgröße, (SA) Durchschnittsgröße, (SM) Median-Größe, (SD) mittlere Größe bzw. Spannweitenmitte und (SR) Größenbereich bzw. Spannweite (Quelle 3, Quelle 4). (5) Hüllbedingung und Bereichs-/Elementmodifikatoren: (E) Hüllenanforderung bzw. Hüllprinzip (muss am Merkmal oder global angegeben werden; die Kombination LP für das Kleinstmaß mit GN für das Höchstmaß entspricht bei Vollzylindern der Regel Nr. 1 nach ASME Y14.5, also Zweipunktmaß plus Hüllbedingung), CT gemeinsam toleriertes Größenmaßelement, UF vereinigtes Größenmaßelement sowie Einschränkungen auf Querschnitte oder Längsschnitte mit ACS, ALS und SCS (Quelle 2, Quelle 3); Zusätze wie ACS oder SCS können eine globale Zuordnung örtlich wirksam machen (Quelle 1, Quelle 4, Quelle 5).",
+  "werte": [
+    {
+      "name": "Default-Größenmaß (ISO 14405-1)",
+      "wert": "(LP) Zweipunktmaß (Unabhängigkeitsprinzip)",
+      "einheit": ""
+    },
+    {
+      "name": "Örtliche Größenmaße",
+      "wert": "(LP) Zweipunkt, (LS) Kugelmaß",
+      "einheit": ""
+    },
+    {
+      "name": "Globale Assoziationskriterien",
+      "wert": "(GG) Gauß, (GX) Pferch, (GN) Hülle",
+      "einheit": ""
+    },
+    {
+      "name": "Berechnete Größenmaße",
+      "wert": "(CC) Umfang, (CA) Fläche, (CV) Volumen",
+      "einheit": ""
+    },
+    {
+      "name": "Rangordnungsmaße (Statistik)",
+      "wert": "(SX) Max, (SN) Min, (SA) Mittel, (SM) Median, (SD) Mitte, (SR) Spanne",
+      "einheit": ""
+    },
+    {
+      "name": "Hüll- und Schnittmodifikatoren",
+      "wert": "(E) Hüllbedingung, CT, UF, ACS, ALS, SCS",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Metalle",
+      "Stahl",
+      "Aluminium",
+      "Kunststoffe"
+    ],
+    "verfahren": [
+      "Technisches Zeichnen",
+      "CNC-Drehen",
+      "CNC-Fräsen",
+      "Schleifen",
+      "Koordinatenmesstechnik"
+    ],
+    "feature": [
+      "Größenmaß",
+      "Modifikationssymbol",
+      "Zweipunktmaß",
+      "Hüllbedingung",
+      "Zylinder",
+      "Bohrung",
+      "Welle",
+      "Nut"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/Downloads/L%C3%A4ngen-%20und%20Winkelma%C3%9Ftoleranzen/2026_06_GPS_04_Dimensionelle%20Tolerierung_ISO%2014405.pdf&cid=2845",
+      "stelle": "Quality Office – ISO-GPS: Dimensionelle Tolerierung nach DIN EN ISO 14405, Kap. 1 und 1.1 (Stand 06-2026)",
+      "zitat": "Nach dem Grundsatz der Unabhängigkeit (ISO 8015, Kapitel 5.5) gilt als Default das Unabhängigkeitsprinzip. Das Hüllprinzip muss bei Bedarf vom Konstrukteur am Merkmal oder global angegeben werden. [...] DIN EN ISO 14405-1 legt Spezifikationsoperatoren (Tolerierungsregeln) für lineare Größenmaße fest. Lineare Größenmaße sind die Maße von Geometrieelementen (Größenmaßelemente) wie: [...] Durchmesser an einem Zylinder, z.B. Wellen und Bohrungen [...] Durchmesser an einer Kugel [...] Durchmesser an einem Kreis [...] Durchmesser am Querschnitt eines Torus [...] Abstand gegenüberliegender paralleler Geraden [...] Abstand gegenüberliegender paralleler Ebenen, z. B. Breiten von Nuten und Federn",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/steckbriefe/GPS-Symbole/GPS_Symbole_Abk%C3%BCrzungen_Bezeichnungen_2026_06_01.pdf&cid=2849",
+      "stelle": "Quality Office – Symbole, Abkürzungen und Benennungen für die Maß-, Form-, Lage- und Oberflächentolerierung (gedruckter Stand 01.06.2025), S. 4",
+      "zitat": "Symbol Erklärung Norm / Referenz Abkürzung Gemeinsam toleriertes Größenmaßelement, CT gemeinsame Toleranz, (Common tolerance) DIN EN ISO 14405-1 [...] Vereinigtes (zusammengesetztes) Größenmaßelement, DIN EN ISO 14405-1 UF Vereinigtes (zusammengesetztes) Geometrieelement, DIN EN ISO 1101 (United Feature) DIN EN ISO 1660 [...] DIN EN ISO 14405-1 ACS Beliebige Querschnitte bei Rotationsflächen, DIN EN ISO 1101 [ACS] (Any cross-section) DIN EN ISO 5459 DIN EN ISO 14405-1 ALS Beliebige Längsschnitte, DIN EN ISO 1101 [ALS] (Any longitudinal-section) DIN EN ISO 5459 Spezifischer festgelegter Querschnitt, bestimmter Querschnitt, DIN EN ISO 14405-1 SCS (Specific cross-section) DIN EN ISO 14405-3",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://docs.hexagonmi.com/pcdmis/2021.1/de/helpcenter/mergedProjects/core/geometric_tolerances/Supported_ISO-14405-1_Modifiers.htm",
+      "stelle": "Hexagon MI PC-DMIS Dokumentation – Unterstützte ISO 14405-1-Modifikatoren",
+      "zitat": "Der Befehl \"Größe\" unterstützt die folgenden Modifikatoren, die im Standard ISO 14405-1 definiert sind: (LP) - Zwei-Punktgröße (GG) - Bezugskriterium der kleinsten Quadrate (GX) - Bezugskriterium des max. Inkreises (GN) - Bezugskriterium des min. Hüllkreises (CC) - Umfangsdurchmesser (berechnete Größe) (CA) - Flächendurchmesser (berechnete Größe) (CV) - Volumendurchmesser (berechnete Größe) (SX) - Maximalgröße (SN) - Mindestgröße (SA) - Durchschnittsgröße (SM) - Median-Größe (SD) - Mittlere Größe (SR) - Größenbereich (E) - Hüllenanforderung ACS - Jeder Querschnitt SCS - Bestimmter fester Querschnitt",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=912846",
+      "stelle": "Morse / Srinivasan (NIST) – Size tolerancing revisited: A basic notion and its evolution in standards, Kap. 6 und 6.2",
+      "zitat": "As described in section 3, there are two major default interpretations of +/- size limits in geometric tolerancing: (1) ASME Y14.5 Rule #1, also known as the Taylor principle, that requires two point measurements and envelope requirement, and (2) ISO 8015 (which is above ISO 14405 in the ISO GPS hierarchy) that specifies a default of two-point measurements. [...] The first two, (LP) and (LS), are explicitly local in their interpretation, while the next three, (GG), (GX), and (GN), can be applied globally to the entire feature. Of the three calculated sizes, (CC) and (CA) are local (cross-sectional), while (CV) is global. The final six tolerance symbols are applied to populations of values (two-point, by default, but other methods may be specified) obtained from a feature.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=912846",
+      "stelle": "Morse / Srinivasan (NIST) – Size tolerancing revisited, Kap. 6.2 (ACS/SCS und Kombination LP/GN)",
+      "zitat": "These modifiers can be further modified with specification such as ACS (any cross section), SCS (specific cross section), or over a portion of the feature that can be fixed or movable. This can change an association from being global to local in nature [...] In simple cases, it is easy to see that the combination of LP (for the lower size limit) and GN (for the upper size limit) is equivalent to the ASME Rule 1 for solid cylindrical features; but the combination of LP and GX for the same solid cylindrical feature poses an interesting question – should this be forbidden or be allowed to enable the designer to ensure that there is some ‘bulk’ in the solid cylinder? Such rules for combination have not yet been developed.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/Downloads/L%C3%A4ngen-%20und%20Winkelma%C3%9Ftoleranzen/2026_06_GPS_04_Dimensionelle%20Tolerierung_ISO%2014405.pdf&cid=2845",
+      "stelle": "Quality Office – ISO-GPS: Dimensionelle Tolerierung nach DIN EN ISO 14405, Kap. 1.1 (Abgrenzung zu ISO 14405-2 und -3)",
+      "zitat": "DIN EN ISO 14405-2 legt Tolerierungsregeln (geometrische Tolerierung) für nicht-lineare Größenmaße fest. Nicht-lineare Größenmaße sind z.B.: Lineare oder winklige Mittenabstände Stufenmaße Radien, Bogenmaße Fasen, Abschrägungen Maße zur Bestimmung von Profilformen und Konturen Hier führen Maßtoleranzen zu einer Spezifikationsmehrdeutigkeit. Deshalb ist die „geometrische Tolerierung“ (Form- und Lagetoleranzen) der Maßtolerierung vorzuziehen! DIN EN ISO 14405-3 legt Spezifikationsoperatoren (Tolerierungsregeln) für Winkelgrößenmaße fest. Winkelgrößenmaße sind die Maße von Geometrieelementen (Größenmaßelemente) wie: Kegel Kegelstumpf Keil",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.quality-office.de/downloads.html?file=files/steckbriefe/GPS-Symbole/GPS_Symbole_Abk%C3%BCrzungen_Bezeichnungen_2026_06_01.pdf&cid=2849",
+      "stelle": "Quality Office – Symbole, Abkürzungen und Benennungen, S. 3 (Kugelmaß und Zuordnungskriterien)",
+      "zitat": "Symbol Erklärung Norm / Referenz Abkürzung [...] Örtliches Sphärisches Größenmaß (Kugelmaß) DIN EN ISO 14405-1 Gauß-Assoziationskriterium für Größenmaße, DIN EN ISO 14405-1 Gauß-Assoziationskriterium für Winkelgrößenmaße DIN EN ISO 14405-3 Minimax-Assoziationskriterium für Größenmaße DIN EN ISO 14405-1 (Tschebyschew / Chebyshev), [...] Zuordnungskriterium größtes einbeschriebenes DIN EN ISO 14405-1 Geometrieelement (Pferchelement) Zuordnungskriterium kleinstes umschreibendes DIN EN ISO 14405-1 Geometrieelement (Hüllelement)",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Durch ergänzende Spezifikationsoperatoren nach DIN EN ISO 14405-1 lassen sich Größenmaßelemente über das standardmäßige Zweipunktmaß (LP) hinaus funktionsgerecht spezifizieren, etwa über globale Assoziationskriterien, berechnete Maße oder statistische Auswertungen (Quelle 1, Quelle 4). Zusatzangaben wie ACS oder SCS schränken dabei die Auswertung eines globalen Kriteriums auf beliebige oder festgelegte Querschnitte ein und machen sie dadurch örtlich wirksam (Quelle 2, Quelle 5).",
+  "ausnahmen": "(1) Nicht-lineare Größenmaße (z. B. Mittenabstände, Stufenmaße, Radien, Fasen) fallen nicht unter Teil 1, sondern unter DIN EN ISO 14405-2, wobei dort wegen Spezifikationsmehrdeutigkeit die geometrische Tolerierung vorzuziehen ist (Quelle 6). (2) Winkelgrößenmaße (Kegel, Kegelstumpf, Keil) werden getrennt in DIN EN ISO 14405-3 geregelt (Quelle 1, Quelle 6). (3) Wird auf einem Größenmaßelement neben der Maßtoleranz keine Angabe gemacht, greift nicht das Hüllprinzip, sondern nach ISO 8015 und ISO 14405-1 das Zweipunktmaß unter dem Unabhängigkeitsprinzip; das Hüllprinzip (E) muss ausdrücklich am Merkmal oder global gefordert werden (Quelle 1, Quelle 4). (4) Die Aufzählung der Modifikatoren ist nicht vollständig; Quelle 7 nennt zusätzlich ein Minimax-Assoziationskriterium (Tschebyschew) für Größenmaße.",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "iso8015_unabhaengigkeitsprinzip_huellbedingung_e"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "geradheit_toleranzzone_zeichnung_iso1101"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "parallelitaet_flaeche_bezugsebene_iso1101"
+    }
+  ]
+}

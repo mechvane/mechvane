@@ -18,43 +18,71 @@
       "id": "f2",
       "frage": "Welche Mindestschmierfilmhöhe h_min (in µm) ist beim hydrodynamischen Radialgleitlager in Abhängigkeit von Zapfen- und Lagerrauheit einzuhalten?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "radialgleitlager_mindestschmierfilmhoehe_hlim_rauheit"
+      ]
     },
     {
       "id": "f3",
       "frage": "Welche Wandstärken, Einpressübermaße und Gehäuse-Mindestwandstärken gelten für eingepresste Gleitlagerbuchsen aus Sinterbronze, Verbundwerkstoffen und Vollkunststoff?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "gleitlagerbuchsen_wandstaerke_einpressuebermass_gehaeuse"
+      ]
     },
     {
       "id": "f4",
       "frage": "Wie werden Schmiernuten und Schmiertaschen in Fett- und Öl-geschmierten Gleitlagern angeordnet (Lage außerhalb der Hauptlastzone, Querschnitt, Abstand zum Lagerrand)?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "gleitlager_schmiernuten_schmiertaschen_anordnung"
+      ]
     },
     {
       "id": "f5",
       "frage": "Welche zulässigen Flächenpressungen und pv-Werte gelten für axiale Anlaufscheiben und Bundbuchsen aus Bronze und Verbundgleitwerkstoffen?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "anlaufscheiben_bundbuchsen_bronze_verbund_flaechenpressung_pv"
+      ]
     },
     {
       "id": "f6",
       "frage": "Welcher Sicherheitsabstand (Verhältnis Betriebsdrehzahl zu Übergangsdrehzahl n / n_ü bzw. zulässiger Bereich der Sommerfeldzahl So und relativen Exzentrizität ε) gilt beim hydrodynamischen Radialgleitlager?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "radialgleitlager_betriebsbereich_sommerfeldzahl_exzentrizitaet"
+      ]
     },
     {
       "id": "f7",
       "frage": "Wie berechnet sich das effektive relative Betriebslagerspiel ψ_eff eines eingepressten Radialgleitlagers aus Einpressverengung und unterschiedlicher Wärmeausdehnung von Welle und Buchse?",
       "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "radialgleitlager_betriebslagerspiel_effektiv_einpress_waerme"
+      ]
+    },
+    {
+      "id": "f8",
+      "frage": "Welche maximal zulässigen spezifischen Lagerbelastungen p_lim (in MPa) und Lagertemperaturen T_lim (in °C) gelten beim hydrodynamischen Radialgleitlager je nach Lagerwerkstoff und Schmieröl?",
+      "art": "wert",
       "status": "offen",
       "eintraege": []
+    },
+    {
+      "id": "f9",
+      "frage": "Welcher Mindest-Sicherheitsabstand (Verhältnis Betriebsdrehzahl zu Übergangsdrehzahl n / n_ü, ggf. abhängig von der Umfangsgeschwindigkeit) ist beim hydrodynamischen Radialgleitlager einzuhalten?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "radialgleitlager_betriebsdrehzahl_uebergangsdrehzahl_abstand"
+      ]
     }
   ],
   "verdrahtet_in": [],

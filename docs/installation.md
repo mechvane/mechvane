@@ -120,6 +120,10 @@ solidcraft-cli exec plugin.install "{`"path`":`"$zip`",`"approval`":`"<approval>
 
    Danach listet `solidcraft-cli exec plugin.list` die `mechvane-checks`-Einträge auf, und SolidCraft zeigt sie im Reiter **Inspect**.
 
+**Nach einem Update** gilt die alte Freigabe nicht mehr (der Hash enthält die Version). Meldet SolidCraft „stored plugin grants need re-approval“, das Plugin unter **Preferences › Plugins** neu freigeben.
+
+**So findest du die Einträge:** alle Plugins stehen auch im Reiter **Model**, Gruppe **Plugins**; ein Klick auf den Gruppennamen öffnet das ganze Menü. Die Befehlssuche von SolidCraft listet Plugin-Einträge nicht auf. `all-rules` füllt die Tabelle **Mechvane findings** unten im Fenster; der Dialog zeigt dasselbe Ergebnis zusätzlich als JSON.
+
 Das zweite Plugin `mechvane-bolted` (`mechvane-bolted-<version>.zip`, Verschraubung in einem Schritt, ab 0.2.0) wird genauso installiert. Es ändert das Modell und fragt deshalb eine eigene Freigabe ab; die Prüfungen ändern das Modell weiterhin nicht. SolidCraft zeigt es im Reiter **Model**.
 
 **Für den Agenten** sind die Einträge beider Plugins eigene Befehle im offenen Fenster. Zuerst einmal `plugin.tools` aufrufen (vorher heißt es „unknown command“), dann mit der Freigabe aus `plugin.inspect` und den Angaben unter `params`:

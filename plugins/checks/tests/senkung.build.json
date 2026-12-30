@@ -1,0 +1,1215 @@
+{
+ "comment": "Counter-test for #488: holes of which only the countersink is left (Ø 12.4 mm x 90 degrees through 3 mm: radius 3.2 mm at the bottom, 6.2 mm at the top) are measured from the cone's radius at each height. Edge distance / wall: Lean45 3.6 / 0.4, Lean30 5.5 / 1.03, Broken30 3.6 / 0 (the cone breaks out at the top), Upright 8 / 1.8, BrokenUpright 3.6 / 0, Overhang 7 / 0.8, Turned like Lean45, FarSide 3.6 / 0.1 (at the other side), Ring - / 1.8, Pair 13 mm apart 0.6 between them. RoundThrough: rounded edges 4.6 mm away (0, the cone breaks out through the round), RoundBeside: a top edge rounded with 1 mm 7.5 mm away (7.5 / 0.3 where the round starts), LugCorner: an inner corner at 2.6/2.6 mm beside a lug's own round (3.68 / 0). Overlap: 10 mm apart they run into each other (0). Bead: a bar along the edge, its far side 7.6 mm away (0.72 at the top). BoreLeft: a bore is left (2.6 / 0.45), only the countersink breaks out.",
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkLean45"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      43.6,
+      0
+     ],
+     [
+      43.6,
+      3
+     ],
+     [
+      -3.0,
+      3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkLean45",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "Lean45"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     3.6,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Lean45"
+    ],
+    "translate": [
+     100,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkLean30"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      45.5,
+      0
+     ],
+     [
+      45.5,
+      3
+     ],
+     [
+      -1.732051,
+      3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkLean30",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "Lean30"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     5.5,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Lean30"
+    ],
+    "translate": [
+     200,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkBroken30"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      43.6,
+      0
+     ],
+     [
+      43.6,
+      3
+     ],
+     [
+      -1.732051,
+      3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkBroken30",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "Broken30"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     3.6,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Broken30"
+    ],
+    "translate": [
+     300,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkUpright"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      48,
+      0
+     ],
+     [
+      48,
+      3
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkUpright",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "Upright"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     8,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Upright"
+    ],
+    "translate": [
+     400,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkBrokenUpright"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      43.6,
+      0
+     ],
+     [
+      43.6,
+      3
+     ],
+     [
+      0.0,
+      3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkBrokenUpright",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "BrokenUpright"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     3.6,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "BrokenUpright"
+    ],
+    "translate": [
+     500,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkOverhang"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      48,
+      0
+     ],
+     [
+      48,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkOverhang",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "Overhang"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     8,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Overhang"
+    ],
+    "translate": [
+     600,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkTurned"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      43.6,
+      0
+     ],
+     [
+      43.6,
+      3
+     ],
+     [
+      -3.0,
+      3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkTurned",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "Turned"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     3.6,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Turned"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Turned"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "40 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Turned"
+    ],
+    "translate": [
+     700,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkFarSide"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      9.9,
+      0
+     ],
+     [
+      9.9,
+      3
+     ],
+     [
+      -3.0,
+      3
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkFarSide",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "FarSide"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     3.6,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "FarSide"
+    ],
+    "translate": [
+     800,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 3,
+    "operation": "new",
+    "body_name": "Ring"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Ring"
+    ],
+    "translate": [
+     900,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 3,
+    "operation": "new",
+    "body_name": "Pair"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     20,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     33,
+     20,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Pair"
+    ],
+    "translate": [
+     1000,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "YZ",
+    "name": "SkBoreLeft"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      42.6,
+      0
+     ],
+     [
+      42.6,
+      4
+     ],
+     [
+      -2.309401,
+      4
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "SkBoreLeft",
+    "distance": 60,
+    "operation": "new",
+    "body_name": "BoreLeft"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     2.6,
+     4
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 10,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "BoreLeft"
+    ],
+    "translate": [
+     1100,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 40,
+    "width": 40,
+    "height": 3,
+    "operation": "new",
+    "body_name": "RoundThrough"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      20,
+      0,
+      3
+     ]
+    ],
+    "radius": 1.4
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      20,
+      0,
+      0
+     ]
+    ],
+    "radius": 1.4
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     4.6,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "RoundThrough"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "angle": "35 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "RoundThrough"
+    ],
+    "axis": [
+     1,
+     2,
+     0
+    ],
+    "angle": "40 deg",
+    "origin": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "RoundThrough"
+    ],
+    "translate": [
+     1200,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 40,
+    "width": 40,
+    "height": 3,
+    "operation": "new",
+    "body_name": "RoundBeside"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      20,
+      0,
+      3
+     ]
+    ],
+    "radius": 1
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     7.5,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "RoundBeside"
+    ],
+    "translate": [
+     1300,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     -8,
+     0
+    ],
+    "length": 40,
+    "width": 16,
+    "height": 3,
+    "operation": "new",
+    "body_name": "LugCorner"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 3,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     2.6,
+     2.6,
+     -1
+    ],
+    "length": 50,
+    "width": 20,
+    "height": 5,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     0,
+     0,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "LugCorner"
+    ],
+    "translate": [
+     1400,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 60,
+    "width": 40,
+    "height": 3,
+    "operation": "new",
+    "body_name": "Overlap"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     20,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     30,
+     20,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Overlap"
+    ],
+    "translate": [
+     1500,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "length": 40,
+    "width": 40,
+    "height": 3,
+    "operation": "new",
+    "body_name": "Bead"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     -10,
+     -1,
+     1.5
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 4,
+    "height": 60,
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     20,
+     4.6,
+     3
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 4.3,
+    "type": "countersink",
+    "cs_diameter": 12.4,
+    "cs_angle": 90
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Bead"
+    ],
+    "translate": [
+     1600,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

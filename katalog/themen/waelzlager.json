@@ -18,8 +18,10 @@
       "id": "f2",
       "frage": "Welche Hauptabmessungen (Bohrung, Außendurchmesser, Breite, Kantenabstand) haben die Rillenkugellager der Reihen 6000 bis 6005 nach DIN 625-1?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "din625_1_rillenkugellager_6000_6005_hauptabmessungen"
+      ]
     },
     {
       "id": "f3",
@@ -286,29 +288,46 @@
       "id": "f32",
       "frage": "Ab welcher Drehzahl-Durchmesser-Kennzahl n·dm liegt im Wälzlager Langsamlauf- bzw. Schnelllaufbereich vor, und welche Auswirkungen hat das auf Schmierung und Additivbedarf?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_drehzahlkennwert_ndm_langsamlauf_schnelllauf_additive"
+      ]
     },
     {
       "id": "f33",
       "frage": "Wie bestimmt man die äquivalente dynamische Lagerbelastung P bei zeitlich veränderlicher Stufenbelastung (Lastkollektiv bzw. Wechsellast) nach DIN ISO 281?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_aequivalente_lagerbelastung_stufenbelastung_lastkollektiv"
+      ]
     },
     {
       "id": "f34",
       "frage": "Wie ermittelt man die innere Axialkraft und die resultierende Axialbelastung Fa bei angestellten Schrägkugel- und Kegelrollenlagerungen in O- oder X-Anordnung?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_angestellte_o_x_innere_axialkraft"
+      ]
     },
     {
       "id": "f35",
       "frage": "Wie bestimmt man aus der ISO-VG-Viskositätsklasse bei 40 °C (nach ISO 3448) und der Betriebstemperatur die tatsächliche Betriebsviskosität ν eines Schmieröls?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "schmieroel_betriebsviskositaet_iso3448_temperatur"
+      ]
+    },
+    {
+      "id": "f36",
+      "frage": "Wie ermittelt man die äquivalente dynamische Lagerbelastung P_osz und äquivalente Drehzahl n bei einer oszillierenden Schwenkbewegung eines Wälzlagers nach DIN ISO 281?",
+      "art": "berechnung",
+      "status": "beantwortet",
+      "eintraege": [
+        "waelzlager_oszillierende_schwenkbewegung_p_osz_drehzahl"
+      ]
     }
   ],
   "verdrahtet_in": [],

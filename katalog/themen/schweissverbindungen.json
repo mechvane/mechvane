@@ -239,8 +239,9 @@
       "id": "f27",
       "frage": "Wie wird die erforderliche Wanddicke von Kegelschalen (kegelförmigen Mänteln) unter innerem Überdruck nach AD 2000-Merkblatt B2 bestimmt?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "AD 2000-Merkblatt B2 (Ausgabe 2000-10) ist ein kostenpflichtiges, urheberrechtlich geschütztes Regelwerk (DIN Media / AD-2000-online); frei zugängliche Quellen (palatschew.de, lv-soft.com, lv-soft.net, p3engineering.com, mussmann.org, schweizer-fn.de, bolz-intec.de) nennen nur Geltungsbereich, Unterscheidung in Kegelmantel außerhalb des Abklingbereichs und Übergangszone mit/ohne Krempe sowie iterative Bestimmung von β, veröffentlichen aber nicht die geschlossenen Wanddicken- und Abklingbereichs-Gleichungen."
     },
     {
       "id": "f28",
@@ -253,8 +254,10 @@
       "id": "f29",
       "frage": "Wie wird der Abminderungsfaktor χLT für das Biegedrillknicken und das Biegedrillknickmoment Mb,Rd eines I-Profils nach DIN EN 1993-1-1 Abschnitt 6.3.2 berechnet?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "biegedrillknicken_i_profile_chi_lt_mb_rd_en1993_1_1"
+      ]
     }
   ],
   "verdrahtet_in": [],

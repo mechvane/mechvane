@@ -1,0 +1,126 @@
+{
+  "id": "zahnwellenverbindung_flankenpressung_tragfaktor_zahnhoehe",
+  "aussage": "Die Tragfähigkeit einer Zahnwellenverbindung (Evolventenflanken nach DIN 5480 mit Eingriffswinkel α = 30° oder Kerbflanken nach DIN 5481) wird überschlägig über die mittlere Flankenpressung p nachgewiesen, indem das Drehmoment auf die tragende Flankenfläche aus Profildurchmesser d_m, Zahnhöhe h bzw. wirksamer Flankenhöhe h_w, Zähnezahl z, tragender Länge l_tr bzw. Breite b sowie einem Tragfaktor φ (oder reziprok dem Anteilfaktor k_φβ) bezogen und gegen die zulässige Flankenpressung p_zul verglichen wird (Quelle 1, Quelle 2, Quelle 3, Quelle 4). Nach dem Nachweis der HS Anhalt gilt p = (2 · M_t) / (d_m · h · l_tr · z · cos α · φ) <= p_zul mit dem Eingriffswinkel α = 30° sowie dem Tragfaktor φ = 0,9 bei Evolventenverzahnung und φ = 0,75 bei Kerbverzahnung (Quelle 1). Abweichend davon formuliert ingenieurkurse.de (DIN 5466 vereinfacht, Berücksichtigung nur des Drehmoments T) ohne cos α: p = (2 · T) / (d_m · z · h_w · b · φ) mit dem Traganteil φ = 0,4 bis 0,75 je nach Qualität, einer zulässigen Flächenpressung entsprechend einer Passfederverbindung bzw. p_zul = 5 bis 15 N/mm² bei unter Last verschieblichen Verbindungen (Quelle 2). In der Festigkeitsberechnung nach Niemann (eAssistant) wird die ungleichmäßige Lastverteilung über Umfang und Breite statt durch φ im Nenner über den Anteilfaktor k_φβ erfasst, der nach Einlaufanpassung je nach DIN-5480-Toleranzfeld (H5/IT4 bis H11/IT11, Größtwert z/2) zwischen 1,1 und 4 für T_eq sowie zwischen 1,0 und 3 für T_max liegt (Quelle 4).",
+  "werte": [
+    {
+      "name": "Eingriffswinkel α der Verzahnung (HS Anhalt)",
+      "wert": 30,
+      "einheit": "°"
+    },
+    {
+      "name": "Tragfaktor φ bei Evolventenverzahnung (HS Anhalt)",
+      "wert": 0.9,
+      "einheit": ""
+    },
+    {
+      "name": "Tragfaktor φ bei Kerbverzahnung (HS Anhalt)",
+      "wert": 0.75,
+      "einheit": ""
+    },
+    {
+      "name": "Traganteil φ bei Profilwellenverbindungen je nach Qualität (DIN 5466 vereinfacht / ingenieurkurse)",
+      "bereich": [
+        0.4,
+        0.75
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Anteilfaktor k_φβ für äquivalentes Drehmoment T_eq (DIN 5480 H5/IT4 bis H11/IT11, Niemann / eAssistant)",
+      "bereich": [
+        1.1,
+        4
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Anteilfaktor k_φβ für Maximalmoment T_max (DIN 5480 H5/IT4 bis H11/IT11, Niemann / eAssistant)",
+      "bereich": [
+        1.0,
+        3
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Zulässige Flankenpressung p_zul bei unter Last axial verschieblicher Profilwellenverbindung (ingenieurkurse)",
+      "bereich": [
+        5,
+        15
+      ],
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Flankenpressung Zahnwellenverbindung mit Eingriffswinkel α und Tragfaktor φ (HS Anhalt)",
+      "wert": "p = (2 · M_t) / (d_m · h · l_tr · z · cos α · φ) <= p_zul",
+      "einheit": "N/mm²"
+    },
+    {
+      "name": "Formel Flankenpressung Zahnwellenverbindung vereinfacht mit Traganteil φ (DIN 5466 / ingenieurkurse)",
+      "wert": "p = (2 · T) / (d_m · z · h_w · b · φ)",
+      "einheit": "N/mm²"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Vergütungsstahl",
+      "Einsatzstahl"
+    ],
+    "verfahren": [
+      "Räumen",
+      "Wälzfräsen",
+      "Wälzstoßen",
+      "Auslegung"
+    ],
+    "feature": [
+      "Zahnwelle",
+      "Zahnwellenverbindung",
+      "DIN 5480",
+      "DIN 5481",
+      "Flankenpressung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+      "stelle": "Kap. Formschlüssige Verbindungen – Zahnwellenverbindung (Folie 27)",
+      "zitat": "Zahnwellenverbindung\n\n\n\n\n                                                                  2 ⋅ 𝑀𝑀t\n                                               𝑝𝑝 =                                     ≤ 𝑝𝑝zul\n                                                      𝑑𝑑m ⋅ ℎ ⋅ 𝑙𝑙tr ⋅ 𝑧𝑧 ⋅ cos 𝛼𝛼 ⋅ 𝜑𝜑\n\n\n                                        𝑑𝑑m    mittlerer Profildurchmesser (Teilkreisdurchmesser)\n                                        ℎ      Zahnhöhe\n                                        𝑙𝑙tr   tragende Länge der Verbindung\n                                        𝑧𝑧     Zähnezahl\n                                        𝛼𝛼     Eingriffswinkel der Verzahnung, 30°\n                                        𝜑𝜑     Tragfaktor, 𝜑𝜑 = 0,75 bei Kerbverzahnung und 𝜑𝜑 = 0,9 bei Evolventenverzahnung",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.ingenieurkurse.de/maschinenelemente-1/verbindungen-und-verbindungselemente/formschluessige-welle-nabe-verbindungen/profilwellenverbindungen.html",
+      "stelle": "Abschnitt Festigkeitsberechnung (DIN 5466 vereinfacht)",
+      "zitat": "Keil- und Zahnwellen werden in der Festigkeitsberechnung gleich behandelt (DIN 5466). Die vereinfachte Berechnung berücksichtigt nur das Drehmoment $ T $.\nMethode\nFlächenpressung:\n$$ p = \\frac{2 \\, \\cdot \\, T}{d_m \\, \\cdot \\, z \\, \\cdot \\, h_w \\, \\cdot \\, b \\, \\cdot \\, \\varphi} $$\n$ T $ = Drehmoment\n$ z $ = Anzahl der Flankenpaare\n$ d $ = Durchmesser\n$ h_w $ = wirksame Flankenhöhe\n$ b $ = tragende Breite der Verbindung\n$ \\varphi $ = Traganteil (0,4 bis 0,75 je nach Qualität)\nVersuche haben ergeben, dass hier eine zulässige Flächenpressung der einer Passfederverbindung entspricht. Bei einer unter Last verschieblichen Verbindung\nMethode\nzulässige Flächenpressung unter Last:\n$$\\ p_{zul} = 5, ...,15 \\frac{N}{mm^2} $$",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.imw.tu-clausthal.de/fileadmin/Sites/IMW/Documents/Institutsmitteilungen/1993/InstMit_1993_Zahnwellenverbindungen_Dietz_Schaefer.pdf",
+      "stelle": "Dietz, P.; Schäfer, G.; Wesolowski, K.: Zahnwellenverbindungen – Beanspruchungs- und Verschleißverhalten, Institutsmitteilung Nr. 18 (1993), S. 87",
+      "zitat": "Für die Drehmomentenübertragung bei gleichzeitiger axialer Verschieblichkeit von Welle und Nabe werden häufig Zahnwellenverbindungen mit Profilen nach DIN 5480 eingesetzt, die aufgrund der im Einsatz befindlichen Vielzahl von Formelementen (Zahnpaaren) hohe Drehmomente bei geringen Nabenaußendurchmessern übertragen können.",
+      "abgerufen": "2026-12-25"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch17.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 17.7.5 Anteilfaktor (Tabelle nach Niemann, Maschinenelemente I, 2001, S. 821)",
+      "zitat": "Infolge von Fertigungsabweichungen verteilt sich die Flankenpressung nicht gleichmäßig auf alle Mitnehmer/Zähne (d.h. über den Umfang) und auch nicht gleichmäßig über die Breite. Dies wird durch den Anteilfaktor \\(k_{\\varphi \\beta }\\) berücksichtigt. Der Faktor ist abhängig von der Genauigkeit der Verbindung und dem Flankenverschleiß. [...] Anteilfaktor für Formschlussverbindungen nach Einlaufanpassung3 Formschlussverbindung Passfedern Zahnwellenverbindung mit Evolventenflanken Anzahl Toleranzfelder nach DIN 5480 1 2 H5/IT4 H7/IT7 H8/IT8 H9/IT9 H11/IT11 Größtwert \\(k_{\\varphi \\beta }\\) für \\(T_{eq}\\) 1 1,3 1,1 1,3 1,5 2 4 \\(k_{\\varphi \\beta }\\) für \\(T_{max}\\) 1 1,1 1 1,1 1,3 1,7 3 z/2",
+      "abgerufen": "2026-12-25"
+    }
+  ],
+  "begruendung": "Infolge von Fertigungsabweichungen verteilt sich die Flankenpressung nicht gleichmäßig auf alle Zähne über den Umfang und auch nicht gleichmäßig über die Breite (Quelle 4). Durch die Vielzahl der Zahnpaare übertragen Zahnwellenverbindungen hohe Drehmomente bei geringen Nabenaußendurchmessern, wobei der Tragfaktor φ bzw. der Anteilfaktor k_φβ die tatsächlich tragende Flankenfläche abbildet (Quelle 1, Quelle 3, Quelle 4).",
+  "ausnahmen": "(1) Abweichende Rechenkonventionen und Faktoren: HS Anhalt teilt durch cos α · φ mit φ = 0,9 (Evolventenverzahnung) bzw. φ = 0,75 (Kerbverzahnung), ingenieurkurse.de rechnet ohne cos α mit φ = 0,4 bis 0,75 je nach Qualität, und eAssistant / Niemann nutzt stattdessen den Anteilfaktor k_φβ von 1,1 bis 4 für T_eq bzw. 1,0 bis 3 für T_max (höchstens z/2) (Quelle 1, Quelle 2, Quelle 4). (2) Bei unter Last verschieblichen Verbindungen sinkt die zulässige Flächenpressung auf p_zul = 5 bis 15 N/mm² (Quelle 2). (3) Die vereinfachte Berechnung berücksichtigt ausschließlich das Drehmoment T (Quelle 2).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "keilwellenprofil_din_iso_14_abmessungen"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
+    }
+  ]
+}

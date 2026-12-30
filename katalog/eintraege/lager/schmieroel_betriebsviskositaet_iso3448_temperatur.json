@@ -1,0 +1,116 @@
+{
+  "id": "schmieroel_betriebsviskositaet_iso3448_temperatur",
+  "aussage": "Nach ISO 3448 (DIN 51519) kennzeichnet jede ISO-VG-Viskositätsklasse (ISO VG 2 bis ISO VG 1500) die mittlere kinematische Nennviskosität des Schmieröls in mm²/s (cSt) bei der Bezugstemperatur von 40 °C (z. B. ISO VG 22 mit 22 mm²/s bei 40 °C; zulässige Grenzen jeweils ±10 %, von 1,98–2,42 mm²/s bei ISO VG 2 bis 1 350–1 650 mm²/s bei ISO VG 1500) (Quelle 1, Quelle 2, Quelle 5). Zur Bestimmung des Viskositätsverhältnisses κ = ν / ν1 im Wälzlager wird aus der bekannten Viskosität bei 40 °C und der tatsächlichen Betriebstemperatur die reale Betriebsviskosität ν (bei Fettschmierung die des Grundöls) in mm²/s ermittelt (Quelle 1, Quelle 2). Grafisch erfolgt dies über ein Viskositäts-Temperatur-Diagramm für ISO-VG-Klassen bei festem Bezugs-Viskositätsindex (z. B. SKF Diagramm 13 für Mineralöle mit VI = 95 im Temperaturbereich 20 bis 120 °C), in dem die Betriebsviskosität ν am Schnittpunkt aus ISO-VG-Gerade und Betriebstemperatur abgelesen wird (Quelle 1). Rechnerisch wird der Viskositäts-Temperatur-Verlauf über die Walther-Gleichung (ASTM D341) in doppellogarithmischer Auftragung bestimmt: lg lg(ν + 0,7) = A − B · lg T (mit absoluter Temperatur T in Kelvin und kinematischer Viskosität ν in mm²/s), deren Geradenkonstanten A und B aus zwei bekannten Stützpunkten – üblicherweise den kinematischen Viskositäten bei 40 °C und 100 °C aus dem Öldatenblatt, die nach ASTM D2270 zugleich den Viskositätsindex VI festlegen – gelöst werden (Quelle 3, Quelle 4).",
+  "werte": [
+    {
+      "name": "Walther-Gleichung zur Temperaturabhängigkeit der kinematischen Viskosität (ASTM D341)",
+      "wert": "lg lg(ν + 0,7) = A − B · lg T (T in K, ν in mm²/s)",
+      "einheit": "mm²/s"
+    },
+    {
+      "name": "Bezugstemperatur der ISO-VG-Viskositätsklassen nach ISO 3448 / DIN 51519",
+      "wert": 40,
+      "einheit": "°C"
+    },
+    {
+      "name": "Zweite Standard-Prüftemperatur für den Viskositätsindex VI nach ASTM D2270",
+      "wert": 100,
+      "einheit": "°C"
+    },
+    {
+      "name": "Referenz-Viskositätsindex VI im SKF Viskositäts-Temperatur-Diagramm 13 (Mineralöle)",
+      "wert": 95,
+      "einheit": ""
+    },
+    {
+      "name": "Temperaturbereich des SKF Viskositäts-Temperatur-Diagramms 13",
+      "bereich": [
+        20,
+        120
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Bereich der ISO-VG-Mittelpunktviskositäten bei 40 °C nach ISO 3448 (ISO VG 2 bis ISO VG 1500)",
+      "bereich": [
+        2.2,
+        1500
+      ],
+      "einheit": "mm²/s"
+    },
+    {
+      "name": "Viskositätsgrenzen bei 40 °C für die kleinste Klasse ISO VG 2 (ISO 3448)",
+      "bereich": [
+        1.98,
+        2.42
+      ],
+      "einheit": "mm²/s"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Schmieröl",
+      "Mineralöl",
+      "Wälzlagerstahl"
+    ],
+    "verfahren": [
+      "Wälzlagerauslegung",
+      "Schmierungsauslegung"
+    ],
+    "feature": [
+      "Wälzlager",
+      "Schmierstoff",
+      "Betriebsviskosität",
+      "ISO 3448"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+      "stelle": "SKF Rolling bearings catalogue – Chapter B.3 Bearing size, Diagram 13 (S. 100), Text S. 102 und Table 5 Viscosity classification to ISO 3448 (S. 103)",
+      "zitat": "Diagram 13 Viscosity-temperature diagram for ISO viscosity grades (Mineral oils, viscosity index 95) [...] The actual operating viscosity, ν, of the lubri- [...] cant can be determined from the ISO viscos- [...] ity grade of the oil, or the grease base oil, [...] and the operating temperature of the bear- [...] ing (diagram 13, page 100) . [...] Viscosity grades, in accordance with [...] ISO 3448, are listed in table 5, along with [...] the viscosity range for each grade at 40 °C [...] ISO VG 2 2,2 1,98 2,42 [...] ISO VG 1 500 1 500 1 350 1 650",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/07_Waelzlager_ISO_76_281.pdf",
+      "stelle": "Hochschule Anhalt (Stephan Voigt) – Wälzlager: Tragfähigkeitsnachweis nach DIN ISO 76 und DIN ISO 281, Folie 36",
+      "zitat": "Bei vorgegebenem Schmierstoff ist die Viskosität bei einer Referenztemperatur von 40°C bekannt (nach DIN 51519 bzw. ISO 3448). In Abhängigkeit der Betriebstemperatur kann die tatsächliche Viskosität 𝜈𝜈 daraus ermittelt werden.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://www.calculatetwice.com/radial-plain-bearing.html",
+      "stelle": "Calculate Twice – Oil viscosity (ISO 3448, Walther line ASTM D341)",
+      "zitat": "The viscosity follows the Walther line of ASTM D341 through two points, log log (ν + 0.7) straight against log T. [...] The grade is the viscosity at 40 °C in mm²/s. A higher index thins less with heat",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://fluidpower.pro/temperature-viscosity-chart/",
+      "stelle": "FluidPower.Pro – Temperature-Viscosity Chart (ASTM D341, ASTM D2270 und zweiter Stützpunkt)",
+      "zitat": "the kinematic viscosity values, depends from temperature, calculated by the formulas specified in ASTM D341 – (‘Standard Practice for Viscosity-Temperature Charts for Liquid Petroleum Products’); the Viscosity Index (VI) by the formulas specified in ASTM D2270 (`Standard Practice for Calculating Viscosity Index from Kinematic Viscosity at 40 and 100°C 1`) [...] just one parameter of viscosity at temp is not enough to make this calculation in accordance with the standard. Please check your oil specification – there should be two lines of viscosity at temp.",
+      "abgerufen": "2026-12-24"
+    },
+    {
+      "url": "https://fluidpower.pro/oil-viscosity/",
+      "stelle": "FluidPower.Pro – Hydraulic oil viscosity (Definition ISO VG bei 40 °C und cSt = mm²/s)",
+      "zitat": "1 cSt = 1 mm2/s = 10-6 m2/s [...] The International Standards Organization created the ISO VG (Viscosity Grade) in response to the need for a globally recognized viscosity designation. The actual VG value signifies a lubricant’s average viscosity at 40 degrees C. For example, a lubricant with a VG value of 22 will have an average viscosity of 22 cSt (centistokes) at 40 degrees C:",
+      "abgerufen": "2026-12-24"
+    }
+  ],
+  "begruendung": "Weil die kinematische Viskosität von Schmierölen mit steigender Temperatur stark abnimmt und die ISO-VG-Klasse nach ISO 3448 nur den Nennwert bei 40 °C festlegt, muss für die Bewertung des Schmierfilms im Lager die tatsächliche Betriebsviskosität ν bei Betriebstemperatur bestimmt werden (Quelle 1, Quelle 2). Durch die doppellogarithmische Transformation nach Walther (ASTM D341) ergibt sich im Viskositäts-Temperatur-Verlauf näherungsweise eine Gerade, sodass zwei bekannte Temperatur-Viskositäts-Punkte (oder eine ISO-VG-Klasse bei vorgegebenem Viskositätsindex) die Umrechnung bzw. Diagrammablesung ermöglichen (Quelle 1, Quelle 3, Quelle 4).",
+  "ausnahmen": "(1) Eine einzelne Viskositätsangabe bei 40 °C (alleinige ISO-VG-Klasse) reicht ohne zweiten Stützpunkt (üblicherweise bei 100 °C) oder eine feste Annahme zum Viskositätsindex (z. B. VI = 95 bei Mineralölen im SKF-Diagramm 13) nicht aus, um die Temperaturkurve nach ASTM D341 eindeutig zu bestimmen (Quelle 1, Quelle 4). (2) Öle mit höherem Viskositätsindex dünnen bei Erwärmung weniger stark aus als Öle mit niedrigerem Viskositätsindex (Quelle 3). (3) Bei fettgeschmierten Wälzlagern ist die Grundölviskosität des Fetts bei Betriebstemperatur anzusetzen (Quelle 1).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_viskositaetsverhaeltnis_kappa_mischreibung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "waelzlager_lebensdauerbeiwert_aiso_iso281"
+    }
+  ]
+}
