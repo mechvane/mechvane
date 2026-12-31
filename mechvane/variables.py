@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 from . import bolted, geometry as g, interference, links, modeling
-from .documents import ASSEMBLY, PART, check_windows_writable
+from .documents import ASSEMBLY, PART, check_windows_writable, doc_of
 from .inplace import _placements, resolve_occurrence
 from .solidcraft import SolidCraftError
 
@@ -334,7 +334,8 @@ def list_variables(ws, doc) -> dict:
                 row["status"] = "file_missing"
                 continue
             if file not in states:
-                live = next((d for d in ws.file_docs() if d.path.resolve() == file and not d.dead() and d.dirty()), None)
+                live = doc_of([d for d in ws.file_docs() if not d.dead()], file)
+                live = live if live is not None and live.dirty() else None
                 try:
                     states[file] = {**_read(ws, file, live.session if live else None), "unsaved_in": live.name if live else None}
                 except Exception as e:  # noqa: BLE001 - one damaged file must not hide the rest of the table

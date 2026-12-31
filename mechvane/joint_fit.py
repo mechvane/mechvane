@@ -7,6 +7,7 @@ Diameters are nominal sizes; whether a fit such as H7/g6 leaves play is calculat
 from pathlib import Path
 
 from . import geometry as g, iso286, links
+from .documents import same_file
 
 MOVING = ("revolute", "cylindrical")
 SAME = 1e-3  # mm: diameters this close are one nominal size
@@ -192,7 +193,7 @@ def check(ws, doc, fits: dict[str, str] | None = None) -> list[dict]:
                 out.append({**item, "status": "not_checked", "message": f"not checked: {e}"})
                 continue
             files = {Path(v[1]).resolve() for v in sides.values()}
-            unsaved = sorted(d.path.name for d in ws.docs.values() if d.path and d.path.resolve() in files and not d.dead() and d.dirty())
+            unsaved = sorted(d.path.name for d in ws.docs.values() if d.path and any(same_file(d.path, f) for f in files) and not d.dead() and d.dirty())
             saved = f" (as saved: {', '.join(unsaved)} with unsaved changes)" if unsaved else ""
             pairs, threads = [], []
             for h_side, s_side in (("a", "b"), ("b", "a")):

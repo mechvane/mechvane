@@ -291,7 +291,7 @@ fn measure(body: &Value, ex: &Extracted) -> (Vec<Distances>, Option<String>) {
 /// design_rules._broken_out: whether a countersink that is all of its hole reaches a wall at this height, or all but reaches it (#488): there
 /// is nothing left between them to ask about. A face it merely passes above or below does not adjoin it, one behind the hole's axis (`dist` below 0)
 /// is another side's.
-fn broken_out(h: &Hole, dist: f64, height: f64, names: &[String], ex: &Extracted) -> bool {
+pub fn broken_out(h: &Hole, dist: f64, height: f64, names: &[String], ex: &Extracted) -> bool {
     let r = h.radius_at(height);
     h.cone.is_some() && dist > 0.0 && dist <= r + 0.02 && (dist > r || names.iter().any(|n| ex.edges_of(n).any(|e| {
         let en = e["name"].as_str().unwrap_or("");
@@ -632,7 +632,9 @@ fn lying_rounds(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64, to
                 let (dist, r) = (round(if over { t } else { high }), h.radius_at(high));
                 let foot = add(ec.origin, add(scale(side, dist - off), scale(up, (high - t) * sine)));
                 let broken = last && !over && broken_out(h, dist, high, &ec.faces, ex) && arcs_face(&ec.arcs, foot, ec.origin, ec.axis);
-                if !broken && (dist <= r + 1e-3 || dist >= nearer_than - 1e-3) || !towards_wall(side) { return }
+                // the flat of a cut bar can be nearer than a side that is nearer than the bar's widest place (mechvane/mechvane#7)
+                let beside = if over { dist.min(thin) } else { dist };
+                if !broken && (beside <= r + 1e-3 || beside >= nearer_than - 1e-3) || !towards_wall(side) { return }
                 let away = if high >= t { 1e-2 } else { -1e-2 }; // the body can end at that very height; first away from the widest place
                 let points = [away, -away].into_iter().flat_map(|more| {
                     let (mut r, far) = (h.radius_at(high + more), round(high + more));
@@ -670,9 +672,17 @@ fn lying_rounds(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64, to
             for (high, level, _) in &cuts {
                 if !whole && (high - t) * (middle - t) < 0.0 { ask(*high, level, true, true, f64::INFINITY, true) }
             }
-            // the ends of what is left of the round on this side, at the flats the bore goes through and where it does not break out through the round.
-            // Not where the bar has its widest place beside the bore: its rim is as sharp there as on any round bar, a rim and no wall
             let entered = |flat: &str| h.faces.iter().any(|f| ex.edges_of(f).any(|e| edge_touches(e["name"].as_str().unwrap_or(""), flat)));
+            // a bore past the widest place, through a flat square to it: the wall is thinnest at the flat. No more than 0.5 mm thinner per mm along
+            // the bore, as in `thin_radial_walls`: beyond that the rim is as sharp as on any round bar (mechvane/mechvane#7)
+            for (high, level, name) in cuts.iter().filter(|_| whole && h.cone.is_none()) {
+                let gentle = sine.powi(2) * (high - t).abs() <= 0.5 * (round(*high) - off);
+                if gentle && round(*high) > h.radius + 1e-3 && flats.iter().any(|f| f.0 == *name && dot(f.1, axis).abs() > 0.999) && entered(name) {
+                    ask(*high, level, true, true, round(*high), true)
+                }
+            }
+            // the ends of what is left of the round on this side, at the flats the bore goes through and where it does not break out through the round.
+            // Not where the bar has its widest place beside the bore: the loop above has the flats that count there
             let left = if whole { f64::INFINITY } else {
                 cuts.iter().filter(|x| (x.0 - t) * (middle - t) > 0.0 && entered(x.2)).map(|x| round(x.0)).filter(|x| *x > h.radius + 1e-3).fold(f64::INFINITY, f64::min)
             };
@@ -686,17 +696,26 @@ fn lying_rounds(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64, to
 
 /// design_rules._sharp_edges: edges beside the hole where a top and a floor meet that lean too much to be sides of it: the material ends in a
 /// wedge there (#514); asked about half way between the two faces. Also on the open side of an open round: a leaning floor can open a bore half
-/// way down that is closed all round at its top.
+/// way down that is closed all round at its top. A steeper face is no side either where the hole goes through it: a wedge of up to 84 degrees
+/// counts there when the hole reaches the height of its edge (mechvane/mechvane#7), and an edge of any angle when the hole goes through both of
+/// its faces (#563).
 fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> Vec<Corner> {
     let (c, axis) = (h.center, h.axis);
     let base = dot(c, axis);
-    let flats: Vec<(&str, f64, V, V)> = ex.planes().iter().map(|(i, n, p)| (*i, dot(*n, axis), *n, *p)).filter(|f| f.1.abs() >= LEAN_MAX_DEG.to_radians().sin())
-        .filter_map(|(i, lean, n, p)| Some((ex.faces[i]["name"].as_str()?, lean, n, p))).collect();
+    let (lean_max, wedge_min) = (LEAN_MAX_DEG.to_radians().sin(), WEDGE_MIN_DEG.to_radians().sin());
+    let entered = |flat: &str| h.faces.iter().any(|f| ex.edges_of(f).any(|e| edge_touches(e["name"].as_str().unwrap_or(""), flat)));
+    let flats: Vec<(&str, f64, V, V)> = ex.planes().iter().filter_map(|(i, n, p)| Some((ex.faces[*i]["name"].as_str()?, dot(*n, axis), *n, *p)))
+        .filter(|f| f.1.abs() >= lean_max || f.1.abs() > wedge_min && entered(f.0)).collect();
     if flats.iter().all(|f| f.1.abs() > 1.0 - 1e-6) { return Vec::new() } // nothing leans
     let mut out = Vec::new();
     for e in &ex.edges {
-        let two: Vec<_> = e["name"].as_str().unwrap_or("").split('|').filter_map(|n| flats.iter().find(|f| f.0 == n)).collect();
+        // "~2" at the end: one of the pieces of an edge that a notch cuts in two
+        let two: Vec<_> = e["name"].as_str().unwrap_or("").split('|')
+            .filter_map(|n| flats.iter().find(|f| f.0 == n).or_else(|| flats.iter().find(|f| f.0 == edge_base(n)))).collect();
         if two.len() != 2 || two[0].1 * two[1].1 > 0.0 { continue }
+        let through = two.iter().any(|f| f.1.abs() < lean_max);
+        let cut_off = through && two.iter().all(|f| entered(f.0));
+        if through && !cut_off && dot(two[0].2, two[1].2) > -wedge_min { continue } // a corner the hole does not cut off, no wedge
         let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
         let (a, b) = (sub(a, c), sub(b, c));
         let (ta, tb) = (dot(a, axis), dot(b, axis));
@@ -707,7 +726,7 @@ fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> 
         if dist < 1e-3 || dist >= nearer_than - 1e-3 { continue }
         let side = unit(to);
         let level = |x: f64, f: &(&str, f64, V, V)| base + dot(sub(f.3, add(c, scale(side, x))), f.2) / f.1;
-        let near = two.iter().map(|f| (level(r, f) - height).abs()).fold(0.0, f64::max) + 1e-2;
+        let near = if through && !cut_off { 0.0 } else { two.iter().map(|f| (level(r, f) - height).abs()).fold(0.0, f64::max) } + 1e-2;
         if !(span.0 - near <= height && height <= span.1 + near) { continue }
         let broken = broken_out(h, dist, height, &[two[0].0.to_string(), two[1].0.to_string()], ex);
         if dist <= r + 1e-3 && !broken { continue }
@@ -721,6 +740,8 @@ fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> 
 const LEAN_MAX_DEG: f64 = 45.5;
 /// A drafted wall leans up to 15 degrees, a chamfer more (design_rules DRAFT_MAX).
 const DRAFT_MAX_DEG: f64 = 15.0;
+/// A face the hole goes through is its top or floor from 6 degrees on: a wedge of up to 84 degrees (design_rules WEDGE_MIN).
+const WEDGE_MIN_DEG: f64 = 5.99;
 
 /// design_rules._leaning_sides.is_chamfer: the edge between a side and the face above or below it, broken: at most 2 mm high or half
 /// of the two. The hole or its countersink breaking out through the side is no such face (#488).
@@ -860,7 +881,7 @@ fn leaning_sides(h: &Hole, ex: &Extracted, own_rounds: &[(&Hole, f64, f64)], nea
 }
 
 /// Distances from the axis: four between the hole and an edge at `dist`, the last just before it, and one just behind it.
-fn along_way(r: f64, dist: f64) -> [f64; 5] {
+pub fn along_way(r: f64, dist: f64) -> [f64; 5] {
     [r + 0.25 * (dist - r), r + 0.5 * (dist - r), r + 0.75 * (dist - r), dist - 1e-2, dist + 1e-2]
 }
 

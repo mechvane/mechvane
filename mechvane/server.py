@@ -12,7 +12,7 @@ import struct
 from mcp.server.fastmcp import FastMCP, Image
 
 from . import bom, bolted, buch, design_rules, step_import, modeling, geometry as g, interference, iso286, joint_fit, katalog, katalog_suche, links, motion, query, sc_errors, script_scope, sketch_rule, standard_parts, state_delta, themen, tolerance_stack as tol_stack, tree, variables, tolerance_chain as tol_chain, multiply, shaft_calc
-from .documents import ASSEMBLY, PART, Document, Workspace, check_windows_writable, reload_windows
+from .documents import ASSEMBLY, PART, Document, Workspace, check_windows_writable, doc_of, reload_windows, same_file
 from .solidcraft import SolidCraftError
 
 mcp = FastMCP(
@@ -695,10 +695,13 @@ def insert_part(assembly: str, part_path: str, name: str | None = None, translat
 def _rolled_back_parts(files) -> list[dict]:
     """The parts among `files`, open here or not, that stand before a feature: an assembly takes their file without the
     features behind the marker (#430)."""
-    parts = {d.path.resolve(): d for d in ws.file_docs() if d.kind == PART and not d.dead()}
-    out = []
+    parts = [d for d in ws.file_docs() if d.kind == PART and not d.dead()]
+    out, seen = [], []
     for f in sorted({Path(f).resolve() for f in files if f}):
-        d = parts.get(f)
+        if any(same_file(f, s) for s in seen):
+            continue  # two links can give one file two names: one warning is enough
+        seen.append(f)
+        d = doc_of(parts, f)
         back = modeling.rolled_back(d) if d else None
         if back:
             name, text = d.name, (f"{back['message']} If it was saved like this, the assembly shows it without them: "

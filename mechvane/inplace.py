@@ -4,7 +4,7 @@ track transforms between assembly and part coordinate systems, and update linked
 from pathlib import Path
 
 from . import geometry as g, modeling
-from .documents import ASSEMBLY, PART
+from .documents import ASSEMBLY, PART, doc_of, same_file
 from .links import _links, _occurrences, _placed, update_links
 
 
@@ -194,14 +194,10 @@ def edit_in_place(ws, assembly: str, occurrence: str, point: list[float] | None 
     target = resolve_occurrence(asm_doc, occurrence)
     target_path = Path(target["file"]).resolve()
 
-    part_doc = None
-    for d in ws.file_docs():
-        if d.path.resolve() == target_path:
-            part_doc = d
-            break
+    part_doc = doc_of(ws.file_docs(), target_path)
     if part_doc is None:
         name = target_path.stem
-        if name in ws.docs and ws.docs[name].path.resolve() != target_path:
+        if name in ws.docs and not same_file(ws.docs[name].path, target_path):
             k = 2
             while f"{target_path.stem}_{k}" in ws.docs:
                 k += 1
@@ -264,7 +260,7 @@ def finish_edit(ws, part: str, update: bool = True) -> dict:
                 curr_path = curr_doc.path.resolve()
                 uses_target = False
                 for link in _links(curr_doc.session).values():
-                    if link.get("file") and Path(link["file"]).resolve() == target_path:
+                    if link.get("file") and same_file(link["file"], target_path):
                         uses_target = True
                         break
 
@@ -274,12 +270,12 @@ def finish_edit(ws, part: str, update: bool = True) -> dict:
                     if not s_file_str:
                         continue
                     s_file = Path(s_file_str).resolve()
-                    parts_files = [Path(p["file"]).resolve() for p in sinfo.get("parts", {}).values() if p.get("file")]
-                    if s_file == target_path or target_path in parts_files:
+                    is_target = same_file(s_file, target_path)
+                    if is_target or any(same_file(p["file"], target_path) for p in sinfo.get("parts", {}).values() if p.get("file")):
                         uses_target = True
-                        if s_file != target_path and s_file not in seen_paths and s_file.is_file():
+                        if not is_target and s_file.is_file() and not any(same_file(s_file, p) for p in seen_paths):
                             seen_paths.add(s_file)
-                            existing = next((d for d in ws.file_docs() if d.path.resolve() == s_file), None)
+                            existing = doc_of(ws.file_docs(), s_file)
                             if existing:
                                 sub_doc = existing
                             else:
@@ -303,14 +299,10 @@ def finish_edit(ws, part: str, update: bool = True) -> dict:
                 child_deps = set()
                 for link in _links(d.session).values():
                     if link.get("file"):
-                        lp = Path(link["file"]).resolve()
-                        if lp in affected_docs and lp != p:
-                            child_deps.add(lp)
+                        child_deps.update(q for q in affected_docs if q != p and same_file(link["file"], q))
                 for sinfo in d.metadata().get("subassemblies", {}).values():
                     if sinfo.get("file"):
-                        sp = Path(sinfo["file"]).resolve()
-                        if sp in affected_docs and sp != p:
-                            child_deps.add(sp)
+                        child_deps.update(q for q in affected_docs if q != p and same_file(sinfo["file"], q))
                 deps[p] = child_deps
 
             # Topological sort: child subassemblies first, then parents

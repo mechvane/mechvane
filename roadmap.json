@@ -233,6 +233,12 @@
           "milestone": "v0.1"
         },
         {
+          "status": "next",
+          "title": "Holes near sharp edges",
+          "text": "A hole through a wedge, below a ridge or across a block's corner is measured to that edge, and a countersink to the end of the slot beside it.",
+          "milestone": "v0.3"
+        },
+        {
           "status": "done",
           "title": "Design checks you can rely on",
           "text": "Thin walls behind keyways, inside corners and countersinks are measured as they are, and a check that cannot be sure says so.",

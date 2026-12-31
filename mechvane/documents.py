@@ -14,6 +14,26 @@ PART, ASSEMBLY = "part", "assembly"
 _WINDOWS = weakref.WeakSet()
 
 
+def same_file(a, b) -> bool:
+    """Whether two paths are one file, also under two names: a disk may ignore upper and lower case (mechvane/mechvane#8). A hard link counts as
+    another file: SolidCraft's save turns it into one, so it stays a document of its own. A drive that numbers no files (inode 0) cannot tell."""
+    a, b = Path(a).resolve(), Path(b).resolve()
+    try:
+        if a == b:
+            return True
+        st = a.stat()
+        return st.st_ino != 0 and st.st_nlink == 1 and os.path.samefile(a, b)
+    except OSError:  # one of them does not exist
+        return False
+
+
+def doc_of(docs, path):
+    """The document among `docs` whose file is `path`, or None: the one with exactly this path, else one under another name. Two
+    documents can be one file, when a save ended the hard link that kept them apart (mechvane/mechvane#8)."""
+    path = Path(path).resolve()
+    return min((d for d in docs if same_file(d.path, path)), key=lambda d: d.path.resolve() != path, default=None)
+
+
 def _window_states(path):
     """(window, its active tab's (path, dirty, document_id) or None) for every window that may show `path`."""
     target = Path(path).resolve()
@@ -21,12 +41,12 @@ def _window_states(path):
     for w in list(_WINDOWS):
         st = w.state()
         if st is None:
-            if w.pinned_path == target:
+            if w.pinned_path is not None and same_file(w.pinned_path, target):
                 out.append((w, None))
             continue
         if st[0] is not None and w.document_id is not None and st[2] == w.document_id:
             w.pinned_path = st[0]  # the connected tab in front: follow a "save as" in the app (#190)
-        if target in (st[0], w.pinned_path):
+        if any(p is not None and same_file(p, target) for p in (st[0], w.pinned_path)):
             out.append((w, st))
     return out
 
@@ -54,7 +74,7 @@ def check_windows_writable(path):
 def windows_showing(path):
     """The connected windows whose design is the file `path`."""
     target = Path(path).resolve()
-    return [w for w, st in _window_states(path) if st is not None and st[0] == target]
+    return [w for w, st in _window_states(path) if st is not None and st[0] is not None and same_file(st[0], target)]
 
 
 def reload_windows(path):
@@ -63,7 +83,7 @@ def reload_windows(path):
     window is left as it is, with a warning. Returns the names of the reloaded window documents."""
     out, renewed = [], {}
     for w, st in _window_states(path):
-        if st is None or st[0] != Path(path).resolve() or (w.document_id is not None and st[2] != w.document_id):
+        if st is None or st[0] is None or not same_file(st[0], path) or (w.document_id is not None and st[2] != w.document_id):
             continue
         if st[2] in renewed:  # a second connection to the same tab: already loaded, only its id is new
             w.document_id = renewed[st[2]]
@@ -222,7 +242,7 @@ class WindowDocument(Document):
         if before is None:
             warnings.warn(stale + f"does not answer {advice}")
             return False
-        if before[0] != path or (self.document_id is not None and before[2] != self.document_id):
+        if before[0] is None or not same_file(before[0], path) or (self.document_id is not None and before[2] != self.document_id):
             warnings.warn(stale + f"has another design in front {advice}")
             return False
         if before[1]:
@@ -235,7 +255,7 @@ class WindowDocument(Document):
             return False
         after = self.state()
         # the design that was read again has a new id; the same one in front means it did not take this tab
-        if after is None or after[0] != path or (before[2] is not None and after[2] == before[2]):
+        if after is None or after[0] is None or not same_file(after[0], path) or (before[2] is not None and after[2] == before[2]):
             warnings.warn(stale + f"did not show it again {advice}")
             return False
         self.document_id, self.pinned_path = after[2], path
@@ -360,17 +380,16 @@ class Workspace:
         are lost, which must not pass without a word), with `replace_dead` a new session on the saved file takes its place."""
         p = self._path(name, path)
         lost = None
-        for doc in self.docs.values():
-            if doc.path.resolve() == p:
-                gone = doc.dead()
-                if gone and not replace_dead:
-                    raise SessionDead(gone)
-                if gone:
-                    lost = doc
-                    break
+        doc = doc_of(self.docs.values(), p)
+        if doc is not None:
+            gone = doc.dead()
+            if gone and not replace_dead:
+                raise SessionDead(gone)
+            if not gone:
                 if name and name != doc.name:
                     raise ValueError(f"document {str(p)!r} is already open under name {doc.name!r}")
                 return self._fresh(doc)
+            lost = doc
         name = name or (lost.name if lost else p.stem)
         if not name:
             raise ValueError(f"cannot determine document name from path {str(p)!r}")

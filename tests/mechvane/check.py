@@ -3803,6 +3803,27 @@ def server_fixes_checks(tmp, ws):
         except ValueError:
             err_f2_alias = True
         ok("finding 2: open same file under different alias raises ValueError", err_f2_alias)
+
+        # mechvane/mechvane#8: one file under two names, where the disk ignores upper and lower case
+        other = ws.root / "F1_PART.solidcraft"
+        if other.exists():
+            doc2_c = ws.open(other)
+            ok("same file (mechvane/mechvane#8): a file opened under its other name returns the open document", doc2_c is doc2_a and "F1_PART" not in ws.docs, list(ws.docs))
+            if doc2_c is not doc2_a:
+                ws.close(doc2_c.name)
+        else:
+            print("skip same file (mechvane/mechvane#8): a file opened under its other name: this disk tells upper and lower case apart")
+        other_f2 = ws.new(PART, "f2_other")
+        ws.close("f2_other")
+        doc2_a.path.unlink()
+        ok("same file (mechvane/mechvane#8): another file opens beside a document whose file is gone", ws.open(other_f2.path).name == "f2_other")
+        ws.close("f2_other")
+        try:
+            ws.open("f2_nowhere.solidcraft")
+            err_f2_nowhere = None
+        except Exception as e:  # noqa: BLE001
+            err_f2_nowhere = e
+        ok("same file (mechvane/mechvane#8): a file that does not exist is still SolidCraft's error", isinstance(err_f2_nowhere, SolidCraftError), repr(err_f2_nowhere))
         ws.close("f2_doc")
 
         # Finding 3: Failed new() and reader() do not leak subprocesses
@@ -13372,6 +13393,187 @@ def bolted_exchange_pattern_checks(tmp):
             ws.close_all()
 
 
+def same_file_checks(tmp):
+    """mechvane/mechvane#8: an assembly that links a part under other upper and lower case letters finds the open part, where the disk ignores them.
+    A hard link is a file of its own after the next save, so it stays a document of its own."""
+    from types import SimpleNamespace
+    from unittest import mock
+
+    from mechvane.documents import _WINDOWS, WindowDocument, check_windows_writable, same_file, windows_showing
+
+    def attempt(f):
+        try:
+            return f()
+        except Exception as e:  # noqa: BLE001
+            return e
+
+    def width(doc):
+        return doc.session.tool("inspect_design", {"measure": True})["bodies"][0]["bbox"]["max"][1]
+
+    def new_plate(ws):
+        doc = ws.new(PART, "plate")
+        doc.session.batch([{"command": "parameters.add", "params": {"name": "w", "expression": "40 mm"}},
+                           {"command": "solid.box", "params": {"length": 60, "width": "w", "height": 5, "corner": [0, 0, 0]}}])
+        doc.save()
+        return doc
+
+    def linking(ws, file):
+        doc = ws.new(ASSEMBLY, "asm")
+        links.insert(ws, doc, file, name="Plate")
+        doc.save()
+        return doc
+
+    def fails_after_save(ws, asm, file):
+        with bolted._rollback_guard(ws, asm, bolted._assembly_backup_paths(asm)):
+            part = bolted._part_doc(ws, file)
+            part.session.cmd("parameters.change", {"name": "w", "expression": "90 mm"})
+            part.save()
+            raise RuntimeError("after the save")
+
+    for case in ("rollback", "finish_edit"):
+        ws = Workspace(Path(tmp) / f"hard_link_{case}")
+        try:
+            plate, alias = new_plate(ws), ws.root / "alias.solidcraft"
+            try:
+                os.link(plate.path, alias)
+            except OSError as e:
+                print(f"skip same file (mechvane/mechvane#8): a hard link, {case}: this disk makes none ({e})")
+                continue
+            asm = linking(ws, alias)
+            if case == "rollback":
+                got = attempt(lambda: ws.new(PART, "again", path=alias, overwrite=True))
+                ok("same file (mechvane/mechvane#8): a new document does not replace a hard link to an open file", isinstance(got, ValueError), repr(got))
+                got = attempt(lambda: fails_after_save(ws, asm, alias))
+                sizes = [width(plate)]
+                for p in (plate.path, alias):
+                    s = ws.reader(p)
+                    try:
+                        sizes.append(s.tool("inspect_design", {"measure": True})["bodies"][0]["bbox"]["max"][1])
+                    finally:
+                        s.close()
+                ok("same file (mechvane/mechvane#8): a failed call puts back a part linked by a hard link, in the session and in both files",
+                   "after the save" in str(got) and all(abs(x - 40) < 1e-6 for x in sizes), (got, sizes))
+            else:
+                name = attempt(lambda: inplace.edit_in_place(ws, "asm", "Plate:1")["document"])
+                attempt(lambda: ws.docs[name].session.cmd("parameters.change", {"name": "w", "expression": "75 mm"}))
+                fin = attempt(lambda: inplace.finish_edit(ws, name))
+                ok("same file (mechvane/mechvane#8): finish_edit updates the assembly that links a hard link",
+                   isinstance(fin, dict) and "asm" in fin["assemblies"] and abs(width(asm) - 75) < 1e-6, (name, fin, width(asm)))
+        finally:
+            ws.close_all()
+
+    ws = Workspace(Path(tmp) / "same_file")
+    try:
+        plate, other = new_plate(ws), ws.root / "PLATE.solidcraft"
+        none = ws.root / "none.solidcraft"
+        ok("same file (mechvane/mechvane#8): a missing file is only its own name", not same_file(plate.path, none) and same_file(none, none))
+        with mock.patch("os.path.samefile", return_value=True):
+            with mock.patch.object(Path, "stat", return_value=SimpleNamespace(st_ino=0, st_nlink=1)):
+                got = same_file(plate.path, none)
+        ok("same file (#560): a drive that numbers no files does not make two files one", got is False, got)
+
+        # one document in the backup under two names: the second name must not reload it (a folder mounted twice, a Mac)
+        asm, second = linking(ws, plate.path), ws.root / "second_name.solidcraft"
+        shutil.copy2(plate.path, second)
+        plate.session.cmd("parameters.change", {"name": "w", "expression": "80 mm"})
+        cp = plate.session.cmd("edit.checkpoint")["checkpoint"]
+        backup, copies = bolted._backup_files([plate.path, second])
+        find = bolted._find_live_doc
+        with mock.patch.object(bolted, "_find_live_doc", lambda ws, doc, f: plate if Path(f) == second else find(ws, doc, f)):
+            bolted._restore_backup(ws, asm, copies, [(plate, cp)])
+        shutil.rmtree(backup)
+        ok("same file (#560): a rollback keeps unsaved work of a part linked under two names", abs(width(plate) - 80) < 1e-6 and plate.dirty(),
+           (width(plate), plate.dirty()))
+        plate.session.cmd("parameters.change", {"name": "w", "expression": "40 mm"})
+        plate.save()
+        ws.close("asm")
+        second.unlink()
+        if not other.exists():
+            print("skip same file (mechvane/mechvane#8): the checks for a second name of an open file: this disk tells upper and lower case apart")
+            return
+        ok("same file (mechvane/mechvane#8): two names of one file are the same", same_file(plate.path, other))
+        asm = linking(ws, other)
+
+        got = attempt(lambda: inplace.edit_in_place(ws, "asm", "Plate:1")["document"])
+        ok("same file (mechvane/mechvane#8): edit_in_place returns the open part", got == "plate" and set(ws.docs) == {"plate", "asm"}, (got, list(ws.docs)))
+        got = attempt(lambda: bolted._part_doc(ws, other))
+        ok("same file (mechvane/mechvane#8): a bolted connection drills the open part", got is plate, repr(got))
+
+        class Win:
+            def __init__(self, path, dirty):
+                self.inspect, self.loads = {"path": path, "dirty": dirty}, 0
+
+            def cmd(self, name, params=None, timeout=None):
+                self.loads += name == "file.revert_saved"
+                return {"document_id": f"d{self.loads}"} if name == "document.revision" else self.inspect
+        win = WindowDocument("win", PART, Win(str(other), True))
+        try:
+            got = attempt(lambda: check_windows_writable(plate.path))
+        finally:
+            _WINDOWS.discard(win)
+        ok("same file (mechvane/mechvane#8): a file with unsaved work in the window is not written under its other name", isinstance(got, ValueError), repr(got))
+        win, empty = WindowDocument("win", PART, Win(str(other), False)), WindowDocument("empty", PART, Win(None, False))
+        try:
+            shown = attempt(lambda: windows_showing(plate.path))
+            got = attempt(plate.save)
+            ok("same file (mechvane/mechvane#8): a window that shows the file under its other name is loaded again after a save",
+               shown == [win] and win.session.loads == 1, (shown, got, win.session.loads))
+            empty.pinned_path = plate.path.resolve()  # its tab was the file, now a design without a file is in front
+            shown = attempt(lambda: windows_showing(plate.path))
+            got = attempt(plate.save)
+            ok("same file (mechvane/mechvane#8): a window with no file in front is left as it is",
+               shown == [win] and not isinstance(got, Exception) and empty.session.loads == 0, (shown, got, empty.session.loads))
+        finally:
+            _WINDOWS.discard(win)
+            _WINDOWS.discard(empty)
+
+        # unsaved work: seen by the parts list, and still there after a rollback that wrote the file back
+        plate.session.cmd("parameters.change", {"name": "w", "expression": "80 mm"})
+        masses = [attempt(lambda p=p: bom._get_part_cache_info(ws, p, {})["masse"]) for p in (plate.path, other)]
+        ok("same file (mechvane/mechvane#8): the parts list reads the open part, not its old file", None not in masses and masses[0] == masses[1], masses)
+        scope = bolted._RollbackScope(ws, asm, [asm.path, other])
+        try:
+            plate.session.cmd("parameters.change", {"name": "w", "expression": "90 mm"})
+            plate.save()
+            scope.rollback(ws, asm)
+        finally:
+            shutil.rmtree(scope.backup_dir, ignore_errors=True)
+        ok("same file (mechvane/mechvane#8): a rollback gives the open part its unsaved work back", abs(width(plate) - 80) < 1e-6, width(plate))
+
+        fin = attempt(lambda: inplace.finish_edit(ws, "plate"))
+        ok("same file (mechvane/mechvane#8): finish_edit updates the assembly that links the other name",
+           isinstance(fin, dict) and "asm" in fin["assemblies"] and abs(width(asm) - 80) < 1e-6, (fin, width(asm)))
+    finally:
+        ws.close_all()
+
+    # a hard link makes the other letters a second document, and the save that ends the link makes both documents one file
+    ws = Workspace(Path(tmp) / "hard_link_other_letters")
+    try:
+        plate, other = new_plate(ws), ws.root / "PLATE.solidcraft"
+        if other.resolve() == plate.path.resolve():  # Windows: resolve() gives the name as the disk has it, so there is never a second document
+            print("skip same file (mechvane/mechvane#8): a hard link and other letters: this system finds the one name of the file itself")
+            return
+        try:
+            os.link(plate.path, ws.root / "backup.solidcraft")
+        except OSError as e:
+            print(f"skip same file (mechvane/mechvane#8): a hard link and other letters: this disk makes none ({e})")
+            return
+        asm = linking(ws, other)
+        plate.session.cmd("parameters.change", {"name": "w", "expression": "55 mm"})
+        got = attempt(lambda: fails_after_save(ws, asm, other))
+        second = next((d for d in ws.file_docs() if d.path.name == other.name), None)
+        sizes = [attempt(lambda d=d: round(width(d), 6)) for d in (plate, second)]
+        ok("same file (mechvane/mechvane#8): a failed call leaves the unsaved work in the other document of the same file",
+           "after the save" in str(got) and sizes == [55, 40], (got, sizes))
+        found = [attempt(lambda p=p: ws.open(p)) for p in (plate.path, other)] + [attempt(lambda: bolted._part_doc(ws, other))]
+        name = attempt(lambda: inplace.edit_in_place(ws, "asm", "Plate:1")["document"])
+        masses = [attempt(lambda p=p: bom._get_part_cache_info(ws, p, {})["masse"]) for p in (plate.path, other)]
+        ok("same file (mechvane/mechvane#8): with two documents of one file open, each name finds its own",
+           found == [plate, second, second] and name == "PLATE" and None not in masses and masses[0] > masses[1], (found, name, masses))
+    finally:
+        ws.close_all()
+
+
 def sync_bolted_checks(tmp):
     """#485: a bolted connection made again in a subassembly reaches the assemblies above it, and what was moved there stays."""
     from mechvane import interference
@@ -13431,7 +13633,7 @@ def sync_bolted_checks(tmp):
         links.insert(ws, mid, str(sub.path), name="One", grounded=False)
         links.insert(ws, mid, str(sub.path), name="Two", translate=[200, 0, 30], rotate=turned, grounded=False)
         mid.save()
-        top = ws.new(ASSEMBLY, "top")
+        top = ws.new(ASSEMBLY, "top", path="whole.solidcraft")  # the part `Top` is top.solidcraft where the disk ignores upper and lower case (mechvane/mechvane#8)
         links.insert(ws, top, str(mid.path), name="Mid", translate=[0, 50, 0], rotate=turned, grounded=False)
         top.save()
 
@@ -16201,7 +16403,7 @@ def opposed_holes_checks(tmp):
     got = {k: rules(bar(lo, hi, how, turn=turn), both) for k, lo, hi, how, turn in (
         ("half", 0, 3, sunk, 0), ("half turned", 0, 3, sunk, 25), ("segment", 1, 4, sunk, 25), ("bore", 0, 3, {"diameter": 8}, 25), ("lower half", -3, 0, {"diameter": 8}, 25))}
     half = {"min_wall_thickness": [("fail", 0.82)], "hole_edge_distance": [("ok", 8)]}
-    bore = {"min_wall_thickness": [("ok", 4)], "hole_edge_distance": [("fail", 8)]}
+    bore = {"min_wall_thickness": [("ok", 3.42)], "hole_edge_distance": [("fail", 8)]}  # sqrt(64 - 9) - 4 = 3.416 at the flat (mechvane/mechvane#7), 4 at the widest place
     ok("check_design (#501): a round that is widest at the very end of the hole, or cut off before, is a side: 0.82 and 0.33 mm of wall",
        got == {"half": half, "half turned": half, "bore": bore, "lower half": bore,
                "segment": {"min_wall_thickness": [("fail", 0.33)], "hole_edge_distance": [("ok", 7.94)]}}, got)
@@ -21275,6 +21477,64 @@ def hub_corner_and_curved_floor_checks():
     ok("a floor that runs out is named, not with a rib behind all of it nor where it slopes out at the end (#549)", got == ["RunsOut", "NarrowRib"], got)
 
 
+def wedge_wall_checks():
+    """mechvane/mechvane#7: a hole that goes through the slope of a wedge is measured to the wedge's sharp edge, at 46 to 84 degrees too. The numbers are worked
+    out in the part's comment."""
+    from mechvane.solidcraft import Session
+
+    part = Path(__file__).resolve().parents[2] / "plugins" / "checks" / "tests" / "keil.build.json"
+    with Session() as s:
+        s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
+        res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]
+    got = {r: [(f["status"], round(f["value"], 2)) for f in res[r]["findings"]] for r in ("hole_edge_distance", "min_wall_thickness")}
+    ok("wall at the sharp edge of a wedge (mechvane/mechvane#7): 50, 60, 80 and 84 degrees, rim half on the top, slope below, hole square to the slope, edge cut in two; far away and a blind hole above it are ok",
+       got == {"hole_edge_distance": [("fail", 3.6)] * 4 + [("fail", 3.7), ("ok", 12), ("ok", 32)] + [("fail", 3.6)] * 4,
+               "min_wall_thickness": [("fail", 0.6)] * 4 + [("fail", 0.7), ("ok", 9), ("ok", 29)] + [("fail", 0.6)] * 4}, got)
+
+
+def edge_cut_off_checks():
+    """#563: a hole through both faces of an edge is measured to that edge, at 90 degrees and more too. The numbers are worked out in the part's comment."""
+    from mechvane.solidcraft import Session
+
+    part = Path(__file__).resolve().parents[2] / "plugins" / "checks" / "tests" / "dachkante.build.json"
+    with Session() as s:
+        s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
+        res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]
+    got = {r: [(f["status"], round(f["value"], 2)) for f in res[r]["findings"]] for r in ("hole_edge_distance", "min_wall_thickness")}
+    ok("wall at an edge a hole cuts off (#563): ridges of 90, 95 and 120 degrees and the square corner of a block, a leaning hole through a wedge; far from the edge is ok",
+       got == {"hole_edge_distance": [("fail", 3.6)] * 3 + [("ok", 12), ("fail", 3.6), ("ok", 12), ("fail", 3.6)],
+               "min_wall_thickness": [("fail", 0.6)] * 3 + [("ok", 9), ("fail", 0.6), ("ok", 9), ("fail", 0.6)]}, got)
+
+
+def sunk_at_slot_checks():
+    """mechvane/mechvane#7: the web between a countersink and the end of a slot is measured where the countersink is widest. The numbers are worked out in the
+    part's comment."""
+    from mechvane.solidcraft import Session
+
+    part = Path(__file__).resolve().parents[2] / "plugins" / "checks" / "tests" / "senknut.build.json"
+    with Session() as s:
+        s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
+        res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]["min_wall_thickness"]
+    got = [round(f["value"], 2) for f in res["findings"] if f["status"] == "fail" and "between countersink and slot end" in f["message"]]
+    rest = [f["message"] for f in res["findings"] if f["status"] != "ok" and "between countersink and slot end" not in f["message"]]
+    ok("web between a countersink and a slot's end (mechvane/mechvane#7): in line, shallow slot, aside, broken out, no bore left; wider, a slot below and a hole in its floor are ok",
+       got == [0.5, 0.5, 0.96, 0.0, 0.5] and not rest, (got, rest))
+
+
+def cut_bar_checks():
+    """mechvane/mechvane#7: a bore across a bar that is cut flat is measured at the flat too, where its wall is thinnest. The numbers are worked out in the
+    part's comment."""
+    from mechvane.solidcraft import Session
+
+    part = Path(__file__).resolve().parents[2] / "plugins" / "checks" / "tests" / "querstab.build.json"
+    with Session() as s:
+        s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
+        res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]["min_wall_thickness"]
+    got = [(f["status"], round(f["value"], 2)) for f in res["findings"]]
+    ok("wall at the flat of a cut bar (mechvane/mechvane#7): two flats, one flat, a blind bore, a leaning bar and one beside the bar's end; a bore in the middle and one below a sharp rim are ok",
+       got == [("fail", 0.6), ("ok", 4.92), ("fail", 0.6), ("fail", 0.6), ("fail", 0.6), ("ok", 3.31), ("fail", 0.62)], got)
+
+
 def classify_points_checks():
     """#230: geometry.classify_hole_groups uses inspect.classify_points (0.47+, <= 256 points/call,
     no document revision bump) and falls back to probe cuts on unknown command or mesh bodies."""
@@ -22434,6 +22694,7 @@ def main(only=()):
             run(bolted_exchange_checks, tmp)
             run(bolted_exchange_owner_checks, tmp)
             run(bolted_exchange_pattern_checks, tmp)
+            run(same_file_checks, tmp)
             run(sync_bolted_checks, tmp)
             run(sync_exchange_checks, tmp)
             run(sync_motion_checks, tmp)
@@ -22471,6 +22732,10 @@ def main(only=()):
             run(thread_left_checks)
             run(sunk_bore_checks)
             run(hub_corner_and_curved_floor_checks)
+            run(wedge_wall_checks)
+            run(sunk_at_slot_checks)
+            run(edge_cut_off_checks)
+            run(cut_bar_checks)
             if _private_tool("audit_run.sh"):
                 run(audit_checks, tmp)
             run(heavy_lock_checks, tmp)

@@ -23,6 +23,7 @@ import zipfile
 
 from . import METADATA_KEY, files_on_disk, read_metadata
 from . import geometry as g
+from .documents import doc_of, same_file
 from .solidcraft import SolidCraftError
 
 TOL = 1e-4  # mm, and radians for directions
@@ -837,7 +838,7 @@ def insert(ws, doc, part_path, name=None, translate=None, rotate=None, grounded=
     p = ws._path(None, part_path)
     if not p.is_file():
         raise SolidCraftError(f"{p}: file not found")
-    if p.resolve() == doc.path.resolve():
+    if same_file(p, doc.path):
         raise SolidCraftError(f"{p}: a design can't be linked into itself")
     _move_params(0, translate=translate, rotate=rotate)  # a wrong placement is refused before anything is inserted (#396)
     if grounded is None:
@@ -1010,7 +1011,7 @@ def _outdated(ws, file, reader, u, cache):
     def say(why, do):
         out.append({"status": "subassembly_outdated", "file": str(file), "error": f"{file.name}: {why}; {do}, then update_links here"})
 
-    live = next((d for d in ws.file_docs() if d.path.resolve() == file and not d.dead()), None)
+    live = doc_of([d for d in ws.file_docs() if not d.dead()], file)
     if live is not None and live.dirty():
         say(f"{live.name!r} is open with unsaved changes, which are not read", "save it")
     try:

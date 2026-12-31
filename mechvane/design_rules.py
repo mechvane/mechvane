@@ -821,7 +821,8 @@ def _lying_rounds(session, body: str, h: dict, faces: list[dict], edges: list[di
                 dist, r = reach(t if over else high), g.radius_at(h, high)
                 foot = g.add(ec["origin"], g.add(g.scale(side, dist - off), g.scale(up, (high - t) * sine)))
                 broken = last and not over and _broken_out(h, dist, high, ec["faces"], edges) and g.arcs_face(ec["arcs"], foot, ec["origin"], ec["axis"])
-                if (r + 1e-3 < dist < nearer_than - 1e-3 or broken) and towards_wall(side):
+                # the flat of a cut bar can be nearer than a side that is nearer than the bar's widest place (mechvane/mechvane#7)
+                if (r + 1e-3 < (min(dist, thin) if over else dist) < nearer_than - 1e-3 or broken) and towards_wall(side):
                     asked.append((dist, ec["faces"][0], wall(ec, off, t, sine, min(dist, thin), t if over else high), broken, "over" if over else cut))
                     for more in (1e-2, -1e-2) if high >= t else (-1e-2, 1e-2):  # the body can end at that very height; first away from the widest place
                         r, far = g.radius_at(h, high + more), reach(high + more)
@@ -872,8 +873,15 @@ def _lying_rounds(session, body: str, h: dict, faces: list[dict], edges: list[di
             for high, level, _ in cuts:
                 if not whole and (high - t) * (middle - t) < 0:
                     ask(high, level, True, over=True)
+            # a bore past the widest place, through a flat square to it: the wall is thinnest at the flat. No more than 0.5 mm thinner per mm along
+            # the bore, as in `geometry.thin_radial_walls`: beyond that the rim is as sharp as on any round bar (mechvane/mechvane#7)
+            for high, level, name in cuts if whole and not h.get("cone") else ():
+                gentle = sine ** 2 * abs(high - t) <= 0.5 * (reach(high) - off)
+                if (gentle and reach(high) > h["radius"] + 1e-3 and any(abs(g.dot(n, axis)) > 0.999 for fn, n, _ in flats if fn == name)
+                        and any(g.edge_touches(e.get("name", ""), name) and any(g.edge_touches(e.get("name", ""), fn) for fn in h["faces"]) for e in edges)):
+                    ask(high, level, True, thin=reach(high), over=True)
             # the ends of what is left of the round on this side, at the flats the bore goes through and where it does not break out through the round.
-            # Not where the bar has its widest place beside the bore: its rim is as sharp there as on any round bar, a rim and no wall
+            # Not where the bar has its widest place beside the bore: the loop above has the flats that count there
             left = [reach(high) for high, _, name in cuts if (high - t) * (middle - t) > 0 and reach(high) > h["radius"] + 1e-3
                     and any(g.edge_touches(e.get("name", ""), name) and any(g.edge_touches(e.get("name", ""), fn) for fn in h["faces"]) for e in edges)]
             for high, level, _ in cuts:  # a countersink broken out at the far flat of a bar says nothing about its widest place
@@ -894,18 +902,28 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
                  unasked: list[str]) -> list[tuple[float, str, float]]:
     """Edges beside the hole where a top and a floor meet that lean too much to be sides of it (`LEAN_MAX`): the material ends in a wedge there
     (#514). Distance, face and wall; asked about half way between the two faces. Also on the open side of an open round: a leaning floor can
-    open a bore half way down that is closed all round at its top."""
+    open a bore half way down that is closed all round at its top. A steeper face is no side either where the hole goes through it: a wedge of
+    up to 84 degrees counts there when the hole reaches the height of its edge (mechvane/mechvane#7), and an edge of any angle when the hole goes through both of its faces (#563)."""
     c, axis = h["center"], h["axis"]
     base = g.dot(c, axis)
     flats = {f["name"]: (g.dot(f["plane_normal"], axis), f["plane_normal"], f["point"]) for f in faces if f.get("plane_normal") and f.get("point")}
-    flats = {k: x for k, x in flats.items() if abs(x[0]) >= LEAN_MAX}
+
+    def entered(name: str) -> bool:
+        return any(g.edge_touches(e.get("name", ""), name) and any(g.edge_touches(e.get("name", ""), fn) for fn in h["faces"]) for e in edges)
+    steep = {k for k, x in flats.items() if WEDGE_MIN < abs(x[0]) < LEAN_MAX and entered(k)}
+    flats = {k: x for k, x in flats.items() if abs(x[0]) >= LEAN_MAX or k in steep}
     if all(abs(x[0]) > 1.0 - 1e-6 for x in flats.values()):
         return []  # nothing leans
     asked, points = [], []
     for e in edges:
-        two = [n for n in e.get("name", "").split("|") if n in flats]
+        # "~2" at the end: one of the pieces of an edge that a notch cuts in two
+        two = [n for n in (x if x in flats else g.edge_base(x) for x in e.get("name", "").split("|")) if n in flats]
         if len(two) != 2 or flats[two[0]][0] * flats[two[1]][0] > 0:
             continue
+        through = any(n in steep for n in two)
+        cut_off = through and all(entered(n) for n in two)
+        if through and not cut_off and g.dot(flats[two[0]][1], flats[two[1]][1]) > -WEDGE_MIN:
+            continue  # a corner the hole does not cut off, no wedge
         a, b = (g.sub(p, c) for p in (e["start"], e["end"]))
         ta, tb = g.dot(a, axis), g.dot(b, axis)
         a, way = g.sub(a, g.scale(axis, ta)), g.sub(g.sub(b, a), g.scale(axis, tb - ta))
@@ -919,7 +937,7 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
         def level(x: float, name: str, side=side) -> float:
             lean, n, p = flats[name]
             return base + g.dot(g.sub(p, g.add(c, g.scale(side, x))), n) / lean
-        near = max(abs(level(r, n) - height) for n in two) + 1e-2
+        near = (0.0 if through and not cut_off else max(abs(level(r, n) - height) for n in two)) + 1e-2
         if not span[0] - near <= height <= span[1] + near:
             continue
         broken = _broken_out(h, dist, height, two, edges)
@@ -933,6 +951,47 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
         unasked.append(str(e).strip().split("\n")[0][:200])
         return [a[:3] for a in asked]
     return [a[:3] for k, a in enumerate(asked) if a[3] or classes[5 * k:5 * k + 5] == ["inside"] * 4 + ["outside"]]
+
+
+def _sunk_at_rounds(session, body: str, holes: list[dict], open_rounds: list[dict], edges: list[dict], min_wall: float) -> list[tuple[float, dict, dict, dict]]:
+    """Thin walls between a countersink and the end of a slot beside it (mechvane/mechvane#7): (wall, countersink, slot end, hole). Measured where the
+    countersink is widest beside the round, most often at the top face: the rays of `geometry.thin_radial_walls` start below that. It counts
+    where the material reaches from one to the other, or where the countersink breaks out into the round. When SolidCraft refuses to look, all count."""
+    asked, points = [], []
+    for h in holes:
+        for k in (h, *h.get("csink", ())):
+            for o in open_rounds if k.get("cone") else ():
+                if not g.parallel(k["axis"], o["axis"], tol=1e-3):
+                    continue
+                axis, sign = k["axis"], 1.0 if g.dot(k["axis"], o["axis"]) > 0 else -1.0
+                to = g.sub(o["center"], k["center"])
+                to = g.sub(to, g.scale(axis, g.dot(to, axis)))
+                dist = g.norm(to) - o["radius"]
+                if dist <= 0 or dist >= g.widest_radius(k) + min_wall or not g.arcs_face(o["arcs"], k["center"], o["center"], o["axis"]):
+                    continue  # the hole lies in the round, too far away or beside the slot, whose straight side is measured
+                r2 = sorted(sign * t for t in o["t_range"])
+                lo, hi = max(k["t_range"][0], r2[0]), min(k["t_range"][1], r2[1])
+                if hi - lo < 1e-3:
+                    continue
+                t = lo if g.radius_at(k, lo) > g.radius_at(k, hi) else hi
+                wall = dist - g.radius_at(k, t)
+                broken = _broken_out(k, dist, t, o["faces"], edges)
+                if wall >= min_wall - 1e-4 or wall <= 0 and not broken:
+                    continue
+                asked.append((max(0.0, wall), k, o, h, broken))
+                inner = t + math.copysign(min(1e-2, (hi - lo) / 2.0), lo + hi - 2.0 * t)  # just below the face
+                at = g.add(k["center"], g.scale(axis, inner - g.dot(k["center"], axis)))
+                points += [g.add(at, g.scale(g.unit(to), x)) for x in _along(g.radius_at(k, inner), dist)]
+    try:
+        classes = g._classes(session, body, points) if points else []
+    except Exception:  # the walls around the holes ask the same way and say why
+        classes = (["inside"] * 4 + ["outside"]) * len(asked)
+    out = {}
+    for i, (wall, k, o, h, broken) in enumerate(asked):
+        key = h["faces"][0], o["faces"][0]
+        if (broken or classes[5 * i:5 * i + 5] == ["inside"] * 4 + ["outside"]) and (key not in out or wall < out[key][0] - 1e-4):
+            out[key] = (wall, k, o, h)
+    return list(out.values())
 
 
 def _own_side(session, body: str, h: dict, sf: dict, edges: list[dict], span: tuple[float, float], unasked: list[str]) -> bool:
@@ -999,6 +1058,7 @@ def _box_side_beside(i: int, way: float, lim: float, axis: list[float], span: tu
 
 LEAN_MAX = math.sin(math.radians(45.5))  # sides leaning up to 45 degrees against a hole; flatter ones are tops and floors
 DRAFT_MAX = math.sin(math.radians(15.0))  # a drafted wall leans up to 15 degrees, a chamfer more
+WEDGE_MIN = math.sin(math.radians(5.99))  # a face the hole goes through is its top or floor from 6 degrees on: a wedge of up to 84 degrees (mechvane/mechvane#7)
 
 
 def _cone_radius(f: dict, axis: list[float]):
@@ -2180,6 +2240,20 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                     "value": round(w_between, 4),
                     "threshold": round(min_wall, 4),
                 })
+
+    # Wall between a countersink and the end of a slot
+    for wall, k, o, h in _sunk_at_rounds(session, body["name"], holes, open_rounds, edges, min_wall):
+        for x in (h, o):
+            thin_holes[x["faces"][0]] = min(wall, thin_holes.get(x["faces"][0], wall))
+        rules["min_wall_thickness"]["status"] = "fail"
+        rules["min_wall_thickness"]["findings"].append({
+            "status": "fail",
+            "location": {"point": k["representative_point"], "face": k["faces"][0]},
+            "message": (f"Wall thickness between countersink and slot end is {wall:.2f} mm < {min_wall:.2f} mm{wall_basis} "
+                        f"({k['faces'][0]} to {o['faces'][0]})"),
+            "value": round(wall, 4),
+            "threshold": round(min_wall, 4),
+        })
 
     # Walls the distances above do not see: to slanted and curved faces, slot ends and crossing holes (#407). Where a wall is
     # reported already, only a thinner one counts.
