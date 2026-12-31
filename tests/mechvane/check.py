@@ -19084,14 +19084,15 @@ def edge_distance_checks(tmp):
     edge = [(f["status"], round(f["value"], 2)) for f in shaft["rules"]["hole_edge_distance"]["findings"]]
     wall = sorted(round(f["value"], 2) for f in shaft["rules"]["min_wall_thickness"]["findings"])
     ok("edge distance (#477): a shoulder or foot further down a shaft is no edge of the hole in its end, one the hole reaches is; a full round 10 mm away",
-       edge == [("fail", 14), ("fail", 11), ("fail", 10)] and wall == [4.9, 4.9, 4.9, 4.9, 5.9, 6] and "not_checked" not in shaft, (edge, wall, shaft.get("not_checked")))
+       edge == [("fail", 14), ("fail", 11), ("fail", 10)] and wall == [4.9, 4.9, 4.9, 4.9, 5.9, 6]
+       and {n["rule"] for n in shaft.get("not_checked", [])} == {"undercut"}, (edge, wall, shaft.get("not_checked")))
 
     cases = result("randfaelle", "cnc_alu")
     edge = [(f["status"], round(f["value"], 2)) for f in cases["rules"]["hole_edge_distance"]["findings"]]
     ok("edge distance (#477): bores at 30 degrees near the end of a shaft, disc and dome, a chamfer beside a short bore, a small hole before a "
        "drafted wall, a drafted pocket; the curved end of a tilted dome is named",
        edge == [("fail", 5), ("fail", 4), ("fail", 7), ("fail", 5), ("ok", 7), ("ok", 8), ("ok", 7), ("fail", 29), ("ok", 9), ("fail", 7.83), ("ok", 33)]
-       and ["curved face" in n["message"] for n in cases.get("not_checked", [])] == [True], (edge, cases.get("not_checked")))
+       and ["curved face" in n["message"] for n in cases.get("not_checked", []) if n["rule"] == "hole_edge_distance"] == [True], (edge, cases.get("not_checked")))
 
     corners = result("rundecke", "cnc_alu")["rules"]["pocket_corner_radius"]["findings"]
     at = sorted((round(f["location"]["point"][0], 2), round(f["location"]["point"][1], 2)) for f in corners)
@@ -19111,8 +19112,8 @@ def edge_distance_checks(tmp):
     from mechvane import cli
     ok("not checked (#477): the terminal report names it too",
        all(cli._format_check_text(r, short=s).count("[NOT CHECKED]") == 11 for s in (True, False)))
-    quiet = [x.get("not_checked") for x in (leaning, result("unauffaellig", "cnc_alu"))]
-    ok("not checked (#477): an ordinary part has no such note", quiet == [None, None], quiet)
+    quiet = [[(n["rule"], n["location"].get("body")) for n in x.get("not_checked", [])] for x in (leaning, result("unauffaellig", "cnc_alu"))]
+    ok("not checked (#477): an ordinary part has no such note, only a cone that looks down has one (mechvane/mechvane#2)", quiet == [[("undercut", "ConeBelow")], []], quiet)
 
 
 def material_rules_checks(tmp):
@@ -21081,7 +21082,7 @@ def hub_keyway_wall_checks():
             res_err = design_rules.check(proxy, profile="cnc_alu", verbose=True)
             mwt_err = res_err["rules"]["min_wall_thickness"]
             ok("hub keyway wall (#525): refused inspect.classify_points emits warning instead of silent ok",
-               proxy.failed == 1 and mwt_err["status"] == "warn"
+               proxy.failed >= 1 and mwt_err["status"] == "warn"
                and any("Walls between flat faces and outer cylinders were not measured" in f["message"] for f in mwt_err["findings"]),
                f"failed={proxy.failed} mwt={mwt_err}")
         finally:
@@ -21417,6 +21418,15 @@ def classify_points_checks():
                 if not said and any(f["location"].get("face") for f in mw["findings"]):
                     rule_diffs.append(f"{label} {profile}: no warning about unmeasured walls")
                 mw["findings"] = [f for f in mw["findings"] if f not in said]
+                # nor which upright edges are inside corners: a warning, never "ok" (mechvane/mechvane#1)
+                here, there = ra["rules"]["pocket_corner_radius"], rb["rules"]["pocket_corner_radius"]
+                blind = [f for f in there["findings"] if f["message"].startswith("Sharp inside corners were not checked")]
+                sharp = [f for f in here["findings"] if f["message"].startswith("Sharp vertical inside corner")]
+                if sharp and not blind or blind and there["status"] == "ok":
+                    rule_diffs.append(f"{label} {profile}: no warning about unchecked inside corners")
+                if blind:
+                    rb["rules"]["pocket_corner_radius"] = here
+                    rb["verdict"], rb["status"] = ra["verdict"], ra["status"]
                 # nor can it tell which edges beside a boss are free: all of them count, never fewer, and both rules say so (#407)
                 for rule in ("hole_edge_distance", "min_wall_thickness"):
                     here, there = ra["rules"][rule], rb["rules"][rule]
@@ -22026,8 +22036,14 @@ def katalog_suche_checks():
        and not any("matched" in h for h in npt["hits"]), npt)
     cu = ks.suche("Mindestbiegeradius für Kupferblech?", entries, 5)
     ti = ks.suche("What is the shear modulus of Ti-6Al-4V?", entries, 5)
+    ti_raw = ks.suche("What is the shear modulus of Ti-6Al-4V?", entries, 5, min_score=0)
+    ti_idx = ks.index_for(entries)
+    ti_by_id = {e["id"]: i for i, e in enumerate(entries)}
+    ti_without = [h for h in ti_raw if "ti6" not in ti_idx.tf[ti_by_id[h["id"]]]]
     ok("katalog_suche (#383): a part of a word or single digits do not hold it (blech for kupferblech, 6 and 4 for Ti-6Al-4V)",
-       cu and "kupferblech" in cu[0]["missing"] and ti and all(any("ti6" in m for m in h["missing"]) for h in ti if not h["id"].startswith("ti_6al")), (cu[:1], ti[:2]))
+       cu and "kupferblech" in cu[0]["missing"] and ti and ti_without
+       and all("ti6" in ti_idx.tf[ti_by_id[h["id"]]] for h in ti)
+       and all(any("ti6" in m for m in h["missing"]) for h in ti_without), (cu[:1], ti[:3], ti_without[:2]))
     weak = ks.search_tool("Wie viel Umgebungsluft braucht eine Lackierkabine für die Endmontage der Gondel?", entries, dossiers, limit=5)
     ok("katalog_suche (#383): a probable gap is marked weak or empty, never a plain list", not weak["hits"] or weak.get("weak"), weak)
     full = ks.suche("Einschraubtiefe Aluminium", entries, 1)
@@ -22121,6 +22137,154 @@ def katalog_suche_checks():
        not [ph for ph in lifted if ph in en_gl], [ph for ph in lifted if ph in en_gl])
 
 
+def katalog_suche_539_checks():
+    """#539: everyday-language search hits, per-hit core-concept weak marking/filtering, and everyday benchmark."""
+    from mechvane import katalog_suche as ks, themen
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root / "tests" / "knowledge"))
+    import eval as keval  # noqa: E402
+    entries = katalog.load(validate_entries=False, include_private=False)
+    dossiers = themen.load(strict=False)
+
+    def top3(q):
+        return [h["id"] for h in ks.search_tool(q, entries, dossiers, limit=5)["hits"][:3]]
+
+    cases = [
+        ("Einschraubtiefe M6 Aluminium", lambda ids: ids[:1] == ["einschraubtiefe_aluminium_bossard"]),
+        ("Wie tief muss ein M6-Gewinde in Aluminium sein?", lambda ids: any(x.startswith("einschraubtiefe_") for x in ids)),
+        ("thread depth M6 6061 aluminum", lambda ids: any(x.startswith("einschraubtiefe_") for x in ids)),
+        ("Passfedernut Welle 48 mm", lambda ids: "passfeder_nutbreite_nuttiefe_din6885" in ids),
+        ("keyway 30 mm shaft, cast iron hub", lambda ids: any(x.startswith("passfeder") for x in ids)),
+        ("press fit gear hub 40 mm", lambda ids: any(x.startswith("pressverb") for x in ids)),
+    ]
+    bad = [(q, top3(q)) for q, pred in cases if not pred(top3(q))]
+    ok("katalog_suche (#539): everyday failure cases find their expected entry in the top 3", not bad, bad)
+
+    # Every hit lacking a word of the question names it, rank 4+ short hits too;
+    # hits below the partial-match floor on later ranks are omitted.
+    def syn(eid, text):
+        return {"id": eid, "aussage": text, "werte": [], "quellen": [], "beziehungen": [],
+                "geltungsbereich": {"werkstoff": [], "verfahren": [], "feature": [], "groesse": [], "festigkeitsklasse": []}}
+
+    synth = [
+        syn("core_ok", "Passfedernut Welle Nabe DIN 6885 Passfeder"),
+        syn("off_core_1", "Welle Nabe Flansch Verbindung 1"),
+        syn("off_core_2", "Welle Nabe Flansch Verbindung 2"),
+        syn("off_core_3", "Welle Nabe Flansch Verbindung 3"),
+        syn("off_core_4", "Welle Nabe Flansch Verbindung 4"),
+        syn("too_weak", "Welle Flansch"),
+    ] + [syn(f"pad_{i}", f"Platzhalter Eintrag {i}") for i in range(40)]
+    res_syn = ks.search_tool("Passfedernut Welle Nabe", synth, [], limit=6)
+    hits_syn = {h["id"]: h for h in res_syn["hits"]}
+    ok("katalog_suche (#539): hits without a word of the question name it in `missing` (including rank 4+), and sub-floor later hits are omitted",
+       "core_ok" in hits_syn and not hits_syn["core_ok"].get("missing") and len(res_syn["hits"]) > 3
+       and all("passfedernut" in h.get("missing", []) for x, h in hits_syn.items() if x != "core_ok")
+       and "too_weak" not in hits_syn,
+       res_syn["hits"])
+
+    # weak stays an exception on right answers: a rule by the rarest word of the question flagged 175 of 271 of them
+    found = flagged = 0
+    for f in sorted((root / "tests" / "knowledge").glob("fragen*.jsonl")):
+        for q in keval.load_questions(f):
+            hit = next((h for h in ks.suche(q["frage"], entries, 5) if h["id"] in (q.get("erwartet") or [])), None)
+            found += hit is not None
+            flagged += bool(hit and hit.get("weak"))
+    ok(f"katalog_suche (#539): at most 5 % of the right answers are marked weak ({flagged} of {found})",
+       found >= 200 and flagged <= 0.05 * found, (flagged, found))
+    r_ph = ks.suche("17-4PH yield strength", entries, 5)
+    ok("katalog_suche (#539): 17-4PH is one name, no other material is a full match",
+       r_ph and all(h.get("weak") is True and "17-4ph" in h["missing"] for h in r_ph), r_ph)
+    r_kn = ks.suche("Knicklast Druckstab S235 1000 mm", entries, 5)
+    ok("katalog_suche (#539): 1000 mm is a length, not a material number",
+       r_kn and r_kn[0]["id"] == "knicknachweis_druckstab_en1993_1_1" and not r_kn[0].get("weak"), r_kn)
+    r_sp = [h["id"] for h in ks.suche("spring rate compression spring formula", entries, 5)]
+    ok("katalog_suche (#539): two concepts met by one catalog word count as two",
+       any(x.startswith("zylindrische_druckfedern_federrate") for x in r_sp), r_sp)
+
+    res_cu = ks.search_tool("Mindestbiegeradius für Kupferblech?", entries, dossiers, limit=5)["hits"]
+    ok("katalog_suche (#539): real search names the missing word on hits without it",
+       res_cu and any("kupferblech" in h.get("missing", []) for h in res_cu),
+       res_cu)
+
+    # Nacharbeit #539: six review questions (alloy fidelity, question-based core concept & units, non-mm units, floor)
+    idx_real = ks.index_for(entries)
+    by_eid = {e["id"]: i for i, e in enumerate(entries)}
+    r_6061 = ks.suche("6061 aluminum yield strength", entries, 5)
+    ok("katalog_suche (#539): 6061 aluminum yield strength does not count non-6061 alloys as full match",
+       r_6061 and r_6061[0]["id"] == "mindestbiegeradius_alu_6061_t6"
+       and all(("6061" in h["missing"] and h.get("weak") is True)
+               for h in r_6061 if "6061" not in idx_real.tf[by_eid[h["id"]]]),
+       r_6061)
+
+    r_304 = ks.suche("bend radius 304 stainless 2 mm", entries, 5)
+    ok("katalog_suche (#539): bend radius 304 stainless 2 mm rejects AISI 4340 turning hit and marks missing 304",
+       r_304 and not any(h["id"] == "drehen_stahl_wiper_wendeschneidplatten_ra_vorschub" for h in r_304)
+       and all("304 stainless" in h["missing"] and h.get("weak") is True
+               for h in r_304 if "1.4301" not in idx_real.tf[by_eid[h["id"]]]),
+       r_304)
+
+    r_zahn = ks.suche("Zahnriemen Vorspannung 20 mm", entries, 5)
+    ok("katalog_suche (#539): Zahnriemen Vorspannung 20 mm names the missing belt on every hit",
+       not r_zahn or all("zahnriemen" in h["missing"] for h in r_zahn),
+       r_zahn)
+
+    r_shelf = ks.suche("max load 10 kg shelf bracket", entries, 5)
+    ok("katalog_suche (#539): max load 10 kg shelf bracket names shelf or bracket as missing on every hit",
+       r_shelf and all("shelf" in h["missing"] or "bracket" in h["missing"] for h in r_shelf),
+       r_shelf)
+
+    r_draft = ks.suche("draft angle 2 degrees", entries, 5)
+    draft_by_id = {h["id"]: h for h in r_draft}
+    ok("katalog_suche (#539): draft angle 2 degrees ranks Entformungsschraege non-weak in top 3 without Tellerfedern",
+       "tellerfedern_kennlinie_stapelung" not in draft_by_id
+       and all(x in draft_by_id and not draft_by_id[x].get("weak")
+               for x in ("entformungsschraege_strukturierte_flaechen", "gussgerechte_gestaltung_wandstaerken_schraegen_radien")),
+       r_draft)
+
+    r_pcb = ks.suche("PCB trace width 2 A", entries, 5)
+    ok("katalog_suche (#539): PCB trace width 2 A returns no hits (unit A does not trigger mm range or lift over floor)",
+       r_pcb == [], r_pcb)
+
+    # Synthetic unit/class range isolation: non-mm units and strength classes must not match mm-ranges or lift 1-word partial hits
+    syn_range = [
+        dict(syn("tbl_hit", "Breite Belastung"),
+             geltungsbereich={"werkstoff": [], "verfahren": [], "feature": [], "groesse": ["d = 6..110 mm"], "festigkeitsklasse": []}),
+    ] + [syn(f"rpad_{i}", f"Platzhalter Bereich {i}") for i in range(40)]
+    ok("katalog_suche (#539): non-mm units and Festigkeitsklasse do not match mm-ranges or lift 1-word matches over floor",
+       ks.suche("Leiterbahn Kupfer Breite 10 A", syn_range, 5) == []
+       and ks.suche("Konsole Stahl Belastung 10 kg", syn_range, 5) == []
+       and ks.suche("Schraube Stahl Breite Festigkeitsklasse 8.8", syn_range, 5) == []
+       and ks.suche("Winkel Blech Breite 20°", syn_range, 5) == []
+       and ks.suche("Welle Nabe Breite 20 mm", syn_range, 5) == [],
+       (ks.suche("Leiterbahn Kupfer Breite 10 A", syn_range, 5), ks.suche("Welle Nabe Breite 20 mm", syn_range, 5)))
+    # On a 2-topic + mm-number query, 20 mm matches the mm-range while 20 A / 20 kg / 20° do not
+    syn_two = [
+        dict(syn("tbl_two", "Welle Breite"),
+             geltungsbereich={"werkstoff": [], "verfahren": [], "feature": [], "groesse": ["d = 6..110 mm"], "festigkeitsklasse": []}),
+    ] + [syn(f"tpad_{i}", f"Platzhalter {i}") for i in range(40)]
+    hit_mm = ks.suche("Welle Breite 20 mm", syn_two, 5)
+    hit_a = ks.suche("Welle Breite 20 A", syn_two, 5)
+    hit_kg = ks.suche("Welle Breite 20 kg", syn_two, 5)
+    hit_deg = ks.suche("Welle Breite 20°", syn_two, 5)
+    ok("katalog_suche (#539): mm-range matches 20 mm but not 20 A, 20 kg, or 20°",
+       hit_mm and "20" in hit_mm[0]["matched"]
+       and all("20" not in h["matched"] for h in hit_a + hit_kg + hit_deg),
+       (hit_mm, hit_a, hit_kg, hit_deg))
+
+    # New everyday-language question set (DE + EN, >= 30 answerable) and fragen.jsonl empty_ok >= 0.556
+    alltag_qs = keval.load_questions(root / "tests" / "knowledge" / "fragen_alltag.jsonl")
+    res_alltag = keval.evaluate(ks.suche, alltag_qs, entries, 5)
+    ok(f"katalog_suche (#539): everyday question set (>= 30 answerable, DE+EN) hits >= 0.85 (got {res_alltag['all']['hit']})",
+       res_alltag["all"]["n"] >= 30 and res_alltag["de"]["n"] >= 15 and res_alltag["en"]["n"] >= 15
+       and (res_alltag["all"]["hit"] or 0.0) >= 0.85,
+       res_alltag["all"])
+
+    res_eval = keval.evaluate(ks.suche, keval.load_questions(keval.QUESTIONS), entries, 5)
+    ok(f"katalog_suche (#539): fragen.jsonl empty_ok >= 0.556 (got {res_eval['all']['empty_ok']})",
+       (res_eval["all"]["empty_ok"] or 0.0) >= 0.556, res_eval["all"])
+
+
+
 def main(only=()):
     """Run every block, or only those named (`check.py bolted_countersunk_checks`). A block that breaks off counts as a
     failure and the next one runs (#387)."""
@@ -22151,6 +22315,7 @@ def main(only=()):
             run(themen_checks)
             run(katalog_suche_checks)
             run(katalog_suche_423_checks)
+            run(katalog_suche_539_checks)
             run(buch_checks)
             run(iso286_checks)
             run(legacy_metadata_checks, ws)

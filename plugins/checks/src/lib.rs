@@ -125,7 +125,10 @@ impl Guest for Plugin {
             "countersink-clearance" => json!({countersink_clearance::RULE: countersink_clearance::check(&common::load_design()?)}),
             "printability" => json!({printability::RULE: printability::check(&common::load_design()?, &profile_of(&params)?)}),
             "pocket-corner-radius" => json!({pocket_corner_radius::RULE: pocket_corner_radius::check(&common::load_design()?, &profile_or(&params, "cnc_alu")?)}),
-            "undercut" => json!({undercut::RULE: undercut::check(&common::load_design()?, &profile_or(&params, "cnc_alu")?)}),
+            "undercut" => {
+                let (design, profile) = (common::load_design()?, profile_or(&params, "cnc_alu")?);
+                not_checked::beside(undercut::RULE, json!({undercut::RULE: undercut::check(&design, &profile)}), &design, &profile, None)
+            }
             "hole-depth-ratio" => json!({hole_depth_ratio::RULE: hole_depth_ratio::check(&common::load_design()?, &profile_of(&params)?)}),
             "thread-depth" => json!({thread_depth::RULE: thread_depth::check(&common::load_design()?, &profile_of(&params)?, thread_depth::resolve_material(&params)?.as_ref())}),
             "heat-set-insert" => json!({heat_set_insert::RULE: heat_set_insert::check(&common::load_design()?, &profile_of(&params)?)}),

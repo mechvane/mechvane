@@ -5,6 +5,7 @@
     "hole_edge_distance_factor": 1.5,
     "thread_depth_factor": 1.5,
     "min_hole_diameter": 2.0,
+    "min_hole_text": "FDM minimum hole diameter for 0.4 mm nozzle",
     "max_overhang_angle": 45.0,
     "build_direction": [
       0,
@@ -20,10 +21,15 @@
     "hole_edge_distance_factor": 1.5,
     "thread_depth_factor": 1.5,
     "min_hole_diameter": 1.0,
+    "min_hole_text": "feasible limit; most shops work down to 2.5 mm, Hubs CNC guide",
     "max_overhang_angle": null,
     "source_select": {
       "min_wall_thickness": {
         "url": "https://www.protolabs.com/services/cnc-machining/cnc-milling/design-guidelines/",
+        "titel_contains": "CNC"
+      },
+      "printability": {
+        "url": "https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/",
         "titel_contains": "CNC"
       }
     },

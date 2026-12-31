@@ -1,0 +1,101 @@
+{
+ "comment": "Holes of 0.8, 1.0 and 1.2 mm: the reason follows the process (mechvane/mechvane#3)",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Hole08"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     15,
+     15,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 0.8,
+    "depth": 4
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "corner": [
+     50,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Hole12"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     65,
+     15,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 1.2,
+    "depth": 4
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 30,
+    "width": 30,
+    "height": 10,
+    "corner": [
+     100,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Hole10"
+   }
+  },
+  {
+   "command": "solid.hole",
+   "params": {
+    "position": [
+     115,
+     15,
+     10
+    ],
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "diameter": 1.0,
+    "depth": 4
+   }
+  }
+ ]
+}

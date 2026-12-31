@@ -175,6 +175,7 @@ pub fn notes(design: &Design, profile: &Profile, factor: Option<f64>) -> Vec<Val
         out.extend(slot_sides(ex, factor));
         out.extend(tapering_walls(body, ex, min_wall));
         out.extend(crate::min_wall_thickness::flat_wall_notes(body, ex, min_wall));
+        out.extend(crate::undercut::notes(body, ex, profile));
         out
     }).collect()
 }

@@ -11,10 +11,17 @@ fields (excluding ``stelle``). Each question word together with its translations
 
 Questions whose best partial match is too weak (score below ``MIN_SCORE``, only one matched catalog word for a
 multi-concept question, or no direct non-compound alphanumeric match on a multi-concept question) return no hits so the
-calling agent can rephrase or call ``knowledge_gap`` (#324, #332). A missing size or material of a known topic uses the same
-words as an answer, and no threshold on shared words tells them apart (docs/research/2026-12-22-katalogsuche-luecken.md, #383).
-So each hit names the words of the question it does not contain (``missing``), a likely gap is marked (``weak``) rather than
-hidden, and the calling agent judges.
+calling agent can rephrase or call ``knowledge_gap`` (#324, #332). Every hit in the returned list is checked against the
+same floor and marked ``weak: True`` when it is weak or misses the question's core concept (#539). A missing size or
+material of a known topic uses the same words as an answer, and no threshold on shared words tells them apart
+(docs/research/2026-12-22-katalogsuche-luecken.md, #383). So each hit names the words of the question it does not
+contain (``missing``), a likely gap or off-core hit is marked (``weak``) rather than hidden, and the calling agent
+judges.
+
+Dimension numbers (e.g. ``48 mm``) are downweighted and matched against ``mm`` scope ranges (``d = 6..110 mm``,
+``>44..50 mm``) only so text search finds the right table entry instead of unrelated entries mentioning that integer;
+looking up exact table rows by structured key (norm, size, material) belongs to ``knowledge_lookup`` (#523) and
+``knowledge_entry``, not full-text search (#539).
 """
 
 from __future__ import annotations
@@ -37,6 +44,8 @@ MIN_COVERAGE = 0.0
 MIN_SCORE = 2.0
 MIN_CONCEPTS_MULTI = 3
 MIN_MATCHES_MULTI = 2
+MIN_CONCEPTS_MANY = 5
+MIN_SCORE_MANY = 4.0
 DIRECT_MATCH_MIN = 0.75
 # the answer is marked `weak` when its best hit holds less than this share of the question's concepts and scores below
 # WEAK_SCORE (#383, set on tests/knowledge/fragen_entwicklung.jsonl). Not hidden: that turned 14 of 255 answered questions into
@@ -67,13 +76,38 @@ GLOSSAR_FACTOR = 0.85       # German/code synonym word
 GLOSSAR_EN_RAW_FACTOR = 0.5 # raw English word when glossary translations exist
 GLOSSAR_EN_FACTOR = 1.1     # German glossary target for an English key (#324: prefer glossary values)
 GLOSSAR_DE_DF_MIN = 1       # German/catalog-native key (synonyms, norms, alloy codes): left out once all its words appear in content fields (excluding `stelle`)
+PLAIN_NUMERIC_WEIGHT = 0.5  # bare dimension numbers ("48", "30", "40") must not outweigh the topic; exact row lookup belongs to knowledge_lookup (#523, #539)
+WERTE_MAX_TF = 3            # cap repeated words across table rows in `werte` so large dimension tables are not penalized (#539)
+
+# Everyday German dimension adjectives mapped to their catalog noun equivalents (bypassing short-word <5 limit) (#539)
+_DE_ADJ_NOUNS = {
+    "tief": ("tiefe", "einschraubtiefe", "gewindetiefe", "nuttiefe", "bohrungstiefe"),
+    "hart": ("haerte", "mindesthaerte"),
+    "heiss": ("temperatur", "fuegetemperatur"),
+    "duenn": ("mindestwandstaerke", "wandstaerke"),
+}
+
+# Pure measurement units: never stemmed and never selected as the question's core concept (#539)
+_UNITS = set("""
+mm cm dm m km um nm inch inches ft mil
+kg g mg t lb lbs oz
+n kn mn lbf nmm
+pa kpa mpa gpa bar mbar psi ksi
+a ma ka v mv kv w kw mw hz khz mhz ghz ohm
+deg degree degrees grad rad celsius kelvin fahrenheit
+h hr hrs min sec ms us rpm umin
+percent prozent
+""".split())
+
+# Prefixes marking a following number as a class, grade or designation rather than a mm dimension
+_NON_DIM_PRE = set("festigkeitsklasse klasse property grade typ type form din iso en vdi astm sae aisi aw gjl gjs".split())
 
 _STOP = set("""
 a an and are as at be by can do does for from how i if in into is it its me my of on or should so than that the this
 to use what when where which why will with without you your get need much many must best good make made per like
 also any about there their them then they we our keep back backing out under know final matter exist styles next
 check long more between before after around onto even still already too very just really actually work works take put
-give leave stay change changes choose pick add adding avoid estimate five two three four
+give leave stay change changes choose pick add adding avoid estimate five two three four regular
 aber als am an auf aus bei bin bis da das dass dem den der des die doch du ein eine einem einen einer eines er es
 fuer gibt habe hat ich ihr im in ist ja kann mit nach nicht noch nur ob oder sich sie sind so soll sollte ueber um
 und unter vom von vor was welche welchen welcher welches wenn wie wir wird zu zum zur muss darf brauche nehme
@@ -83,6 +117,8 @@ ohne damit worauf achte reicht nimmt sonst waehle waehlt braucht lege rechne aen
 
 _TOKEN = re.compile(r"[a-z]+\d+(?:x\d+(?:\.\d+)?)?|\d+(?:[.,]\d+)*|[a-z][a-z0-9]*")
 _PASSES_TOK = re.compile(r"[a-z]+|\d+(?:\.\d+)?")
+_MM_RANGE_RE = re.compile(r"(?<![.\d])(\d+(?:[.,]\d+)?)\s*(?:\.\.|bis|-)\s*(\d+(?:[.,]\d+)?)\s*mm\b", re.I)
+_PLAIN_RANGE_RE = re.compile(r"(?<![.\d])(\d+(?:[.,]\d+)?)\s*(?:\.\.|bis)\s*(\d+(?:[.,]\d+)?)(?![.\d])")
 _DE_STEM_SUFFIXES = (
     "ungen", "ische", "ischen", "ischer", "iertes", "ierten",
     "ung", "heit", "keit", "isch", "ten", "tem", "ter", "tes",
@@ -92,6 +128,7 @@ _DE_STEM_SUFFIXES = (
 def normalize(text: str) -> str:
     t = text.lower().replace("ß", "ss").replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
     t = re.sub(r"\b(din|iso|en|vdi|astm|sae)\s+(\d)", r"\1\2", t)  # din 912 -> din912
+    t = re.sub(r"\b(\d{2})-(\d)\s?ph\b", r"ph\1x\2", t)  # 17-4PH is one name, not the sizes 17 and 4 (#539)
     t = re.sub(r"\bdie (width|opening|casting|cast)\b", r"die\1", t)  # the tool, not the German article (a stop word) (#423)
     return t
 
@@ -100,11 +137,18 @@ _HYPHENED = re.compile(r"\b[a-z0-9]+(?:-[a-z0-9]+)+\b")
 
 
 _NORM = re.compile(r"(?:din|iso|en|vdi|astm|sae)\d")
+# a material's own name or number in a question: 6061, 1.4301, 304 stainless, s355, 17-4ph (not M8, not a norm, not a bearing 62xx/63xx)
+_DESIGNATION = re.compile(r"\b(?:(?!6[23])\d{4}|\d\.\d{4}|(?:aisi )?\d{3} stainless(?: steel)?|aisi \d{3,4}|s\d{3}|\d+-\dph)\b")
 
 
 def _join_hyphens(text: str) -> str:
-    """o-ring -> "oring o ring", 80-mm-mass -> "80mmmass 80 mm mass": the joined word and its parts."""
-    return _HYPHENED.sub(lambda m: m.group(0).replace("-", "") + " " + m.group(0).replace("-", " "), text)
+    """o-ring -> "oring o ring", 35-mm-welle -> "35 mm welle": skip joined form starting with a digit (would split into bogus tail)."""
+    def _rep(m: re.Match) -> str:
+        s = m.group(0)
+        joined = s.replace("-", "")
+        spaced = s.replace("-", " ")
+        return spaced if joined[0].isdigit() else (joined + " " + spaced)
+    return _HYPHENED.sub(_rep, text)
 
 
 def _raw_tokens(text: str) -> List[str]:
@@ -154,17 +198,43 @@ class Index:
         lengths = []
         df: Dict[str, int] = {}
         content_df: Dict[str, int] = {}
+        self.ranges: List[List[Tuple[float, float]]] = []
         for e in entries:
             tf: Dict[str, float] = {}
             length = 0.0
             content_toks = set()
+            rlist: List[Tuple[float, float]] = []
+            gb_groesse = " ".join(str(x) for x in ((e.get("geltungsbereich") or {}).get("groesse") or []))
+            for m in _PLAIN_RANGE_RE.finditer(gb_groesse):
+                try:
+                    lo, hi = float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))
+                    if lo < hi and hi <= 500:
+                        rlist.append((lo, hi))
+                except ValueError:
+                    pass
             for field, text in _field_texts(e).items():
                 w = FIELDS[field]
+                if field in ("aussage", "geltungsbereich", "werte"):
+                    for m in _MM_RANGE_RE.finditer(text):
+                        try:
+                            lo, hi = float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))
+                            if lo < hi and hi <= 500:
+                                rlist.append((lo, hi))
+                        except ValueError:
+                            pass
+                seen_werte: Dict[str, int] = {}
                 for tok in tokens(text):
+                    if field == "werte":
+                        c = seen_werte.get(tok, 0)
+                        if c >= WERTE_MAX_TF:
+                            continue
+                        seen_werte[tok] = c + 1
                     tf[tok] = tf.get(tok, 0.0) + w
-                    length += w
+                    if not (field == "werte" and re.fullmatch(r"\d+(?:\.\d+)?", tok)):
+                        length += w
                     if field != "stelle":
                         content_toks.add(tok)
+            self.ranges.append(rlist)
             self.tf.append(tf)
             lengths.append(length)
             for tok in tf:
@@ -177,18 +247,32 @@ class Index:
         self.avg_len = (sum(lengths) / len(lengths)) if lengths else 1.0
         self.lengths = lengths
         self.vocab = sorted(df)
-        self._expand_cache: Dict[str, List[Tuple[str, float]]] = {}
+        self._expand_cache: Dict[Tuple[str, bool], List[Tuple[str, float]]] = {}
 
     def idf_of(self, docs: int) -> float:
         return math.log(1 + (self.n - docs + 0.5) / (docs + 0.5))
 
-    def expand(self, term: str) -> List[Tuple[str, float]]:
+    def expand(self, term: str, allow_backward: bool = True) -> List[Tuple[str, float]]:
         """Vocabulary tokens a query term matches, with a factor (1 exact, less for stems and compounds)."""
-        if term in self._expand_cache:
-            return self._expand_cache[term]
+        key = (term, allow_backward)
+        if key in self._expand_cache:
+            return self._expand_cache[key]
         out: Dict[str, float] = {}
         if term in self.df:
             out[term] = 1.0
+        if term in _UNITS:
+            res = sorted(out.items(), key=lambda x: -x[1])
+            self._expand_cache[key] = res
+            return res
+        if term in _DE_ADJ_NOUNS:
+            for i, tgt in enumerate(_DE_ADJ_NOUNS[term]):
+                fac = STEM_FACTOR if i == 0 else COMPOUND_FACTOR
+                if tgt in self.df:
+                    out[tgt] = max(out.get(tgt, 0), fac)
+                if i == 0:
+                    for t in self.vocab:
+                        if t != tgt and t.isalpha() and (t.startswith(tgt) or t.endswith(tgt)):
+                            out[t] = max(out.get(t, 0), COMPOUND_FACTOR)
         if term.isalpha() and len(term) >= 5:
             stem = None
             for suf in _DE_STEM_SUFFIXES:
@@ -211,10 +295,14 @@ class Index:
                     out[t] = max(out.get(t, 0), STEM_FACTOR)
                 elif len(t) > len(term) and (t.startswith(term) or t.endswith(term) or (len(term) >= 6 and term in t)):
                     out[t] = max(out.get(t, 0), COMPOUND_FACTOR)
-                elif len(t) >= 5 and len(term) > len(t) and (term.startswith(t) or term.endswith(t) or (len(t) >= 6 and t in term)):
+                elif allow_backward and len(t) >= 5 and len(term) > len(t) and (
+                    (len(t) >= 8 and term.startswith(t))
+                    or (term not in self.df and term.endswith(t))
+                    or (not term.startswith(t) and len(t) >= 6 and t in term)
+                ):
                     out[t] = max(out.get(t, 0), COMPOUND_FACTOR)
         res = sorted(out.items(), key=lambda x: -x[1])
-        self._expand_cache[term] = res
+        self._expand_cache[key] = res
         return res
 
 @lru_cache(maxsize=1)
@@ -231,6 +319,21 @@ def _glossar() -> Tuple[Dict[str, Tuple[Tuple[str, ...], ...]], Dict[str, Tuple[
     else:
         en_raw, de_raw = raw, {}
 
+    def _tgt_parts(v: str) -> Tuple[str, ...]:
+        """Tokenize a target value without duplicating hyphen-joined and split forms in the same conjunction."""
+        out_parts: List[str] = []
+        for word in normalize(v).split():
+            if "-" in word:
+                joined = word.replace("-", "")
+                parts = tokens(word.replace("-", " "))
+                if len(parts) <= 1:
+                    out_parts.extend(tokens(joined) or _raw_tokens(joined))
+                else:
+                    out_parts.extend(parts)
+            else:
+                out_parts.extend(tokens(word) or _raw_tokens(word))
+        return tuple(out_parts)
+
     def _norm(section: Dict[str, List[str]], forbidden: Optional[Set[Tuple[str, ...]]] = None) -> Dict[str, Tuple[Tuple[str, ...], ...]]:
         blocked = forbidden or set()
         out: Dict[Tuple[str, ...], List[Tuple[str, ...]]] = {}
@@ -239,8 +342,7 @@ def _glossar() -> Tuple[Dict[str, Tuple[Tuple[str, ...], ...]], Dict[str, Tuple[
             k = tuple(_raw_tokens(key)) or tuple(normalize(key).split())
             if not k:
                 continue
-            vs = [tuple(tokens(v)) or tuple(_raw_tokens(v)) for v in values]
-            clean_vs = [v for v in vs if v]
+            clean_vs = [p for p in (_tgt_parts(v) for v in values) if p]
             out.setdefault(k, []).extend(clean_vs)
             # Also register the split form of hyphenated keys (when no part is a stopword) so queries match both when
             # the joined token is absent from index.df (e.g. k-factor, e-clip) and when typed with spaces (o ring gland).
@@ -255,6 +357,12 @@ def _glossar() -> Tuple[Dict[str, Tuple[Tuple[str, ...], ...]], Dict[str, Tuple[
     en = _norm(en_raw)
     de = _norm(de_raw, {tuple(k.split()) for k in en})
     return en, de
+
+
+def _add_glossary_targets(members: List[Tuple[str, float]], targets: Tuple[Tuple[str, ...], ...], tgt_w: float) -> None:
+    """Keep multi-word targets together as space-joined conjunctions so distinguishing numbers (e.g. 'aisi 304') stay required."""
+    for target in targets:
+        members.append((" ".join(target), tgt_w))
 
 
 def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple[str, float]]]:
@@ -272,7 +380,10 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
         # content fields (excluding source headings in `stelle`) (#285, #324, #332)
         de_active = {
             k: v for k, v in de_gl.items()
-            if not all(index.content_df.get(w, 0) >= GLOSSAR_DE_DF_MIN for w in k.split())
+            if not all(
+                index.content_df.get(w, 0) >= GLOSSAR_DE_DF_MIN
+                for w in ([t for t in k.split() if not (t.isalpha() and len(t) < 3)] or k.split())
+            )
         }
     else:
         de_active = de_gl
@@ -288,8 +399,7 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
             if ph in gl and all(t in _STOP for t in words[j:j + n]):
                 members = [(t, GLOSSAR_EN_RAW_FACTOR if ph in en_gl else 1.0) for t in words[j:j + n]]
                 tgt_w = GLOSSAR_EN_FACTOR if ph in en_gl else GLOSSAR_FACTOR
-                for target in gl[ph]:
-                    members.extend((t, tgt_w) for t in target)
+                _add_glossary_targets(members, gl[ph], tgt_w)
                 concepts.append(members)
     i = 0
     while i < len(toks):
@@ -305,10 +415,11 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
             is_en = ph in en_gl
             raw_w = GLOSSAR_EN_RAW_FACTOR if is_en else 1.0
             tgt_w = GLOSSAR_EN_FACTOR if is_en else GLOSSAR_FACTOR
-            members: List[Tuple[str, float]] = [(t, raw_w) for t in phrase]
-            for target in gl[ph]:
-                # a multi-word target ("iso 4762") counts through its rarest word below; take all its words
-                members.extend((t, tgt_w) for t in target)
+            if is_en and len(phrase) >= 2:
+                members = [(" ".join(phrase), raw_w)]
+            else:
+                members = [(t, raw_w) for t in phrase]
+            _add_glossary_targets(members, gl[ph], tgt_w)
             if members:
                 concepts.append(members)
             i += hit
@@ -328,31 +439,115 @@ def _concepts(question: str, index: Optional["Index"] = None) -> List[List[Tuple
 
 # compounds that say no more than their first part: not missing where an entry has that (#423)
 _SAME = {"kernlochdurchmesser": "kernloch", "vorlochdurchmesser": "vorloch"}
+_PLAIN_NUM = re.compile(r"\d+(?:\.\d+)?")
 
 
-def _concept_postings(index: Index, concept: List[Tuple[str, float]]) -> Tuple[Dict[int, Tuple[float, str]], float, Set[int], Set[int]]:
+def _is_plain_number(concept: List[Tuple[str, float]]) -> bool:
+    return len(concept) == 1 and bool(_PLAIN_NUM.fullmatch(concept[0][0]))
+
+
+def _is_dimension_number(concept: List[Tuple[str, float]], en_gl: Dict[str, Any], de_gl: Dict[str, Any]) -> bool:
+    """True for bare dimension numbers, excluding 4+ digit alloy/norm numbers and glossary material codes (e.g. '6061', '304')."""
+    if not _is_plain_number(concept):
+        return False
+    tok = concept[0][0]
+    if tok in de_gl or tok in en_gl:
+        return False
+    if tok.isdigit() and len(tok) >= 4:
+        return False
+    return True
+
+
+def _mm_range_nums(question: str) -> Set[str]:
+    """Numbers in the question eligible for mm-scope range matching (followed by mm or unitless without a class/norm prefix)."""
+    nq = normalize(question).replace("-", " ")
+    toks = [(m.group(0).replace(",", "."), m.start(), m.end()) for m in _TOKEN.finditer(nq)]
+    allowed: Set[str] = set()
+    for i, (tok, _st, en) in enumerate(toks):
+        if not _PLAIN_NUM.fullmatch(tok):
+            continue
+        if nq[en:en + 3].lstrip().startswith(("°", "%")):
+            continue
+        nxt = toks[i + 1][0] if i + 1 < len(toks) else ""
+        prv = toks[i - 1][0] if i > 0 else ""
+        if nxt == "mm":
+            allowed.add(tok)
+            continue
+        if nxt in _UNITS:
+            continue
+        if prv in _NON_DIM_PRE or re.fullmatch(r"m\d+", prv):
+            continue
+        allowed.add(tok)
+    return allowed
+
+
+def _concept_postings(index: Index, concept: List[Tuple[str, float]],
+                      range_nums: Optional[Set[str]] = None) -> Tuple[Dict[int, Tuple[float, str]], float, Set[int], Set[int]]:
     """Per entry the weighted term frequency of the concept's best matching term with the catalog word that matched,
     the concept's idf, the set of entries with a direct (non-compound) alphanumeric match, and the set of entries that hold
     the whole word (``blech`` does not hold ``kupferblech``, ``zylinderschraube`` holds ``schraube``)."""
     docs: Dict[int, Tuple[float, str]] = {}
     direct: Set[int] = set()
     whole: Set[int] = set()
+    en_gl, de_gl = _glossar()
+    plain_num = _is_dimension_number(concept, en_gl, de_gl)
     for term, w in concept:
-        for tok, f in index.expand(term):
-            fac = w * f
-            # the 6 and 4 of "ti-6al-4v" stand in every other entry: digits only prove a concept that is a number
-            is_whole = (f > COMPOUND_FACTOR or len(tok) > len(term)) and (not tok.isdigit() or concept[0][0].isdigit())
-            is_direct = fac >= DIRECT_MATCH_MIN and any(ch.isalpha() for ch in tok)
-            for d, tf in enumerate(index.tf):
-                x = tf.get(tok)
-                if x:
-                    if is_whole or _SAME.get(term) == tok:
+        allow_bw = (w == 1.0 or w == GLOSSAR_EN_RAW_FACTOR)
+        parts = term.split()
+        if len(parts) == 1:
+            for tok, f in index.expand(term, allow_backward=allow_bw):
+                fac = w * f
+                # the 6 and 4 of "ti-6al-4v" stand in every other entry: digits only prove a concept that is a number
+                is_whole = (f > COMPOUND_FACTOR or len(tok) > len(term)) and (not tok.isdigit() or concept[0][0].isdigit())
+                is_direct = fac >= DIRECT_MATCH_MIN and (any(ch.isalpha() for ch in tok) or ("." in tok and len(tok) >= 4))
+                for d, tf in enumerate(index.tf):
+                    x = tf.get(tok)
+                    if x:
+                        if is_whole or _SAME.get(term) == tok:
+                            whole.add(d)
+                        if is_direct:
+                            direct.add(d)
+                        if x * fac > docs.get(d, (0.0, ""))[0]:
+                            docs[d] = (x * fac, tok)
+        else:
+            part_matches: List[Dict[int, Tuple[float, str, bool, bool]]] = []
+            for p in parts:
+                pm: Dict[int, Tuple[float, str, bool, bool]] = {}
+                for tok, f in index.expand(p, allow_backward=False):
+                    fac = w * f
+                    is_whole = f > COMPOUND_FACTOR or len(tok) > len(p)
+                    is_direct = fac >= DIRECT_MATCH_MIN and (any(ch.isalpha() for ch in tok) or ("." in tok and len(tok) >= 4))
+                    for d, tf in enumerate(index.tf):
+                        x = tf.get(tok)
+                        if x:
+                            cur = pm.get(d)
+                            val = x * fac
+                            if cur is None or val > cur[0]:
+                                pm[d] = (val, tok, is_whole, is_direct)
+                            else:
+                                pm[d] = (cur[0], cur[1], cur[2] or is_whole, cur[3] or is_direct)
+                part_matches.append(pm)
+            if part_matches:
+                common = set.intersection(*(set(pm) for pm in part_matches))
+                for d in common:
+                    rarest_pm = min(part_matches, key=len)
+                    val = min(pm[d][0] for pm in part_matches)
+                    tok = rarest_pm[d][1]
+                    if all(pm[d][2] for pm in part_matches):
                         whole.add(d)
-                    if is_direct:
+                    if any(pm[d][3] for pm in part_matches):
                         direct.add(d)
-                    if x * fac > docs.get(d, (0.0, ""))[0]:
-                        docs[d] = (x * fac, tok)
-    idf = index.idf_of(len(docs)) if docs else index.idf_of(0)
+                    if val > docs.get(d, (0.0, ""))[0]:
+                        docs[d] = (val, tok)
+    if plain_num and range_nums is not None and concept[0][0] in range_nums:
+        val = float(concept[0][0])
+        for d, rlist in enumerate(getattr(index, "ranges", ())):
+            if any(lo <= val <= hi for lo, hi in rlist):
+                whole.add(d)
+                if d not in docs:
+                    docs[d] = (1.5, concept[0][0])
+    num_w = PLAIN_NUMERIC_WEIGHT if plain_num else 1.0
+    idf = (index.idf_of(len(docs)) if docs else index.idf_of(0)) * num_w
     return docs, idf, direct, whole
 
 
@@ -457,6 +652,24 @@ def index_for(entries: List[Dict[str, Any]]) -> Index:
     return idx
 
 
+def _passes_floor(r: Dict[str, Any], non_num_concepts: int, direct_hits: Set[int],
+                  min_score: float, has_question_norm: bool = False) -> bool:
+    if min_score <= 0 or len(r["nn_matched"]) >= non_num_concepts:
+        return True
+    if r["nn_score"] < min_score:
+        return False
+    # a norm number in the question is no chance hit: "general tolerance ISO 2768" finds iso2768 and nothing else (#423)
+    has_norm = has_question_norm and any(_NORM.match(t) for t in r["matched"])
+    if non_num_concepts >= MIN_CONCEPTS_MULTI and len(r["nn_matched"]) < MIN_MATCHES_MULTI and not has_norm:
+        return False
+    if (non_num_concepts >= MIN_CONCEPTS_MANY and len(set(r["nn_matched"])) <= MIN_MATCHES_MULTI
+            and r["nn_score"] < MIN_SCORE_MANY and not has_norm):
+        return False
+    if non_num_concepts >= 2 and r["_d"] not in direct_hits:
+        return False
+    return True
+
+
 def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material: Optional[str] = None,
           process: Optional[str] = None, ids: Optional[Iterable[str]] = None,
           min_coverage: float = MIN_COVERAGE, min_score: float = MIN_SCORE) -> List[Dict[str, Any]]:
@@ -465,32 +678,50 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
     `ids` restricts the result to these entry ids (area filter of the caller). Returns ``[]`` when ``min_score > 0`` and
     the best hit is a weak partial match (score below ``min_score``, only one distinct matched catalog word on a
     question with at least ``MIN_CONCEPTS_MULTI`` concepts, or no direct non-compound alphanumeric match on a
-    multi-concept question)."""
+    multi-concept question). The same floor drops weaker partial hits on later ranks, and every remaining hit below
+    the weak threshold or without the material designation asked for (6061, 1.4301) is marked ``weak: True`` (#539)."""
     index = index_for(entries)
     concepts = _concepts(question, index)
     if not concepts:
         return []
     allowed = set(ids) if ids is not None else None
+    range_nums = _mm_range_nums(question)
+    has_question_norm = bool(_NORM.search(normalize(question)))
+    en_gl, de_gl = _glossar()
     scores: Dict[int, float] = {}
+    non_num_scores: Dict[int, float] = {}
     covered: Dict[int, float] = {}
     matched: Dict[int, List[str]] = {}
+    non_num_matched: Dict[int, List[str]] = {}
     direct_hits: Set[int] = set()
     total_idf = 0.0
     # the words of the question behind each concept (the glossary's targets carry another weight than the question's own words)
     labels = [" ".join(dict.fromkeys(t for t, w in c if w == c[0][1])) for c in concepts]
+    labels = [re.sub(r"\bph(\d+)x(\d)\b", r"\1-\2ph", x) for x in labels]  # as the question wrote it
+    # "1000 mm", "5000 N", "1500 U/min" are quantities, not material numbers
+    quantities = {n for n, u in re.findall(r"\b(\d{4})\s*([a-z]+|°|1/min)", normalize(question)) if u in _UNITS or u in ("u", "°", "1/min")}
     holders: List[Set[int]] = []
-    for c in concepts:
-        docs, idf, direct, whole = _concept_postings(index, c)
+    concept_meta: List[Tuple[float, bool, bool]] = []
+    for i, c in enumerate(concepts):
+        is_num = _is_dimension_number(c, en_gl, de_gl)
+        is_unit = all(w in _UNITS for w in labels[i].split())
+        docs, idf, direct, whole = _concept_postings(index, c, range_nums)
         holders.append(whole)
+        concept_meta.append((idf, is_num, is_unit))
         if not docs:
             continue  # a word the catalog never uses (verbs, filler, foreign words) says nothing either way
         total_idf += idf
         direct_hits.update(direct)
         for d, (tf, tok) in docs.items():
             norm = K1 * (1 - B + B * index.lengths[d] / index.avg_len)
-            scores[d] = scores.get(d, 0.0) + idf * tf * (K1 + 1) / (tf + norm)
+            sc = idf * tf * (K1 + 1) / (tf + norm)
+            scores[d] = scores.get(d, 0.0) + sc
+            if not is_num and not is_unit:
+                non_num_scores[d] = non_num_scores.get(d, 0.0) + sc
+                non_num_matched.setdefault(d, []).append(tok)
             covered[d] = covered.get(d, 0.0) + idf
             matched.setdefault(d, []).append(tok)  # the catalog word that matched, not the question word
+    non_num_concepts = sum(1 for _, is_num, is_unit in concept_meta if not is_num and not is_unit)
     out = []
     for d, s in scores.items():
         e = entries[d]
@@ -501,25 +732,26 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
             continue
         if not (_passes(e, "werkstoff", material) and _passes(e, "verfahren", process)):
             continue
+        nn_s = non_num_scores.get(d, 0.0)
         if e.get("pruefstatus") == "nicht_belegt":
             s *= UNPROVEN_FACTOR
-        out.append({"id": e["id"], "score": round(s * cov ** COVERAGE_POWER, 3), "coverage": round(cov, 2),
-                    "matched": matched[d], "missing": [labels[i] for i in range(len(concepts)) if d not in holders[i] and labels[i] not in _FILLER], "_d": d})
+            nn_s *= UNPROVEN_FACTOR
+        out.append({"id": e["id"], "score": round(s * cov ** COVERAGE_POWER, 3),
+                    "nn_score": round(nn_s * cov ** COVERAGE_POWER, 3), "coverage": round(cov, 2),
+                    "matched": matched[d], "nn_matched": non_num_matched.get(d, []),
+                    "missing": [labels[i] for i in range(len(concepts)) if d not in holders[i] and labels[i] not in _FILLER], "_d": d})
     out.sort(key=lambda r: (-r["score"], r["id"]))
-    if not out:
+    if not out or not _passes_floor(out[0], non_num_concepts, direct_hits, min_score, has_question_norm):
         return []
-    top = out[0]
-    if min_score > 0 and len(top["matched"]) < len(concepts):
-        if top["score"] < min_score:
-            return []
-        # a norm number is no chance hit: "general tolerance ISO 2768" finds iso2768 twice and nothing else (#423)
-        if (len(concepts) >= MIN_CONCEPTS_MULTI and len(set(top["matched"])) < MIN_MATCHES_MULTI
-                and not any(_NORM.match(t) for t in top["matched"])):
-            return []
-        if len(concepts) >= 2 and top["_d"] not in direct_hits:
-            return []
-        top["weak"] = top["score"] < WEAK_SCORE and len(top["matched"]) < WEAK_SHARE * len(concepts)
-    return [{k: v for k, v in r.items() if k != "_d"} for r in out[:limit]]
+    filtered = [r for r in out if _passes_floor(r, non_num_concepts, direct_hits, min_score, has_question_norm)]
+    if min_score > 0:
+        for r in filtered:
+            is_weak = len(r["matched"]) < len(concepts) and r["score"] < WEAK_SCORE and len(r["matched"]) < WEAK_SHARE * len(concepts)
+            # another alloy's value is the dangerous neighbour; any other absent word is only listed in `missing`: the rarest
+            # word of a question is often a verb or a synonym, and marking its absence flagged most of the right answers (#539)
+            if is_weak or any(_DESIGNATION.search(m) for m in r["missing"] if m not in quantities):
+                r["weak"] = True
+    return [{k: v for k, v in r.items() if k not in ("_d", "nn_score", "nn_matched")} for r in filtered[:limit]]
 
 
 # ---------------------------------------------------------------- answer format for agents
@@ -603,6 +835,8 @@ def hit(entry: Dict[str, Any], score: Dict[str, Any], dossiers: Optional[Dict[st
     if dossiers and dossiers.get(entry["id"]):
         out["dossier"] = dossiers[entry["id"]]
     out["score"] = score["score"]
+    if score.get("weak"):
+        out["weak"] = True
     if score.get("missing"):
         out["missing"] = score["missing"]
     return out
@@ -719,6 +953,8 @@ def search_tool(question: str, entries: List[Dict[str, Any]], dossiers: List[Dic
             hits.append(hit(by_id[r["id"]], r, dm, amap.get(r["id"]), question))
         else:  # further hits stay short to keep the answer small
             short = {"id": r["id"], "aussage": _short(by_id[r["id"]]["aussage"], 140), "score": r["score"]}
+            if r.get("weak"):
+                short["weak"] = True
             if r["missing"]:
                 short["missing"] = r["missing"]
             if by_id[r["id"]].get("_privat"):
@@ -732,10 +968,9 @@ def search_tool(question: str, entries: List[Dict[str, Any]], dossiers: List[Dic
         if ranked[0].get("weak"):
             out["weak"] = True
         out["note"] = (("probably a gap, the best hit shares few words with the question. " if ranked[0].get("weak") else "")
-                       + "candidates ranked by shared words, not by meaning. `missing`: words of the question a hit does not contain; if "
-                       "the size, material or part you ask about is among them, or the values do not cover it, the hit is no answer: call "
-                       "knowledge_gap, never carry a neighbouring value over. No `missing` is no proof: check size and material. "
-                       "knowledge_entry gives the whole entry")
+                       + "candidates ranked by words, not meaning. `missing`: question words absent; if size, material or part is listed "
+                       "or values do not cover it, call knowledge_gap, never carry over a neighbour. `weak: true` on a hit flags a "
+                       "missing material designation or weak match. No `missing` is no proof: check size and material. knowledge_entry gives the whole entry")
     unknown = [f"{name} {want!r}" for name, key, want in (("material", "werkstoff", material), ("process", "verfahren", process))
                if want and not any(_in_scope((e.get("geltungsbereich") or {}).get(key) or [], want) for e in entries)]
     if unknown:

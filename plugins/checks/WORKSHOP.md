@@ -20,10 +20,10 @@ Check a part before you print or mill it. One click runs ten design rules on the
 | **Wall thickness** | walls around and between holes, walls without holes, the size of the body | 1.2 mm printed; 1.0 mm milled, 1.5 mm in plastic |
 | **Thread depth** | engagement of tapped holes, by material | 1 × thread diameter in steel, 1.4 × in wrought and 2 × in soft aluminium, 1.5 × in brass |
 | **Heat-set inserts** | diameter and depth of the hole, M2 to M8 | ruthex data for each size |
-| **Horizontal holes** | holes that lie flat in a print and sag at the top | above 6 mm diameter |
+| **Horizontal holes** | holes that lie flat in a print and sag at the top | above 6 mm diameter (our own limit) |
 | **Printability** | overhangs on flat and curved faces, very small holes | 45°, 2 mm diameter |
 | **Hole depth** | deep, narrow holes in milled parts | 10 × diameter |
-| **Pocket corners** | inside corners a round cutter has to reach | 1.5 mm radius |
+| **Pocket corners** | inside corners a round cutter has to reach | 1.5 mm radius (our own limit, a 3 mm end mill) |
 | **Undercuts** | faces a 3-axis mill cannot reach from above | any such face |
 | **Countersinks** | countersinks that cut a neighbouring wall or go through the whole sheet | any such place |
 

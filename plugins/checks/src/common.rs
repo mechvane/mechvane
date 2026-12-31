@@ -101,6 +101,19 @@ pub fn run_kept(cmd: &str, args: Value) -> Result<Value, PluginError> {
     }
 }
 
+/// design_rules.CORNER_PROBE: mm beside an edge or a face, far beyond the kernel's tolerance, far below any wall.
+pub const PROBE: f64 = 0.02;
+
+/// design_rules._inside: whether each point lies in the material, 256 points to a command.
+pub fn points_inside(body: &Value, points: &[V]) -> Result<Vec<bool>, PluginError> {
+    let mut out = Vec::with_capacity(points.len());
+    for part in points.chunks(256) {
+        let res = run("inspect.classify_points", json!({"body": body, "points": part}))?;
+        out.extend(res["results"].as_array().into_iter().flatten().map(|r| r["class"] == "inside"));
+    }
+    if out.len() == points.len() { Ok(out) } else { Err(invalid("inspect.classify_points", "answers are missing")) }
+}
+
 /// A cylindrical face as model.faces reports it.
 #[derive(Clone)]
 pub struct Cyl {
@@ -742,6 +755,8 @@ pub struct Extracted {
     pub dists: std::cell::OnceCell<(Vec<crate::hole_distances::Distances>, Option<String>)>,
     /// `min_wall_thickness::flat_to_cylinder_walls`, asked for once: the walls for the rule, the notes for `not_checked`.
     pub flat_walls: std::cell::OnceCell<Result<crate::min_wall_thickness::FlatWalls, String>>,
+    /// `undercut::curved`, asked for once: findings and notes.
+    pub curved_undercuts: std::cell::OnceCell<(Vec<Value>, Vec<Value>)>,
 }
 
 impl Extracted {
@@ -944,7 +959,7 @@ fn extract_holes(body: &Value, mut faces: Vec<Value>, edges: Vec<Value>, timelin
             if let Some(of) = touching.get_mut(name) { of.push(i) }
         }
     }
-    Extracted { faces, edges, touching, spans: Default::default(), holes, open_rounds, ext, debug, guessed, unsplit, dists: Default::default(), flat_walls: Default::default(),
+    Extracted { faces, edges, touching, spans: Default::default(), holes, open_rounds, ext, debug, guessed, unsplit, dists: Default::default(), flat_walls: Default::default(), curved_undercuts: Default::default(),
                 lines: Default::default(), planes: Default::default(), cones: Default::default() }
 }
 

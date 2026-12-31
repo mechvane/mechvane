@@ -1,0 +1,489 @@
+{
+ "comment": "Round grooves in a side (mechvane/mechvane#2) beside rounds that are no undercut and some that are a note: over a step, with a narrow mouth, a cone on its tip, an arch with a window, beside too many free-form faces",
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 20,
+    "height": 30,
+    "corner": [
+     0,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "RoundGroove"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     0,
+     15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 10,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 20,
+    "height": 30,
+    "corner": [
+     0,
+     60,
+     0
+    ],
+    "operation": "new",
+    "body_name": "SquareGroove"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 5,
+    "height": 10,
+    "corner": [
+     0,
+     60,
+     10
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 20,
+    "height": 30,
+    "corner": [
+     0,
+     120,
+     0
+    ],
+    "operation": "new",
+    "body_name": "HalfGroove"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     0,
+     120,
+     15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 10,
+    "height": 20,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 30,
+    "height": 20,
+    "corner": [
+     80,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Trough"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     80,
+     15,
+     20
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 8,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     80,
+     70,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 20,
+    "height": 60,
+    "operation": "new",
+    "body_name": "Lying"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 30,
+    "height": 10,
+    "corner": [
+     80,
+     120,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Rounded"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      100,
+      120,
+      0
+     ]
+    ],
+    "radius": 3
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 30,
+    "height": 20,
+    "corner": [
+     160,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "CrossHole"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     160,
+     15,
+     10
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 8,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 30,
+    "height": 10,
+    "corner": [
+     160,
+     60,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Raised"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 50,
+    "height": 10,
+    "corner": [
+     160,
+     50,
+     10
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.fillet",
+   "params": {
+    "edges": [
+     [
+      180,
+      50,
+      10
+     ]
+    ],
+    "radius": 3
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 60,
+    "height": 40,
+    "corner": [
+     240,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "NarrowMouth"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     240,
+     30,
+     20
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 16,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 8,
+    "height": 30,
+    "corner": [
+     240,
+     26,
+     20
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "base": [
+     260,
+     110,
+     0
+    ],
+    "radius": 10,
+    "top_radius": 20,
+    "height": 30,
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cone"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 60,
+    "width": 40,
+    "height": 20,
+    "corner": [
+     240,
+     160,
+     0
+    ],
+    "operation": "new",
+    "body_name": "Arch"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     240,
+     180,
+     -15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 40,
+    "height": 60,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 10,
+    "width": 20,
+    "height": 20,
+    "corner": [
+     250,
+     170,
+     0
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 40,
+    "width": 30,
+    "height": 20,
+    "corner": [
+     320,
+     0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "FreeForm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "base": [
+     320,
+     0,
+     10
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "diameter": 8,
+    "height": 40,
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": {
+     "origin": [
+      0,
+      0,
+      20
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    },
+    "name": "Engraving"
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     325,
+     18
+    ],
+    "major": [
+     327,
+     18
+    ],
+    "minor_radius": 1
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     333,
+     18
+    ],
+    "major": [
+     335,
+     18
+    ],
+    "minor_radius": 1
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     341,
+     18
+    ],
+    "major": [
+     343,
+     18
+    ],
+    "minor_radius": 1
+   }
+  },
+  {
+   "command": "sketch.ellipse",
+   "params": {
+    "center": [
+     349,
+     18
+    ],
+    "major": [
+     351,
+     18
+    ],
+    "minor_radius": 1
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Engraving",
+    "distance": -1,
+    "operation": "cut"
+   }
+  }
+ ]
+}

@@ -71,7 +71,10 @@ mechvane mcp          # MCP server for your agent (see below)
 Everything runs locally and offline after `mechvane setup`. You model by hand in SolidCraft's own app;
 Mechvane connects to the window you have open.
 
-Tested on Linux and Windows 11 (x64); macOS is expected to work but not yet tested.
+Tested on Linux and Windows 11 (x64). On macOS, installation and a short test run in CI; the full test set
+passed on Apple silicon but for one point ([#8](https://github.com/mechvane/mechvane/issues/8)).
+Where `pip` refuses to install outside a virtual environment (Homebrew's Python on a Mac, newer Linux
+distributions), create one first: `python3 -m venv .venv && source .venv/bin/activate`.
 If `mechvane` is not found after a user install on Windows, use `python -m mechvane setup` (and
 `mcp`, `check`) instead.
 

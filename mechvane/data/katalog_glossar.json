@@ -274,6 +274,11 @@
 "drehmoment",
 "montagevorspannkraft"
 ],
+"tighten": [
+"anziehdrehmoment",
+"drehmoment",
+"anziehen"
+],
 "torque": [
 "drehmoment",
 "anziehdrehmoment"
@@ -981,6 +986,11 @@
 "pressverband",
 "dehnsitz"
 ],
+"shrinking": [
+"warmschrumpfen",
+"aufschrumpfen",
+"schrumpfverbindung"
+],
 "force fit": [
 "presspassung",
 "pressverband"
@@ -1369,8 +1379,9 @@
 ],
 "keyway": [
 "passfedernut",
-"nut",
-"wellennut"
+"passfeder",
+"nutbreite",
+"nuttiefe"
 ],
 "parallel key": [
 "passfeder",
@@ -1383,12 +1394,13 @@
 ],
 "key slot": [
 "passfedernut",
-"wellennut",
-"nabennut"
+"passfeder",
+"nutbreite",
+"nuttiefe"
 ],
 "keyseat": [
 "passfedernut",
-"wellennut"
+"passfeder"
 ],
 "spline": [
 "keilwelle",
@@ -3166,8 +3178,11 @@
 ],
 "304 stainless": [
 "1.4301",
-"aisi 304",
-"edelstahl"
+"aisi 304"
+],
+"304 stainless steel": [
+"1.4301",
+"aisi 304"
 ],
 "316 stainless": [
 "1.4404",
@@ -3705,8 +3720,40 @@
 "gelenklager"
 ],
 "press fit": [
-"presssitz",
-"übermaßpassung"
+"pressverband",
+"pressverbindung",
+"presspassung",
+"übermaßpassung",
+"presssitz"
+],
+"press-fit": [
+"pressverband",
+"pressverbindung",
+"presspassung",
+"übermaßpassung",
+"presssitz"
+],
+"press-fitted": [
+"pressverband",
+"eingepresst",
+"presssitz"
+],
+"press fitted": [
+"pressverband",
+"eingepresst",
+"presssitz"
+],
+"hub": [
+"nabe",
+"naben"
+],
+"hubs": [
+"naben",
+"nabe"
+],
+"socket wrench": [
+"steckschlüssel",
+"werkzeugfreiraum"
 ],
 "laser cutting": [
 "laserschneiden"

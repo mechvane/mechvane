@@ -160,7 +160,8 @@ def knowledge_search(question: str, area: str | None = None, material: str | Non
     springs, seals, bonding, sheet metal, CNC, 3D printing, injection moulding, materials). Read-only. Ask in German or
     English, with the technical terms and sizes you know ("M8 8.8 tightening torque", "Einschraubtiefe Aluminium").
     `area`: one folder of the catalog (e.g. "schrauben", "passungen"); `material`/`process` drop entries scoped to other
-    materials or processes. Each hit gives the statement, values with units, scope, check status and one source; `nur_regel`
+    materials or processes. A number in mm also finds tables whose size range holds it; read the row itself with
+    knowledge_entry. Each hit gives the statement, values with units, scope, check status and one source; `nur_regel`
     marks a rule without values. Hits are candidates: `missing` lists the words of your question a hit does not contain, `weak`
     marks a probable gap; if what you ask about is missing, call knowledge_gap instead of using a neighbouring value. knowledge_entry gives the whole entry and
     its neighbours. No hits: call knowledge_gap."""

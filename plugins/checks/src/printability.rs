@@ -62,7 +62,8 @@ fn curved(body: &Value, ex: &Extracted, d: V, max_oh: f64, label: &str, timeline
 }
 
 pub fn check(design: &Design, profile: &Profile) -> Value {
-    let src = rule_source(CATALOG_ENTRY);
+    let src = profile_source(CATALOG_ENTRY, RULE, profile);
+    let min_hole_text = profile.cfg["min_hole_text"].as_str().unwrap_or("minimum hole diameter of the profile");
     let max_oh = profile.cfg["max_overhang_angle"].as_f64();
     let min_hole_d = profile.cfg["min_hole_diameter"].as_f64().unwrap_or(0.0);
     let d = unit(profile.build_direction);
@@ -100,7 +101,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                     "rule": RULE,
                     "status": "warn",
                     "location": {"point": h.point, "face": h.faces[0]},
-                    "message": format!("Hole diameter {hd:.1} mm < {min_hole_d:.1} mm (FDM minimum hole diameter for 0.4 mm nozzle)"),
+                    "message": format!("Hole diameter {hd:.1} mm < {min_hole_d:.1} mm ({min_hole_text})"),
                     "value": round4(hd),
                     "threshold": round4(min_hole_d),
                 }), &src));

@@ -2,7 +2,7 @@
 """Reference part corpus: rebuilds each <part>.build.json with solidcraft-cli, walks its
 parameters and compares the results with values computed by hand below.
 
-Usage: python3 tests/reference/check.py [part ...]   (needs solidcraft-cli on PATH)
+Usage: python3 tests/reference/check.py [part ...]   (needs solidcraft-cli: `mechvane setup`, SOLIDCRAFT_CLI or PATH)
 Exit code 0 when every check passes, 1 otherwise."""
 
 import json
@@ -12,6 +12,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from mechvane.install import find_cli  # noqa: E402
 
 HERE = Path(__file__).parent
 REL = 2e-4  # volume tolerance: SolidCraft measures a tessellation (seen: up to 2e-5)
@@ -332,7 +335,7 @@ def matches(kind, actual, expected):
 
 
 def run(part):
-    cli = os.environ.get("SOLIDCRAFT_CLI", "solidcraft-cli")
+    cli = find_cli()  # also the one `mechvane setup` downloaded (mechvane/mechvane#5)
     build = json.loads((HERE / f"{part}.build.json").read_text(encoding="utf-8"))["commands"]
     walk, checks = PARTS[part]()
     with tempfile.TemporaryDirectory() as tmp:

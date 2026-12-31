@@ -29,7 +29,8 @@ PARTS = ("flansch", "gehaeuse", "rippenplatte", "fehlerplatte")
 EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2", "gewinde", "blech", "dom",
          "ecken", "zapfen", "schale", "gabel", "kerbe", "rundungen", "unauffaellig", "flaechenkoerper", "wandschraeg", "eckenkerbe",
          "domrippen", "naht", "rundstab", "locherkennung", "schraegseite", "rundecke", "nichtgemessen", "wellenende", "randfaelle", "senkung",
-         "gegenloch", "halbstab", "nabennut", "nutsteg", "nutrand", "seitenende", "nabenecke", "gewinderest", "senkbohrung", "eckenrest")
+         "gegenloch", "halbstab", "nabennut", "nutsteg", "nutrand", "seitenende", "nabenecke", "gewinderest", "senkbohrung", "eckenrest",
+         "innenecke", "rundnut", "kleinloch")
 PROFILES = ("fdm_0.4", "cnc_alu")
 # extra runs with an explicit build_direction: (part, profile, build_direction)
 DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), ("flaechenregeln", "cnc_alu", "+X"))
@@ -81,6 +82,12 @@ MUST = {# locherkennung (#476): the shafts' outsides are no holes, three bare co
         # eckenrest (#551, #549): two notches, three arms, two cuts through a chamfer and a narrow notch; the floor that runs out fails in fdm_0.4 and is a note in cnc_alu
         **{("eckenrest", p, "hole_edge_distance"): 8 for p in PROFILES}, ("eckenrest", "fdm_0.4", "min_wall_thickness"): 9,
         ("eckenrest", "cnc_alu", "min_wall_thickness"): 8,
+        # innenecke (mechvane/mechvane#1): ribs lower than and as high as their wall and on a drum (two each), a notch (one); three outlines have none.
+        # rundnut (#2): two round grooves in a side (two faces each) and three flat ceilings; a lying shaft, a rounded bottom edge, a trough and
+        # a cross hole have none. kleinloch (#3): below 1.0 mm milled, below 2.0 mm printed
+        ("innenecke", "cnc_alu", "pocket_corner_radius"): 7, ("innenecke", "fdm_0.4", "pocket_corner_radius"): 0,
+        ("rundnut", "cnc_alu", "undercut"): 7, ("rundnut", "fdm_0.4", "undercut"): 0,
+        ("kleinloch", "cnc_alu", "printability"): 1, ("kleinloch", "fdm_0.4", "printability"): 3,
         ("rundecke", "cnc_alu", "pocket_corner_radius"): 8, ("rundecke", "fdm_0.4", "pocket_corner_radius"): 0,
         # flaechenkoerper (#419): the open surface body is one warning, the flat one also fails with its thickness 0, the box none
         ("flaechenkoerper", "fdm_0.4", "min_wall_thickness"): 3, ("flaechenkoerper", "cnc_alu", "min_wall_thickness"): 3,
@@ -118,12 +125,16 @@ MUST = {# locherkennung (#476): the shafts' outsides are no holes, three bare co
         ("blech", "fdm_0.4", "thread_depth"): 0, ("blech", "cnc_alu", "thread_depth"): 0,
         # dom: the hole of a boss set on a plate is blind though its floor is the plate's: too short for M5 and for the insert
         ("dom", "fdm_0.4", "thread_depth"): 1, ("dom", "fdm_0.4", "heat_set_insert"): 1, ("dom", "cnc_alu", "heat_set_insert"): 0,
-        # build_direction +X: on lochregeln the vertical Ø8 hole becomes horizontal and the side hole's base overhangs; on flaechenregeln pocket corners and undercuts change
+        # build_direction +X: on lochregeln the vertical Ø8 hole becomes horizontal and the side hole's base overhangs; on flaechenregeln pocket corners
+        # (four of the pocket, two of the other, two under the flange) and undercuts (three flat, two rounds of a pocket's ceiling) change
         ("lochregeln", "fdm_0.4", "horizontal_hole", "+X"): 1, ("lochregeln", "fdm_0.4", "printability", "+X"): 1,
         ("lochregeln", "fdm_0.4", "hole_depth_ratio", "+X"): 0, ("lochregeln", "cnc_alu", "horizontal_hole", "+X"): 0,
         ("lochregeln", "cnc_alu", "hole_depth_ratio", "+X"): 1,
-        ("flaechenregeln", "cnc_alu", "pocket_corner_radius", "+X"): 6, ("flaechenregeln", "cnc_alu", "undercut", "+X"): 3}
+        ("flaechenregeln", "cnc_alu", "pocket_corner_radius", "+X"): 8, ("flaechenregeln", "cnc_alu", "undercut", "+X"): 5}
 TOL = 0.01
+# Bodies with a note of a rule under `not_checked` (mechvane/mechvane#2); words in the message and in the source's address of each finding (#3)
+NOTES = {("rundnut", "cnc_alu", "undercut"): {"Raised", "NarrowMouth", "Cone", "Arch", "FreeForm"}, ("rundnut", "fdm_0.4", "undercut"): set()}
+TEXTS = {("kleinloch", "cnc_alu", "printability"): ("Hubs CNC guide", "cnc-machining"), ("kleinloch", "fdm_0.4", "printability"): ("FDM minimum", "3d")}
 
 
 def close(a, b):
@@ -527,6 +538,13 @@ def main(parts):
                         if one != g_:
                             msgs.append(f"entry {single} differs from all-rules")
                     msgs += verdict_runs(s, folder, profile, direction, raw)
+                    for (pt, pr, rule), bodies in NOTES.items():
+                        noted = {n["location"].get("body") for n in raw.get("not_checked", []) if n["rule"] == rule}
+                        if (pt, pr) == (part, profile) and direction is None and noted != bodies:
+                            msgs.append(f"{rule}: expected notes on {sorted(bodies)}, got {sorted(noted)}")
+                    for (pt, pr, rule), (text, url) in TEXTS.items():
+                        if (pt, pr) == (part, profile) and not all(text in f["message"] and url in f["source"]["url"] for f in got[rule]["findings"]):
+                            msgs.append(f"{rule}: a finding without {text!r} or a source without {url!r}: {[(f['message'], f['source']['url']) for f in got[rule]['findings']]}")
                     if part == "flaechenregeln" and direction is None and profile == PROFILES[0]:
                         msgs += saved_profile_runs(s, folder, part)
                     if part == "wandschraeg" and profile == "cnc_alu":

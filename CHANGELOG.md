@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
+### Fixed
+
+- `knowledge_search` finds more entries for questions in everyday German and English (thread depth in aluminium, keyway for a shaft diameter, press fits). A hit for another alloy than the one you ask for is marked `weak`, weak partial matches on later ranks are left out, and a size in mm also finds tables whose range holds it. (#539)
+- `check_design` and the plugin Mechvane: Design checks: a sharp inside corner is found where a rib is lower than the wall it meets, and where a rib meets a round drum. Reported by @mkinney. (mechvane/mechvane#1)
+- `undercut` finds round grooves in a side face, not only square ones. Other curved faces that look down (a groove with a narrow mouth, a cone on its tip, a dome from below) are listed under `not_checked` instead of passing without a word. Reported by @mkinney. (mechvane/mechvane#2)
+- A hole too small to mill gets the reason and the source for milling, no longer the one for 3D printing. Reported by @mkinney. (mechvane/mechvane#3)
+- The 1.5 mm corner radius is named as Mechvane's own limit (a 3 mm end mill); the Hubs guide it was credited to asks for a third of the depth. The 6 mm for lying printed holes is named as our own in the same way. Reported by @mkinney. (mechvane/mechvane#4)
+- `tests/reference/check.py` uses the SolidCraft CLI that `mechvane setup` downloaded. (mechvane/mechvane#5)
+
 ## [0.3.0] - 2026-12-30
 
 ### Added

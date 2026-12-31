@@ -100,7 +100,7 @@ def _load_katalog_verfahrensregeln() -> dict:
         "M8":   {"d_hole": 9.6, "min_depth": 13.7, "L": 12.7, "code": "RX-M8x12.7"},
     }
     src_ruthex = "https://www.ruthex.de/products/ruthex-gewindeeinsatz-m3-100-stuck-rx-m3x5-7-messing-gewindebuchsen"
-    min_corner_r = 1.5
+    min_corner_r = 1.5  # Mechvane's own: the radius of a 3 mm end mill; the source gives a share of the depth only (mechvane/mechvane#4)
     src_pcr = "https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/"
     max_hdr = 10.0
     src_hdr = "https://www.hubs.com/knowledge-base/how-design-parts-cnc-machining/"
@@ -151,10 +151,6 @@ def _load_katalog_verfahrensregeln() -> dict:
             # 3. Pocket corner radius (CNC)
             e_pcr = katalog.get_entry("innenradius_vertikale_kanten_hubs", eintraege=entries)
             if e_pcr:
-                for w in e_pcr.get("werte", []):
-                    if "mindest-eckenradius" in w.get("name", "").lower() or "mindest-innenradius standard" in w.get("name", "").lower():
-                        min_corner_r = float(w["wert"])
-                        break
                 if e_pcr.get("quellen"):
                     src_pcr = e_pcr["quellen"][0].get("url", src_pcr)
 
@@ -350,7 +346,7 @@ def _factor(x: float) -> str:
 def _private_message(rule: str, message: str, value: float) -> str:
     """A message about a private threshold: it must not credit the public guide with it."""
     message = message.replace("standard twist drill ratio 10 × d", f"{value:g} × d")
-    message = re.sub(r"\s*\(Hubs \w+ guide\)|, Hubs \w+ guide", "", message)
+    message = re.sub(r"\s*\(Hubs \w+ guide\)|, Hubs \w+ guide|\s*\(Mechvane's own limit;[^)]*\)", "", message)
     return message if "private value" in message else f"{message} [private value]"
 
 
@@ -378,6 +374,8 @@ def _get_cfg(profile: str | dict, build_direction: str | list[float] | None = No
     elif isinstance(profile, dict):
         base = dict(PROFILES.get("fdm_0.4", {}))
         base.update(profile)
+        if any(p["min_hole_text"] == base["min_hole_text"] and p["min_hole_diameter"] != base["min_hole_diameter"] for p in PROFILES.values()):
+            base["min_hole_text"] = "the profile's own limit"  # the text gives the source of another value
     else:
         raise TypeError(f"profile must be str or dict, got {type(profile).__name__}")
     if base.get("check_horizontal_holes") and "max_horizontal_hole_diameter" not in base:
@@ -1249,21 +1247,142 @@ def _tapering_walls(session, body: str, faces: list[dict], edges: list[dict], mi
                          "only walls between parallel flat faces and around holes are measured")}]
 
 
-def _sharp_at_round(flat: dict, round_: dict, mid: list[float], tool: list[float]) -> bool:
-    """A flat and a round wall along the tool meet at `mid` in an inside corner, not in one line (a slot's end) (#477): from the edge the
-    round wall leads to the open side of the flat one, by more than 10 degrees."""
-    n, cyl = flat["plane_normal"], round_["cylinder"]
-    # a narrow piece of a cylinder carries a plane_normal too: two pieces of one round meet at a seam, not in a corner
-    if flat.get("cylinder") or abs(g.dot(n, tool)) >= 0.1 or abs(g.dot(cyl["axis"], tool)) <= 0.9 or not flat.get("centroid") or not round_.get("centroid"):
-        return False
-    axis = g.unit(cyl["axis"])
-    out = g.sub(mid, cyl["origin"])
-    along = g.unit(g.cross(axis, g.sub(out, g.scale(axis, g.dot(out, axis)))))
-    if g.dot(along, g.sub(round_["centroid"], mid)) < 0:
-        along = g.scale(along, -1.0)
-    rise = g.dot(along, n)
-    back = g.dot(along, g.sub(flat["centroid"], mid)) > 0  # folded back over the flat wall: a corner under 90 degrees
-    return rise > (1e-3 if back else math.sin(math.radians(10)))
+CORNER_PROBE = 0.02  # mm beside a corner edge: far beyond the kernel's tolerance, far below any wall
+
+
+def _corner_probes(f1: dict, f2: dict, mid: list[float], tool: list[float]) -> list[list[float]]:
+    """Points beside a vertical edge between two flat walls, or a flat and a round one, of which one lies in the material only when the edge is an
+    inside corner. Across n1 - n2 one is in front of the first wall and behind the second: outside at an outer corner, material at an
+    inside one (mechvane/mechvane#1: the walls' centres do not tell, a wall may go on above the rib that meets it). On which side a round wall has its
+    material is not known here, so both are asked. Empty where the walls go on in one line (within 10 degrees: a slot's end, a seam)."""
+    def upright(f):
+        return f.get("plane_normal") and not f.get("cylinder") and abs(g.dot(f["plane_normal"], tool)) < 0.1
+    if not upright(f1):
+        f1, f2 = f2, f1
+    if not upright(f1):
+        return []
+    if upright(f2):
+        others = [f2["plane_normal"]]
+    elif f2.get("cylinder") and abs(g.dot(f2["cylinder"]["axis"], tool)) > 0.9:
+        axis = g.unit(f2["cylinder"]["axis"])
+        out = g.sub(mid, f2["cylinder"]["origin"])
+        r = g.unit(g.sub(out, g.scale(axis, g.dot(out, axis))))
+        others = [r, g.scale(r, -1.0)]
+    else:
+        return []
+    n = g.unit(f1["plane_normal"])
+    return [g.add(mid, g.scale(g.unit(g.sub(n, o)), CORNER_PROBE)) for o in map(g.unit, others) if g.dot(n, o) < math.cos(math.radians(10))]
+
+
+def _upright_wall(f: dict, edges: list[dict], tool: list[float]) -> bool:
+    """Whether a curved face runs along the tool, like the wall of an engraved letter: a cylinder by its axis, any other by its edges, of which
+    each is a straight one along the tool or lies at one height, with the same points at every height."""
+    if f.get("cylinder"):
+        return abs(g.dot(g.unit(f["cylinder"]["axis"]), tool)) > 1 - 1e-6
+    levels: list[tuple[float, list]] = []
+    for e in edges:
+        pts = [e[k] for k in ("start", "mid", "end") if e.get(k)]
+        if len(pts) < 3:
+            return False
+        along = g.sub(e["end"], e["start"])
+        if abs(g.norm(along) - e["length"]) < 1e-6 and g.norm(along) > 1e-6 and abs(g.dot(g.unit(along), tool)) > 1 - 1e-6:
+            continue
+        h = g.dot(pts[0], tool)
+        if any(abs(g.dot(p, tool) - h) > 1e-4 for p in pts):
+            return False
+        flat = [g.sub(p, g.scale(tool, g.dot(p, tool))) for p in pts]
+        if not any(abs(lv - h) < 1e-4 for lv, _ in levels):
+            levels.append((h, []))
+        next(ps for lv, ps in levels if abs(lv - h) < 1e-4).extend(flat)
+
+    def same(a, b):
+        return all(any(g.norm(g.sub(p, q)) < 1e-4 for q in b) for p in a)
+    return len(levels) == 2 and same(levels[0][1], levels[1][1]) and same(levels[1][1], levels[0][1])
+
+
+def _slit(h: dict, edges: list[dict]) -> bool:
+    """Whether a hole is open along its length (a round groove with a narrow mouth): a straight edge along the axis, at least half as long as the hole,
+    leads from its wall to a face that is not part of it. The seam of a hole in two halves does not."""
+    own = h["faces"]
+    for e in edges:
+        a, b = e.get("start"), e.get("end")
+        if not a or not b or not any(g.edge_touches(e["name"], n) for n in own):
+            continue
+        along = g.sub(b, a)
+        if g.norm(along) < 0.5 * h["length"] or abs(g.norm(along) - e["length"]) > 1e-6 or not g.parallel(along, h["axis"], tol=1e-3):
+            continue
+        t = e.get("touches") or g.edge_base(e["name"]).split("|")
+        if any(n not in own for n in t):
+            return True
+    return False
+
+
+SLOW_SPLINES = 3  # inspect.overhang.report takes about a second for each free-form face of the body (SolidCraft 0.73)
+
+
+def _curved_undercuts(session, body: str, faces: list[dict], names: set[str], slit: set[str], tool: list[float], min_h: float) -> tuple[list[dict], list[dict]]:
+    """Curved faces that look down (rule `undercut`, mechvane/mechvane#2), by the same limit as the flat ones: a round groove is a finding. An outer
+    round that reaches the part's bottom (a lying shaft, a rounded bottom edge) is open from below, like the bottom itself. What is left (an outer
+    round with something below it, a cone, a dome, a hole with a slit along its side: `slit`) is a note for `not_checked`: whether a cutter gets
+    there is not measured."""
+    def note(what: str, point=None) -> dict:
+        return {"rule": "undercut", "location": {"point": point, "body": body} if point else {"body": body},
+                "message": f"Undercut was not checked on {what}"}
+    splines = sum(f.get("surface_type") == "spline" for f in faces)
+    if splines > SLOW_SPLINES:
+        return [], [note(f"{len(names)} curved face(s): measuring takes too long on a body with {splines} free-form faces")]
+    try:
+        report = session.cmd("inspect.overhang.report", {"body": body, "direction": tool, "angle": math.degrees(math.asin(0.1)), "angle_tolerance_deg": 0.01})
+        down = [(faces[o["face"]], o) for o in report.get("faces", []) if o["face"] < len(faces) and faces[o["face"]]["name"] in names]
+        left = [faces[u["face"]]["name"] for u in report.get("unchecked", []) if u.get("face") is not None and u["face"] < len(faces)]
+        left = [n for n in left if n in names]
+        probes = []
+        for f, o in down:
+            if not f.get("cylinder"):
+                continue
+            # both sides of the wall in the middle of the part that looks down: the reported points themselves lie on its edges
+            axis, origin, p = g.unit(f["cylinder"]["axis"]), f["cylinder"]["origin"], o["steepest_point_mm"]
+
+            def off_axis(q):
+                out = g.sub(q, origin)
+                return g.unit(g.sub(out, g.scale(axis, g.dot(out, axis))))
+            r = g.unit(g.add(off_axis(p), off_axis(o["lowest_point_mm"])))
+            along = 0.5 * (g.dot(g.sub(p, origin), axis) + g.dot(g.sub(f.get("centroid") or p, origin), axis))
+            foot = g.add(origin, g.scale(axis, along))
+            probes += [g.add(foot, g.scale(r, f["cylinder"]["radius"] + d)) for d in (CORNER_PROBE, -CORNER_PROBE)]
+        inside = _inside(session, body, probes)
+    except Exception as e:  # an older SolidCraft or a mesh body
+        return [], [note(f"the curved faces: {str(e).strip().splitlines()[0][:200]}")]
+    found, other, k = [], [], 0
+    for f, o in down:
+        hollow = False
+        outer = g.blend_parts(f["name"]) is not None  # a fillet or a chamfer along the bottom edge
+        if f.get("cylinder"):
+            hollow, outer = inside[k] and not inside[k + 1], inside[k + 1] and not inside[k]
+            k += 2
+        if hollow and f["name"] not in slit:
+            found.append({"status": "warn", "location": {"point": o["steepest_point_mm"], "face": f["name"]},
+                          "message": (f"Possible undercut on curved face {f['name']}: {o['area_mm2']:.0f} mm² of it look down "
+                                      "and are not directly accessible from above in 3-axis CNC milling (Hubs CNC guide)")})
+        elif not outer or g.dot(o["lowest_point_mm"], tool) > min_h + 0.1:
+            other.append((f["name"], o["steepest_point_mm"]))
+    notes = []
+    if other:
+        more = f" and {len(other) - 1} more" if len(other) > 1 else ""
+        notes.append(note(f"curved face {other[0][0]}{more}: it looks down, and whether a cutter reaches it from another side is not measured", other[0][1]))
+    if left:
+        notes.append(note(f"{', '.join(left[:5])}{' ...' if len(left) > 5 else ''}: SolidCraft could not measure {'it' if len(left) == 1 else 'them'}"))
+    return found, notes
+
+
+def _inside(session, body: str, points: list[list[float]]) -> list[bool]:
+    """Whether each point lies in the material (inspect.classify_points, 256 at a time); raises when answers are missing."""
+    out = []
+    for i in range(0, len(points), 256):
+        out += [r.get("class") == "inside" for r in session.cmd("inspect.classify_points", {"body": body, "points": points[i:i + 256]})["results"]]
+    if len(out) != len(points):
+        raise ValueError("inspect.classify_points: answers are missing")
+    return out
 
 
 def _far_on_arc(e: dict, n: list[float], ax: list[float], steps: int) -> list[list[float]]:
@@ -2382,7 +2501,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                 "status": "warn",
                 "location": {"point": h["representative_point"], "face": h["faces"][0]},
                 "message": (f"Hole diameter {h['diameter']:.1f} mm < {min_hole_d:.1f} mm "
-                            f"(FDM minimum hole diameter for 0.4 mm nozzle)"),
+                            f"({cfg.get('min_hole_text', 'minimum hole diameter of the profile')})"),
                 "value": round(h["diameter"], 4),
                 "threshold": round(min_hole_d, 4),
             })
@@ -2403,7 +2522,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                         "status": "warn",
                         "location": {"point": h["representative_point"], "face": h["faces"][0]},
                         "message": (f"Horizontal hole Ø {h['diameter']:.1f} mm > {max_horiz_d:.1f} mm: "
-                                    "needs support or a teardrop/diamond profile to avoid bridging sag (Hubs FDM guide)"),
+                                    "needs support or a teardrop/diamond profile to avoid bridging sag (Mechvane's own limit; the Hubs FDM guide describes the sag without a size)"),
                         "value": round(h["diameter"], 4),
                         "threshold": round(max_horiz_d, 4),
                         "source": src_hh,
@@ -2544,7 +2663,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                             "status": "fail",
                             "location": {"point": f.get("point") or f.get("centroid"), "face": f["name"]},
                             "message": (f"Internal pocket corner radius {r_blend:.2f} mm < {min_corner_r:.2f} mm: "
-                                        "smaller than common CNC milling cutter radius (Hubs CNC guide)"),
+                                        f"needs an end mill of less than {2 * min_corner_r:g} mm (Mechvane's own limit; the Hubs CNC guide asks for ⅓ of the depth)"),
                             "value": round(r_blend, 4),
                             "threshold": round(min_corner_r, 4),
                             "source": src_pcr,
@@ -2570,7 +2689,7 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                     "status": "fail",
                     "location": {"point": f.get("point") or f.get("centroid"), "face": f["name"]},
                     "message": (f"Internal pocket corner radius {r_round:.2f} mm < {min_corner_r:.2f} mm: "
-                                "smaller than common CNC milling cutter radius (Hubs CNC guide)"),
+                                f"needs an end mill of less than {2 * min_corner_r:g} mm (Mechvane's own limit; the Hubs CNC guide asks for ⅓ of the depth)"),
                     "value": round(r_round, 4),
                     "threshold": round(min_corner_r, 4),
                     "source": src_pcr,
@@ -2587,41 +2706,48 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                     "source": src_pcr,
                 })
 
+        corners, probes = [], []
         for e in edges:
             p1, p2 = e["start"], e["end"]
             edge_vec = g.sub(p2, p1)
-            edge_len = g.norm(edge_vec)
-            if edge_len > 0.5:
-                e_u = g.scale(edge_vec, 1.0 / edge_len)
-                if abs(g.dot(e_u, tool_dir)) > 0.9:
-                    t = e.get("touches", [])
-                    if not t and "|" in e.get("name", ""):
-                        t = g.edge_base(e["name"]).split("|")
-                    if len(t) >= 2 and t[0] in f_map and t[1] in f_map:
-                        f1, f2 = f_map[t[0]], f_map[t[1]]
-                        n1, n2 = f1.get("plane_normal"), f2.get("plane_normal")
-                        mid = g.scale(g.add(p1, p2), 0.5)
-                        sharp = False
-                        if n1 and n2:
-                            if abs(g.dot(n1, tool_dir)) < 0.1 and abs(g.dot(n2, tool_dir)) < 0.1:
-                                c1 = f1.get("centroid") or f1.get("point")
-                                c2 = f2.get("centroid") or f2.get("point")
-                                v1 = g.sub(c1, mid)
-                                v2 = g.sub(c2, mid)
-                                sharp = g.dot(v1, n2) > 0.1 and g.dot(v2, n1) > 0.1
-                        elif (n1 and f2.get("cylinder")) or (n2 and f1.get("cylinder")):
-                            sharp = _sharp_at_round(*((f1, f2) if n1 else (f2, f1)), mid, tool_dir)
-                        if sharp:
-                            rules["pocket_corner_radius"]["status"] = "fail"
-                            rules["pocket_corner_radius"]["findings"].append({
-                                "status": "fail",
-                                "location": {"point": mid, "edge": e.get("name")},
-                                "message": (f"Sharp vertical inside corner at {e.get('name', 'edge')} (radius 0 mm < {min_corner_r:.2f} mm): "
-                                            f"CNC end mills cannot cut sharp {'90° ' if n1 and n2 else ''}internal corners; add a fillet or relief (Hubs CNC guide)"),
-                                "value": 0.0,
-                                "threshold": round(min_corner_r, 4),
-                                "source": src_pcr,
-                            })
+            if g.norm(edge_vec) <= 0.5 or abs(g.dot(g.unit(edge_vec), tool_dir)) <= 0.9:
+                continue
+            t = e.get("touches", [])
+            if not t and "|" in e.get("name", ""):
+                t = g.edge_base(e["name"]).split("|")
+            if len(t) >= 2 and t[0] in f_map and t[1] in f_map:
+                f1, f2 = f_map[t[0]], f_map[t[1]]
+                mid = g.scale(g.add(p1, p2), 0.5)
+                own = _corner_probes(f1, f2, mid, tool_dir)
+                if own:
+                    corners.append((e, mid, "90° " if f1.get("plane_normal") and f2.get("plane_normal") else "", len(probes), len(own)))
+                    probes += own
+        try:
+            inside = _inside(session, body["name"], probes)
+        except Exception as e:
+            corners = []
+            if rules["pocket_corner_radius"]["status"] == "ok":
+                rules["pocket_corner_radius"]["status"] = "warn"
+            rules["pocket_corner_radius"]["findings"].append({
+                "status": "warn",
+                "location": {"body": body["name"]},
+                "message": f"Sharp inside corners were not checked: {str(e).strip().splitlines()[0][:200]}",
+                "value": None,
+                "threshold": round(min_corner_r, 4),
+                "source": src_pcr,
+            })
+        for e, mid, angle, first, count in corners:
+            if any(inside[first:first + count]):
+                rules["pocket_corner_radius"]["status"] = "fail"
+                rules["pocket_corner_radius"]["findings"].append({
+                    "status": "fail",
+                    "location": {"point": mid, "edge": e.get("name")},
+                    "message": (f"Sharp vertical inside corner at {e.get('name', 'edge')} (radius 0 mm): "
+                                f"CNC end mills cannot cut sharp {angle}internal corners; add a fillet or relief (Hubs CNC guide)"),
+                    "value": 0.0,
+                    "threshold": round(min_corner_r, 4),
+                    "source": src_pcr,
+                })
 
     # 7. CNC hole depth-to-diameter ratio (twist drill depth limit)
     max_depth_factor = cfg.get("max_hole_depth_factor")
@@ -2672,6 +2798,16 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                                     "downward surface is not directly accessible from above in 3-axis CNC milling (Hubs CNC guide)"),
                         "source": src_uc,
                     })
+        slit = {fn for h in holes if _slit(h, edges) for fn in h["faces"]}
+        curved = {f["name"] for f in faces if not f.get("plane_normal") and (f["name"] in slit or f["name"] not in hole_faces
+                  and not any(k in f["name"] for k in (":bore:", ":cbore:", ":csink:")))
+                  and not _upright_wall(f, [e for e in edges if g.edge_touches(e["name"], f["name"])], tool_dir)}
+        if curved:
+            found, notes = _curved_undercuts(session, body["name"], faces, curved, slit, tool_dir, min_h)
+            if found and rules["undercut"]["status"] != "fail":
+                rules["undercut"]["status"] = "warn"
+            rules["undercut"]["findings"].extend({**f, "source": src_uc} for f in found)
+            not_checked += notes
 
     return rules
 

@@ -25,7 +25,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                         "rule": RULE,
                         "status": "warn",
                         "location": {"point": h.point, "face": h.faces[0]},
-                        "message": format!("Horizontal hole Ø {d:.1} mm > {max:.1} mm: needs support or a teardrop/diamond profile to avoid bridging sag (Hubs FDM guide)"),
+                        "message": format!("Horizontal hole Ø {d:.1} mm > {max:.1} mm: needs support or a teardrop/diamond profile to avoid bridging sag (Mechvane's own limit; the Hubs FDM guide describes the sag without a size)"),
                         "value": round4(d),
                         "threshold": round4(max),
                         "source": src,
