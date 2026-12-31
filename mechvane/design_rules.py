@@ -896,11 +896,16 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
                  unasked: list[str]) -> list[tuple[float, str, float]]:
     """Edges beside the hole where a top and a floor meet that lean too much to be sides of it (`LEAN_MAX`): the material ends in a wedge there
     (#514). Distance, face and wall; asked about half way between the two faces. Also on the open side of an open round: a leaning floor can
-    open a bore half way down that is closed all round at its top."""
+    open a bore half way down that is closed all round at its top. A steeper face is no side either where the hole goes through it: a wedge of
+    up to 84 degrees counts there when the hole reaches the height of its edge (#7)."""
     c, axis = h["center"], h["axis"]
     base = g.dot(c, axis)
     flats = {f["name"]: (g.dot(f["plane_normal"], axis), f["plane_normal"], f["point"]) for f in faces if f.get("plane_normal") and f.get("point")}
-    flats = {k: x for k, x in flats.items() if abs(x[0]) >= LEAN_MAX}
+
+    def entered(name: str) -> bool:
+        return any(g.edge_touches(e.get("name", ""), name) and any(g.edge_touches(e.get("name", ""), fn) for fn in h["faces"]) for e in edges)
+    steep = {k for k, x in flats.items() if WEDGE_MIN < abs(x[0]) < LEAN_MAX and entered(k)}
+    flats = {k: x for k, x in flats.items() if abs(x[0]) >= LEAN_MAX or k in steep}
     if all(abs(x[0]) > 1.0 - 1e-6 for x in flats.values()):
         return []  # nothing leans
     asked, points = [], []
@@ -908,6 +913,9 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
         two = [n for n in e.get("name", "").split("|") if n in flats]
         if len(two) != 2 or flats[two[0]][0] * flats[two[1]][0] > 0:
             continue
+        through = any(n in steep for n in two)
+        if through and g.dot(flats[two[0]][1], flats[two[1]][1]) > -WEDGE_MIN:
+            continue  # a corner, no wedge
         a, b = (g.sub(p, c) for p in (e["start"], e["end"]))
         ta, tb = g.dot(a, axis), g.dot(b, axis)
         a, way = g.sub(a, g.scale(axis, ta)), g.sub(g.sub(b, a), g.scale(axis, tb - ta))
@@ -921,7 +929,7 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
         def level(x: float, name: str, side=side) -> float:
             lean, n, p = flats[name]
             return base + g.dot(g.sub(p, g.add(c, g.scale(side, x))), n) / lean
-        near = max(abs(level(r, n) - height) for n in two) + 1e-2
+        near = (0.0 if through else max(abs(level(r, n) - height) for n in two)) + 1e-2
         if not span[0] - near <= height <= span[1] + near:
             continue
         broken = _broken_out(h, dist, height, two, edges)
@@ -1001,6 +1009,7 @@ def _box_side_beside(i: int, way: float, lim: float, axis: list[float], span: tu
 
 LEAN_MAX = math.sin(math.radians(45.5))  # sides leaning up to 45 degrees against a hole; flatter ones are tops and floors
 DRAFT_MAX = math.sin(math.radians(15.0))  # a drafted wall leans up to 15 degrees, a chamfer more
+WEDGE_MIN = math.sin(math.radians(6.0))  # a face the hole goes through is its top or floor from 6 degrees on: a wedge of up to 84 degrees (#7)
 
 
 def _cone_radius(f: dict, axis: list[float]):

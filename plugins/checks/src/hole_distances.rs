@@ -686,17 +686,22 @@ fn lying_rounds(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64, to
 
 /// design_rules._sharp_edges: edges beside the hole where a top and a floor meet that lean too much to be sides of it: the material ends in a
 /// wedge there (#514); asked about half way between the two faces. Also on the open side of an open round: a leaning floor can open a bore half
-/// way down that is closed all round at its top.
+/// way down that is closed all round at its top. A steeper face is no side either where the hole goes through it: a wedge of up to 84 degrees
+/// counts there when the hole reaches the height of its edge (#7).
 fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> Vec<Corner> {
     let (c, axis) = (h.center, h.axis);
     let base = dot(c, axis);
-    let flats: Vec<(&str, f64, V, V)> = ex.planes().iter().map(|(i, n, p)| (*i, dot(*n, axis), *n, *p)).filter(|f| f.1.abs() >= LEAN_MAX_DEG.to_radians().sin())
-        .filter_map(|(i, lean, n, p)| Some((ex.faces[i]["name"].as_str()?, lean, n, p))).collect();
+    let (lean_max, wedge_min) = (LEAN_MAX_DEG.to_radians().sin(), WEDGE_MIN_DEG.to_radians().sin());
+    let entered = |flat: &str| h.faces.iter().any(|f| ex.edges_of(f).any(|e| edge_touches(e["name"].as_str().unwrap_or(""), flat)));
+    let flats: Vec<(&str, f64, V, V)> = ex.planes().iter().filter_map(|(i, n, p)| Some((ex.faces[*i]["name"].as_str()?, dot(*n, axis), *n, *p)))
+        .filter(|f| f.1.abs() >= lean_max || f.1.abs() > wedge_min && entered(f.0)).collect();
     if flats.iter().all(|f| f.1.abs() > 1.0 - 1e-6) { return Vec::new() } // nothing leans
     let mut out = Vec::new();
     for e in &ex.edges {
         let two: Vec<_> = e["name"].as_str().unwrap_or("").split('|').filter_map(|n| flats.iter().find(|f| f.0 == n)).collect();
         if two.len() != 2 || two[0].1 * two[1].1 > 0.0 { continue }
+        let through = two.iter().any(|f| f.1.abs() < lean_max);
+        if through && dot(two[0].2, two[1].2) > -wedge_min { continue } // a corner, no wedge
         let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
         let (a, b) = (sub(a, c), sub(b, c));
         let (ta, tb) = (dot(a, axis), dot(b, axis));
@@ -707,7 +712,7 @@ fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> 
         if dist < 1e-3 || dist >= nearer_than - 1e-3 { continue }
         let side = unit(to);
         let level = |x: f64, f: &(&str, f64, V, V)| base + dot(sub(f.3, add(c, scale(side, x))), f.2) / f.1;
-        let near = two.iter().map(|f| (level(r, f) - height).abs()).fold(0.0, f64::max) + 1e-2;
+        let near = if through { 0.0 } else { two.iter().map(|f| (level(r, f) - height).abs()).fold(0.0, f64::max) } + 1e-2;
         if !(span.0 - near <= height && height <= span.1 + near) { continue }
         let broken = broken_out(h, dist, height, &[two[0].0.to_string(), two[1].0.to_string()], ex);
         if dist <= r + 1e-3 && !broken { continue }
@@ -721,6 +726,8 @@ fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> 
 const LEAN_MAX_DEG: f64 = 45.5;
 /// A drafted wall leans up to 15 degrees, a chamfer more (design_rules DRAFT_MAX).
 const DRAFT_MAX_DEG: f64 = 15.0;
+/// A face the hole goes through is its top or floor from 6 degrees on: a wedge of up to 84 degrees (design_rules WEDGE_MIN).
+const WEDGE_MIN_DEG: f64 = 6.0;
 
 /// design_rules._leaning_sides.is_chamfer: the edge between a side and the face above or below it, broken: at most 2 mm high or half
 /// of the two. The hole or its countersink breaking out through the side is no such face (#488).

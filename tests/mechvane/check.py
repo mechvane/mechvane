@@ -21274,6 +21274,21 @@ def hub_corner_and_curved_floor_checks():
     ok("a floor that runs out is named, not with a rib behind all of it nor where it slopes out at the end (#549)", got == ["RunsOut", "NarrowRib"], got)
 
 
+def wedge_wall_checks():
+    """#7: a hole that goes through the slope of a wedge is measured to the wedge's sharp edge, at 46 to 60 degrees too. The numbers are worked
+    out in the part's comment."""
+    from mechvane.solidcraft import Session
+
+    part = Path(__file__).resolve().parents[2] / "plugins" / "checks" / "tests" / "keil.build.json"
+    with Session() as s:
+        s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
+        res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]
+    got = {r: [(f["status"], round(f["value"], 2)) for f in res[r]["findings"]] for r in ("hole_edge_distance", "min_wall_thickness")}
+    ok("wall at the sharp edge of a wedge (#7): 50 and 60 degrees, rim half on the top, slope below, hole square to the slope; far away and a blind hole above it are ok",
+       got == {"hole_edge_distance": [("fail", 3.6)] * 4 + [("fail", 3.7), ("ok", 12), ("ok", 32)],
+               "min_wall_thickness": [("fail", 0.6)] * 4 + [("fail", 0.7), ("ok", 9), ("ok", 29)]}, got)
+
+
 def classify_points_checks():
     """#230: geometry.classify_hole_groups uses inspect.classify_points (0.47+, <= 256 points/call,
     no document revision bump) and falls back to probe cuts on unknown command or mesh bodies."""
@@ -22306,6 +22321,7 @@ def main(only=()):
             run(thread_left_checks)
             run(sunk_bore_checks)
             run(hub_corner_and_curved_floor_checks)
+            run(wedge_wall_checks)
             if _private_tool("audit_run.sh"):
                 run(audit_checks, tmp)
             run(heavy_lock_checks, tmp)
