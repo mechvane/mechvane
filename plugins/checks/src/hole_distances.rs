@@ -694,28 +694,65 @@ fn lying_rounds(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64, to
     out
 }
 
+/// design_rules._land: the land a bore at an angle leaves on a flat face (normal `n`, point `at`) up to an edge of it: distance of the bore's
+/// middle and of its rim to the edge, the point of the rim and the one of the edge (#566). The rim is an ellipse: the bore can run askew to the edge.
+fn land_beside(h: &Hole, n: V, at: V, start: V, end: V) -> (f64, f64, V, V) {
+    let axis = h.axis;
+    let lean = dot(axis, n);
+    let mid = add(h.center, scale(axis, dot(sub(at, h.center), n) / lean));
+    let (r, along) = (h.radius_at(dot(mid, axis)), unit(sub(end, start)));
+    let flat = sub(axis, scale(n, lean)); // the axis as seen on the face
+    let foot = add(start, scale(along, dot(sub(mid, start), along)));
+    let across = norm(sub(foot, mid));
+    if across < 1e-6 { return (0.0, 0.0, mid, mid) }
+    let to = unit(sub(foot, mid));
+    let reach = r * (1.0 + (dot(to, axis) / lean).powi(2)).sqrt();
+    let rim = add(mid, scale(add(to, scale(flat, dot(to, axis) / lean.powi(2))), r * r / reach));
+    let foot = add(rim, scale(to, across - reach));
+    let (t, length) = (dot(sub(foot, start), along), norm(sub(end, start)));
+    if (-1e-6..=length + 1e-6).contains(&t) { return (across, across - reach, rim, foot) }
+    // the edge ends before: up to its end
+    let foot = if t < 0.0 { start } else { end };
+    let (to, across) = (unit(sub(foot, mid)), norm(sub(foot, mid)));
+    let reach = r / (1.0 - dot(to, axis).powi(2)).sqrt();
+    (across, across - reach, add(mid, scale(to, reach)), foot)
+}
+
 /// design_rules._sharp_edges: edges beside the hole where a top and a floor meet that lean too much to be sides of it: the material ends in a
 /// wedge there (#514); asked about half way between the two faces. Also on the open side of an open round: a leaning floor can open a bore half
 /// way down that is closed all round at its top. A steeper face is no side either where the hole goes through it: a wedge of up to 84 degrees
 /// counts there when the hole reaches the height of its edge (mechvane/mechvane#7), and an edge of any angle when the hole goes through both of
-/// its faces (#563).
+/// its faces (#563). At an edge of 90 degrees and more one face is enough where the hole leans about as much against both (`CORNER_LEAN_DEG`): a
+/// bore at an angle that leaves the floor beside the edge, a blind hole or a step that ends below a ridge (#566). Where such a bore runs
+/// towards the edge, both faces lie at its end: the land between its rim and the edge counts, measured on the face it leaves through.
 fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> Vec<Corner> {
     let (c, axis) = (h.center, h.axis);
     let base = dot(c, axis);
-    let (lean_max, wedge_min) = (LEAN_MAX_DEG.to_radians().sin(), WEDGE_MIN_DEG.to_radians().sin());
+    let (lean_max, wedge_min, corner_lean) = (LEAN_MAX_DEG.to_radians().sin(), WEDGE_MIN_DEG.to_radians().sin(), CORNER_LEAN_DEG.to_radians().sin());
     let entered = |flat: &str| h.faces.iter().any(|f| ex.edges_of(f).any(|e| edge_touches(e["name"].as_str().unwrap_or(""), flat)));
-    let flats: Vec<(&str, f64, V, V)> = ex.planes().iter().filter_map(|(i, n, p)| Some((ex.faces[*i]["name"].as_str()?, dot(*n, axis), *n, *p)))
-        .filter(|f| f.1.abs() >= lean_max || f.1.abs() > wedge_min && entered(f.0)).collect();
+    // name, lean, normal, point, whether the hole goes through it
+    let flats: Vec<(&str, f64, V, V, bool)> = ex.planes().iter().filter_map(|(i, n, p)| {
+        let (name, lean) = (ex.faces[*i]["name"].as_str()?, dot(*n, axis));
+        Some((name, lean, *n, *p, lean.abs() > wedge_min && entered(name)))
+    }).filter(|f| f.1.abs() >= LAND_LEAN || f.4).collect();
     if flats.iter().all(|f| f.1.abs() > 1.0 - 1e-6) { return Vec::new() } // nothing leans
     let mut out = Vec::new();
     for e in &ex.edges {
         // "~2" at the end: one of the pieces of an edge that a notch cuts in two
         let two: Vec<_> = e["name"].as_str().unwrap_or("").split('|')
             .filter_map(|n| flats.iter().find(|f| f.0 == n).or_else(|| flats.iter().find(|f| f.0 == edge_base(n)))).collect();
-        if two.len() != 2 || two[0].1 * two[1].1 > 0.0 { continue }
-        let through = two.iter().any(|f| f.1.abs() < lean_max);
-        let cut_off = through && two.iter().all(|f| entered(f.0));
-        if through && !cut_off && dot(two[0].2, two[1].2) > -wedge_min { continue } // a corner the hole does not cut off, no wedge
+        if two.len() != 2 { continue }
+        let gone: Vec<_> = two.iter().filter(|f| f.4).collect();
+        let corner = dot(two[0].2, two[1].2);
+        let land = two[0].1 * two[1].1 > 0.0;
+        // a chamfer or a blunt edge, or no bore at an angle
+        if land && (gone.len() != 1 || corner > 0.45 || gone[0].1.abs() > LAND_FACE_DEG.to_radians().cos()) { continue }
+        let steep = |f: &(&str, f64, V, V, bool)| f.1.abs() < lean_max;
+        let through = two.iter().any(|f| steep(f));
+        if through && !land && gone.len() < 2 && (gone.is_empty()
+            || if corner > -wedge_min { two[0].1.abs().min(two[1].1.abs()) < corner_lean } else { two.iter().any(|f| steep(f) && !f.4) }) {
+            continue // a corner the hole passes, a chamfer or a drafted side beside it
+        }
         let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
         let (a, b) = (sub(a, c), sub(b, c));
         let (ta, tb) = (dot(a, axis), dot(b, axis));
@@ -723,10 +760,24 @@ fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> 
         let part = if dot(way, way) > 1e-12 { (-dot(a, way) / dot(way, way)).clamp(0.0, 1.0) } else { 0.0 };
         let (to, height) = (add(a, scale(way, part)), base + ta + part * (tb - ta));
         let (dist, r) = (norm(to), h.radius_at(height));
-        if dist < 1e-3 || dist >= nearer_than - 1e-3 { continue }
+        if dist < 1e-3 || dist >= nearer_than - 1e-3 && !land { continue }
         let side = unit(to);
-        let level = |x: f64, f: &(&str, f64, V, V)| base + dot(sub(f.3, add(c, scale(side, x))), f.2) / f.1;
-        let near = if through && !cut_off { 0.0 } else { two.iter().map(|f| (level(r, f) - height).abs()).fold(0.0, f64::max) } + 1e-2;
+        let level = |x: f64, f: &(&str, f64, V, V, bool)| base + dot(sub(f.3, add(c, scale(side, x))), f.2) / f.1;
+        if land {
+            let face = gone[0];
+            let (Some(start), Some(end)) = (v(&e["start"]), v(&e["end"])) else { continue };
+            let (across, wall, rim, foot) = land_beside(h, face.2, face.3, start, end);
+            if wall > 1e-3 && across.min(wall + r) < nearer_than - 1e-3 { // the rim reaches further than the radius: beside a nearer side the land can be thinner
+                let (into, way) = (scale(axis, -3e-3 * face.1.signum()), unit(sub(foot, rim)));
+                let points = along_way(0.0, wall).map(|x| add(rim, add(scale(way, x), into))).to_vec();
+                out.push(Corner { dist: across, name: face.0.to_string(), wall, own: [false; 3], broken: [false; 3], cut: false, over: false, around: false, gaps: false, points });
+            }
+            continue
+        }
+        let near = if through { // the hole can leave a face before it is beside the edge: at its upper end a face that looks up, at its lower one a face that looks down
+            let end = if height > span.1 { 1.0 } else { -1.0 };
+            if gone.iter().any(|f| f.1 * end > 0.0) { f64::INFINITY } else { 1e-2 }
+        } else { two.iter().map(|f| (level(r, f) - height).abs()).fold(0.0, f64::max) + 1e-2 };
         if !(span.0 - near <= height && height <= span.1 + near) { continue }
         let broken = broken_out(h, dist, height, &[two[0].0.to_string(), two[1].0.to_string()], ex);
         if dist <= r + 1e-3 && !broken { continue }
@@ -742,6 +793,11 @@ const LEAN_MAX_DEG: f64 = 45.5;
 const DRAFT_MAX_DEG: f64 = 15.0;
 /// A face the hole goes through is its top or floor from 6 degrees on: a wedge of up to 84 degrees (design_rules WEDGE_MIN).
 const WEDGE_MIN_DEG: f64 = 5.99;
+/// Both faces of an edge a hole passes at an angle: a side it leans against less is measured as a side (design_rules CORNER_LEAN, #566).
+const CORNER_LEAN_DEG: f64 = 40.0;
+/// A bore that leans by 3 degrees and more can leave a face nearer to its edge than it passes the side there (design_rules LAND_LEAN, LAND_FACE, #566).
+const LAND_LEAN: f64 = 0.02;
+const LAND_FACE_DEG: f64 = 3.0;
 
 /// design_rules._leaning_sides.is_chamfer: the edge between a side and the face above or below it, broken: at most 2 mm high or half
 /// of the two. The hole or its countersink breaking out through the side is no such face (#488).

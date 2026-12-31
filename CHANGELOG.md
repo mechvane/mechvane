@@ -7,6 +7,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-31
+
+### Fixed
+
+- **`check_design`, wedges beside a hole:** where a hole goes through the slope of a wedge and reaches the height of its sharp edge, the wall and the edge distance are measured to that edge at slopes of 46 to 84 degrees too, also where a notch cuts the edge in two; a 6 mm hole 3.6 mm from the edge has a 0.6 mm wall there, not 53.4 mm. A wedge whose sharp edge is blunted by a small upright face is often still missed. In the MCP server and in the checks plugin. Contributed by @mkinney. (mechvane/mechvane#7)
+- **`check_design`, countersinks beside a slot:** the web between a countersink and the end of a slot is measured where the countersink is widest, most often at the top face; a countersink that breaks out into the slot's end fails with 0 mm. In the MCP server and in the checks plugin. Contributed by @mkinney. (mechvane/mechvane#7)
+- **`check_design`, bores across a cut bar:** where a bore passes the widest place of a round bar that is cut flat, its wall is measured at the flat too, where it is thinnest, also when the bar's end is nearer than its widest place; a rim that runs out sharper than 0.5 mm per mm stays a rim, as on any round bar. In the MCP server and in the checks plugin. Contributed by @mkinney. (mechvane/mechvane#7)
+- Opening a file that is already open under a name with other upper and lower case letters (`LID.solidcraft` for `lid.solidcraft`, on a disk that ignores case) returns the open document instead of a second one of the same file. Contributed by @mkinney. (mechvane/mechvane#8)
+- An assembly that links a part under such another name finds the open part: `edit_in_place`, bolted connections, `finish_edit`, the parts list and `update_links` no longer miss it, and a rollback keeps its unsaved changes. A SolidCraft window that shows the file under such a name is loaded again after a save. Contributed by @mkinney. (mechvane/mechvane#8)
+- **`check_design`, holes near a ridge or a corner:** where a hole goes through both faces of an edge of 90 degrees or more (across a roof below its ridge, or at an angle through the side and the floor of a block), the wall and the edge distance are measured to that edge; a 6 mm hole 3.6 mm below a ridge has a 0.6 mm wall there, not 33.4 mm. In the MCP server and in the checks plugin. (#563)
+- **`check_design`, bores at an angle beside an edge:** where a bore that leans leaves a face close to an edge, the land left between its rim and that edge is measured, also when it runs askew to the edge; a 3 mm bore at 45 degrees with 0.5 mm left passed before. A blind hole or a step that ends just behind a ridge, and a hole that leans in a wedge, are measured to that edge too. In the MCP server and in the checks plugin. (#566)
+
+### Known limits
+
+- `check_design` can still pass a thin wall beside an edge that is chamfered, rounded or cut open by the hole, and beside a blind hole that ends just before a ridge. A few holes that lean by about 60 degrees or more are not recognized as holes and are missing from the result without a note.
+- The fix for a file under two names is tested on Linux, an earlier state of it on Windows and macOS.
+
 ## [0.3.1] - 2026-12-31
 
 ### Fixed

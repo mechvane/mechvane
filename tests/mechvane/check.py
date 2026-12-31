@@ -21502,8 +21502,12 @@ def edge_cut_off_checks():
         res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]
     got = {r: [(f["status"], round(f["value"], 2)) for f in res[r]["findings"]] for r in ("hole_edge_distance", "min_wall_thickness")}
     ok("wall at an edge a hole cuts off (#563): ridges of 90, 95 and 120 degrees and the square corner of a block, a leaning hole through a wedge; far from the edge is ok",
-       got == {"hole_edge_distance": [("fail", 3.6)] * 3 + [("ok", 12), ("fail", 3.6), ("ok", 12), ("fail", 3.6)],
-               "min_wall_thickness": [("fail", 0.6)] * 3 + [("ok", 9), ("fail", 0.6), ("ok", 9), ("fail", 0.6)]}, got)
+       [got["hole_edge_distance"][:7], got["min_wall_thickness"][:7]]
+       == [[("fail", 3.6)] * 3 + [("ok", 12), ("fail", 3.6), ("ok", 12), ("fail", 3.6)], [("fail", 0.6)] * 3 + [("ok", 9), ("fail", 0.6), ("ok", 9), ("fail", 0.6)]], got)
+    ok("wall at an edge a hole passes (#566): a bore at 45 and 50 degrees that leaves the floor beside it, a blind hole and a step at a ridge, a wedge at 10 degrees, askew to the edge, beside a drafted side, in a narrow bar; 4 mm of floor are ok",
+       [got["hole_edge_distance"][7:], got["min_wall_thickness"][7:]]
+       == [[("fail", 2.62), ("fail", 2.83), ("ok", 6.12)] + [("fail", x) for x in (3.6, 4.6, 4.6, 3.6, 2.02, 2.48, 7.5)],
+           [("fail", 0.5), ("fail", 0.5), ("ok", 4), ("fail", 0.6), ("ok", 2.6), ("fail", 0.6), ("fail", 0.6), ("fail", 0.5), ("fail", 0.5), ("fail", 0.5)]], got)
 
 
 def sunk_at_slot_checks():

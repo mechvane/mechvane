@@ -233,9 +233,9 @@
           "milestone": "v0.1"
         },
         {
-          "status": "next",
+          "status": "done",
           "title": "Holes near sharp edges",
-          "text": "A hole through a wedge, below a ridge or across a block's corner is measured to that edge, and a countersink to the end of the slot beside it.",
+          "text": "A hole through a wedge, below a ridge, across a block's corner or at an angle beside an edge is measured to that edge, and a countersink to the end of the slot beside it.",
           "milestone": "v0.3"
         },
         {

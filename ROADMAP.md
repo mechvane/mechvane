@@ -58,7 +58,7 @@ Ideas for working with your agent inside the SolidCraft app and its plugins, onc
 Rules and values with their sources, so the checks do not guess and your agent proposes what an experienced engineer would.
 
 - **Design checks** (Available): Wall thickness, hole edge distance, thread depth and printability, for 3D printing and CNC milling.
-- **Holes near sharp edges** (Done, in the next release): A hole through a wedge, below a ridge or across a block's corner is measured to that edge, and a countersink to the end of the slot beside it.
+- **Holes near sharp edges** (Available): A hole through a wedge, below a ridge, across a block's corner or at an angle beside an edge is measured to that edge, and a countersink to the end of the slot beside it.
 - **Design checks you can rely on** (Available): Thin walls behind keyways, inside corners and countersinks are measured as they are, and a check that cannot be sure says so.
 - **Standard parts** (Available): Generated on demand: socket and countersunk screws, hex bolts, nuts, washers, ball bearings, heat-set inserts.
 - **Bolted connection assistant** (Available): Through holes, tapped blind holes and heat-set inserts with matching screw, washer and nut.
