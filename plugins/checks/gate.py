@@ -86,8 +86,8 @@ MUST = {# locherkennung (#476): the shafts' outsides are no holes, three bare co
         **{("keil", p, r): 7 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
         # senknut (#7): one wall per hole and slot end (24), five countersinks too near to a slot's end
         **{("senknut", p, "min_wall_thickness"): 29 for p in PROFILES},
-        # querstab (#7): one wall per bore across a cut bar, four of them thin at the flat
-        **{("querstab", p, r): 6 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
+        # querstab (#7): one wall per bore across a cut bar, five of them thin at the flat
+        **{("querstab", p, r): 7 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
         ("rundecke", "cnc_alu", "pocket_corner_radius"): 8, ("rundecke", "fdm_0.4", "pocket_corner_radius"): 0,
         # flaechenkoerper (#419): the open surface body is one warning, the flat one also fails with its thickness 0, the box none
         ("flaechenkoerper", "fdm_0.4", "min_wall_thickness"): 3, ("flaechenkoerper", "cnc_alu", "min_wall_thickness"): 3,

@@ -21314,8 +21314,8 @@ def cut_bar_checks():
         s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
         res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]["min_wall_thickness"]
     got = [(f["status"], round(f["value"], 2)) for f in res["findings"]]
-    ok("wall at the flat of a cut bar (#7): two flats, one flat, a blind bore and a leaning bar; a bore in the middle and one below a sharp rim are ok",
-       got == [("fail", 0.6), ("ok", 4.92), ("fail", 0.6), ("fail", 0.6), ("fail", 0.6), ("ok", 3.31)], got)
+    ok("wall at the flat of a cut bar (#7): two flats, one flat, a blind bore, a leaning bar and one beside the bar's end; a bore in the middle and one below a sharp rim are ok",
+       got == [("fail", 0.6), ("ok", 4.92), ("fail", 0.6), ("fail", 0.6), ("fail", 0.6), ("ok", 3.31), ("fail", 0.62)], got)
 
 
 def classify_points_checks():

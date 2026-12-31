@@ -823,7 +823,8 @@ def _lying_rounds(session, body: str, h: dict, faces: list[dict], edges: list[di
                 dist, r = reach(t if over else high), g.radius_at(h, high)
                 foot = g.add(ec["origin"], g.add(g.scale(side, dist - off), g.scale(up, (high - t) * sine)))
                 broken = last and not over and _broken_out(h, dist, high, ec["faces"], edges) and g.arcs_face(ec["arcs"], foot, ec["origin"], ec["axis"])
-                if (r + 1e-3 < dist < nearer_than - 1e-3 or broken) and towards_wall(side):
+                # the flat of a cut bar can be nearer than a side that is nearer than the bar's widest place (#7)
+                if (r + 1e-3 < (min(dist, thin) if over else dist) < nearer_than - 1e-3 or broken) and towards_wall(side):
                     asked.append((dist, ec["faces"][0], wall(ec, off, t, sine, min(dist, thin), t if over else high), broken, "over" if over else cut))
                     for more in (1e-2, -1e-2) if high >= t else (-1e-2, 1e-2):  # the body can end at that very height; first away from the widest place
                         r, far = g.radius_at(h, high + more), reach(high + more)

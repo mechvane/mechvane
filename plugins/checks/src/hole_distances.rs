@@ -632,7 +632,9 @@ fn lying_rounds(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64, to
                 let (dist, r) = (round(if over { t } else { high }), h.radius_at(high));
                 let foot = add(ec.origin, add(scale(side, dist - off), scale(up, (high - t) * sine)));
                 let broken = last && !over && broken_out(h, dist, high, &ec.faces, ex) && arcs_face(&ec.arcs, foot, ec.origin, ec.axis);
-                if !broken && (dist <= r + 1e-3 || dist >= nearer_than - 1e-3) || !towards_wall(side) { return }
+                // the flat of a cut bar can be nearer than a side that is nearer than the bar's widest place (#7)
+                let beside = if over { dist.min(thin) } else { dist };
+                if !broken && (beside <= r + 1e-3 || beside >= nearer_than - 1e-3) || !towards_wall(side) { return }
                 let away = if high >= t { 1e-2 } else { -1e-2 }; // the body can end at that very height; first away from the widest place
                 let points = [away, -away].into_iter().flat_map(|more| {
                     let (mut r, far) = (h.radius_at(high + more), round(high + more));

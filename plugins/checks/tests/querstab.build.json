@@ -1,5 +1,5 @@
 {
-  "comment": "Counter-test for #7 (limit 1 mm): 5 mm bores across a bar with a diameter of 16 mm that is cut flat; the bore passes the bar's widest place, its wall is thinnest at the flat. 3 mm above the bar's axis the half width is sqrt(64 - 9) = 7.4162. TwoFlats: cut 3 mm above and below, axis of the bore 4.3162 from the bar's: 7.4162 - 4.3162 - 2.5 = 0.6 (at the widest place 1.18); one in the middle, 4.92. OneFlat: cut above only, 0.6. Blind: 5 mm deep, it ends 2 mm below the bar's axis, 0.6. Leaning: the bar leans by 15 degrees, sqrt(64 - (3 cos 15)^2) - 4.3567 - 2.5 = 0.6. Steep: cut 6 mm above and below, the round falls away by more than 0.5 mm per mm there, the rim is sharp as on any round bar: 8 - 2.1915 - 2.5 = 3.31 at the widest place.",
+  "comment": "Counter-test for #7 (limit 1 mm): 5 mm bores across a bar with a diameter of 16 mm that is cut flat; the bore passes the bar's widest place, its wall is thinnest at the flat. 3 mm above the bar's axis the half width is sqrt(64 - 9) = 7.4162. TwoFlats: cut 3 mm above and below, axis of the bore 4.3162 from the bar's: 7.4162 - 4.3162 - 2.5 = 0.6 (at the widest place 1.18); one in the middle, 4.92. OneFlat: cut above only, 0.6. Blind: 5 mm deep, it ends 2 mm below the bar's axis, 0.6. Leaning: the bar leans by 15 degrees, sqrt(64 - (3 cos 15)^2) - 4.3567 - 2.5 = 0.6. Steep: cut 6 mm above and below, the round falls away by more than 0.5 mm per mm there, the rim is sharp as on any round bar: 8 - 2.1915 - 2.5 = 3.31 at the widest place. NearEnd: cut 3 mm above and below, axis of the bore 4.3 from the bar's and 3.6 from the bar's end: 7.4162 - 4.3 - 2.5 = 0.616 at the flat, though the end (3.6 - 2.5 = 1.1) is nearer than the widest place (8 - 4.3 - 2.5 = 1.2).",
   "commands": [
     {"command": "solid.cylinder", "params": {"base": [0, 0, 0], "axis": [1, 0, 0], "diameter": 16, "height": 60, "operation": "new", "body_name": "TwoFlats"}},
     {"command": "solid.box", "params": {"corner": [-5, -20, 3], "length": 70, "width": 40, "height": 20, "operation": "cut"}},
@@ -19,6 +19,10 @@
     {"command": "solid.cylinder", "params": {"base": [0, 400, 0], "axis": [1, 0, 0], "diameter": 16, "height": 60, "operation": "new", "body_name": "Steep"}},
     {"command": "solid.box", "params": {"corner": [-5, 380, 6], "length": 70, "width": 40, "height": 20, "operation": "cut"}},
     {"command": "solid.box", "params": {"corner": [-5, 380, -26], "length": 70, "width": 40, "height": 20, "operation": "cut"}},
-    {"command": "solid.hole", "params": {"position": [30, 402.1915, 6], "direction": [0, 0, -1], "diameter": 5}}
+    {"command": "solid.hole", "params": {"position": [30, 402.1915, 6], "direction": [0, 0, -1], "diameter": 5}},
+    {"command": "solid.cylinder", "params": {"base": [0, 500, 0], "axis": [1, 0, 0], "diameter": 16, "height": 60, "operation": "new", "body_name": "NearEnd"}},
+    {"command": "solid.box", "params": {"corner": [-5, 480, 3], "length": 70, "width": 40, "height": 20, "operation": "cut"}},
+    {"command": "solid.box", "params": {"corner": [-5, 480, -23], "length": 70, "width": 40, "height": 20, "operation": "cut"}},
+    {"command": "solid.hole", "params": {"position": [3.6, 504.3, 3], "direction": [0, 0, -1], "diameter": 5}}
   ]
 }
