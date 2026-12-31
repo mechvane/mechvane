@@ -82,8 +82,8 @@ MUST = {# locherkennung (#476): the shafts' outsides are no holes, three bare co
         # eckenrest (#551, #549): two notches, three arms, two cuts through a chamfer and a narrow notch; the floor that runs out fails in fdm_0.4 and is a note in cnc_alu
         **{("eckenrest", p, "hole_edge_distance"): 8 for p in PROFILES}, ("eckenrest", "fdm_0.4", "min_wall_thickness"): 9,
         ("eckenrest", "cnc_alu", "min_wall_thickness"): 8,
-        # keil (#7): five holes through the slope of a wedge fail at its sharp edge, one far from it and a blind one above it are ok
-        **{("keil", p, r): 7 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
+        # keil (#7): eight holes through the slope of a wedge fail at its sharp edge, one far from it and a blind one above it are ok
+        **{("keil", p, r): 10 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
         # senknut (#7): one wall per hole and slot end (24), five countersinks too near to a slot's end
         **{("senknut", p, "min_wall_thickness"): 29 for p in PROFILES},
         # querstab (#7): one wall per bore across a cut bar, five of them thin at the flat

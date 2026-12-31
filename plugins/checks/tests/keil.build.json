@@ -1,5 +1,5 @@
 {
-  "comment": "Counter-test for #7 (limit 1 mm): holes that go through the slope of a wedge, square to its floor; the sharp edge is at x = 0 of each body. Wedge50 and Wedge60: 6 mm hole 3.6 mm from the edge, 3.6 - 3 = 0.6. WedgeTop: 46 degrees, 5 mm thick, the rim lies half on the slope and half on the top (5 / tan(46) = 4.83 > 3.6), 0.6. WedgeOver: the slope is below, 0.6. WedgeSquare: 50 degrees, the hole stands square to the slope, 3.7 mm from the edge, 3.7 - 3 = 0.7. No failure: WedgeFar, 12 - 3 = 9. WedgeBlind: 60 degrees, 8 mm from the edge, but the hole ends 6 mm above it: the other side counts, 40 - 8 - 3 = 29.",
+  "comment": "Counter-test for #7 (limit 1 mm): holes that go through the slope of a wedge, square to its floor; the sharp edge is at x = 0 of each body. Wedge50 and Wedge60: 6 mm hole 3.6 mm from the edge, 3.6 - 3 = 0.6. WedgeTop: 46 degrees, 5 mm thick, the rim lies half on the slope and half on the top (5 / tan(46) = 4.83 > 3.6), 0.6. WedgeOver: the slope is below, 0.6. WedgeSquare: 50 degrees, the hole stands square to the slope, 3.7 mm from the edge, 3.7 - 3 = 0.7. No failure: WedgeFar, 12 - 3 = 9. WedgeBlind: 60 degrees, 8 mm from the edge, but the hole ends 6 mm above it: the other side counts, 40 - 8 - 3 = 29. Wedge80: 80 degrees, 0.6. Notched: 50 degrees, a notch cuts the sharp edge in two, a hole beside each piece, 0.6 twice.",
   "commands": [
     {"command": "sketch.create", "params": {"plane": "XZ"}},
     {"command": "sketch.line", "params": {"points": [[0, 0], [60, 0], [60, -71.505216]], "closed": true}},
@@ -35,6 +35,18 @@
     {"command": "sketch.line", "params": {"points": [[600, 0], [640, 0], [640, -69.282032]], "closed": true}},
     {"command": "sketch.finish", "params": {}},
     {"command": "solid.extrude", "params": {"distance": 40, "operation": "new", "body_name": "WedgeBlind"}},
-    {"command": "solid.cylinder", "params": {"base": [608, 20, 6], "diameter": 6, "height": 80, "operation": "cut"}}
+    {"command": "solid.cylinder", "params": {"base": [608, 20, 6], "diameter": 6, "height": 80, "operation": "cut"}},
+    {"command": "sketch.create", "params": {"plane": "XZ"}},
+    {"command": "sketch.line", "params": {"points": [[700, 0], [760, 0], [760, -60], [710.579619, -60]], "closed": true}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 40, "operation": "new", "body_name": "Wedge80"}},
+    {"command": "solid.cylinder", "params": {"base": [703.6, 20, -1], "diameter": 6, "height": 80, "operation": "cut"}},
+    {"command": "sketch.create", "params": {"plane": "XZ"}},
+    {"command": "sketch.line", "params": {"points": [[800, 0], [860, 0], [860, -71.505216]], "closed": true}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 40, "operation": "new", "body_name": "Notched"}},
+    {"command": "solid.box", "params": {"corner": [799, 18, -5], "length": 4, "width": 4, "height": 10, "operation": "cut"}},
+    {"command": "solid.cylinder", "params": {"base": [803.6, 8, -1], "diameter": 6, "height": 80, "operation": "cut"}},
+    {"command": "solid.cylinder", "params": {"base": [803.6, 32, -1], "diameter": 6, "height": 80, "operation": "cut"}}
   ]
 }

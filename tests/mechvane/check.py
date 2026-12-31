@@ -21275,7 +21275,7 @@ def hub_corner_and_curved_floor_checks():
 
 
 def wedge_wall_checks():
-    """#7: a hole that goes through the slope of a wedge is measured to the wedge's sharp edge, at 46 to 60 degrees too. The numbers are worked
+    """#7: a hole that goes through the slope of a wedge is measured to the wedge's sharp edge, at 46 to 80 degrees too. The numbers are worked
     out in the part's comment."""
     from mechvane.solidcraft import Session
 
@@ -21284,9 +21284,9 @@ def wedge_wall_checks():
         s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
         res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]
     got = {r: [(f["status"], round(f["value"], 2)) for f in res[r]["findings"]] for r in ("hole_edge_distance", "min_wall_thickness")}
-    ok("wall at the sharp edge of a wedge (#7): 50 and 60 degrees, rim half on the top, slope below, hole square to the slope; far away and a blind hole above it are ok",
-       got == {"hole_edge_distance": [("fail", 3.6)] * 4 + [("fail", 3.7), ("ok", 12), ("ok", 32)],
-               "min_wall_thickness": [("fail", 0.6)] * 4 + [("fail", 0.7), ("ok", 9), ("ok", 29)]}, got)
+    ok("wall at the sharp edge of a wedge (#7): 50, 60 and 80 degrees, rim half on the top, slope below, hole square to the slope, edge cut in two; far away and a blind hole above it are ok",
+       got == {"hole_edge_distance": [("fail", 3.6)] * 4 + [("fail", 3.7), ("ok", 12), ("ok", 32)] + [("fail", 3.6)] * 3,
+               "min_wall_thickness": [("fail", 0.6)] * 4 + [("fail", 0.7), ("ok", 9), ("ok", 29)] + [("fail", 0.6)] * 3}, got)
 
 
 def sunk_at_slot_checks():

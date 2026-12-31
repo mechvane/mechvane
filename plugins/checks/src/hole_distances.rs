@@ -708,7 +708,9 @@ fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> 
     if flats.iter().all(|f| f.1.abs() > 1.0 - 1e-6) { return Vec::new() } // nothing leans
     let mut out = Vec::new();
     for e in &ex.edges {
-        let two: Vec<_> = e["name"].as_str().unwrap_or("").split('|').filter_map(|n| flats.iter().find(|f| f.0 == n)).collect();
+        // "~2" at the end: one of the pieces of an edge that a notch cuts in two
+        let two: Vec<_> = e["name"].as_str().unwrap_or("").split('|')
+            .filter_map(|n| flats.iter().find(|f| f.0 == n).or_else(|| flats.iter().find(|f| f.0 == edge_base(n)))).collect();
         if two.len() != 2 || two[0].1 * two[1].1 > 0.0 { continue }
         let through = two.iter().any(|f| f.1.abs() < lean_max);
         if through && dot(two[0].2, two[1].2) > -wedge_min { continue } // a corner, no wedge

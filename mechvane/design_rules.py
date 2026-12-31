@@ -918,7 +918,8 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
         return []  # nothing leans
     asked, points = [], []
     for e in edges:
-        two = [n for n in e.get("name", "").split("|") if n in flats]
+        # "~2" at the end: one of the pieces of an edge that a notch cuts in two
+        two = [n for n in (x if x in flats else g.edge_base(x) for x in e.get("name", "").split("|")) if n in flats]
         if len(two) != 2 or flats[two[0]][0] * flats[two[1]][0] > 0:
             continue
         through = any(n in steep for n in two)
