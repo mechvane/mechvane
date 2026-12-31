@@ -3804,18 +3804,18 @@ def server_fixes_checks(tmp, ws):
             err_f2_alias = True
         ok("finding 2: open same file under different alias raises ValueError", err_f2_alias)
 
-        # #8: one file under two names. Where the disk ignores upper and lower case it is there already, elsewhere a hard link makes it
+        # #8: one file under two names, where the disk ignores upper and lower case
         other = ws.root / "F1_PART.solidcraft"
-        if not other.exists():
-            os.link(doc2_a.path, other)
-        doc2_c = ws.open(other)
-        ok("same file (#8): a file opened under its other name returns the open document", doc2_c is doc2_a and "F1_PART" not in ws.docs, list(ws.docs))
-        if doc2_c is not doc2_a:
-            ws.close(doc2_c.name)
+        if other.exists():
+            doc2_c = ws.open(other)
+            ok("same file (#8): a file opened under its other name returns the open document", doc2_c is doc2_a and "F1_PART" not in ws.docs, list(ws.docs))
+            if doc2_c is not doc2_a:
+                ws.close(doc2_c.name)
+        else:
+            print("skip same file (#8): a file opened under its other name: this disk tells upper and lower case apart")
         other_f2 = ws.new(PART, "f2_other")
         ws.close("f2_other")
         doc2_a.path.unlink()
-        other.unlink(missing_ok=True)
         ok("same file (#8): another file opens beside a document whose file is gone", ws.open(other_f2.path).name == "f2_other")
         ws.close("f2_other")
         try:
@@ -13394,35 +13394,81 @@ def bolted_exchange_pattern_checks(tmp):
 
 
 def same_file_checks(tmp):
-    """#8: an assembly that links a part under another name of its file finds the open part. Where the disk ignores upper and lower case the
-    other letters are that name already, elsewhere a hard link makes it."""
-    from mechvane.documents import _WINDOWS, WindowDocument, check_windows_writable, same_file
+    """#8: an assembly that links a part under other upper and lower case letters finds the open part, where the disk ignores them.
+    A hard link is a file of its own after the next save, so it stays a document of its own."""
+    from mechvane.documents import _WINDOWS, WindowDocument, check_windows_writable, same_file, windows_showing
+
+    def attempt(f):
+        try:
+            return f()
+        except Exception as e:  # noqa: BLE001
+            return e
+
+    def width(doc):
+        return doc.session.tool("inspect_design", {"measure": True})["bodies"][0]["bbox"]["max"][1]
+
+    def new_plate(ws):
+        doc = ws.new(PART, "plate")
+        doc.session.batch([{"command": "parameters.add", "params": {"name": "w", "expression": "40 mm"}},
+                           {"command": "solid.box", "params": {"length": 60, "width": "w", "height": 5, "corner": [0, 0, 0]}}])
+        doc.save()
+        return doc
+
+    def linking(ws, file):
+        doc = ws.new(ASSEMBLY, "asm")
+        links.insert(ws, doc, file, name="Plate")
+        doc.save()
+        return doc
+
+    for case in ("rollback", "finish_edit"):
+        ws = Workspace(Path(tmp) / f"hard_link_{case}")
+        try:
+            plate, alias = new_plate(ws), ws.root / "alias.solidcraft"
+            try:
+                os.link(plate.path, alias)
+            except OSError as e:
+                print(f"skip same file (#8): a hard link, {case}: this disk makes none ({e})")
+                continue
+            asm = linking(ws, alias)
+            if case == "rollback":
+                got = attempt(lambda: ws.new(PART, "again", path=alias, overwrite=True))
+                ok("same file (#8): a new document does not replace a hard link to an open file", isinstance(got, ValueError), repr(got))
+
+                def fails_after_save():
+                    with bolted._rollback_guard(ws, asm, bolted._assembly_backup_paths(asm)):
+                        part = bolted._part_doc(ws, alias)
+                        part.session.cmd("parameters.change", {"name": "w", "expression": "90 mm"})
+                        part.save()
+                        raise RuntimeError("after the save")
+                got = attempt(fails_after_save)
+                sizes = [width(plate)]
+                for p in (plate.path, alias):
+                    s = ws.reader(p)
+                    try:
+                        sizes.append(s.tool("inspect_design", {"measure": True})["bodies"][0]["bbox"]["max"][1])
+                    finally:
+                        s.close()
+                ok("same file (#8): a failed call puts back a part linked by a hard link, in the session and in both files",
+                   "after the save" in str(got) and all(abs(x - 40) < 1e-6 for x in sizes), (got, sizes))
+            else:
+                name = attempt(lambda: inplace.edit_in_place(ws, "asm", "Plate:1")["document"])
+                attempt(lambda: ws.docs[name].session.cmd("parameters.change", {"name": "w", "expression": "75 mm"}))
+                fin = attempt(lambda: inplace.finish_edit(ws, name))
+                ok("same file (#8): finish_edit updates the assembly that links a hard link",
+                   isinstance(fin, dict) and "asm" in fin["assemblies"] and abs(width(asm) - 75) < 1e-6, (name, fin, width(asm)))
+        finally:
+            ws.close_all()
 
     ws = Workspace(Path(tmp) / "same_file")
     try:
-        plate = ws.new(PART, "plate")
-        plate.session.batch([{"command": "parameters.add", "params": {"name": "w", "expression": "40 mm"}},
-                             {"command": "solid.box", "params": {"length": 60, "width": "w", "height": 5, "corner": [0, 0, 0]}}])
-        plate.save()
-        other = ws.root / "PLATE.solidcraft"
-        one_name = other.exists()
-        if not one_name:
-            os.link(plate.path, other)
-        ok("same file (#8): two names of one file are the same, a missing file is only its own name",
-           same_file(plate.path, other) and not same_file(plate.path, ws.root / "none.solidcraft")
-           and same_file(ws.root / "none.solidcraft", ws.root / "none.solidcraft"))
-        asm = ws.new(ASSEMBLY, "asm")
-        links.insert(ws, asm, other, name="Plate")
-        asm.save()
-
-        def attempt(f):
-            try:
-                return f()
-            except Exception as e:  # noqa: BLE001
-                return e
-
-        def width(doc):
-            return doc.session.tool("inspect_design", {"measure": True})["bodies"][0]["bbox"]["max"][1]
+        plate, other = new_plate(ws), ws.root / "PLATE.solidcraft"
+        none = ws.root / "none.solidcraft"
+        ok("same file (#8): a missing file is only its own name", not same_file(plate.path, none) and same_file(none, none))
+        if not other.exists():
+            print("skip same file (#8): the checks for a second name of an open file: this disk tells upper and lower case apart")
+            return
+        ok("same file (#8): two names of one file are the same", same_file(plate.path, other))
+        asm = linking(ws, other)
 
         got = attempt(lambda: inplace.edit_in_place(ws, "asm", "Plate:1")["document"])
         ok("same file (#8): edit_in_place returns the open part", got == "plate" and set(ws.docs) == {"plate", "asm"}, (got, list(ws.docs)))
@@ -13430,14 +13476,32 @@ def same_file_checks(tmp):
         ok("same file (#8): a bolted connection drills the open part", got is plate, repr(got))
 
         class Win:
+            def __init__(self, path, dirty):
+                self.inspect, self.loads = {"path": path, "dirty": dirty}, 0
+
             def cmd(self, name, params=None, timeout=None):
-                return {"document_id": "d1"} if name == "document.revision" else {"path": str(other), "dirty": True}
-        win = WindowDocument("win", PART, Win())
+                self.loads += name == "file.revert_saved"
+                return {"document_id": f"d{self.loads}"} if name == "document.revision" else self.inspect
+        win = WindowDocument("win", PART, Win(str(other), True))
         try:
             got = attempt(lambda: check_windows_writable(plate.path))
         finally:
             _WINDOWS.discard(win)
         ok("same file (#8): a file with unsaved work in the window is not written under its other name", isinstance(got, ValueError), repr(got))
+        win, empty = WindowDocument("win", PART, Win(str(other), False)), WindowDocument("empty", PART, Win(None, False))
+        try:
+            shown = attempt(lambda: windows_showing(plate.path))
+            got = attempt(plate.save)
+            ok("same file (#8): a window that shows the file under its other name is loaded again after a save",
+               shown == [win] and win.session.loads == 1, (shown, got, win.session.loads))
+            empty.pinned_path = plate.path.resolve()  # its tab was the file, now a design without a file is in front
+            shown = attempt(lambda: windows_showing(plate.path))
+            got = attempt(plate.save)
+            ok("same file (#8): a window with no file in front is left as it is",
+               shown == [win] and not isinstance(got, Exception) and empty.session.loads == 0, (shown, got, empty.session.loads))
+        finally:
+            _WINDOWS.discard(win)
+            _WINDOWS.discard(empty)
 
         # unsaved work: seen by the parts list, and still there after a rollback that wrote the file back
         plate.session.cmd("parameters.change", {"name": "w", "expression": "80 mm"})
@@ -13446,17 +13510,15 @@ def same_file_checks(tmp):
         scope = bolted._RollbackScope(ws, asm, [asm.path, other])
         try:
             plate.session.cmd("parameters.change", {"name": "w", "expression": "90 mm"})
-            plate.path.write_bytes(b"half written")  # in place: a save would end the hard link
+            plate.save()
             scope.rollback(ws, asm)
         finally:
             shutil.rmtree(scope.backup_dir, ignore_errors=True)
         ok("same file (#8): a rollback gives the open part its unsaved work back", abs(width(plate) - 80) < 1e-6, width(plate))
 
-        # finish_edit saves the part first, which makes a hard link a file of its own: only where the disk ignores upper and lower case
-        if one_name:
-            fin = attempt(lambda: inplace.finish_edit(ws, "plate"))
-            ok("same file (#8): finish_edit updates the assembly that links the other name",
-               isinstance(fin, dict) and "asm" in fin["assemblies"] and abs(width(asm) - 80) < 1e-6, (fin, width(asm)))
+        fin = attempt(lambda: inplace.finish_edit(ws, "plate"))
+        ok("same file (#8): finish_edit updates the assembly that links the other name",
+           isinstance(fin, dict) and "asm" in fin["assemblies"] and abs(width(asm) - 80) < 1e-6, (fin, width(asm)))
     finally:
         ws.close_all()
 

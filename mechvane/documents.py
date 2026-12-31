@@ -15,10 +15,11 @@ _WINDOWS = weakref.WeakSet()
 
 
 def same_file(a, b) -> bool:
-    """Whether two paths are one file, also under two names: a disk may ignore upper and lower case (#8)."""
+    """Whether two paths are one file, also under two names: a disk may ignore upper and lower case (#8). A hard link counts as
+    another file: SolidCraft's save turns it into one, so it stays a document of its own."""
     a, b = Path(a).resolve(), Path(b).resolve()
     try:
-        return a == b or os.path.samefile(a, b)
+        return a == b or (os.path.samefile(a, b) and a.stat().st_nlink == 1)
     except OSError:  # one of them does not exist
         return False
 
@@ -63,7 +64,7 @@ def check_windows_writable(path):
 def windows_showing(path):
     """The connected windows whose design is the file `path`."""
     target = Path(path).resolve()
-    return [w for w, st in _window_states(path) if st is not None and st[0] == target]
+    return [w for w, st in _window_states(path) if st is not None and st[0] is not None and same_file(st[0], target)]
 
 
 def reload_windows(path):
@@ -72,7 +73,7 @@ def reload_windows(path):
     window is left as it is, with a warning. Returns the names of the reloaded window documents."""
     out, renewed = [], {}
     for w, st in _window_states(path):
-        if st is None or st[0] != Path(path).resolve() or (w.document_id is not None and st[2] != w.document_id):
+        if st is None or st[0] is None or not same_file(st[0], path) or (w.document_id is not None and st[2] != w.document_id):
             continue
         if st[2] in renewed:  # a second connection to the same tab: already loaded, only its id is new
             w.document_id = renewed[st[2]]
@@ -310,7 +311,7 @@ class Workspace:
         file of an open document, under whatever name: that document would lose its file under it (#426)."""
         p = Path(p).resolve()
         for d in self.file_docs():
-            if p.exists() and same_file(d.path, p):
+            if p.exists() and (d.path.resolve() == p or (d.path.exists() and os.path.samefile(d.path, p))):
                 raise ValueError(f"{p.name} is the file of the open document {d.name!r}, also with overwrite=True it is not "
                                  f"replaced under it: close_document({d.name!r}) first, or give another path")
         if p.exists() and not overwrite:
