@@ -874,8 +874,15 @@ def _lying_rounds(session, body: str, h: dict, faces: list[dict], edges: list[di
             for high, level, _ in cuts:
                 if not whole and (high - t) * (middle - t) < 0:
                     ask(high, level, True, over=True)
+            # a bore past the widest place, through a flat square to it: the wall is thinnest at the flat. No more than 0.5 mm thinner per mm along
+            # the bore, as in `geometry.thin_radial_walls`: beyond that the rim is as sharp as on any round bar (#7)
+            for high, level, name in cuts if whole and not h.get("cone") else ():
+                gentle = sine ** 2 * abs(high - t) <= 0.5 * (reach(high) - off)
+                if (gentle and reach(high) > h["radius"] + 1e-3 and any(abs(g.dot(n, axis)) > 0.999 for fn, n, _ in flats if fn == name)
+                        and any(g.edge_touches(e.get("name", ""), name) and any(g.edge_touches(e.get("name", ""), fn) for fn in h["faces"]) for e in edges)):
+                    ask(high, level, True, thin=reach(high), over=True)
             # the ends of what is left of the round on this side, at the flats the bore goes through and where it does not break out through the round.
-            # Not where the bar has its widest place beside the bore: its rim is as sharp there as on any round bar, a rim and no wall
+            # Not where the bar has its widest place beside the bore: the loop above has the flats that count there
             left = [reach(high) for high, _, name in cuts if (high - t) * (middle - t) > 0 and reach(high) > h["radius"] + 1e-3
                     and any(g.edge_touches(e.get("name", ""), name) and any(g.edge_touches(e.get("name", ""), fn) for fn in h["faces"]) for e in edges)]
             for high, level, _ in cuts:  # a countersink broken out at the far flat of a bar says nothing about its widest place

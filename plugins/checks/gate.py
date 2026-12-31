@@ -29,7 +29,8 @@ PARTS = ("flansch", "gehaeuse", "rippenplatte", "fehlerplatte")
 EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln", "wandstaerke", "wandstaerke2", "gewinde", "blech", "dom",
          "ecken", "zapfen", "schale", "gabel", "kerbe", "rundungen", "unauffaellig", "flaechenkoerper", "wandschraeg", "eckenkerbe",
          "domrippen", "naht", "rundstab", "locherkennung", "schraegseite", "rundecke", "nichtgemessen", "wellenende", "randfaelle", "senkung",
-         "gegenloch", "halbstab", "nabennut", "nutsteg", "nutrand", "seitenende", "nabenecke", "gewinderest", "senkbohrung", "eckenrest", "keil", "senknut")
+         "gegenloch", "halbstab", "nabennut", "nutsteg", "nutrand", "seitenende", "nabenecke", "gewinderest", "senkbohrung", "eckenrest", "keil", "senknut",
+         "querstab")
 PROFILES = ("fdm_0.4", "cnc_alu")
 # extra runs with an explicit build_direction: (part, profile, build_direction)
 DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), ("flaechenregeln", "cnc_alu", "+X"))
@@ -85,6 +86,8 @@ MUST = {# locherkennung (#476): the shafts' outsides are no holes, three bare co
         **{("keil", p, r): 7 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
         # senknut (#7): one wall per hole and slot end (24), five countersinks too near to a slot's end
         **{("senknut", p, "min_wall_thickness"): 29 for p in PROFILES},
+        # querstab (#7): one wall per bore across a cut bar, four of them thin at the flat
+        **{("querstab", p, r): 6 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
         ("rundecke", "cnc_alu", "pocket_corner_radius"): 8, ("rundecke", "fdm_0.4", "pocket_corner_radius"): 0,
         # flaechenkoerper (#419): the open surface body is one warning, the flat one also fails with its thickness 0, the box none
         ("flaechenkoerper", "fdm_0.4", "min_wall_thickness"): 3, ("flaechenkoerper", "cnc_alu", "min_wall_thickness"): 3,

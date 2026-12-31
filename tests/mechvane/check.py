@@ -16201,7 +16201,7 @@ def opposed_holes_checks(tmp):
     got = {k: rules(bar(lo, hi, how, turn=turn), both) for k, lo, hi, how, turn in (
         ("half", 0, 3, sunk, 0), ("half turned", 0, 3, sunk, 25), ("segment", 1, 4, sunk, 25), ("bore", 0, 3, {"diameter": 8}, 25), ("lower half", -3, 0, {"diameter": 8}, 25))}
     half = {"min_wall_thickness": [("fail", 0.82)], "hole_edge_distance": [("ok", 8)]}
-    bore = {"min_wall_thickness": [("ok", 4)], "hole_edge_distance": [("fail", 8)]}
+    bore = {"min_wall_thickness": [("ok", 3.42)], "hole_edge_distance": [("fail", 8)]}  # sqrt(64 - 9) - 4 = 3.416 at the flat (#7), 4 at the widest place
     ok("check_design (#501): a round that is widest at the very end of the hole, or cut off before, is a side: 0.82 and 0.33 mm of wall",
        got == {"half": half, "half turned": half, "bore": bore, "lower half": bore,
                "segment": {"min_wall_thickness": [("fail", 0.33)], "hole_edge_distance": [("ok", 7.94)]}}, got)
@@ -21304,6 +21304,20 @@ def sunk_at_slot_checks():
        got == [0.5, 0.5, 0.96, 0.0, 0.5] and not rest, (got, rest))
 
 
+def cut_bar_checks():
+    """#7: a bore across a bar that is cut flat is measured at the flat too, where its wall is thinnest. The numbers are worked out in the
+    part's comment."""
+    from mechvane.solidcraft import Session
+
+    part = Path(__file__).resolve().parents[2] / "plugins" / "checks" / "tests" / "querstab.build.json"
+    with Session() as s:
+        s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
+        res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]["min_wall_thickness"]
+    got = [(f["status"], round(f["value"], 2)) for f in res["findings"]]
+    ok("wall at the flat of a cut bar (#7): two flats, one flat, a blind bore and a leaning bar; a bore in the middle and one below a sharp rim are ok",
+       got == [("fail", 0.6), ("ok", 4.92), ("fail", 0.6), ("fail", 0.6), ("fail", 0.6), ("ok", 3.31)], got)
+
+
 def classify_points_checks():
     """#230: geometry.classify_hole_groups uses inspect.classify_points (0.47+, <= 256 points/call,
     no document revision bump) and falls back to probe cuts on unknown command or mesh bodies."""
@@ -22338,6 +22352,7 @@ def main(only=()):
             run(hub_corner_and_curved_floor_checks)
             run(wedge_wall_checks)
             run(sunk_at_slot_checks)
+            run(cut_bar_checks)
             if _private_tool("audit_run.sh"):
                 run(audit_checks, tmp)
             run(heavy_lock_checks, tmp)

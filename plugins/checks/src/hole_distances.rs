@@ -670,9 +670,17 @@ fn lying_rounds(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64, to
             for (high, level, _) in &cuts {
                 if !whole && (high - t) * (middle - t) < 0.0 { ask(*high, level, true, true, f64::INFINITY, true) }
             }
-            // the ends of what is left of the round on this side, at the flats the bore goes through and where it does not break out through the round.
-            // Not where the bar has its widest place beside the bore: its rim is as sharp there as on any round bar, a rim and no wall
             let entered = |flat: &str| h.faces.iter().any(|f| ex.edges_of(f).any(|e| edge_touches(e["name"].as_str().unwrap_or(""), flat)));
+            // a bore past the widest place, through a flat square to it: the wall is thinnest at the flat. No more than 0.5 mm thinner per mm along
+            // the bore, as in `thin_radial_walls`: beyond that the rim is as sharp as on any round bar (#7)
+            for (high, level, name) in cuts.iter().filter(|_| whole && h.cone.is_none()) {
+                let gentle = sine.powi(2) * (high - t).abs() <= 0.5 * (round(*high) - off);
+                if gentle && round(*high) > h.radius + 1e-3 && flats.iter().any(|f| f.0 == *name && dot(f.1, axis).abs() > 0.999) && entered(name) {
+                    ask(*high, level, true, true, round(*high), true)
+                }
+            }
+            // the ends of what is left of the round on this side, at the flats the bore goes through and where it does not break out through the round.
+            // Not where the bar has its widest place beside the bore: the loop above has the flats that count there
             let left = if whole { f64::INFINITY } else {
                 cuts.iter().filter(|x| (x.0 - t) * (middle - t) > 0.0 && entered(x.2)).map(|x| round(x.0)).filter(|x| *x > h.radius + 1e-3).fold(f64::INFINITY, f64::min)
             };
