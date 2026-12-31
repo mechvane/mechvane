@@ -13420,6 +13420,13 @@ def same_file_checks(tmp):
         doc.save()
         return doc
 
+    def fails_after_save(ws, asm, file):
+        with bolted._rollback_guard(ws, asm, bolted._assembly_backup_paths(asm)):
+            part = bolted._part_doc(ws, file)
+            part.session.cmd("parameters.change", {"name": "w", "expression": "90 mm"})
+            part.save()
+            raise RuntimeError("after the save")
+
     for case in ("rollback", "finish_edit"):
         ws = Workspace(Path(tmp) / f"hard_link_{case}")
         try:
@@ -13433,14 +13440,7 @@ def same_file_checks(tmp):
             if case == "rollback":
                 got = attempt(lambda: ws.new(PART, "again", path=alias, overwrite=True))
                 ok("same file (#8): a new document does not replace a hard link to an open file", isinstance(got, ValueError), repr(got))
-
-                def fails_after_save():
-                    with bolted._rollback_guard(ws, asm, bolted._assembly_backup_paths(asm)):
-                        part = bolted._part_doc(ws, alias)
-                        part.session.cmd("parameters.change", {"name": "w", "expression": "90 mm"})
-                        part.save()
-                        raise RuntimeError("after the save")
-                got = attempt(fails_after_save)
+                got = attempt(lambda: fails_after_save(ws, asm, alias))
                 sizes = [width(plate)]
                 for p in (plate.path, alias):
                     s = ws.reader(p)
@@ -13519,6 +13519,30 @@ def same_file_checks(tmp):
         fin = attempt(lambda: inplace.finish_edit(ws, "plate"))
         ok("same file (#8): finish_edit updates the assembly that links the other name",
            isinstance(fin, dict) and "asm" in fin["assemblies"] and abs(width(asm) - 80) < 1e-6, (fin, width(asm)))
+    finally:
+        ws.close_all()
+
+    # a hard link makes the other letters a second document, and the save that ends the link makes both documents one file
+    ws = Workspace(Path(tmp) / "hard_link_other_letters")
+    try:
+        plate, other = new_plate(ws), ws.root / "PLATE.solidcraft"
+        try:
+            os.link(plate.path, ws.root / "backup.solidcraft")
+        except OSError as e:
+            print(f"skip same file (#8): a hard link and other letters: this disk makes none ({e})")
+            return
+        asm = linking(ws, other)
+        plate.session.cmd("parameters.change", {"name": "w", "expression": "55 mm"})
+        got = attempt(lambda: fails_after_save(ws, asm, other))
+        second = next((d for d in ws.file_docs() if d.path.name == other.name), None)
+        sizes = [attempt(lambda d=d: round(width(d), 6)) for d in (plate, second)]
+        ok("same file (#8): a failed call leaves the unsaved work in the other document of the same file",
+           "after the save" in str(got) and sizes == [55, 40], (got, sizes))
+        found = [attempt(lambda p=p: ws.open(p)) for p in (plate.path, other)] + [attempt(lambda: bolted._part_doc(ws, other))]
+        name = attempt(lambda: inplace.edit_in_place(ws, "asm", "Plate:1")["document"])
+        masses = [attempt(lambda p=p: bom._get_part_cache_info(ws, p, {})["masse"]) for p in (plate.path, other)]
+        ok("same file (#8): with two documents of one file open, each name finds its own",
+           found == [plate, second, second] and name == "PLATE" and None not in masses and masses[0] > masses[1], (found, name, masses))
     finally:
         ws.close_all()
 

@@ -23,7 +23,7 @@ import zipfile
 
 from . import METADATA_KEY, files_on_disk, read_metadata
 from . import geometry as g
-from .documents import same_file
+from .documents import doc_of, same_file
 from .solidcraft import SolidCraftError
 
 TOL = 1e-4  # mm, and radians for directions
@@ -1011,7 +1011,7 @@ def _outdated(ws, file, reader, u, cache):
     def say(why, do):
         out.append({"status": "subassembly_outdated", "file": str(file), "error": f"{file.name}: {why}; {do}, then update_links here"})
 
-    live = next((d for d in ws.file_docs() if same_file(d.path, file) and not d.dead()), None)
+    live = doc_of([d for d in ws.file_docs() if not d.dead()], file)
     if live is not None and live.dirty():
         say(f"{live.name!r} is open with unsaved changes, which are not read", "save it")
     try:

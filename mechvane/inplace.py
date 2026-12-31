@@ -4,7 +4,7 @@ track transforms between assembly and part coordinate systems, and update linked
 from pathlib import Path
 
 from . import geometry as g, modeling
-from .documents import ASSEMBLY, PART, same_file
+from .documents import ASSEMBLY, PART, doc_of, same_file
 from .links import _links, _occurrences, _placed, update_links
 
 
@@ -194,11 +194,7 @@ def edit_in_place(ws, assembly: str, occurrence: str, point: list[float] | None 
     target = resolve_occurrence(asm_doc, occurrence)
     target_path = Path(target["file"]).resolve()
 
-    part_doc = None
-    for d in ws.file_docs():
-        if same_file(d.path, target_path):
-            part_doc = d
-            break
+    part_doc = doc_of(ws.file_docs(), target_path)
     if part_doc is None:
         name = target_path.stem
         if name in ws.docs and not same_file(ws.docs[name].path, target_path):
@@ -279,7 +275,7 @@ def finish_edit(ws, part: str, update: bool = True) -> dict:
                         uses_target = True
                         if not is_target and s_file.is_file() and not any(same_file(s_file, p) for p in seen_paths):
                             seen_paths.add(s_file)
-                            existing = next((d for d in ws.file_docs() if same_file(d.path, s_file)), None)
+                            existing = doc_of(ws.file_docs(), s_file)
                             if existing:
                                 sub_doc = existing
                             else:

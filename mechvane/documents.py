@@ -24,6 +24,13 @@ def same_file(a, b) -> bool:
         return False
 
 
+def doc_of(docs, path):
+    """The document among `docs` whose file is `path`, or None: the one with exactly this path, else one under another name. Two
+    documents can be one file, when a save ended the hard link that kept them apart (#8)."""
+    path = Path(path).resolve()
+    return min((d for d in docs if same_file(d.path, path)), key=lambda d: d.path.resolve() != path, default=None)
+
+
 def _window_states(path):
     """(window, its active tab's (path, dirty, document_id) or None) for every window that may show `path`."""
     target = Path(path).resolve()
@@ -370,17 +377,16 @@ class Workspace:
         are lost, which must not pass without a word), with `replace_dead` a new session on the saved file takes its place."""
         p = self._path(name, path)
         lost = None
-        for doc in self.docs.values():
-            if same_file(doc.path, p):
-                gone = doc.dead()
-                if gone and not replace_dead:
-                    raise SessionDead(gone)
-                if gone:
-                    lost = doc
-                    break
+        doc = doc_of(self.docs.values(), p)
+        if doc is not None:
+            gone = doc.dead()
+            if gone and not replace_dead:
+                raise SessionDead(gone)
+            if not gone:
                 if name and name != doc.name:
                     raise ValueError(f"document {str(p)!r} is already open under name {doc.name!r}")
                 return self._fresh(doc)
+            lost = doc
         name = name or (lost.name if lost else p.stem)
         if not name:
             raise ValueError(f"cannot determine document name from path {str(p)!r}")

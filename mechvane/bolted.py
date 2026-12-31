@@ -19,7 +19,7 @@ from . import links
 from . import sketch_rule
 from . import standard_parts
 from . import interference
-from .documents import ASSEMBLY, PART, check_windows_writable, reload_windows, same_file
+from .documents import ASSEMBLY, PART, check_windows_writable, doc_of, reload_windows, same_file
 from .solidcraft import SolidCraftError
 
 
@@ -93,12 +93,7 @@ def _ensure_standard_part(ws, norm: str, size: str, length: float | None = None,
 
 def _find_live_doc(ws, doc, fpath: Path):
     """Find the live Document instance corresponding to `fpath`."""
-    if same_file(doc.path, fpath):
-        return doc
-    for d in ws.file_docs():
-        if same_file(d.path, fpath):
-            return d
-    return None
+    return doc_of((doc, *ws.file_docs()), fpath)
 
 
 def _backup_files(paths) -> tuple[Path, dict]:
@@ -165,10 +160,8 @@ def _restore_backup(ws, doc, copies: dict, unsaved=()) -> None:
 
 def _open_part_doc(ws, fpath):
     """The open file document of `fpath` (found by its file, not its name), fresh from disk; None if not open."""
-    for d in ws.file_docs():
-        if same_file(d.path, fpath):
-            return ws._fresh(d)
-    return None
+    d = doc_of(ws.file_docs(), fpath)
+    return None if d is None else ws._fresh(d)
 
 
 def _part_doc(ws, fpath):
