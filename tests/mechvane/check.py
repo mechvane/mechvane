@@ -3803,6 +3803,27 @@ def server_fixes_checks(tmp, ws):
         except ValueError:
             err_f2_alias = True
         ok("finding 2: open same file under different alias raises ValueError", err_f2_alias)
+
+        # #8: one file under two names. Where the disk ignores upper and lower case it is there already, elsewhere a hard link makes it
+        other = ws.root / "F1_PART.solidcraft"
+        if not other.exists():
+            os.link(doc2_a.path, other)
+        doc2_c = ws.open(other)
+        ok("same file (#8): a file opened under its other name returns the open document", doc2_c is doc2_a and "F1_PART" not in ws.docs, list(ws.docs))
+        if doc2_c is not doc2_a:
+            ws.close(doc2_c.name)
+        other_f2 = ws.new(PART, "f2_other")
+        ws.close("f2_other")
+        doc2_a.path.unlink()
+        other.unlink(missing_ok=True)
+        ok("same file (#8): another file opens beside a document whose file is gone", ws.open(other_f2.path).name == "f2_other")
+        ws.close("f2_other")
+        try:
+            ws.open("f2_nowhere.solidcraft")
+            err_f2_nowhere = None
+        except Exception as e:  # noqa: BLE001
+            err_f2_nowhere = e
+        ok("same file (#8): a file that does not exist is still SolidCraft's error", isinstance(err_f2_nowhere, SolidCraftError), repr(err_f2_nowhere))
         ws.close("f2_doc")
 
         # Finding 3: Failed new() and reader() do not leak subprocesses
@@ -13431,7 +13452,7 @@ def sync_bolted_checks(tmp):
         links.insert(ws, mid, str(sub.path), name="One", grounded=False)
         links.insert(ws, mid, str(sub.path), name="Two", translate=[200, 0, 30], rotate=turned, grounded=False)
         mid.save()
-        top = ws.new(ASSEMBLY, "top")
+        top = ws.new(ASSEMBLY, "top", path="whole.solidcraft")  # the part `Top` is top.solidcraft where the disk ignores upper and lower case (#8)
         links.insert(ws, top, str(mid.path), name="Mid", translate=[0, 50, 0], rotate=turned, grounded=False)
         top.save()
 

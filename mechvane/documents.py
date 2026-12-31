@@ -361,7 +361,8 @@ class Workspace:
         p = self._path(name, path)
         lost = None
         for doc in self.docs.values():
-            if doc.path.resolve() == p:
+            # the same file under another name too: a disk may ignore upper and lower case (#8)
+            if doc.path.resolve() == p or (p.exists() and doc.path.exists() and os.path.samefile(doc.path, p)):
                 gone = doc.dead()
                 if gone and not replace_dead:
                     raise SessionDead(gone)
