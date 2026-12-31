@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 from . import bolted, geometry as g, interference, joint_fit, links, query, tolerance_stack
+from .documents import same_file
 from .links import TOL
 
 CLOSES = 1e-3  # mm between the sum of the chain and the distance in the assembly
@@ -490,7 +491,7 @@ def analyze(ws, doc, start: dict, end: dict, tolerances: dict | None = None, gen
         notes.append(f"taken as touching without a gap: joint {', '.join(map(repr, touching))}; give a play in tolerances (e.g. "
                      '{"lower": 0, "upper": 0.1}, a gap between the two faces) if there is one')
     used = {Path(p).resolve() for p in cache}
-    unsaved = sorted(x.path.name for x in ws.docs.values() if x.path and x.path.resolve() in used and not x.dead() and x.dirty())
+    unsaved = sorted(x.path.name for x in ws.docs.values() if x.path and any(same_file(x.path, p) for p in used) and not x.dead() and x.dirty())
     if unsaved:
         notes.append(f"read as saved: {', '.join(unsaved)} with unsaved changes")
     result = {"status": "incomplete" if missing else "calculated", "distance": round(distance, 6), "distance_is": kind,

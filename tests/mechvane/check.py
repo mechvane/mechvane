@@ -13393,6 +13393,74 @@ def bolted_exchange_pattern_checks(tmp):
             ws.close_all()
 
 
+def same_file_checks(tmp):
+    """#8: an assembly that links a part under another name of its file finds the open part. Where the disk ignores upper and lower case the
+    other letters are that name already, elsewhere a hard link makes it."""
+    from mechvane.documents import _WINDOWS, WindowDocument, check_windows_writable, same_file
+
+    ws = Workspace(Path(tmp) / "same_file")
+    try:
+        plate = ws.new(PART, "plate")
+        plate.session.batch([{"command": "parameters.add", "params": {"name": "w", "expression": "40 mm"}},
+                             {"command": "solid.box", "params": {"length": 60, "width": "w", "height": 5, "corner": [0, 0, 0]}}])
+        plate.save()
+        other = ws.root / "PLATE.solidcraft"
+        one_name = other.exists()
+        if not one_name:
+            os.link(plate.path, other)
+        ok("same file (#8): two names of one file are the same, a missing file is only its own name",
+           same_file(plate.path, other) and not same_file(plate.path, ws.root / "none.solidcraft")
+           and same_file(ws.root / "none.solidcraft", ws.root / "none.solidcraft"))
+        asm = ws.new(ASSEMBLY, "asm")
+        links.insert(ws, asm, other, name="Plate")
+        asm.save()
+
+        def attempt(f):
+            try:
+                return f()
+            except Exception as e:  # noqa: BLE001
+                return e
+
+        def width(doc):
+            return doc.session.tool("inspect_design", {"measure": True})["bodies"][0]["bbox"]["max"][1]
+
+        got = attempt(lambda: inplace.edit_in_place(ws, "asm", "Plate:1")["document"])
+        ok("same file (#8): edit_in_place returns the open part", got == "plate" and set(ws.docs) == {"plate", "asm"}, (got, list(ws.docs)))
+        got = attempt(lambda: bolted._part_doc(ws, other))
+        ok("same file (#8): a bolted connection drills the open part", got is plate, repr(got))
+
+        class Win:
+            def cmd(self, name, params=None, timeout=None):
+                return {"document_id": "d1"} if name == "document.revision" else {"path": str(other), "dirty": True}
+        win = WindowDocument("win", PART, Win())
+        try:
+            got = attempt(lambda: check_windows_writable(plate.path))
+        finally:
+            _WINDOWS.discard(win)
+        ok("same file (#8): a file with unsaved work in the window is not written under its other name", isinstance(got, ValueError), repr(got))
+
+        # unsaved work: seen by the parts list, and still there after a rollback that wrote the file back
+        plate.session.cmd("parameters.change", {"name": "w", "expression": "80 mm"})
+        masses = [attempt(lambda p=p: bom._get_part_cache_info(ws, p, {})["masse"]) for p in (plate.path, other)]
+        ok("same file (#8): the parts list reads the open part, not its old file", None not in masses and masses[0] == masses[1], masses)
+        scope = bolted._RollbackScope(ws, asm, [asm.path, other])
+        try:
+            plate.session.cmd("parameters.change", {"name": "w", "expression": "90 mm"})
+            plate.path.write_bytes(b"half written")  # in place: a save would end the hard link
+            scope.rollback(ws, asm)
+        finally:
+            shutil.rmtree(scope.backup_dir, ignore_errors=True)
+        ok("same file (#8): a rollback gives the open part its unsaved work back", abs(width(plate) - 80) < 1e-6, width(plate))
+
+        # finish_edit saves the part first, which makes a hard link a file of its own: only where the disk ignores upper and lower case
+        if one_name:
+            fin = attempt(lambda: inplace.finish_edit(ws, "plate"))
+            ok("same file (#8): finish_edit updates the assembly that links the other name",
+               isinstance(fin, dict) and "asm" in fin["assemblies"] and abs(width(asm) - 80) < 1e-6, (fin, width(asm)))
+    finally:
+        ws.close_all()
+
+
 def sync_bolted_checks(tmp):
     """#485: a bolted connection made again in a subassembly reaches the assemblies above it, and what was moved there stays."""
     from mechvane import interference
@@ -22290,6 +22358,7 @@ def main(only=()):
             run(bolted_exchange_checks, tmp)
             run(bolted_exchange_owner_checks, tmp)
             run(bolted_exchange_pattern_checks, tmp)
+            run(same_file_checks, tmp)
             run(sync_bolted_checks, tmp)
             run(sync_exchange_checks, tmp)
             run(sync_motion_checks, tmp)

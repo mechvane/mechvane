@@ -19,7 +19,7 @@ from . import links
 from . import sketch_rule
 from . import standard_parts
 from . import interference
-from .documents import ASSEMBLY, PART, check_windows_writable, reload_windows
+from .documents import ASSEMBLY, PART, check_windows_writable, reload_windows, same_file
 from .solidcraft import SolidCraftError
 
 
@@ -93,11 +93,10 @@ def _ensure_standard_part(ws, norm: str, size: str, length: float | None = None,
 
 def _find_live_doc(ws, doc, fpath: Path):
     """Find the live Document instance corresponding to `fpath`."""
-    target = fpath.resolve()
-    if target == doc.path.resolve():
+    if same_file(doc.path, fpath):
         return doc
     for d in ws.file_docs():
-        if d.path.resolve() == target:
+        if same_file(d.path, fpath):
             return d
     return None
 
@@ -146,7 +145,7 @@ def _restore_backup(ws, doc, copies: dict, unsaved=()) -> None:
                 if back:
                     live.file_put_back = True
                 else:
-                    live.session.tool("open", {"path": str(fpath)})
+                    live.session.tool("open", {"path": str(live.path)})
                 live.mtime = live.disk_mtime()  # copy2 put the old mtime back: this copy is the file again
             except Exception:
                 pass
@@ -166,9 +165,8 @@ def _restore_backup(ws, doc, copies: dict, unsaved=()) -> None:
 
 def _open_part_doc(ws, fpath):
     """The open file document of `fpath` (found by its file, not its name), fresh from disk; None if not open."""
-    target = Path(fpath).resolve()
     for d in ws.file_docs():
-        if d.path.resolve() == target:
+        if same_file(d.path, fpath):
             return ws._fresh(d)
     return None
 
@@ -1789,7 +1787,7 @@ def _discard_created_files(ws, created_files) -> None:
             live_docs = []
         for live in live_docs:
             try:
-                if live.path.resolve() == extra_resolved:
+                if same_file(live.path, extra_resolved):
                     ws.close(live.name)
             except Exception:
                 pass  # one unrelated document must not stop the others from being closed
@@ -1822,7 +1820,7 @@ class _RollbackScope:
         # open documents with unsaved work: their file does not hold it, so a rollback takes them back in the session (#399)
         self.unsaved = []
         for live in {id(d): d for d in (doc, *ws.file_docs())}.values():
-            if live is doc or (live.path.resolve() in self.copies and live.dirty()):
+            if live is doc or (any(same_file(live.path, p) for p in self.copies) and live.dirty()):
                 try:
                     self.unsaved.append((live, live.session.cmd("edit.checkpoint")["checkpoint"]))
                 except Exception:
@@ -1833,7 +1831,7 @@ class _RollbackScope:
     def ensure_backed_up(self, path: Path) -> None:
         """Back up an existing file before overwriting it, unless it was created inside this scope."""
         resolved = Path(path).resolve()
-        if resolved in self._created_set or resolved in self.copies or not resolved.exists():
+        if not resolved.exists() or any(same_file(resolved, p) for p in (*self._created_set, *self.copies)):
             return
         dst = self.backup_dir / f"{len(self.copies)}_{resolved.name}"
         shutil.copy2(resolved, dst)

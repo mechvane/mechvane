@@ -14,6 +14,15 @@ PART, ASSEMBLY = "part", "assembly"
 _WINDOWS = weakref.WeakSet()
 
 
+def same_file(a, b) -> bool:
+    """Whether two paths are one file, also under two names: a disk may ignore upper and lower case (#8)."""
+    a, b = Path(a).resolve(), Path(b).resolve()
+    try:
+        return a == b or os.path.samefile(a, b)
+    except OSError:  # one of them does not exist
+        return False
+
+
 def _window_states(path):
     """(window, its active tab's (path, dirty, document_id) or None) for every window that may show `path`."""
     target = Path(path).resolve()
@@ -21,12 +30,12 @@ def _window_states(path):
     for w in list(_WINDOWS):
         st = w.state()
         if st is None:
-            if w.pinned_path == target:
+            if w.pinned_path is not None and same_file(w.pinned_path, target):
                 out.append((w, None))
             continue
         if st[0] is not None and w.document_id is not None and st[2] == w.document_id:
             w.pinned_path = st[0]  # the connected tab in front: follow a "save as" in the app (#190)
-        if target in (st[0], w.pinned_path):
+        if any(p is not None and same_file(p, target) for p in (st[0], w.pinned_path)):
             out.append((w, st))
     return out
 
@@ -222,7 +231,7 @@ class WindowDocument(Document):
         if before is None:
             warnings.warn(stale + f"does not answer {advice}")
             return False
-        if before[0] != path or (self.document_id is not None and before[2] != self.document_id):
+        if before[0] is None or not same_file(before[0], path) or (self.document_id is not None and before[2] != self.document_id):
             warnings.warn(stale + f"has another design in front {advice}")
             return False
         if before[1]:
@@ -235,7 +244,7 @@ class WindowDocument(Document):
             return False
         after = self.state()
         # the design that was read again has a new id; the same one in front means it did not take this tab
-        if after is None or after[0] != path or (before[2] is not None and after[2] == before[2]):
+        if after is None or after[0] is None or not same_file(after[0], path) or (before[2] is not None and after[2] == before[2]):
             warnings.warn(stale + f"did not show it again {advice}")
             return False
         self.document_id, self.pinned_path = after[2], path
@@ -301,7 +310,7 @@ class Workspace:
         file of an open document, under whatever name: that document would lose its file under it (#426)."""
         p = Path(p).resolve()
         for d in self.file_docs():
-            if p.exists() and (d.path.resolve() == p or (d.path.exists() and os.path.samefile(d.path, p))):
+            if p.exists() and same_file(d.path, p):
                 raise ValueError(f"{p.name} is the file of the open document {d.name!r}, also with overwrite=True it is not "
                                  f"replaced under it: close_document({d.name!r}) first, or give another path")
         if p.exists() and not overwrite:
@@ -361,8 +370,7 @@ class Workspace:
         p = self._path(name, path)
         lost = None
         for doc in self.docs.values():
-            # the same file under another name too: a disk may ignore upper and lower case (#8)
-            if doc.path.resolve() == p or (p.exists() and doc.path.exists() and os.path.samefile(doc.path, p)):
+            if same_file(doc.path, p):
                 gone = doc.dead()
                 if gone and not replace_dead:
                     raise SessionDead(gone)
