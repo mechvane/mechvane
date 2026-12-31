@@ -291,7 +291,7 @@ fn measure(body: &Value, ex: &Extracted) -> (Vec<Distances>, Option<String>) {
 /// design_rules._broken_out: whether a countersink that is all of its hole reaches a wall at this height, or all but reaches it (#488): there
 /// is nothing left between them to ask about. A face it merely passes above or below does not adjoin it, one behind the hole's axis (`dist` below 0)
 /// is another side's.
-fn broken_out(h: &Hole, dist: f64, height: f64, names: &[String], ex: &Extracted) -> bool {
+pub fn broken_out(h: &Hole, dist: f64, height: f64, names: &[String], ex: &Extracted) -> bool {
     let r = h.radius_at(height);
     h.cone.is_some() && dist > 0.0 && dist <= r + 0.02 && (dist > r || names.iter().any(|n| ex.edges_of(n).any(|e| {
         let en = e["name"].as_str().unwrap_or("");
@@ -867,7 +867,7 @@ fn leaning_sides(h: &Hole, ex: &Extracted, own_rounds: &[(&Hole, f64, f64)], nea
 }
 
 /// Distances from the axis: four between the hole and an edge at `dist`, the last just before it, and one just behind it.
-fn along_way(r: f64, dist: f64) -> [f64; 5] {
+pub fn along_way(r: f64, dist: f64) -> [f64; 5] {
     [r + 0.25 * (dist - r), r + 0.5 * (dist - r), r + 0.75 * (dist - r), dist - 1e-2, dist + 1e-2]
 }
 

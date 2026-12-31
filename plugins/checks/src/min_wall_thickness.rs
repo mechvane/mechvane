@@ -3,7 +3,7 @@
 // dimension. The distances to the edge come from `hole_distances`, shared with `hole_edge_distance`.
 
 use crate::common::*;
-use crate::hole_distances::{classes, distances, edges_unasked};
+use crate::hole_distances::{Distances, along_way, broken_out, classes, distances, edges_unasked};
 use crate::craft::plugin::types::PluginError;
 use serde_json::{Value, json};
 
@@ -130,6 +130,52 @@ fn thin_radial_walls(body: &str, ex: &Extracted, holes: &[&Hole], limits: &[f64]
     let bests: Vec<usize> = best.iter().flatten().copied().collect();
     for _ in 0..5 { halve(&bests, &mut lo, &mut hi)? }
     Ok(best.iter().map(|b| b.map(|i| (hi[i], at(&rays[i], 0.0)))).collect())
+}
+
+/// design_rules._sunk_at_rounds: thin walls between a countersink and the end of a slot beside it (#7): (wall, countersink, slot end, hole).
+/// Measured where the countersink is widest beside the round, most often at the top face: the rays of `thin_radial_walls` start below that. It
+/// counts where the material reaches from one to the other, or where the countersink breaks out into the round. When the host refuses to look, all count.
+fn sunk_at_rounds<'a>(body: &str, ex: &'a Extracted, dists: &[Distances], min_wall: f64) -> Vec<(f64, &'a Hole, &'a Hole, &'a Hole)> {
+    let (mut asked, mut points) = (Vec::new(), Vec::new());
+    let mut next = ex.holes.len() + ex.open_rounds.len(); // the countersinks follow the open rounds
+    for (i, h) in ex.holes.iter().enumerate() {
+        let first = next;
+        next += h.csink.len();
+        for (k, t1) in std::iter::once((h, dists[i].t_range)).chain(h.csink.iter().zip(&dists[first..]).map(|(k, d)| (k, d.t_range))) {
+            if k.cone.is_none() { continue }
+            for (o, d) in ex.open_rounds.iter().zip(&dists[ex.holes.len()..]) {
+                if !parallel(k.axis, o.axis, 1e-3) { continue }
+                let (axis, sign) = (k.axis, if dot(k.axis, o.axis) > 0.0 { 1.0 } else { -1.0 });
+                let to = sub(o.center, k.center);
+                let to = sub(to, scale(axis, dot(to, axis)));
+                let dist = norm(to) - o.radius;
+                // the hole lies in the round, too far away or beside the slot, whose straight side is measured
+                if dist <= 0.0 || dist >= k.widest(f64::NEG_INFINITY, f64::INFINITY) + min_wall || !arcs_face(&o.arcs, k.center, o.center, o.axis) { continue }
+                let (a, b) = (sign * d.t_range.0, sign * d.t_range.1);
+                let (lo, hi) = (t1.0.max(a.min(b)), t1.1.min(a.max(b)));
+                if hi - lo < 1e-3 { continue }
+                let t = if k.radius_at(lo) > k.radius_at(hi) { lo } else { hi };
+                let wall = dist - k.radius_at(t);
+                let broken = broken_out(k, dist, t, &o.faces, ex);
+                if wall >= min_wall - 1e-4 || wall <= 0.0 && !broken { continue }
+                asked.push((wall.max(0.0), k, o, h, broken));
+                let inner = t + ((hi - lo) / 2.0).min(1e-2).copysign(lo + hi - 2.0 * t); // just below the face
+                let at = add(k.center, scale(axis, inner - dot(k.center, axis)));
+                points.extend(along_way(k.radius_at(inner), dist).map(|x| add(at, scale(unit(to), x))));
+            }
+        }
+    }
+    let there = if points.is_empty() { None } else { classes(body, &points).ok() }; // refused: the walls around the holes ask the same way and say why
+    let mut out: Vec<(f64, &Hole, &Hole, &Hole)> = Vec::new();
+    for (i, (wall, k, o, h, broken)) in asked.into_iter().enumerate() {
+        let reaches = there.as_ref().is_none_or(|c| c[5 * i..5 * i + 4].iter().all(|x| x == "inside") && c[5 * i + 4] == "outside");
+        if !broken && !reaches { continue }
+        match out.iter_mut().find(|x| x.3.faces[0] == h.faces[0] && x.2.faces[0] == o.faces[0]) {
+            Some(x) => if wall < x.0 - 1e-4 { *x = (wall, k, o, h) },
+            None => out.push((wall, k, o, h)),
+        }
+    }
+    out
 }
 
 /// design_rules._far_on_arc: points of a circular edge of a flat face, evenly from the direction across the axis; empty for other edges.
@@ -570,6 +616,16 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                     }), &src));
                 }
             }
+        }
+        // wall between a countersink and the end of a slot
+        for (w, k, o, h) in sunk_at_rounds(body["name"].as_str().unwrap_or(""), ex, dists, min_wall) {
+            thin_holes.extend([(h.faces[0].as_str(), w), (o.faces[0].as_str(), w)]);
+            findings.push(finding(json!({
+                "rule": RULE, "status": "fail",
+                "location": {"point": k.point, "face": k.faces[0]},
+                "message": format!("Wall thickness between countersink and slot end is {w:.2} mm < {min_wall:.2} mm{basis} ({} to {})", k.faces[0], o.faces[0]),
+                "value": round4(w), "threshold": round4(min_wall),
+            }), &src));
         }
         thin.push(thin_holes);
         // smallest body dimension

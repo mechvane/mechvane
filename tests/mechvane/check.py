@@ -21289,6 +21289,21 @@ def wedge_wall_checks():
                "min_wall_thickness": [("fail", 0.6)] * 4 + [("fail", 0.7), ("ok", 9), ("ok", 29)]}, got)
 
 
+def sunk_at_slot_checks():
+    """#7: the web between a countersink and the end of a slot is measured where the countersink is widest. The numbers are worked out in the
+    part's comment."""
+    from mechvane.solidcraft import Session
+
+    part = Path(__file__).resolve().parents[2] / "plugins" / "checks" / "tests" / "senknut.build.json"
+    with Session() as s:
+        s.batch(json.loads(part.read_text(encoding="utf-8"))["commands"])
+        res = design_rules.check(s, profile="cnc_alu", verbose=True)["rules"]["min_wall_thickness"]
+    got = [round(f["value"], 2) for f in res["findings"] if f["status"] == "fail" and "between countersink and slot end" in f["message"]]
+    rest = [f["message"] for f in res["findings"] if f["status"] != "ok" and "between countersink and slot end" not in f["message"]]
+    ok("web between a countersink and a slot's end (#7): in line, shallow slot, aside, broken out, no bore left; wider, a slot below and a hole in its floor are ok",
+       got == [0.5, 0.5, 0.96, 0.0, 0.5] and not rest, (got, rest))
+
+
 def classify_points_checks():
     """#230: geometry.classify_hole_groups uses inspect.classify_points (0.47+, <= 256 points/call,
     no document revision bump) and falls back to probe cuts on unknown command or mesh bodies."""
@@ -22322,6 +22337,7 @@ def main(only=()):
             run(sunk_bore_checks)
             run(hub_corner_and_curved_floor_checks)
             run(wedge_wall_checks)
+            run(sunk_at_slot_checks)
             if _private_tool("audit_run.sh"):
                 run(audit_checks, tmp)
             run(heavy_lock_checks, tmp)

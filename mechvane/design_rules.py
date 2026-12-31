@@ -945,6 +945,47 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
     return [a[:3] for k, a in enumerate(asked) if a[3] or classes[5 * k:5 * k + 5] == ["inside"] * 4 + ["outside"]]
 
 
+def _sunk_at_rounds(session, body: str, holes: list[dict], open_rounds: list[dict], edges: list[dict], min_wall: float) -> list[tuple[float, dict, dict, dict]]:
+    """Thin walls between a countersink and the end of a slot beside it (#7): (wall, countersink, slot end, hole). Measured where the
+    countersink is widest beside the round, most often at the top face: the rays of `geometry.thin_radial_walls` start below that. It counts
+    where the material reaches from one to the other, or where the countersink breaks out into the round. When SolidCraft refuses to look, all count."""
+    asked, points = [], []
+    for h in holes:
+        for k in (h, *h.get("csink", ())):
+            for o in open_rounds if k.get("cone") else ():
+                if not g.parallel(k["axis"], o["axis"], tol=1e-3):
+                    continue
+                axis, sign = k["axis"], 1.0 if g.dot(k["axis"], o["axis"]) > 0 else -1.0
+                to = g.sub(o["center"], k["center"])
+                to = g.sub(to, g.scale(axis, g.dot(to, axis)))
+                dist = g.norm(to) - o["radius"]
+                if dist <= 0 or dist >= g.widest_radius(k) + min_wall or not g.arcs_face(o["arcs"], k["center"], o["center"], o["axis"]):
+                    continue  # the hole lies in the round, too far away or beside the slot, whose straight side is measured
+                r2 = sorted(sign * t for t in o["t_range"])
+                lo, hi = max(k["t_range"][0], r2[0]), min(k["t_range"][1], r2[1])
+                if hi - lo < 1e-3:
+                    continue
+                t = lo if g.radius_at(k, lo) > g.radius_at(k, hi) else hi
+                wall = dist - g.radius_at(k, t)
+                broken = _broken_out(k, dist, t, o["faces"], edges)
+                if wall >= min_wall - 1e-4 or wall <= 0 and not broken:
+                    continue
+                asked.append((max(0.0, wall), k, o, h, broken))
+                inner = t + math.copysign(min(1e-2, (hi - lo) / 2.0), lo + hi - 2.0 * t)  # just below the face
+                at = g.add(k["center"], g.scale(axis, inner - g.dot(k["center"], axis)))
+                points += [g.add(at, g.scale(g.unit(to), x)) for x in _along(g.radius_at(k, inner), dist)]
+    try:
+        classes = g._classes(session, body, points) if points else []
+    except Exception:  # the walls around the holes ask the same way and say why
+        classes = (["inside"] * 4 + ["outside"]) * len(asked)
+    out = {}
+    for i, (wall, k, o, h, broken) in enumerate(asked):
+        key = h["faces"][0], o["faces"][0]
+        if (broken or classes[5 * i:5 * i + 5] == ["inside"] * 4 + ["outside"]) and (key not in out or wall < out[key][0] - 1e-4):
+            out[key] = (wall, k, o, h)
+    return list(out.values())
+
+
 def _own_side(session, body: str, h: dict, sf: dict, edges: list[dict], span: tuple[float, float], unasked: list[str]) -> bool:
     """Whether a flat face is the straight side of the cut-out an open round belongs to (a circle segment, a half round), not a wall behind
     the round (#476): the round begins and ends in the face's plane, the face adjoins it there, the round lies in front of the face, and behind
@@ -2070,6 +2111,20 @@ def _check_body(session, body: dict, timeline_map: dict, threads: list[dict], cf
                     "value": round(w_between, 4),
                     "threshold": round(min_wall, 4),
                 })
+
+    # Wall between a countersink and the end of a slot
+    for wall, k, o, h in _sunk_at_rounds(session, body["name"], holes, open_rounds, edges, min_wall):
+        for x in (h, o):
+            thin_holes[x["faces"][0]] = min(wall, thin_holes.get(x["faces"][0], wall))
+        rules["min_wall_thickness"]["status"] = "fail"
+        rules["min_wall_thickness"]["findings"].append({
+            "status": "fail",
+            "location": {"point": k["representative_point"], "face": k["faces"][0]},
+            "message": (f"Wall thickness between countersink and slot end is {wall:.2f} mm < {min_wall:.2f} mm{wall_basis} "
+                        f"({k['faces'][0]} to {o['faces'][0]})"),
+            "value": round(wall, 4),
+            "threshold": round(min_wall, 4),
+        })
 
     # Walls the distances above do not see: to slanted and curved faces, slot ends and crossing holes (#407). Where a wall is
     # reported already, only a thinner one counts.
