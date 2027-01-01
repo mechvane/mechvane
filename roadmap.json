@@ -245,6 +245,11 @@
           "milestone": "v0.3"
         },
         {
+          "status": "next",
+          "title": "Centred holes on discs with a tab",
+          "text": "A centred hole stays on the disc axis when a rectangular tab projects from the rim."
+        },
+        {
           "status": "done",
           "title": "Standard parts",
           "text": "Generated on demand: socket and countersunk screws, hex bolts, nuts, washers, ball bearings, heat-set inserts.",
