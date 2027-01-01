@@ -16660,6 +16660,9 @@ def opposed_holes_checks(tmp):
     ears = [cmd("solid.cylinder", base=[x, 0, 0], diameter=16, height=8, operation="join") for x in (32, -32)]
     got = [middle(disc, *ears[:n], at=(5, 5)) for n in (1, 2)]
     ok("centred hole (#501): a disc with one or two round ears keeps its middle", got == [[[0, 0]]] * 2, got)
+    tab = cmd("solid.box", length=30, width=20, height=8, corner=[20, -10, 0], operation="join")
+    got = middle(disc, tab, at=(-15, 5))
+    ok("centred hole (#10): a rectangular tab leaves the hole on the disc axis", got == [[0, 0]], got)
     square = cmd("solid.box", length=100, width=100, height=8)
     got = [middle(plate, cut(30, 10, 40, 30), at=(10, 12)), middle(square, cut(30, 30, 70, 70), cut(36, 11, 8, 8), cut(66, 11, 8, 8), at=(15, 50))]
     said = middle(disc, *(cmd("solid.cylinder", base=[30 * math.cos(k * 2.0944), 30 * math.sin(k * 2.0944), 0], diameter=36, height=8, operation="join") for k in range(3)))
