@@ -57,20 +57,22 @@ fn edge_distance(design: &common::Design, params: &Value, profile: &common::Prof
 fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile, material: Option<&thread_depth::Material>) -> Result<Value, PluginError> {
     let design = design;
     let mut out = serde_json::Map::new();
-    let mut ed = edge_distance(&design, params, &profile)?;
+    // a rule that had to stop for want of memory has not found everything
+    let whole = |rule: Value| common::enough_memory().map(|_| rule);
+    let mut ed = whole(edge_distance(&design, params, &profile)?)?;
     out.insert(edge_distance::RULE.into(), ed[edge_distance::RULE].take());
     // `debug` (the hole groups of edge_distance) stays beside the rules when asked for
     if let Some(d) = ed.get("debug") { out.insert("debug".into(), d.clone()); }
-    out.insert(horizontal_hole::RULE.into(), horizontal_hole::check(&design, &profile));
-    out.insert(hole_depth_ratio::RULE.into(), hole_depth_ratio::check(&design, &profile));
-    out.insert(thread_depth::RULE.into(), thread_depth::check(&design, &profile, material));
-    out.insert(heat_set_insert::RULE.into(), heat_set_insert::check(&design, &profile));
-    out.insert(countersink_clearance::RULE.into(), countersink_clearance::check(&design));
-    out.insert(printability::RULE.into(), printability::check(&design, &profile));
-    out.insert(pocket_corner_radius::RULE.into(), pocket_corner_radius::check(&design, &profile));
-    out.insert(undercut::RULE.into(), undercut::check(&design, &profile));
+    out.insert(horizontal_hole::RULE.into(), whole(horizontal_hole::check(&design, &profile))?);
+    out.insert(hole_depth_ratio::RULE.into(), whole(hole_depth_ratio::check(&design, &profile))?);
+    out.insert(thread_depth::RULE.into(), whole(thread_depth::check(&design, &profile, material))?);
+    out.insert(heat_set_insert::RULE.into(), whole(heat_set_insert::check(&design, &profile))?);
+    out.insert(countersink_clearance::RULE.into(), whole(countersink_clearance::check(&design))?);
+    out.insert(printability::RULE.into(), whole(printability::check(&design, &profile))?);
+    out.insert(pocket_corner_radius::RULE.into(), whole(pocket_corner_radius::check(&design, &profile))?);
+    out.insert(undercut::RULE.into(), whole(undercut::check(&design, &profile))?);
     // last: it measures as much as the commands left over allow (a run has 256)
-    out.insert(min_wall_thickness::RULE.into(), min_wall_thickness::check(&design, &profile));
+    out.insert(min_wall_thickness::RULE.into(), whole(min_wall_thickness::check(&design, &profile))?);
     // each rule says how many of its findings passed, as `ok_count` of `design_rules.check` (the findings themselves stay in the list)
     for (_, r) in out.iter_mut().filter(|(k, _)| k.as_str() != "debug") {
         let ok = r["findings"].as_array().map_or(0, |f| f.iter().filter(|f| f["status"] == "ok").count());
@@ -113,8 +115,8 @@ const MAX_RESULT: usize = 1 << 20;
 /// The result as text. One that is too large goes without the findings that passed, as `design_rules.check` gives it without `verbose`: they are
 /// counted in `ok_count`, and `left_out` says so (mechvane/mechvane#11).
 fn fitting(mut out: Value, most: usize) -> Result<String, PluginError> {
-    let text = out.to_string();
-    if text.len() <= most { return Ok(text) }
+    common::enough_memory()?;
+    if let Some(text) = written(&out, most) { return Ok(text) }
     let (mut passed, mut left) = (0, 0);
     for r in out.as_object_mut().into_iter().flat_map(|o| o.values_mut()) {
         let Some(findings) = r.get_mut("findings").and_then(Value::as_array_mut) else { continue };
@@ -125,10 +127,25 @@ fn fitting(mut out: Value, most: usize) -> Result<String, PluginError> {
         r["ok_count"] = json!(ok);
     }
     out["left_out"] = json!(format!("{passed} findings that passed are only counted (ok_count): with them the result is larger than the 1 MiB one plugin run may return"));
-    let text = out.to_string();
-    if text.len() <= most { return Ok(text) }
-    Err(PluginError::LimitExceeded(format!("this part is too large for one run: its {left} warnings and failures are more than the 1 MiB one plugin run may \
-                                            return. Run the rules one by one, or check a part with fewer copies of the same feature")))
+    if let Some(text) = written(&out, most) { return Ok(text) }
+    Err(common::too_large(&format!("its {left} warnings and failures are more than the 1 MiB one plugin run may return")))
+}
+
+/// The text of a result, None when it is longer than `most`: not written to its end to find that out.
+fn written(out: &Value, most: usize) -> Option<String> {
+    use std::fmt::Write;
+    struct Text { text: String, most: usize }
+    impl Write for Text {
+        fn write_str(&mut self, s: &str) -> std::fmt::Result {
+            let length = self.text.len() + s.len();
+            if length > self.most { return Err(std::fmt::Error) }
+            self.text.push_str(s);
+            Ok(())
+        }
+    }
+    let mut to = Text { text: String::new(), most };
+    write!(to, "{out}").ok()?;
+    Some(to.text)
 }
 
 impl Guest for Plugin {
@@ -167,6 +184,7 @@ impl Guest for Plugin {
                 let notes = not_checked::notes(&design, &profile, params["factor"].as_f64());
                 // The findings panel is a side effect: the returned JSON is the same with or without it, and a host that
                 // refuses the panel calls (headless run, older host) must not turn a good check into an error; it is logged.
+                if !common::room(common::SPARE) { common::enough_memory()? }
                 if let Err(e) = panel::publish(&out, &design) { craft::plugin::log::log(craft::plugin::log::Level::Warn, &format!("findings panel not updated: {e:?}")) }
                 // verdict and summary come after the panel, which reads the rules only
                 add_verdict(&mut out, &design, &name, notes);
@@ -196,6 +214,12 @@ export!(Plugin);
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn memory_as_in_the_manifest() {
+        let manifest: Value = serde_json::from_str(include_str!("../mechvane-checks/plugin.json")).unwrap_or_default();
+        assert_eq!(manifest["runtime"]["limits"]["memory_mib"].as_u64(), Some(common::MEMORY as u64 >> 20));
+    }
 
     #[test]
     fn large_result_keeps_warnings_and_failures() {

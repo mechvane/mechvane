@@ -201,7 +201,8 @@ pub struct Dist {
 pub fn classes(body: &str, points: &[V]) -> Result<Vec<String>, PluginError> {
     // Python has no such limit; here the measurement gives up with a warning before the run is stopped
     if calls() + points.len().div_ceil(256) > MAX_CALLS - PANEL_CALLS { return Err(PluginError::LimitExceeded("the part has too many holes or bodies for one plugin run".into())) }
-    let mut out = Vec::new();
+    if !room(points.len() * (size_of::<String>() + 16) + SPARE) { enough_memory()? }
+    let mut out = Vec::with_capacity(points.len());
     for part in points.chunks(256) { // the most one call takes
         let res = run("inspect.classify_points", json!({"body": body, "points": part}))?;
         out.extend(res["results"].as_array().into_iter().flatten().map(|r| r["class"].as_str().unwrap_or("").to_string()));

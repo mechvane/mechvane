@@ -65,6 +65,8 @@ fn thin_radial_walls(body: &str, ex: &Extracted, holes: &[&Hole], limits: &[f64]
     for (j, h) in holes.iter().enumerate() {
         if limits[j] <= 2.0 * SKIN { continue }
         let n = (4 * (PI * h.widest(f64::NEG_INFINITY, f64::INFINITY) / 2.0).ceil() as usize).clamp(24, 240);
+        // the list doubles when it is full
+        if rays.len() + 3 * n > rays.capacity() && !room(2 * rays.capacity() * size_of::<Ray>() + SPARE) { enough_memory()? }
         let u = unit(cross(h.axis, if h.axis[0].abs() < 0.9 { [1.0, 0.0, 0.0] } else { [0.0, 1.0, 0.0] }));
         let w = cross(h.axis, u);
         for (k, o) in holes.iter().enumerate() {
@@ -634,6 +636,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                 "value": round4(w), "threshold": round4(min_wall),
             }), &src));
         }
+        if enough_memory().is_err() { return rule_result(Vec::new()) } // the run ends with the reason
         thin.push(thin_holes);
         // smallest body dimension
         let (lo, hi) = (v(&body["bbox"]["min"]).unwrap_or_default(), v(&body["bbox"]["max"]).unwrap_or_default());

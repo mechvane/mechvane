@@ -2,7 +2,7 @@
 // concave blend with a radius below the cutter limit, and a sharp 90° vertical inside edge.
 
 use crate::common::*;
-use serde_json::{Map, Value, json};
+use serde_json::{Value, json};
 
 const CATALOG_ENTRY: &str = include_str!("../../../katalog/eintraege/cnc/innenradius_vertikale_kanten_hubs.json");
 pub const RULE: &str = "pocket_corner_radius";
@@ -36,8 +36,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
         for (body, ex) in &design.bodies {
             let first = findings.len();
             // faces by name; a later face of the same name wins, as in the Python dict
-            let mut f_map: Map<String, Value> = Map::new();
-            for f in &ex.faces { if let Some(n) = f["name"].as_str() { f_map.insert(n.to_string(), f.clone()) ; } }
+            let f_map: std::collections::HashMap<&str, &Value> = ex.faces.iter().filter_map(|f| Some((f["name"].as_str()?, f))).collect();
             for f in &ex.faces {
                 let name = f["name"].as_str().unwrap_or_default();
                 let Some(cyl) = f.get("cylinder").filter(|c| c.as_object().is_some_and(|o| !o.is_empty())) else { continue };
@@ -46,7 +45,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                 if dot(axis, tool).abs() <= 0.9 { continue }
                 let mut concave = false;
                 if touch.len() >= 2 {
-                    if let (Some(f1), Some(f2)) = (f_map.get(&touch[0]), f_map.get(&touch[1])) {
+                    if let (Some(f1), Some(f2)) = (f_map.get(touch[0].as_str()).copied(), f_map.get(touch[1].as_str()).copied()) {
                         let (n1, n2) = (v(&f1["plane_normal"]), v(&f2["plane_normal"]));
                         let (c1, c2) = (centroid_or_point(f1), centroid_or_point(f2));
                         if let (Some(n1), Some(n2), Some(c1), Some(c2)) = (n1, n2, c1, c2) {
@@ -114,7 +113,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                     .map(|a| a.iter().filter_map(|x| x.as_str().map(str::to_string)).collect()).unwrap_or_default();
                 if t.is_empty() { if let Some(n) = e["name"].as_str().filter(|n| n.contains('|')) { t = edge_base(n).split('|').map(str::to_string).collect() } }
                 if t.len() < 2 { continue }
-                let (Some(f1), Some(f2)) = (f_map.get(&t[0]), f_map.get(&t[1])) else { continue };
+                let (Some(f1), Some(f2)) = (f_map.get(t[0].as_str()).copied(), f_map.get(t[1].as_str()).copied()) else { continue };
                 let mid = scale(add(p1, p2), 0.5);
                 let own = corner_probes(f1, f2, mid, tool);
                 if own.is_empty() { continue }

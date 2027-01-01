@@ -76,10 +76,37 @@ pub const MAX_CALLS: usize = 256;
 /// Kept for the panel at the end of a run and for `run_kept`.
 pub const PANEL_CALLS: usize = 16;
 thread_local!(static CALLS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) });
-pub fn reset_calls() { CALLS.with(|c| c.set(0)) }
+pub fn reset_calls() { CALLS.with(|c| c.set(0)); FULL.with(|f| f.set(false)) }
 
 /// Commands given so far in this run.
 pub fn calls() -> usize { CALLS.with(|c| c.get()) }
+
+thread_local!(static FULL: std::cell::Cell<bool> = const { std::cell::Cell::new(false) });
+/// `memory_mib` of plugin.json in bytes: a run cannot ask for it.
+pub const MEMORY: usize = 16 << 20;
+/// Kept free for what is not asked for by itself: a finding, one answer to 256 points, the words at the end.
+pub const SPARE: usize = 128 << 10;
+
+/// Whether the memory of the run can still grow by this much. When it cannot, nothing large is begun any more and the run ends with `enough_memory`:
+/// once it asks for too much, SolidCraft stops it with words that do not say what to do with the part (mechvane/mechvane#11).
+pub fn room(bytes: usize) -> bool {
+    #[cfg(target_arch = "wasm32")]
+    let used = core::arch::wasm32::memory_size::<0>() << 16;
+    #[cfg(not(target_arch = "wasm32"))]
+    let used = 0;
+    if used + bytes > MEMORY { FULL.with(|f| f.set(true)) }
+    !FULL.with(|f| f.get())
+}
+
+/// An error once `room` had to say no: whatever was found until then is not all of it.
+pub fn enough_memory() -> Result<(), PluginError> {
+    if FULL.with(|f| f.get()) { Err(too_large("it needs more than the memory one plugin run may use")) } else { Ok(()) }
+}
+
+/// What a part gets that one run cannot check, and what to do instead.
+pub fn too_large(why: &str) -> PluginError {
+    PluginError::LimitExceeded(format!("this part is too large for one run: {why}. Run the rules one by one, or check a copy of the part with fewer repeats of the same feature"))
+}
 
 pub fn run(cmd: &str, args: Value) -> Result<Value, PluginError> {
     // the app would stop the run and every rule with it; a refused command is one the rules know how to report (#422)
@@ -1209,7 +1236,9 @@ pub fn catalog_value(entry: &str, name_parts: &[&str]) -> Option<f64> {
 pub fn rule_result(findings: Vec<Value>) -> Value {
     let status = if findings.iter().any(|f| f["status"] == "fail") { "fail" }
         else if findings.iter().any(|f| f["status"] == "warn") { "warn" } else { "ok" };
-    json!({"status": status, "findings": findings})
+    let mut out = json!({"status": status});
+    out["findings"] = Value::Array(findings); // in `json!` it would be a copy, megabytes with many holes
+    out
 }
 
 /// The rule's source as design_rules.rule_sources() gives it: the first source of the catalog entry that states it.
@@ -1316,6 +1345,7 @@ pub fn bbox_corners(body: &Value) -> Vec<V> {
 
 /// A finding with the rule's catalog source attached, as `design_rules.check` returns it (one source object per rule).
 pub fn finding(mut f: Value, source: &Value) -> Value {
+    if !room(SPARE) { return Value::Null }
     if !source.is_null() { f["source"] = source.clone() }
     f
 }
