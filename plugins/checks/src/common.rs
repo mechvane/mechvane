@@ -76,12 +76,14 @@ pub const MAX_CALLS: usize = 256;
 /// Kept for the panel at the end of a run and for `run_kept`.
 pub const PANEL_CALLS: usize = 16;
 thread_local!(static CALLS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) });
-pub fn reset_calls() { CALLS.with(|c| c.set(0)); FULL.with(|f| f.set(false)) }
+/// At the start of a run; `all`: it runs every rule.
+pub fn reset_calls(all: bool) { CALLS.with(|c| c.set(0)); FULL.with(|f| f.set(false)); ALL.with(|a| a.set(all)) }
 
 /// Commands given so far in this run.
 pub fn calls() -> usize { CALLS.with(|c| c.get()) }
 
 thread_local!(static FULL: std::cell::Cell<bool> = const { std::cell::Cell::new(false) });
+thread_local!(static ALL: std::cell::Cell<bool> = const { std::cell::Cell::new(false) });
 /// `memory_mib` of plugin.json in bytes: a run cannot ask for it.
 pub const MEMORY: usize = 16 << 20;
 /// Kept free for what is not asked for by itself: a finding, one answer to 256 points, the words at the end.
@@ -105,7 +107,8 @@ pub fn enough_memory() -> Result<(), PluginError> {
 
 /// What a part gets that one run cannot check, and what to do instead.
 pub fn too_large(why: &str) -> PluginError {
-    PluginError::LimitExceeded(format!("this part is too large for one run: {why}. Run the rules one by one, or check a copy of the part with fewer repeats of the same feature"))
+    let what = if ALL.with(|a| a.get()) { "Run the rules one by one, or check" } else { "Check" };
+    PluginError::LimitExceeded(format!("this part is too large for one run: {why}. {what} a copy of the part with fewer repeats of the same feature"))
 }
 
 pub fn run(cmd: &str, args: Value) -> Result<Value, PluginError> {

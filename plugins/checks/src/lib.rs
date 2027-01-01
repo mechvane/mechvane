@@ -53,14 +53,43 @@ fn edge_distance(design: &common::Design, params: &Value, profile: &common::Prof
     edge_distance::check(design, params["factor"].as_f64(), profile, params["debug"].as_bool().unwrap_or(false))
 }
 
-/// Every rule ported so far, results merged under the rule names (the shape of `design_rules.check` "rules").
-fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile, material: Option<&thread_depth::Material>) -> Result<Value, PluginError> {
+/// The result of one rule under its name. Moved: `json!` would copy it while the design is still in memory (mechvane/mechvane#11).
+fn only(rule: &str, result: Value) -> Value { Value::Object([(rule.to_string(), result)].into_iter().collect()) }
+
+/// Each finding carries the source of its rule, about a kilobyte. While the rules of `all-rules` run each source is kept once, in this list, and the
+/// findings hold its number; `restore` gives them their own again (mechvane/mechvane#11).
+#[derive(Default)]
+struct Sources(Vec<Value>);
+
+impl Sources {
+    fn keep(&mut self, mut rule: Value) -> Value {
+        for source in rule["findings"].as_array_mut().into_iter().flatten().filter_map(|f| f.get_mut("source")) {
+            let at = self.0.iter().position(|s| s == source).unwrap_or_else(|| { self.0.push(source.clone()); self.0.len() - 1 });
+            *source = json!(at);
+        }
+        rule
+    }
+
+    /// Stops when the memory is full; `enough_memory` then ends the run.
+    fn restore(&self, rules: &mut Value) {
+        let findings = rules.as_object_mut().into_iter().flat_map(|o| o.values_mut()).filter_map(|r| r.get_mut("findings")?.as_array_mut()).flatten();
+        for source in findings.filter_map(|f| f.get_mut("source")) {
+            let Some(own) = source.as_u64().and_then(|at| self.0.get(at as usize)) else { continue };
+            if !common::room(common::SPARE) { return }
+            *source = own.clone();
+        }
+    }
+}
+
+/// Every rule ported so far, results merged under the rule names (the shape of `design_rules.check` "rules"). The findings hold the numbers of their
+/// sources in `sources`.
+fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile, material: Option<&thread_depth::Material>, sources: &mut Sources) -> Result<Value, PluginError> {
     let design = design;
     let mut out = serde_json::Map::new();
     // a rule that had to stop for want of memory has not found everything
-    let whole = |rule: Value| common::enough_memory().map(|_| rule);
-    let mut ed = whole(edge_distance(&design, params, &profile)?)?;
-    out.insert(edge_distance::RULE.into(), ed[edge_distance::RULE].take());
+    let mut whole = |rule: Value| common::enough_memory().map(|_| sources.keep(rule));
+    let mut ed = edge_distance(&design, params, &profile)?;
+    out.insert(edge_distance::RULE.into(), whole(ed[edge_distance::RULE].take())?);
     // `debug` (the hole groups of edge_distance) stays beside the rules when asked for
     if let Some(d) = ed.get("debug") { out.insert("debug".into(), d.clone()); }
     out.insert(horizontal_hole::RULE.into(), whole(horizontal_hole::check(&design, &profile))?);
@@ -150,7 +179,7 @@ fn written(out: &Value, most: usize) -> Option<String> {
 
 impl Guest for Plugin {
     fn execute(entry: String, params: String) -> Result<String, PluginError> {
-        common::reset_calls();
+        common::reset_calls(entry == "all-rules");
         let params: Value = serde_json::from_str(&params).map_err(|e| invalid("params", e))?;
         let out = match entry.as_str() {
             "hole-edge-distance" => {
@@ -160,19 +189,19 @@ impl Guest for Plugin {
             }
             "min-wall-thickness" => {
                 let (design, profile) = (common::load_design()?, profile_with_material(&params)?);
-                not_checked::beside(min_wall_thickness::RULE, json!({min_wall_thickness::RULE: min_wall_thickness::check(&design, &profile)}), &design, &profile, None)
+                not_checked::beside(min_wall_thickness::RULE, only(min_wall_thickness::RULE, min_wall_thickness::check(&design, &profile)), &design, &profile, None)
             }
-            "horizontal-hole" => json!({horizontal_hole::RULE: horizontal_hole::check(&common::load_design()?, &profile_of(&params)?)}),
-            "countersink-clearance" => json!({countersink_clearance::RULE: countersink_clearance::check(&common::load_design()?)}),
-            "printability" => json!({printability::RULE: printability::check(&common::load_design()?, &profile_of(&params)?)}),
-            "pocket-corner-radius" => json!({pocket_corner_radius::RULE: pocket_corner_radius::check(&common::load_design()?, &profile_or(&params, "cnc_alu")?)}),
+            "horizontal-hole" => only(horizontal_hole::RULE, horizontal_hole::check(&common::load_design()?, &profile_of(&params)?)),
+            "countersink-clearance" => only(countersink_clearance::RULE, countersink_clearance::check(&common::load_design()?)),
+            "printability" => only(printability::RULE, printability::check(&common::load_design()?, &profile_of(&params)?)),
+            "pocket-corner-radius" => only(pocket_corner_radius::RULE, pocket_corner_radius::check(&common::load_design()?, &profile_or(&params, "cnc_alu")?)),
             "undercut" => {
                 let (design, profile) = (common::load_design()?, profile_or(&params, "cnc_alu")?);
-                not_checked::beside(undercut::RULE, json!({undercut::RULE: undercut::check(&design, &profile)}), &design, &profile, None)
+                not_checked::beside(undercut::RULE, only(undercut::RULE, undercut::check(&design, &profile)), &design, &profile, None)
             }
-            "hole-depth-ratio" => json!({hole_depth_ratio::RULE: hole_depth_ratio::check(&common::load_design()?, &profile_of(&params)?)}),
-            "thread-depth" => json!({thread_depth::RULE: thread_depth::check(&common::load_design()?, &profile_of(&params)?, thread_depth::resolve_material(&params)?.as_ref())}),
-            "heat-set-insert" => json!({heat_set_insert::RULE: heat_set_insert::check(&common::load_design()?, &profile_of(&params)?)}),
+            "hole-depth-ratio" => only(hole_depth_ratio::RULE, hole_depth_ratio::check(&common::load_design()?, &profile_of(&params)?)),
+            "thread-depth" => only(thread_depth::RULE, thread_depth::check(&common::load_design()?, &profile_of(&params)?, thread_depth::resolve_material(&params)?.as_ref())),
+            "heat-set-insert" => only(heat_set_insert::RULE, heat_set_insert::check(&common::load_design()?, &profile_of(&params)?)),
             "all-rules" => {
                 let design = common::load_design()?;
                 // the profile is chosen once: `component.metadata` is asked once, and the summary names the profile the rules ran with
@@ -180,8 +209,10 @@ impl Guest for Plugin {
                 let mut profile = common::load_profile(&name, params["build_direction"].as_str())?;
                 let material = thread_depth::resolve_material(&params)?;
                 if let Some(canon) = material.as_ref().and_then(|m| m.canon.as_deref()) { profile.apply_material(canon) }
-                let mut out = all_rules(&design, &params, &profile, material.as_ref())?;
+                let mut sources = Sources::default();
+                let mut out = all_rules(&design, &params, &profile, material.as_ref(), &mut sources)?;
                 let notes = not_checked::notes(&design, &profile, params["factor"].as_f64());
+                sources.restore(&mut out);
                 // The findings panel is a side effect: the returned JSON is the same with or without it, and a host that
                 // refuses the panel calls (headless run, older host) must not turn a good check into an error; it is logged.
                 if !common::room(common::SPARE) { common::enough_memory()? }
@@ -222,6 +253,17 @@ mod tests {
     }
 
     #[test]
+    fn every_finding_gets_its_source_again() {
+        let rule = |sources: [&str; 3]| json!({"status": "fail", "findings": sources.map(|s| json!({"status": "fail", "source": {"url": s}}))});
+        let (a, b) = (rule(["x", "y", "x"]), json!({"status": "ok", "findings": [{"status": "ok"}, {"status": "ok", "source": {"url": "y"}}]}));
+        let mut sources = Sources::default();
+        let mut out = json!({"debug": {"findings": 1}, "a": sources.keep(a.clone()), "b": sources.keep(b.clone())});
+        assert_eq!((sources.0.len(), &out["a"]["findings"][1]["source"]), (2, &json!(1)));
+        sources.restore(&mut out);
+        assert_eq!(out, json!({"debug": {"findings": 1}, "a": a, "b": b}));
+    }
+
+    #[test]
     fn large_result_keeps_warnings_and_failures() {
         let finding = |status: &str, n: usize| json!({"status": status, "message": "x".repeat(n)});
         let out = json!({"undercut": {"status": "fail", "findings": [finding("ok", 200), finding("fail", 9), finding("ok", 200), finding("warn", 9)]}, "verdict": "x"});
@@ -231,6 +273,8 @@ mod tests {
         assert_eq!(less["undercut"], json!({"status": "fail", "findings": [finding("fail", 9), finding("warn", 9)], "ok_count": 2}));
         assert!(less["left_out"].as_str().is_some_and(|t| t.starts_with("2 findings that passed")));
         // the warnings and failures alone are too many: said in words, never shortened
-        assert!(matches!(fitting(out, 100), Err(PluginError::LimitExceeded(t)) if t.contains("its 2 warnings and failures")));
+        assert!(matches!(fitting(out.clone(), 100), Err(PluginError::LimitExceeded(t)) if t.contains("its 2 warnings and failures") && !t.contains("one by one")));
+        common::reset_calls(true);
+        assert!(matches!(fitting(out, 100), Err(PluginError::LimitExceeded(t)) if t.contains("Run the rules one by one")));
     }
 }

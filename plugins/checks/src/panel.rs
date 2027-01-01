@@ -47,17 +47,19 @@ pub fn describe() -> Declarations {
 }
 
 /// A face or edge name to the (body, index) pairs that carry it.
-type Names = HashMap<String, Vec<(String, u64)>>;
+type Names<'a> = HashMap<&'a str, Vec<(&'a str, u64)>>;
 
-/// Names of the faces and edges of every body with their index, as `model.faces` / `model.edges` report them.
-fn name_index(design: &Design) -> (Names, Names) {
-    let (mut faces, mut edges) = (Names::new(), Names::new());
+/// The faces and edges the rows name, of every body with their index, as `model.faces` / `model.edges` report them. Only those: all names of a
+/// large part are more than a megabyte.
+fn name_index<'a>(design: &'a Design, rows: &[(&str, &'a Value)]) -> (Names<'a>, Names<'a>) {
+    let named = |key: &str| rows.iter().filter_map(|(_, f)| Some((f["location"][key].as_str()?, Vec::new()))).collect::<Names<'a>>();
+    let (mut faces, mut edges) = (named("face"), named("edge"));
     for (body, ex) in &design.bodies {
         let Some(b) = body["name"].as_str() else { continue };
         for (list, map) in [(&ex.faces, &mut faces), (&ex.edges, &mut edges)] {
             for f in list {
                 if let (Some(n), Some(i)) = (f["name"].as_str(), f["index"].as_u64()) {
-                    map.entry(n.to_string()).or_default().push((b.to_string(), i));
+                    if let Some(of) = map.get_mut(n) { of.push((b, i)) }
                 }
             }
         }
@@ -76,8 +78,8 @@ fn in_bbox(body: &Value, point: &Value) -> bool {
 fn target(loc: &Value, design: &Design, faces: &Names, edges: &Names) -> Value {
     let pick = |names: &Names, n: &str, t: &str| {
         let cands = names.get(n)?;
-        let by_name = loc["body"].as_str().and_then(|b| cands.iter().find(|(c, _)| c == b));
-        let by_point = || cands.iter().find(|(c, _)| design.bodies.iter().any(|(b, _)| b["name"] == c.as_str() && in_bbox(b, &loc["point"])));
+        let by_name = loc["body"].as_str().and_then(|b| cands.iter().find(|(c, _)| *c == b));
+        let by_point = || cands.iter().find(|(c, _)| design.bodies.iter().any(|(b, _)| b["name"] == *c && in_bbox(b, &loc["point"])));
         by_name.or_else(by_point).or(cands.first()).map(|(b, i)| json!({"t": t, "b": b, "i": i, "n": n}))
     };
     if let Some(n) = loc["face"].as_str() { if let Some(t) = pick(faces, n, "face") { return t } }
@@ -112,7 +114,6 @@ fn clip(s: &str) -> String {
 
 /// Fill the panel from the result of `all-rules` and show it. Errors are the caller's to ignore.
 pub fn publish(result: &Value, design: &Design) -> Result<(), PluginError> {
-    let (faces, edges) = name_index(design);
     let mut rows: Vec<(&str, &Value)> = Vec::new(); // no copies: a large part has thousands, and a run 16 MiB
     for (rule, r) in result.as_object().into_iter().flatten() {
         for f in r["findings"].as_array().into_iter().flatten() { rows.push((rule, f)) }
@@ -122,6 +123,7 @@ pub fn publish(result: &Value, design: &Design) -> Result<(), PluginError> {
     rows.sort_by_key(rank);
     let hidden = rows.len().saturating_sub(MAX_ROWS);
     rows.truncate(MAX_ROWS);
+    let (faces, edges) = name_index(design, &rows);
     let mut cells = Vec::new();
     for (n, &(rule, f)) in rows.iter().enumerate() {
         let loc = &f["location"];
@@ -211,6 +213,25 @@ mod tests {
         assert!(item_of("5:null").is_err());
         assert!(item_of("garbage").is_err());
         assert!(item_of(r#"1:{"t":"face","b":"A"}"#).is_err());
+    }
+
+    #[test]
+    fn a_row_finds_its_face() {
+        // two bodies, 100 mm apart, with a face of the same name
+        let mut design = common::load_design().unwrap();
+        let (mut other, ex) = common::load_design().unwrap().bodies.remove(0);
+        other["name"] = json!("Copy");
+        other["bbox"] = json!({"min": [100, 0, 0], "max": [120, 20, 5]});
+        design.bodies.push((other, ex));
+        for (k, (_, ex)) in design.bodies.iter_mut().enumerate() { ex.faces[0]["index"] = json!(4 + k) }
+        let face = |b: &str, i: usize| json!({"t": "face", "b": b, "i": i, "n": "F1:side:0"});
+        for (loc, want) in [(json!({"face": "F1:side:0", "point": [1, 1, 1]}), face("Plate", 4)), (json!({"face": "F1:side:0", "point": [101, 1, 1]}), face("Copy", 5)),
+                            (json!({"face": "F1:side:0", "body": "Copy"}), face("Copy", 5)), (json!({"face": "F1:side:0"}), face("Plate", 4)),
+                            (json!({"face": "gone", "body": "Plate"}), json!({"t": "body", "b": "Plate"})), (json!({"edge": "gone"}), json!(null))] {
+            let finding = json!({"location": loc});
+            let (faces, edges) = name_index(&design, &[("undercut", &finding)]);
+            assert_eq!(target(&finding["location"], &design, &faces, &edges), want, "{finding}");
+        }
     }
 
     #[test]
