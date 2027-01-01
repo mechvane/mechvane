@@ -925,6 +925,15 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
         there = material([middle, *ring])
         if there is not None and not any(there):
             raise ValueError("the middle of this face lies in a cutout, a hole there would remove nothing. Place the hole with solid.hole at a position")
+
+    # Recognize the disc before parallel sides of a tab can be mistaken for opposite sides of the face.
+    if not circle and largest:  # a disc with ears: more than half of its edge is left, and the material lies within it (#501)
+        r, mid = largest[:2]
+        left = sum(c[2]["length"] for c in circles if abs(c[0] - r) < 1e-4 and g.norm(g.sub(c[1], mid)) < 1e-4)
+        if left > 1.01 * math.pi * r:
+            way = g.unit(g.sub(largest[2]["mid"], mid))
+            if material([g.add(mid, g.scale(way, r - 1e-2)), g.add(mid, g.scale(way, r + 1e-2))]) == [True, False]:
+                circle = largest
     best = None
     for i, a in enumerate(lines):
         da = g.unit(g.sub(a["end"], a["start"]))
@@ -955,13 +964,6 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
             {"command": "solid.hole", "params": hole},
         ]
 
-    if not circle and largest:  # a disc with ears: more than half of its edge is left, and the material lies within it (#501)
-        r, mid = largest[:2]
-        left = sum(c[2]["length"] for c in circles if abs(c[0] - r) < 1e-4 and g.norm(g.sub(c[1], mid)) < 1e-4)
-        if left > 1.01 * math.pi * r:
-            way = g.unit(g.sub(largest[2]["mid"], mid))
-            if material([g.add(mid, g.scale(way, r - 1e-2)), g.add(mid, g.scale(way, r + 1e-2))]) == [True, False]:
-                circle = largest
     if circle:
         clear(circle[1])
         circ_radius, circ_center, circ_edge = circle
