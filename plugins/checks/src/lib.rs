@@ -57,8 +57,8 @@ fn edge_distance(design: &common::Design, params: &Value, profile: &common::Prof
 fn all_rules(design: &common::Design, params: &Value, profile: &common::Profile, material: Option<&thread_depth::Material>) -> Result<Value, PluginError> {
     let design = design;
     let mut out = serde_json::Map::new();
-    let ed = edge_distance(&design, params, &profile)?;
-    out.insert(edge_distance::RULE.into(), ed[edge_distance::RULE].clone());
+    let mut ed = edge_distance(&design, params, &profile)?;
+    out.insert(edge_distance::RULE.into(), ed[edge_distance::RULE].take());
     // `debug` (the hole groups of edge_distance) stays beside the rules when asked for
     if let Some(d) = ed.get("debug") { out.insert("debug".into(), d.clone()); }
     out.insert(horizontal_hole::RULE.into(), horizontal_hole::check(&design, &profile));
@@ -107,6 +107,30 @@ fn add_verdict(out: &mut Value, design: &common::Design, profile: &str, notes: V
     out["summary"] = json!(summary);
 }
 
+/// The most a run may return; SolidCraft drops a larger result and with it the whole run.
+const MAX_RESULT: usize = 1 << 20;
+
+/// The result as text. One that is too large goes without the findings that passed, as `design_rules.check` gives it without `verbose`: they are
+/// counted in `ok_count`, and `left_out` says so (mechvane/mechvane#11).
+fn fitting(mut out: Value, most: usize) -> Result<String, PluginError> {
+    let text = out.to_string();
+    if text.len() <= most { return Ok(text) }
+    let (mut passed, mut left) = (0, 0);
+    for r in out.as_object_mut().into_iter().flat_map(|o| o.values_mut()) {
+        let Some(findings) = r.get_mut("findings").and_then(Value::as_array_mut) else { continue };
+        let all = findings.len();
+        findings.retain(|f| f["status"] != "ok");
+        let ok = all - findings.len();
+        (passed, left) = (passed + ok, left + findings.len());
+        r["ok_count"] = json!(ok);
+    }
+    out["left_out"] = json!(format!("{passed} findings that passed are only counted (ok_count): with them the result is larger than the 1 MiB one plugin run may return"));
+    let text = out.to_string();
+    if text.len() <= most { return Ok(text) }
+    Err(PluginError::LimitExceeded(format!("this part is too large for one run: its {left} warnings and failures are more than the 1 MiB one plugin run may \
+                                            return. Run the rules one by one, or check a part with fewer copies of the same feature")))
+}
+
 impl Guest for Plugin {
     fn execute(entry: String, params: String) -> Result<String, PluginError> {
         common::reset_calls();
@@ -151,7 +175,7 @@ impl Guest for Plugin {
             panel::SELECT_ENTRY => panel::select(&params),
             _ => return Err(invalid("entry", format!("no entry `{entry}`"))),
         };
-        Ok(out.to_string())
+        fitting(out, MAX_RESULT)
     }
 }
 
@@ -168,3 +192,21 @@ impl exports::craft::plugin::ui_provider::Guest for Plugin {
 }
 
 export!(Plugin);
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn large_result_keeps_warnings_and_failures() {
+        let finding = |status: &str, n: usize| json!({"status": status, "message": "x".repeat(n)});
+        let out = json!({"undercut": {"status": "fail", "findings": [finding("ok", 200), finding("fail", 9), finding("ok", 200), finding("warn", 9)]}, "verdict": "x"});
+        // one that fits stays as it is
+        assert_eq!(fitting(out.clone(), 1 << 20).ok(), Some(out.to_string()));
+        let less: Value = serde_json::from_str(&fitting(out.clone(), 450).unwrap_or_default()).unwrap_or_default();
+        assert_eq!(less["undercut"], json!({"status": "fail", "findings": [finding("fail", 9), finding("warn", 9)], "ok_count": 2}));
+        assert!(less["left_out"].as_str().is_some_and(|t| t.starts_with("2 findings that passed")));
+        // the warnings and failures alone are too many: said in words, never shortened
+        assert!(matches!(fitting(out, 100), Err(PluginError::LimitExceeded(t)) if t.contains("its 2 warnings and failures")));
+    }
+}

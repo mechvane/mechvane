@@ -113,18 +113,17 @@ fn clip(s: &str) -> String {
 /// Fill the panel from the result of `all-rules` and show it. Errors are the caller's to ignore.
 pub fn publish(result: &Value, design: &Design) -> Result<(), PluginError> {
     let (faces, edges) = name_index(design);
-    let mut rows: Vec<Value> = Vec::new();
+    let mut rows: Vec<(&str, &Value)> = Vec::new(); // no copies: a large part has thousands, and a run 16 MiB
     for (rule, r) in result.as_object().into_iter().flatten() {
-        for f in r["findings"].as_array().into_iter().flatten() { rows.push(json!([rule, f])) }
+        for f in r["findings"].as_array().into_iter().flatten() { rows.push((rule, f)) }
     }
     // failures first, then warnings, then the rest; the order of the rules is kept within each
-    let rank = |r: &Value| match r[1]["status"].as_str() { Some("fail") => 0, Some("warn") => 1, _ => 2 };
+    let rank = |r: &(&str, &Value)| match r.1["status"].as_str() { Some("fail") => 0, Some("warn") => 1, _ => 2 };
     rows.sort_by_key(rank);
     let hidden = rows.len().saturating_sub(MAX_ROWS);
     rows.truncate(MAX_ROWS);
     let mut cells = Vec::new();
-    for (n, row) in rows.iter().enumerate() {
-        let (rule, f) = (row[0].as_str().unwrap_or(""), &row[1]);
+    for (n, &(rule, f)) in rows.iter().enumerate() {
         let loc = &f["location"];
         let t = target(loc, design, &faces, &edges);
         let at = loc["face"].as_str().or(loc["edge"].as_str()).or(loc["body"].as_str()).unwrap_or("-");
@@ -145,7 +144,7 @@ pub fn publish(result: &Value, design: &Design) -> Result<(), PluginError> {
         let p = |k: &str| format!("/findings/{}/{k}", rows.len());
         cells.push(text(p("id"), format!("{}:null", rows.len())));
         cells.push(text(p("status"), "INFO"));
-        cells.push(text(p("message"), format!("{hidden} more findings not shown (the JSON result has all of them)")));
+        cells.push(text(p("message"), format!("{hidden} more findings not shown (the JSON result has them, beyond 1 MiB only the number of those that passed)")));
     }
     ui::clear_data(PANEL)?;
     ui::set_data(PANEL, &cells)?;
