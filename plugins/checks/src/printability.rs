@@ -20,10 +20,10 @@ fn direction_label(d: V) -> String {
 
 /// design_rules `_check_body` rule 3, curved faces: SolidCraft measures them, faces of holes have their own rules.
 fn curved(body: &Value, ex: &Extracted, d: V, max_oh: f64, label: &str, timeline: &Map<String, Value>, src: &Value, findings: &mut Vec<Value>) {
-    let of_hole = |name: &str| ex.holes.iter().any(|h| h.faces.iter().any(|f| f == name))
+    let of_hole = |name: &str| ex.is_hole_face(name)
         || feature_id(name).and_then(|id| timeline.get(&id.to_string())).is_some_and(|f| f["type"] == "HoleFeature");
     let name_of = |f: &Value| f["name"].as_str().unwrap_or_default().to_string();
-    let names: Vec<String> = ex.faces.iter().filter(|f| v(&f["plane_normal"]).is_none()).map(name_of).filter(|n| !of_hole(n)).collect();
+    let names: std::collections::HashSet<String> = ex.faces.iter().filter(|f| v(&f["plane_normal"]).is_none()).map(name_of).filter(|n| !of_hole(n)).collect();
     if names.is_empty() { return }
     let report = run("inspect.overhang.report", json!({"body": body["name"], "direction": d, "angle": max_oh, "angle_tolerance_deg": TOL}));
     let unmeasured = match &report {

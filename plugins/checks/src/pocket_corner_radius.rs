@@ -74,12 +74,12 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                 }
             }
             // rounds that are no fillet between two flat walls (drawn in the sketch, slot ends)
-            let known: Vec<String> = findings[first..].iter().filter_map(|f: &Value| f["location"]["face"].as_str().map(str::to_string))
+            let known: std::collections::HashSet<String> = findings[first..].iter().filter_map(|f: &Value| f["location"]["face"].as_str().map(str::to_string))
                 .chain(ex.holes.iter().flat_map(|h| h.faces.clone())).collect();
             let radius = |f: &Value| f["cylinder"]["radius"].as_f64();
             let small = |f: &Value| radius(f).is_some_and(|r| r < min_r - 1e-4)
                 && v(&f["cylinder"]["axis"]).is_some_and(|a| dot(a, tool).abs() > 0.9)
-                && !known.iter().any(|k| f["name"] == k.as_str());
+                && !f["name"].as_str().is_some_and(|n| known.contains(n));
             if ex.faces.iter().any(small) {
                 let report = run("inspect.machinability", json!({"body": body["name"], "setups": [tool], "min_internal_radius_mm": min_r}));
                 let unmeasured = report.as_ref().err().map(reason);
