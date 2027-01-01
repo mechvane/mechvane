@@ -16660,6 +16660,17 @@ def opposed_holes_checks(tmp):
     ears = [cmd("solid.cylinder", base=[x, 0, 0], diameter=16, height=8, operation="join") for x in (32, -32)]
     got = [middle(disc, *ears[:n], at=(5, 5)) for n in (1, 2)]
     ok("centred hole (#501): a disc with one or two round ears keeps its middle", got == [[[0, 0]]] * 2, got)
+    tab = cmd("solid.box", length=30, width=20, height=8, corner=[20, -10, 0], operation="join")
+    got = middle(disc, tab, at=(-15, 5))
+    ok("centred hole (#10): a rectangular tab leaves the hole on the disc axis", got == [[0, 0]], got)
+    wide = cmd("solid.box", length=100, width=60, height=8)
+    corners = [cmd("solid.cylinder", base=[x, y, 0], diameter=20, height=8, operation="join") for x, y in ((0, 0), (100, 60), (100, 0), (0, 60))]
+    bar = [cmd("solid.box", length=100, width=10, height=8, corner=[0, -5, 0]),
+           *(cmd("solid.cylinder", base=[x, 0, 0], diameter=30, height=8, operation="join") for x in (0, 100))]
+    got = [middle(wide, *corners, at=(50, 30)), middle(wide, *corners[:2], at=(50, 30)), middle(*bar, at=(50, 1)),
+           middle(cmd("solid.box", length=100, width=20, height=8), cmd("solid.cylinder", base=[0, 0, 0], diameter=24, height=8, operation="join"), at=(50, 10))]
+    ok("centred hole (#513): round ears at the corners of a plate or discs at both ends of a bar leave the hole in its middle",
+       got == [[[50, 30]], [[50, 30]], [[50, 0]], [[53, 10]]], got)
     square = cmd("solid.box", length=100, width=100, height=8)
     got = [middle(plate, cut(30, 10, 40, 30), at=(10, 12)), middle(square, cut(30, 30, 70, 70), cut(36, 11, 8, 8), cut(66, 11, 8, 8), at=(15, 50))]
     said = middle(disc, *(cmd("solid.cylinder", base=[30 * math.cos(k * 2.0944), 30 * math.sin(k * 2.0944), 0], diameter=36, height=8, operation="join") for k in range(3)))
@@ -18261,7 +18272,7 @@ def audit_neon_checks(tmp):
 
 def queue_guard_checks(tmp):
     """tools/gemini_queue.sh guards for the stand-in review: cg_rest takes the lower of the weekly and five-hour value of the
-    agy pot, claude_use reads the subscription use from the statusline file (stale or finished week = unknown);
+    agy pot, claude_use reads the subscription use from the newer of the statusline file and the dashboard's (stale or finished week = unknown);
     tools/gate.py recommends_merge reads only the reviewer's own section."""
     import importlib.util, re, shutil, subprocess as sp, time
     queue = Path(__file__).resolve().parents[2] / "tools" / "gemini_queue.sh"
@@ -18275,8 +18286,11 @@ def queue_guard_checks(tmp):
                      "Gemini 4 Argon\\tGemini 4 Argon Weekly Limit\\t12%%\\tx\\nClaude and GPT models\\tWeekly Limit Remaining\\t100%%\\tx\\n"
                      "Claude and GPT models\\tFive Hour Limit Remaining\\t7%%\\tx\\n'\n")
     quota.chmod(0o755)
-    def use(at_offset, week, five, resets_in):
-        (root / "home" / ".claude" / "rate_limits.json").write_text(json.dumps({"at": time.time() - at_offset, "rate_limits": {
+    board = root / "home" / ".cache" / "leitstand" / "claude-limits.json"
+    board.parent.mkdir(parents=True)
+
+    def use(at_offset, week, five, resets_in, path=root / "home" / ".claude" / "rate_limits.json"):
+        path.write_text(json.dumps({"at": time.time() - at_offset, "rate_limits": {
             "five_hour": {"used_percentage": five, "resets_at": time.time() + 3600},
             "seven_day": {"used_percentage": week, "resets_at": time.time() + resets_in}}}))
         return sp.run(["bash", "-c", fns + "\nclaude_use"], capture_output=True, text=True,
@@ -18353,6 +18367,26 @@ def queue_guard_checks(tmp):
     ok("queue guards: cg_rest is the lower of weekly and five-hour (7, not 100); claude_use reads week and five-hour use, and is "
        "empty for a stale file, a finished week and a missing file",
        cg == "7" and fresh == "96 33" and stale == "" and over == "" and missing == "", f"{cg!r} {fresh!r} {stale!r} {over!r} {missing!r}")
+    use(3600, 86, 26, 86400)
+    both = [use(60, 90, 68, 86400, board), use(30, 91, 70, 86400), use(7 * 3600, 86, 26, 86400), use(60, 91, 70, -10)]
+    use(-3600, 10, 10, 86400, board)  # a time that is still to come is no reading
+    both.append(use(60, 91, 71, 86400))
+    board.write_text('{"at": 1')
+    both.append(use(60, 92, 71, 86400))
+    board.write_text(json.dumps({"at": time.time(), "rate_limits": {"seven_day": None, "five_hour": None}}))
+    both.append(use(60, 93, 72, 86400))
+    board.unlink()
+    both.append(use(60, 94, 73, 86400))
+    ok("queue guards (#576): claude_use takes the newer valid reading of the status line and the dashboard; a stale, finished, half-written "
+       "or missing one leaves the other", both == ["90 68", "91 70", "90 68", "90 68", "91 71", "92 71", "93 72", "94 73"], both)
+    first = root / "home" / ".claude" / "rate_limits.json"
+    use(60, 95, 74, 86400, board)
+    alone = []
+    for content in ('{"at": 1', "null", None):
+        first.write_text(content) if content else first.unlink()
+        alone.append(sp.run(["bash", "-c", fns + "\nclaude_use"], capture_output=True, text=True,
+                            env={**os.environ, "HOME": str(root / "home")}).stdout.strip())
+    ok("queue guards (#576): with the status line's file broken or missing the dashboard's counts", alone == ["95 74"] * 3, alone)
     # #155/#255: the review chain, cut out of the queue and run with stubs: Neon first, then Hydrogen xhigh and Carbon when a
     # call fails, nothing when the general pot is low or all three fail (then the stand-ins take over)
     start = text.index("  # Gemini review: diff plus")

@@ -925,6 +925,15 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
         there = material([middle, *ring])
         if there is not None and not any(there):
             raise ValueError("the middle of this face lies in a cutout, a hole there would remove nothing. Place the hole with solid.hole at a position")
+
+    def disc(c: tuple) -> bool:
+        """Whether more than half of this circle's edge is left and the material lies within it: a disc with ears or a tab (#501)."""
+        r, mid = c[:2]
+        left = sum(o[2]["length"] for o in circles if abs(o[0] - r) < 1e-4 and g.norm(g.sub(o[1], mid)) < 1e-4)
+        if left <= 1.01 * math.pi * r:
+            return False
+        way = g.unit(g.sub(c[2]["mid"], mid))
+        return material([g.add(mid, g.scale(way, r - 1e-2)), g.add(mid, g.scale(way, r + 1e-2))]) == [True, False]
     best = None
     for i, a in enumerate(lines):
         da = g.unit(g.sub(a["end"], a["start"]))
@@ -934,6 +943,11 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
                 gap = g.norm(g.sub(g.sub(b["mid"], a["mid"]), g.scale(da, g.dot(g.sub(b["mid"], a["mid"]), da))))
                 if gap > 1e-6 and (not notched and not circle or outside(a, b, da)) and (best is None or a["length"] + b["length"] > best[0]):
                     best = (a["length"] + b["length"], a, b, da)
+    if not circle and largest and (best is None or all(g.dist_to_line(largest[1], e["mid"], best[3]) < largest[0] - 1e-4 for e in best[1:3])) and disc(largest):
+        # the two sides of a tab both run into the disc, they are not those of the face (#513); a round ear at a corner of a plate
+        # reaches only one side, and a bar between two discs of similar size has its middle between them
+        if best is None or not any(c[0] >= largest[0] / 2 and g.norm(g.sub(c[1], largest[1])) > 1e-4 and disc(c) for c in circles):
+            best, circle = None, largest
     if best is not None:
         _, ea, eb, xd = best
         clear(g.scale(g.add(ea["mid"], eb["mid"]), 0.5))
@@ -955,13 +969,6 @@ def centred_hole_commands(doc, params: dict) -> list[dict]:
             {"command": "solid.hole", "params": hole},
         ]
 
-    if not circle and largest:  # a disc with ears: more than half of its edge is left, and the material lies within it (#501)
-        r, mid = largest[:2]
-        left = sum(c[2]["length"] for c in circles if abs(c[0] - r) < 1e-4 and g.norm(g.sub(c[1], mid)) < 1e-4)
-        if left > 1.01 * math.pi * r:
-            way = g.unit(g.sub(largest[2]["mid"], mid))
-            if material([g.add(mid, g.scale(way, r - 1e-2)), g.add(mid, g.scale(way, r + 1e-2))]) == [True, False]:
-                circle = largest
     if circle:
         clear(circle[1])
         circ_radius, circ_center, circ_edge = circle
