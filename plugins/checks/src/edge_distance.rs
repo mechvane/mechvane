@@ -28,6 +28,7 @@ fn check_body(body: &Value, ex: &Extracted, factor: Option<f64>, profile: &Profi
     let mut out: Vec<Value> = ex.guess_finding(RULE, body).or(unasked.as_ref().map(|why| edges_unasked(RULE, body, why))).into_iter().collect();
     if !source.is_null() { for f in &mut out { f["source"] = source.clone() } }
     for (h, dd) in ex.holes.iter().chain(ex.open_rounds.iter()).zip(dists) {
+        if !room(SPARE) { break }
         let Some(dist) = &dd.dist else { continue }; // an open round with no wall in reach on its closed side
         if h.has_cbore() { continue } // head recess: its bore counts
         if dist.edge_dist.is_infinite() { continue }
@@ -67,11 +68,10 @@ pub fn check(design: &Design, factor: Option<f64>, profile: &Profile, want_debug
     let mut debug = Vec::new();
     for (body, ex) in &design.bodies {
         findings.extend(check_body(body, ex, factor, profile, &source));
-        debug.extend(ex.debug.iter().cloned());
+        if want_debug { debug.extend(ex.debug.iter().cloned()) }
     }
-    let status = if findings.iter().any(|f| f["status"] == "fail") { "fail" }
-        else if findings.iter().any(|f| f["status"] == "warn") { "warn" } else { "ok" };
-    let mut out = json!({RULE: {"status": status, "findings": findings}});
+    let mut out = json!({});
+    out[RULE] = rule_result(findings);
     if want_debug { out["debug"] = json!(debug) }
     Ok(out)
 }

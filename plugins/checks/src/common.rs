@@ -20,12 +20,10 @@ pub fn scale(a: V, s: f64) -> V { [a[0] * s, a[1] * s, a[2] * s] }
 pub fn cross(a: V, b: V) -> V { [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]] }
 pub fn norm(a: V) -> f64 { dot(a, a).sqrt() }
 pub fn unit(a: V) -> V { let n = norm(a); if n > 0.0 { scale(a, 1.0 / n) } else { a } }
-pub fn dist_to_line(p: V, origin: V, axis: V) -> f64 {
-    let a = unit(axis);
-    let d = sub(p, origin);
-    norm(sub(d, scale(a, dot(d, a))))
-}
-pub fn parallel(a: V, b: V, tol: f64) -> bool { norm(cross(unit(a), unit(b))) < tol }
+pub fn dist_to_line(p: V, origin: V, axis: V) -> f64 { off_line(sub(p, origin), unit(axis)) }
+/// `dist_to_line` from a point `d` beside the origin to a line along the unit vector `a`, for loops that have it already.
+pub fn off_line(d: V, a: V) -> f64 { norm(sub(d, scale(a, dot(d, a)))) }
+pub fn parallel(a: V, b: V, tol: f64) -> bool { a == b || norm(cross(unit(a), unit(b))) < tol } // most pairs of holes share their axis
 // Python round() takes ties to even
 pub fn round4(x: f64) -> f64 { (x * 1e4).round_ties_even() / 1e4 }
 
@@ -78,10 +76,40 @@ pub const MAX_CALLS: usize = 256;
 /// Kept for the panel at the end of a run and for `run_kept`.
 pub const PANEL_CALLS: usize = 16;
 thread_local!(static CALLS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) });
-pub fn reset_calls() { CALLS.with(|c| c.set(0)) }
+/// At the start of a run; `all`: it runs every rule.
+pub fn reset_calls(all: bool) { CALLS.with(|c| c.set(0)); FULL.with(|f| f.set(false)); ALL.with(|a| a.set(all)) }
 
 /// Commands given so far in this run.
 pub fn calls() -> usize { CALLS.with(|c| c.get()) }
+
+thread_local!(static FULL: std::cell::Cell<bool> = const { std::cell::Cell::new(false) });
+thread_local!(static ALL: std::cell::Cell<bool> = const { std::cell::Cell::new(false) });
+/// `memory_mib` of plugin.json in bytes: a run cannot ask for it.
+pub const MEMORY: usize = 16 << 20;
+/// Kept free for what is not asked for by itself: a finding, one answer to 256 points, the words at the end.
+pub const SPARE: usize = 128 << 10;
+
+/// Whether the memory of the run can still grow by this much. When it cannot, nothing large is begun any more and the run ends with `enough_memory`:
+/// once it asks for too much, SolidCraft stops it with words that do not say what to do with the part (mechvane/mechvane#11).
+pub fn room(bytes: usize) -> bool {
+    #[cfg(target_arch = "wasm32")]
+    let used = core::arch::wasm32::memory_size::<0>() << 16;
+    #[cfg(not(target_arch = "wasm32"))]
+    let used = 0;
+    if used + bytes > MEMORY { FULL.with(|f| f.set(true)) }
+    !FULL.with(|f| f.get())
+}
+
+/// An error once `room` had to say no: whatever was found until then is not all of it.
+pub fn enough_memory() -> Result<(), PluginError> {
+    if FULL.with(|f| f.get()) { Err(too_large("it needs more than the memory one plugin run may use")) } else { Ok(()) }
+}
+
+/// What a part gets that one run cannot check, and what to do instead.
+pub fn too_large(why: &str) -> PluginError {
+    let what = if ALL.with(|a| a.get()) { "Run the rules one by one, or check" } else { "Check" };
+    PluginError::LimitExceeded(format!("this part is too large for one run: {why}. {what} a copy of the part with fewer repeats of the same feature"))
+}
 
 pub fn run(cmd: &str, args: Value) -> Result<Value, PluginError> {
     // the app would stop the run and every rule with it; a refused command is one the rules know how to report (#422)
@@ -146,16 +174,17 @@ pub fn cyl_of(f: &Value) -> Option<Cyl> {
 pub fn group_cylinders(faces: &[Cyl]) -> Vec<Vec<Cyl>> {
     let mut groups = Vec::new();
     let mut used = vec![false; faces.len()];
+    let ways: Vec<V> = faces.iter().map(|f| unit(f.axis)).collect();
     for i in 0..faces.len() {
         if used[i] { continue }
         let c1 = &faces[i];
         let mut grp = vec![c1.clone()];
         used[i] = true;
-        for j in 0..faces.len() {
+        for j in i + 1..faces.len() {
             if used[j] { continue }
             let c2 = &faces[j];
-            if parallel(c1.axis, c2.axis, 1e-3) && dist_to_line(c1.origin, c2.origin, c2.axis) < 0.05
-                && (c1.radius - c2.radius).abs() < 0.05 {
+            if (c1.radius - c2.radius).abs() < 0.05 && off_line(sub(c1.origin, c2.origin), ways[j]) < 0.05
+                && parallel(c1.axis, c2.axis, 1e-3) {
                 grp.push(c2.clone());
                 used[j] = true;
             }
@@ -467,6 +496,7 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
     let mut is_hole = vec![false; groups.len()];
     let mut guessed = None; // why SolidCraft could not say on which side the material is
     let mut ambiguous = Vec::new();
+    let on_axis: Vec<(V, &Value)> = threads.iter().filter_map(|th| Some((v(&th["axis_point"])?, th))).collect();
     for (idx, grp) in groups.iter().enumerate() {
         let feat = group_feature(grp).and_then(|id| timeline.get(&id.to_string())).cloned().unwrap_or(Value::Null);
         let ftype = feat["type"].as_str().unwrap_or("");
@@ -480,7 +510,7 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
         if grp.iter().any(|f| f.name.contains(":bore:") || f.name.contains(":cut:")) { is_hole[idx] = true; continue }
         if grp.iter().any(|f| f.name.to_lowercase().contains("hole")) { is_hole[idx] = true; continue }
         let (p0, axis) = (grp[0].origin, unit(grp[0].axis));
-        if threads.iter().any(|th| thread_in_group(th, grp, body)) { is_hole[idx] = true; continue }
+        if on_axis.iter().any(|(p, th)| dist_to_line(*p, p0, axis) < 0.05 && thread_in_group(th, grp, body)) { is_hole[idx] = true; continue }
         if let (Some(n), Some(pt)) = (grp[0].normal, grp[0].point.or(grp[0].centroid)) {
             let p_axis = add(p0, scale(axis, dot(sub(pt, p0), axis)));
             let s = dot(n, sub(pt, p_axis));
@@ -595,22 +625,28 @@ impl Hole {
     pub fn has_cbore(&self) -> bool { self.head_recess || self.faces.iter().any(|f| f.contains(":cbore:")) }
 }
 
+/// An internal thread of `model.threads` as a stretch of its axis, read once: every hole is compared with all of them.
+pub struct ThreadLine { pub index: usize, pub point: V, pub axis: Option<V>, pub start: f64, pub end: f64 }
+
+pub fn thread_lines(threads: &[Value]) -> Vec<ThreadLine> {
+    threads.iter().enumerate().filter(|(_, th)| th["internal"].as_bool() == Some(true)).filter_map(|(index, th)| Some(ThreadLine {
+        index, point: v(&th["axis_point"])?, axis: v(&th["axis"]), start: th["start"].as_f64().unwrap_or(0.0), end: th["end"].as_f64().unwrap_or(0.0),
+    })).collect()
+}
+
 /// The thread match of `_extract_holes`: internal threads on the hole's axis with an axial overlap; each thread goes to at most
 /// one hole, the highest overlap first (then the thread nearest the hole's centre).
 fn match_threads(holes: &mut [Hole], threads: &[Value]) {
     let mut cands: Vec<(f64, f64, usize, usize)> = Vec::new();
+    let lines = thread_lines(threads);
     for (hi, h) in holes.iter().enumerate() {
         let c_proj = dot(h.center, h.axis);
         let (h_min, h_max) = (c_proj - h.length / 2.0, c_proj + h.length / 2.0);
-        for (ti, th) in threads.iter().enumerate() {
-            if th["internal"].as_bool() != Some(true) { continue }
-            let th_axis = v(&th["axis"]);
-            if th_axis.is_some_and(|a| !parallel(a, h.axis, 1e-3)) { continue }
-            let Some(ap) = v(&th["axis_point"]) else { continue };
-            if dist_to_line(ap, h.center, h.axis) >= 0.05 { continue }
+        for &ThreadLine { index: ti, point: ap, axis: th_axis, start, end } in &lines {
+            if dist_to_line(ap, h.center, h.axis) >= 0.05 || th_axis.is_some_and(|a| !parallel(a, h.axis, 1e-3)) { continue }
             let t_axis = th_axis.map(unit).unwrap_or(h.axis);
-            let at = |k: &str| add(ap, scale(t_axis, th[k].as_f64().unwrap_or(0.0)));
-            let (a, b) = (dot(at("start"), h.axis), dot(at("end"), h.axis));
+            let at = |t: f64| add(ap, scale(t_axis, t));
+            let (a, b) = (dot(at(start), h.axis), dot(at(end), h.axis));
             let (t_min, t_max) = (a.min(b), a.max(b));
             let overlap = h_max.min(t_max) - h_min.max(t_min);
             let axial = ((t_min + t_max) / 2.0 - c_proj).abs();
@@ -641,26 +677,30 @@ pub fn truthy(x: &Value) -> bool {
     }
 }
 
+/// A face that is no cylinder and so can be the floor of a hole, read once for all holes.
+#[derive(Clone, Copy)]
+struct Floor<'a> { name: &'a str, point: Option<V>, cone: bool }
+
 /// The blind-hole test of `_extract_holes`: a hole feature with a `depth` (and no `to`) is blind when it has an end cap face
 /// (not the floor of a counterbore or countersink); any other feature is blind when it has a non-cylindrical face.
 /// Sheet metal bends (`:bend.inner:`) are no holes, see geometry.is_bend_face; a profile hole of a plate is no blind hole, see geometry.has_floor (#391).
-fn blind_hole(faces: &[Value], fid: Option<i64>, feature: &Value, center: V, axis: V, radius: f64, length: f64) -> bool {
+fn blind_hole(floors: &[Floor], fid: Option<i64>, feature: &Value, center: V, axis: V, radius: f64, length: f64) -> bool {
     let prefix = fid.map(|id| format!("F{id}:"));
-    let own = |f: &Value| prefix.as_ref().is_some_and(|p| f["name"].as_str().is_some_and(|n| n.starts_with(p)));
+    let own = |f: &Floor| prefix.as_ref().is_some_and(|p| f.name.starts_with(p));
     if feature["type"].as_str() == Some("HoleFeature") {
         let defn = &feature["definition"];
         if defn.get("depth").is_some() && defn.get("to").is_none() {
-            return faces.iter().filter(|f| own(f) && !truthy(&f["cylinder"])).any(|f| { let n = f["name"].as_str().unwrap_or(""); !n.contains(":cbore:") && !n.contains(":csink:") });
+            return floors.iter().any(|f| own(f) && !f.name.contains(":cbore:") && !f.name.contains(":csink:"));
         }
         false
     } else {
-        faces.iter().filter(|f| !truthy(&f["cylinder"])).any(|f| {
+        floors.iter().any(|f| {
             // on the face; the centroid of a plate around a central hole lies in the hole
-            let Ok(p) = serde_json::from_value::<V>(f["point"].clone()) else { return false };
+            let Some(p) = f.point else { return false };
             let v = sub(p, center);
             let t = dot(v, axis);
             let radial = sub(v, scale(axis, t));
-            dot(radial, radial).sqrt() < radius - 1e-3 && (own(f) || t.abs() <= length / 2.0 + 0.05)
+            dot(radial, radial).sqrt() < radius - 1e-3 && (t.abs() <= length / 2.0 + 0.05 || own(f))
         })
     }
 }
@@ -671,7 +711,7 @@ fn mark_steps(holes: &mut [Hole]) {
     for i in 0..holes.len() {
         for k in 0..holes.len() {
             let (h, o) = (&holes[i], &holes[k]);
-            if o.radius >= h.radius - 0.05 || !parallel(h.axis, o.axis, 1e-3) || dist_to_line(o.center, h.center, h.axis) >= 0.05
+            if o.radius >= h.radius - 0.05 || dist_to_line(o.center, h.center, h.axis) >= 0.05 || !parallel(h.axis, o.axis, 1e-3)
                 || (dot(sub(o.center, h.center), h.axis).abs() - (h.length + o.length) / 2.0).abs() >= 0.05 { continue }
             let recess = h.thread.is_none() && !truthy(&h.feature["definition"]["thread"]) && o.thread.is_none()
                 && !crate::heat_set_insert::name_marks_insert(h.feature["name"].as_str().unwrap_or(""))
@@ -685,22 +725,23 @@ fn mark_steps(holes: &mut [Hole]) {
 /// design_rules._bare_countersinks: hole features whose countersink is as deep as the material or deeper (#476), as holes of the
 /// diameter their feature names (one that `eval_length` cannot read: that of the cone's narrow end, marked `unread`).
 /// A countersink whose bore is there goes to the bore as `csink` (#510).
-fn bare_countersinks(faces: &[Value], edges: &[Value], holes: &mut [Hole], timeline: &Map<String, Value>) -> Vec<Hole> {
+fn bare_countersinks(faces: &[Value], floors: &[Floor], ends_of: &dyn Fn(&str) -> Vec<V>, holes: &mut [Hole], timeline: &Map<String, Value>) -> Vec<Hole> {
     let mut out: Vec<Hole> = Vec::new();
+    let others: Vec<Floor> = floors.iter().filter(|x| !x.cone).copied().collect();
     for f in faces {
         let (cone, name) = (&f["cone"], f["name"].as_str().unwrap_or_default());
         let (Some(axis), Some(apex), Some(angle)) = (v(&cone["axis"]).map(unit), v(&cone["apex"]), cone["half_angle_deg"].as_f64()) else { continue };
         let fid = feature_id(name);
         let Some(feature) = fid.and_then(|id| timeline.get(&id.to_string())) else { continue };
         if !name.contains(":csink:side") || feature["type"] != "HoleFeature" { continue }
-        let ts: Vec<f64> = crate::hole_distances::edge_points(edges, name).iter().map(|p| dot(*p, axis)).collect();
+        let ts: Vec<f64> = ends_of(name).iter().map(|p| dot(*p, axis)).collect();
         if ts.is_empty() { continue }
         let (lo, hi) = (ts.iter().copied().fold(f64::INFINITY, f64::min), ts.iter().copied().fold(f64::NEG_INFINITY, f64::max));
         let tip = dot(apex, axis);
         let end = if (lo - tip).abs() < (hi - tip).abs() { lo } else { hi }; // the narrow end
         let narrow = 2.0 * (end - tip).abs() * angle.to_radians().tan();
         // its bore is there (or the cone's other piece); a wider hole is a pocket the cone ends in
-        let bore_of = |h: &Hole| h.diameter() <= narrow + 0.05 && parallel(h.axis, axis, 1e-3) && dist_to_line(h.center, apex, axis) < 0.05
+        let bore_of = |h: &Hole| h.diameter() <= narrow + 0.05 && dist_to_line(h.center, apex, axis) < 0.05 && parallel(h.axis, axis, 1e-3)
             && (dot(h.center, axis) - end).abs() <= h.length / 2.0 + 0.05;
         if let Some(bore) = holes.iter_mut().find(|h| bore_of(h)) {
             let (slope, middle) = (angle.to_radians().tan(), |lo: f64, hi: f64| add(apex, scale(axis, (lo + hi) / 2.0 - tip)));
@@ -722,7 +763,6 @@ fn bare_countersinks(faces: &[Value], edges: &[Value], holes: &mut [Hole], timel
         let read = Some(eval_length(&feature["definition"]["diameter"], 0.0)).filter(|d| *d != 0.0);
         let d = read.unwrap_or(narrow);
         let center = add(apex, scale(axis, (lo + hi) / 2.0 - tip));
-        let others: Vec<Value> = faces.iter().filter(|x| !truthy(&x["cone"])).cloned().collect();
         out.push(Hole {
             faces: vec![name.to_string()], point: v(&f["point"]).map_or(json!(center), |p| json!(p)), radius: d / 2.0, axis, origin: apex, center,
             length: hi - lo, closed_side: None, arcs: None, feature: feature.clone(),
@@ -734,11 +774,49 @@ fn bare_countersinks(faces: &[Value], edges: &[Value], holes: &mut [Hole], timel
     out
 }
 
+/// The points of an edge, read from its JSON once: every hole looks at many of them (mechvane/mechvane#11).
+#[derive(Clone, Copy)]
+pub struct Ends { pub start: Option<V>, pub mid: Option<V>, pub end: Option<V> }
+
+impl Ends {
+    fn of(e: &Value) -> Ends { Ends { start: v(&e["start"]), mid: v(&e["mid"]), end: v(&e["end"]) } }
+    /// Start and end, where the edge has both.
+    pub fn both(&self) -> Option<(V, V)> { self.start.zip(self.end) }
+}
+
+/// The faces of one name and the edges that border them, by index.
+#[derive(Default)]
+struct Touching { faces: Vec<usize>, edges: Vec<usize> }
+
+/// An edge by index and, for each of the names it is made of, the `planes` of that name and those of the name without its number.
+/// `middle`, `half`: a ball around the straight line between its ends, endless where it has none.
+pub struct FlatEdge { pub edge: usize, pub names: Vec<[Vec<usize>; 2]>, pub middle: V, pub half: f64 }
+
+/// What touches a side of the bounding box (`hole_distances::box_side_beside`): outer rounds and faces by index, and their ranges along each axis
+/// asked for (None: asked for once, and the first ranges were enough).
+pub struct BoxSide { pub rounds: Vec<usize>, pub faces: Vec<usize>, pub along: Vec<(V, Option<Vec<(f64, f64)>>)> }
+
 pub struct Extracted {
     pub faces: Vec<Value>,
     pub edges: Vec<Value>,
+    /// the points of `edges`, by the same index
+    pub ends: Vec<Ends>,
+    /// the largest coordinate of `ends`
+    pub size: f64,
+    /// by direction of the box (0 to 2) and whether it is its upper side
+    pub box_sides: std::cell::RefCell<std::collections::HashMap<(usize, bool), BoxSide>>,
     /// face name -> its `edges` by index: looking them up by name per hole and face used up the run limit at 100 holes (#477)
-    touching: std::collections::HashMap<String, Vec<usize>>,
+    touching: std::collections::HashMap<String, Touching>,
+    /// the faces each edge borders, by index
+    pub beside: Vec<Vec<usize>>,
+    /// the edges that border two flat faces, for `hole_distances::sharp_edges`
+    sharp: std::cell::OnceCell<Vec<FlatEdge>>,
+    /// the flat and the conical faces, by index
+    leaning: std::cell::OnceCell<Vec<usize>>,
+    /// a ball around the outline of each of `planes` (`hole_distances::outline`)
+    outlines: std::cell::OnceCell<Vec<crate::hole_distances::Outline>>,
+    /// the names of the holes' faces (without open rounds)
+    hole_faces: std::cell::OnceCell<std::collections::HashSet<String>>,
     /// range of each face along x, y and z (`hole_distances::reach`), measured once
     pub spans: std::cell::OnceCell<Vec<[Option<(f64, f64)>; 3]>>,
     pub holes: Vec<Hole>,
@@ -767,9 +845,9 @@ impl Extracted {
     pub fn lines(&self) -> &[Vec<(V, V)>] {
         self.lines.get_or_init(|| self.faces.iter().map(|f| {
             let mut out = Vec::new();
-            for e in self.edges_of(f["name"].as_str().unwrap_or_default()) {
-                let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
-                match v(&e["mid"]) { Some(m) => out.extend([(a, m), (m, b)]), None => out.push((a, b)) }
+            for e in self.ends_of(f["name"].as_str().unwrap_or_default()) {
+                let Some((a, b)) = e.both() else { continue };
+                match e.mid { Some(m) => out.extend([(a, m), (m, b)]), None => out.push((a, b)) }
             }
             out
         }).collect())
@@ -785,11 +863,54 @@ impl Extracted {
             k
         })).collect())
     }
+    /// The flat and the conical faces, by index: a side that leans is one of them.
+    pub fn leaning(&self) -> &[usize] {
+        self.leaning.get_or_init(|| {
+            let mut out: Vec<usize> = self.planes().iter().map(|x| x.0).chain(self.cones().iter().enumerate().filter(|x| x.1.is_some()).map(|x| x.0)).collect();
+            out.sort_unstable();
+            out.dedup();
+            out
+        })
+    }
+    pub fn outlines(&self) -> &[crate::hole_distances::Outline] {
+        self.outlines.get_or_init(|| self.planes().iter().map(|(i, n, p)| crate::hole_distances::outline(self, *i, *n, *p)).collect())
+    }
+    /// The edges that can have a flat face on both sides.
+    pub fn flat_edges(&self) -> &[FlatEdge] {
+        self.sharp.get_or_init(|| {
+            let mut named: std::collections::HashMap<&str, Vec<usize>> = Default::default();
+            for (k, (i, _, _)) in self.planes().iter().enumerate() {
+                if let Some(n) = self.faces[*i]["name"].as_str() { named.entry(n).or_default().push(k) }
+            }
+            let of = |n: &str| named.get(n).cloned().unwrap_or_default();
+            self.edges.iter().enumerate().filter_map(|(edge, e)| {
+                let names: Vec<[Vec<usize>; 2]> = e["name"].as_str().unwrap_or("").split('|').map(|n| [of(n), of(edge_base(n))])
+                    .filter(|x| x.iter().any(|k| !k.is_empty())).collect();
+                let (middle, half) = self.ends[edge].both().map_or(([0.0; 3], f64::INFINITY), |(a, b)| (scale(add(a, b), 0.5), norm(sub(b, a)) / 2.0 + 1e-6));
+                (names.len() > 1).then_some(FlatEdge { edge, names, middle, half })
+            }).collect()
+        })
+    }
+    /// Whether a face of this name belongs to a hole (an open round is none).
+    pub fn is_hole_face(&self, name: &str) -> bool {
+        self.hole_faces.get_or_init(|| self.holes.iter().flat_map(|h| h.faces.iter().cloned()).collect()).contains(name)
+    }
+    /// The edges of several faces by index, each once, in the order of `edges`.
+    pub fn edge_ids(&self, faces: &[String]) -> Vec<usize> {
+        let mut out: Vec<usize> = faces.iter().filter_map(|f| self.touching.get(f)).flat_map(|t| t.edges.iter().copied()).collect();
+        out.sort_unstable();
+        out.dedup();
+        out
+    }
     /// Holes, open rounds and the countersinks of the holes, in that order (#510).
     pub fn rounds(&self) -> impl Iterator<Item = &Hole> { self.holes.iter().chain(&self.open_rounds).chain(self.holes.iter().flat_map(|h| &h.csink)) }
     /// The edges of a face, in the order of `edges`.
     pub fn edges_of(&self, face: &str) -> impl Iterator<Item = &Value> {
-        self.touching.get(face).into_iter().flatten().map(|i| &self.edges[*i])
+        self.touching.get(face).into_iter().flat_map(|t| &t.edges).map(|i| &self.edges[*i])
+    }
+    /// The points of a face's edges, in the same order.
+    pub fn ends_of(&self, face: &str) -> impl Iterator<Item = &Ends> {
+        self.touching.get(face).into_iter().flat_map(|t| &t.edges).map(|i| &self.ends[*i])
     }
 }
 
@@ -915,6 +1036,8 @@ fn extract_holes(body: &Value, mut faces: Vec<Value>, edges: Vec<Value>, timelin
     let (groups, unsplit) = split_at_material(name, groups, &faces, &edges);
     let (is_hole, guessed) = classify(name, &groups, timeline, threads, bmin, bmax);
 
+    let floors: Vec<Floor> = faces.iter().filter(|f| !truthy(&f["cylinder"]))
+        .map(|f| Floor { name: f["name"].as_str().unwrap_or(""), point: v(&f["point"]), cone: truthy(&f["cone"]) }).collect();
     let (mut holes, mut open_rounds, mut ext, mut debug) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
     for (grp, &hole) in groups.iter().zip(&is_hole) {
         let c = &grp[0];
@@ -928,7 +1051,7 @@ fn extract_holes(body: &Value, mut faces: Vec<Value>, edges: Vec<Value>, timelin
         let closed_side = if hole { group_closed_side(grp) } else { None };
         let fid = group_feature(grp);
         let feature = fid.and_then(|id| timeline.get(&id.to_string()).cloned()).unwrap_or_else(|| json!({}));
-        let is_blind = hole && blind_hole(&faces, fid, &feature, center, axis, c.radius, group_length(grp));
+        let is_blind = hole && blind_hole(&floors, fid, &feature, center, axis, c.radius, group_length(grp));
         let round = Hole {
             faces: grp.iter().map(|f| f.name.clone()).collect(),
             point: if hole { rep(c.point) } else { rep(c.point.or(c.centroid)) },
@@ -955,15 +1078,29 @@ fn extract_holes(body: &Value, mut faces: Vec<Value>, edges: Vec<Value>, timelin
     }
     match_threads(&mut holes, threads);
     mark_steps(&mut holes);
-    let bare = bare_countersinks(&faces, &edges, &mut holes, timeline);
-    holes.extend(bare);
-    let mut touching: std::collections::HashMap<String, Vec<usize>> = faces.iter().filter_map(|f| f["name"].as_str()).map(|n| (n.to_string(), Vec::new())).collect();
-    for (i, e) in edges.iter().enumerate() {
-        for name in touched(e["name"].as_str().unwrap_or("")) {
-            if let Some(of) = touching.get_mut(name) { of.push(i) }
-        }
+    let mut touching: std::collections::HashMap<String, Touching> = Default::default();
+    for (i, f) in faces.iter().enumerate() {
+        if let Some(n) = f["name"].as_str() { touching.entry(n.to_string()).or_default().faces.push(i) }
     }
-    Extracted { faces, edges, touching, spans: Default::default(), holes, open_rounds, ext, debug, guessed, unsplit, dists: Default::default(), flat_walls: Default::default(), curved_undercuts: Default::default(),
+    let mut beside: Vec<Vec<usize>> = Vec::with_capacity(edges.len());
+    for (i, e) in edges.iter().enumerate() {
+        let mut two = Vec::new();
+        for name in touched(e["name"].as_str().unwrap_or("")) {
+            if let Some(of) = touching.get_mut(name) {
+                of.edges.push(i);
+                two.extend(&of.faces);
+            }
+        }
+        two.sort_unstable();
+        two.dedup();
+        beside.push(two);
+    }
+    let ends: Vec<Ends> = edges.iter().map(Ends::of).collect();
+    let ends_of = |name: &str| touching.get(name).into_iter().flat_map(|t| &t.edges).flat_map(|i| [ends[*i].start, ends[*i].end]).flatten().collect();
+    let bare = bare_countersinks(&faces, &floors, &ends_of, &mut holes, timeline);
+    holes.extend(bare);
+    let size = ends.iter().flat_map(|e| [e.start, e.mid, e.end]).flatten().flatten().fold(0.0, |m: f64, x| m.max(x.abs()));
+    Extracted { faces, edges, ends, size, beside, sharp: Default::default(), leaning: Default::default(), outlines: Default::default(), hole_faces: Default::default(), box_sides: Default::default(), touching, spans: Default::default(), holes, open_rounds, ext, debug, guessed, unsplit, dists: Default::default(), flat_walls: Default::default(), curved_undercuts: Default::default(),
                 lines: Default::default(), planes: Default::default(), cones: Default::default() }
 }
 
@@ -1015,7 +1152,7 @@ pub fn load_design() -> Result<Design, PluginError> {
     if 2 * count + calls() > MAX_CALLS - PANEL_CALLS {
         return Err(PluginError::LimitExceeded(format!("the part has {count} bodies, one plugin run can read about {}: use check_design of the Mechvane server", (MAX_CALLS - PANEL_CALLS) / 2 - 2)));
     }
-    let list = |cmd: &str, key: &str, body: &Value| Ok(run(cmd, json!({"body": body["name"]}))?[key].as_array().cloned().unwrap_or_default());
+    let list = |cmd: &str, key: &str, body: &Value| Ok(match run(cmd, json!({"body": body["name"]}))?[key].take() { Value::Array(list) => list, _ => Vec::new() });
     // all faces and edges before the first probe, which may do without an answer
     let mut read: Vec<(Value, Vec<Value>, Vec<Value>)> = Vec::new();
     for body in doc["bodies"].as_array().cloned().unwrap_or_default() {
@@ -1102,7 +1239,9 @@ pub fn catalog_value(entry: &str, name_parts: &[&str]) -> Option<f64> {
 pub fn rule_result(findings: Vec<Value>) -> Value {
     let status = if findings.iter().any(|f| f["status"] == "fail") { "fail" }
         else if findings.iter().any(|f| f["status"] == "warn") { "warn" } else { "ok" };
-    json!({"status": status, "findings": findings})
+    let mut out = json!({"status": status});
+    out["findings"] = Value::Array(findings); // in `json!` it would be a copy, megabytes with many holes
+    out
 }
 
 /// The rule's source as design_rules.rule_sources() gives it: the first source of the catalog entry that states it.
@@ -1209,6 +1348,7 @@ pub fn bbox_corners(body: &Value) -> Vec<V> {
 
 /// A finding with the rule's catalog source attached, as `design_rules.check` returns it (one source object per rule).
 pub fn finding(mut f: Value, source: &Value) -> Value {
+    if !room(SPARE) { return Value::Null }
     if !source.is_null() { f["source"] = source.clone() }
     f
 }

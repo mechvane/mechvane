@@ -48,8 +48,15 @@ Wand in Reichweite, Rückfall über die Bounding Box (prüft wie Python nur x un
 ## Limits
 
 Gemessen am 2026-11-28 (Linux, 0.50.0): Laufzeit 90–150 ms je Teil; das Gehäuse (35 Flächen, 72 Kanten) braucht
-10–20 Mio. Fuel, 2 MiB Speicher reichen. Der Aufwand wächst mit Löcher × Flächen × Kanten; gesetzt sind
-`fuel` 1e9, `memory_mib` 16, `deadline_ms` 10000.
+10–20 Mio. Fuel, 2 MiB Speicher reichen. Gesetzt sind `fuel` 5e9,
+`memory_mib` 16, `deadline_ms` 10000. Der Aufwand wächst etwa mit der Zahl der Löcher: 625 Löcher in einer Platte brauchen rund 0,5 Mrd. Fuel
+und 10 MiB (mechvane/mechvane#11), 196 schräge Löcher neben einer Fase 0,26 Mrd. Darüber begrenzt zuerst der Speicher (Platte mit 1024 Löchern: 15,2 MiB).
+Bevor er voll ist, endet der Lauf mit „this part is too large for one run“ und dem, was hilft (`room` in `common.rs`; `MEMORY` dort gleich `memory_mib`,
+ein Rust-Test vergleicht beide). Nicht immer reicht der Speicher noch
+für diese Worte: Bei 1089 Löchern und in `cnc_alu` bei 529, 552, 625 und 650 Taschen meldet sich SolidCraft selbst, ebenso bei einer Kantenliste
+über 1 MiB (Platte mit 1600 Löchern). Ein Ergebnis über
+1 MiB verwirft SolidCraft samt Lauf: Dann fehlen die bestandenen Befunde, `ok_count` zählt sie und `left_out` sagt es (wie `design_rules.check`
+ohne `verbose`).
 
 ## Profile und Schwellen (Schritt 2a)
 
@@ -83,7 +90,7 @@ Gemessen am 2026-11-28 (Linux, 0.50.0): Laufzeit 90–150 ms je Teil; das Gehäu
 
 ## Schritt 2c: Wandstärke
 
-`min_wall_thickness` (Entry `min-wall-thickness`): Wand je Loch zum Rand, Steg zwischen Löchern (koaxiale Paare und Paare ohne Überlappung im Achsbereich entfallen) und kleinste Körpermaße. Die Abstandsrechnung teilt sich `hole_distances.rs` mit `hole_edge_distance`. Angleichung an Python: Ein Loch mit Senkung (`:cbore:`) überspringt nur seinen Randabstandsbefund, die Wandrechnung läuft weiter. Testteil `tests/wandstaerke.build.json` (dünner Steg, Gegenbohrung, loses Blech, Bosse mit Bohrung); das Tor vergleicht gegen Python und die Referenzwerte unter `tests/reference/design_rules/`. Seit #397 auch Wände ohne Bohrung über `inspect.machinability` (nur lesend, steht dafür im Manifest; `inspect.thickness` misst mehr, schaltet aber die Farbanalyse im Fenster ein). Gegentests `tests/ecken`, `tests/zapfen`, `tests/schale`. Seit #407 tastet `thin_radial_walls` wie in Python radial um jede Bohrung (geneigte und gewölbte Flächen, Langlochenden, quer liegende Bohrungen); Prüfteil `tests/wandschraeg`. Ein Lauf darf 256 Befehle geben: Die Messung bündelt alle Bohrungen eines Körpers und läuft zuletzt, mit den Befehlen, die die übrigen Regeln übrig lassen; reichen sie nicht, steht je Körper eine Warnung im Ergebnis (Python kennt die Grenze nicht). Alle Feature-Definitionen und die Wände ohne Bohrung holt je ein Befehl (`timeline.inspect` mit `features`, deshalb ab SolidCraft 0.69; #422). Das Tor prüft 100 und 225 Bohrungen, 40 und 90 Körper.
+`min_wall_thickness` (Entry `min-wall-thickness`): Wand je Loch zum Rand, Steg zwischen Löchern (koaxiale Paare und Paare ohne Überlappung im Achsbereich entfallen) und kleinste Körpermaße. Die Abstandsrechnung teilt sich `hole_distances.rs` mit `hole_edge_distance`. Angleichung an Python: Ein Loch mit Senkung (`:cbore:`) überspringt nur seinen Randabstandsbefund, die Wandrechnung läuft weiter. Testteil `tests/wandstaerke.build.json` (dünner Steg, Gegenbohrung, loses Blech, Bosse mit Bohrung); das Tor vergleicht gegen Python und die Referenzwerte unter `tests/reference/design_rules/`. Seit #397 auch Wände ohne Bohrung über `inspect.machinability` (nur lesend, steht dafür im Manifest; `inspect.thickness` misst mehr, schaltet aber die Farbanalyse im Fenster ein). Gegentests `tests/ecken`, `tests/zapfen`, `tests/schale`. Seit #407 tastet `thin_radial_walls` wie in Python radial um jede Bohrung (geneigte und gewölbte Flächen, Langlochenden, quer liegende Bohrungen); Prüfteil `tests/wandschraeg`. Ein Lauf darf 256 Befehle geben: Die Messung bündelt alle Bohrungen eines Körpers und läuft zuletzt, mit den Befehlen, die die übrigen Regeln übrig lassen; reichen sie nicht, steht je Körper eine Warnung im Ergebnis (Python kennt die Grenze nicht). Alle Feature-Definitionen und die Wände ohne Bohrung holt je ein Befehl (`timeline.inspect` mit `features`, deshalb ab SolidCraft 0.69; #422). Das Tor prüft 100, 225 und 625 Bohrungen, 225 schräge, 40 und 90 Körper.
 
 ## Schritt 2d: Gewinde und Einsätze (#221)
 
@@ -122,7 +129,7 @@ das Plugin pro Klick neu startet und es kein `ui.get-data` gibt.
 - **Grenzen in 0.66:** keine 3D-Überlagerung oder Einfärbung der Befunde, keine farbigen Badges, keine Links, keine Zwischenablage;
   `select.set` und `view.fit` sind `edit`, deshalb ein eigener Entry.
 - **Grenzen des Panels:** Das Panel zeigt höchstens 300 Zeilen (Fehler zuerst, danach eine Hinweiszeile „N more findings not shown“), Meldung und
-  Zitat sind auf 300 Zeichen gekürzt; sonst überschreitet ein großes Teil die 1-MiB-Grenze je Panel und das Panel bliebe leer. Das JSON hat alles.
+  Zitat sind auf 300 Zeichen gekürzt; sonst überschreitet ein großes Teil die 1-MiB-Grenze je Panel und das Panel bliebe leer. Das JSON hat alles, über 1 MiB von den bestandenen Befunden nur die Zahl.
   Ein Klick auf eine veraltete Zeile (Teil seit der Prüfung geändert) wählt nichts, wenn Name und Index der Fläche nicht mehr zusammenpassen, und meldet „run it again“.
   Rust-Tests (`cargo test`, auf dem Host) decken Zahlentext, Kürzen, Zeile-zu-Auswahl und Bounding Box ab; die Körperwahl bei gleichen Namen, die Panelgröße nahe 1 MiB und der Klick im Fenster für Mehrkörperteile sind nicht getestet.
 

@@ -65,6 +65,8 @@ fn thin_radial_walls(body: &str, ex: &Extracted, holes: &[&Hole], limits: &[f64]
     for (j, h) in holes.iter().enumerate() {
         if limits[j] <= 2.0 * SKIN { continue }
         let n = (4 * (PI * h.widest(f64::NEG_INFINITY, f64::INFINITY) / 2.0).ceil() as usize).clamp(24, 240);
+        // the list doubles when it is full
+        if rays.len() + 3 * n > rays.capacity() && !room(2 * rays.capacity() * size_of::<Ray>() + SPARE) { enough_memory()? }
         let u = unit(cross(h.axis, if h.axis[0].abs() < 0.9 { [1.0, 0.0, 0.0] } else { [0.0, 1.0, 0.0] }));
         let w = cross(h.axis, u);
         for (k, o) in holes.iter().enumerate() {
@@ -271,13 +273,14 @@ fn flat_to_cylinder_spots(ex: &Extracted, min_wall: f64) -> (Vec<Group>, Vec<Run
     let mut groups: Vec<Group> = Vec::new();
     let mut run_out: Vec<RunOut> = Vec::new();
     let mut curved: Vec<Curved> = Vec::new();
+    let mut along: Vec<(V, f64, f64)> = Vec::new(); // from where to where the body reaches, by axis
     for ec in &ex.ext {
         let (radius, ax, orig) = (ec.radius, ec.axis, ec.origin);
         let mut ec_spans: Vec<(f64, f64)> = Vec::new();
         for fn_name in &ec.faces {
             let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
-            for e in ex.edges_of(fn_name) {
-                for p in [v(&e["start"]), v(&e["end"])].into_iter().flatten() {
+            for e in ex.ends_of(fn_name) {
+                for p in [e.start, e.end].into_iter().flatten() {
                     let t = dot(p, ax);
                     lo = lo.min(t);
                     hi = hi.max(t);
@@ -291,9 +294,15 @@ fn flat_to_cylinder_spots(ex: &Extracted, min_wall: f64) -> (Vec<Group>, Vec<Run
         }
         // start and end do not show how far a cylinder with a slanted or notched end reaches: along the axis the whole body counts
         let (mut ec_t_lo, mut ec_t_hi) = (f64::INFINITY, f64::NEG_INFINITY);
-        for p in ex.edges.iter().flat_map(|e| [v(&e["start"]), v(&e["end"])]).flatten() {
-            ec_t_lo = ec_t_lo.min(dot(p, ax));
-            ec_t_hi = ec_t_hi.max(dot(p, ax));
+        match along.iter().find(|x| x.0 == ax) {
+            Some(x) => (ec_t_lo, ec_t_hi) = (x.1, x.2),
+            None => {
+                for p in ex.ends.iter().flat_map(|e| [e.start, e.end]).flatten() {
+                    ec_t_lo = ec_t_lo.min(dot(p, ax));
+                    ec_t_hi = ec_t_hi.max(dot(p, ax));
+                }
+                along.push((ax, ec_t_lo, ec_t_hi));
+            }
         }
         let orig_t = dot(orig, ax);
         let p_lo = add(orig, scale(ax, ec_t_lo - orig_t));
@@ -584,7 +593,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
         for i in 0..holes.len() {
             for j in (i + 1)..holes.len() {
                 let (one, two) = (&holes[i], &holes[j]);
-                if parallel(one.axis, two.axis, 1e-3) && dist_to_line(one.center, two.center, one.axis) > widest[i] + widest[j] + min_wall + 0.2 { continue }
+                if dist_to_line(one.center, two.center, one.axis) > widest[i] + widest[j] + min_wall + 0.2 && parallel(one.axis, two.axis, 1e-3) { continue }
                 // the thinnest of bore and countersink against bore and countersink (#510)
                 let mut found: Option<(f64, &Hole, &Hole)> = None;
                 for (h1, t1) in with_csinks(i) {
@@ -627,6 +636,7 @@ pub fn check(design: &Design, profile: &Profile) -> Value {
                 "value": round4(w), "threshold": round4(min_wall),
             }), &src));
         }
+        if enough_memory().is_err() { return rule_result(Vec::new()) } // the run ends with the reason
         thin.push(thin_holes);
         // smallest body dimension
         let (lo, hi) = (v(&body["bbox"]["min"]).unwrap_or_default(), v(&body["bbox"]["max"]).unwrap_or_default());

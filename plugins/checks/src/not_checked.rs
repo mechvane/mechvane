@@ -7,24 +7,26 @@ use serde_json::{Value, json};
 
 fn hole_without_side(ex: &Extracted, body: &Value, factor: Option<f64>, profile: &Profile) -> Vec<Value> {
     let (dists, _) = distances(body, ex);
+    // neither flat nor a cylinder nor a fillet
+    let curved: Vec<&Value> = ex.faces.iter()
+        .filter(|f| v(&f["plane_normal"]).is_none() && !truthy(&f["cylinder"]) && !is_blend(f["name"].as_str().unwrap_or_default())).collect();
     ex.holes.iter().zip(dists).filter_map(|(h, d)| {
         let message = match &d.dist {
             None => format!("Edge distance of the hole Ø {:.1} mm was not checked: no side that can be measured was found beside it", h.diameter()),
             Some(x) => format!("Edge distance of the hole Ø {:.1} mm to the curved face {} was not checked: only flat, cylindrical and conical sides \
-                                are measured", h.diameter(), curved_beside(ex, h, d.t_range, x.box_unused, x.edge_dist, crate::edge_distance::factor_of(h, factor, profile).0)?),
+                                are measured", h.diameter(), curved_beside(ex, &curved, h, d.t_range, x.box_unused, x.edge_dist, crate::edge_distance::factor_of(h, factor, profile).0)?),
         };
         Some(json!({"rule": crate::edge_distance::RULE, "location": {"point": h.point, "face": h.faces[0]}, "message": message}))
     }).collect()
 }
 
 /// The box is no side in a direction the hole is tilted against: a curved face that nobody measured and that may be too close.
-fn curved_beside<'a>(ex: &'a Extracted, h: &Hole, span: (f64, f64), box_unused: f64, edge_dist: f64, factor: f64) -> Option<&'a str> {
+fn curved_beside<'a>(ex: &Extracted, curved: &[&'a Value], h: &Hole, span: (f64, f64), box_unused: f64, edge_dist: f64, factor: f64) -> Option<&'a str> {
     let need = factor * h.diameter() - 1e-4;
     if box_unused.is_infinite() || edge_dist < need { return None }
-    ex.faces.iter().find(|f| {
+    curved.iter().find(|f| {
         let name = f["name"].as_str().unwrap_or_default();
-        if v(&f["plane_normal"]).is_some() || truthy(&f["cylinder"]) || cone_of(f).is_some_and(|k| parallel(h.axis, k.axis, 1e-3))
-            || h.faces.iter().any(|x| x == name) || is_blend(name) { return false }
+        if cone_of(f).is_some_and(|k| parallel(h.axis, k.axis, 1e-3)) || h.faces.iter().any(|x| x == name) { return false }
         let (lo, hi) = reach(f, ex, h.axis).unwrap_or(span);
         if let (Some(s), Some(radius)) = (v(&f["sphere"]["center"]), f["sphere"]["radius"].as_f64()) {
             return radius - dist_to_line(s, h.center, h.axis) < need
@@ -44,11 +46,13 @@ fn slot_sides(ex: &Extracted, factor: f64) -> Vec<Value> {
         let (c, axis, way) = (h.center, h.axis, scale(h.closed_side?, -1.0));
         let to = sub(o.center, c);
         let (length, height) = (dot(to, way), dot(to, axis));
-        let other = (h.radius - o.radius).abs() > 1e-3 || !parallel(axis, o.axis, 1e-3) || dot(way, o.closed_side?) < 0.999 || length <= 0.0
-            || norm(sub(sub(to, scale(way, length)), scale(axis, height))) > 0.05 || height.abs() > (h.length + o.length) / 2.0 - 1e-3;
+        let other = length <= 0.0 || (h.radius - o.radius).abs() > 1e-3 || norm(sub(sub(to, scale(way, length)), scale(axis, height))) > 0.05
+            || height.abs() > (h.length + o.length) / 2.0 - 1e-3 || dot(way, o.closed_side?) < 0.999 || !parallel(axis, o.axis, 1e-3);
         (!other).then_some(length)
     };
     let mut out = Vec::new();
+    let flat: Vec<(&str, V, V)> = ex.planes().iter().filter(|(i, _, _)| !truthy(&ex.faces[*i]["cylinder"]))
+        .filter_map(|(i, n, p)| Some((ex.faces[*i]["name"].as_str()?, *n, *p))).collect();
     for (i, h) in ex.open_rounds.iter().enumerate() {
         // the nearest one is the slot's other end, one further on belongs to the next slot in the same line
         let end = ex.open_rounds.iter().enumerate().filter_map(|(j, o)| Some((length_to(h, o)?, j)))
@@ -56,15 +60,14 @@ fn slot_sides(ex: &Extracted, factor: f64) -> Vec<Value> {
         if let Some((length, _)) = end.filter(|(_, j)| *j > i) {
             let (c, axis, way) = (h.center, h.axis, scale(h.closed_side.unwrap_or_default(), -1.0));
             let mut near: Option<(f64, &str)> = None;
-            for f in &ex.faces {
-                let (Some(n), Some(p), Some(name)) = (v(&f["plane_normal"]), v(&f["point"]), f["name"].as_str()) else { continue };
-                if truthy(&f["cylinder"]) || dot(n, axis).abs() >= 0.1 || dot(n, way).abs() >= 0.1 { continue }
-                let pts: Vec<V> = ex.edges_of(name).flat_map(|e| [v(&e["start"]), v(&e["end"])]).flatten().map(|p| sub(p, c)).collect();
+            for &(name, n, p) in &flat {
+                if dot(n, axis).abs() >= 0.1 || dot(n, way).abs() >= 0.1 { continue }
                 let dist = dot(n, sub(p, c));
+                if dist <= h.radius || near.is_some_and(|x| dist >= x.0 - 1e-3) { continue }
+                let pts: Vec<V> = ex.ends_of(name).flat_map(|e| [e.start, e.end]).flatten().map(|p| sub(p, c)).collect();
                 let span = |w: V| pts.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |m, p| (m.0.min(dot(*p, w)), m.1.max(dot(*p, w))));
                 let (us, ts) = (span(way), span(axis));
-                if !pts.is_empty() && dist > h.radius && us.1 > 0.0 && us.0 < length && ts.1 > -h.length / 2.0 + 1e-3
-                    && ts.0 < h.length / 2.0 - 1e-3 && near.is_none_or(|x| dist < x.0 - 1e-3) { near = Some((dist, name)) }
+                if !pts.is_empty() && us.1 > 0.0 && us.0 < length && ts.1 > -h.length / 2.0 + 1e-3 && ts.0 < h.length / 2.0 - 1e-3 { near = Some((dist, name)) }
             }
             let need = factor * h.diameter();
             let Some((dist, name)) = near.filter(|x| x.0 < need - 1e-4) else { continue };
@@ -85,8 +88,7 @@ fn tapering_walls(body: &Value, ex: &Extracted, min_wall: f64) -> Vec<Value> {
     let mut found: Vec<(f64, &str, &str, V)> = Vec::new();
     let corners = |f: &Value| -> Vec<V> {
         let name = f["name"].as_str().unwrap_or_default();
-        ex.edges_of(name)
-            .flat_map(|e| [v(&e["start"]), v(&e["mid"]).or_else(|| v(&e["start"])), v(&e["end"])]).flatten().collect()
+        ex.ends_of(name).flat_map(|e| [e.start, e.mid.or(e.start), e.end]).flatten().collect()
     };
     let flat: Vec<(&Value, V, V, V, std::cell::OnceCell<Vec<V>>)> = ex.faces.iter().filter(|f| !truthy(&f["cylinder"]))
         .filter_map(|f| Some((f, v(&f["plane_normal"])?, v(&f["point"])?, v(&f["centroid"])?, Default::default()))).collect();
@@ -114,14 +116,15 @@ fn tapering_walls(body: &Value, ex: &Extracted, min_wall: f64) -> Vec<Value> {
     // conical and cylindrical faces, but no holes: the walls around those are measured. Radius over the height along an axis
     let round = |f: &Value, axis: V, t: f64| match cone_of(f) { Some(c) => cone_radius(&c, axis, t), None => f["cylinder"]["radius"].as_f64().unwrap_or(0.0) };
     let line = |f: &Value| cone_of(f).map(|c| (c.apex, c.axis)).or_else(|| cyl_of(f).map(|c| (c.origin, unit(c.axis))));
-    let turned: Vec<(&Value, V, V, Vec<V>)> = ex.faces.iter()
-        .filter(|f| !ex.holes.iter().chain(&ex.open_rounds).any(|h| h.faces.iter().any(|n| f["name"] == n.as_str())))
-        .filter_map(|f| { let (origin, axis) = line(f)?; Some((f, origin, axis, corners(f))) }).collect();
+    let open: std::collections::HashSet<&str> = ex.open_rounds.iter().flat_map(|h| h.faces.iter().map(String::as_str)).collect();
+    let turned: Vec<(&Value, V, V, Vec<V>, bool)> = ex.faces.iter()
+        .filter(|f| !f["name"].as_str().is_some_and(|n| ex.is_hole_face(n) || open.contains(n)))
+        .filter_map(|f| { let (origin, axis) = line(f)?; Some((f, origin, axis, corners(f), cone_of(f).is_some())) }).collect();
     for (i, a) in turned.iter().enumerate() {
         for b in &turned[i + 1..] {
-            if cone_of(a.0).is_none() && cone_of(b.0).is_none() { continue }
+            if !a.4 && !b.4 { continue }
             let axis = a.2;
-            if !parallel(axis, b.2, 1e-3) || dist_to_line(b.1, a.1, axis) > 0.05 || a.3.is_empty() || b.3.is_empty() { continue }
+            if dist_to_line(b.1, a.1, axis) > 0.05 || !parallel(axis, b.2, 1e-3) || a.3.is_empty() || b.3.is_empty() { continue }
             let span = |pts: &[V]| pts.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |m, p| (m.0.min(dot(*p, axis)), m.1.max(dot(*p, axis))));
             let (sa, sb) = (span(&a.3), span(&b.3));
             let (lo, hi) = (sa.0.max(sb.0), sa.1.min(sb.1));

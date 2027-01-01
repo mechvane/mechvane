@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 
 /// Faces of holes have their own rules.
 fn of_hole(ex: &Extracted, name: &str) -> bool {
-    ex.holes.iter().any(|h| h.faces.iter().any(|f| f == name)) || [":bore:", ":cbore:", ":csink:"].iter().any(|k| name.contains(k))
+    ex.is_hole_face(name) || [":bore:", ":cbore:", ":csink:"].iter().any(|k| name.contains(k))
 }
 
 /// design_rules._slit: the faces of holes that are open along their length (a round groove with a narrow mouth): a straight edge along the axis,
@@ -72,8 +72,9 @@ fn note(body: &Value, point: Option<&Value>, what: &str) -> Value {
 
 fn measure(body: &Value, ex: &Extracted, tool: V, names: &[String], slit: &[&str]) -> Result<(Vec<Value>, Vec<Value>), PluginError> {
     let report = run("inspect.overhang.report", json!({"body": body["name"], "direction": tool, "angle": 0.1f64.asin().to_degrees(), "angle_tolerance_deg": 0.01}))?;
+    let names: std::collections::HashSet<&str> = names.iter().map(String::as_str).collect();
     let list = |key: &str| report[key].as_array().into_iter().flatten().filter_map(|o| Some((ex.faces.get(o["face"].as_u64()? as usize)?, o)))
-        .filter(|(f, _)| f["name"].as_str().is_some_and(|n| names.iter().any(|m| m == n))).collect::<Vec<_>>();
+        .filter(|(f, _)| f["name"].as_str().is_some_and(|n| names.contains(n))).collect::<Vec<_>>();
     let (down, left) = (list("faces"), list("unchecked"));
     let mut probes = Vec::new();
     for (f, o) in &down {

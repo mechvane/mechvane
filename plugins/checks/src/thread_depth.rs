@@ -109,6 +109,7 @@ pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) ->
     let unknown = material.and_then(|m| m.unknown.as_deref());
     let src = profile_source(CATALOG_ENTRY, RULE, profile);
     let mut findings = Vec::new();
+    let lines = thread_lines(&design.threads);
     for (body, ex) in &design.bodies {
         findings.extend(ex.guess_finding(RULE, body).map(|f| finding(f, &src)));
         findings.extend(ex.unsplit_finding(RULE, body).map(|f| finding(f, &src)));
@@ -166,12 +167,12 @@ pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) ->
             // SolidCraft lists a thread per piece of the hole: together they reach from the first to the last
             let span = || {
                 let mut span: Option<(f64, f64)> = None;
-                for x in design.threads.iter().filter(|x| th.is_some_and(|t| x["internal"] == true && x["body"] == t["body"])) {
-                    let Some(p) = v(&x["axis_point"]) else { continue };
-                    if dist_to_line(p, h.center, h.axis) >= 0.05 { continue }
-                    let ta = dot(v(&x["axis"]).map(unit).unwrap_or(h.axis), h.axis);
-                    for k in ["start", "end"] {
-                        let t = dot(p, h.axis) + ta * x[k].as_f64().unwrap_or(0.0);
+                let Some(th) = th else { return span };
+                for x in &lines {
+                    if dist_to_line(x.point, h.center, h.axis) >= 0.05 || design.threads[x.index]["body"] != th["body"] { continue }
+                    let ta = dot(x.axis.map(unit).unwrap_or(h.axis), h.axis);
+                    for end in [x.start, x.end] {
+                        let t = dot(x.point, h.axis) + ta * end;
                         span = Some(span.map_or((t, t), |(a, b)| (a.min(t), b.max(t))));
                     }
                 }
@@ -188,7 +189,7 @@ pub fn check(design: &Design, profile: &Profile, material: Option<&Material>) ->
                     Err(e) => { unsure = Some(format!("part of the hole's wall may be cut away and what is left could not be read: {}", reason(&e))); None }
                 });
                 // a screw holds in one lug at a time
-                let act = match longest_run(body, h, &ex.edges, span, standing.as_deref()) {
+                let act = match longest_run(body, h, ex, span, standing.as_deref()) {
                     Ok(Some(r)) => if th.is_some() { r } else { act.min(r) },
                     Ok(None) => standing.map_or(act, |s| act.min(s.iter().map(|(a, b)| b - a).sum())), // on both sides of a cross hole
                     Err(e) => { unsure = Some(format!("the hole is in several pieces and what lies between them could not be read: {}", reason(&e))); act }

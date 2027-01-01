@@ -1,0 +1,10 @@
+{
+  "comment": "Counter-test for mechvane/mechvane#11: a steep roof only 13 mm long, a blind 2 mm hole 14 mm below its ridge that ends 1 mm before it. All of the ridge is further away than the two end faces (6.5 mm), but what is left before it, square to the far slope, is less: a check that skips edges by their distance alone misses it.",
+  "commands": [
+    {"command": "sketch.create", "params": {"plane": "XZ"}},
+    {"command": "sketch.line", "params": {"points": [[0, 0], [10, 27.474774], [10, 32], [-10, 32], [-10, 27.474774]], "closed": true}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 13, "operation": "new", "body_name": "Short ridge"}},
+    {"command": "solid.cylinder", "params": {"base": [-20, 6.5, -14], "axis": [1, 0, 0], "diameter": 2, "height": 19, "operation": "cut"}}
+  ]
+}
