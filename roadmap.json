@@ -60,6 +60,11 @@
           "milestone": "v0.1"
         },
         {
+          "status": "next",
+          "title": "Recognize two names for one plate",
+          "text": "A bolted connection stops before drilling if two paths in the stack refer to the same part file."
+        },
+        {
           "status": "progress",
           "title": "Engineering plugins inside SolidCraft",
           "text": "Design checks, bolted connections and standard parts as SolidCraft plugins: a ribbon entry and a form for you, the same entry as a tool for your agent."

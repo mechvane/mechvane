@@ -13393,6 +13393,39 @@ def bolted_exchange_pattern_checks(tmp):
             ws.close_all()
 
 
+def bolted_alias_checks(tmp):
+    """#16: an alias of the same plate must be rejected before drilling."""
+    from unittest import mock
+
+    ws, asm = _bolted_bench(tmp, "bolted alias").make()
+    try:
+        plates = [ws.get(name) for name in ("Top", "Low")]
+        paths = {d.path.resolve() for d in plates}
+        samefile = os.path.samefile
+
+        # Simulate two names for one file on Linux, only for this pair after insertion.
+        def alias(a, b):
+            return {Path(a).resolve(), Path(b).resolve()} == paths or samefile(a, b)
+
+        def snapshot():
+            return [(d.path.read_bytes(), names(d.session)) for d in plates]
+
+        placement = {"position": [30, 20, 12], "direction": [0, 0, -1]}
+        before = snapshot()
+        with mock.patch("os.path.samefile", side_effect=alias):
+            try:
+                bolted.bolted_connection(ws, "asm", placement, "M5", counterbore=False)
+            except ValueError as e:
+                ok("bolted alias: duplicate part refused", "duplicate part file" in str(e), str(e))
+            else:
+                ok("bolted alias: duplicate part refused", False)
+        ok("bolted alias: no files or timelines changed", snapshot() == before)
+        result = bolted.bolted_connection(ws, "asm", placement, "M5", counterbore=False)
+        ok("bolted alias: distinct files still work", len(result["parts"]) == 2)
+    finally:
+        ws.close_all()
+
+
 def same_file_checks(tmp):
     """mechvane/mechvane#8: an assembly that links a part under other upper and lower case letters finds the open part, where the disk ignores them.
     A hard link is a file of its own after the next save, so it stays a document of its own."""
@@ -22932,6 +22965,7 @@ def main(only=()):
             run(bolted_exchange_checks, tmp)
             run(bolted_exchange_owner_checks, tmp)
             run(bolted_exchange_pattern_checks, tmp)
+            run(bolted_alias_checks, tmp)
             run(same_file_checks, tmp)
             run(sync_bolted_checks, tmp)
             run(sync_exchange_checks, tmp)

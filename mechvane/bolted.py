@@ -1484,7 +1484,7 @@ def preview_bolted_connection(
     seen_files = set()
     for p in penetrated:
         fpath = Path(p["file"]).resolve()
-        if fpath in seen_files:
+        if any(same_file(fpath, seen) for seen in seen_files):
             raise ValueError(
                 f"cannot create bolted connection through duplicate part file {fpath.name!r}; "
                 f"each connected plate must be a distinct part file"
