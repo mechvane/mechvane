@@ -7,24 +7,26 @@ use serde_json::{Value, json};
 
 fn hole_without_side(ex: &Extracted, body: &Value, factor: Option<f64>, profile: &Profile) -> Vec<Value> {
     let (dists, _) = distances(body, ex);
+    // neither flat nor a cylinder nor a fillet
+    let curved: Vec<&Value> = ex.faces.iter()
+        .filter(|f| v(&f["plane_normal"]).is_none() && !truthy(&f["cylinder"]) && !is_blend(f["name"].as_str().unwrap_or_default())).collect();
     ex.holes.iter().zip(dists).filter_map(|(h, d)| {
         let message = match &d.dist {
             None => format!("Edge distance of the hole Ø {:.1} mm was not checked: no side that can be measured was found beside it", h.diameter()),
             Some(x) => format!("Edge distance of the hole Ø {:.1} mm to the curved face {} was not checked: only flat, cylindrical and conical sides \
-                                are measured", h.diameter(), curved_beside(ex, h, d.t_range, x.box_unused, x.edge_dist, crate::edge_distance::factor_of(h, factor, profile).0)?),
+                                are measured", h.diameter(), curved_beside(ex, &curved, h, d.t_range, x.box_unused, x.edge_dist, crate::edge_distance::factor_of(h, factor, profile).0)?),
         };
         Some(json!({"rule": crate::edge_distance::RULE, "location": {"point": h.point, "face": h.faces[0]}, "message": message}))
     }).collect()
 }
 
 /// The box is no side in a direction the hole is tilted against: a curved face that nobody measured and that may be too close.
-fn curved_beside<'a>(ex: &'a Extracted, h: &Hole, span: (f64, f64), box_unused: f64, edge_dist: f64, factor: f64) -> Option<&'a str> {
+fn curved_beside<'a>(ex: &Extracted, curved: &[&'a Value], h: &Hole, span: (f64, f64), box_unused: f64, edge_dist: f64, factor: f64) -> Option<&'a str> {
     let need = factor * h.diameter() - 1e-4;
     if box_unused.is_infinite() || edge_dist < need { return None }
-    ex.faces.iter().find(|f| {
+    curved.iter().find(|f| {
         let name = f["name"].as_str().unwrap_or_default();
-        if v(&f["plane_normal"]).is_some() || truthy(&f["cylinder"]) || cone_of(f).is_some_and(|k| parallel(h.axis, k.axis, 1e-3))
-            || h.faces.iter().any(|x| x == name) || is_blend(name) { return false }
+        if cone_of(f).is_some_and(|k| parallel(h.axis, k.axis, 1e-3)) || h.faces.iter().any(|x| x == name) { return false }
         let (lo, hi) = reach(f, ex, h.axis).unwrap_or(span);
         if let (Some(s), Some(radius)) = (v(&f["sphere"]["center"]), f["sphere"]["radius"].as_f64()) {
             return radius - dist_to_line(s, h.center, h.axis) < need
@@ -44,8 +46,8 @@ fn slot_sides(ex: &Extracted, factor: f64) -> Vec<Value> {
         let (c, axis, way) = (h.center, h.axis, scale(h.closed_side?, -1.0));
         let to = sub(o.center, c);
         let (length, height) = (dot(to, way), dot(to, axis));
-        let other = (h.radius - o.radius).abs() > 1e-3 || !parallel(axis, o.axis, 1e-3) || dot(way, o.closed_side?) < 0.999 || length <= 0.0
-            || norm(sub(sub(to, scale(way, length)), scale(axis, height))) > 0.05 || height.abs() > (h.length + o.length) / 2.0 - 1e-3;
+        let other = length <= 0.0 || (h.radius - o.radius).abs() > 1e-3 || norm(sub(sub(to, scale(way, length)), scale(axis, height))) > 0.05
+            || height.abs() > (h.length + o.length) / 2.0 - 1e-3 || dot(way, o.closed_side?) < 0.999 || !parallel(axis, o.axis, 1e-3);
         (!other).then_some(length)
     };
     let mut out = Vec::new();

@@ -759,10 +759,12 @@ impl Ends {
 struct Touching { faces: Vec<usize>, edges: Vec<usize> }
 
 /// An edge by index and, for each of the names it is made of, the `planes` of that name and those of the name without its number.
-pub struct FlatEdge { pub edge: usize, pub names: Vec<[Vec<usize>; 2]> }
+/// `middle`, `half`: a ball around the straight line between its ends, endless where it has none.
+pub struct FlatEdge { pub edge: usize, pub names: Vec<[Vec<usize>; 2]>, pub middle: V, pub half: f64 }
 
-/// What touches a side of the bounding box (`hole_distances::box_side_beside`): outer rounds and faces by index, and their ranges along each axis asked for.
-pub struct BoxSide { pub rounds: Vec<usize>, pub faces: Vec<usize>, pub along: Vec<(V, Vec<(f64, f64)>)> }
+/// What touches a side of the bounding box (`hole_distances::box_side_beside`): outer rounds and faces by index, and their ranges along each axis
+/// asked for (None: asked for once, and the first ranges were enough).
+pub struct BoxSide { pub rounds: Vec<usize>, pub faces: Vec<usize>, pub along: Vec<(V, Option<Vec<(f64, f64)>>)> }
 
 pub struct Extracted {
     pub faces: Vec<Value>,
@@ -781,6 +783,8 @@ pub struct Extracted {
     sharp: std::cell::OnceCell<Vec<FlatEdge>>,
     /// the flat and the conical faces, by index
     leaning: std::cell::OnceCell<Vec<usize>>,
+    /// a ball around the outline of each of `planes` (`hole_distances::outline`)
+    outlines: std::cell::OnceCell<Vec<crate::hole_distances::Outline>>,
     /// the names of the holes' faces (without open rounds)
     hole_faces: std::cell::OnceCell<std::collections::HashSet<String>>,
     /// range of each face along x, y and z (`hole_distances::reach`), measured once
@@ -838,6 +842,9 @@ impl Extracted {
             out
         })
     }
+    pub fn outlines(&self) -> &[crate::hole_distances::Outline] {
+        self.outlines.get_or_init(|| self.planes().iter().map(|(i, n, p)| crate::hole_distances::outline(self, *i, *n, *p)).collect())
+    }
     /// The edges that can have a flat face on both sides.
     pub fn flat_edges(&self) -> &[FlatEdge] {
         self.sharp.get_or_init(|| {
@@ -849,7 +856,8 @@ impl Extracted {
             self.edges.iter().enumerate().filter_map(|(edge, e)| {
                 let names: Vec<[Vec<usize>; 2]> = e["name"].as_str().unwrap_or("").split('|').map(|n| [of(n), of(edge_base(n))])
                     .filter(|x| x.iter().any(|k| !k.is_empty())).collect();
-                (names.len() > 1).then_some(FlatEdge { edge, names })
+                let (middle, half) = self.ends[edge].both().map_or(([0.0; 3], f64::INFINITY), |(a, b)| (scale(add(a, b), 0.5), norm(sub(b, a)) / 2.0 + 1e-6));
+                (names.len() > 1).then_some(FlatEdge { edge, names, middle, half })
             }).collect()
         })
     }
@@ -1062,7 +1070,7 @@ fn extract_holes(body: &Value, mut faces: Vec<Value>, edges: Vec<Value>, timelin
     let bare = bare_countersinks(&faces, &floors, &ends_of, &mut holes, timeline);
     holes.extend(bare);
     let size = ends.iter().flat_map(|e| [e.start, e.mid, e.end]).flatten().flatten().fold(0.0, |m: f64, x| m.max(x.abs()));
-    Extracted { faces, edges, ends, size, beside, sharp: Default::default(), leaning: Default::default(), hole_faces: Default::default(), box_sides: Default::default(), touching, spans: Default::default(), holes, open_rounds, ext, debug, guessed, unsplit, dists: Default::default(), flat_walls: Default::default(), curved_undercuts: Default::default(),
+    Extracted { faces, edges, ends, size, beside, sharp: Default::default(), leaning: Default::default(), outlines: Default::default(), hole_faces: Default::default(), box_sides: Default::default(), touching, spans: Default::default(), holes, open_rounds, ext, debug, guessed, unsplit, dists: Default::default(), flat_walls: Default::default(), curved_undercuts: Default::default(),
                 lines: Default::default(), planes: Default::default(), cones: Default::default() }
 }
 

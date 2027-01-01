@@ -30,7 +30,7 @@ EXTRA = ("skizzenloch", "scheibe", "lochregeln", "lochregeln2", "flaechenregeln"
          "ecken", "zapfen", "schale", "gabel", "kerbe", "rundungen", "unauffaellig", "flaechenkoerper", "wandschraeg", "eckenkerbe",
          "domrippen", "naht", "rundstab", "locherkennung", "schraegseite", "rundecke", "nichtgemessen", "wellenende", "randfaelle", "senkung",
          "gegenloch", "halbstab", "nabennut", "nutsteg", "nutrand", "seitenende", "nabenecke", "gewinderest", "senkbohrung", "eckenrest",
-         "innenecke", "rundnut", "kleinloch", "keil", "senknut", "querstab", "dachkante")
+         "innenecke", "rundnut", "kleinloch", "keil", "senknut", "querstab", "dachkante", "kurzgrat")
 PROFILES = ("fdm_0.4", "cnc_alu")
 # extra runs with an explicit build_direction: (part, profile, build_direction)
 DIRECTIONS = (("lochregeln", "fdm_0.4", "+X"), ("lochregeln", "cnc_alu", "+X"), ("flaechenregeln", "cnc_alu", "+X"))
@@ -93,6 +93,8 @@ MUST = {# locherkennung (#476): the shafts' outsides are no holes, three bare co
         # dachkante (#563, #566): holes through both faces of an edge, leaning ones through a wedge, bores that leave the floor beside an edge, one that ends
         # behind a ridge and a step at one: eighteen fail at that edge, three far from it and the narrow part of the step are ok
         **{("dachkante", p, r): 22 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
+        # kurzgrat (mechvane/mechvane#11): less is left before the ridge than up to the end faces, though all of its edge is further away than those
+        **{("kurzgrat", p, r): 1 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
         # senknut (mechvane/mechvane#7): one wall per hole and slot end (24), five countersinks too near to a slot's end
         **{("senknut", p, "min_wall_thickness"): 29 for p in PROFILES},
         # querstab (mechvane/mechvane#7): one wall per bore across a cut bar, five of them thin at the flat
@@ -440,6 +442,29 @@ def many_holes_runs(folder):
     return msgs
 
 
+def leaning_holes_runs(folder):
+    """225 holes at 20 degrees in a plate with a broken edge: the cost grew with the cube of such holes (mechvane/mechvane#11). Each has its finding."""
+    msgs = []
+    with Session(allow_paths=[str(Path(folder).parent)]) as s:
+        s.batch([{"command": "solid.box", "params": {"length": 260, "width": 260, "height": 8, "corner": [0, 0, 0]}},
+                 {"command": "solid.chamfer", "params": {"edges": [[130, 0, 8]], "distance": 1.5}},
+                 {"command": "solid.cylinder", "params": {"base": [11.159596, 20, 26.793852], "axis": [0.342020143, 0, -0.939692621], "diameter": 4,
+                                                          "height": 50, "operation": "cut", "name": "Lean"}},
+                 {"command": "solid.pattern.rectangular", "params": {"features": ["Lean"], "dir1": [1, 0, 0], "count1": 15, "spacing1": 15,
+                                                                     "dir2": [0, 1, 0], "count2": 15, "spacing2": 15}}])
+        for profile in PROFILES:
+            try:
+                got, ms = run_plugin(s, str(folder), profile)
+            except Exception as e:  # noqa: BLE001
+                msgs.append(f"225 leaning holes, {profile}: the run was stopped: {str(e)[:200]}")
+                continue
+            found = len(got["hole_edge_distance"]["findings"])
+            if found != 225:
+                msgs.append(f"225 leaning holes, {profile}: {found} edge distances")
+            print(f"225 leaning holes, {profile}: {ms:.0f} ms")
+    return msgs
+
+
 def load_runs(folder):
     """Many holes (#407): a run has 256 commands. 100 and 225 holes and 40 bodies are measured like in Python; with 90 bodies
     the plugin may leave out measurements with a warning, but it must finish (#422)."""
@@ -499,7 +524,7 @@ def load_runs(folder):
             print(f"100 bosses and 320 engraved ellipses: {ms:.0f} ms")
         except Exception as e:  # noqa: BLE001
             msgs.append(f"100 bosses and 320 engraved ellipses: the run was stopped: {str(e)[:200]}")
-    msgs += many_holes_runs(folder)
+    msgs += many_holes_runs(folder) + leaning_holes_runs(folder)
     # 85 threads crossed by a channel: refused probes must not make short pieces of them; 90 plain bodies stay under the 64 of one
     # command; 125 bodies are more than one run can read and say so
     for label, count, thread in (("85 threads across a channel", 85, True), ("90 plain bodies", 90, False), ("125 plain bodies", 125, False)):
