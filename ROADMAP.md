@@ -106,7 +106,7 @@ ISO drawings straight from the 3D model. Delivered as SolidCraft plugins or as c
 - **Views** (Planned): Base, projected, section and detail views with hidden lines.
 - **Dimensions and tolerances** (Planned): Fits, thread representation, surface symbols, geometric tolerances to ISO.
 - **Title block and parts list** (Planned): Title block, parts list and balloons. The parts list stays linked to the model in both directions.
-- **Drawings by your agent** (Planned): Your agent derives a drawing ready for manufacturing and checks it for missing or duplicate dimensions.
+- **Drawings by your agent** (In progress): Your agent derives a drawing ready for manufacturing and checks it for missing or duplicate dimensions.
 - **Drawings that know the model** (Planned): Every edge in a view keeps the feature it comes from, with thread, depth, fit or weld, so dimensions follow the design intent.
 - **PDF and DXF export** (Planned): 
 

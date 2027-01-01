@@ -578,6 +578,9 @@ def _normal_decides_hole(sv, rad_u, grp_names: set[str] | None = None) -> bool |
     return None
 
 
+UNDECIDED = "no material found on either side of a round face"
+
+
 def _classify_groups_points(session, body_name: str, candidates: list[tuple],
                             is_hole: list[bool], handled: set[int], problems: list[str]) -> bool:
     """Classify ambiguous cylinder groups via batched read-only inspect.classify_points calls.
@@ -642,9 +645,11 @@ def _classify_groups_points(session, body_name: str, candidates: list[tuple],
                         continue
             retry_offset.append(item)
 
-    for start in range(0, len(retry_offset), _CLASSIFY_POINTS_BATCH):
-        batch = retry_offset[start:start + _CLASSIFY_POINTS_BATCH]
-        pts_out = [add(pt_surf, scale(rad_u, min(0.1, 0.05 * r))) for _, _, r, pt_surf, rad_u in batch]
+    half = _CLASSIFY_POINTS_BATCH // 2
+    for start in range(0, len(retry_offset), half):
+        batch = retry_offset[start:start + half]
+        # just outside the round and just inside, close to it (a sleeve can be thin): no material on either side says nothing (#566)
+        pts_out = [add(pt_surf, scale(rad_u, way * min(0.02, 0.01 * r))) for _, _, r, pt_surf, rad_u in batch for way in (1.0, -1.0)]
         try:
             res = session.cmd("inspect.classify_points", {"body": body_name, "points": pts_out})
         except Exception as e:
@@ -654,18 +659,16 @@ def _classify_groups_points(session, body_name: str, candidates: list[tuple],
                           UserWarning, stacklevel=3)
             problems.append(str(e).strip().split("\n")[0][:200])
             return False
-        results = _extract_classify_results(res, len(batch))
+        results = _extract_classify_results(res, len(pts_out))
         if results is None:
             continue
-        for (idx, _, _, _, _), rv in zip(batch, results):
-            if isinstance(rv, dict):
-                cls = rv.get("class")
-                if cls == "inside":
-                    is_hole[idx] = True
-                    handled.add(idx)
-                elif cls == "outside":
-                    is_hole[idx] = False
-                    handled.add(idx)
+        for (idx, _, _, _, _), out, inner in zip(batch, results[::2], results[1::2]):
+            out, inner = (x.get("class") if isinstance(x, dict) else None for x in (out, inner))
+            if out == "inside" or out == "outside" and inner in ("inside", "on"):
+                is_hole[idx] = out == "inside"
+                handled.add(idx)
+            elif UNDECIDED not in problems:
+                problems.append(UNDECIDED)
     return False
 
 
@@ -832,7 +835,8 @@ def classify_hole_groups(session, body_name: str, groups: list[list[dict]],
             if d_rad < 1e-4:
                 continue
             rad_u = scale(rad_vec, 1.0 / d_rad)
-            candidates.append((idx, grp, r, pt_surf, rad_u))
+            # on a long bore at an angle SolidCraft's point of the face can lie far inside the bore: put it on the cylinder (#566)
+            candidates.append((idx, grp, r, add(p_axis, scale(rad_u, r)), rad_u))
 
         if candidates and _classify_groups_points(session, body_name, candidates, is_hole, handled,
                                                   problems if problems is not None else []):

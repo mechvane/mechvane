@@ -718,6 +718,30 @@ fn land_beside(h: &Hole, n: V, at: V, start: V, end: V) -> (f64, f64, V, V) {
     (across, across - reach, add(mid, scale(to, reach)), foot)
 }
 
+/// design_rules._before_ridge: what is left between the end of a blind hole and the ridge before it: the wall, the point of the rim and the way from
+/// there, square to the face `far` it does not go through; to the edge where that way would end beyond it (#566). None: no wall.
+fn before_ridge(end: V, axis: V, r: f64, edge: V, far: V, entry: V) -> Option<(f64, V, V)> {
+    let rim_at = |out: V, reach: f64| {
+        let rim = add(end, scale(out, reach));
+        let (above, steep) = (dot(sub(rim, edge), entry), dot(out, entry));
+        // where the hole is open up to the face it goes through: from that face on
+        if above > -1e-3 && steep > 1e-3 { sub(rim, scale(out, (above + 1e-3) / steep)) } else { rim }
+    };
+    let flat = sub(far, scale(axis, dot(far, axis)));
+    if norm(flat) > 1e-9 {
+        let rim = rim_at(unit(flat), r);
+        let wall = dot(sub(edge, rim), far);
+        if wall <= 1e-3 { return None }
+        if dot(sub(add(rim, scale(far, wall)), edge), entry) <= 0.0 { return Some((wall, rim, far)) }
+    }
+    let to = sub(edge, end);
+    let side = sub(to, scale(axis, dot(to, axis)));
+    let rim = rim_at(unit(side), r.min(norm(side)));
+    let way = sub(edge, rim);
+    // asked just below the surface: the way can run along the face the hole goes through
+    Some((norm(way), sub(rim, scale(unit(add(entry, far)), 1e-3)), unit(way)))
+}
+
 /// design_rules._sharp_edges: edges beside the hole where a top and a floor meet that lean too much to be sides of it: the material ends in a
 /// wedge there (#514); asked about half way between the two faces. Also on the open side of an open round: a leaning floor can open a bore half
 /// way down that is closed all round at its top. A steeper face is no side either where the hole goes through it: a wedge of up to 84 degrees
@@ -745,21 +769,36 @@ fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> 
         let gone: Vec<_> = two.iter().filter(|f| f.4).collect();
         let corner = dot(two[0].2, two[1].2);
         let land = two[0].1 * two[1].1 > 0.0;
-        // a chamfer or a blunt edge, or no bore at an angle
-        if land && (gone.len() != 1 || corner > 0.45 || gone[0].1.abs() > LAND_FACE_DEG.to_radians().cos()) { continue }
-        let steep = |f: &(&str, f64, V, V, bool)| f.1.abs() < lean_max;
-        let through = two.iter().any(|f| steep(f));
-        if through && !land && gone.len() < 2 && (gone.is_empty()
-            || if corner > -wedge_min { two[0].1.abs().min(two[1].1.abs()) < corner_lean } else { two.iter().any(|f| steep(f) && !f.4) }) {
-            continue // a corner the hole passes, a chamfer or a drafted side beside it
-        }
+        // an edge blunter than that of a chamfer, or no bore at an angle
+        if land && (gone.len() != 1 || corner > CHAMFER_MAX
+            || gone[0].1.abs() > (if corner <= 0.45 { LAND_FACE_DEG } else { LAND_CHAMFER_DEG }).to_radians().cos()) { continue }
         let (Some(a), Some(b)) = (v(&e["start"]), v(&e["end"])) else { continue };
         let (a, b) = (sub(a, c), sub(b, c));
         let (ta, tb) = (dot(a, axis), dot(b, axis));
         let (a, way) = (sub(a, scale(axis, ta)), sub(sub(b, a), scale(axis, tb - ta)));
         let part = if dot(way, way) > 1e-12 { (-dot(a, way) / dot(way, way)).clamp(0.0, 1.0) } else { 0.0 };
         let (to, height) = (add(a, scale(way, part)), base + ta + part * (tb - ta));
-        let (dist, r) = (norm(to), h.radius_at(height));
+        let (mut dist, r) = (norm(to), h.radius_at(height));
+        // a blind hole that ends about below a ridge, behind it or a little before it: what is left there is the way
+        // from its end square to the face it does not go through, or to the edge
+        let up = height > (span.0 + span.1) / 2.0;
+        let short = (height - span.1).max(span.0 - height).max(0.0);
+        let ends = gone.len() == 1 && !land && (gone[0].1 < 0.0) == up
+            && (height - if up { span.1 } else { span.0 }).abs() <= if short > 0.0 { RIDGE_NEAR } else { r.max(RIDGE_NEAR) };
+        let mut left = None;
+        if ends && short > 0.0 && dist > 1e-3 {
+            let end = add(c, scale(axis, if up { span.1 } else { span.0 } - base));
+            let edge = add(add(c, to), scale(axis, height - base));
+            left = before_ridge(end, axis, r, edge, two[usize::from(two[0].0 == gone[0].0)].2, gone[0].2);
+            let Some((wall, ..)) = left else { continue };
+            dist = r + wall;
+        }
+        let steep = |f: &(&str, f64, V, V, bool)| f.1.abs() < lean_max;
+        let through = two.iter().any(|f| steep(f));
+        if through && !land && !ends && gone.len() < 2 && (gone.is_empty()
+            || if corner > -wedge_min { two[0].1.abs().min(two[1].1.abs()) < corner_lean } else { two.iter().any(|f| steep(f) && !f.4) }) {
+            continue // a corner the hole passes, a chamfer or a drafted side beside it
+        }
         if dist < 1e-3 || dist >= nearer_than - 1e-3 && !land { continue }
         let side = unit(to);
         let level = |x: f64, f: &(&str, f64, V, V, bool)| base + dot(sub(f.3, add(c, scale(side, x))), f.2) / f.1;
@@ -776,12 +815,14 @@ fn sharp_edges(h: &Hole, ex: &Extracted, span: (f64, f64), nearer_than: f64) -> 
         }
         let near = if through { // the hole can leave a face before it is beside the edge: at its upper end a face that looks up, at its lower one a face that looks down
             let end = if height > span.1 { 1.0 } else { -1.0 };
-            if gone.iter().any(|f| f.1 * end > 0.0) { f64::INFINITY } else { 1e-2 }
-        } else { two.iter().map(|f| (level(r, f) - height).abs()).fold(0.0, f64::max) + 1e-2 };
+            if gone.iter().any(|f| f.1 * end > 0.0) { f64::INFINITY } else if ends { r.max(RIDGE_NEAR) + 1e-2 } else { 1e-2 }
+        } else { two.iter().map(|f| (level(r, f) - height).abs()).fold(if ends { RIDGE_NEAR } else { 0.0 }, f64::max) + 1e-2 };
         if !(span.0 - near <= height && height <= span.1 + near) { continue }
         let broken = broken_out(h, dist, height, &[two[0].0.to_string(), two[1].0.to_string()], ex);
         if dist <= r + 1e-3 && !broken { continue }
-        let points = along_way(r, dist).map(|x| add(c, add(scale(side, x), scale(axis, (level(x, two[0]) + level(x, two[1])) / 2.0 - base)))).to_vec();
+        let points = if let Some((wall, rim, way)) = left {
+            along_way(0.0, wall).map(|x| add(rim, scale(way, x))).to_vec()
+        } else { along_way(r, dist).map(|x| add(c, add(scale(side, x), scale(axis, (level(x, two[0]) + level(x, two[1])) / 2.0 - base)))).to_vec() };
         out.push(Corner { dist, name: two[0].0.to_string(), wall: dist - r, own: [false; 3], broken: [broken; 3], cut: false, over: false, around: false, gaps: false, points });
     }
     out
@@ -798,6 +839,12 @@ const CORNER_LEAN_DEG: f64 = 40.0;
 /// A bore that leans by 3 degrees and more can leave a face nearer to its edge than it passes the side there (design_rules LAND_LEAN, LAND_FACE, #566).
 const LAND_LEAN: f64 = 0.02;
 const LAND_FACE_DEG: f64 = 3.0;
+/// mm: a blind hole that ends this much before a ridge is still measured to it (design_rules RIDGE_NEAR, #566).
+const RIDGE_NEAR: f64 = 3.0;
+/// Cosine between the normals: the land up to a chamfer of 45 degrees counts too, for a bore that leans by 15 degrees and more
+/// (design_rules CHAMFER_MAX, LAND_CHAMFER, #566).
+const CHAMFER_MAX: f64 = 0.72;
+const LAND_CHAMFER_DEG: f64 = 15.0;
 
 /// design_rules._leaning_sides.is_chamfer: the edge between a side and the face above or below it, broken: at most 2 mm high or half
 /// of the two. The hole or its countersink breaking out through the side is no such face (#488).

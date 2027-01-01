@@ -13488,6 +13488,7 @@ def same_file_checks(tmp):
         plate.save()
         ws.close("asm")
         second.unlink()
+        asm.path.unlink()  # made again below
         if not other.exists():
             print("skip same file (mechvane/mechvane#8): the checks for a second name of an open file: this disk tells upper and lower case apart")
             return
@@ -13720,6 +13721,189 @@ def sync_bolted_checks(tmp):
                    all(any(w["status"] == "not_in_place" and w["joint"] == "X_NutJoint" for w in x["warnings"]) for x in r), [x["warnings"] for x in r])
                 ws.close("loose")
     finally:
+        ws.close_all()
+
+
+def drawing_check_checks(tmp):
+    """#544: check_drawing asks for every size and every position. Three parts with a complete drawing pass, and each dimension or
+    note taken away from it is missed; small parts from the reviews say what has to be missing. #545: sizes given twice, closed chains and
+    texts on each other are found, the three complete drawings are free of them."""
+    import drawing_parts
+    from mechvane import drawing_check
+
+    def refusal(call, *a):
+        try:
+            call(*a)
+        except Exception as e:  # noqa: BLE001
+            return str(e)
+        return ""
+
+    def said(data, *dropped):
+        data = {k: [x for x in v if not (k in ("dims", "notes") and any((x.get("text") or "").startswith(t) for t in dropped))] if isinstance(v, list) else v
+                for k, v in data.items()}
+        return drawing_check.judge(json.loads(json.dumps(data)))
+
+    def each(data):  # what can go without a finding
+        silent = []
+        for key in ("dims", "notes"):
+            for k in range(len(data[key])):
+                less = json.loads(json.dumps(data))
+                gone = less[key].pop(k)
+                if drawing_check.judge(less)["status"] != "fail":
+                    silent.append(gone.get("text") or key)
+        return silent
+
+    def short(out):
+        return {(f["name"], f["kind"], f["direction"]) for f in out["findings"]}
+
+    def content(out):  # the small parts are not laid out: only what their sheets say counts here
+        found = [f for f in out["findings"] if f["kind"] != "overlap"]
+        return {**out, "findings": found, "status": "fail" if found else "not_checked" if out["not_checked"] else "ok"}
+    # the plate as read from SolidCraft 0.79: its bolt circle has a dimension, which the pinned version may not know
+    plate = json.loads((Path(__file__).parent / "drawing_plate.json").read_text(encoding="utf-8"))
+    full, less = said(plate), said(plate, "⌀48", "60,00", "40,00")
+    ok("check_drawing (#544): the complete plate passes, each of its dimensions and notes is needed", full["status"] == "ok" and each(plate) == [],
+       [full, each(plate)])
+    ok("check_drawing (#544): plate without its bolt circle and middle: the bore and the four M4 have no position, all else has",
+       short(less) == {(n, "position", u) for n in ("Bore", "For M4") for u in "xy"}, less)
+    ws = Workspace(Path(tmp) / "drawing check")
+    held, server.ws = server.ws, ws
+    try:
+        read = {}
+        for name in ("plate", "shaft", "bracket"):
+            doc = ws.new(PART, name)
+            drawing_parts.build(doc.session, name)
+            read[name] = drawing_check.read(doc.session)
+        out = server.check_drawing("plate")
+        pitch = any("pitch" in d["record"]["kind"] for d in read["plate"]["dims"])
+        ok("check_drawing (#544): the plate as this SolidCraft draws it: complete, or only the holes on the bolt circle open where it has no dimension for one",
+           out["status"] == "ok" if pitch else short(out) == {("For M4", "position", u) for u in "xy"}, out)
+        for name in ("shaft", "bracket"):
+            out, silent = server.check_drawing(name), each(read[name])
+            ok(f"check_drawing (#544): the complete {name} passes, each of its dimensions and notes is needed",
+               out == {"status": "ok", "findings": [], "not_checked": []} and silent == [], [out, silent])
+        gaps = said(read["shaft"], "1,5×45", "12,50")
+        one = json.loads(json.dumps(read["shaft"]))
+        one["dims"].remove(next(d for d in one["dims"] if (d.get("text") or "").startswith("R2")))
+        ok("check_drawing (#544): shaft with the gaps of the survey: place of the keyway, right chamfer, second radius",
+           short(gaps) == {("Keyway", "position", "x"), ("Chamfer right", "size", None)} and short(drawing_check.judge(one)) == {("Shoulders", "count", None)},
+           [gaps, drawing_check.judge(one)])
+        less = json.loads(json.dumps(read["bracket"]))
+        less["dims"] = [d for d in less["dims"] if not {f["name"] for f in drawing_check.judge(
+            {**less, "dims": [x for x in less["dims"] if x is not d]})["findings"]} & {"M8"} and d["text"] != "22,00"]
+        gaps = drawing_check.judge(less)
+        ok("check_drawing (#544): bracket with the gaps of the survey: place of the M8, height of the M6",
+           short(gaps) == {("M8", "position", "x"), ("M8", "position", "y"), ("M6", "position", "z")}, gaps)
+        stale = json.loads(json.dumps(read["bracket"]))
+        for d in stale["dims"]:
+            d["status"] = "dangling"
+        ok("check_drawing (#544): dimensions that lost the model count for nothing and are named", (lambda o: o["status"] == "fail" and sum(
+            "no longer stands" in t for t in o["not_checked"]) == len({d["text"] for d in stale["dims"]}))(drawing_check.judge(stale)))
+
+        hand, aside = json.loads(json.dumps([read["bracket"]] * 2))
+        next(d for d in hand["dims"] if d["text"] == "22,00")["status"] = "overridden"
+        next(d for d in aside["dims"] if d["text"] == "22,00")["record"]["role"] = "auxiliary"
+        ok("check_drawing (#544): a dimension with a text of its own or in brackets places nothing", all(
+            short(drawing_check.judge(x)) == {("M6", "position", "z")} for x in (hand, aside)))
+
+        off = json.loads(json.dumps(read["shaft"]))
+        off["lines"][0]["status"] = "dangling"
+        ok("check_drawing (#544): a centre line that lost the model gives no symmetry and is named", "centre line" in str(drawing_check.judge(off)["not_checked"]))
+        blind = {"count": 1, "diameter": 5.0, "extent": {"type": "blind", "depth": 6.0}, "form": {"type": "simple"}, "thread": "M6", "thread_depth": 6.0}
+        sink = {"count": 4, "diameter": 4.5, "extent": {"type": "through"}, "form": {"type": "countersink", "diameter": 8.4, "angle": math.pi / 2}}
+        notes = [drawing_check._callout_said(c, t) for c, t in ((blind, "M6-6H"), (blind, "M6-6H ↧ 6"), (blind, "M6-6H ↧ 6,00\n⌀5,00 ↧ 6,00"), (blind, "M6 × 6 / ⌀5 × 6"),
+                 (sink, "4× ⌀4,50 DURCH\n⌵ ⌀8,40 × 90°"), (sink, "4× ⌀4,50 DURCH\n⌵ ⌀8,40"), (sink, "⌀4,50 DURCH\n⌵ ⌀8,40 × 90°"))]
+        ok("check_drawing (#544): a hole note counts each number for what its sign says", notes == [False, False, True, True, True, False, False], notes)
+        counts = [drawing_check._chamfer_said([a, b], t) for a, b, t in ((2, 2, "2×45°"), (1, 1, "2× 1×45°"), (2, 2, "2×30°"), (1, 2, "1×2"), (1, 1.732, "1×60°"), (2, 2, "2× C2"),
+                  (1.5, 1.5, "1,5×45°"), (1, 2, "1×45°"), (2, 2, "2"))]
+        ok("check_drawing (#544): “2×45°” is one chamfer of 2 mm, “2× 1×45°” two of 1 mm", counts == [1, 2, 0, 1, 1, 2, 1, 0, 0], counts)
+
+        for k, (name, (model, drawn, lacking)) in enumerate(drawing_parts.cases().items()):
+            doc = ws.new(PART, f"case{k}")
+            drawing_parts.build(doc.session, name, (model, drawn))
+            out = content(server.check_drawing(doc.name))
+            ok(f"check_drawing (#544): {name}: " + (f"“{lacking}” is missing" if lacking else "complete"),
+               out["status"] == "fail" and any(lacking in f["message"] for f in out["findings"]) if lacking else out["status"] == "ok", out)
+            if name == "sloped bore":
+                ok("check_drawing (#544): the angle of a sloped bore is named as not checked", "at an angle" in str(out["not_checked"]), out)
+            if name == "groove about two bores, by a centre line":
+                off = drawing_check.read(doc.session)
+                off["lines"][0]["status"] = "dangling"
+                off = content(drawing_check.judge(off))
+                ok("check_drawing (#544): a groove whose centre line lost the model has no position", off["status"] == "fail" and "centre line" in str(off["not_checked"]), off)
+            ws.close(doc.name)
+
+        for k, (name, (model, drawn, kinds, says)) in enumerate(drawing_parts.twice().items()):
+            doc = ws.new(PART, f"twice{k}")
+            drawing_parts.build(doc.session, name, (model, drawn))
+            out = server.check_drawing(doc.name)
+            ok(f"check_drawing (#545): {name}: " + (", ".join(kinds) or "nothing to find"),
+               {f["kind"] for f in out["findings"]} == kinds and all(
+                   sum(f["kind"] == k for f in out["findings"]) == 1 for k in kinds & {"double", "chain", "overlap"}) and all(says in f["message"] for f in out["findings"]), out)
+            ws.close(doc.name)
+        shaft = ws.get("shaft").session
+        view = next(d for d in read["shaft"]["dims"] if d["text"] == "35,00")["record"]["view"]
+        rest = shaft.cmd("drawing.dimension.add", {"view": view, "offset_mm": 18, "kind": {
+            "faces": {"a": {"point": [85, 0, 14.75]}, "b": {"point": [115, 0, 5]}, "direction": "horizontal"}}})["dimension"]
+        out = server.check_drawing("shaft")
+        ok("check_drawing (#545): 35, 50 and 30 beside 115 on the shaft are a closed chain", [f["kind"] for f in out["findings"]] == ["chain"]
+           and all(t in out["findings"][0]["message"] for t in ("35,00", "50,00", "30,00", "115,00")), out)
+        shaft.cmd("drawing.dimension.edit", {"dimension": rest, "set": {"role": "auxiliary"}})
+        out = server.check_drawing("shaft")
+        ok("check_drawing (#545): with the 30 in brackets the shaft passes", out["status"] == "ok", out)
+        view = next(d for d in read["shaft"]["dims"] if d["text"] == "25,00")["record"]["view"]
+        shaft.cmd("drawing.dimension.add", {"view": view, "offset_mm": -34, "kind": {"linear": {
+            "a": {"extreme": {"point": [47.5, 0, 11]}, "side": "low"}, "b": {"extreme": {"point": [72.5, 0, 11]}, "side": "high"}, "direction": "horizontal"}}})
+        out = server.check_drawing("shaft")
+        ok("check_drawing (#545): the length of the keyway a second time", [f["kind"] for f in out["findings"] if "25,00" in f["message"]] == ["double"], out)
+        again = ws.get("plate").session
+        view = next(d for d in read["plate"]["dims"] if d["text"] == "120,00")["record"]["view"]
+        again.cmd("drawing.dimension.from_model", {"view": view, "body": "Plate"})
+        out = server.check_drawing("plate")
+        ok("check_drawing (#545): outer sizes that SolidCraft adds from the model a second time are named", all(any(
+            f["kind"] == "double" and f["message"].count(f"“{t}”") == 2 for f in out["findings"]) for t in ("120,00", "80,00")), out)
+        box, turned = [[0, 0], [10, 0], [10, 4], [0, 4]], [[0, 0], [7, 7], [4, 10], [-3, 3]]
+        meets = [drawing_check._boxes_meet(box, [[x + dx, y + dy] for x, y in box]) for dx, dy in ((9, 3), (10, 0), (0, 4.1), (0, 0))] + [
+            drawing_check._boxes_meet(box, turned), drawing_check._boxes_meet(box, [[x, y + 4.5] for x, y in turned])]
+        runs = [drawing_check._line_in_box(s, box) for s in (((-5, 2), (15, 2)), ((-5, 4), (15, 4)), ((3, 1), (4, 1)), ((-5, 2), (-1, 2)), ((9, -2), (13, 2)), ((-1, 3), (3, 7)))]
+        lies = [drawing_check._lines_meet(((0, 0), (10, 0)), q) for q in (((5, 0), (15, 0)), ((10, 0), (20, 0)), ((5, 1), (15, 1)), ((5, -5), (5, 5)), ((8, 0), (2, 0)))]
+        ok("check_drawing (#545): a dimension line counts between its arrows, not where outside arrows reach over", [
+            drawing_check._between(((0, 0), (20, 0)), tips) for tips in ([[5, 0], [9, 0]], [[5, 0]], [[5, 3], [9, 3]])] == [
+                ((5, 0), (9, 0)), ((0, 0), (20, 0)), ((0, 0), (20, 0))])
+        ok("check_drawing (#545): boxes and lines on paper meet only when they share more than a rim", [meets, runs, lies] == [
+            [True, False, False, True, True, False], [True, False, True, False, False, False], [True, False, False, False, True]], [meets, runs, lies])
+
+        def sheet(doc):
+            doc.session.cmd("drawing.create", {"name": "d", "template": "iso-a3-part", "language": "de", "projection": "first"})
+            doc.session.cmd("drawing.view.base", {"sheet": "Sheet 1", "view": "top", "scale": "1:1", "position_mm": [120, 190], "visual_style": "visible_hidden"})
+            return server.check_drawing(doc.name)
+        box = ("solid.box", {"length": 60, "width": 40, "height": 20, "corner": [0, 0, 0]})
+        two = ws.new(PART, "two")
+        two.session.cmd(*box)
+        refused = refusal(server.check_drawing, "two")
+        two.session.cmd("solid.box", {"length": 10, "width": 10, "height": 10, "corner": [100, 0, 0], "operation": "new_body"})
+        out = sheet(two)
+        ok("check_drawing (#544): several bodies are not checked, without a drawing it says to open one",
+           out["status"] == "not_checked" and "2 bodies" in out["not_checked"][0] and "drawing.open" in refused, [out, refused])
+        ball = ws.new(PART, "ball")
+        ball.session.cmd(*box)
+        ball.session.cmd("solid.sphere", {"radius": 8, "center": [30, 20, 20], "operation": "cut"})
+        out = sheet(ball)
+        ok("check_drawing (#544): a round hollow is named as not checked, the missing overall sizes are found",
+           "sphere" in str(out["not_checked"]) and {f["direction"] for f in out["findings"]} == {"x", "y", "z"}, out)
+        wedge = ws.new(PART, "wedge")
+        for c, q in drawing_parts._sketch([[0, 0], [60, 0], [60, 10], [30, 30], [0, 30]], [0, 0, 0], [1, 0, 0], [0, 0, 1]) + [
+                ("solid.extrude", {"sketch": "Profile", "distance": 20, "operation": "new", "name": "Wedge"})]:
+            wedge.session.cmd(c, q)
+        out = sheet(wedge)
+        ok("check_drawing (#544): a sloped face is named as not checked and asks for no size along its own direction",
+           "sloped face" in str(out["not_checked"]) and {f["direction"] for f in out["findings"]} == {"x", "y", "z"}, out)
+        ws.get("bracket").session.cmd("file.export_step", {"path": str(ws.root / "in.step")})
+        server.import_step("in.step", name="imported")
+        out = sheet(ws.get("imported"))
+        ok("check_drawing (#544): an imported part is named as such, it never passes", "imported body" in str(out["not_checked"]), out)
+    finally:
+        server.ws = held
         ws.close_all()
 
 
@@ -17644,6 +17828,35 @@ def audit_checks(tmp):
        and "- agy-Reset Gemini Models: 19 % (2026-12-12T08:00)" in fb_agy and "unbenutzt, kein Reset gestartet" in fb_agy
        and "offen gesamt: 3, davon v0.1: 0, v0.2: 2 (#221, #339)" in iss_lines, (fb_p4, fb_p5, fb_agy, iss_lines))
 
+    # the account reading: the newer of the status line's file and the dashboard's, a broken or empty one does not count
+    spec = importlib.util.spec_from_file_location("token_budget_t", REPO / "tools" / "token_budget.py")
+    budget = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(budget)
+    line, board = budget.LIMITS = (Path(tmp) / "line.json", Path(tmp) / "board.json")
+    week = budget.dt.datetime(2026, 12, 25, 12, tzinfo=budget.dt.timezone.utc)
+
+    def reading(path, hours, pct):
+        path.write_text(json.dumps({"at": week.timestamp() + 3600 * hours, "rate_limits": {
+            "seven_day": {"used_percentage": pct, "resets_at": week.timestamp() + 7 * 86400}, "five_hour": {"used_percentage": 1.0}}}))
+
+    def told():
+        live = budget.live_limits(week)
+        return live and (live["week_pct"], live["week_ok"])
+    got = [told()]
+    reading(line, 10, 86)
+    got.append(told())
+    reading(board, 12, 90)
+    got.append(told())
+    reading(line, 13, 91)
+    got.append(told())
+    reading(board, 14, None)
+    got.append(told())
+    board.write_text("{")
+    got.append(told())
+    board.write_text("[]")
+    got.append(told())
+    ok("token budget: the newest valid account reading counts", got == [None, (86.0, True), (90.0, True), *[(91.0, True)] * 4], got)
+
     # audit_run.sh decides without a model: before the first date, 13 days, quota guard (dry run sends nothing)
     _sh.copy(REPO / "tools" / "audit_run.sh", root / "tools")
     _sh.copy(REPO / "tools" / "audit_input.py", root / "tools")
@@ -21504,10 +21717,10 @@ def edge_cut_off_checks():
     ok("wall at an edge a hole cuts off (#563): ridges of 90, 95 and 120 degrees and the square corner of a block, a leaning hole through a wedge; far from the edge is ok",
        [got["hole_edge_distance"][:7], got["min_wall_thickness"][:7]]
        == [[("fail", 3.6)] * 3 + [("ok", 12), ("fail", 3.6), ("ok", 12), ("fail", 3.6)], [("fail", 0.6)] * 3 + [("ok", 9), ("fail", 0.6), ("ok", 9), ("fail", 0.6)]], got)
-    ok("wall at an edge a hole passes (#566): a bore at 45 and 50 degrees that leaves the floor beside it, a blind hole and a step at a ridge, a wedge at 10 degrees, askew to the edge, beside a drafted side, in a narrow bar; 4 mm of floor are ok",
+    ok("wall at an edge a hole passes (#566): a bore at 45 and 50 degrees that leaves the floor beside it, a blind hole and a step at a ridge, a wedge at 10 degrees, askew to the edge, beside a drafted side, in a narrow bar, at 66 degrees (a hole without any finding before), a blind hole just before a ridge and one at a ridge of 120 degrees, a chamfer, a ridge of 60 degrees; 4 mm of floor are ok",
        [got["hole_edge_distance"][7:], got["min_wall_thickness"][7:]]
-       == [[("fail", 2.62), ("fail", 2.83), ("ok", 6.12)] + [("fail", x) for x in (3.6, 4.6, 4.6, 3.6, 2.02, 2.48, 7.5)],
-           [("fail", 0.5), ("fail", 0.5), ("ok", 4), ("fail", 0.6), ("ok", 2.6), ("fail", 0.6), ("fail", 0.6), ("fail", 0.5), ("fail", 0.5), ("fail", 0.5)]], got)
+       == [[("fail", 2.62), ("fail", 2.83), ("ok", 6.12)] + [("fail", x) for x in (3.6, 4.6, 4.6, 3.6, 2.02, 2.48, 7.5, 4.19, 3.78, 3.6, 2.42, 3.74)],
+           [("fail", 0.5), ("fail", 0.5), ("ok", 4), ("fail", 0.6), ("ok", 2.6), ("fail", 0.6), ("fail", 0.6), ("fail", 0.5), ("fail", 0.5), ("fail", 0.5), ("fail", 0.5), ("fail", 0.78), ("fail", 0.6), ("fail", 0.3), ("fail", 0.74)]], got)
 
 
 def sunk_at_slot_checks():
@@ -21834,13 +22047,13 @@ def classify_points_checks():
             if params.get("face") == "F1:side:0":
                 return {"results": [{"class": "on", "face": "F1:side:0", "normal": [-1.0, 0.0, 0.0]}]}
             pts = params["points"]
-            if len(pts) == 2:
+            if len(self.calls) == 1:
                 return {"results": [
                     {"class": "on", "face": "F1:+z", "normal": [0.0, 0.0, 1.0]},  # shared edge -> cap normal
                     {"class": "outside"},  # surface point slightly off -> retry offset point
                 ]}
-            # offset point for group 1 (x = 30 + 3 + delta)
-            return {"results": [{"class": "inside"}]}
+            # offset points for group 1 (x = 30 + 3, just outside and just inside)
+            return {"results": [{"class": "inside"}, {"class": "outside"}]}
 
     stub_retry = _RetryStub()
     res_retry = g.classify_hole_groups(stub_retry, "Body1", two_groups, {}, keep_open=True)
@@ -21871,7 +22084,7 @@ def classify_points_checks():
             self.calls.append(params)
             if len(self.calls) == 1:
                 raise SolidCraftError("the boundary face has no persistent name")
-            return {"results": [{"class": "inside"}, {"class": "outside"}]}
+            return {"results": [{"class": "inside"}, {"class": "outside"}, {"class": "outside"}, {"class": "inside"}]}
 
     stub_unnamed = _UnnamedFaceStub()
     with warnings.catch_warnings(record=True) as w_unnamed:
@@ -21921,7 +22134,7 @@ def classify_points_checks():
     with warnings.catch_warnings(record=True) as w_none_surf:
         warnings.simplefilter("always")
         res_none_surf = g.classify_hole_groups(stub_none_surf, "Body1", outer_then_inner, {}, keep_open=True)
-    # Offset retry pass truncated (1 result for 2 points)
+    # Offset retry pass truncated (1 result for 4 points)
     stub_short_off = _SequenceStub([
         {"results": [{"class": "outside"}, {"class": "outside"}]},
         {"results": [{"class": "outside"}]},
@@ -21941,9 +22154,30 @@ def classify_points_checks():
     ok("classify_points (#230): short or missing results warn and fall back to geometric heuristics",
        res_short_surf == [False, True] and any("1 result(s) for 2 point(s)" in str(w.message) for w in w_short_surf)
        and res_none_surf == [False, True] and any("no results list" in str(w.message) for w in w_none_surf)
-       and res_short_off == [False, True] and any("1 result(s) for 2 point(s)" in str(w.message) for w in w_short_off)
+       and res_short_off == [False, True] and any("1 result(s) for 4 point(s)" in str(w.message) for w in w_short_off)
        and res_none_off == [False, True] and any("no results list" in str(w.message) for w in w_none_off),
        f"surf=({res_short_surf}, {res_none_surf}) off=({res_short_off}, {res_none_off})")
+
+    # 2i. the two offset points (#566): a pin, a thin sleeve, no material on either side (guessed, and said so); more groups than one call takes
+    class _TwoSidesStub:
+        def __init__(self, sides):
+            self.sides, self.calls = sides, []
+
+        def cmd(self, command, params=None, timeout=None):
+            self.calls.append(len(params["points"]))
+            if len(self.calls) <= surface_calls:
+                return {"results": [{"class": "outside"}] * len(params["points"])}
+            return {"results": [{"class": c} for _ in range(len(params["points"]) // 2) for c in self.sides]}
+
+    seen, surface_calls = {}, 1
+    for sides in (("inside", "outside"), ("outside", "inside"), ("outside", "on"), ("outside", "outside")):
+        why = []
+        seen[sides] = (g.classify_hole_groups(_TwoSidesStub(sides), "Body1", [_cyl_group(0, 0.0)], {}, keep_open=True, problems=why), why)
+    surface_calls, many = 2, _TwoSidesStub(("inside", "outside"))
+    res_many = g.classify_hole_groups(many, "Body1", [_cyl_group(k, 10.0 * k) for k in range(300)], {}, keep_open=True)
+    ok("classify_points (#566): material outside is a hole, only inside a pin, on neither side a guess that is reported; 300 groups in several calls",
+       [seen[k] for k in list(seen)[:3]] == [([True], []), ([False], []), ([False], [])] and seen[("outside", "outside")][1] == [g.UNDECIDED]
+       and all(res_many) and many.calls == [256, 44, 256, 256, 88], (seen, many.calls))
 
 
 def _private_tool(name: str) -> bool:
@@ -22701,6 +22935,7 @@ def main(only=()):
             run(same_file_checks, tmp)
             run(sync_bolted_checks, tmp)
             run(sync_exchange_checks, tmp)
+            run(drawing_check_checks, tmp)
             run(sync_motion_checks, tmp)
             run(bolted_opposite_checks, tmp)
             run(bom_review_checks, tmp)

@@ -450,7 +450,7 @@
           "text": "Title block, parts list and balloons. The parts list stays linked to the model in both directions."
         },
         {
-          "status": "planned",
+          "status": "progress",
           "title": "Drawings by your agent",
           "text": "Your agent derives a drawing ready for manufacturing and checks it for missing or duplicate dimensions."
         },

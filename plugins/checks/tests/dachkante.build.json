@@ -1,5 +1,5 @@
 {
-  "comment": "Counter-test for #563 and #566 (limit 1 mm): 6 mm holes that go through both faces of an edge of 90 degrees or more. Ridge90, Ridge95 and Ridge120: across a roof, 3.6 mm below its ridge, 3.6 - 3 = 0.6. Corner: at 45 degrees through the side and the floor of a block, 3.6 mm from the edge between them, 0.6. Leaning: a wedge of 50 degrees, the hole leans by 5 degrees and leaves the floor just before the edge is beside it, 0.6. Tilted: the same at 10 degrees. Land45 and Land50: a 3 mm bore at 45 and 50 degrees leaves the floor of a block, 0.5 mm of floor are left up to the edge. Askew: the same at 18 degrees, 60 degrees askew to the edge. Draft: at 45 degrees, 30 askew, beside a side with a draft of 15 degrees. The last body: a 10 mm bore at 45 degrees in a bar 15 mm wide, the 2.5 mm beside it do not hide the 0.5 mm of floor. Blind: ends 0.3 mm behind a ridge 3.6 mm above its axis, 0.6. Step: 8 mm up to the ridge, 4.6 mm above the axis, 4.6 - 4 = 0.6, then 4 mm, 4.6 - 2 = 2.6. No failure: RidgeFar and CornerFar, 12 - 3 = 9. LandFar: 4 mm of floor are left.",
+  "comment": "Counter-test for #563 and #566 (limit 1 mm): 6 mm holes that go through both faces of an edge of 90 degrees or more. Ridge90, Ridge95 and Ridge120: across a roof, 3.6 mm below its ridge, 3.6 - 3 = 0.6. Corner: at 45 degrees through the side and the floor of a block, 3.6 mm from the edge between them, 0.6. Leaning: a wedge of 50 degrees, the hole leans by 5 degrees and leaves the floor just before the edge is beside it, 0.6. Tilted: the same at 10 degrees. Land45 and Land50: a 3 mm bore at 45 and 50 degrees leaves the floor of a block, 0.5 mm of floor are left up to the edge. Askew: the same at 18 degrees, 60 degrees askew to the edge. Draft: at 45 degrees, 30 askew, beside a side with a draft of 15 degrees. Narrow: a 10 mm bore at 45 degrees in a bar 15 mm wide, the 2.5 mm beside it do not hide the 0.5 mm of floor. A bore at 66 degrees, where SolidCraft names a point of its face that lies inside the bore, 0.5 mm of floor. Then two blind holes 0.6 mm below a ridge: one of 90 degrees that ends 0.5 mm before it (0.78 mm to its edge), one that ends at a ridge of 120 degrees. Then a bore at 45 degrees with 0.3 mm of floor up to a chamfer. At last a blind hole 0.97 mm below a ridge of 60 degrees that ends 0.3 mm before it: 0.3 cos 30 + 0.97 sin 30 = 0.74 mm square to the far face. Blind: ends 0.3 mm behind a ridge 3.6 mm above its axis, 0.6. Step: 8 mm up to the ridge, 4.6 mm above the axis, 4.6 - 4 = 0.6, then 4 mm, 4.6 - 2 = 2.6. No failure: RidgeFar and CornerFar, 12 - 3 = 9. LandFar: 4 mm of floor are left.",
   "commands": [
     {"command": "sketch.create", "params": {"plane": "XZ"}},
     {"command": "sketch.line", "params": {"points": [[0, 0], [-40.0, 40], [40.0, 40]], "closed": true}},
@@ -78,6 +78,28 @@
     {"command": "solid.extrude", "params": {"distance": 100, "operation": "new", "body_name": "Draft"}},
     {"command": "solid.cylinder", "params": {"base": [2076.979211, 35.857864, 8.284271], "axis": [-0.612372436, 0.353553391, -0.707106781], "diameter": 3, "height": 55, "operation": "cut"}},
     {"command": "solid.box", "params": {"corner": [2200, 0, -20], "length": 80, "width": 15, "height": 20, "operation": "new", "name": "Narrow"}},
-    {"command": "solid.cylinder", "params": {"base": [2235.855339, 7.5, 8.284271], "axis": [-0.707106781, 0, -0.707106781], "diameter": 10, "height": 55, "operation": "cut"}}
+    {"command": "solid.cylinder", "params": {"base": [2235.855339, 7.5, 8.284271], "axis": [-0.707106781, 0, -0.707106781], "diameter": 10, "height": 55, "operation": "cut"}},
+    {"command": "solid.box", "params": {"corner": [2350, 0, -20], "length": 250, "width": 30, "height": 20, "operation": "new", "name": "Steep"}},
+    {"command": "solid.cylinder", "params": {"base": [2421.568993, 15, 10.0], "axis": [-0.913545458, 0, -0.406736643], "diameter": 3, "height": 147.5156, "operation": "cut"}},
+    {"command": "sketch.create", "params": {"plane": "XZ"}},
+    {"command": "sketch.line", "params": {"points": [[2700, 0], [2728.284271, 28.284271], [2700, 60], [2671.715729, 28.284271]], "closed": true}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 30, "operation": "new", "body_name": "Ridge short"}},
+    {"command": "solid.cylinder", "params": {"base": [2640, 15, -3.6], "axis": [1, 0, 0], "diameter": 6, "height": 59.5, "operation": "cut"}},
+    {"command": "sketch.create", "params": {"plane": "XZ"}},
+    {"command": "sketch.line", "params": {"points": [[2800, 0], [2834.641016, 20.0], [2800, 60], [2765.358984, 20.0]], "closed": true}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 30, "operation": "new", "body_name": "Ridge 120"}},
+    {"command": "solid.cylinder", "params": {"base": [2740, 15, -3.6], "axis": [1, 0, 0], "diameter": 6, "height": 60, "operation": "cut"}},
+    {"command": "sketch.create", "params": {"plane": "XZ"}},
+    {"command": "sketch.line", "params": {"points": [[2902, 0], [3030, 0], [3030, -20], [2900, -20], [2900, -2]], "closed": true}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 30, "operation": "new", "body_name": "Chamfered"}},
+    {"command": "solid.cylinder", "params": {"base": [2964.42132, 15, 60], "axis": [-0.707107, 0, -0.707107], "diameter": 3, "height": 160, "operation": "cut"}},
+    {"command": "sketch.create", "params": {"plane": "XZ"}},
+    {"command": "sketch.line", "params": {"points": [[3100, 0], [3120.0, 34.641016], [3100, 80], [3080.0, 34.641016]], "closed": true}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 30, "operation": "new", "body_name": "Ridge 60"}},
+    {"command": "solid.cylinder", "params": {"base": [3040, 15, -3.97], "axis": [1, 0, 0], "diameter": 6, "height": 59.7, "operation": "cut"}}
   ]
 }

@@ -11,7 +11,7 @@ import struct
 
 from mcp.server.fastmcp import FastMCP, Image
 
-from . import bom, bolted, buch, design_rules, step_import, modeling, geometry as g, interference, iso286, joint_fit, katalog, katalog_suche, links, motion, query, sc_errors, script_scope, sketch_rule, standard_parts, state_delta, themen, tolerance_stack as tol_stack, tree, variables, tolerance_chain as tol_chain, multiply, shaft_calc
+from . import bom, bolted, buch, design_rules, drawing_check, step_import, modeling, geometry as g, interference, iso286, joint_fit, katalog, katalog_suche, links, motion, query, sc_errors, script_scope, sketch_rule, standard_parts, state_delta, themen, tolerance_stack as tol_stack, tree, variables, tolerance_chain as tol_chain, multiply, shaft_calc
 from .documents import ASSEMBLY, PART, Document, Workspace, check_windows_writable, doc_of, reload_windows, same_file
 from .solidcraft import SolidCraftError
 
@@ -1302,6 +1302,25 @@ def check_design(document: str, profile: str | None = None, build_direction: str
     back = modeling.rolled_back(doc)
     if back:  # the verdict holds for the unfinished part only (#396)
         out["warnings"] = [*out.get("warnings", []), back["message"]]
+    return out
+
+
+@mcp.tool()
+@sc_errors.explained
+def check_drawing(document: str, sheet: str | None = None) -> dict:
+    """Which sizes and positions does the open drawing of a part lack, which does it give twice, and what cannot be read? For every bore, thread, countersink, slot, step, chamfer and round:
+    its size (with depth and count) and, direction by direction, its position; also the overall sizes. SolidCraft's own drawing.check is
+    content with any one dimension on a feature, this is not. Also found: the same size twice, closed chains of dimensions, texts and dimension
+    lines on each other. `sheet` limits it to one sheet (name or id), default: all sheets together.
+    `findings`: `feature`, `kind` (size, count, position, overall: missing; double, chain, overlap), `direction` and a `message` with the places in model coordinates.
+    `status`: fail with any finding, else not_checked with anything in `not_checked` (sloped and curved faces, drawings of several bodies,
+    dimensions not understood: tell the user), else ok. Open or create the drawing first (drawing.open, drawing.create through `run`).
+    It does not judge tolerances, surface marks, texts on the edges of the part, or a thread, chamfer or hole depth that is given both in a note and again."""
+    doc = ws.get(document)
+    out = drawing_check.check(doc.session, sheet)
+    back = modeling.rolled_back(doc) if doc.kind == PART else None
+    if back:
+        out["warnings"] = [back["message"]]
     return out
 
 

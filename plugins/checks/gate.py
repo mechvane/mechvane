@@ -91,8 +91,8 @@ MUST = {# locherkennung (#476): the shafts' outsides are no holes, three bare co
         # keil (mechvane/mechvane#7): nine holes through the slope of a wedge fail at its sharp edge, one far from it and a blind one above it are ok
         **{("keil", p, r): 11 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
         # dachkante (#563, #566): holes through both faces of an edge, leaning ones through a wedge, bores that leave the floor beside an edge, one that ends
-        # behind a ridge and a step at one: thirteen fail at that edge, three far from it and the narrow part of the step are ok
-        **{("dachkante", p, r): 17 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
+        # behind a ridge and a step at one: eighteen fail at that edge, three far from it and the narrow part of the step are ok
+        **{("dachkante", p, r): 22 for p in PROFILES for r in ("hole_edge_distance", "min_wall_thickness")},
         # senknut (mechvane/mechvane#7): one wall per hole and slot end (24), five countersinks too near to a slot's end
         **{("senknut", p, "min_wall_thickness"): 29 for p in PROFILES},
         # querstab (mechvane/mechvane#7): one wall per bore across a cut bar, five of them thin at the flat

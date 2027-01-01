@@ -490,17 +490,19 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
         // a cut leaves holes and pins alike: the side of the material decides
         ambiguous.push((idx, op.to_string()));
     }
-    // Probe: the point just outside the cylinder wall, in material or not (Python's probe sphere centre)
+    // Probe: the points just outside and just inside the cylinder wall, close to it (a sleeve can be thin), in material or not. SolidCraft's point of the face can lie far inside a
+    // long bore at an angle: only its direction counts (#566)
     let mut probes: Vec<(usize, V)> = Vec::new();
     for (idx, _) in &ambiguous {
         let c = &groups[*idx][0];
         let Some(pt) = c.point else { continue };
         let (axis, p0) = (unit(c.axis), c.origin);
-        let rad = sub(pt, add(p0, scale(axis, dot(sub(pt, p0), axis))));
+        let p_axis = add(p0, scale(axis, dot(sub(pt, p0), axis)));
+        let rad = sub(pt, p_axis);
         let d_rad = norm(rad);
         if d_rad < 1e-4 { continue }
-        let delta = (0.05 * c.radius).min(0.1);
-        probes.push((*idx, add(pt, scale(rad, delta / d_rad))));
+        let delta = (0.01 * c.radius).min(0.02);
+        for r in [c.radius + delta, c.radius - delta] { probes.push((*idx, add(p_axis, scale(rad, r / d_rad)))) }
     }
     let mut handled = vec![false; groups.len()];
     for chunk in probes.chunks(256) {
@@ -510,11 +512,13 @@ pub fn classify(body: &str, groups: &[Vec<Cyl>], timeline: &Map<String, Value>, 
             Err(e) => { guessed.get_or_insert(reason(&e)); continue }
         };
         let results = res["results"].as_array().cloned().unwrap_or_default();
-        for ((idx, _), r) in chunk.iter().zip(&results) {
-            match r["class"].as_str() {
-                Some("inside") => { is_hole[*idx] = true; handled[*idx] = true }
-                Some("outside") => { is_hole[*idx] = false; handled[*idx] = true }
-                _ => {}
+        for (pair, r) in chunk.chunks(2).zip(results.chunks(2)) {
+            let class = |k: usize| r.get(k).and_then(|x| x["class"].as_str());
+            // no material on either side says nothing
+            match (class(0), class(1)) {
+                (Some("inside"), _) => { is_hole[pair[0].0] = true; handled[pair[0].0] = true }
+                (Some("outside"), Some("inside" | "on")) => { is_hole[pair[0].0] = false; handled[pair[0].0] = true }
+                _ => { guessed.get_or_insert("no material found on either side of a round face".to_string()); }
             }
         }
     }

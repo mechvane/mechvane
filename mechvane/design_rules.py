@@ -923,6 +923,30 @@ def _land(h: dict, n: list[float], at: list[float], start: list[float], end: lis
     return across, across - reach, rim, foot
 
 
+def _before_ridge(end: list[float], axis: list[float], r: float, edge: list[float], far: list[float], entry: list[float]) -> tuple | None:
+    """What is left between the end of a blind hole (middle `end`) and the ridge before it (point `edge` of it): the wall, the point of the rim and
+    the way from there, square to the face `far` it does not go through; to the edge where that way would end beyond it (#566). None: no wall."""
+    def rim_at(out: list[float], reach: float) -> list[float]:
+        rim = g.add(end, g.scale(out, reach))
+        above, steep = g.dot(g.sub(rim, edge), entry), g.dot(out, entry)
+        # where the hole is open up to the face it goes through: from that face on
+        return g.sub(rim, g.scale(out, (above + 1e-3) / steep)) if above > -1e-3 and steep > 1e-3 else rim
+    flat = g.sub(far, g.scale(axis, g.dot(far, axis)))
+    if g.norm(flat) > 1e-9:
+        rim = rim_at(g.unit(flat), r)
+        wall = g.dot(g.sub(edge, rim), far)
+        if wall <= 1e-3:
+            return None
+        if g.dot(g.sub(g.add(rim, g.scale(far, wall)), edge), entry) <= 0.0:
+            return wall, rim, far
+    to = g.sub(edge, end)
+    side = g.sub(to, g.scale(axis, g.dot(to, axis)))
+    rim = rim_at(g.unit(side), min(r, g.norm(side)))
+    way = g.sub(edge, rim)
+    # asked just below the surface: the way can run along the face the hole goes through
+    return g.norm(way), g.sub(rim, g.scale(g.unit(g.add(entry, far)), 1e-3)), g.unit(way)
+
+
 def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dict], span: tuple[float, float], nearer_than: float,
                  unasked: list[str]) -> list[tuple[float, str, float]]:
     """Edges beside the hole where a top and a floor meet that lean too much to be sides of it (`LEAN_MAX`): the material ends in a wedge there
@@ -930,7 +954,7 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
     open a bore half way down that is closed all round at its top. A steeper face is no side either where the hole goes through it: a wedge of
     up to 84 degrees counts there when the hole reaches the height of its edge (mechvane/mechvane#7), and an edge of any angle when the hole goes through both of its faces (#563). At an edge of
     90 degrees and more one face is enough where the hole leans about as much against both (`CORNER_LEAN`): a bore at an angle that leaves the
-    floor beside the edge, a blind hole or a step that ends below a ridge (#566). Where such a bore runs towards the edge, both faces lie at its
+    floor beside the edge, a blind hole or a step that ends below a ridge of any angle or just before it (#566). Where such a bore runs towards the edge, both faces lie at its
     end: the land between its rim and the edge counts, measured on the face it leaves through."""
     c, axis = h["center"], h["axis"]
     base = g.dot(c, axis)
@@ -951,18 +975,30 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
             continue
         gone, corner = [n for n in two if n in cut], g.dot(flats[two[0]][1], flats[two[1]][1])
         land = flats[two[0]][0] * flats[two[1]][0] > 0
-        if land and (len(gone) != 1 or corner > 0.45 or abs(flats[gone[0]][0]) > LAND_FACE):
-            continue  # a chamfer or a blunt edge, or no bore at an angle
-        through = any(n in steep for n in two)
-        if through and not land and len(gone) < 2 and (not gone or (min(abs(flats[n][0]) for n in two) < CORNER_LEAN if corner > -WEDGE_MIN
-                                                                    else any(n in steep and n not in cut for n in two))):
-            continue  # a corner the hole passes, a chamfer or a drafted side beside it
+        if land and (len(gone) != 1 or corner > CHAMFER_MAX or abs(flats[gone[0]][0]) > (LAND_FACE if corner <= 0.45 else LAND_CHAMFER)):
+            continue  # an edge blunter than that of a chamfer, or no bore at an angle
         a, b = (g.sub(p, c) for p in (e["start"], e["end"]))
         ta, tb = g.dot(a, axis), g.dot(b, axis)
         a, way = g.sub(a, g.scale(axis, ta)), g.sub(g.sub(b, a), g.scale(axis, tb - ta))
         part = min(1.0, max(0.0, -g.dot(a, way) / g.dot(way, way))) if g.dot(way, way) > 1e-12 else 0.0
         to, height = g.add(a, g.scale(way, part)), base + ta + part * (tb - ta)
         dist, r = g.norm(to), g.radius_at(h, height)
+        # a blind hole that ends about below a ridge, behind it or a little before it: what is left there is the way
+        # from its end square to the face it does not go through, or to the edge
+        up = height > (span[0] + span[1]) / 2.0
+        short = max(0.0, height - span[1], span[0] - height)
+        ends = len(gone) == 1 and not land and (flats[gone[0]][0] < 0) == up and abs(height - span[up]) <= (RIDGE_NEAR if short else max(r, RIDGE_NEAR))
+        left = None
+        if ends and short and dist > 1e-3:
+            left = _before_ridge(g.add(c, g.scale(axis, span[up] - base)), axis, r, g.add(g.add(c, to), g.scale(axis, height - base)),
+                                 flats[two[two[0] == gone[0]]][1], flats[gone[0]][1])
+            if left is None:
+                continue
+            dist = r + left[0]
+        through = any(n in steep for n in two)
+        if through and not land and not ends and len(gone) < 2 and (not gone or (min(abs(flats[n][0]) for n in two) < CORNER_LEAN if corner > -WEDGE_MIN
+                                                                    else any(n in steep and n not in cut for n in two))):
+            continue  # a corner the hole passes, a chamfer or a drafted side beside it
         if dist < 1e-3 or dist >= nearer_than - 1e-3 and not land:
             continue
         side = g.unit(to)
@@ -979,15 +1015,18 @@ def _sharp_edges(session, body: str, h: dict, faces: list[dict], edges: list[dic
             continue
         if through:  # the hole can leave a face before it is beside the edge: at its upper end a face that looks up, at its lower one a face that looks down
             end = 1.0 if height > span[1] else -1.0
-            near = float("inf") if any(flats[n][0] * end > 0 for n in gone) else 1e-2
+            near = float("inf") if any(flats[n][0] * end > 0 for n in gone) else max(r, RIDGE_NEAR) + 1e-2 if ends else 1e-2
         else:
-            near = max(abs(level(r, n) - height) for n in two) + 1e-2
+            near = max([abs(level(r, n) - height) for n in two] + [RIDGE_NEAR] * ends) + 1e-2
         if not span[0] - near <= height <= span[1] + near:
             continue
         broken = _broken_out(h, dist, height, two, edges)
         if dist <= r + 1e-3 and not broken:
             continue
         asked.append((dist, two[0], dist - r, broken))
+        if left:
+            points += [g.add(left[1], g.scale(left[2], x)) for x in _along(0.0, left[0])]
+            continue
         points += [g.add(c, g.add(g.scale(side, x), g.scale(axis, (level(x, two[0]) + level(x, two[1])) / 2.0 - base))) for x in _along(r, dist)]
     try:
         classes = g._classes(session, body, points) if points else []
@@ -1103,6 +1142,9 @@ def _box_side_beside(i: int, way: float, lim: float, axis: list[float], span: tu
 LEAN_MAX = math.sin(math.radians(45.5))  # sides leaning up to 45 degrees against a hole; flatter ones are tops and floors
 DRAFT_MAX = math.sin(math.radians(15.0))  # a drafted wall leans up to 15 degrees, a chamfer more
 LAND_LEAN, LAND_FACE = 0.02, math.cos(math.radians(3.0))  # a bore that leans by 3 degrees and more can leave a face nearer to its edge than it passes the side there (#566)
+RIDGE_NEAR = 3.0  # mm: a blind hole that ends this much before a ridge is still measured to it (#566)
+CHAMFER_MAX = 0.72  # cosine between the normals: the land up to a chamfer of 45 degrees counts too, for a bore that leans by 15 degrees and more (#566)
+LAND_CHAMFER = math.cos(math.radians(15.0))
 CORNER_LEAN = math.sin(math.radians(40.0))  # both faces of an edge a hole passes at an angle: a side it leans against less is measured as a side (#566)
 WEDGE_MIN = math.sin(math.radians(5.99))  # a face the hole goes through is its top or floor from 6 degrees on: a wedge of up to 84 degrees (mechvane/mechvane#7)
 
