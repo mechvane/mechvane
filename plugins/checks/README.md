@@ -50,9 +50,11 @@ Wand in Reichweite, Rückfall über die Bounding Box (prüft wie Python nur x un
 Gemessen am 2026-11-28 (Linux, 0.50.0): Laufzeit 90–150 ms je Teil; das Gehäuse (35 Flächen, 72 Kanten) braucht
 10–20 Mio. Fuel, 2 MiB Speicher reichen. Gesetzt sind `fuel` 5e9,
 `memory_mib` 16, `deadline_ms` 10000. Der Aufwand wächst etwa mit der Zahl der Löcher: 625 Löcher in einer Platte brauchen rund 0,5 Mrd. Fuel
-und 10,4 MiB (mechvane/mechvane#11), 196 schräge Löcher neben einer Fase 0,26 Mrd. Darüber begrenzt zuerst der Speicher (Platte mit 1024 Löchern: 15,9 MiB).
+und 10 MiB (mechvane/mechvane#11), 196 schräge Löcher neben einer Fase 0,26 Mrd. Darüber begrenzt zuerst der Speicher (Platte mit 1024 Löchern: 15,2 MiB).
 Bevor er voll ist, endet der Lauf mit „this part is too large for one run“ und dem, was hilft (`room` in `common.rs`; `MEMORY` dort gleich `memory_mib`,
-ein Rust-Test vergleicht beide). Knapp über der Grenze und bei einer Kantenliste über 1 MiB (Platte mit 1600 Löchern) meldet sich SolidCraft selbst. Ein Ergebnis über
+ein Rust-Test vergleicht beide). Nicht immer reicht der Speicher noch
+für diese Worte: Bei 1089 Löchern und in `cnc_alu` bei 529, 552, 625 und 650 Taschen meldet sich SolidCraft selbst, ebenso bei einer Kantenliste
+über 1 MiB (Platte mit 1600 Löchern). Ein Ergebnis über
 1 MiB verwirft SolidCraft samt Lauf: Dann fehlen die bestandenen Befunde, `ok_count` zählt sie und `left_out` sagt es (wie `design_rules.check`
 ohne `verbose`).
 
