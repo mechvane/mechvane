@@ -347,6 +347,7 @@ def throwaway(*allow):
     """(session, profile folder) with a profile of its own, so that nothing is installed for the user."""
     cli, old = str(install.find_cli()), dict(os.environ)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as home:
+        home = str(Path(home).resolve())  # Windows CI has a short (8.3) TEMP, and SolidCraft refuses such names for an agent
         os.environ.update({k: home for k in ("HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME")})
         try:
             with Session(allow_paths=[str(HERE), home, *map(str, allow)], executable=cli) as s:
