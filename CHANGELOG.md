@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Mechvane now uses SolidCraft 0.80.0 (was 0.73.0); `mechvane setup` downloads it. (#571) Joints take its new side fields `past_chamfer` and `slot_faces`.
+- **Plugin Mechvane: Bolted connection:** with this SolidCraft version many bolts in one call take about twice as long, because SolidCraft seats them more slowly: 36 bolts with nuts about 33 s instead of 16 s on our test machine, 4 bolts 1.8 s instead of 1.2 s. The result is the same.
 
 ### Fixed
 

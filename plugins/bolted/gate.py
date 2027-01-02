@@ -338,7 +338,9 @@ def many(s):
     rim = next(e for e in s.cmd("model.edges", {"body": f})["edges"] if abs(e["length"] - math.pi * 400) < 0.01 and abs(e["mid"][2] - 24) < 1e-6)
     pick = {"type": "edge", "body": f, "index": rim["index"], "point": rim["mid"]}
     r = succeeds(s, "36 x M6", {"bolts": 36, "new_joints": 108}, at=[pick], size="M6", count=36, circle_diameter=350)
-    ok(f"36 x M6: the call takes {r['_s'] if r else 0:.1f} s", r and r["_s"] < 45, r and r["_s"])
+    # SolidCraft 0.79 and later take two to three and a half times as long to seat many fasteners in one parts.fastener call: this case went
+    # from 16 to 33 s here and from 14-25 to 30-51 s on GitHub's Windows runners
+    ok(f"36 x M6: the call takes {r['_s'] if r else 0:.1f} s", r and r["_s"] < 100, r and r["_s"])
     undone(s, "36 bolts", r)
     refused(s, "100 picks", "too many", at=[face(f, -100 + 2 * i, 60, 24) for i in range(100)], size="M3")
     s.batch([{"command": "solid.hole", "params": {"position": [150 * math.cos(i / 60 * math.tau), 150 * math.sin(i / 60 * math.tau), 24],
