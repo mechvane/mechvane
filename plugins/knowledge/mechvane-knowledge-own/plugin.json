@@ -204,8 +204,8 @@
     },
     "ribbon_groups": [
       {
-        "label": "Catalog+",
-        "icon": "icons/search_knowledge.svg",
+        "label": "Facts+",
+        "icon": "icons/own_sources.svg",
         "entries": [
           "search",
           "entry",

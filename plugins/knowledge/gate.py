@@ -293,6 +293,9 @@ def compare_packages():
         shown = [e["name"] for e in d["runtime"]["entries"] if e.get("host_ui") is not False]
         named = all(e["input_schema"].get("title") and (HERE / d["id"] / e["input_schema"].get("x-solidcraft-icon", "-")).is_file()
                     for e in d["runtime"]["entries"] if e["name"] in shown)
+        # SolidCraft cuts a group's label at 38 px ("Catal…"): about six letters
+        if any(len(g["label"]) > 6 for g in d["runtime"]["ribbon_groups"]):
+            wrong.append(f"{d['id']}: a ribbon label that SolidCraft cuts off")
         if "lookup" in shown or not named or [g["entries"] for g in d["runtime"]["ribbon_groups"]] != [shown]:
             wrong.append(f"{d['id']}: a button without a name or an icon, or one that no dialog can run")
     if plain["runtime"]["ribbon_groups"][0]["label"] == own["runtime"]["ribbon_groups"][0]["label"]:

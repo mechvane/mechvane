@@ -138,7 +138,7 @@
     },
     "ribbon_groups": [
       {
-        "label": "Catalog",
+        "label": "Facts",
         "icon": "icons/search_knowledge.svg",
         "entries": [
           "search",

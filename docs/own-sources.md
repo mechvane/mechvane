@@ -15,7 +15,7 @@ mechvane sources check my-sources        # says for every file: accepted, refuse
 Replace the examples (their numbers are invented), list your files in `sources.json`, run `check` again.
 
 **In SolidCraft** install the plugin *Mechvane: Design knowledge + your own sources*. When it asks for `store`, choose the folder
-`my-sources/store`, not the folder around it. Then run *Use my own sources* (`connect`; tab **Model**, **Catalog+**) once, yourself or through the assistant. Without
+`my-sources/store`, not the folder around it. Then run *Use my own sources* (`connect`; tab **Model**, **Facts+**) once, yourself or through the assistant. Without
 `connect` the plugin never opens the folder.
 
 | Plugin | Holds | Asks for |

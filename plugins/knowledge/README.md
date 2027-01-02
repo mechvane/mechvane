@@ -1,7 +1,7 @@
 # Plugins `mechvane-knowledge` und `mechvane-knowledge-own` (#591, #594)
 
 Der Wissenskatalog als SolidCraft-Plugin, vor allem für den eingebauten Assistenten. Von Hand gehen im Menü „Inspect“ nur `search` und
-`entry`; für `lookup` fehlt dem Formular von SolidCraft ein Feld für die Schlüssel. Es steht deshalb nicht in der Oberfläche (`host_ui`), nur als Werkzeug. Die Knöpfe liegen unter **Model > Plugins > Catalog** (zweites Paket: **Catalog+**) und im Reiter **Inspect**. Ab SolidCraft 0.70. Es liest nur: keine Host-Befehle, kein Netz,
+`entry`; für `lookup` fehlt dem Formular von SolidCraft ein Feld für die Schlüssel. Es steht deshalb nicht in der Oberfläche (`host_ui`), nur als Werkzeug. Die Knöpfe liegen unter **Model > Plugins > Facts** (zweites Paket: **Facts+**) und im Reiter **Inspect**. Ab SolidCraft 0.70. Es liest nur: keine Host-Befehle, kein Netz,
 von Dateien nur die Ablage eigener Quellen, wenn der Nutzer sie freigibt (#594). Im Paket stecken alle Einträge aus `katalog/eintraege/` mit freier Quelle; Buchquellen, private Einträge und Zitate lässt
 `build.rs` weg. Eine zweite Pflege gibt es nicht.
 
