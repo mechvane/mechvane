@@ -11,7 +11,7 @@ import struct
 
 from mcp.server.fastmcp import FastMCP, Image
 
-from . import bom, bolted, buch, design_rules, drawing_check, step_import, modeling, geometry as g, interference, iso286, joint_fit, katalog, katalog_suche, links, motion, query, sc_errors, script_scope, sketch_rule, standard_parts, state_delta, themen, tolerance_stack as tol_stack, tree, variables, tolerance_chain as tol_chain, multiply, shaft_calc
+from . import bom, bolted, buch, design_rules, drawing_check, step_import, modeling, geometry as g, interference, iso286, joint_fit, katalog, katalog_lookup, katalog_suche, links, motion, query, sc_errors, script_scope, sketch_rule, sources, standard_parts, state_delta, themen, tolerance_stack as tol_stack, tree, variables, tolerance_chain as tol_chain, multiply, shaft_calc
 from .documents import ASSEMBLY, PART, Document, Workspace, check_windows_writable, doc_of, reload_windows, same_file
 from .solidcraft import SolidCraftError
 
@@ -153,6 +153,13 @@ def shaft_calculation(segments: list[dict], bearings: list[dict], loads: list[di
                               speed_rpm=speed_rpm, notches=notches, keys=keys)
 
 
+def _entries() -> tuple[list, dict]:
+    """The catalog with the user's private entries, and what to tell the agent when their own sources (#594) could not be used."""
+    problems: list[str] = []
+    entries = katalog.load(include_private=True, validate_entries=False, problems=problems)
+    return entries, {"own_sources": p for p in problems if p.startswith(sources.NOT_USED)}
+
+
 @mcp.tool()
 def knowledge_search(question: str, area: str | None = None, material: str | None = None, process: str | None = None,
                      limit: int = 5) -> dict:
@@ -160,13 +167,33 @@ def knowledge_search(question: str, area: str | None = None, material: str | Non
     springs, seals, bonding, sheet metal, CNC, 3D printing, injection moulding, materials). Read-only. Ask in German or
     English, with the technical terms and sizes you know ("M8 8.8 tightening torque", "Einschraubtiefe Aluminium").
     `area`: one folder of the catalog (e.g. "schrauben", "passungen"); `material`/`process` drop entries scoped to other
-    materials or processes. A number in mm also finds tables whose size range holds it; read the row itself with
-    knowledge_entry. Each hit gives the statement, values with units, scope, check status and one source; `nur_regel`
+    materials or processes. For exact rows from standard tables (norm + size/key, e.g. DIN 471, DIN 6885-1, VDI 2230-1)
+    or material properties of a specific alloy (e.g. 6082, 1.4301), use knowledge_lookup instead. A number in mm also
+    finds tables whose size range holds it; read the row itself with knowledge_lookup or knowledge_entry. Each hit gives
+    the statement, values with units, scope, check status and one source; `nur_regel`
     marks a rule without values. Hits are candidates: `missing` lists the words of your question a hit does not contain, `weak`
     marks a probable gap; if what you ask about is missing, call knowledge_gap instead of using a neighbouring value. knowledge_entry gives the whole entry and
     its neighbours. No hits: call knowledge_gap."""
-    return katalog_suche.search_tool(question, katalog.load(include_private=True, validate_entries=False),
-                                     themen.load(strict=False), area, material, process, limit)
+    entries, note = _entries()
+    return {**katalog_suche.search_tool(question, entries, themen.load(strict=False), area, material, process, limit), **note}
+
+
+@mcp.tool()
+def knowledge_lookup(table: str | None = None, keys: dict | None = None, columns: list[str] | None = None,
+                     material: str | None = None, property: str | None = None) -> dict:
+    """Exact read-only lookup in structured catalog tables (`table` + `keys`, optional `columns`) or material datasheets
+    (`material` + optional `property`).
+    - Tables (e.g. DIN 471, DIN 472, DIN 6885-1, ISO 8735, DIN 6799, ISO 2341, DIN ISO 14, ISO 8752, VDI 2230-1 for
+      friction 0.14 only):
+      returns values with units, matched row, scope, exceptions/row notes and one source. Key names are case-sensitive
+      (e.g. `d` != `D`). Missing or conflicting keys prompt instead of guessing. Size not in table -> returns no value
+      and marks nearest neighbours (never interpolates or rounds). Ambiguous or unknown norm -> lists matching tables.
+      `no_value`: the row exists, the requested column is empty in it.
+    - Materials (e.g. `material="6082"`, `property="yield strength"`, or `material="1.4301"`, `property="Zugfestigkeit"`):
+      matches strictly by alloy designation or material number (never generic words like Aluminium/Edelstahl/Stahl/AISI,
+      never returns a related alloy's value). Always includes condition (`zustand`) and size limits (`massgrenzen`)."""
+    entries, note = _entries()
+    return {**katalog_lookup.lookup(table=table, keys=keys, columns=columns, material=material, property=property, entries=entries), **note}
 
 
 @mcp.tool()
@@ -174,12 +201,12 @@ def knowledge_entry(id: str) -> dict:
     """One entry of the knowledge catalog in full (statement, reasoning, exceptions, all values, scope, sources with short
     quotes) and its direct neighbours in both directions: `gilt_fuer`, `leitet_ab`, `widerspricht` (compare before use),
     `ersetzt` (use the replacing entry). Cite the source, not the catalog."""
-    entries = katalog.load(include_private=True, validate_entries=False)
+    entries, note = _entries()
     out = katalog_suche.full_entry(id, entries, katalog_suche.areas().get(id))
     if out is None:
         hits = katalog_suche.suche(id.replace("_", " "), entries, 5, min_coverage=0, min_score=0)
-        return {"error": f"no entry {id!r}", "similar": [h["id"] for h in hits]}
-    return out
+        return {"error": f"no entry {id!r}", "similar": [h["id"] for h in hits], **note}
+    return {**out, **note}
 
 
 @mcp.tool()
@@ -1313,9 +1340,11 @@ def check_drawing(document: str, sheet: str | None = None) -> dict:
     content with any one dimension on a feature, this is not. Also found: the same size twice, closed chains of dimensions, texts and dimension
     lines on each other. `sheet` limits it to one sheet (name or id), default: all sheets together.
     `findings`: `feature`, `kind` (size, count, position, overall: missing; double, chain, overlap), `direction` and a `message` with the places in model coordinates.
-    `status`: fail with any finding, else not_checked with anything in `not_checked` (sloped and curved faces, drawings of several bodies,
+    Two warnings: `general_tolerance` (sizes without a tolerance and none for all in the title block or a note) and `surface` (a fit without Ra or Rz for its
+    surface, read from texts), each with its `source`. `datum`: a tolerance frame or datum SolidCraft's drawing.check objects to.
+    `status`: fail with any other finding, warn with only these two, else not_checked with anything in `not_checked` (sloped and curved faces, drawings of several bodies,
     dimensions not understood: tell the user), else ok. Open or create the drawing first (drawing.open, drawing.create through `run`).
-    It does not judge tolerances, surface marks, texts on the edges of the part, or a thread, chamfer or hole depth that is given both in a note and again."""
+    It does not judge whether a tolerance or roughness fits its purpose, nor symbols and pictures, texts on the edges of the part, or a thread, chamfer or hole depth that is given both in a note and again."""
     doc = ws.get(document)
     out = drawing_check.check(doc.session, sheet)
     back = modeling.rolled_back(doc) if doc.kind == PART else None

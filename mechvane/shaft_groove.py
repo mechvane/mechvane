@@ -49,11 +49,18 @@ def source(entry_id: str) -> dict:
 
 def key_dimensions(d: float) -> dict:
     """DIN 6885-1 for a shaft or bore diameter: {over, to, b, t1, t2} and h where the catalog has it. A limit belongs to the smaller range."""
+    entry = _entry(KEY)
     rows = {}
-    for w in _entry(KEY)["werte"]:
-        m = re.match(r"Wellendurchmesser >([\d.]+)\.\.([\d.]+) mm \(DIN 6885-1\): .* (b|h|t1|t2)$", w["name"])
-        if m:
-            rows.setdefault((float(m[1]), float(m[2])), {})[m[3]] = float(w["wert"])
+    tabelle = entry.get("tabelle")
+    if isinstance(tabelle, dict):
+        for r in tabelle.get("zeilen") or []:
+            rng = r.get("d")
+            if isinstance(rng, dict) and "ueber" in rng and "bis" in rng:
+                rows[(float(rng["ueber"]), float(rng["bis"]))] = {
+                    k: float(r[k]) for k in ("b", "h", "t1", "t2") if k in r
+                }
+    if not rows:
+        raise ValueError(f"DIN 6885-1: the catalog entry has no structured table ({KEY})")
     for (over, to), row in sorted(rows.items()):
         if over + SAME < d <= to + SAME:
             if not {"b", "t1", "t2"} <= set(row):
@@ -64,11 +71,13 @@ def key_dimensions(d: float) -> dict:
 
 def ring_dimensions(d: float, where: str) -> dict:
     """DIN 471 (`where` shaft) or DIN 472 (bore), normal series: {d1, d2, m, t}. Only the sizes in the catalog."""
+    entry = _entry(RING[where])
     rows = {}
-    for w in _entry(RING[where])["werte"]:
-        m = re.match(r"d1 = ([\d.]+) mm: .* (d2|m|t)$", w["name"])
-        if m:
-            rows.setdefault(float(m[1]), {})[m[2]] = float(w["wert"])
+    tabelle = entry.get("tabelle")
+    if isinstance(tabelle, dict):
+        for r in tabelle.get("zeilen") or []:
+            if "d1" in r:
+                rows[float(r["d1"])] = {k: float(r[k]) for k in ("d2", "m", "t") if k in r}
     full = {k: v for k, v in rows.items() if {"d2", "m", "t"} <= set(v)}
     size = next((k for k in full if abs(k - d) <= SAME), None)
     if size is None:

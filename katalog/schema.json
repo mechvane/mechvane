@@ -252,6 +252,109 @@
           }
         }
       }
+    },
+    "tabelle": {
+      "type": "object",
+      "description": "Strukturierte Maßtabelle mit echten Schlüsseln (exakt oder Bereich) und Wertspalten mit Einheit. Werte in der Tabelle werden nicht zusätzlich in 'werte' geführt.",
+      "required": [
+        "norm",
+        "schluessel",
+        "spalten",
+        "zeilen"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "norm": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Normbezeichnung oder Kurzname der Tabelle (z. B. DIN 471, DIN 6885-1, VDI 2230-1)"
+        },
+        "kurzname": {
+          "type": "string",
+          "description": "Kurze inhaltliche Bezeichnung der Tabelle"
+        },
+        "alias": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Weitere gängige Bezeichnungen oder äquivalente Normen für den Zugriff"
+        },
+        "schluessel": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Schlüsselspalten für den Zeilenzugriff",
+          "items": {
+            "type": "object",
+            "required": ["spalte", "name", "einheit", "art"],
+            "additionalProperties": false,
+            "properties": {
+              "spalte": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Spaltenkennung in 'zeilen' (z. B. d, d1, groesse, festigkeitsklasse)"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Lesbare Bezeichnung der Schlüsselspalte"
+              },
+              "einheit": {
+                "type": "string",
+                "description": "Physikalische Einheit (z. B. mm) oder leer"
+              },
+              "art": {
+                "type": "string",
+                "enum": ["exakt", "bereich"],
+                "description": "Zugriffsart: exakter Wert oder numerischer Bereich mit klaren Grenzen"
+              }
+            }
+          }
+        },
+        "spalten": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Wertspalten mit Bezeichnung und Einheit",
+          "items": {
+            "type": "object",
+            "required": ["spalte", "name", "einheit"],
+            "additionalProperties": false,
+            "properties": {
+              "spalte": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Spaltenkennung in 'zeilen' (z. B. b, t1, t2, MA, FV)"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Lesbare Bezeichnung der Wertspalte"
+              },
+              "einheit": {
+                "type": "string",
+                "description": "Physikalische Einheit (z. B. mm, Nm, kN) oder leer"
+              }
+            }
+          }
+        },
+        "zeilen": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Tabellenzeilen; jede Zeile enthält alle Schlüsselspalten und mindestens eine Wertspalte sowie optional 'hinweis' (String, z. B. abweichende Hersteller- vs. Normangaben). Bereichsschlüssel sind Objekte mit ab/ueber und/oder bis/unter.",
+          "items": {
+            "type": "object",
+            "minProperties": 2,
+            "properties": {
+              "hinweis": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Optionaler Hinweis zu dieser Zeile (z. B. Herkunft bei abweichenden Angaben)"
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

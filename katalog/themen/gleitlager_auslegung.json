@@ -70,10 +70,12 @@
     },
     {
       "id": "f8",
-      "frage": "Welche maximal zulässigen spezifischen Lagerbelastungen p_lim (in MPa) und Lagertemperaturen T_lim (in °C) gelten beim hydrodynamischen Radialgleitlager je nach Lagerwerkstoff und Schmieröl?",
+      "frage": "Welche Grenzwerte p_lim für den größten Schmierfilmdruck (in MPa) und welche zulässigen Lagertemperaturen T_lim (in °C) gelten beim hydrodynamischen Radialgleitlager je nach Lagerwerkstoff und Schmieröl?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "radialgleitlager_zulaessige_lagerbelastung_temperatur_plim_tlim"
+      ]
     },
     {
       "id": "f9",

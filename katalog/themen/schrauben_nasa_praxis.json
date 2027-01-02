@@ -1,0 +1,62 @@
+{
+  "id": "schrauben_nasa_praxis",
+  "titel": "Schraubenverbindungen nach NASA-Praxis: Vorspannung, Nachweis und Sicherung",
+  "bereich": "schrauben",
+  "angelegt": "2027-01-02",
+  "herkunft": "nutzer",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Wie werden kleinste und größte Vorspannkraft aus Anziehmoment, Streuung, Setzen und Temperatur nach NASA-STD-5020 bestimmt?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f2",
+      "frage": "Wie wird nach NASA-STD-5020 nachgewiesen, dass eine vorgespannte Verbindung unter Betriebslast nicht klafft?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f3",
+      "frage": "Was verlangt NASA-STD-5020 zur Sicherung gegen Losdrehen, und wie wird die Wirkung der Sicherung geprüft?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f4",
+      "frage": "Wie wird eine Schraube bei gleichzeitigem Zug, Schub und Biegung nach NASA-STD-5020 nachgewiesen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Welche Randabstände und Lochabstände empfiehlt das NASA Fastener Design Manual (RP-1228) für Schrauben und Niete?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f6",
+      "frage": "Welche Temperaturgrenzen nennt das NASA Fastener Design Manual (RP-1228) für Schraubenwerkstoffe, Beschichtungen und Schmierstoffe?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f7",
+      "frage": "Welche Beschichtungen und Werkstoffpaarungen von Schrauben führen laut NASA RP-1228 zu Wasserstoffversprödung, Korrosion oder Fressen?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": [
+    "schraubenverbindungen"
+  ]
+}

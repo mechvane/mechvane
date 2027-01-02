@@ -4371,14 +4371,12 @@ def buch_checks():
             pages[7] = "45          Tabelle mit falscher Zahl in der Kopfzeile\n" + filler + "Kehlnahtdicke mindestens 3 mm.\n"
             pages.append("Sachwortverzeichnis          22\nEinschraubtiefe 12, Aluminium 12, Kehlnaht 16, beträgt 2,0\n")
             (Path(d) / f"{stem}.pages.json").write_text(_json.dumps(pages), encoding="utf-8")
-            (Path(d) / "tabellenbuch-metall.pages.json").write_text(_json.dumps(["Einschraubtiefe Aluminium"]), encoding="utf-8")
             (Path(d) / "anderes-buch.pages.json").write_text(_json.dumps(["Einschraubtiefe Aluminium"]), encoding="utf-8")
             ok("book (#280): without buecher.json nothing is indexed", buch.build_index(Path(d), log=lambda *_: None) == [])
             (Path(d) / "buecher.json").write_text(_json.dumps({
-                stem: {"werk": "Testbuch Maschinenelemente", "auflage": "1. Auflage"},
-                "tabellenbuch-metall": {"werk": "Tabellenbuch Metall", "auflage": "49"}}), encoding="utf-8")
+                stem: {"werk": "Testbuch Maschinenelemente", "auflage": "1. Auflage"}}), encoding="utf-8")
             built = buch.build_index(Path(d), log=lambda *_: None)
-            ok("book (#280): only works listed in buecher.json are indexed, a Tabellenbuch never",
+            ok("book (#280): only works listed in buecher.json are indexed",
                [b.name for b in built] == [f"{stem}.fts.sqlite"], built)
             r = buch.search("Einschraubtiefe Aluminium beträgt 2,0")
             top = r["hits"][0] if r["hits"] else {}
@@ -11420,23 +11418,124 @@ def tester_agent_checks(tmp):
     events_file = root / "events.jsonl"
     lock_file = root / "tester.lock"
 
-    # 1. Configurable arms from JSON (not hardcoded): default, a, b, c, d + custom arm with knowledge_lookup
+    # 1. Configurable arms from JSON (not hardcoded): default, a, b, c, d + custom arm with one more tool
     arms = ta.load_arms_config()
     ok("tester_agent (#101): arm config defines default, a, b, c, d with expected tool lists",
        set(arms) >= {"default", "a", "b", "c", "d"}
        and arms["a"]["solidcraft"] and arms["a"]["mechvane_tools"] == []
-       and arms["b"]["solidcraft"] and arms["b"]["mechvane_tools"] == ["knowledge_search", "knowledge_entry", "iso_fit", "shaft_calculation"]
+       and arms["b"]["solidcraft"] and arms["b"]["mechvane_tools"] == ["knowledge_search", "knowledge_lookup", "knowledge_entry", "iso_fit", "shaft_calculation"]
        and arms["c"]["solidcraft"] and arms["c"]["sheet"] and arms["c"]["mechvane_tools"] == []
        and arms["d"]["solidcraft"] and arms["d"]["book_dir"] and arms["d"]["mechvane_tools"] == ["book_search", "book_page", "iso_fit", "shaft_calculation"]
        and not arms["default"]["solidcraft"] and arms["default"]["mechvane_tools"] is None,
        arms)
     custom_cfg = root / "custom_arms.json"
     custom_data = json.loads((tools / "tester_arms.json").read_text(encoding="utf-8"))
-    custom_data["b"]["mechvane_tools"].append("knowledge_lookup")
+    custom_data["b"]["mechvane_tools"].append("list_standard_parts")
     custom_cfg.write_text(json.dumps(custom_data), encoding="utf-8")
     arms_custom = ta.load_arms_config(custom_cfg)
-    ok("tester_agent (#101): tool lists per arm are configurable (e.g. adding knowledge_lookup for #523 without code edits)",
-       "knowledge_lookup" in arms_custom["b"]["mechvane_tools"], arms_custom["b"])
+    ok("tester_agent (#101): tool lists per arm are configurable without code edits",
+       "list_standard_parts" in arms_custom["b"]["mechvane_tools"], arms_custom["b"])
+
+    # 1b. Plugin arms (#591): packages need SolidCraft, the note reaches the prompt, dotted plugin tools reach the agent
+    plug = ta.load_arms_config()
+    bad_cfg = root / "bad_arms.json"
+    refused = []
+    for cfg in ({"solidcraft": False, "plugins": ["a.zip"]}, {"solidcraft": True, "plugins": "a.zip"}):
+        bad_cfg.write_text(json.dumps({"x": cfg}), encoding="utf-8")
+        try:
+            ta.load_arms_config(bad_cfg)
+        except ValueError as e:
+            refused.append(str(e))
+    readme = " ".join((repo / "plugins/knowledge/README.md").read_text(encoding="utf-8").split())
+    ok("tester_agent (#591): arms p and q install the knowledge plugin, q adds the README's custom instructions to the prompt; plugins without SolidCraft or as a string are refused",
+       plug["p"]["plugins"] == plug["q"]["plugins"] == ["plugins/knowledge/mechvane-knowledge.zip"] and len(refused) == 2
+       and plug["q"]["note"] in readme and plug["q"]["note"] in ta.build_prompt("x", plug["q"]) and not plug["p"]["note"], (refused, plug["q"]))
+    fake = root / "fake_mcp.py"
+    fake.write_text("""import json, sys
+for line in sys.stdin:
+    m = json.loads(line)
+    if m["method"] == "tools/list":
+        r = {"tools": [{"name": "plug-in.search"}, {"name": "measure"}]}
+    else:
+        r = {"content": [{"type": "text", "text": m["params"]["name"]}]}
+    print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}), flush=True)
+""", encoding="utf-8")
+
+    def through_proxy(allowed):
+        import socket as sk
+        short = Path(tempfile.mkdtemp(prefix="mvp"))  # a socket path has room for about 100 characters
+        proxy = ta.McpServerProxy(name="solidcraft", cmd=[sys.executable, str(fake)], env=dict(os.environ), cwd=root,
+                                  sock_path=short / "s", budget=ta.CallBudget(max_calls=9), allowed_tools=allowed)
+        proxy.start()
+        out = []
+        try:
+            with sk.socket(sk.AF_UNIX) as c:
+                c.settimeout(10)
+                c.connect(str(short / "s"))
+                r = c.makefile("r", encoding="utf-8")
+                for i, (m, p) in enumerate((("tools/list", {}), ("tools/call", {"name": "plug-in__search", "arguments": {}}),
+                                            ("tools/call", {"name": "measure", "arguments": {}}))):
+                    c.sendall((json.dumps({"jsonrpc": "2.0", "id": i, "method": m, "params": p}) + "\n").encode())
+                    res = json.loads(r.readline())["result"]
+                    out.append([t["name"] for t in res["tools"]] if "tools" in res else (res["content"][0]["text"], bool(res.get("isError"))))
+        finally:
+            proxy.close()
+            shutil.rmtree(short, ignore_errors=True)
+        return out
+    free, only, none = through_proxy(None), through_proxy({"plug-in.search"}), through_proxy({"measure"})
+    ok("tester_agent (#591): a tool name with a dot, which agy drops without a word, reaches the agent with '__' and the server under its own name; the allowlist still holds",
+       free == [["plug-in__search", "measure"], ("plug-in.search", False), ("measure", False)]
+       and only[:2] == [["plug-in__search"], ("plug-in.search", False)] and only[2][1]
+       and none[0] == ["measure"] and none[1][1] and none[2] == ("measure", False), (free, only, none))
+
+    # 1c. A plugin the agent is not shown makes the run a technical failure, and the package is part of the run id (#591)
+    try:
+        ta.install_plugins(root / "no_profile", ["plugins/none.zip"], "no-cli")
+        no_package = ""
+    except FileNotFoundError as e:
+        no_package = str(e)
+    home_before = os.environ.get("HOME")
+    plug_cfg = root / "plug_arms.json"
+    (root / "pack.zip").write_bytes(b"1")
+    plug_cfg.write_text(json.dumps({"p": {"solidcraft": True, "plugins": [str(root / "pack.zip")], "mechvane_tools": []}}), encoding="utf-8")
+    lister = root / "stub_list.py"  # an agent that only asks for the tools
+    lister.write_text("""#!/usr/bin/env python3
+import json, os, subprocess
+from pathlib import Path
+spec = json.loads(Path(os.environ["TESTER_MCP_CONFIG"]).read_text(encoding="utf-8"))["mcpServers"]["solidcraft"]
+p = subprocess.Popen([spec["command"], *spec["args"]], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+for i, (m, a) in enumerate((("tools/list", {}), ("tools/call", {"name": "plug-in__search", "arguments": {}}))):
+    p.stdin.write(json.dumps({"jsonrpc": "2.0", "id": i, "method": m, "params": a}) + "\\n"); p.stdin.flush(); p.stdout.readline()
+p.stdin.close(); p.wait(10)
+print(json.dumps({"response": "x"}))
+""", encoding="utf-8")
+    lister.chmod(0o755)
+    fake_cli = root / "fake_cli.sh"
+    fake_cli.write_text(f'#!/bin/sh\necho "$HOME" > "{root}/home_seen"\nexec "{sys.executable}" "{fake}"\n', encoding="utf-8")
+    fake_cli.chmod(0o755)
+    kept = ta.install_plugins, ta._find_solidcraft_cli
+    ta._find_solidcraft_cli = lambda: str(fake_cli)
+    got = {}
+    try:
+        for pid in ("plug-in", "other"):
+            ta.install_plugins = lambda profile, packages, cli, pid=pid: {pid}
+            got[pid] = ta.run_task("platte_bohrbild", arm="p", arms_config=plug_cfg, agy_cmd=str(lister), bench_dir=root / "plug_bench",
+                                   build_dir=root / "plug_build", events_file=root / "plug_events.jsonl", use_sandbox=False, write_outputs=False)
+    finally:
+        ta.install_plugins, ta._find_solidcraft_cli = kept
+    seen_home = (root / "home_seen").read_text(encoding="utf-8").strip()
+    ok("tester_agent (#591): a run whose agent is not shown the plugin is a technical failure, one that is counts its plugin calls; the server gets the plugin's profile, a missing package stops the run",
+       "build the plugin first" in no_package and os.environ.get("HOME") == home_before and seen_home.endswith("bridge/profile")
+       and not ta.is_technical(got["plug-in"]["abbruchgrund"]) and got["plug-in"]["plugin_aufrufe"] == 1
+       and got["other"]["abbruchgrund"].split("+")[0] == "plugin_fehlt" and ta.is_technical(got["other"]["abbruchgrund"]),
+       (no_package, seen_home, {k: (v["abbruchgrund"], v.get("plugin_aufrufe")) for k, v in got.items()}))
+    plug_arms = ta.load_arms_config(plug_cfg)
+    run_ids = [ta.build_series_schedule(["platte_bohrbild"], ["p"], 1, arms_cfg=plug_arms)[0]["run_id"]]
+    (root / "pack.zip").write_bytes(b"2")
+    run_ids.append(ta.build_series_schedule(["platte_bohrbild"], ["p"], 1, arms_cfg=plug_arms)[0]["run_id"])
+    plain = {ta.build_series_schedule(["platte_bohrbild"], ["a"], 1, arms_cfg=c)[0]["run_id"] for c in (None, arms)}
+    ok("tester_agent (#591): a rebuilt plugin package is another run, arms without plugins keep their run ids",
+       len(set(run_ids)) == 2 and len(plain) == 1 and "__a__" in next(iter(plain)), (run_ids, plain))
 
     # 2. Stub writing platte_bohrbild reference -> 100/100; empty stub -> 0/100; dry-run writes nothing
     ref_stub = root / "stub_ref.py"
@@ -11561,7 +11660,7 @@ finally:
     cap_data = json.loads(cap_log.read_text(encoding="utf-8")) if cap_log.is_file() else {}
     ok("tester_agent (#101): arm B exposes only configured Mechvane tools, blocks check_design, and enforces shared call cap across SolidCraft+Mechvane",
        cap_data.get("servers") == ["mechvane", "solidcraft"]
-       and cap_data.get("tools", {}).get("mechvane") == ["iso_fit", "knowledge_entry", "knowledge_search", "shaft_calculation"]
+       and cap_data.get("tools", {}).get("mechvane") == ["iso_fit", "knowledge_entry", "knowledge_lookup", "knowledge_search", "shaft_calculation"]
        and len(cap_data.get("calls") or []) == 5
        and not cap_data["calls"][0]["res"].get("isError")
        and not cap_data["calls"][1]["res"].get("isError")
@@ -11607,7 +11706,7 @@ print(json.dumps({"response": "failed"}))
        and any("Wiederholte identische Aufrufe" in t for t in draft_texts),
        (res_fail["stats"], [p.name for p in drafts]))
 
-    # 6. Arm D: synthetic mini-book only (cleared in buecher.json, tabellenbuch blocked), agent cannot see MECHVANE_BOOK_DIR,
+    # 6. Arm D: synthetic mini-book only (cleared in buecher.json), agent cannot see MECHVANE_BOOK_DIR,
     #    other arms do not see it, Arm D logs strictly in build/ with ONLY page numbers and ZERO book text
     book_dir = root / "priv_books"
     book_dir.mkdir()
@@ -11617,16 +11716,14 @@ print(json.dumps({"response": "failed"}))
         "43          9 Passungen und Wellen\nWeitere Hinweise ohne Wert.\n",
     ]
     (book_dir / "minibuch-test.pages.json").write_text(json.dumps(pages), encoding="utf-8")
-    (book_dir / "tabellenbuch-verboten.pages.json").write_text(json.dumps([f"10          Tabellenbuch\n{secret_phrase} VERBOTEN_TB\n"]), encoding="utf-8")
     (book_dir / "nicht-freigegeben.pages.json").write_text(json.dumps([f"11          Ungeklärt\n{secret_phrase} UNGEKLAERT\n"]), encoding="utf-8")
     (book_dir / "minibuch-test.pdf").write_bytes(b"%PDF-1.4 FAKE_PDF_SECRET_CONTENT")
     (book_dir / "privat-notiz.txt").write_text("PRIVAT_DATEI_GEHEIM", encoding="utf-8")
     (book_dir / "buecher.json").write_text(json.dumps({
         "minibuch-test": {"werk": "Synthetisches Mini-Buch", "auflage": "1. Aufl."},
-        "tabellenbuch-verboten": {"werk": "Tabellenbuch Metall", "auflage": "49"},
     }), encoding="utf-8")
     built_idx = buch.build_index(book_dir, log=lambda *_: None)
-    ok("tester_agent (#101 Arm D): synthetic mini-book indexes only cleared non-Tabellenbuch work",
+    ok("tester_agent (#101 Arm D): synthetic mini-book indexes only the cleared work",
        [p.name for p in built_idx] == ["minibuch-test.fts.sqlite"], built_idx)
 
     arm_d_out = root / "arm_d_probe.json"
@@ -11713,7 +11810,7 @@ print(json.dumps({{"response": "done"}}))
         all(probe_d["env_clean"].values()) and all(probe_b["env_clean"].values())
         and probe_d["hooks_deny_ok"] is True and probe_b["hooks_deny_ok"] is True
         and probe_d["mcp"]["mechvane"]["tools"] == ["book_page", "book_search", "iso_fit", "shaft_calculation"]
-        and probe_b["mcp"]["mechvane"]["tools"] == ["iso_fit", "knowledge_entry", "knowledge_search", "shaft_calculation"]
+        and probe_b["mcp"]["mechvane"]["tools"] == ["iso_fit", "knowledge_entry", "knowledge_lookup", "knowledge_search", "shaft_calculation"]
         and probe_d["book_pages"] == [42]
         and probe_b["mcp"]["mechvane"]["calls"][0]["isError"] is True
     )
@@ -13754,6 +13851,148 @@ def sync_bolted_checks(tmp):
                    all(any(w["status"] == "not_in_place" and w["joint"] == "X_NutJoint" for w in x["warnings"]) for x in r), [x["warnings"] for x in r])
                 ws.close("loose")
     finally:
+        ws.close_all()
+
+
+def drawing_marks_checks(tmp):
+    """#547: the general tolerance and the roughness of fitted surfaces, on drawings as SolidCraft makes them."""
+    import drawing_parts
+    from mechvane import drawing_check, drawing_marks as marks
+    fits = {"⌀20,00 H7": "H7", "8,00 P9": "P9", "4× ⌀10 H7 DURCH": "H7", "⌀10H7": "H7", "20 JS9": "JS9", "⌀20 H7/g6": "H7", "⌀10 R7": "R7", "⌀20 M7": "M7", "⌀10 (H7)": "H7", "ø10 H7": "H7"}
+    none = ("M8-6H DURCH", "M6 x 1 - 6H", "10x5", "2× R5", "2 R5", "2 C2", "4 M8", "Ra 0,8 N7", "G1/4", "Blatt 2 A3", "ISO 2768", "1×45°", "⌀10 +0,1")
+    got = {t: marks.fit_of(t) for t in (*fits, *none)}
+    ok("drawing marks (#547): a fit is told from threads, radii, chamfers and paper sizes", got == {**fits, **dict.fromkeys(none)}, got)
+    free = {t: marks.fit_of(t, anchored=False) for t in ("EN AW-6082 T6", "Zylinderstift ISO 8734 8 m6 x 30", "Pos. 3 H7", "Rev 2 B3", "⌀10 H7")}
+    ok("drawing marks (#547): a loose note gives a fit only with a diameter sign; 20H7 typed as a dimension is one",
+       free == {**dict.fromkeys(free), "⌀10 H7": "H7"} and marks.fit_of("20H7", 20.0) == "H7" and marks.fit_of("20 C11", 20.0) == "C11"
+       and [marks.fit_of(t, v) for t, v in (("2 R5", 5.0), ("2 C2", 2.5), ("4 M8", 8.0), ("4X10", 10.0), ("4 X10", 10.0))] == [None] * 5, free)
+    whole = {t: marks._for_all(t) for t in ("Ra 3,2", "Rz 6,3 allgemein", "ISO 2768-mK\nRa < 3,2 µm", "Alle Flächen Ra 1,6", "Dichtfläche oben Ra 1,6", "Rauheit 3,2 µm", "N7")}
+    ok("drawing marks (#547): one roughness for the whole part is not one for a named surface", list(whole.values()) == [True] * 4 + [False] * 3, whole)
+
+    class Pin:  # ⌀20, 20 long
+        faces = {"s": {"name": "s", "cylinder": {"radius": 10, "axis": [0, 0, 1], "origin": [0, 0, 0]}}, "t": {"name": "t", "plane_normal": [0, 0, 1], "point": [0, 0, 20]},
+                 "b": {"name": "b", "plane_normal": [0, 0, -1], "point": [0, 0, 0]}}
+        edges = {"s|t": {}, "s|b": {}}
+
+        def beside(self, e):
+            return [self.faces[x] for x in e.split("|")]
+    along = marks._fitted(Pin(), {"value": 20.0, "record": {"kind": {"linear": {"a": {"edges": ["s|t"]}, "b": {"edges": ["s|b"]}}}}}, drawing_check._names)
+    across = marks._fitted(Pin(), {"value": 20.0, "record": {"kind": {"radial": {"edge": {"name": "s|t"}}}}}, drawing_check._names)
+    ok("drawing marks (#547): a pin as long as it is thick: a size between its rims is not taken for its diameter", along == [] and {f["name"] for f in across} == {"s"}, [along, across])
+
+    def sheet(cell="", notes=(), dims=("⌀20,00",), other=False, at=()):
+        return {"marks": {"cells": [{"name": "title", "text": "Plate"}, {"name": "general_tolerances", "text": cell}], "notes": list(notes), "other": other},
+                "dims": [{"text": t, "record": {}} if isinstance(t, str) else t for t in dims], "notes": [{"text": t, "record": {"anchor": {"edge": {}}}} for t in at]}
+
+    def verdict(**k):
+        said, unread = marks.general(sheet(**k))
+        return "missing" if said else "unread" if unread else "ok"
+    want = [({}, "missing"), ({"notes": ["Kanten gebrochen", "Ra 3,2"]}, "missing"), ({"dims": ["⌀20 H7", "10,00 ±0,1"]}, "ok"), ({"dims": []}, "ok"),
+            *[({"cell": c}, "ok") for c in ("ISO 2768-mK", "ISO 2768 - m", "DIN ISO 2768-1-m", "ISO 2768-1:1989 m", "ISO 2768 mittel", "DIN ISO 2768 T.1 f", "Unless stated: linear ±0,2 mm")],
+            *[({"cell": c}, "unread") for c in ("ISO 2768", "ISO 2768-1", "ISO 2768-2", "DIN EN ISO 22081", "Break sharp edges", "see order")],
+            ({"notes": ["Allgemeintoleranz ISO 2768-m"]}, "ok"), ({"notes": ["Allgemeintoleranz ±0,1"]}, "ok"), ({"notes": ["Allgemeintoleranzen siehe Auftrag"]}, "unread"),
+            ({"other": True}, "unread"), ({"dims": ["10 ±0,1"], "at": ["4× ⌀6,60 DURCH\n⌴ ⌀11,00 ↧ 6,40"]}, "missing"), ({"dims": ["10 ±0,1"], "at": ["⌀10 H7 DURCH", "⌀8 ±0,1"]}, "ok"),
+            ({"dims": [{"text": "60.20/59.90", "record": {}, "followed": {"tolerance": {"upper": 60.2, "lower": 59.9}}}, {"text": "60.00", "record": {}, "followed": {"role": "exact"}}]}, "ok"),
+            ({"cell": "Winkel ±0,5°"}, "unread"), ({"cell": "nicht nach ISO 2768-m"}, "unread"), ({"notes": ["ISO 2768-m\nKeine Grate"]}, "ok"), ({"notes": ["Zeichnungsnummer 2768 m"]}, "missing"),
+            ({"notes": ["Alle Maße ±0,1"]}, "ok"), ({"notes": ["Toleranz ±0,1"]}, "unread"), ({"notes": ["All dimensions ±0.1"]}, "ok")]
+    wrong = [(k, v, verdict(**k)) for k, v in want if verdict(**k) != v]
+    ok("drawing marks (#547): a general tolerance counts with a class or a value, what cannot be read is not checked", wrong == [], wrong)
+
+    ws = Workspace(Path(tmp) / "drawing marks")
+    held, server.ws = server.ws, ws
+    try:
+        doc = ws.new(PART, "plate")
+        s = doc.session
+        drawing_parts.build(s, "plate")
+
+        def kinds(name="plate"):
+            out = server.check_drawing(name)
+            return out["status"], sorted(f["kind"] for f in out["findings"] if f["kind"] in drawing_check.WARNINGS), out
+
+        def cell(text):
+            s.cmd("drawing.sheet.set", {"sheet": "Sheet 1", "title_block_overrides": {"general_tolerances": text}})
+        first = kinds()
+        cell("")
+        empty = kinds()
+        cell("ISO 2768-mK")
+        ok("drawing marks (#547): SolidCraft's own sheet has a general tolerance, an emptied field is found with its source, ISO 2768-mK is enough",
+           first[1] == [] and empty[1] == ["general_tolerance"] and kinds()[1] == []
+           and [f["source"] for f in empty[2]["findings"] if f["kind"] == "general_tolerance"] == [marks.GENERAL_SOURCE], [first, empty])
+        bore = next(d["dimension"] for d in drawing_check.read(s)["dims"] if "radial" in d["record"]["kind"])
+        s.cmd("drawing.dimension.edit", {"dimension": bore, "set": {"tolerance": {"fit": "H7"}}})
+        bare = kinds()
+        q = math.sqrt(0.5)
+        view = next(v["id"] for v in s.cmd("drawing.inspect", {})["sheets"][0]["views"] if v["label"] == "Top")
+
+        def note(content, **anchor):
+            return s.cmd("drawing.note.add", {"anchor": anchor, "at": [-60, -60] if "edge" in anchor else [60, 40], "content": content})["note"]
+
+        def at(*point):
+            return {"edge": {"view": view, "edge": {"point": list(point)}}}
+        seen = {}
+        for name, text, anchor in (("other hole", "Ra 0,8", at(15 + 5.5 * q, 15 + 5.5 * q, 15)), ("bore", "Ra 0,8", at(60 + 10 * q, 40 + 10 * q, 15)),
+                                   ("whole sheet", "Rz 6,3", {"sheet": s.cmd("drawing.inspect", {})["sheets"][0]["id"]})):
+            n = note(text, **anchor)
+            seen[name] = kinds()[1]
+            s.cmd("drawing.note.delete", {"note": n})
+        ok("drawing marks (#547): a bore H7 without a roughness is a warning; Ra at the bore or for the whole sheet settles it, at another hole it does not",
+           bare[1] == ["surface"] and seen == {"other hole": ["surface"], "bore": [], "whole sheet": []}, [bare, seen])
+        for text, at_bore, want in (("Dichtfläche oben Ra 1,6", False, "could not be told"), ("Oberfläche wie Muster", True, None)):
+            n = note(text, **(at(60 + 10 * q, 40 + 10 * q, 15) if at_bore else {"sheet": s.cmd("drawing.inspect", {})["sheets"][0]["id"]}))
+            status, found, out = kinds()
+            s.cmd("drawing.note.delete", {"note": n})
+            ok(f"drawing marks (#547): “{text}” is " + ("not taken for the bore's roughness, and named as not checked" if want else "no roughness: the warning stays"),
+               found == ([] if want else ["surface"]) and (want is None or want in str(out["not_checked"])), out)
+
+        datum = s.cmd("drawing.gdt.datum.add", {"view": view, "controls": {"edge": [60, 0, 15]}, "at": [0, -50]})["datum"]
+        s.cmd("drawing.gdt.frame.add", {"view": view, "controls": {"edge": [60, 80, 15]}, "at": [10, 60], "characteristic": "parallelism", "tolerance_mm": 0.05, "datums": [{"letters": "A"}]})
+
+        def lost():
+            return [f for f in server.check_drawing("plate")["findings"] if f["kind"] == "datum"]
+        whole = lost()
+        s.cmd("drawing.gdt.datum.edit", {"datum": datum, "set": {"letters": "B"}})
+        gone = lost()
+        ok("drawing marks (#547): a tolerance frame that names datum A is a failure once the datum is lettered B, with SolidCraft as the source",
+           whole == [] and len(gone) == 1 and gone[0].get("source") == "SolidCraft: drawing.check", [whole, gone])
+
+        def small(name, model, sheet):
+            part = ws.new(PART, name)
+            drawing_parts.build(part.session, name, (model, sheet))
+            out = server.check_drawing(name)
+            ws.close(name)
+            return [f["kind"] for f in out["findings"] if f["kind"] == "surface"], [u for u in out["not_checked"] if "is a fit" in u]
+        box, hole, said = drawing_parts._box(), drawing_parts._hole, drawing_parts._said
+        two = [box, hole(30, 40, 10, 15, "H1"), hole(90, 40, 10, 15, "H2")]
+        notes = [said(30, 40, 5, "⌀10 H7 DURCH"), said(90, 40, 5, "⌀10 H7 DURCH")]
+        got = [small("two bores", two, [*drawing_parts._outer(), *notes, said(90, 40, 5, "Ra 0,8")]),
+               small("both bores", two, [*drawing_parts._outer(), *notes, said(30, 40, 5, "Ra 0,8"), said(90, 40, 5, "Ra 0,8")])]
+        ok("drawing marks (#547): of two bores that share a face, each needs its own roughness", got == [(["surface"], []), ([], [])], got)
+        seat = [*drawing_parts._sketch([[0, 0], [0, 7.5], [60, 7.5], [60, 0]], [0, 0, 0], [1, 0, 0], [0, 0, 1]),
+                ("solid.revolve", {"sketch": "Profile", "axis": "X", "angle": 360, "body_name": "Pin", "name": "Turned"}),
+                *drawing_parts._sketch([[28, 6], [32, 6], [32, 9], [28, 9]], [0, 0, 0], [1, 0, 0], [0, 0, 1]),
+                ("solid.revolve", {"sketch": "Profile 2", "axis": "X", "angle": 360, "operation": "cut", "name": "Groove"})]
+        seat[4] = (seat[4][0], {**seat[4][1], "name": "Profile 2"})
+
+        def across(x, o):
+            return ("drawing.dimension.add", {"view": "Front", "kind": {"cylinder": {"face": {"point": [x, 0, 7.5]}}}, "offset_mm": o, "tolerance": {"fit": "h6"}})
+        got = small("seats", seat, [drawing_parts._base("Front", [130, 200]), across(10, 14), across(50, 14), drawing_parts._note("Front", [0, 7.5 * q, 7.5 * q], "Ra 0,8", [-60, 30])])
+        ok("drawing marks (#547): two seats that a groove cut from one round: Ra at one leaves the other not checked", got[0] == [] and len(got[1]) == 1, got)
+        model, sheet = drawing_parts.shaft()
+        shaft = ws.new(PART, "shaft")
+        drawing_parts.build(shaft.session, "shaft", (model, [*sheet, drawing_parts._note("Front", [33, 10 * q, 10 * q], "Ra 0,8", [-20, 40])]))
+        out = server.check_drawing("shaft")
+        ok("drawing marks (#547): a roughness note on a shaft with a centre line is read without an error", out["status"] in ("ok", "fail", "not_checked") and not any(
+            "Ra 0,8" in str(x) for x in out["not_checked"]), out)
+        full = json.loads((Path(__file__).parent / "drawing_plate.json").read_text(encoding="utf-8"))
+        full["marks"] = {"cells": [], "notes": [], "other": False}
+        out = drawing_check.judge(full)
+        ok("drawing marks (#547): a drawing with all its sizes and only such a gap is a warning, not a failure",
+           out["status"] == "warn" and [f["kind"] for f in out["findings"]] == ["general_tolerance"], out)
+        full["marks"] = {"cells": [{"name": "general_tolerances", "text": "ISO 2768-m"}], "notes": [], "other": False, "datums": ["datum B is not on the drawing"]}
+        out = drawing_check.judge(full)
+        ok("drawing marks (#547): a datum SolidCraft misses is passed on as a failure", out["status"] == "fail" and [f["kind"] for f in out["findings"]] == ["datum"], out)
+    finally:
+        server.ws = held
         ws.close_all()
 
 
@@ -17201,6 +17440,7 @@ def view_query_review_checks(tmp):
         no = [refusal(server.command, "window", c, p) for c, p in (
             ("component.split_all", {"overwrite": True}), ("component.Split_All ", {"overwrite": True}), ("component.save_part", {"component": 1}),
             ("motion.simulate", {"duration": 1, "output_path": "run"}), ("motion.load_case", {"occurrence": "A", "simulation": {"duration": 1}, "output_path": "run"}),
+            ("motion.motor_check", {"simulation": {"duration": 1}, "axes": [], "output_path": "run"}),
             ("assembly.propagate", {"path": "three.solidcraft", "root": ".", "dry_run": False}), ("inspect.where_used", {"path": "three.solidcraft", "root": "."}),
             ("inspect.compare_picture", {"reference": "a.png", "overlay": "b.png"}), ("component.link_mode", {"component": 1, "structure": True}),
             ("component.set_link_parameters", {"component": 1, "parameters": {}}), ("sketch.insert_airfoil", {"path": "naca.dat", "chord": 50}),
@@ -17210,7 +17450,7 @@ def view_query_review_checks(tmp):
         # every command SolidCraft lists that passes and has a parameter for a file must be known here: these are refused by the
         # parameter, or only mention a file
         known = {"sketch.update_references", "sketch.replace", "sketch.text", "sketch.edit_text", "motion.simulate", "motion.load_case",
-                 "motion.play", "timeline.add", *server.WINDOW_PATH_IS_FILE}
+                 "motion.play", "motion.motor_check", "component.links", "timeline.add", *server.WINDOW_PATH_IS_FILE}
         open_ = []
         for c in (c["id"] for c in s.tool("list_commands", {})):
             if server._window_refusal(c, {}) is None and c not in known:
@@ -17293,9 +17533,10 @@ def plugin_workflow_checks():
     manifest_version = json.loads(manifest_file.read_text(encoding="utf-8")).get("version")
     bolted_dir = root / "plugins" / "bolted"
     bolted = json.loads((bolted_dir / "mechvane-bolted" / "plugin.json").read_text(encoding="utf-8"))
-    ok("plugin manifest version equals pyproject.toml (bump both plugins for a release)",
-       manifest_version == pyproject_version and bolted.get("version") == pyproject_version,
-       f"checks {manifest_version}, bolted {bolted.get('version')} / pyproject.toml {pyproject_version}")
+    knowledge = [json.loads((root / "plugins" / "knowledge" / p / "plugin.json").read_text(encoding="utf-8")) for p in ("mechvane-knowledge", "mechvane-knowledge-own")]
+    ok("plugin manifest version equals pyproject.toml (bump all four packages for a release)",
+       manifest_version == pyproject_version and bolted.get("version") == pyproject_version and all(k.get("version") == pyproject_version for k in knowledge),
+       f"checks {manifest_version}, bolted {bolted.get('version')}, knowledge {[k.get('version') for k in knowledge]} / pyproject.toml {pyproject_version}")
     # #222: the bolted plugin edits the design, so it is a package of its own: the checks plugin never asks for a modelling command
     lib = (bolted_dir / "src" / "lib.rs").read_text(encoding="utf-8")
     used = set(__import__("re").findall(r'run\("([a-z_.]+)"', lib + (bolted_dir / "src" / "material.rs").read_text(encoding="utf-8")))
@@ -17311,7 +17552,8 @@ def plugin_workflow_checks():
     ok("plugin workflow (#361): release job checks pyproject.toml version and attaches mechvane-checks-<version>.zip + SHA256",
        "pyproject.toml" in release_block
        and "actions/download-artifact@v4" in release_block
-       and 'for plugin in mechvane-checks mechvane-bolted' in release_block
+       and 'for plugin in mechvane-checks mechvane-bolted mechvane-knowledge mechvane-knowledge-own;' in release_block
+       and '("mechvane-checks", "mechvane-bolted", "mechvane-knowledge", "mechvane-knowledge-own")' in release_block
        and 'zip_name="${plugin}-${VERSION}.zip"' in release_block
        and "sha256sum" in release_block
        and '"gh", "release", "upload"' in release_block,
@@ -18964,6 +19206,14 @@ def private_catalog_tests():
         if test_script.is_file():
             r = subprocess.run([sys.executable, str(test_script)], capture_output=True, text=True, timeout=120)
             ok(f"private catalog: {name} passes", r.returncode == 0, (r.stdout + r.stderr)[-600:])
+
+
+def own_sources_unit_tests():
+    """The user's own sources (#594): every form that is taken or refused, the store, and what the catalog makes of it."""
+    import subprocess
+    test_script = Path(__file__).resolve().parents[2] / "tests" / "tools" / "sources_test.py"
+    r = subprocess.run([sys.executable, str(test_script)], capture_output=True, text=True, timeout=120)
+    ok("own sources: sources_test.py passes, with the Excel part", r.returncode == 0 and "skipped" not in r.stdout, (r.stdout + r.stderr)[-600:])
 
 
 def private_rules_unit_checks():
@@ -22849,6 +23099,358 @@ def katalog_suche_539_checks():
        (res_eval["all"]["empty_ok"] or 0.0) >= 0.556, res_eval["all"])
 
 
+def katalog_lookup_523_checks():
+    """#523: structured catalog tables (`tabelle`), 10 converted entries, and `knowledge_lookup` (tables + materials)."""
+    import copy
+    import importlib.util
+    from mechvane import katalog_lookup as kl, katalog_suche as ks, shaft_groove
+
+    entries = katalog.load(include_private=False)
+    expected_tables = {
+        "din471_sicherungsringe_wellen_nutabmessungen",
+        "din472_sicherungsringe_bohrungen_nutabmessungen",
+        "passfeder_nutbreite_nuttiefe_din6885",
+        "iso8735_zylinderstifte_innengewinde_abmessungen",
+        "sicherungsring_din471_din6799_abloesedrehzahl",
+        "spannstifte_zweischnittige_mindestscherkraft",
+        "vdi2230_anziehdrehmoment_m4_m12_reyher",
+        "iso2341_bolzen_mit_kopf_abmessungen",
+        "din6799_sicherungsscheiben_wellen_abmessungen",
+        "keilwellenprofil_din_iso_14_abmessungen",
+    }
+    found_tables = {e["id"] for e in entries if isinstance(e.get("tabelle"), dict)}
+    ok("katalog_lookup (#523): all 10 target entries carry a validated `tabelle`",
+       expected_tables <= found_tables and len(found_tables) >= 10, (sorted(found_tables), sorted(expected_tables - found_tables)))
+
+    # every key answers to its column and to its official name; only a symbol (D for d) is refused for its case
+    wrong = []
+    for e in entries:
+        keys = (e.get("tabelle") or {}).get("schluessel", [])
+        for k in keys:
+            asked = {q: kl._resolve_key_name(q, keys)[0] for q in (k["spalte"], k["name"], k["name"].lower())}
+            wrong += [(e["id"], q, r) for q, r in asked.items() if r != k["spalte"]]
+            if len(k["spalte"]) < 4 and kl._resolve_key_name(k["spalte"].upper(), keys)[0] is not None:
+                wrong.append((e["id"], k["spalte"].upper(), "not refused"))
+    ok("katalog_lookup (#523): every key is found by its column and its name (Festigkeitsklasse, Norm), D is not d", wrong == [], wrong)
+    got = kl.lookup(table="vdi2230_anziehdrehmoment_m4_m12_reyher", keys={"Gewindegröße": "M8", "Festigkeitsklasse": "8.8"})
+    ok("katalog_lookup (#523): a row by the German key names", got.get("status") == "ok" and got["werte"]["MA"]["wert"] == 27.3, got)
+
+    # Values that came back "ok" for another question (review of PR #585)
+    def mat(name, prop):
+        return kl.lookup(material=name, property=prop)
+
+    def units(name, prop):
+        return {w["einheit"] for w in mat(name, prop).get("werte", [])}
+    ok("katalog_lookup (#523): a hardness question gives hardness on the named scale only",
+       units("16MnCr5", "Härte") == {"HB", "HRC"} and units("16MnCr5", "HRC") == {"HRC"} and units("16MnCr5", "Randhärte") == {"HRC"}
+       and units("16MnCr5", "HB") == {"HB"} and mat("1.4301", "HRC")["status"] == "property_not_found"
+       and mat("PETG", "HRC")["status"] == "property_not_found" and units("PETG", "Shore") == {"Shore D"}
+       and units("CuSn8", "HV") == {"HV"}, mat("16MnCr5", "Härte"))
+    m8 = {"Gewindegröße": "M8", "Festigkeitsklasse": "8.8"}
+    friction = {q: kl.lookup(table=q, keys=m8)["status"] for q in ("VDI 2230 µ=0,12", "Anziehdrehmoment 0,12", "VDI 2230 0.12", "VDI 2230 0,14", "Anziehdrehmoment")}
+    ok("katalog_lookup (#523): another friction coefficient in the table name is not the table for 0.14",
+       list(friction.values()) == ["unknown_table"] * 3 + ["ok"] * 2, friction)
+    others = {q: kl.lookup(table=q, keys=k)["status"] for q, k in (
+        ("Kopfschraube", {"d": 8}), ("Innengewindeeinsatz", {"d1": 8}), ("Seegerring", {"nutdurchmesser": 19}), ("Wellendichtring", {"d1": 20}))}
+    ok("katalog_lookup (#523): a longer word is another part, an ending is not",
+       all(s in ("unknown_table", "ambiguous_table") for s in others.values())
+       and kl.lookup(table="Passfedern", keys={"d": 30})["status"] == "ok", others)
+    ok("katalog_lookup (#523): a splined shaft has two diameters, so a plain diameter is asked back",
+       all(kl.lookup(table="DIN ISO 14", keys={q: 32})["status"] == "unknown_key" for q in ("Nenndurchmesser", "durchmesser", "diameter"))
+       and kl.lookup(table="DIN ISO 14", keys={"d": 32})["status"] == "ok")
+    sh, r450 = mat("11SMnPb30+SH", "Rm"), mat("CuSn8 R450", "yield strength")
+    ok("katalog_lookup (#523): values not split by the named condition say so, assumed values show the exceptions",
+       sh["status"] == "ok" and "+C" in sh.get("dickenbereiche_hinweis", "") and "R450" in r450.get("hinweis", "")
+       and "hinweis" not in mat("6082", "Rm") and "Annahme" in str(mat("11SMnPb30", "Dichte").get("ausnahmen")), (sh, r450))
+    named = mat("Edelstahl 1.4301", "Rm")
+    ok("katalog_lookup (#523): PLA+ is not PLA; a known designation inside a longer text is offered, not used",
+       all(mat(q, "Zugfestigkeit")["status"] == "not_found" for q in ("PLA+", "ABS+", "304L"))
+       and named["status"] == "not_found" and "werte" not in named and named["enthaltene_bezeichnungen"] == ["1.4301"]
+       and "enthaltene_bezeichnungen" not in mat("304L", "Rm"), named)
+
+    # Schema validation rejects malformed tables (duplicate columns, overlapping ranges, duplicate exact keys, bool values)
+    base_e = copy.deepcopy(katalog.get_entry("din471_sicherungsringe_wellen_nutabmessungen", entries))
+    bad_cases = []
+    # 1) duplicate exact key
+    e1 = copy.deepcopy(base_e); e1["tabelle"]["zeilen"].append(dict(e1["tabelle"]["zeilen"][0]))
+    bad_cases.append(("dup_exact", e1))
+    # 2) overlapping ranges
+    e2 = copy.deepcopy(katalog.get_entry("passfeder_nutbreite_nuttiefe_din6885", entries))
+    e2["tabelle"]["zeilen"] = [
+        {"d": {"ab": 10, "bis": 20}, "b": 4, "t1": 2.5, "t2": 1.8},
+        {"d": {"ab": 20, "bis": 30}, "b": 6, "t1": 3.5, "t2": 2.8},
+    ]
+    bad_cases.append(("overlap_range", e2))
+    # 3) inverted range
+    e3 = copy.deepcopy(e2)
+    e3["tabelle"]["zeilen"] = [{"d": {"ueber": 30, "bis": 22}, "b": 8, "t1": 4, "t2": 3.3}]
+    bad_cases.append(("inverted_range", e3))
+    # 4) undeclared column in row
+    e4 = copy.deepcopy(base_e); e4["tabelle"]["zeilen"][0]["bogus"] = 1
+    bad_cases.append(("undeclared_col", e4))
+    # 5) bool as numeric value
+    e5 = copy.deepcopy(base_e); e5["tabelle"]["zeilen"][0]["d2"] = True
+    bad_cases.append(("bool_value", e5))
+    # 6) duplicate column name across schluessel and spalten
+    e6 = copy.deepcopy(base_e); e6["tabelle"]["spalten"].append({"spalte": "d1", "name": "Dup", "einheit": "mm"})
+    bad_cases.append(("dup_col_name", e6))
+    # 7) empty row hinweis or reserved column name 'hinweis'
+    e7 = copy.deepcopy(base_e); e7["tabelle"]["zeilen"][0]["hinweis"] = "   "
+    bad_cases.append(("empty_hinweis", e7))
+    e8 = copy.deepcopy(base_e); e8["tabelle"]["spalten"].append({"spalte": "hinweis", "name": "Note", "einheit": ""})
+    bad_cases.append(("reserved_hinweis_col", e8))
+    rejected = []
+    for label, cand in bad_cases:
+        try:
+            katalog.validate(cand)
+        except ValueError:
+            rejected.append(label)
+    ok("katalog (#523): schema validation rejects malformed tables (duplicate keys, overlapping/inverted ranges, extra cols, bools, bad hinweis)",
+       len(rejected) == len(bad_cases), (rejected, [x[0] for x in bad_cases]))
+
+    # Exact hit (DIN 471 d1 = 20 mm) + column selection
+    r_exact = server.knowledge_lookup(table="DIN 471", keys={"d1": 20})
+    r_cols = server.knowledge_lookup(table="DIN 471", keys={"d1": 20}, columns=["d2", "m"])
+    ok("knowledge_lookup (#523): exact hit returns value, unit, matched row, scope and one source; column filter narrows output",
+       r_exact["status"] == "ok" and r_exact["entry_id"] == "din471_sicherungsringe_wellen_nutabmessungen"
+       and r_exact["werte"]["d2"]["wert"] == 19 and r_exact["werte"]["d2"]["einheit"] == "mm"
+       and r_exact["werte"]["m"]["wert"] == 1.3 and r_exact["werte"]["t"]["wert"] == 0.5
+       and r_exact["zeile"]["d1"] == 20 and bool(r_exact.get("geltungsbereich")) and bool(r_exact.get("quelle"))
+       and r_cols["status"] == "ok" and set(r_cols["werte"]) == {"d2", "m"},
+       (r_exact, r_cols))
+
+    # Passfeder DIN 6885-1: both range boundaries (22 mm and 30 mm), 48 mm, and strict lower bound 6 mm
+    r_22 = server.knowledge_lookup(table="DIN 6885-1", keys={"d": 22})
+    r_30 = server.knowledge_lookup(table="DIN 6885-1", keys={"d": 30})
+    r_48 = server.knowledge_lookup(table="DIN 6885", keys={"d": 48})
+    r_6 = server.knowledge_lookup(table="DIN 6885-1", keys={"d": 6})
+    ok("knowledge_lookup (#523): DIN 6885-1 boundaries (22 -> >17..22, 30 -> >22..30), 48 mm -> >44..50, and 6 mm -> not_found",
+       r_22["status"] == "ok" and r_22["zeile"]["d"]["ueber"] == 17 and r_22["zeile"]["d"]["bis"] == 22
+       and r_22["werte"]["b"]["wert"] == 6 and r_22["werte"]["t1"]["wert"] == 3.5 and r_22["werte"]["t2"]["wert"] == 2.8
+       and "h" not in r_22["werte"]
+       and r_30["status"] == "ok" and r_30["zeile"]["d"]["ueber"] == 22 and r_30["zeile"]["d"]["bis"] == 30
+       and r_30["werte"]["b"]["wert"] == 8 and r_30["werte"]["h"]["wert"] == 7
+       and r_30["werte"]["t1"]["wert"] == 4 and r_30["werte"]["t2"]["wert"] == 3.3
+       and r_48["status"] == "ok" and r_48["zeile"]["d"]["ueber"] == 44 and r_48["zeile"]["d"]["bis"] == 50
+       and r_48["werte"]["b"]["wert"] == 14 and r_48["werte"]["h"]["wert"] == 9
+       and r_48["werte"]["t1"]["wert"] == 5.5 and r_48["werte"]["t2"]["wert"] == 3.8
+       and r_6["status"] == "not_found" and "werte" not in r_6
+       and r_6["nachbarn"]["groesser"]["d"] == {"ueber": 6, "bis": 8},
+       (r_22, r_30, r_48, r_6))
+
+    # Missing size: no value, labelled neighbours, never interpolate or round
+    r_miss = server.knowledge_lookup(table="DIN 471", keys={"d1": 23})
+    r_round = server.knowledge_lookup(table="DIN 471", keys={"d1": 22.1})
+    r_low = server.knowledge_lookup(table="DIN 471", keys={"d1": 2})
+    r_high = server.knowledge_lookup(table="DIN 471", keys={"d1": 150})
+    ok("knowledge_lookup (#523): missing size returns no value and labelled neighbours, never rounds or interpolates",
+       r_miss["status"] == "not_found" and "werte" not in r_miss
+       and r_miss["nachbarn"]["kleiner"]["d1"] == 22 and r_miss["nachbarn"]["groesser"]["d1"] == 25
+       and r_round["status"] == "not_found" and "werte" not in r_round
+       and r_low["status"] == "not_found" and "kleiner" not in r_low["nachbarn"] and r_low["nachbarn"]["groesser"]["d1"] == 4
+       and r_high["status"] == "not_found" and "groesser" not in r_high["nachbarn"] and r_high["nachbarn"]["kleiner"]["d1"] == 100,
+       (r_miss, r_round, r_low, r_high))
+
+    # Two-key table (VDI 2230-1): M8 without class asks with available classes; M8 + 8.8 gives 27.3 Nm
+    r_m8_miss = server.knowledge_lookup(table="VDI 2230", keys={"groesse": "M8"})
+    r_m8_88 = server.knowledge_lookup(table="VDI 2230", keys={"groesse": "M8", "festigkeitsklasse": "8.8"})
+    r_m7_88 = server.knowledge_lookup(table="VDI 2230", keys={"groesse": "M7", "festigkeitsklasse": "8.8"})
+    ok("knowledge_lookup (#523): M8 without strength class asks for class with options; M8 + 8.8 -> 27.3 Nm; M7 -> neighbours M6/M8",
+       r_m8_miss["status"] == "missing_keys" and "werte" not in r_m8_miss
+       and r_m8_miss["fehlende_schluessel"][0]["spalte"] == "festigkeitsklasse"
+       and r_m8_miss["fehlende_schluessel"][0]["moegliche_werte"] == ["8.8", "10.9", "12.9"]
+       and r_m8_88["status"] == "ok" and r_m8_88["werte"]["MA"]["wert"] == 27.3 and r_m8_88["werte"]["MA"]["einheit"] == "Nm"
+       and r_m8_88["werte"]["FV"]["wert"] == 18.1
+       and r_m7_88["status"] == "not_found"
+       and r_m7_88["nachbarn"]["kleiner"]["groesse"] == "M6" and r_m7_88["nachbarn"]["groesser"]["groesse"] == "M8",
+       (r_m8_miss, r_m8_88, r_m7_88))
+
+    # Multi-norm tables (ISO 8752 / DIN 1481 / Spannstifte; DIN 471 Ablösedrehzahl)
+    r_pin = server.knowledge_lookup(table="ISO 8752", keys={"d": 6})
+    r_pin_din = server.knowledge_lookup(table="DIN 1481", keys={"d": 6})
+    r_pin_miss = server.knowledge_lookup(table="Spannstifte", keys={"d": 6})
+    r_nabl = server.knowledge_lookup(table="DIN 471", keys={"nenngroesse": 20}, columns=["n_abl"])
+    ok("knowledge_lookup (#523): multi-norm tables auto-bind sub-norm when named and prompt when omitted",
+       r_pin["status"] == "ok" and r_pin["werte"]["F_s_min"]["wert"] == 26.04
+       and r_pin_din["status"] == "ok" and r_pin_din["werte"]["F_s_min"]["wert"] == 26.04
+       and r_pin_miss["status"] == "missing_keys" and r_pin_miss["fehlende_schluessel"][0]["spalte"] == "norm"
+       and r_nabl["status"] == "ok" and r_nabl["werte"]["n_abl"]["wert"] == 32,
+       (r_pin, r_pin_din, r_pin_miss, r_nabl))
+
+    # Unknown norm, ambiguous norm, wrong column, sparse cell, wrong key name (d1 vs d2 on DIN 6799)
+    r_unk = server.knowledge_lookup(table="DIN 99999")
+    r_amb = server.knowledge_lookup(table="Sicherungsring")
+    r_bad_col = server.knowledge_lookup(table="DIN 6885-1", keys={"d": 30}, columns=["gibt_es_nicht"])
+    r_sparse = server.knowledge_lookup(table="DIN 6885-1", keys={"d": 20}, columns=["h"])
+    r_6799_d1 = server.knowledge_lookup(table="DIN 6799", keys={"d1": 20})
+    ok("knowledge_lookup (#523): unknown/ambiguous norm, wrong column, sparse cell and d1-vs-d2 key guard handled cleanly",
+       r_unk["status"] == "unknown_table" and len(r_unk["tabellen"]) >= 10
+       and r_amb["status"] == "ambiguous_table" and len(r_amb["tabellen"]) >= 2
+       and all("schluessel" in t for t in r_amb["tabellen"])
+       and r_bad_col["status"] == "unknown_column" and "werte" not in r_bad_col
+       and any(c["spalte"] == "b" for c in r_bad_col["vorhandene_spalten"])
+       and r_sparse["status"] == "no_value" and r_sparse["werte"] == {} and r_sparse.get("fehlende_spalten_in_zeile") == ["h"]
+       and r_6799_d1["status"] == "unknown_key" and "werte" not in r_6799_d1,
+       (r_unk["status"], r_amb["status"], r_bad_col, r_sparse, r_6799_d1))
+
+    # Material property lookups (30.12. comment #2 + all 4 additional tests)
+    r_6061 = server.knowledge_lookup(material="6061", property="Streckgrenze")
+    r_6082 = server.knowledge_lookup(material="6082", property="yield strength")
+    r_6082_t4 = server.knowledge_lookup(material="6082 T4", property="yield strength")
+    r_14301 = server.knowledge_lookup(material="1.4301", property="Zugfestigkeit")
+    r_304 = server.knowledge_lookup(material="AISI 304", property="tensile strength")
+    r_edel = server.knowledge_lookup(material="Edelstahl", property="Zugfestigkeit")
+    r_alu = server.knowledge_lookup(material="Aluminium", property="yield strength")
+    r_aisi = server.knowledge_lookup(material="AISI", property="yield strength")
+    r_noprop = server.knowledge_lookup(material="1.4301", property="shear modulus")
+    r_v4a = server.knowledge_lookup(material="V4A", property="Zugfestigkeit")
+    ok("knowledge_lookup (#523): 6061 + Streckgrenze gives no value (not from 6082/6060); 6082 T4 rejected; 6082 gives T6 + limits",
+       r_6061["status"] == "not_found" and "werte" not in r_6061
+       and r_6082["status"] == "ok" and r_6082["entry_id"] == "en_aw_6082_t6"
+       and "T6" in r_6082["zustand"] and bool(r_6082["massgrenzen"]) and bool(r_6082.get("dickenbereiche"))
+       and r_6082["werte"][0]["bereich"] == [240, 255]
+       and r_6082_t4["status"] == "not_found" and "werte" not in r_6082_t4,
+       (r_6061, r_6082, r_6082_t4))
+    ok("knowledge_lookup (#523): 1.4301 / AISI 304 + Zugfestigkeit -> 500..700 MPa (+AT, d<=160); generic words return material list",
+       r_14301["status"] == "ok" and r_14301["entry_id"] == "1_4301"
+       and r_14301["werte"][0]["bereich"] == [500, 700] and r_14301["werte"][0]["einheit"] == "MPa"
+       and "+AT" in r_14301["zustand"] and "d <= 160 mm" in r_14301["massgrenzen"]
+       and r_304["status"] == "ok" and r_304["entry_id"] == "1_4301"
+       and r_edel["status"] == "generic_material" and "werte" not in r_edel
+       and any(m["entry_id"] == "1_4301" for m in r_edel["werkstoffe"])
+       and r_alu["status"] == "generic_material" and "werte" not in r_alu
+       and r_aisi["status"] == "generic_material" and "werte" not in r_aisi
+       and r_noprop["status"] == "property_not_found" and "werte" not in r_noprop
+       and "nicht vorhanden" in r_noprop["hinweis"] and "+AT" in r_noprop["zustand"]
+       and "Zugfestigkeit Rm" in r_noprop["vorhandene_eigenschaften"]
+       and r_v4a["status"] == "ambiguous_material" and len(r_v4a["werkstoffe"]) == 2,
+       (r_14301, r_edel["status"], r_alu["status"], r_aisi["status"], r_noprop, r_v4a["status"]))
+
+    # Integration: knowledge_entry, knowledge_search, tester_sheet, check_sources, shaft_groove, no solidcraft import
+    fe = server.knowledge_entry("passfeder_nutbreite_nuttiefe_din6885")
+    sh = server.knowledge_search("Passfedernut Welle 48 mm")
+    hit_pf = next((h for h in sh["hits"] if h["id"] == "passfeder_nutbreite_nuttiefe_din6885"), {})
+    root = Path(__file__).resolve().parents[2]
+    spec_ts = importlib.util.spec_from_file_location("tester_sheet_523", root / "tools" / "tester_sheet.py")
+    ts_mod = importlib.util.module_from_spec(spec_ts); spec_ts.loader.exec_module(ts_mod)
+    sheet_md, _ = ts_mod.render_sheet("Welle Ø 25 mm mit Passfedernut nach DIN 6885-1 und Sicherungsring DIN 471", entries=entries)
+    spec_cs = importlib.util.spec_from_file_location("check_sources_523", root / "tools" / "check_sources.py")
+    cs_mod = importlib.util.module_from_spec(spec_cs); spec_cs.loader.exec_module(cs_mod)
+    vdi_nums = cs_mod.json_entry_numbers(katalog.get_entry("vdi2230_anziehdrehmoment_m4_m12_reyher", entries))
+    import ast as _ast
+    kl_tree = _ast.parse((root / "mechvane" / "katalog_lookup.py").read_text(encoding="utf-8"))
+    kl_imports = {
+        alias.name for node in _ast.walk(kl_tree)
+        if isinstance(node, _ast.Import) for alias in node.names
+    } | {
+        f"{node.module or ''}.{alias.name}" for node in _ast.walk(kl_tree)
+        if isinstance(node, _ast.ImportFrom) for alias in node.names
+    }
+    ok("knowledge_lookup (#523): knowledge_entry, search, tester_sheet, check_sources and shaft_groove read `tabelle`; module has no SolidCraft import",
+       isinstance(fe.get("tabelle"), dict) and len(fe["tabelle"]["zeilen"]) == 15
+       and "tabelle" in hit_pf and not hit_pf.get("nur_regel")
+       and "**Tabelle (DIN 6885-1" in sheet_md and "| d [mm] | b [mm] |" in sheet_md
+       and "27.3" in vdi_nums and "0.14" in vdi_nums
+       and shaft_groove.key_dimensions(48)["b"] == 14.0
+       and shaft_groove.ring_dimensions(20, "shaft")["d2"] == 19.0
+       and not any("solidcraft" in imp.lower() for imp in kl_imports),
+       (bool(fe.get("tabelle")), hit_pf.get("tabelle"), "27.3" in vdi_nums, sorted(kl_imports)))
+
+    # Opus review (#523) edge cases & regressions:
+    # 1) Case-sensitive keys (D vs d on DIN ISO 14)
+    r_big_d = server.knowledge_lookup(table="DIN ISO 14", keys={"D": 28})
+    r_small_d = server.knowledge_lookup(table="DIN ISO 14", keys={"d": 28})
+    ok("knowledge_lookup (#523): case-only key mismatch (DIN ISO 14 D vs d) rejected, exact d works",
+       r_big_d["status"] == "unknown_key" and "werte" not in r_big_d and "schreibung" in r_big_d["hinweis"].lower()
+       and r_small_d["status"] == "ok" and r_small_d["werte"]["D_leicht"]["wert"] == 32 and r_small_d["werte"]["D_mittel"]["wert"] == 34,
+       (r_big_d, r_small_d))
+
+    # 2) Deviating standard part and partial numbers -> unknown_table; unknown lists stay compact
+    r_6885_3 = server.knowledge_lookup(table="DIN 6885-3", keys={"d": 30})
+    r_2230_2 = server.knowledge_lookup(table="VDI 2230-2", keys={"groesse": "M8", "festigkeitsklasse": "8.8"})
+    r_144 = server.knowledge_lookup(table="DIN 144", keys={"d": 10})
+    ok("knowledge_lookup (#523): wrong standard part or partial number (DIN 6885-3, VDI 2230-2, DIN 144) -> unknown_table with compact list",
+       r_6885_3["status"] == "unknown_table" and r_2230_2["status"] == "unknown_table" and r_144["status"] == "unknown_table"
+       and len(json.dumps(r_144, ensure_ascii=False)) < 2500 and len(json.dumps(r_6061, ensure_ascii=False)) < 3500,
+       (r_6885_3["status"], r_2230_2["status"], r_144["status"], len(json.dumps(r_144)), len(json.dumps(r_6061))))
+
+    # 3) Minimum values & Grade filtering (Ti-6Al-4V, Titan Grade 23 ELI, 16MnCr5)
+    r_ti = server.knowledge_lookup(material="Ti-6Al-4V", property="Zugfestigkeit")
+    r_ti_23 = server.knowledge_lookup(material="Titan Grade 23 ELI", property="Zugfestigkeit")
+    r_ti_5 = server.knowledge_lookup(material="Titan Grade 5", property="Zugfestigkeit")
+    r_16_rm = server.knowledge_lookup(material="16MnCr5", property="Zugfestigkeit")
+    r_16_re = server.knowledge_lookup(material="16MnCr5", property="Streckgrenze")
+    ti_vals = {w.get("wert") for w in r_ti.get("werte", [])}
+    ti_23_vals = {w.get("wert") for w in r_ti_23.get("werte", [])}
+    ti_5_vals = {w.get("wert") for w in r_ti_5.get("werte", [])}
+    rm_16_vals = {w.get("wert") for w in r_16_rm.get("werte", []) if "wert" in w}
+    re_16_vals = {w.get("wert") for w in r_16_re.get("werte", [])}
+    ok("knowledge_lookup (#523): Mindestzugfestigkeit/Kernstreckgrenze matched and Grade filters Ti-6Al-4V rows",
+       r_ti["status"] == "ok" and {890, 895, 931, 1000, 825} <= ti_vals
+       and r_ti_23["status"] == "ok" and ti_23_vals == {825}
+       and r_ti_5["status"] == "ok" and ti_5_vals == {890, 895, 931, 1000}
+       and r_16_rm["status"] == "ok" and {1000, 900, 700} <= rm_16_vals and len(r_16_rm["werte"]) == 7
+       and r_16_re["status"] == "ok" and re_16_vals == {635, 590, 440},
+       (ti_vals, ti_23_vals, ti_5_vals, rm_16_vals, re_16_vals))
+
+    # 4) Unrecorded temper/condition rejected even when entry has empty festigkeitsklasse; glued tempers work; no free property="min" fallback
+    r_16_t6 = server.knowledge_lookup(material="16MnCr5 T6", property="Zugfestigkeit")
+    r_s355n = server.knowledge_lookup(material="S355J2+N", property="Streckgrenze")
+    r_s355ar = server.knowledge_lookup(material="S355J2+AR", property="Streckgrenze")
+    r_6082t6 = server.knowledge_lookup(material="6082T6", property="yield strength")
+    r_min_prop = server.knowledge_lookup(material="6082", property="min")
+    ok("knowledge_lookup (#523): 16MnCr5 T6 rejected; S355J2+N and 6082T6 matched without space; property='min' rejected",
+       r_16_t6["status"] == "not_found" and "werte" not in r_16_t6
+       and r_s355n["status"] == "ok" and r_s355n["werte"][0]["wert"] == 355
+       and r_s355ar["status"] == "not_found" and "werte" not in r_s355ar
+       and r_6082t6["status"] == "ok" and r_6082t6["werte"][0]["bereich"] == [240, 255]
+       and r_min_prop["status"] == "property_not_found" and "werte" not in r_min_prop,
+       (r_16_t6["status"], r_s355n["status"], r_s355ar["status"], r_6082t6["status"], r_min_prop["status"]))
+
+    # 5) Conflicting keys prompt instead of silently picking the last one; decimal comma in "8,8"
+    r_conflict = server.knowledge_lookup(table="VDI 2230", keys={"size": "M8", "nennmass": "M10", "festigkeitsklasse": "8.8"})
+    r_comma = server.knowledge_lookup(table="VDI 2230", keys={"groesse": "M8", "festigkeitsklasse": "8,8"})
+    ok("knowledge_lookup (#523): conflicting key aliases return conflicting_keys; comma in '8,8' accepted",
+       r_conflict["status"] == "conflicting_keys" and "werte" not in r_conflict and "groesse" in r_conflict["konflikte"]
+       and r_comma["status"] == "ok" and r_comma["werte"]["MA"]["wert"] == 27.3,
+       (r_conflict, r_comma))
+
+    # 6) DIN 472 rejects wellendurchmesser (as DIN 471 rejects bohrungsdurchmesser)
+    r_472_welle = server.knowledge_lookup(table="DIN 472", keys={"wellendurchmesser": 20})
+    r_471_bohr = server.knowledge_lookup(table="DIN 471", keys={"bohrungsdurchmesser": 20})
+    r_472_bohr = server.knowledge_lookup(table="DIN 472", keys={"bohrungsdurchmesser": 20})
+    ok("knowledge_lookup (#523): DIN 472 rejects wellendurchmesser and DIN 471 rejects bohrungsdurchmesser",
+       r_472_welle["status"] == "unknown_key" and "werte" not in r_472_welle
+       and r_471_bohr["status"] == "unknown_key" and "werte" not in r_471_bohr
+       and r_472_bohr["status"] == "ok" and r_472_bohr["werte"]["d2"]["wert"] == 21,
+       (r_472_welle["status"], r_471_bohr["status"], r_472_bohr["status"]))
+
+    # 7) Provenance preserved: row hinweis + ausnahmen on ISO 8735 (10,12,16,20) and DIN 6799 (d2=9); DIN 6799 shaft ranges in abloesedrehzahl
+    iso8735_notes = [server.knowledge_lookup(table="ISO 8735", keys={"d1": d1}) for d1 in (10, 12, 16, 20)]
+    r_6799_9 = server.knowledge_lookup(table="DIN 6799", keys={"d2": 9})
+    r_nabl_6799 = server.knowledge_lookup(table="DIN 6799 Ablösedrehzahl", keys={"nenngroesse": 9})
+    ok("knowledge_lookup (#523): row hinweis and ausnahmen preserve source deviations; DIN 6799 detaching speed includes shaft range d1",
+       all(r["status"] == "ok" and "hinweis" in r and "Spanne" in r["hinweis"] and "ausnahmen" in r for r in iso8735_notes)
+       and r_6799_9["status"] == "ok" and "Reyher" in r_6799_9.get("hinweis", "") and "Wegertseder" in r_6799_9.get("hinweis", "") and "ausnahmen" in r_6799_9
+       and r_nabl_6799["status"] == "ok" and r_nabl_6799["werte"]["d1"]["bereich"] == [10, 14] and r_nabl_6799["werte"]["n_abl"]["wert"] == 17,
+       ([r.get("hinweis") for r in iso8735_notes], r_6799_9.get("hinweis"), r_nabl_6799.get("werte")))
+
+    # 8) Empty columns ("", [""]) return all columns; one-sided range included in katalog_suche._table_text
+    r_col_empty_str = server.knowledge_lookup(table="DIN 471", keys={"d1": 20}, columns="")
+    r_col_empty_list = server.knowledge_lookup(table="DIN 471", keys={"d1": 20}, columns=[""])
+    one_sided_txt = " ".join(ks._table_text({
+        "norm": "TEST 1",
+        "schluessel": [{"spalte": "d", "name": "Durchmesser", "einheit": "mm", "art": "bereich"}],
+        "spalten": [{"spalte": "b", "name": "Breite", "einheit": "mm"}],
+        "zeilen": [{"d": {"ab": 50}, "b": 10}, {"d": {"unter": 10}, "b": 4}],
+    }))
+    ok("knowledge_lookup (#523): empty columns return all columns; one-sided table ranges appear in search text",
+       r_col_empty_str["status"] == "ok" and set(r_col_empty_str["werte"]) == {"d2", "m", "t"}
+       and r_col_empty_list["status"] == "ok" and set(r_col_empty_list["werte"]) == {"d2", "m", "t"}
+       and "ab 50 mm" in one_sided_txt and "unter 10 mm" in one_sided_txt,
+       (r_col_empty_str.get("werte"), r_col_empty_list.get("werte"), one_sided_txt))
+
+
 
 def main(only=()):
     """Run every block, or only those named (`check.py bolted_countersunk_checks`). A block that breaks off counts as a
@@ -22881,6 +23483,7 @@ def main(only=()):
             run(katalog_suche_checks)
             run(katalog_suche_423_checks)
             run(katalog_suche_539_checks)
+            run(katalog_lookup_523_checks)
             run(buch_checks)
             run(iso286_checks)
             run(legacy_metadata_checks, ws)
@@ -22984,6 +23587,7 @@ def main(only=()):
             run(check_sources_gzip_check)
             run(check_sources_unit_tests)
             run(private_catalog_tests)
+            run(own_sources_unit_tests)
             run(private_rules_unit_checks)
             run(py311_syntax_checks)
             run(check_parameters_tool_checks, ws)
@@ -23004,6 +23608,7 @@ def main(only=()):
             run(sync_bolted_checks, tmp)
             run(sync_exchange_checks, tmp)
             run(drawing_check_checks, tmp)
+            run(drawing_marks_checks, tmp)
             run(sync_motion_checks, tmp)
             run(bolted_opposite_checks, tmp)
             run(bom_review_checks, tmp)

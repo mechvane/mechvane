@@ -35,176 +35,6 @@
       "einheit": "mm"
     },
     {
-      "name": "Profil 6×11×14 (mittlere Reihe): Außendurchmesser D",
-      "wert": 14,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×11×14 (mittlere Reihe): Flankenbreite B",
-      "wert": 3,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×13×16 (mittlere Reihe): Außendurchmesser D",
-      "wert": 16,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×13×16 (mittlere Reihe): Flankenbreite B",
-      "wert": 3.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×16×20 (mittlere Reihe): Außendurchmesser D",
-      "wert": 20,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×16×20 (mittlere Reihe): Flankenbreite B",
-      "wert": 4,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×18×22 (mittlere Reihe): Außendurchmesser D",
-      "wert": 22,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×18×22 (mittlere Reihe): Flankenbreite B",
-      "wert": 5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×21×25 (mittlere Reihe): Außendurchmesser D",
-      "wert": 25,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil 6×21×25 (mittlere Reihe): Flankenbreite B",
-      "wert": 5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=23 mm, N=6, B=6 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        26,
-        28
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=26 mm, N=6, B=6 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        30,
-        32
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=28 mm, N=6, B=7 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        32,
-        34
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=32 mm, N=8, B=6 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        36,
-        38
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=36 mm, N=8, B=7 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        40,
-        42
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=42 mm, N=8, B=8 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        46,
-        48
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=46 mm, N=8, B=9 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        50,
-        54
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=52 mm, N=8, B=10 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        58,
-        60
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=56 mm, N=8, B=10 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        62,
-        65
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=62 mm, N=8, B=12 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        68,
-        72
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=72 mm, N=10, B=12 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        78,
-        82
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=82 mm, N=10, B=12 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        88,
-        92
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=92 mm, N=10, B=14 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        98,
-        102
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=102 mm, N=10, B=16 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        108,
-        112
-      ],
-      "einheit": "mm"
-    },
-    {
-      "name": "Profil d=112 mm, N=10, B=18 mm: Außendurchmesser D (leicht / mittel)",
-      "bereich": [
-        120,
-        125
-      ],
-      "einheit": "mm"
-    },
-    {
       "name": "Toleranzfelder Nabe B / D / d (ohne Wärmebehandlung nach Räumen, ISO 14)",
       "wert": "H9 / H10 / H7",
       "einheit": ""
@@ -285,5 +115,183 @@
       "typ": "gilt_fuer",
       "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
     }
-  ]
+  ],
+  "tabelle": {
+    "norm": "DIN ISO 14",
+    "kurzname": "Keilwellenprofile – Abmessungen",
+    "alias": [
+      "ISO 14",
+      "BS 5686",
+      "DIN 5463",
+      "Keilwelle",
+      "Keilwellenprofil"
+    ],
+    "schluessel": [
+      {
+        "spalte": "d",
+        "name": "Innendurchmesser",
+        "einheit": "mm",
+        "art": "exakt"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "N",
+        "name": "Zähnezahl",
+        "einheit": ""
+      },
+      {
+        "spalte": "B",
+        "name": "Flankenbreite",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "D_leicht",
+        "name": "Außendurchmesser leichte Reihe",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "D_mittel",
+        "name": "Außendurchmesser mittlere Reihe",
+        "einheit": "mm"
+      }
+    ],
+    "zeilen": [
+      {
+        "d": 11,
+        "N": 6,
+        "D_mittel": 14,
+        "B": 3
+      },
+      {
+        "d": 13,
+        "N": 6,
+        "D_mittel": 16,
+        "B": 3.5
+      },
+      {
+        "d": 16,
+        "N": 6,
+        "D_mittel": 20,
+        "B": 4
+      },
+      {
+        "d": 18,
+        "N": 6,
+        "D_mittel": 22,
+        "B": 5
+      },
+      {
+        "d": 21,
+        "N": 6,
+        "D_mittel": 25,
+        "B": 5
+      },
+      {
+        "d": 23,
+        "N": 6,
+        "B": 6,
+        "D_leicht": 26,
+        "D_mittel": 28
+      },
+      {
+        "d": 26,
+        "N": 6,
+        "B": 6,
+        "D_leicht": 30,
+        "D_mittel": 32
+      },
+      {
+        "d": 28,
+        "N": 6,
+        "B": 7,
+        "D_leicht": 32,
+        "D_mittel": 34
+      },
+      {
+        "d": 32,
+        "N": 8,
+        "B": 6,
+        "D_leicht": 36,
+        "D_mittel": 38
+      },
+      {
+        "d": 36,
+        "N": 8,
+        "B": 7,
+        "D_leicht": 40,
+        "D_mittel": 42
+      },
+      {
+        "d": 42,
+        "N": 8,
+        "B": 8,
+        "D_leicht": 46,
+        "D_mittel": 48
+      },
+      {
+        "d": 46,
+        "N": 8,
+        "B": 9,
+        "D_leicht": 50,
+        "D_mittel": 54
+      },
+      {
+        "d": 52,
+        "N": 8,
+        "B": 10,
+        "D_leicht": 58,
+        "D_mittel": 60
+      },
+      {
+        "d": 56,
+        "N": 8,
+        "B": 10,
+        "D_leicht": 62,
+        "D_mittel": 65
+      },
+      {
+        "d": 62,
+        "N": 8,
+        "B": 12,
+        "D_leicht": 68,
+        "D_mittel": 72
+      },
+      {
+        "d": 72,
+        "N": 10,
+        "B": 12,
+        "D_leicht": 78,
+        "D_mittel": 82
+      },
+      {
+        "d": 82,
+        "N": 10,
+        "B": 12,
+        "D_leicht": 88,
+        "D_mittel": 92
+      },
+      {
+        "d": 92,
+        "N": 10,
+        "B": 14,
+        "D_leicht": 98,
+        "D_mittel": 102
+      },
+      {
+        "d": 102,
+        "N": 10,
+        "B": 16,
+        "D_leicht": 108,
+        "D_mittel": 112
+      },
+      {
+        "d": 112,
+        "N": 10,
+        "B": 18,
+        "D_leicht": 120,
+        "D_mittel": 125
+      }
+    ]
+  }
 }

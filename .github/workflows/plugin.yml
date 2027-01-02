@@ -1,5 +1,5 @@
 # Builds the plugins (checks: U2, #220; bolted connection: U4, #222) for wasm32, checks the packages with the SolidCraft
-# target version, runs their gates (checks: equal to the reference baselines and design_rules.check; bolted: calculated stacks),
+# target version, runs their gates (checks: equal to the reference baselines and design_rules.check; bolted: calculated stacks; knowledge: equal to katalog_lookup and katalog_suche),
 # uploads the Linux ZIPs as workflow artifacts and attaches them to the GitHub release on v* tags. Runs in the public repo only.
 name: Plugin
 
@@ -8,6 +8,7 @@ name: Plugin
     branches: [main]
     tags: ["v*"]
     paths: ["plugins/**", "mechvane/design_rules.py", "mechvane/geometry.py", "mechvane/data/design_profiles.json", "mechvane/data/thread_engagement.json", "mechvane/hole_tables.py", "pyproject.toml", "katalog/eintraege/**",
+            "mechvane/katalog_lookup.py", "mechvane/katalog_suche.py", "mechvane/data/katalog_glossar.json", "tests/knowledge/**",
             "tests/reference/**"]
   release:
     types: [published]
@@ -17,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  SOLIDCRAFT_VERSION: "0.73.0"
+  SOLIDCRAFT_VERSION: "0.80.0"
 
 jobs:
   checks:
@@ -29,11 +30,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            asset: solidcraft-cli-0.73.0-linux-x86_64.tar.gz
-            sha256: 7ac0b38256450bc4579180b43885e1dad7d8a4d64adb0f0e459bbb84c2e9e168
+            asset: solidcraft-cli-0.80.0-linux-x86_64.tar.gz
+            sha256: c5dd4e3825644b31a2f049091d56d8842fd01255594a5b843099b52f8d8513f1
           - os: windows-latest
-            asset: solidcraft-cli-0.73.0-windows-x64.zip
-            sha256: eff1f432bc5f145acefd76f7e5729ac141a80b2cf12da065b6ca4d523fdedeb9
+            asset: solidcraft-cli-0.80.0-windows-x64.zip
+            sha256: a2ee12bcd8ea5a55714df260707cf84e6860c677b9aa785e047b291ef8d7f183
     defaults:
       run:
         shell: bash
@@ -53,7 +54,7 @@ jobs:
           tool: wasm-tools
 
       - name: Build the plugins
-        run: plugins/checks/build.sh && plugins/bolted/build.sh
+        run: plugins/checks/build.sh && plugins/bolted/build.sh && plugins/knowledge/build.sh
 
       - name: SolidCraft ${{ env.SOLIDCRAFT_VERSION }}
         run: |
@@ -65,18 +66,28 @@ jobs:
           echo "SOLIDCRAFT_CLI=$cli" >> "$GITHUB_ENV"
 
       - name: Install Mechvane
-        run: pip install -e .
+        run: pip install -e ".[excel]"
 
       - name: Package check (zip, inspect, install dry-run)
         run: |
           python plugins/checks/package_check.py
           python plugins/checks/package_check.py plugins/bolted/mechvane-bolted.zip plugins/bolted/mechvane-bolted
+          python plugins/checks/package_check.py plugins/knowledge/mechvane-knowledge.zip plugins/knowledge/mechvane-knowledge
+          python plugins/checks/package_check.py plugins/knowledge/mechvane-knowledge-own.zip plugins/knowledge/mechvane-knowledge-own
+
+      - name: Own sources (every form of a file, on this system)
+        run: python tests/tools/sources_test.py
 
       - name: Equality gate
         run: python plugins/checks/gate.py
 
       - name: Bolted connection gate
         run: python plugins/bolted/gate.py
+
+      - name: Knowledge gate
+        run: |
+          (cd plugins/knowledge && cargo test --release && cargo test --release --features own-sources)
+          python plugins/knowledge/gate.py
 
       - name: Upload plugin artifact
         if: matrix.os == 'ubuntu-latest'
@@ -92,6 +103,14 @@ jobs:
         with:
           name: mechvane-bolted
           path: plugins/bolted/mechvane-bolted.zip
+          if-no-files-found: error
+
+      - name: Upload knowledge artifact (both packages)
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mechvane-knowledge
+          path: plugins/knowledge/*.zip
           if-no-files-found: error
 
   release:
@@ -129,9 +148,15 @@ jobs:
           name: mechvane-bolted
           path: dist
 
+      - name: Download knowledge artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mechvane-knowledge
+          path: dist
+
       - name: Prepare versioned zips and SHA256
         run: |
-          for plugin in mechvane-checks mechvane-bolted; do
+          for plugin in mechvane-checks mechvane-bolted mechvane-knowledge mechvane-knowledge-own; do
             zip_name="${plugin}-${VERSION}.zip"
             mv "dist/${plugin}.zip" "dist/${zip_name}"
             (cd dist && sha256sum "${zip_name}" > "${zip_name}.sha256")
@@ -150,7 +175,7 @@ jobs:
           tag = os.environ["GITHUB_REF_NAME"]
           event = os.environ["GITHUB_EVENT_NAME"]
           version = os.environ["VERSION"]
-          zips = [f"{plugin}-{version}.zip" for plugin in ("mechvane-checks", "mechvane-bolted")]
+          zips = [f"{plugin}-{version}.zip" for plugin in ("mechvane-checks", "mechvane-bolted", "mechvane-knowledge", "mechvane-knowledge-own")]
 
           view = subprocess.run(
               ["gh", "release", "view", tag, "--repo", repo, "--json", "body,assets"],

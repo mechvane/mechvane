@@ -1,0 +1,138 @@
+{
+  "id": "masterteil_silikonabformung_vorbereitung_3d_druck",
+  "aussage": "Bei der Vorbereitung von Masterteilen (Urmodellen), einschließlich FDM- und SLA-/DLP-3D-Drucken, für die Silikonabformung greifen Oberflächenglättung, Versiegelung gegen Aushärtungshemmung, Trennmittelwahl und Entformschräge ineinander: (1) Oberflächenglättung und Reinigung: RTV-Silikone bilden feinste Oberflächenfehler und FDM-Schichtlinien direkt ab (Quelle 6, Quelle 7). FDM-Urmodelle (z. B. PLA, ABS, PETG) werden von grob nach fein geschliffen (Ablauf laut Quelle 6 für gedruckte Silikonformen: bei 0,1 mm Schichthöhe z. B. Stützen verschleifen, Nassschliff Körnung 240 über 400 auf 800, füllende Grundierung erneut schleifen und Klarlack als letzte Schicht auftragen) und gründlich gereinigt (Quelle 5, Quelle 6). SLA-Teile aus Photopolymerharz werden gründlich mit sauberem Isopropanol (91 %) sowie anschließendem Spülmittel-Wasser-Bad gereinigt bzw. nach dem Nassschliff mit Seife und Wasser abgewaschen, damit keine Harz-, Schleifstaub- oder Trennmittelreste verbleiben (Quelle 1, Quelle 7). (2) Vollständige Nachhärtung und Versiegelung gegen Aushärtungshemmung (Cure Inhibition): Additionsvernetzende Platinsilikone werden durch schwefel-, amin-, zinn- oder schwermetallhaltige Stoffe vergiftet (z. B. Latexhandschuhe, viele Modelliermassen, Polyesterharze, Weich-PVC, einige Klebebänder, nicht ausgehärtete SLA-Harze), sodass die Kontaktschicht klebrig bleibt (Quelle 2, Quelle 4, Quelle 7). SLA-Urmodelle müssen deshalb vollständig UV-nachgehärtet werden (z. B. mindestens 6 Stunden in UV-Kammer oder Sonnenlicht laut Quelle 1 bzw. 15 Minuten bei 60 °C im Form Cure für Clear Resin laut Quelle 7; klares/transluzentes Harz härtet durchlässiger als opakes laut Quelle 1). Poröse oder chemisch aktive Urmodelle werden mit einer geschlossenen Sperrschicht versiegelt (z. B. Epoxidbeschichtung XTC-3D, klarer Acrylsprühlack, Smooth-On Inhibit X, Grundierung/Klarlack mit mindestens 24 Stunden Trocknung oder Poly-PVA-Lösung) (Quelle 1, Quelle 2, Quelle 3, Quelle 4, Quelle 6). Vor dem Vollguss empfiehlt sich ein kleiner Testguss (z. B. 5 ml Silikon an unkritischer Stelle) (Quelle 2, Quelle 6). (3) Trennmittel: RTV-Silikon ist grundsätzlich selbsttrennend und haftet in der Regel nur auf sich selbst sowie auf siliciumhaltigen Oberflächen wie Glas oder verankert sich mechanisch in porösen Materialien wie Gips (Quelle 4). Auf versiegelten oder glatten Urmodellen wird bei Bedarf ein dünner, gleichmäßiger Nebel eines silikonverträglichen Trennmittels (z. B. Ease Release 200, Pol-Ease 2500, Pol-Ease 2350, Poly PVA oder Trennwachs) aufgetragen und vollständig trocknen gelassen; silikonbasierte Trennmittel wie Pol-Ease 2300 oder 2450 sind für Polyurethankautschuk bestimmt und nicht für Silikonformen geeignet (Quelle 1, Quelle 3, Quelle 4). (4) Entformschräge: Für 3D-gedruckte Silikonformen bzw. starre Urmodell-Prototypen empfehlen Formlabs und Exostruct Entformschrägen von mindestens 2° (bzw. 2° bis 3°) an senkrechten Wänden, damit sich das Silikon beim Entformen nicht festsaugt oder reißt, während glatte bzw. gedruckte Urmodelle je nach Geometrie und Nachgiebigkeit des Silikons teils auch 90°-Wände oder leichte Hinterschnitte zulassen (Quelle 5, Quelle 6, Quelle 7).",
+  "werte": [
+    {
+      "name": "Isopropanol-Konzentration zur Vorreinigung von SLA-Urmodellen vor Silikonguss (Smooth-On)",
+      "wert": 91,
+      "einheit": "%"
+    },
+    {
+      "name": "Mindestdauer UV-Nachhärtung von SLA-Urmodellen für Platinsilikon (Smooth-On, UV-Kammer oder Sonnenlicht)",
+      "wert": 6,
+      "einheit": "h"
+    },
+    {
+      "name": "Empfohlene Nachhärtetemperatur Clear Resin für Silikonwerkzeuge (Formlabs Form Cure)",
+      "wert": 60,
+      "einheit": "°C"
+    },
+    {
+      "name": "Empfohlene Nachhärtedauer Clear Resin für Silikonwerkzeuge (Formlabs Form Cure)",
+      "wert": 15,
+      "einheit": "min"
+    },
+    {
+      "name": "Empfohlene FDM-Schichthöhe für nachzubearbeitende 3D-Druck-Formen/-Urmodelle (Exostruct)",
+      "wert": 0.1,
+      "einheit": "mm"
+    },
+    {
+      "name": "Nassschliff-Körnungsfolge zur Glättung von FDM-Drucken für Silikonabguss (Exostruct)",
+      "bereich": [
+        240,
+        800
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Mindesttrocknungszeit Grundierung oder Klarlack vor Silikonguss (Exostruct)",
+      "wert": 24,
+      "einheit": "h"
+    },
+    {
+      "name": "Probeguss-Volumen zur Prüfung auf Aushärtungshemmung (Exostruct)",
+      "wert": 5,
+      "einheit": "ml"
+    },
+    {
+      "name": "Empfohlene Entformschräge an senkrechten Flächen 3D-gedruckter Silikonformen/-werkzeuge (Exostruct, Formlabs)",
+      "bereich": [
+        2,
+        3
+      ],
+      "einheit": "°"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "RTV-2-Silikonkautschuk",
+      "Additionssilikon (Platinsilikon)",
+      "Kondensationssilikon (Zinnsilikon)",
+      "PLA",
+      "PETG",
+      "ABS",
+      "SLA-Photopolymerharz"
+    ],
+    "verfahren": [
+      "Silikonformenbau",
+      "FDM-Druck",
+      "SLA-Druck",
+      "DLP-Druck"
+    ],
+    "feature": [
+      "Urmodell",
+      "Masterteil",
+      "Versiegelung",
+      "Trennmittel",
+      "Entformschräge"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.smooth-on.com/assets/pdf/Molding%20UV%20Cured%20Resin%20Best%20Practices%20Guide.pdf",
+      "stelle": "Smooth-On – Tips for Being Successful Using Silicone Rubber To Make Molds of UV Resin 3D Prints, S. 1",
+      "zitat": "Clean the Print – While wearing disposable gloves, dip the 3D print in isopropyl alcohol (91%). This eliminates excess uncured resin on the model surface. Next, wash the print with dish soap and water. This should remove all alcohol. Let model fully dry. [...] Full UV Cure – place model in a UV cure chamber or direct sunlight for a minimum of 6 hours. [...] For efficient UV curing, clear or translucent resin is better than using an opaque resin. [...] recommended sealing agents are XTC-3D epoxy coating or Krylon Crystal Clear Acrylic Spray (Gloss). [...] Apply a light mist coating of Ease Release 200 to all model surfaces. [...] After applying the release agent allow it to dry fully then proceed to mold your model.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.smooth-on.com/learning-articles/curing-issues/",
+      "stelle": "Smooth-On – Troubleshooting Curing Issues (Abschnitte „Cure inhibition (platinum silicone)“ und „Inhibit X™“)",
+      "zitat": "Diagnostic test. If you suspect inhibition, before committing to a full pour apply a small amount of rubber to a non-critical area of the pattern and check after the recommended cure time. Inhibition has occurred if the rubber is gummy or uncured. [...] Seal the model first. One or more coatings of a clear acrylic spray lacquer applied to the model surface is usually effective. Allow the sealer to thoroughly dry before applying rubber. [...] Use Inhibit X™. A single-component, low-viscosity liquid that provides an added measure of protection against cure inhibition when pouring platinum silicone rubbers over many surfaces, including spray adhesives, tapes, wood surfaces, some plastics, and SLA resins. [...] Latex gloves will inhibit the cure of platinum silicone. Use vinyl. [...] Some platinum silicones will not cure against surfaces containing sulfur even with a sealer applied. [...] Before molding: rinse the print thoroughly in isopropyl alcohol (IPA) to remove residual uncured resin, post-cure under UV until fully hardened, lightly sand to remove surface tackiness, then seal with an acrylic spray lacquer or apply Inhibit X. Some SLA resin formulations resist all preparation and require switching to a tin-cure silicone or printing the model in a different material.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://polytek.com/tutorial/selection-guide-sealers-release-agents-mold-making-casting",
+      "stelle": "Polytek – A Selection Guide: Sealers & Release Agents for Mold Making & Casting",
+      "zitat": "Sealer- a material that seals small pores/holes so that liquid mold material cannot penetrate the surface. [...] Release Agent– a coating that is applied to prevent liquid rubbers and resins from sticking to surfaces. [...] Poly PVA Solution [...] Water-soluble, alcohol-based sealer for porous models. Also acts as barrier coat when casting in cured molds. [...] Can be applied to models for use with liquid polyurethane and liquid silicone rubber. [...] Pol-Ease® 2350 Sealer & Release Agent [...] Can be applied to models for use with liquid polyurethane and liquid silicone rubber. [...] Pol-Ease® 2300 Release Agent [...] Should only be used with polyurethane rubber. [...] Pol-Ease® 2450 Release Agent [...] Should only be applied to models for use with liquid polyurethane rubber. [...] Pol-Ease® 2500 Release Agent [...] Can be applied to models for use with liqiud silicone rubbers, but is not recommended for use with liquid polyurethane rubber.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.swiss-composite.ch/pdf/i-SilikonFormen-d.pdf",
+      "stelle": "Swiss Composite (Suter Kunststoffe AG) – Formenbau mit elastischen Formenmassen (RTV-Silikon), Seiten 2 und 3",
+      "zitat": "RTV-Silikon ist grundsätzlich selbsttrennend und haftet in der Regel lediglich auf sich selber. RTV-Silikone bestehen aber aus einem Gemisch auf der Basis von Polydimethylsiloxanen und Siliciumdioxid. Auf Siliciumhaltigen Gegenständen wie Glas, etc. kann deshalb eine unerwünschte Haftung vorkommen. In der Regel werden aber Abformungen ohne Trennmittel gemacht. Es ist aber auch möglich, dass Trennmittel verwendet werden müssen, um die Ur-Form zu versiegeln. Gerade bei porösen Materialien, Gips und ähnlichem, kann es sinnvoll sein, die Oberfläche derart zu versiegeln, dass keine zu grosse mechanische Verankerung mit der Ur-Form stattfindet. Darunter kann aber etwas die Abformgenauigkeit leiden. Im Zweifelsfalle können Sie ein PVA oder Trennwachs verwenden. [...] Ein Inhibitionsrisiko besteht vorallem bei den additionsver-netzenden Typen. Die Inhibition äussert sich in einem mehr oder weniger ausgeprägten Vulkanisierungsfehler des RTV-Silikons bei Kontakt (Kontaktschicht bleibt klebrig) mit bestimmten Amin, Schwefel-, Zinn- oder Schwermetall (z.B. Barium oder Kobalt) haltigen Materialien: schwefelversetzte Natur und Synthesekautschuke (Latex, Latexhandschuhe), Polyesterharze, Weich-PVC, Kondensationsvernetzte RTV-Silikone, Polychloropren Klebstoffe (Kontaktkleber) viele Modelliermassen, einige Klebebänder usw.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://siliconesandmore.com/de/blogs/silcoblog/3d-print-naar-mal-alles-wat-je-moet-weten",
+      "stelle": "Silicones and More – 3D-Druck zum Formenbau – Alles, was Sie wissen müssen!",
+      "zitat": "Beginnen Sie mit dem Entwurf Ihres Urmodells in einer CAD-Software. Berücksichtigen Sie dabei: Entlüftungsöffnungen für Luftblasen Ausreichende Wandstärke für Stabilität Entformungsschrägen, wo nötig Zusätzliches Material für die Nachbearbeitung [...] Schichthöhe: je feiner, desto glatter das Endergebnis Füllgrad (Infill): stabil genug für den Gießprozess Materialwahl: PLA, ABS oder PETG eignen sich gut [...] Schritt 3: Nachbearbeitung des 3D-Drucks Dies ist ein entscheidender Schritt für ein professionelles Ergebnis: Schichtlinien abschleifen (grob beginnen, fein abschließen) Grundierung für eine glatte Oberfläche auftragen Bei Bedarf lackieren oder beschichten für zusätzliche Glätte Auf Unebenheiten prüfen und diese ausbessern Schritt 4: Vorbereitung für das Gießen Bevor Sie das Silikon gießen: Reinigen Sie das Urmodell gründlich Tragen Sie ein Trennmittel auf (damit sich die Form leicht löst)",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://exostruct.de/3d-druck-formen-silikon-giessen/",
+      "stelle": "Exostruct – 3D-Druck Formen für Silikon: Tipps für saubere Abgüsse",
+      "zitat": "Formoberfläche mit Grundierung oder Klarlack versiegeln und mindestens 24 Stunden durchtrocknen lassen. Testguss mit 5 Millilitern Silikon in einer Ecke der Form ansetzen und das Aushärten abwarten. Bleibt die Oberfläche klebrig, auf kondensationsvernetzendes Zinnsilikon wechseln. Dieses reagiert unempfindlich auf solche Rückstände. [...] Entformschrägen von 2 bis 3 Grad an allen senkrechten Flächen vorsehen. Ohne Schräge saugt sich das Silikon fest und reißt beim Entformen. [...] Silikon bildet jede Schichtlinie der Form ab, deshalb entscheidet die Formoberfläche über die Oberfläche des Gussteils. Eine FDM-Form wird geschliffen, grundiert und versiegelt, bevor der erste Guss läuft. [...] Mit 0,1 Millimeter Schichthöhe drucken, damit weniger Material abgetragen werden muss. Stützstrukturen entfernen und die Ansatzstellen in der Kavität verschleifen. Nass schleifen, dabei die Körnung von 240 über 400 auf 800 erhöhen. Füllende Grundierung dünn auftragen, trocknen lassen, erneut schleifen. Klarlack als letzte Schicht auftragen. Er verschließt die Schichtfugen und wirkt als Trennhilfe.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://formlabs.com/white-papers/silicone-part-production-with-3d-printed-tools/",
+      "stelle": "Formlabs White Paper – Silicone Part Production With 3D Printed Tools (Finishing, Wash & Cure, Draft Angles)",
+      "zitat": "RTV silicone rubbers capture fine surface details including defects, so the quality of the tool surface directly translates to the surface quality of the final part. A mold printed with fused deposition modeling (FDM) style printers, for example, would leave visible impressions of printer layer lines in the silicone part. [...] It is critical to thoroughly wash excess resin off of the mold stock with clean IPA because uncured resin can inhibit curing of silicone. The mold should also be cured completely to reduce the amount of unreacted monomer on the SLA parts. The preset time and temperature settings on Form Cure work well. For Clear Resin, the recommended settings are 15 minutes at 60°C. [...] Residual bumps can be removed gently with wet fine grit sandpaper. Finally, you can wash the part with soap and water to remove sandpaper and mold release residues. [...] Our customers recommend using at least a two degree draft angle for silicone product prototypes. However, this aspect of silicone mold design is quite forgiving. Because the silicone rubber can generously deform during de-molding, many angles can be handled including 90 degree angles or slight undercuts.",
+      "abgerufen": "2027-01-01"
+    }
+  ],
+  "begruendung": "Flüssiges RTV-Silikon bildet selbst feinste Oberflächenstrukturen wie FDM-Schichtlinien oder Schleifspuren exakt ab und kann sich in unversiegelten Poren mechanisch verankern oder auf Glas bzw. ohne geeignete Trennung anhaften (Quelle 3, Quelle 4, Quelle 6, Quelle 7). Zudem hemmen nicht ausgehärtetes SLA-Harz sowie schwefel-, amin- oder zinnhaltige Stoffe die Aushärtung von Additionssilikon, sodass erst vollständiges Nachhärten, eine trockene Sperrschicht und ggf. ein Vortest eine klebfreie Aushärtung und sichere Entformung gewährleisten (Quelle 1, Quelle 2, Quelle 4, Quelle 6).",
+  "ausnahmen": "(1) Selbsttrennung und Verzicht auf Versiegelung: Auf glatten, nicht porösen und nicht siliciumhaltigen Urmodellen werden Silikonabformungen in der Regel ohne Trennmittel durchgeführt, während eine Versiegelung bei porösen Materialien wie Gips die Abformgenauigkeit etwas mindern kann (Quelle 4). (2) Hartnäckige Inhibition trotz Versiegelung: Bei schwefelhaltigen Oberflächen sowie einzelnen SLA-Harzrezepturen versagt mitunter auch eine Versiegelung bei Platinsilikon; dann muss das Material gewechselt oder auf kondensationsvernetzendes Zinnsilikon ausgewichen werden (Quelle 2, Quelle 6). (3) Steile Wände und Hinterschnitte bei elastischem Silikon: Die genannten Entformschrägen von mindestens 2° bis 3° stammen aus Empfehlungen für 3D-gedruckte Silikonformen bzw. Werkzeugprototypen, während gegossene Silikonformen dank ihrer Verformbarkeit beim Entformen auch 90°-Wände oder leichte Hinterschnitte zulassen (Quelle 6, Quelle 7).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "silikonform_wandstaerke_formkasten_abstand"
+    }
+  ]
+}

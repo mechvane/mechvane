@@ -166,6 +166,42 @@ def tokens(text: str) -> List[str]:
     return [tok for tok in _raw_tokens(text) if not (tok.isalpha() and len(tok) < 3)]
 
 
+def _table_text(tabelle: Any) -> List[str]:
+    """Flatten an optional `tabelle` into searchable strings (headers, aliases, keys and mm ranges).
+
+    Each row contributes its key and present column labels so BM25 term frequencies (capped at WERTE_MAX_TF)
+    and field lengths stay comparable to entries whose rows still sit in `werte`."""
+    if not isinstance(tabelle, dict):
+        return []
+    parts: List[str] = [str(tabelle.get("norm", "")), str(tabelle.get("kurzname", ""))]
+    parts.extend(str(a) for a in tabelle.get("alias") or [])
+    key_defs = [s for s in (tabelle.get("schluessel") or []) if isinstance(s, dict) and "spalte" in s]
+    val_defs = [c for c in (tabelle.get("spalten") or []) if isinstance(c, dict) and "spalte" in c]
+    for col in key_defs + val_defs:
+        parts.extend((str(col.get("spalte", "")), str(col.get("name", "")), str(col.get("einheit", ""))))
+    for row in tabelle.get("zeilen") or []:
+        if not isinstance(row, dict):
+            continue
+        for s in key_defs:
+            v = row.get(s["spalte"])
+            unit = s.get("einheit", "")
+            if isinstance(v, dict):
+                lo = v.get("ueber") if "ueber" in v else v.get("ab")
+                hi = v.get("bis") if "bis" in v else v.get("unter")
+                if lo is not None and hi is not None:
+                    parts.append(f"{s['name']} >{lo}..{hi} {unit}".strip())
+                elif lo is not None:
+                    parts.append(f"{s['name']} {'ueber' if 'ueber' in v else 'ab'} {lo} {unit}".strip())
+                elif hi is not None:
+                    parts.append(f"{s['name']} {'bis' if 'bis' in v else 'unter'} {hi} {unit}".strip())
+            elif v is not None:
+                parts.append(f"{s['spalte']} {v} {unit}".strip())
+        for c in val_defs:
+            if c["spalte"] in row:
+                parts.append(f"{c['name']} {c['spalte']} {c.get('einheit', '')}".strip())
+    return parts
+
+
 def _field_texts(entry: Dict[str, Any]) -> Dict[str, str]:
     gb = entry.get("geltungsbereich") or {}
     gb_parts = []
@@ -178,6 +214,7 @@ def _field_texts(entry: Dict[str, Any]) -> Dict[str, str]:
     for w in entry.get("werte") or []:
         werte.append(str(w.get("name", "")))
         werte.append(str(w.get("einheit", "")))
+    werte.extend(_table_text(entry.get("tabelle")))
     return {
         "id": entry.get("id", "").replace("_", " "),
         "aussage": entry.get("aussage", ""),
@@ -637,6 +674,7 @@ def _entries_sig(entries: List[Dict[str, Any]]) -> int:
             e.get("ausnahmen", "") or "",
             _freeze(gb),
             tuple((str(w.get("name", "")), str(w.get("einheit", ""))) for w in (e.get("werte") or [])),
+            _freeze(e.get("tabelle")),
             tuple(str(q.get("stelle", "")) for q in (e.get("quellen") or [])),
         ))
     return hash(tuple(parts))
@@ -757,6 +795,7 @@ def suche(question: str, entries: List[Dict[str, Any]], limit: int = 5, material
 # ---------------------------------------------------------------- answer format for agents
 
 ZITAT_MAX = 200
+MAX_CELLS = 400  # values of a table that full_entry shows; larger ones come from the user's own sources (#594)
 AUSSAGE_SEARCH_MAX = 170
 WERTE_SEARCH_MAX = 4
 FULL_HITS = 3  # hits with values, scope and source; the rest only id and statement
@@ -813,12 +852,17 @@ def hit(entry: Dict[str, Any], score: Dict[str, Any], dossiers: Optional[Dict[st
     if area:
         out["area"] = area
     out["aussage"] = _short(entry.get("aussage", ""), AUSSAGE_SEARCH_MAX)
+    tab = entry.get("tabelle")
     if werte:
         out["werte"] = [_wert(w) for w in werte[:WERTE_SEARCH_MAX]]
         if len(werte) > WERTE_SEARCH_MAX:
             out["werte"].append(f"… {len(werte) - WERTE_SEARCH_MAX} more (knowledge_entry)")
-    else:
+    elif not tab:
         out["nur_regel"] = True  # a rule without documented values
+    if isinstance(tab, dict):
+        ks_names = ", ".join(s["spalte"] for s in tab.get("schluessel") or [])
+        cs_names = ", ".join(c["spalte"] for c in tab.get("spalten") or [])
+        out["tabelle"] = f"{tab.get('norm', '')} ({len(tab.get('zeilen') or [])} rows; keys: {ks_names}; cols: {cs_names}; use knowledge_lookup)"
     if entry.get("dickenbereiche"):
         out["dickenbereiche"] = "strength depends on thickness and product form: read knowledge_entry before using a value"
     scope = {k: v[:4] + (["…"] if len(v) > 4 else []) for k, v in _scope(entry).items() if k != "verfahren"}
@@ -870,6 +914,13 @@ def neighbours(entry_id: str, entries: List[Dict[str, Any]]) -> List[Dict[str, A
     return out
 
 
+def _shown_table(tab: Dict[str, Any]) -> Dict[str, Any]:
+    """The table, or the start of one with more than MAX_CELLS values."""
+    rows, width = tab["zeilen"], len(tab["schluessel"]) + len(tab["spalten"])
+    keep = max(3, MAX_CELLS // width)
+    return tab if len(rows) <= keep else {**tab, "zeilen": rows[:keep], "gekuerzt": f"the first {keep} of {len(rows)} rows, look up the others by their keys"}
+
+
 def full_entry(entry_id: str, entries: List[Dict[str, Any]], area: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The whole entry for an agent: quotes shortened, private quotes and file names never."""
     e = next((x for x in entries if x["id"] == entry_id), None)
@@ -883,6 +934,8 @@ def full_entry(entry_id: str, entries: List[Dict[str, Any]], area: Optional[str]
         if e.get(k):
             out[k] = e[k]
     out["werte"] = [_wert(w) for w in e.get("werte") or []]
+    if e.get("tabelle"):
+        out["tabelle"] = _shown_table(e["tabelle"])
     if e.get("dickenbereiche"):
         out["dickenbereiche"] = [_dicke(d) for d in e["dickenbereiche"]]
     out["geltungsbereich"] = _scope(e)
@@ -901,8 +954,8 @@ def full_entry(entry_id: str, entries: List[Dict[str, Any]], area: Optional[str]
 
 def areas(folder: Optional[Path] = None) -> Dict[str, str]:
     """Entry id -> area (the first folder under katalog/eintraege, or under the private folder of
-    MECHVANE_KATALOG_EXTRA; a private file directly in that folder has the area "privat")."""
-    from . import katalog
+    MECHVANE_KATALOG_EXTRA; a private file directly in that folder has the area "privat"; the user's own sources have "own")."""
+    from . import katalog, sources
     roots = [Path(folder)] if folder else [katalog.DEFAULT_CATALOG_DIR]
     extra = None if folder else katalog.extra_dir()
     if extra is not None:
@@ -919,6 +972,10 @@ def areas(folder: Optional[Path] = None) -> Dict[str, str]:
                 continue
             if eid not in out:  # a public id wins, as in katalog.load
                 out[eid] = "privat" if p.parent == root else p.relative_to(root).parts[0]
+    own = None if folder else sources.folder_from_env()
+    if own is not None:
+        for e in sources.load(own)[0]:
+            out.setdefault(e["id"], sources.AREA)
     return out
 
 

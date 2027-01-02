@@ -1,0 +1,218 @@
+{
+  "id": "mechvane-knowledge-own",
+  "name": "Mechvane: Design knowledge + your own sources",
+  "version": "0.4.0",
+  "description": "The catalog of 'Mechvane: Design knowledge (public catalog)' plus your own tables and rules. Search in your PDFs is planned. Installs only with a folder: 'store', made by the free tool 'mechvane'. None? Take the other. No network.",
+  "capabilities": [
+    "commands@0.2",
+    "user-storage@0.1"
+  ],
+  "runtime": {
+    "module": "mechvane-knowledge-own.wasm",
+    "commands": [],
+    "permissions": {
+      "files": [
+        {
+          "name": "store",
+          "read": true
+        }
+      ]
+    },
+    "entries": [
+      {
+        "name": "search",
+        "title": "Search knowledge",
+        "description": "Search Mechvane's sourced engineering catalog before you fix a dimension or design rule; do not use values from memory. Hits are candidates: check size, material and `missing`. pruefstatus `offen`: not checked twice. Own sources too.",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Search knowledge",
+          "x-solidcraft-icon": "icons/search_knowledge.svg",
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "question": {
+              "type": "string",
+              "title": "Question",
+              "description": "Technical terms and sizes, German or English, e.g. 'M8 8.8 tightening torque', 'Einschraubtiefe Aluminium', 'static O-ring groove 2 mm'. One topic per question. Hits are candidates: `missing` lists words a hit does not contain. At most 60 words."
+            },
+            "material": {
+              "type": "string",
+              "title": "Material (optional)",
+              "description": "Drops entries scoped to other materials, e.g. Aluminium, Stahl, PLA."
+            },
+            "process": {
+              "type": "string",
+              "title": "Process (optional)",
+              "description": "Drops entries scoped to other processes, e.g. CNC-Fräsen, 3D-Druck, Spritzguss."
+            },
+            "area": {
+              "type": "string",
+              "title": "Area (optional)",
+              "description": "One area of the catalog, e.g. schrauben, passungen, dichtungen, werkstoffe. An unknown one returns the list."
+            },
+            "limit": {
+              "type": "integer",
+              "title": "Maximum hits",
+              "description": "1 to 10, default 5; the first three come with values and source.",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            },
+            "sources": {
+              "type": "string",
+              "title": "Sources",
+              "description": "`public`: the catalog alone, without the user's own sources. Use it when a call fails because the folder `store` is not allowed. Default: `all`.",
+              "enum": [
+                "all",
+                "public"
+              ],
+              "default": "all"
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect",
+            "label": "Search knowledge"
+          }
+        ]
+      },
+      {
+        "name": "entry",
+        "title": "Read a catalog entry",
+        "description": "Read one whole catalog entry by the id of a search hit: all values, reasoning, exceptions, scope, sources, and related or conflicting entries. Read it before you use a value from a shortened hit. Own sources too.",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Read a catalog entry",
+          "x-solidcraft-icon": "icons/read_entry.svg",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Entry id",
+              "description": "The id of a search hit: gives all values, the reasoning, exceptions, scope, every source and related or conflicting entries."
+            },
+            "sources": {
+              "type": "string",
+              "title": "Sources",
+              "description": "`public`: the catalog alone, without the user's own sources. Use it when a call fails because the folder `store` is not allowed. Default: `all`.",
+              "enum": [
+                "all",
+                "public"
+              ],
+              "default": "all"
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect",
+            "label": "Read entry"
+          }
+        ]
+      },
+      {
+        "name": "lookup",
+        "title": "Look up a standard value",
+        "description": "Look up a standard dimension here, not from memory: one row of a table such as DIN 471, DIN 6885-1, ISO 8752, VDI 2230-1 (friction 0.14 only), or one property of an alloy. A size that is not in the table gives no value. Own sources too.",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "table": {
+              "type": "string",
+              "title": "Standard or table",
+              "description": "The standard or table to read, e.g. 'DIN 471', 'DIN 6885-1', 'ISO 8752', 'VDI 2230-1'. Not together with material."
+            },
+            "keys": {
+              "type": "object",
+              "title": "Row (table)",
+              "description": "The row to read: key column to value, e.g. {\"d1\": 24}, or {\"groesse\": \"M8\", \"festigkeitsklasse\": \"8.8\"}. Key names are case-sensitive (d is not D). Leave it out to learn the table's keys.",
+              "additionalProperties": true
+            },
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "title": "Columns (table)",
+              "description": "Only these value columns, by symbol or name. Leave it out for all."
+            },
+            "material": {
+              "type": "string",
+              "title": "Material",
+              "description": "An alloy's designation or material number, e.g. '6082 T6', '1.4301', 'S355J2+N'. General words such as aluminium or steel give no value."
+            },
+            "property": {
+              "type": "string",
+              "title": "Property (material)",
+              "description": "One property of the material, e.g. 'yield strength', 'Zugfestigkeit', 'density'. Leave it out for all."
+            },
+            "sources": {
+              "type": "string",
+              "title": "Sources",
+              "description": "`public`: the catalog alone, without the user's own sources. Use it when a call fails because the folder `store` is not allowed. Default: `all`.",
+              "enum": [
+                "all",
+                "public"
+              ],
+              "default": "all"
+            }
+          }
+        },
+        "host_ui": false
+      },
+      {
+        "name": "connect",
+        "title": "Use my own sources",
+        "description": "Let search, entry and lookup use the user's own tables and rules. Once, after the user allowed the folder `store` made by `mechvane sources check`; `off` ends it. What they find goes to the assistant's model provider.",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Use my own sources",
+          "x-solidcraft-icon": "icons/own_sources.svg",
+          "x-solidcraft-preview": false,
+          "properties": {
+            "off": {
+              "type": "boolean",
+              "title": "Turn off",
+              "description": "Answer from the public catalog alone again.",
+              "default": false
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Inspect",
+            "label": "Use my sources"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 5000000000,
+      "memory_mib": 96,
+      "deadline_ms": 5000
+    },
+    "ribbon_groups": [
+      {
+        "label": "Catalog+",
+        "icon": "icons/search_knowledge.svg",
+        "entries": [
+          "search",
+          "entry",
+          "connect"
+        ]
+      }
+    ]
+  },
+  "min_host_version": "0.70.0"
+}

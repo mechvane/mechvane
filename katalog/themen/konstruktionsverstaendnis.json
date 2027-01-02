@@ -1,0 +1,99 @@
+{
+  "id": "konstruktionsverstaendnis",
+  "titel": "Konstruktionsverständnis: bewährte Grundsätze, typische Fehler und Fragen vor dem Abschluss",
+  "bereich": "konstruktion",
+  "angelegt": "2027-01-02",
+  "herkunft": "nutzer",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Welche Fragen prüft ein erfahrener Konstrukteur, bevor er ein Bauteil oder eine Baugruppe freigibt (Funktion, Montage, Fertigung, Versagen, Wartung)?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f2",
+      "frage": "Was passiert, wenn sich eine Schraube löst oder ein Teil bricht, und wie gestaltet man so, dass ein einzelner Ausfall nicht zum Absturz oder Totalschaden führt (Fail-Safe, Redundanz)?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f3",
+      "frage": "Wie lagert und führt man ein Teil statisch bestimmt, und woran erkennt man eine Überbestimmung (Doppelpassung, verspannte Lagerung)?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f4",
+      "frage": "Wie gestaltet man Teile so, dass sie nicht falsch herum oder an der falschen Stelle montiert werden können (Poka Yoke, Asymmetrie, Symmetrie)?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Welche Konstruktionsfehler führen laut dokumentierten Schadensfällen am häufigsten zu Ermüdungsbrüchen, und welche Gestaltung vermeidet sie?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f6",
+      "frage": "Wie verringert man die Teilezahl und die Zahl der Verbindungselemente, und wann ist ein eigenes Teil trotzdem nötig?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f7",
+      "frage": "Welche Gestaltungsfehler lassen bewegliche Mechanismen klemmen, fressen oder verschleißen, und welche Abhilfe ist dokumentiert?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f8",
+      "frage": "Welche Toleranz und Oberfläche braucht eine Fläche je nach Funktion, und wann verteuert eine enge Angabe das Teil ohne Nutzen?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f9",
+      "frage": "Wie hält man Verschleißteile, Schmierstellen und Schrauben für Wartung und Austausch zugänglich?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f10",
+      "frage": "Wie wählt man einen Sicherheitsfaktor nach Unsicherheit der Last, Werkstoffstreuung und Folgen eines Versagens?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f11",
+      "frage": "Welcher Mechanismus passt zu welcher Bewegungsaufgabe (Drehen in Schieben, Rast, Schnellrücklauf, Schrittbewegung)?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f12",
+      "frage": "Wie schätzt man vor der Detailkonstruktion Kräfte, Durchbiegung und Masse überschlägig ab, um ein Ergebnis auf Plausibilität zu prüfen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": [
+    "schraubenverbindungen",
+    "toleranzen_passungen_oberflaechen",
+    "achsen_wellen_zapfen"
+  ]
+}

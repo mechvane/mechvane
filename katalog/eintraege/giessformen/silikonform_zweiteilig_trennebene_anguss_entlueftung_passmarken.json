@@ -1,0 +1,139 @@
+{
+  "id": "silikonform_zweiteilig_trennebene_anguss_entlueftung_passmarken",
+  "aussage": "Bei zweiteiligen Silikonformen (RTV-2-Silikon, z. B. PlatSil 73-25 oder Vakuumgieß-Silikon für Polyurethanharze) greifen Trennebene, Passmarken, Anguss und Entlüftung als System zusammen: (1) Trennebene: Das Masterteil wird zur Hälfte in schwefelfreie, ölbasierte Plastilin-Knetmasse eingebettet (schwefelhaltige Massen können die Aushärtung von Silikonkautschuk hemmen); die Trennebene wird möglichst abseits von Sicht-, Dicht- und Passflächen über natürliche Kanten/Hochpunkte geführt, und die erste Silikonhälfte erhält vor dem Gießen der zweiten Hälfte ein Trennmittel, damit sich die Hälften nicht verbinden (Quelle 1, Quelle 4). Wird ein eingegossener Silikonblock nachträglich getrennt, schneidet man die Trennebene wellenförmig statt gerade, damit beide Hälften passgenau schließen (Quelle 3). (2) Passmarken: Zur zentrierten Ausrichtung dienen Nut-und-Feder-Vertiefungen (z. B. durch Murmeln oder Mulden in der Knetmasse), die groß genug gegen Scherverformung, aber verrundet gegen Einreißen und abseits empfindlicher Kavitäten liegen (Quelle 1, Quelle 4). (3) Anguss: Nach dem Prinzip „Pour Low, Vent High“ speist der Hauptanguss einen tiefer gelegenen, dickwandigen und unkritischen Bereich (oder entsteht bei offener Gießöffnung direkt durch bündige Anlage der Modellbasis an der Kastenwand), sodass das Gießharz ruhig von unten nach oben steigt (Quelle 1, Quelle 2, Quelle 3, Quelle 4). (4) Entlüftung: Entlüftungskanäle bzw. Steiger sitzen an den höchsten Punkten, Rippenenden, Sacklöchern, entlang der Trennebene und an zuletzt gefüllten Zonen (Quelle 2, Quelle 3). Für Silikonformen im Polyurethan-Vakuumguss nennt LKprototype als Ausgangswerte, die von Harzviskosität, Formhärte und Geometrie abhängen, Mikroschlitze an der Trennebene mit 0,025 bis 0,05 mm Tiefe und 1,5 bis 3,0 mm Breite, Skalpellschnitte mit 5,0 bis 10,0 mm Länge, Röhrchen-Entlüftungen mit 1,0 bis 2,5 mm Innendurchmesser (1,5 bis 3,0 mm Außendurchmesser) sowie Überlauf-/Steigkanäle mit 3,0 bis 6,0 mm Durchmesser und 10,0 bis 15,0 mm Höhe (Quelle 2).",
+  "werte": [
+    {
+      "name": "Tiefe Mikroschlitz-Entlüftung an Trennebene (Silikonform für PU-Vakuumguss)",
+      "bereich": [
+        0.025,
+        0.05
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Breite Mikroschlitz-Entlüftung an Trennebene (Silikonform für PU-Vakuumguss)",
+      "bereich": [
+        1.5,
+        3.0
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Länge selbstdichtender Skalpellschnitt-Entlüftung an Trennebene (Silikonform für PU-Vakuumguss)",
+      "bereich": [
+        5.0,
+        10.0
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Innendurchmesser Röhrchen-Entlüftung aus Messingröhrchen (Silikonform für PU-Vakuumguss)",
+      "bereich": [
+        1.0,
+        2.5
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Außendurchmesser Röhrchen-Entlüftung aus Messingröhrchen (Silikonform für PU-Vakuumguss)",
+      "bereich": [
+        1.5,
+        3.0
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Durchmesser Überlauf-/Steigkanal (Overflow Header/Riser, Silikonform für PU-Vakuumguss)",
+      "bereich": [
+        3.0,
+        6.0
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Höhe Überlauf-/Steigkanal (Overflow Header/Riser, Silikonform für PU-Vakuumguss)",
+      "bereich": [
+        10.0,
+        15.0
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Durchmesser zylindrischer Entlüftungskanäle in 3D-gedruckten SLA-Gießformen für Silikonabguss (Formlabs)",
+      "bereich": [
+        0.5,
+        2
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Spaltmaß Passmerkmale in 3D-gedruckten SLA-Gießformen für Silikonabguss (Formlabs)",
+      "wert": 0.1,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "RTV-2-Silikonkautschuk",
+      "Additionssilikon (Platinsilikon)",
+      "Polyurethan-Gießharz"
+    ],
+    "verfahren": [
+      "Silikonformenbau",
+      "Vakuumgießen",
+      "Schwerkraftguss"
+    ],
+    "feature": [
+      "Trennebene",
+      "Anguss",
+      "Entlüftung",
+      "Steiger",
+      "Passmarken"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://polytek.com/blog/two-piece-silicone-mold-of-small-bust/",
+      "stelle": "Polytek Tutorial – Two-Piece Silicone Mold of Small Bust (Steps Three, Four, and Ten, PlatSil 73-25)",
+      "zitat": "Embed half of the model in plasticine clay. Use an oil-based, sulfur-free clay when working with silicone rubbers (sulfur-based products can cause cure inhibition in silicone rubbers). Parting lines are defined in this step (i.e., where the two pieces of the block mold divide). It is best to avoid locating parting lines on obvious parts of the model (e.g., the face). The base of the model is positioned flat against the mold box wall [Figure 3] – this will provide a pour hole for casting material when the mold is complete. [...] Mold keys create tongue-and-groove impressions designed to align the two sides of the mold once cured. Marbles or other objects (e.g., cured pieces or rubber, hardware) can be used for this step. Indentations in the clay will also work. [...] Apply and brush Pol-Ease® 2500 Release Agent onto the first half of the mold. This prevents the two halves of the mold from bonding together.",
+      "abgerufen": "2026-12-30"
+    },
+    {
+      "url": "https://lkprototype.com/silicone-mold-venting-design/",
+      "stelle": "LKprototype – Silicone Mold Venting Design: How to Prevent Trapped Air and Casting Defects",
+      "zitat": "Silicone mold vents should be positioned at the highest vertical elevation of the part in its casting orientation, at the tips of internal ribs, inside blind pockets, along parting lines, and at last-fill areas where resin fronts converge. [...] A widely used baseline concept for silicone mold vent design is the \"Pour Low, Vent High\" approach, where the main sprue is positioned at a lower point of the mold cavity and vents are located at opposing high points. Inflow from lower points allows resin to rise steadily, sweeping air upward ahead of the fluid front toward high-point vents rather than trapping air pockets through turbulent splashing. [...] Micro-Slot Vents Depth: 0.025 mm – 0.050 mmWidth: 1.5 mm – 3.0 mm [...] Razor Slits (Parting Line) Depth: Self-sealing (0 mm static)Length: 5.0 mm – 10.0 mm [...] Tubular Vents (Brass Tubes) Inside Diameter: 1.0 mm – 2.5 mmOutside Diameter: 1.5 mm – 3.0 mm [...] Overflow Headers (Risers) Diameter: 3.0 mm – 6.0 mmHeight: 10.0 mm – 15.0 mm [...] The channel must provide sufficient cross-sectional area for displaced air to escape while remaining narrow enough to restrict liquid polyurethane and minimize flash. [...] Recommended vent dimensions vary depending on resin viscosity, mold durometer, and cavity geometry:",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.haw-hamburg.de/nachhaltige-ingenieurwissenschaften/laborzentren/laborzentrum-produktionstechnik/fertigungstechnik-zum-anhoeren/065-vakuumgiessen/",
+      "stelle": "HAW Hamburg (Laborzentrum Produktionstechnik) – 065 Vakuumgießen (Zweikomponentensilikon)",
+      "zitat": "An das Urmodell muss ich noch ein paar Extras anbauen: Ein Kunststoffstab mit einer Verbindung zur möglichst tiefstgelegensten Stelle, der später der Anguss wird; ein paar Kunststoffdrähte, die später die Funktion der Steiger (also für die vollständige Formfüllung und die Entlüftung der Reaktionsgase) übernehmen und eine geeignete Trennebene. [...] Dazu arbeiten wir uns mit einem Skalpell (schnittfeste Handschuhe nicht vergessen) von außen an die Trennebene heran. Aber bitte nicht in einer gerade Linie sondern in einer Wellenlinie. Das sorgt dafür, dass wir die beiden Werkzeughälften hinterher passgenau wieder zusammenbekommen.",
+      "abgerufen": "2026-12-30"
+    },
+    {
+      "url": "https://www.aluprototype.com/News/NewsInfo?NewsId=1785",
+      "stelle": "Aluprototype – Vacuum Casting Parting Line Design: Gate, Vent, and Tolerance Guide",
+      "zitat": "The parting line should normally be kept away from display faces, optical windows, sealing lands, labels, logos, touch surfaces, and precision mating edges. [...] Good gate locations commonly feed a thicker, hidden, or noncritical region. Avoid attaching the gate directly to a thin cosmetic edge when removal could chip or distort it. [...] Registration geometry should be large enough to resist shear but rounded enough to avoid tearing. Place keys away from fragile cavities and make sure the mold can close without trapping flash, debris, or displaced silicone. [...] For a two-part silicone mold, a practical split often follows the model's high points and divides the shape into releasable halves. Natural edges make the witness less visible and simplify trimming. [...] The two mold halves must return to the same position for every casting. Registration keys, zig-zag cuts, or tongue-and-groove features help prevent sliding. [...] Do not solve every flash problem by applying more clamp force. Over-compression can distort the cavity and change part dimensions.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://formlabs.com/white-papers/silicone-part-production-with-3d-printed-tools/",
+      "stelle": "Formlabs White Paper – Silicone Part Production With 3D Printed Tools (Mold Design Steps 8 und 9, SLA-Gießformen für Silikon)",
+      "zitat": "Typically air vents will be cylinders (~ 0.5 - 2 mm in diameter) that connect areas of your cavity to the top of the mold. Like the fill gate, it is helpful to align the axis of any air vent on the parting line. [...] Add mating features to your mold. These features align and constrain separate parts of the mold stock to each other. Leave a ~0.1 mm offset gap between complementary mating features.",
+      "abgerufen": "2026-12-30"
+    }
+  ],
+  "begruendung": "Beim Einleiten am tiefsten Punkt steigt die Gießmasse ruhig auf und verdrängt die Luft ohne turbulente Einschlüsse zu den Entlüftungen an den Hochpunkten und Enden der Fließwege (Quelle 2). Passmarken bzw. wellenförmige Trennschnitte verhindern ein seitliches Verschieben der flexiblen Silikonhälften beim Schließen, während Entlüftungskanäle weit genug für die Luft und zugleich so eng sein müssen, dass sie das Austreten von Harz und damit die Gratbildung begrenzen (Quelle 2, Quelle 3, Quelle 4).",
+  "ausnahmen": "(1) Anguss- und Passmarken-Durchmesser: Für den Durchmesser des Hauptangusses und von Passmarken in gegossenen RTV-Silikonformen enthalten die zitierten Quellen keine pauschale Millimeter-Regel; Formlabs nennt für 3D-gedruckte SLA-Werkzeuge zum Silikonabguss 0,5 bis 2 mm Entlüftungskanäle und ~0,1 mm Passungsspiel (Quelle 2, Quelle 5). (2) Knetmasse bei Platinsilikon: Schwefelhaltige Knetmasse kann die Aushärtung von Silikonkautschuk hemmen, deshalb wird schwefelfreie Plastilinmasse verwendet (Quelle 1). (3) Übermäßige Schließkraft gegen Grat: Gegen Grat nicht einfach stärker zupressen: Übermäßiges Zusammendrücken kann die Kavität verzerren und die Teilemaße ändern (Quelle 4).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "silikonform_wandstaerke_formkasten_abstand"
+    }
+  ]
+}

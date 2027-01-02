@@ -4,157 +4,26 @@
   "werte": [
     {
       "name": "ISO 8752 (schwere Spannstifte, Federstahl) zweischnittige Mindestscherkraft Bereich d = 1..40 mm",
-      "bereich": [0.7, 1068],
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 1 mm: zweischnittige Mindestscherkraft",
-      "wert": 0.7,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 1,5 mm: zweischnittige Mindestscherkraft",
-      "wert": 1.58,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 2 mm: zweischnittige Mindestscherkraft",
-      "wert": 2.82,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 2,5 mm: zweischnittige Mindestscherkraft",
-      "wert": 4.38,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 3 mm: zweischnittige Mindestscherkraft",
-      "wert": 6.32,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 4 mm: zweischnittige Mindestscherkraft",
-      "wert": 11.24,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 5 mm: zweischnittige Mindestscherkraft",
-      "wert": 17.54,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 6 mm: zweischnittige Mindestscherkraft",
-      "wert": 26.04,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 8 mm: zweischnittige Mindestscherkraft",
-      "wert": 42.76,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 10 mm: zweischnittige Mindestscherkraft",
-      "wert": 70.16,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 12 mm: zweischnittige Mindestscherkraft",
-      "wert": 104.1,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 16 mm: zweischnittige Mindestscherkraft",
-      "wert": 171,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 20 mm: zweischnittige Mindestscherkraft",
-      "wert": 280.6,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 25 mm: zweischnittige Mindestscherkraft",
-      "wert": 438.5,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 30 mm: zweischnittige Mindestscherkraft",
-      "wert": 631.4,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8752 d = 40 mm: zweischnittige Mindestscherkraft",
-      "wert": 1068,
+      "bereich": [
+        0.7,
+        1068
+      ],
       "einheit": "kN"
     },
     {
       "name": "ISO 13337 / DIN 7346 (leichte Spannstifte, Federstahl) zweischnittige Mindestscherkraft Bereich d = 2..21 mm",
-      "bereich": [1.5, 168],
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 13337 d = 3 mm: zweischnittige Mindestscherkraft",
-      "wert": 3.5,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 13337 d = 4 mm: zweischnittige Mindestscherkraft",
-      "wert": 8,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 13337 d = 6 mm: zweischnittige Mindestscherkraft",
-      "wert": 18,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 13337 d = 8 mm: zweischnittige Mindestscherkraft",
-      "wert": 24,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 13337 d = 10 mm: zweischnittige Mindestscherkraft",
-      "wert": 40,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 13337 d = 12 mm: zweischnittige Mindestscherkraft",
-      "wert": 48,
+      "bereich": [
+        1.5,
+        168
+      ],
       "einheit": "kN"
     },
     {
       "name": "ISO 8750 / DIN 7343 (Spiralspannstifte Regelausführung, Federstahl) zweischnittige Mindestscherkraft Bereich d = 1..16 mm",
-      "bereich": [0.6, 155],
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8750 d = 2 mm: zweischnittige Mindestscherkraft (Federstahl)",
-      "wert": 2.5,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8750 d = 4 mm: zweischnittige Mindestscherkraft (Federstahl)",
-      "wert": 9.6,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8750 d = 6 mm: zweischnittige Mindestscherkraft (Federstahl)",
-      "wert": 22,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8750 d = 8 mm: zweischnittige Mindestscherkraft (Federstahl)",
-      "wert": 39,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8750 d = 10 mm: zweischnittige Mindestscherkraft (Federstahl)",
-      "wert": 62,
-      "einheit": "kN"
-    },
-    {
-      "name": "ISO 8750 d = 12 mm: zweischnittige Mindestscherkraft (Federstahl)",
-      "wert": 89,
+      "bereich": [
+        0.6,
+        155
+      ],
       "einheit": "kN"
     }
   ],
@@ -242,5 +111,183 @@
       "typ": "gilt_fuer",
       "ziel": "iso2338_zylinderstifte_ungehaertet_abmessungen"
     }
-  ]
+  ],
+  "tabelle": {
+    "norm": "ISO 8752 / ISO 13337 / ISO 8750",
+    "kurzname": "Spannstifte – zweischnittige Mindestscherkraft (Federstahl)",
+    "alias": [
+      "ISO 8752",
+      "DIN 1481",
+      "ISO 13337",
+      "DIN 7346",
+      "ISO 8750",
+      "DIN 7343",
+      "Spannstift",
+      "Spannstifte",
+      "Spiralspannstift"
+    ],
+    "schluessel": [
+      {
+        "spalte": "norm",
+        "name": "Norm",
+        "einheit": "",
+        "art": "exakt"
+      },
+      {
+        "spalte": "d",
+        "name": "Nenndurchmesser",
+        "einheit": "mm",
+        "art": "exakt"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "F_s_min",
+        "name": "Zweischnittige Mindestscherkraft",
+        "einheit": "kN"
+      }
+    ],
+    "zeilen": [
+      {
+        "norm": "ISO 8752",
+        "d": 1,
+        "F_s_min": 0.7
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 1.5,
+        "F_s_min": 1.58
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 2,
+        "F_s_min": 2.82
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 2.5,
+        "F_s_min": 4.38
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 3,
+        "F_s_min": 6.32
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 4,
+        "F_s_min": 11.24
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 5,
+        "F_s_min": 17.54
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 6,
+        "F_s_min": 26.04
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 8,
+        "F_s_min": 42.76
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 10,
+        "F_s_min": 70.16
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 12,
+        "F_s_min": 104.1
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 16,
+        "F_s_min": 171
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 20,
+        "F_s_min": 280.6
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 25,
+        "F_s_min": 438.5
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 30,
+        "F_s_min": 631.4
+      },
+      {
+        "norm": "ISO 8752",
+        "d": 40,
+        "F_s_min": 1068
+      },
+      {
+        "norm": "ISO 13337",
+        "d": 3,
+        "F_s_min": 3.5
+      },
+      {
+        "norm": "ISO 13337",
+        "d": 4,
+        "F_s_min": 8
+      },
+      {
+        "norm": "ISO 13337",
+        "d": 6,
+        "F_s_min": 18
+      },
+      {
+        "norm": "ISO 13337",
+        "d": 8,
+        "F_s_min": 24
+      },
+      {
+        "norm": "ISO 13337",
+        "d": 10,
+        "F_s_min": 40
+      },
+      {
+        "norm": "ISO 13337",
+        "d": 12,
+        "F_s_min": 48
+      },
+      {
+        "norm": "ISO 8750",
+        "d": 2,
+        "F_s_min": 2.5
+      },
+      {
+        "norm": "ISO 8750",
+        "d": 4,
+        "F_s_min": 9.6
+      },
+      {
+        "norm": "ISO 8750",
+        "d": 6,
+        "F_s_min": 22
+      },
+      {
+        "norm": "ISO 8750",
+        "d": 8,
+        "F_s_min": 39
+      },
+      {
+        "norm": "ISO 8750",
+        "d": 10,
+        "F_s_min": 62
+      },
+      {
+        "norm": "ISO 8750",
+        "d": 12,
+        "F_s_min": 89
+      }
+    ]
+  }
 }

@@ -1,0 +1,70 @@
+{
+  "id": "zahnraeder_stirnrad",
+  "titel": "Stirnräder: Geometrie, Achsabstand, Flankenspiel und überschlägige Auslegung",
+  "bereich": "zahnraeder",
+  "angelegt": "2027-01-02",
+  "herkunft": "nutzer",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Wie hängen Modul, Zähnezahl, Teilkreis, Kopfkreis, Fußkreis und Achsabstand eines geradverzahnten Stirnradpaars zusammen?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f2",
+      "frage": "Ab welcher Zähnezahl tritt bei 20° Eingriffswinkel Unterschnitt auf, und wie vermeidet ihn die Profilverschiebung?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f3",
+      "frage": "Welche Modulreihe ist genormt, und welche Werte sind zu bevorzugen?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f4",
+      "frage": "Welches Flankenspiel ist je nach Modul und Achsabstand üblich, und wie stellt man es ein?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Wie schätzt man die Zahnfußspannung eines Stirnrads überschlägig ab (Lewis-Formel, Formfaktor)?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f6",
+      "frage": "Wie berechnet man die Profilüberdeckung, und welcher Mindestwert ist für ruhigen Lauf üblich?",
+      "art": "berechnung",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f7",
+      "frage": "Wie werden Zahnräder für den 3D-Druck gestaltet (Mindestmodul, Flankenspiel, Zahnbreite, Werkstoff)?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f8",
+      "frage": "Welche Zahnbreite im Verhältnis zum Modul und welche Werkstoffpaarung sind für Stirnräder üblich?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": [
+    "achsen_wellen_zapfen",
+    "welle_nabe_verbindungen"
+  ]
+}

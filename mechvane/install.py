@@ -16,7 +16,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-VERSION = "0.73.0"
+VERSION = "0.80.0"
 BASE_URL = f"https://github.com/tangency-labs/solidcraft/releases/download/v{VERSION}/"
 
 if sys.platform == "win32" and os.environ.get("LOCALAPPDATA"):
@@ -27,18 +27,18 @@ else:
 # Release assets per (system, machine), SHA256 from the GitHub release.
 ASSETS = {
     ("linux", "x86_64"): (f"solidcraft-cli-{VERSION}-linux-x86_64.tar.gz",
-                            "7ac0b38256450bc4579180b43885e1dad7d8a4d64adb0f0e459bbb84c2e9e168"),
+                            "c5dd4e3825644b31a2f049091d56d8842fd01255594a5b843099b52f8d8513f1"),
     ("linux", "aarch64"): (f"solidcraft-cli-{VERSION}-linux-aarch64.tar.gz",
-                            "4822a84e52575e228335399bfc1b3430dd8442e6153e7d2daecfa966a1cf4662"),
+                            "2b9b63741915ced3b1e3131c7f2d78836d0e7b2f085e1dfb1b04ffbeb35154c3"),
     ("windows", "x86_64"): (f"solidcraft-cli-{VERSION}-windows-x64.zip",
-                            "eff1f432bc5f145acefd76f7e5729ac141a80b2cf12da065b6ca4d523fdedeb9"),
+                            "a2ee12bcd8ea5a55714df260707cf84e6860c677b9aa785e047b291ef8d7f183"),
     ("windows", "aarch64"): (f"solidcraft-cli-{VERSION}-windows-arm64.zip",
-                            "217f7c93b38bdb8c9016a7a4257c6b639ab5c5b0283035f424bf527d053a6c19"),
+                            "9d60f25ff2ba09a2055a7e9874181f968c87cf1c7d603dad189219670bd30f63"),
     # No universal CLI zip since SolidCraft 0.60: one archive per architecture.
     ("darwin", "aarch64"): (f"solidcraft-cli-{VERSION}-macos-aarch64.zip",
-                            "80359be72196328d5f04395a13904e2141d52fde8e210f1c3d8d3de60e7d2cd4"),
+                            "ffb828b5f15421ca83cb72ceeb1d7978a90ea81d36fa23c9d8e63eaff09cead4"),
     ("darwin", "x86_64"): (f"solidcraft-cli-{VERSION}-macos-x86_64.zip",
-                            "43218369f2d329780439678d378526e13fdea5505a506013284fdd2aaf3fbb7c"),
+                            "5b988e01e27b26b21a45b756d1f8de191e3507908d5145a8a15fbb65aefb61d0"),
 }
 
 MACHINES = {"amd64": "x86_64", "x64": "x86_64", "x86_64": "x86_64", "arm64": "aarch64", "aarch64": "aarch64"}

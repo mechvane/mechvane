@@ -4,9 +4,9 @@
 
 What works today, what comes next and what is planned. The same list is on [mechvane.dev/roadmap](https://mechvane.dev/roadmap/).
 
-## Next milestone: v0.4
+## Next milestone: v0.5
 
-Drawing check: Mechvane sees which dimensions a SolidCraft drawing still needs so that a workshop can make the part, and adds them from the model.
+Design with assistants in the SolidCraft window: a shaft with its bearings takes shape without leaving the app.
 
 ## Foundation
 
@@ -33,6 +33,7 @@ Mechvane builds on SolidCraft, an open parametric CAD kernel and app where every
 - **Moves to SolidCraft 0.41** (Available): Mechvane switches to SolidCraft 0.41 (with the new solid kernel since 0.40), so offset, shell and loft cases that fail today work in your parts.
 - **Moves to SolidCraft 0.43** (Available): Mechvane follows SolidCraft to 0.43, with view tabs, new sketch and solid commands and file verification available to you and your agent.
 - **Moves to SolidCraft 0.66** (Available): Mechvane follows SolidCraft to 0.66, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.
+- **Moves to SolidCraft 0.80** (Available): Mechvane follows SolidCraft to 0.80.0, with every check and all plugins.
 - **Moves to SolidCraft 0.73** (Available): Mechvane follows SolidCraft to 0.73.0, with every check and both plugins.
 - **Moves to SolidCraft 0.69** (Available): Mechvane follows SolidCraft to 0.69.1; every check and both plugins run on it unchanged.
 - **Moves to SolidCraft 0.68** (Available): Mechvane follows SolidCraft to 0.68; every check and the checks plugin run on it.
@@ -65,7 +66,9 @@ Rules and values with their sources, so the checks do not guess and your agent p
 - **Bolted connections follow exchanged parts** (Available): Link a plate to another version of its file and the connection notices: it names the new clamping length, and one repair call drills the plate and takes a screw that fits.
 - **Thread depth by material** (Available): Checks use the material assigned to the part, e.g. 1.0 × d in steel, 2.0 × d in soft aluminium.
 - **Open knowledge catalog** (In progress): Every value with its source, quotation and status, checked automatically against the source. A page to browse the catalog on mechvane.dev is planned.
-- **Private knowledge area** (In progress): Add your own works standards, test results and notes in a private folder. Checks can use them and cite them, and they are never published. A book can be named as a literature reference.
+- **Knowledge catalog inside SolidCraft** (Available): Search the catalog and read its entries in the SolidCraft window, each with its source. The assistant also looks up exact table values before it starts to model.
+- **Private knowledge area** (Available): Add your own works standards, test results and notes in a private folder, as entries or as tables (CSV, Excel, Google Sheets). Search and lookup use them and cite them; design checks can take limits from private rule entries. They are never published.
+- **Search your own documents** (Planned): Find the right page in your own PDFs and texts, such as a handbook or a works standard, and read it in the SolidCraft window.
 - **Every finding shows its source** (Available): Each finding of the design check shows the rule, the value, the source and the quoted passage from the knowledge catalog.
 - **Material database** (In progress): 28 materials so far (steels, stainless steels, aluminium alloys and casting, cast iron, copper, brass, engineering plastics and 3D-printing materials), every value with its source, ready to assign in SolidCraft as a material library.
 - **Rules from material properties** (Planned): Minimum thread depth, edge distance and contact pressure calculated from strength values instead of fixed tables.
@@ -106,7 +109,8 @@ ISO drawings straight from the 3D model. Delivered as SolidCraft plugins or as c
 - **Views** (Planned): Base, projected, section and detail views with hidden lines.
 - **Dimensions and tolerances** (Planned): Fits, thread representation, surface symbols, geometric tolerances to ISO.
 - **Title block and parts list** (Planned): Title block, parts list and balloons. The parts list stays linked to the model in both directions.
-- **Drawings by your agent** (In progress): Your agent derives a drawing ready for manufacturing and checks it for missing or duplicate dimensions.
+- **Drawing check** (Available): Mechvane finds missing sizes and positions in a SolidCraft part drawing, sizes given twice, closed chains, overlapping texts, and missing general tolerances or roughness.
+- **Drawings by your agent** (In progress): Your agent derives a drawing ready for manufacturing and adds the dimensions the drawing check misses.
 - **Drawings that know the model** (Planned): Every edge in a view keeps the feature it comes from, with thread, depth, fit or weld, so dimensions follow the design intent.
 - **PDF and DXF export** (Planned): 
 

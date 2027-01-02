@@ -1,0 +1,129 @@
+{
+  "id": "radialgleitlager_zulaessige_lagerbelastung_temperatur_plim_tlim",
+  "aussage": "Beim hydrodynamischen Radialgleitlager nach DIN 31652 dürfen der größte Schmierfilmdruck (p_max < p_lim) und die Lagertemperatur (T_B < T_lim) die vom Lagerwerkstoff und vom Schmieröl abhängigen Grenzwerte nicht überschreiten (Quelle 1, Quelle 2). Achtung: p_lim begrenzt hier den größten Schmierfilmdruck p_max = p*_max · p, nicht die mittlere spezifische Lagerbelastung p. Da p*_max bei hohen Belastungen etwa 3 bis 4 beträgt, liegt die zulässige mittlere Belastung p deutlich unter p_lim, etwa bei einem Drittel bis einem Viertel (Quelle 1). Nach DIN 31652 (Schlecht, Abbildung 14.59) gelten für Mineralölschmierung bei den Lagerwerkstoffgruppen nach DIN ISO 4381 bis 4383 temperaturabhängige Grenzwerte p_lim für den größten Schmierfilmdruck (in N/mm² = MPa): Blei-Legierungen 16 MPa (bei 100 °C) bis 25 MPa (bei 50 °C), Zinn-Legierungen 25 MPa (bei 100 °C) bis 50 MPa (bei 50 °C) sowie Kupfer-Legierungen 25 MPa (bei 100 °C) bis 50 MPa (bei 50 °C) (Quelle 1). Hersteller von gegossener Zinn-Bleibronze (z. B. CuSn10Pb10-C nach DIN EN 1982) geben bei guter Kühlschmierung höchstzulässige spezifische Flächendrücke bis 60 N/mm² (MPa) an (Quelle 3); das ist eine Herstellerangabe zur Flächenpressung und mit p_lim nicht direkt vergleichbar. Für die höchstzulässige Lagertemperatur T_lim bei Mineralölen nennt Schlecht, Tabelle 14.20, Richtwerte nach DIN 31654 (Norm für Axial-Kippsegmentlager; MITCalc 2.77 nennt für Radiallager dieselbe Erhöhung um 10 °C und dieselbe Alterungsgrenze) bei druckloser Eigenschmierung 90 °C (Ausnahmewert 110 °C) sowie bei Druck-/Umlaufschmierung 100 °C (Ausnahmewert 115 °C) bei einem Verhältnis von Gesamtschmierstoffvolumen zu Schmierstoffdurchsatz je Minute bis 5 bzw. 110 °C (Ausnahmewert 125 °C; +10 °C laut MITCalc) bei einem Verhältnis über 5; oberhalb von 80 °C treten verstärkte Alterungserscheinungen bei Schmierstoffen auf Mineralölbasis auf (Quelle 1, Quelle 2).",
+  "werte": [
+    {
+      "name": "Zulässiger größter Schmierfilmdruck p_lim (Grenze für p_max, nicht für die mittlere Lagerbelastung) Blei-Legierungen bei 50 bis 100 °C (Mineralöl, DIN 31652 / Schlecht)",
+      "bereich": [
+        16,
+        25
+      ],
+      "einheit": "MPa (N/mm²)"
+    },
+    {
+      "name": "Zulässiger größter Schmierfilmdruck p_lim (Grenze für p_max, nicht für die mittlere Lagerbelastung) Zinn-Legierungen bei 50 bis 100 °C (Mineralöl, DIN 31652 / Schlecht)",
+      "bereich": [
+        25,
+        50
+      ],
+      "einheit": "MPa (N/mm²)"
+    },
+    {
+      "name": "Zulässiger größter Schmierfilmdruck p_lim (Grenze für p_max, nicht für die mittlere Lagerbelastung) Kupfer-Legierungen bei 50 bis 100 °C (Mineralöl, DIN 31652 / Schlecht)",
+      "bereich": [
+        25,
+        50
+      ],
+      "einheit": "MPa (N/mm²)"
+    },
+    {
+      "name": "Höchstzulässiger spezifischer Flächendruck p gegossene Zinn-Bleibronze CuSn10Pb10-C bei guter Kühlschmierung (Looser)",
+      "wert": 60,
+      "einheit": "MPa (N/mm²)"
+    },
+    {
+      "name": "Höchstzulässige Lagertemperatur T_lim bei druckloser Eigenschmierung (Mineralöl, DIN 31654 / Schlecht Tab. 14.20)",
+      "wert": 90,
+      "einheit": "°C"
+    },
+    {
+      "name": "Ausnahme-Lagertemperatur T_lim bei druckloser Eigenschmierung (DIN 31654 / Schlecht Tab. 14.20)",
+      "wert": 110,
+      "einheit": "°C"
+    },
+    {
+      "name": "Höchstzulässige Lagertemperatur T_lim bei Druckschmierung, Volumen-/Durchsatzverhältnis bis 5 (DIN 31654 / Schlecht Tab. 14.20)",
+      "wert": 100,
+      "einheit": "°C"
+    },
+    {
+      "name": "Ausnahme-Lagertemperatur T_lim bei Druckschmierung, Volumen-/Durchsatzverhältnis bis 5 (DIN 31654 / Schlecht Tab. 14.20)",
+      "wert": 115,
+      "einheit": "°C"
+    },
+    {
+      "name": "Höchstzulässige Lagertemperatur T_lim bei Druckschmierung, Volumen-/Durchsatzverhältnis über 5 (DIN 31654 / Schlecht Tab. 14.20)",
+      "wert": 110,
+      "einheit": "°C"
+    },
+    {
+      "name": "Ausnahme-Lagertemperatur T_lim bei Druckschmierung, Volumen-/Durchsatzverhältnis über 5 (DIN 31654 / Schlecht Tab. 14.20)",
+      "wert": 125,
+      "einheit": "°C"
+    },
+    {
+      "name": "Alterungsgrenze von Schmierstoffen auf Mineralölbasis (Schlecht / MITCalc)",
+      "wert": 80,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Weißmetall",
+      "Blei-Legierung",
+      "Zinn-Legierung",
+      "Kupfer-Legierung",
+      "Bleibronze",
+      "CuSn10Pb10-C",
+      "Mineralöl"
+    ],
+    "verfahren": [
+      "Auslegung",
+      "Hydrodynamische Schmierung",
+      "Druckschmierung",
+      "Eigenschmierung"
+    ],
+    "feature": [
+      "Radialgleitlager",
+      "Lagerbelastung",
+      "Lagertemperatur"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "lehrbuch",
+  "quellen": [
+    {
+      "url": "https://api.pageplace.de/preview/DT0400.9783863268251_A43776155/preview-9783863268251_A43776155.pdf",
+      "stelle": "Berthold Schlecht: Maschinenelemente 2 (Pearson Leseprobe), Kap. 14.4.1 (Gl. 14.59, Gl. 14.62, Abb. 14.59 nach DIN 31652, Tab. 14.20 nach DIN 31654)",
+      "zitat": "Der sich im Betrieb einstellende maximale Schmierfilmdruck im Gleitlager pmax [...] ist kleiner als der Betriebsrichtwert des höchsten Schmierfilmdruckes plim [...] sodass der Maxi- maldruck selbst bei hohen Belastungen nur Werte von p*max = 3 ... 4 annimmt [...] Lagerwerkstoffgruppe plim (Tlim) in [N/mm2] Blei-Legierungen 16 (100 °C) bis 25 (50 °C) [...] Zinn-Legierungen 25 (100 °C) bis 50 (50 °C) [...] Kupfer-Legierungen 25 (100 °C) bis 50 (50 °C) [...] Werkstoffe nach DIN ISO 4381, DIN ISO 4382 und DIN ISO 4383 [...] Zusätzlich ist bei Verbundlagern mit weichen Lagermetallen (Blei-, Zinn- Legierungen) zu beachten, dass diese Grenzwerte von der Dicke der Lagermetallschicht und von der konstruktiven Gestaltung des Stützkörpers nach Abbildung 14.47 abhängen. So kön- nen zwar bei dünnen Schichten höhere Belastungswerte zugelassen werden, jedoch verrin- gert sich dabei die Anpassungsfähigkeit an Verkantungen und Verformungen [...] Weiterhin ist zu beachten, dass die angegebenen Höchstwerte für den zulässigen Schmier- filmdruck plim in Abbildung 14.59 für Schmierung mit Mineralölen gelten und bei höheren Betriebstemperaturen im Bedarfsfall Sonderschmierstoffe einzusetzen sind. Dabei ist grund- sätzlich auf die Verträglichkeit von Lagerwerkstoff und Schmierstoff zu achten. [...] Sollte dann die spezifische Lagerbelastung beim An- oder Abfahren der Anlage ptr > plim,tr werden, ist in jedem Fall eine hydrostatische Anhebung vorzusehen, um einen unzulässig hohen Verschleiß oder sogar eine Zerstörung des Lagers zu vermeiden. [...] Ferner treten bei Temperaturen oberhalb von 80 °C verstärkte Alte- rungserscheinungen bei Schmierstoffen auf Mineralölbasis auf. [...] Tlim [°C] bei einem Verhältnis von Gesamtschmierstoffvolumen zu Schmierstoffvolumen je Minute (Schmierstoffdurchsatz) Bis 5 Über 5 Druckschmierung (Umlaufschmierung) 100 (115) 110 (125) Drucklose Schmierung (Eigenschmierung) 90 (110)",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.mitcalc.com/doc/bearingsplain/help/de/PlainBearingsR.htm",
+      "stelle": "MITCalc Hydrodynamische Radialgleitlager (ISO 7902 / DIN 31652) – Abschnitte 2.14, 2.15 und 2.77",
+      "zitat": "2.77 Maximal zulässige Lagertemperatur Die maximal zulässige Lagertemperatur hängt vom Lagerwerkstoff und Schmierstoff ab. Mit steigender Temperatur nimmt die Härte und Festigkeit des Lagerwerkstoffs (Blei- und Zinnlegierungen aufgrund ihrer niedrigen Schmelzpunkte) ab und die Viskosität des Schmierstoffs sinkt. Darüber hinaus altern Schmierstoffe auf Mineralölbasis bei Temperaturen über 80 °C. [...] Liegt bei Druckschmierung das Verhältnis von Gesamtschmierstoffvolumen zu Schmierstoffvolumen pro Minute (Schmierstoffdurchfluss) über 5, kann die Temperatur um 10 °C höher sein. Die Werte in Klammern können in Ausnahmefällen unter besonderen Betriebsbedingungen zulässig sein.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.bronze.ch/de/Produkte/Bleibronzen/Looser-Bleibronze-82/",
+      "stelle": "Walter Looser AG – Werkstoffdatenblatt Looser Bleibronze 82 (CuSn10Pb10-C DIN EN 1982)",
+      "zitat": "Looser Bleibronze 82 ist eine mittelweiche Zinn-Bleibronze von besonders guter Warmfestigkeit und guten Notlaufeigenschaften bei hohen mechanischen Werten. [...] Höchstzulässiger spezifischer Flächendruck [p] bis 60 N/mm2 bei guter Kühlschmierung.",
+      "abgerufen": "2027-01-01"
+    }
+  ],
+  "begruendung": "Mit steigender Temperatur sinken sowohl die Härte und Festigkeit weicher Lagerwerkstoffe (insbesondere niedrigschmelzende Blei- und Zinnlegierungen) als auch die Ölviskosität, während Mineralöle oberhalb von 80 °C verstärkt altern (Quelle 1, Quelle 2). Bei dünnen Verbundlagerschichten sind höhere Belastungswerte zulässig als bei dicken Schichten, allerdings sinkt dabei die Anpassungsfähigkeit an Wellenverkantungen (Quelle 1).",
+  "ausnahmen": "(1) Nicht mit p = F/(B·D) vergleichen: Wer die mittlere Lagerbelastung direkt gegen 16 bis 50 MPa prüft, überschätzt das Lager um etwa das Drei- bis Vierfache; zuerst p_max berechnen (Quelle 1). (2) Sonderschmierstoffe und Ausnahme-Temperaturwerte: Die p_lim-Richtwerte (16 bis 50 MPa) und T_lim-Werte (90 bis 110 °C bzw. Klammerwerte 110 bis 125 °C) gelten für Mineralöle; bei höheren Betriebstemperaturen sind unter Beachtung der Werkstoffverträglichkeit Sonderschmierstoffe einzusetzen, und die Klammerwerte sind nur in Ausnahmefällen unter besonderen Betriebsbedingungen zulässig (Quelle 1, Quelle 2). (3) Verbundlager und Stützkörper: Bei Blei- und Zinn-Verbundlagern hängen die zulässigen p_lim-Werte zusätzlich von der Lagermetallschichtdicke und der Gestaltung des Stützkörpers ab (Quelle 1). (4) Mischreibung beim An-/Abfahren: Sollte beim An- oder Abfahren der Anlage die spezifische Lagerbelastung p_tr > p_lim,tr werden, ist in jedem Fall eine hydrostatische Anhebung vorzusehen, um unzulässig hohen Verschleiß oder eine Zerstörung des Lagers zu vermeiden (Quelle 1).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "radialgleitlager_betriebsdrehzahl_uebergangsdrehzahl_abstand"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "radialgleitlager_mindestschmierfilmhoehe_hlim_rauheit"
+    }
+  ]
+}

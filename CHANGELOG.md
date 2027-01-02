@@ -7,6 +7,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-02
+
+### Added
+
+- Optional structured `tabelle` section in the knowledge catalog schema (`katalog/schema.json`, validated by `mechvane/katalog.py`) with exact and bounded-range key columns, typed value columns with units, and non-overlapping rows; ten catalog table entries converted without duplicating values in `werte` (`DIN 471`, `DIN 472`, `DIN 6885-1`, `ISO 8735`, `DIN 471 / DIN 6799` detaching speed, `ISO 8752 / ISO 13337 / ISO 8750`, `VDI 2230-1`, `ISO 2341`, `DIN 6799`, `DIN ISO 14`). (#523)
+- Read-only MCP tool `knowledge_lookup` (`mechvane/katalog_lookup.py`) for exact table lookups by norm, keys and optional columns (prompting on missing keys, reporting labelled neighbours without interpolating or rounding on missing sizes, listing tables on ambiguous/unknown norms) and strict material property lookups by specific alloy designation or number (always reporting condition and size limits, never returning a related alloy's value or matching generic family words alone). (#523)
+- `check_drawing` tells which sizes and positions a SolidCraft part drawing lacks: for every bore, thread, countersink, slot, step, chamfer and round its size with depth and count and, direction by direction, its position, plus the overall sizes. Bolt circles, centre lines and hole notes count. What it cannot judge (sloped or curved faces, imported bodies, several bodies) is listed as not checked, never passed.
+- `check_drawing` also finds the same size given twice, closed chains of dimensions, and texts or dimension lines that lie on each other in a SolidCraft drawing.
+- `check_drawing` warns when sizes without a tolerance of their own have no general tolerance on the sheet, and when a fit is given without a roughness for its surface, and passes on missing or doubled datums that SolidCraft finds. The new status `warn` stands for a drawing whose sizes are complete but that leaves the workshop something to ask.
+- **Two new plugins for SolidCraft, Mechvane's knowledge catalog in the window:** search sourced rules and values and read a whole entry, for you and for the built-in assistant; the assistant also looks up one row of a standard's table or one property of an alloy. *Mechvane: Design knowledge (public catalog)* needs no folder and no permission. *Mechvane: Design knowledge + your own sources* has the same catalog and also reads your own tables and rules from a folder you choose. You need only one of them; they become one plugin once SolidCraft lets you leave a folder out. (#591)
+- **Your own sources in the knowledge catalog:** put works standards, tables (CSV, Excel, Google Sheets as `.xlsx`) and rules into a folder, and `mechvane sources check` says for every file whether it was taken, and if not, why. The plugin *Mechvane: Design knowledge + your own sources* and the MCP server then answer from them too, marked as private and with work, edition and place. Your files stay on your computer; an assistant sends what it finds to its model provider. Searching whole documents (PDF, text) will follow. See `docs/own-sources.md`. (#594)
+
+### Changed
+
+- Mechvane now uses SolidCraft 0.80.0 (was 0.73.0); `mechvane setup` downloads it. (#571) Joints take its new side fields `past_chamfer` and `slot_faces`.
+
+### Fixed
+
+- A centred hole on a disc with a rectangular tab now sits on the disc axis, not in the tab. Contributed by @Imraanabdalla. (mechvane/mechvane#10)
+- **Plugin Mechvane: Design checks, parts with many holes:** the work now grows about in proportion to the number of holes. A plate with 625 holes is checked with about a tenth of the plugin's compute limit; before, the run ended without a result from about 480 to 530 holes, depending on the profile. Holes at an angle gain most: 196 of them beside a chamfer took fourteen times the limit, now a twentieth of it. The findings stay the same. Contributed by @mkinney. (mechvane/mechvane#11)
+- A part that needs more memory than one plugin run may use now ends in most cases with "this part is too large for one run" and what to do instead. Contributed by @mkinney. (mechvane/mechvane#11)
+- A result larger than the 1 MiB a plugin run may return no longer ends the run without a result: warnings and failures are listed, findings that passed are only counted (`ok_count`), and `left_out` says so. Contributed by @mkinney. (mechvane/mechvane#11)
+- A bolted connection through one part file that is linked under two names is refused, as under one name, instead of drilling the file twice. Contributed by @DushsK. (mechvane/mechvane#16)
+- **`check_design`, bores at a steep angle:** a few holes that lean by about 60 degrees or more were not recognized as holes and got no finding at all; they are now measured like the others. In the MCP server and in the checks plugin. (#566)
+- **`check_design`, blind holes near a ridge, chamfers:** a blind hole that ends up to 3 mm before a ridge, or below a ridge of any angle, is measured to that ridge, and a bore that leans by 15 degrees or more also counts the land up to a chamfer of 45 degrees; these passed before. (#566)
+
 ## [0.3.2] - 2026-12-31
 
 ### Fixed

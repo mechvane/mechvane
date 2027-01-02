@@ -4,127 +4,42 @@
   "werte": [
     {
       "name": "Nenndurchmesserbereich d (h11) nach ISO 2341",
-      "bereich": [3, 100],
+      "bereich": [
+        3,
+        100
+      ],
       "einheit": "mm"
     },
     {
       "name": "Kopfdurchmesserbereich dk (h14) nach ISO 2341 (für d = 3..100 mm)",
-      "bereich": [5, 120],
+      "bereich": [
+        5,
+        120
+      ],
       "einheit": "mm"
     },
     {
       "name": "Kopfhöhenbereich k (js14) nach ISO 2341 (für d = 3..100 mm)",
-      "bereich": [1, 13],
+      "bereich": [
+        1,
+        13
+      ],
       "einheit": "mm"
     },
     {
       "name": "Handelsüblicher Nennlängenbereich l nach ISO 2341",
-      "bereich": [6, 200],
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 6 mm: Kopfdurchmesser dk (h14)",
-      "wert": 10,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 6 mm: Kopfhöhe k (js14)",
-      "wert": 2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 8 mm: Kopfdurchmesser dk (h14)",
-      "wert": 14,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 8 mm: Kopfhöhe k (js14)",
-      "wert": 3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 10 mm: Kopfdurchmesser dk (h14)",
-      "wert": 18,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 10 mm: Kopfhöhe k (js14)",
-      "wert": 4,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 12 mm: Kopfdurchmesser dk (h14)",
-      "wert": 20,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 12 mm: Kopfhöhe k (js14)",
-      "wert": 4,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 16 mm: Kopfdurchmesser dk (h14)",
-      "wert": 25,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 16 mm: Kopfhöhe k (js14)",
-      "wert": 4.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 20 mm: Kopfdurchmesser dk (h14)",
-      "wert": 30,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 20 mm: Kopfhöhe k (js14)",
-      "wert": 5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 24 mm: Kopfdurchmesser dk (h14)",
-      "wert": 36,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 24 mm: Kopfhöhe k (js14)",
-      "wert": 6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 30 mm: Kopfdurchmesser dk (h14)",
-      "wert": 44,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 30 mm: Kopfhöhe k (js14)",
-      "wert": 8,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 40 mm: Kopfdurchmesser dk (h14)",
-      "wert": 55,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 40 mm: Kopfhöhe k (js14)",
-      "wert": 8,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 50 mm: Kopfdurchmesser dk (h14)",
-      "wert": 66,
-      "einheit": "mm"
-    },
-    {
-      "name": "d = 50 mm: Kopfhöhe k (js14)",
-      "wert": 9,
+      "bereich": [
+        6,
+        200
+      ],
       "einheit": "mm"
     },
     {
       "name": "Werkstoffhärte Automatenstahl für Bolzen nach ISO 2341 (AmesWeb)",
-      "bereich": [125, 245],
+      "bereich": [
+        125,
+        245
+      ],
       "einheit": "HV"
     }
   ],
@@ -210,5 +125,87 @@
       "typ": "gilt_fuer",
       "ziel": "bolzen_flaechenpressung_projektionsflaeche"
     }
-  ]
+  ],
+  "tabelle": {
+    "norm": "DIN EN ISO 2341",
+    "kurzname": "Bolzen mit Kopf – Abmessungen",
+    "alias": [
+      "ISO 2341",
+      "DIN EN 22341",
+      "DIN 1444",
+      "Bolzen mit Kopf"
+    ],
+    "schluessel": [
+      {
+        "spalte": "d",
+        "name": "Nenndurchmesser (h11)",
+        "einheit": "mm",
+        "art": "exakt"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "dk",
+        "name": "Kopfdurchmesser (h14)",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "k",
+        "name": "Kopfhöhe (js14)",
+        "einheit": "mm"
+      }
+    ],
+    "zeilen": [
+      {
+        "d": 6,
+        "dk": 10,
+        "k": 2
+      },
+      {
+        "d": 8,
+        "dk": 14,
+        "k": 3
+      },
+      {
+        "d": 10,
+        "dk": 18,
+        "k": 4
+      },
+      {
+        "d": 12,
+        "dk": 20,
+        "k": 4
+      },
+      {
+        "d": 16,
+        "dk": 25,
+        "k": 4.5
+      },
+      {
+        "d": 20,
+        "dk": 30,
+        "k": 5
+      },
+      {
+        "d": 24,
+        "dk": 36,
+        "k": 6
+      },
+      {
+        "d": 30,
+        "dk": 44,
+        "k": 8
+      },
+      {
+        "d": 40,
+        "dk": 55,
+        "k": 8
+      },
+      {
+        "d": 50,
+        "dk": 66,
+        "k": 9
+      }
+    ]
+  }
 }

@@ -3,7 +3,7 @@
   "id": "mechvane-checks",
   "name": "Mechvane: Design checks",
   "kind": "plugin",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.69.0",
   "summary": "Checks walls, holes, threads, pockets and overhangs before you print or mill, and shows the source behind every limit.",
@@ -12,7 +12,7 @@
   "tags": ["design-check", "dfm", "wall-thickness", "holes", "threads", "3d-printing", "cnc", "mechanical-engineering"],
   "permissions": ["commands:component", "commands:document", "commands:inspect", "commands:model", "commands:select", "commands:timeline", "commands:view"],
   "files": [
-    { "asset": "mechvane-checks-0.3.2.zip", "role": "package" },
+    { "asset": "mechvane-checks-0.4.0.zip", "role": "package" },
     { "asset": "mechvane-checks-cover.png", "role": "image" }
   ]
 }

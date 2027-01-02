@@ -627,13 +627,27 @@ def _plain_number(v) -> str:
 
 
 def json_entry_numbers(data: dict) -> list[str]:
-    """Numbers an catalog entry states in `werte` (`wert`, and both ends of `bereich`), as plain strings."""
+    """Numbers a catalog entry states in `werte` (`wert`, and both ends of `bereich`) and `tabelle.zeilen` (value columns), as plain strings."""
     out = []
     for w in data.get("werte") or []:
         vals = [w.get("wert")] + list(w.get("bereich") or [])
         for v in vals:
             if isinstance(v, (int, float)) and not isinstance(v, bool):
                 out.append(_plain_number(v))
+    tabelle = data.get("tabelle")
+    if isinstance(tabelle, dict):
+        val_cols = [c["spalte"] for c in (tabelle.get("spalten") or []) if isinstance(c, dict) and "spalte" in c]
+        for row in tabelle.get("zeilen") or []:
+            if not isinstance(row, dict):
+                continue
+            for col in val_cols:
+                v = row.get(col)
+                if isinstance(v, (int, float)) and not isinstance(v, bool):
+                    out.append(_plain_number(v))
+                elif isinstance(v, list):
+                    for x in v:
+                        if isinstance(x, (int, float)) and not isinstance(x, bool):
+                            out.append(_plain_number(x))
     return list(dict.fromkeys(out))
 
 

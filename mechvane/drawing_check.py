@@ -12,7 +12,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import geometry as g
+from . import drawing_marks, geometry as g
 
 TOL = 2e-3  # mm: two places are one; also how far a dimension may be from what its references give
 NAMES = "xyz"
@@ -111,8 +111,10 @@ def read(session, sheet: str | None = None) -> dict:
         notes += [session.cmd("drawing.note.inspect", {"note": n if isinstance(n, str) else n["id"]}) for n in s.get("notes", [])]
         for x in dims[first[0]:] + notes[first[1]:]:
             x["sheet"] = s["name"]
-    features = session.cmd("drawing.check", {})["coverage"]
-    data = {"views": views, "bodies": bodies, "dims": dims, "notes": notes, "lines": lines, "circles": circles,
+    checked = session.cmd("drawing.check", {})
+    features = checked["coverage"]
+    marks = drawing_marks.read(session, drawing, {(n.get("record") or {}).get("id"): n for n in notes}, checked.get("findings", []), {s["id"] for s in sheets})
+    data = {"views": views, "bodies": bodies, "dims": dims, "notes": notes, "lines": lines, "circles": circles, "marks": marks,
             "features": {f["feature"]: f["name"] for f in features}, "faces": [], "edges": [], "callouts": {}, "threads": []}
     if len(bodies) == 1 and not bodies[0][1]:
         body = bodies[0][0]
@@ -388,6 +390,15 @@ def _chamfer_said(legs: list[float], text: str) -> int:
     return 0
 
 
+WARNINGS = {"general_tolerance", "surface"}  # the sizes are all there, but the drawing leaves something for the workshop to ask
+
+
+def _status(findings: list[dict], unsure) -> str:
+    if any(f["kind"] not in WARNINGS for f in findings):
+        return "fail"
+    return "warn" if findings else "not_checked" if unsure else "ok"
+
+
 def judge(data: dict) -> dict:
     """Findings (what is missing) and what could not be checked."""
     missing, unsure = [], []
@@ -400,11 +411,25 @@ def judge(data: dict) -> dict:
         missing.append({"feature": feature, "name": names.get(feature), "kind": what, "direction": way, "message": message})
     for message in _overlaps(data):
         lacks(None, "overlap", message)
+    for why in data.get("marks", {}).get("datums", []):
+        lacks(None, "datum", why)
+        missing[-1]["source"] = "SolidCraft: drawing.check"
+    said, unread = drawing_marks.general(data)
+    if said:
+        lacks(None, "general_tolerance", said)
+        missing[-1]["source"] = drawing_marks.GENERAL_SOURCE
     if len(data["bodies"]) != 1 or data["bodies"][0][1]:
-        return {"status": "fail" if missing else "not_checked", "findings": missing, "not_checked": ["only drawings of one part are checked: this one shows "
+        return {"status": _status(missing, True), "findings": missing, "not_checked": ([unread] if unread else []) + ["only drawings of one part are checked: this one shows "
                                                                          + ("none" if not data["bodies"] else f"{len(data['bodies'])} bodies" if len(data["bodies"]) > 1
                                                                             else "a body inside a component")]}
+    if unread:
+        unsure.append(unread)
     part = _Part(data)
+    rough, unknown = drawing_marks.surfaces(data, part, _names)
+    for message in rough:
+        lacks(None, "surface", message)
+        missing[-1]["source"] = drawing_marks.SURFACE_SOURCE
+    unsure += unknown
     if len(part.faces) != len(data["faces"]):
         unsure.append("faces without a name of their own: their sizes and positions were not checked")
     faces = list(part.faces.values())
@@ -569,15 +594,15 @@ def judge(data: dict) -> dict:
         if c.get("status", "ok") != "ok":
             unsure.append(f"a centre line that no longer stands with the model ({c['status']}): symmetry about it does not count")
             continue
-        ends = [part.middle(c["record"][k]) if isinstance(c.get("record", {}).get(k), dict) else None for k in ("a", "b")]
-        ends = [p or c.get(k) for p, k in zip(ends, ("a", "b"))]
-        if not all(isinstance(p, list) and len(p) == 3 for p in ends):
+        tips = [part.middle(c["record"][k]) if isinstance(c.get("record", {}).get(k), dict) else None for k in ("a", "b")]
+        tips = [p or c.get(k) for p, k in zip(tips, ("a", "b"))]
+        if not all(isinstance(p, list) and len(p) == 3 for p in tips):
             unsure.append("a centre line whose ends were not understood: symmetry about it does not count")
             continue
         view = data["views"].get(c["record"].get("view") or c.get("view"))
         for i, u in enumerate(ways):
-            mid = g.dot(ends[0], u)
-            if view and abs(g.dot(u, g.cross(view["x"], view["y"]))) < 1e-6 and abs(mid - g.dot(ends[1], u)) < TOL:
+            mid = g.dot(tips[0], u)
+            if view and abs(g.dot(u, g.cross(view["x"], view["y"]))) < 1e-6 and abs(mid - g.dot(tips[1], u)) < TOL:
                 for j, a, b in across:
                     if i == j and abs((a + b) / 2.0 - mid) < TOL and abs(a - b) > TOL:
                         nets[i].join(a, mid)
@@ -751,7 +776,7 @@ def judge(data: dict) -> dict:
     for feature, kinds in callouts.items():
         if feature in noted:
             continue
-        for t in [t for t in note_of.get(feature, []) if t not in used]:
+        for t in [t for t in note_of.get(feature, []) if t not in used and not drawing_marks.only_roughness(t)]:
             unsure.append(f"{called(feature)}: the note “{' / '.join(t.splitlines())}” does not give the sizes of the hole as the model has them")
         for callout in kinds:
             if callout.get("thread"):
@@ -831,7 +856,7 @@ def judge(data: dict) -> dict:
             at = sorted({round(x, 3) for x, f in here if f == feature and net.at(x) not in (low, high)})
             lacks(feature, "position", f"{called(feature)}: no position along {_axis_name(u)} (at {', '.join(f'{x:g}' for x in at)})", _axis_name(u))
     unsure = list(dict.fromkeys(unsure))
-    return {"status": "fail" if missing else "not_checked" if unsure else "ok", "findings": missing, "not_checked": unsure}
+    return {"status": _status(missing, unsure), "findings": missing, "not_checked": unsure}
 
 
 def _one_place(a: tuple, b: tuple) -> bool:

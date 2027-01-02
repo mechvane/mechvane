@@ -1,0 +1,172 @@
+{
+  "id": "silikonform_shore_haerte_bruchdehnung_hinterschnitte",
+  "aussage": "Für Formbausilikone richtet sich die Wahl der Shore-A-Härte und der Bruchdehnung (Reißdehnung) nach der Ausprägung der Hinterschnitte sowie der Gussmasse: Für tiefe bzw. ausgeprägte Hinterschnitte empfehlen Anbieter weiche, hochelastische Silikone (Shore A 0 bis 20 laut R&G Wiki; Shore A 5 bis 15 laut Silicones and More; typisch Shore 10A bis 25A laut Smooth-On), da diese sich beim Entformen weit dehnen und um Hinterschnitte biegen lassen (Quelle 1, Quelle 2, Quelle 3, Quelle 6). Für allgemeine Abformungen mit moderaten Hinterschnitten und guter Formstabilität gelten mittelharte Silikone als Standard (Shore A 20 bis 30 laut Silicones and More; Shore A 20 bis 40 laut R&G Wiki; Shore 30A bis 40A als Produktionsstandard laut Smooth-On), während harte Silikone (Shore A 35 bis 50 für schwere Abgüsse wie Beton bzw. Shore A 40 bis 80 für selbsttragende Formen) sich bei tiefen Hinterschnitten schwerer entformen lassen (Quelle 1, Quelle 2). Bei der Bruchdehnung erreichen weiche Formbausilikone rund 440 % bis 500 % (z. B. Silikon Addition Farblos 5 mit Shore A 5: 500 % Reißdehnung; Smooth-On Mold Star 16 FAST mit Shore 16A: 440 % Bruchdehnung), während mittelharte Silikone niedrigere Bruchdehnungen aufweisen (z. B. Mold Star 30 mit Shore 30A: 339 %) (Quelle 1, Quelle 4, Quelle 5). Zudem sind Shore-Härte, Bruchdehnung und Weiterreißwiderstand getrennte Kenngrößen: Beim Abziehen über einen Hinterschnitt wird ein Steg gedehnt und kann an einer Kerbe weiter einreißen; die Shore-Härte beschreibt diese Beanspruchung nicht (Quelle 8). Als Weiterreißfestigkeit nennt ein Anbieter z. B. 30 N/mm für Farblos 25 (Quelle 1). Eine Blockform kann kleine Hinterschnitte (Klemmstellen bis etwa 3 mm) meist elastisch überwinden; bei tieferen Hinterschnitten (mehr als etwa 3 mm) hält das Silikon das Modell fest, und ein Anbieter schneidet die Form dort auf (Quelle 6). Sehr weiches Silikon (Shore A 5 bis 15) lässt sich laut einem anderen Anbieter auch bei tiefen Hinterschnitten ohne Trennnaht entformen (Quelle 1); die 3 mm sind deshalb ein Richtwert, keine feste Grenze. Da Einschneiden das Durchreißrisiko erhöht, sollte es möglichst vermieden oder mit dicker ausgeführtem Schnittbereich, scharfem Messer in einem Zug (ohne Sägen) und Zickzackschnitt ausgeführt werden; nicht durchlaufende Schnitte enden rund gegen Weiterreißen (Quelle 7).",
+  "werte": [
+    {
+      "name": "Shore-A-Härtebereich sehr weich für ausgeprägte Hinterschnitte (R&G Wiki)",
+      "bereich": [
+        0,
+        20
+      ],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Shore-A-Härtebereich weich für tiefe Hinterschnitte (Silicones and More)",
+      "bereich": [
+        5,
+        15
+      ],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Shore-A-Härtebereich typisch für tiefe Hinterschnitte (Smooth-On)",
+      "bereich": [
+        10,
+        25
+      ],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Shore-A-Härtebereich vielseitig für allgemeine Blockformen (Silicones and More)",
+      "bereich": [
+        20,
+        30
+      ],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Shore-A-Härtebereich mittelhart für Abformungen mit Hinterschnitten und Formstabilität (R&G Wiki)",
+      "bereich": [
+        20,
+        40
+      ],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Shore-A-Härtebereich Produktionsstandard für allgemeine Formen (Smooth-On)",
+      "bereich": [
+        30,
+        40
+      ],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Shore-A-Härtebereich hart für schwere Abgüsse wie Beton (Silicones and More)",
+      "bereich": [
+        35,
+        50
+      ],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Reißdehnung weiches Formbausilikon Shore A 5 (Silikon Addition Farblos 5)",
+      "wert": 500,
+      "einheit": "%"
+    },
+    {
+      "name": "Bruchdehnung weiches Platinsilikon Shore 16A (Smooth-On Mold Star 16 FAST)",
+      "wert": 440,
+      "einheit": "%"
+    },
+    {
+      "name": "Bruchdehnung mittelhartes Platinsilikon Shore 30A (Smooth-On Mold Star 30)",
+      "wert": 339,
+      "einheit": "%"
+    },
+    {
+      "name": "Weiterreißfestigkeit Formbausilikon Farblos 25 (Silicones and More)",
+      "wert": 30,
+      "einheit": "N/mm"
+    },
+    {
+      "name": "Richtwert Hinterschnitttiefe, ab der die Form aufgeschnitten wird (yukifu)",
+      "wert": 3,
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "RTV-2-Silikonkautschuk",
+      "Additionssilikon (Platinsilikon)",
+      "Kondensationssilikon"
+    ],
+    "verfahren": [
+      "Silikonformenbau",
+      "Blockguss"
+    ],
+    "feature": [
+      "Hinterschnitt",
+      "Blockform",
+      "Trennschnitt",
+      "Shore-A-Härte",
+      "Bruchdehnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://siliconesandmore.com/de/blogs/silcoblog/shore-haerte-silikon",
+      "stelle": "Silicones and More – Shore-Härte von Silikon: welche Härte wählen Sie für welche Anwendung?",
+      "zitat": "Shore A 5 bis 15 ist sehr weich und biegt sich leicht um Hinterschneidungen. Shore A 20 bis 30 ist vielseitig. Shore A 35 bis 50 behält seine Form bei schweren Abgüssen wie Beton. [...] Sie schwanken zwischen zwei Härten? Bei tiefen Hinterschneidungen wählen Sie die weichere. Bei großen, flachen Formen die härtere. Weiche Silikone: Shore A 5 bis 15 Weiche Silikone sind stark dehnbar. Farblos 5 hat eine Reißdehnung von 500 Prozent. Dadurch können Sie die Form von einer Kerze oder Seife abrollen, ohne dass dünne Ränder abbrechen. Auch Formen mit tiefen Hinterschneidungen lassen sich ohne Trennnaht entformen. Der Nachteil: Eine weiche Form kann bei einem großen Guss ausbeulen. Setzen Sie eine große weiche Form deshalb in eine Stützschale oder einen stabilen Formkasten. [...] Farblos 25 schrumpft weniger als 0,1 Prozent, hat eine Weiterreißfestigkeit von 30 N/mm und ist selbstentlüftend. [...] Harter Kautschuk lässt sich bei tiefen Hinterschneidungen allerdings schwerer entformen.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.r-g.de/wiki/Silikonkautschuk",
+      "stelle": "R&G Wiki – Silikonkautschuk von A–Z, Abschnitt 1 „Auswahl der geeigneten Shore-A-Härte“",
+      "zitat": "Shore 0-20 Sehr weiche Silikone mit sehr hoher Flexibilität. Geeignet für Formen mit ausgeprägten Hinterschneidungen. Shore 20-40 Mittelharte Silikone. Die gängigsten Materialien für Abformungen mit Hinterschneidungen und guter Formstabilität. Shore 40-80 Harte Silikone. Für selbsttragende Formen, Vakuum-Gießharze und Rapid-Prototyping.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.smooth-on.com/learning-articles/mold-rubber-selection/",
+      "stelle": "Smooth-On Learning Center – Mold Rubber Selection, Step 3: durometer",
+      "zitat": "Undercuts in the original. Deeper undercuts demand a softer rubber that stretches around them during demolding without tearing. Shore 10A to 25A is typical for deep-undercut work. [...] Shore 30A to 40A is the workhorse range for general production.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.smooth-on.com/products/mold-star-16-fast/",
+      "stelle": "Smooth-On Produktdatenblatt – Mold Star 16 FAST (Technical Overview)",
+      "zitat": "Mold Star™ 16 FAST is a two-part, addition cure liquid silicone rubber that cures to a Shore hardness of 16A. [...] Elongation @ Break 440 %",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.smooth-on.com/products/mold-star-30/",
+      "stelle": "Smooth-On Produktdatenblatt – Mold Star 30 (Technical Overview)",
+      "zitat": "Mold Star™ 30 is a two-part, addition cure liquid silicone rubber that cures to a Shore hardness of 30A. [...] Elongation @ Break 339 %",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://yukifu.com/de/guides/stuck-spots",
+      "stelle": "yukifu Anleitung – Was sind Klemmstellen? (Abschnitte „Klein oder tief?“ und „Drei Wege gegen tiefe Klemmstellen“)",
+      "zitat": "Kleine Klemmstellen (bis etwa 3 mm) sind kein Problem. Silikon ist weich und biegt sich daran vorbei. Tiefe Klemmstellen (mehr als etwa 3 mm) füllen sich mit Silikon und halten das Modell fest. Dort schneidest du das Silikon auf, um das Modell herauszunehmen. [...] Silikon mit etwa Shore A 10 bis 15 biegt sich leichter aus tiefen Stellen.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://siliconesandmore.com/de/pages/info-siliconen-verwerken-praktijkvragen",
+      "stelle": "Silicones and More Praxisfragen – Abschnitte „Silikon schneiden“ und „In welches Silikon kann ich einschneiden?“",
+      "zitat": "Nicht sägen, sondern das Messer in einem Zug bis zur gewünschten Tiefe ziehen. [...] Schneiden Sie wo möglich in Sägezahnform. So schließt die Form später sauber und Sie bekommen weniger Naht. Endet der Schnitt in der Form und läuft nicht ganz durch, lassen Sie ihn rund auslaufen. Das verhindert, dass der Schnitt weiter einreißt. In welches Silikon kann ich einschneiden? Schneiden in einer Form vermeidet man lieber, denn die Gefahr des Durchreißens steigt. Manchmal ist es aber der einfachste Weg, ein komplexes Modell gut zu entformen. [...] Gießen oder spateln Sie die Stellen, an denen Sie später schneiden, etwas dicker als üblich — das gibt zusätzliche Festigkeit.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.silitech.ch/blog/wissenszentrum-7/die-silikonform-reisst-hilft-wirklich-eine-hohere-shore-harte-18",
+      "stelle": "Silitech Wissenszentrum – Die Silikonform reisst. Hilft wirklich eine höhere Shore-Härte?",
+      "zitat": "Shore-Härte beschreibt den Widerstand gegen das Eindringen eines definierten Prüfkörpers. Beim Abziehen über den Hinterschnitt wird der Steg dagegen gedehnt und an einer Kerbe möglicherweise weiter eingerissen. Das sind andere Beanspruchungen. [...] Zwei Silikone mit gleichem Shore-A-Wert können sich deshalb beim Entformen unterschiedlich verhalten. Ebenso muss ein härteres Material nicht besser über denselben Hinterschnitt gezogen werden können.",
+      "abgerufen": "2027-01-01"
+    }
+  ],
+  "begruendung": "Beim Entformen über Hinterschnitte muss sich das Silikon stark dehnen und darf an Kerben nicht einreißen, weshalb weichere Typen mit hoher Bruchdehnung das Überwinden der Kontur ohne Abbrechen dünner Abgusskanten erleichtern, während zu weiche Blockformen bei großen Güssen ohne Stützschale ausbeulen (Quelle 1, Quelle 3, Quelle 8). Bei mehr als etwa 3 mm Hinterschnitttiefe füllt das Silikon die Stelle und hält das Modell fest, sodass ein Schnitt in der Form nötig werden kann (Quelle 6, Quelle 7).",
+  "ausnahmen": "(1) Keine gestaffelte Millimeter-Normtabelle: Die frei zugänglichen Quellen nennen neben dem Richtwert von ca. 3 mm Hinterschnitttiefe für das Aufschneiden einer Blockform (Quelle 6) nur bereichsweise Zuordnungen für Shore A und exemplarische Produkt-Bruchdehnungen, aber keine durchgängige Millimeter-Staffelung (Quelle 1, Quelle 2, Quelle 3, Quelle 4, Quelle 5). (2) Stützschalenpflicht bei weichem Silikon: Sehr weiche Silikone (Shore A 5 bis 15) können bei einem großen Guss ausbeulen und brauchen dann eine Stützschale bzw. einen stabilen Formkasten (Quelle 1). (3) Kerbempfindlichkeit und Weiterreißfestigkeit: Zwei Silikone mit gleicher Shore-A-Härte können sich beim Entformen unterschiedlich verhalten; ein härteres Material lässt sich nicht unbedingt besser über denselben Hinterschnitt ziehen (Quelle 8).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "silikonform_wandstaerke_formkasten_abstand"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "silikonform_zweiteilig_trennebene_anguss_entlueftung_passmarken"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "silikon_giessformen",
+  "titel": "Silikonformen und Gießharzabguss: Formbau, Trennung und Entformung",
+  "bereich": "giessformen",
+  "angelegt": "2026-12-30",
+  "herkunft": "vorschlag",
+  "leitfragen": [
+    {
+      "id": "f1",
+      "frage": "Welche Shore-Härte (Shore A) und Bruchdehnung sollte Formbausilikon je nach Tiefe der Hinterschnitte haben, und ab wann muss eine Blockform aufgeschnitten werden?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "silikonform_shore_haerte_bruchdehnung_hinterschnitte"
+      ]
+    },
+    {
+      "id": "f2",
+      "frage": "Wie wird ein Masterteil (einschließlich 3D-Druckteilen) für die Silikonabformung vorbereitet (Oberflächenglättung, Versiegeln, Trennmittel, Entformschräge)?",
+      "art": "regel",
+      "status": "beantwortet",
+      "eintraege": [
+        "masterteil_silikonabformung_vorbereitung_3d_druck"
+      ]
+    },
+    {
+      "id": "f3",
+      "frage": "Welche Kennwerte zu Schrumpf, Topfzeit und maximaler Schichtdicke je Guss gelten für Gieß-Epoxidharze wegen des Wärmestaus beim Aushärten?",
+      "art": "wert",
+      "status": "beantwortet",
+      "eintraege": [
+        "giess_epoxidharz_schichtdicke_topfzeit_schrumpf_exothermie"
+      ]
+    },
+    {
+      "id": "f4",
+      "frage": "Durch welche Maßnahmen (Vakuumentlüftung, Druckbehälter, Gießweise, Trennmittel) werden Luftblasen beim Epoxidharz-Abguss in Silikonformen vermieden?",
+      "art": "regel",
+      "status": "offen",
+      "eintraege": []
+    },
+    {
+      "id": "f5",
+      "frage": "Welche Ruhezeiten nach der Vulkanisation und welche Standzeiten bzw. Abformzahlen gelten für Silikonformen je nach chemischer Aggressivität der Gießmasse (Epoxid-, Polyurethan-, Polyesterharz, Gips)?",
+      "art": "wert",
+      "status": "offen",
+      "eintraege": []
+    }
+  ],
+  "verdrahtet_in": [],
+  "siehe_auch": []
+}

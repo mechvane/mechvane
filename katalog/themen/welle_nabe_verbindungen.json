@@ -126,8 +126,10 @@
       "id": "f14",
       "frage": "Welcher Haftbeiwert (Reibwert) ist für Stahl-Stahl-Pressverbindungen in Abhängigkeit vom Fügeverfahren (Längs-, Schrumpf- oder Hydraulikfügen) anzusetzen?",
       "art": "wert",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "pressverband_stahl_stahl_haftbeiwert_reibwert_zweitquelle"
+      ]
     },
     {
       "id": "f15",
@@ -240,8 +242,10 @@
       "id": "f27",
       "frage": "Nach welchen Kriterien (Drehmoment, Stoßbelastung, Montage, Zentrierung, Wartung) wählt man zwischen Passfeder, Keilwelle und Klemmverbindung?",
       "art": "regel",
-      "status": "offen",
-      "eintraege": []
+      "status": "beantwortet",
+      "eintraege": [
+        "auswahlkriterien_passfeder_keilwelle_klemmverbindung"
+      ]
     }
   ],
   "verdrahtet_in": [],

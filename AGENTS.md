@@ -20,7 +20,7 @@ Mechvane's own without asking in an issue first.
 ## Setup and checks
 
 ```sh
-pip install -e .
+pip install -e ".[excel]"
 mechvane setup                         # pinned SolidCraft CLI (SHA256-checked)
 python3 tests/mechvane/check.py        # all checks, a few minutes; must end with "0 failure(s)"
 python3 tests/reference/check.py       # reference parts with expected values
@@ -35,8 +35,9 @@ Nightly and on pushes to `main` in the public repository, `.github/workflows/pla
   parts, bolted connections, design rules, glTF export (meshes in `mesh.py`)
 - `katalog/` – knowledge catalog (schema `katalog/schema.json`, entries `katalog/eintraege/`, topic dossiers
   `katalog/themen/` per [ADR 0005](docs/adr/0005-lernender-katalog.md), checked with `python3 -m mechvane.themen pruefen`),
-  material library for SolidCraft (`tools/katalog_to_solidcraft.py`). Agents ask the catalog with `knowledge_search` and
-  `knowledge_entry` (hits are ranked by shared words, check that one answers the question) and call `knowledge_gap` only when
+  material library for SolidCraft (`tools/katalog_to_solidcraft.py`). Agents ask the catalog with `knowledge_search`,
+  `knowledge_lookup` (exact lookup in structured `tabelle` standard tables and material datasheets) and
+  `knowledge_entry` (search hits are ranked by shared words, check that one answers the question) and call `knowledge_gap` only when
   nothing does
 - `docs/adr/` – architecture decisions; `docs/mechvane-mcp.md` – tools and data model (German)
 - `roadmap.json` – public roadmap at mechvane.dev/roadmap (statuses: done, next, progress, planned, later)

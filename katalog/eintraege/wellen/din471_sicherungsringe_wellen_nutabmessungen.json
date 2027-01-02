@@ -14,357 +14,18 @@
     },
     {
       "name": "Wellendurchmesserbereich DIN 471 (Seeger-Orbis Gesamtkatalog)",
-      "bereich": [3, 1000],
+      "bereich": [
+        3,
+        1000
+      ],
       "einheit": "mm"
     },
     {
       "name": "Wellendurchmesserbereich DIN 471 (Reyher Technische Informationen)",
-      "bereich": [3, 300],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 4 mm: Nutdurchmesser d2",
-      "wert": 3.8,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 4 mm: Nutbreite m",
-      "wert": 0.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 4 mm: Nuttiefe t",
-      "wert": 0.1,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 6 mm: Nutdurchmesser d2",
-      "wert": 5.7,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 6 mm: Nutbreite m",
-      "wert": 0.8,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 6 mm: Nuttiefe t",
-      "wert": 0.15,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 8 mm: Nutdurchmesser d2",
-      "wert": 7.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 8 mm: Nutbreite m",
-      "wert": 0.9,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 8 mm: Nuttiefe t",
-      "wert": 0.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 10 mm: Nutdurchmesser d2",
-      "wert": 9.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 10 mm: Nutbreite m",
-      "wert": 1.1,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 10 mm: Nuttiefe t",
-      "wert": 0.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 12 mm: Nutdurchmesser d2",
-      "wert": 11.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 12 mm: Nutbreite m",
-      "wert": 1.1,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 12 mm: Nuttiefe t",
-      "wert": 0.25,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 15 mm: Nutdurchmesser d2",
-      "wert": 14.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 15 mm: Nutbreite m",
-      "wert": 1.1,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 15 mm: Nuttiefe t",
-      "wert": 0.35,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 16 mm: Nutdurchmesser d2",
-      "wert": 15.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 16 mm: Nutbreite m",
-      "wert": 1.1,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 16 mm: Nuttiefe t",
-      "wert": 0.4,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 18 mm: Nutdurchmesser d2",
-      "wert": 17,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 18 mm: Nutbreite m",
-      "wert": 1.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 18 mm: Nuttiefe t",
-      "wert": 0.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 20 mm: Nutdurchmesser d2",
-      "wert": 19,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 20 mm: Nutbreite m",
-      "wert": 1.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 20 mm: Nuttiefe t",
-      "wert": 0.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 22 mm: Nutdurchmesser d2",
-      "wert": 21,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 22 mm: Nutbreite m",
-      "wert": 1.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 22 mm: Nuttiefe t",
-      "wert": 0.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 25 mm: Nutdurchmesser d2",
-      "wert": 23.9,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 25 mm: Nutbreite m",
-      "wert": 1.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 25 mm: Nuttiefe t",
-      "wert": 0.55,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 28 mm: Nutdurchmesser d2",
-      "wert": 26.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 28 mm: Nutbreite m",
-      "wert": 1.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 28 mm: Nuttiefe t",
-      "wert": 0.7,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 30 mm: Nutdurchmesser d2",
-      "wert": 28.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 30 mm: Nutbreite m",
-      "wert": 1.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 30 mm: Nuttiefe t",
-      "wert": 0.7,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 32 mm: Nutdurchmesser d2",
-      "wert": 30.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 32 mm: Nutbreite m",
-      "wert": 1.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 32 mm: Nuttiefe t",
-      "wert": 0.85,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 35 mm: Nutdurchmesser d2",
-      "wert": 33,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 35 mm: Nutbreite m",
-      "wert": 1.6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 35 mm: Nuttiefe t",
-      "wert": 1,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 40 mm: Nutdurchmesser d2",
-      "wert": 37.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 40 mm: Nutbreite m",
-      "wert": 1.85,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 40 mm: Nuttiefe t",
-      "wert": 1.25,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 45 mm: Nutdurchmesser d2",
-      "wert": 42.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 45 mm: Nutbreite m",
-      "wert": 1.85,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 45 mm: Nuttiefe t",
-      "wert": 1.25,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 50 mm: Nutdurchmesser d2",
-      "wert": 47,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 50 mm: Nutbreite m",
-      "wert": 2.15,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 50 mm: Nuttiefe t",
-      "wert": 1.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 60 mm: Nutdurchmesser d2",
-      "wert": 57,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 60 mm: Nutbreite m",
-      "wert": 2.15,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 60 mm: Nuttiefe t",
-      "wert": 1.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 70 mm: Nutdurchmesser d2",
-      "wert": 67,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 70 mm: Nutbreite m",
-      "wert": 2.65,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 70 mm: Nuttiefe t",
-      "wert": 1.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 80 mm: Nutdurchmesser d2",
-      "wert": 76.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 80 mm: Nutbreite m",
-      "wert": 2.65,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 80 mm: Nuttiefe t",
-      "wert": 1.75,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 90 mm: Nutdurchmesser d2",
-      "wert": 86.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 90 mm: Nutbreite m",
-      "wert": 3.15,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 90 mm: Nuttiefe t",
-      "wert": 1.75,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 100 mm: Nutdurchmesser d2",
-      "wert": 96.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 100 mm: Nutbreite m",
-      "wert": 3.15,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 100 mm: Nuttiefe t",
-      "wert": 1.75,
+      "bereich": [
+        3,
+        300
+      ],
       "einheit": "mm"
     }
   ],
@@ -428,5 +89,178 @@
       "typ": "gilt_fuer",
       "ziel": "din988_passscheiben_stuetzscheiben_abmessungen"
     }
-  ]
+  ],
+  "tabelle": {
+    "norm": "DIN 471",
+    "kurzname": "Sicherungsringe für Wellen (Regelausführung) – Nutabmessungen",
+    "alias": [
+      "Sicherungsring Welle",
+      "DIN 471 Welle"
+    ],
+    "schluessel": [
+      {
+        "spalte": "d1",
+        "name": "Wellendurchmesser",
+        "einheit": "mm",
+        "art": "exakt"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "d2",
+        "name": "Nutdurchmesser",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "m",
+        "name": "Nutbreite",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "t",
+        "name": "Nuttiefe",
+        "einheit": "mm"
+      }
+    ],
+    "zeilen": [
+      {
+        "d1": 4,
+        "d2": 3.8,
+        "m": 0.5,
+        "t": 0.1
+      },
+      {
+        "d1": 6,
+        "d2": 5.7,
+        "m": 0.8,
+        "t": 0.15
+      },
+      {
+        "d1": 8,
+        "d2": 7.6,
+        "m": 0.9,
+        "t": 0.2
+      },
+      {
+        "d1": 10,
+        "d2": 9.6,
+        "m": 1.1,
+        "t": 0.2
+      },
+      {
+        "d1": 12,
+        "d2": 11.5,
+        "m": 1.1,
+        "t": 0.25
+      },
+      {
+        "d1": 15,
+        "d2": 14.3,
+        "m": 1.1,
+        "t": 0.35
+      },
+      {
+        "d1": 16,
+        "d2": 15.2,
+        "m": 1.1,
+        "t": 0.4
+      },
+      {
+        "d1": 18,
+        "d2": 17,
+        "m": 1.3,
+        "t": 0.5
+      },
+      {
+        "d1": 20,
+        "d2": 19,
+        "m": 1.3,
+        "t": 0.5
+      },
+      {
+        "d1": 22,
+        "d2": 21,
+        "m": 1.3,
+        "t": 0.5
+      },
+      {
+        "d1": 25,
+        "d2": 23.9,
+        "m": 1.3,
+        "t": 0.55
+      },
+      {
+        "d1": 28,
+        "d2": 26.6,
+        "m": 1.6,
+        "t": 0.7
+      },
+      {
+        "d1": 30,
+        "d2": 28.6,
+        "m": 1.6,
+        "t": 0.7
+      },
+      {
+        "d1": 32,
+        "d2": 30.3,
+        "m": 1.6,
+        "t": 0.85
+      },
+      {
+        "d1": 35,
+        "d2": 33,
+        "m": 1.6,
+        "t": 1
+      },
+      {
+        "d1": 40,
+        "d2": 37.5,
+        "m": 1.85,
+        "t": 1.25
+      },
+      {
+        "d1": 45,
+        "d2": 42.5,
+        "m": 1.85,
+        "t": 1.25
+      },
+      {
+        "d1": 50,
+        "d2": 47,
+        "m": 2.15,
+        "t": 1.5
+      },
+      {
+        "d1": 60,
+        "d2": 57,
+        "m": 2.15,
+        "t": 1.5
+      },
+      {
+        "d1": 70,
+        "d2": 67,
+        "m": 2.65,
+        "t": 1.5
+      },
+      {
+        "d1": 80,
+        "d2": 76.5,
+        "m": 2.65,
+        "t": 1.75
+      },
+      {
+        "d1": 90,
+        "d2": 86.5,
+        "m": 3.15,
+        "t": 1.75
+      },
+      {
+        "d1": 100,
+        "d2": 96.5,
+        "m": 3.15,
+        "t": 1.75
+      }
+    ]
+  }
 }

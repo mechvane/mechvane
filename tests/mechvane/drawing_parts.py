@@ -2,8 +2,6 @@
 builds one; every dimension and note is there for a reason, so that leaving out any one of them must show."""
 import math
 
-from mechvane.solidcraft import SolidCraftError
-
 Q = math.sqrt(0.5)
 
 
@@ -380,12 +378,7 @@ def build(session, name, part=None):
     for command, params, *label in sheet:
         if params.get("dimension") == "last":
             params = {**params, "dimension": last}
-        try:
-            out = session.cmd(command, named(params) if command != "drawing.view.base" else params)
-        except SolidCraftError as e:
-            if "unknown variant `pitch`" not in str(e):
-                raise
-            continue  # SolidCraft before 0.79 has no dimension on a pitch circle: the holes on it stay without a position
+        out = session.cmd(command, named(params) if command != "drawing.view.base" else params)
         last = out.get("dimension", last)
         if label:
             ids[label[0]] = out.get("circle") or out["view"]

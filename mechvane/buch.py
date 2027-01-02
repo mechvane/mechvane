@@ -5,8 +5,8 @@ Nothing of a book is part of Mechvane: the page cache (`<stem>.pages.json`, one 
 MECHVANE_BOOK_DIR, outside the repository, the export and the wheel. Without that folder the tools say so and do nothing.
 
 Only works the user cleared for use by models are indexed: the folder holds `buecher.json`,
-{"<stem>": {"werk": "...", "auflage": "..."}}, one key per `<stem>.pages.json`; works whose license forbids it (DENY) are
-never indexed, even when listed. The index uses SQLite FTS5 with the trigram tokenizer,
+{"<stem>": {"werk": "...", "auflage": "..."}}, one key per `<stem>.pages.json`; a work that is not listed is
+never indexed. The index uses SQLite FTS5 with the trigram tokenizer,
 so a word also matches inside German compounds (Einschraubtiefe in Mindesteinschraubtiefe) and with any case.
 
     python3 -m mechvane.buch index            # build or rebuild the index next to each cleared page cache
@@ -25,8 +25,6 @@ from pathlib import Path
 BOOK_DIR_ENV = "MECHVANE_BOOK_DIR"
 
 CLEARED = "buecher.json"
-# Never indexed, whatever buecher.json says (publisher terms exclude use by models).
-DENY = re.compile(r"tabellenbuch", re.IGNORECASE)
 
 SNIPPET = 320          # characters per hit
 PAGE_MAX = 8000        # characters of one page returned by page()
@@ -133,8 +131,7 @@ def books(folder: Path | None = None) -> dict:
         if not isinstance(v, dict):
             continue
         werk, auflage = str(v.get("werk") or k), str(v.get("auflage") or "")
-        if not DENY.search(f"{k} {werk}"):
-            out[k] = {"werk": werk, "auflage": auflage}
+        out[k] = {"werk": werk, "auflage": auflage}
     return out
 
 

@@ -1,0 +1,138 @@
+{
+  "id": "pressverband_stahl_stahl_haftbeiwert_reibwert_zweitquelle",
+  "aussage": "Bei zylindrischen Stahl-Stahl-Pressverbindungen hängt der anzusetzende Haftbeiwert (Reibungszahl μ bzw. ν) maßgeblich vom Fügeverfahren und dem Schmierungs- bzw. Reinheitszustand der Fügeflächen ab (Quelle 1, Quelle 2). Nach DIN 7190-1 (zitiert in FAU Erlangen-Nürnberg, Tabelle 1 für Rutschen in Längsrichtung μ_rl) gelten für Querpressverbände bei Druckölverbänden (Hydraulikfügen) mit Mineralöl normal gefügt μ_rl = 0,12 und mit entfetteten Pressflächen μ_rl = 0,18 sowie bei Schrumpfverbänden normal gefügt μ_rl = 0,14 und mit entfetteten Pressflächen μ_rl = 0,20 (Quelle 2). MITCalc gibt für Stahlwelle/Stahlnabe übergeordnete Orientierungswerte getrennt nach Längspressen (kalt, trocken 0,07 bis 0,16; geschmiert 0,05 bis 0,12) und Querpressen (warm, trocken 0,15 bis 0,25; geschmiert 0,08 bis 0,16) an und beziffert den Öldruck bei hydraulischer Montage/Demontage auf das 1,5- bis 2-fache des Kontaktdrucks (Quelle 1). Bei Längspressverbänden treten durch das axiale Einpressen (Einpressgeschwindigkeit üblich rund 2 mm/s, Rautiefe Rz = 3 bis 10 µm) Glättungsverluste auf, sodass kalt eingepresste Verbindungen gegenüber warm gefügten Querpressverbänden eine geringere Tragfähigkeit aufweisen (warmgepresste Verbindungen können etwa 1,5-mal größer sein) (Quelle 1, Quelle 3). Für Pressverbände aus Wälzlagerinnenring und Welle nennt Quelle 2 nach Brändlein zudem den Erfahrungswert μ_rl = 0,1 (Quelle 2).",
+  "werte": [
+    {
+      "name": "Haftbeiwert μ_rl Stahl-Stahl Druckölverband (Hydraulikfügen) normal gefügt mit Mineralöl nach DIN 7190-1 (FAU)",
+      "wert": 0.12,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert μ_rl Stahl-Stahl Druckölverband (Hydraulikfügen) mit entfetteten Pressflächen nach DIN 7190-1 (FAU)",
+      "wert": 0.18,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert μ_rl Stahl-Stahl Schrumpfverband normal gefügt nach DIN 7190-1 (FAU)",
+      "wert": 0.14,
+      "einheit": ""
+    },
+    {
+      "name": "Haftbeiwert μ_rl Stahl-Stahl Schrumpfverband mit entfetteten Pressflächen nach DIN 7190-1 (FAU)",
+      "wert": 0.2,
+      "einheit": ""
+    },
+    {
+      "name": "Orientierungswert Reibungszahl Stahlwelle/Stahlnabe Längspressen trocken (MITCalc)",
+      "bereich": [
+        0.07,
+        0.16
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Orientierungswert Reibungszahl Stahlwelle/Stahlnabe Längspressen geschmiert (MITCalc)",
+      "bereich": [
+        0.05,
+        0.12
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Orientierungswert Reibungszahl Stahlwelle/Stahlnabe Querpressen (warm) trocken (MITCalc)",
+      "bereich": [
+        0.15,
+        0.25
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Orientierungswert Reibungszahl Stahlwelle/Stahlnabe Querpressen (warm) geschmiert (MITCalc)",
+      "bereich": [
+        0.08,
+        0.16
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Erfahrungswert Haftbeiwert μ_rl Lagerinnenring auf Welle nach Brändlein (FAU)",
+      "wert": 0.1,
+      "einheit": ""
+    },
+    {
+      "name": "Hydraulischer Öldruck bezogen auf Kontaktdruck bei Drucköl-Montage/Demontage (MITCalc)",
+      "bereich": [
+        1.5,
+        2
+      ],
+      "einheit": ""
+    },
+    {
+      "name": "Übliche Einpressgeschwindigkeit beim Längspressverband (JuS Spanntechnik)",
+      "wert": 2,
+      "einheit": "mm/s"
+    },
+    {
+      "name": "Übliche gemittelte Rautiefe R_z der Fügeflächen beim Längspressverband (JuS Spanntechnik)",
+      "bereich": [
+        3,
+        10
+      ],
+      "einheit": "µm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl"
+    ],
+    "verfahren": [
+      "Längspressen",
+      "Aufschrumpfen",
+      "Druckölverband",
+      "Hydraulikfügen",
+      "Querpressverband"
+    ],
+    "feature": [
+      "Pressverband",
+      "Welle-Nabe-Verbindung",
+      "Übermaßpassung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.mitcalc.com/doc/shaftconf/help/de/shaftconf.htm",
+      "stelle": "MITCalc Pressverbindungen Welle-Nabe – Abschnitte 2.1, 2.3 und 2.6 Reibungszahl",
+      "zitat": "Bei der wiederholten Montage kann die ursprüngliche Tragfähigkeit der Verbindung nicht mehr erreicht werden (die Klemmkraft sinkt ungefähr um 15 bis 20%). [...] Die Anforderung an der Lösbarkeit der Verbindung kann manchmal durch hydraulische Montage und Demontage gesichert werden. Bei diesem Montageverfahren werden die Oberflächen der zu verbindenden Teile durch Hochdrucköl abgedrückt, das durch speziell vorgesehene Nuten und Kanälchen in die Druckfuge eingetrieben wird. Der Öldruck ist dabei das 1.5 bis 2-fache des Kontaktdrucks der Verbindung. [...] Beim Längspressen tritt bei den zu verbindenden Teilen ein teilweises Abreißen und Glätten der oberflächlichen Unebenheiten ein. Das hat eine Verminderung des ursprünglichen Montageübermaßes und deshalb auch eine Verminderung der Tragfähigkeit der Verbindung zur Folge. [...] Die Tragfähigkeit der warmgepressten Verbindungen kann etwa 1.5-mal größer sein als bei denen der kaltgepressten Verbindungen. [...] Orientierungswerte der Reibungszahl für eine Stahlwelle: Werkstoff der Nabe Längspressen Querpressen Trocken Geschmiert Trocken Geschmiert Stahl 0.07 ... 0.16 0.05 ... 0.12 0.15 ... 0.25 0.08 ... 0.16 [...] Höhere Werte sind für kleine Berührungsdrucke und Oberflächen mit einer höheren Rauheit zu verwenden. [...] Die Reibungszahl kann erheblich durch Galvanisieren (Metallbeschichtung) der Kontaktflächen erhöht werden. [...] Weiche Schichten (Cd, Cu, Zn) 0.45 ... 0.55 0.65 ... 0.80 Harte Schichten (Cr, Ni) 0.70 ... 0.85 0.65 ... 0.80",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.archiv.mfk.tf.fau.de/?file=pubmfk_59b00bf7b5f3a",
+      "stelle": "FAU Erlangen-Nürnberg (Konstruktion Mai 5-2017) – Abschnitt 5.1 „Zur Wahl des Haftbeiwerts“ und Tabelle 1 (DIN 7190-1)",
+      "zitat": "Stahl-Stahl Druckölverband normal gefügt mit Mineralöl 0,12 Stahl-Stahl Druckölverband mit entfetteten Pressflächen 0,18 Stahl-Stahl Schrumpfverband normal gefügt 0,14 Tabelle 1 Stahl-Stahl Schrumpfverband mit entfetteten Pressflächen 0,20 Haftbeiwerte bei Pressverbänden nach DIN 7190 [...] Die in Tabelle 1 auszugsweise dar- gelegten Haftbeiwerte bei Rutschen in Längsrichtung entstammen der DIN 7190–1 [3]. Allerdings geht daraus nicht hervor, ob die angegebenen Werte an bereits trainierten oder frisch gefügten Pressverbänden gemessen wurden. Nach Brändlein [7] ist bei der Aus- legung von aus Lagerinnenring und Welle gebildeten Pressverbänden die Abschätzung mrl = 0,1 als zweckmäßig anzusehen.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://jus-spanntechnik.de/ratgeber/laengspressverband-berechnen-din-7190-gratis/",
+      "stelle": "JuS Spanntechnik – Längspressverband berechnen (DIN 7190), Abschnitte „Längspressverband vs. Querpressverband“ und „Fertigung und Montage in der Praxis“",
+      "zitat": "Tragfähigkeit: Da beim Querpressverband die Oberflächenrauheit weitgehend erhalten bleibt, ist die übertragbare Kraft in der Regel höher, während beim kalten Einpressen Glättungsverluste auftreten. [...] Die Einpressgeschwindigkeit sollte gering gehalten werden, üblich sind Werte von rund 2 mm pro Sekunde, damit sich der Fugendruck gleichmäßig entlang der Fügefläche aufbaut. Die gemittelte Rautiefe der Fügeflächen wird meist im Bereich von Rz = 3 bis 10 µm ausgelegt, um einerseits ausreichend Reibschluss und andererseits keine übermäßigen Glättungsverluste zu erhalten. Bei ungehärteten Stahlteilen empfiehlt sich zusätzlich eine geeignete Schmierung, um Kaltverschweißen der Fügeflächen sicher zu vermeiden.",
+      "abgerufen": "2027-01-01"
+    }
+  ],
+  "begruendung": "Beim kalten Längspressen reißen bzw. glätten sich die Rauheitsspitzen durch das axiale Einschieben teilweise ab ; das verringert das Übermaß und damit die Tragfähigkeit gegenüber dem warmen Querpressen. Bei ungehärtetem Stahl empfiehlt sich eine Schmierung gegen Kaltverschweißen, geschmiert liegen die Reibungszahlen niedriger (Quelle 1, Quelle 3). Beim Druckölverband hängt der spätere Haftbeiwert davon ab, ob normal mit Mineralöl oder mit entfetteten Pressflächen gefügt wurde (Quelle 2).",
+  "ausnahmen": "(1) Abweichende Wertebereiche zwischen Quellen: Während DIN 7190-1 (Quelle 2) feste Punktrichtwerte (0,12 bis 0,20) für Quer- und Druckölverbände angibt, führt MITCalc (Quelle 1) breitere Spannen für trockene und geschmierte Längs- (0,05 bis 0,16) bzw. Querpressverbände (0,08 bis 0,25), wobei höhere Werte für kleine Berührungsdrucke und größere Rauheiten gelten. (2) Trainierte vs. frisch gefügte Verbände: Aus den DIN-7190-1-Tabellenwerten geht laut Quelle 2 nicht hervor, ob sie an bereits trainierten oder frisch gefügten Pressverbänden gemessen wurden (Quelle 2). (3) Galvanisierte Kontaktflächen und Wiederholmontage: Metallische Beschichtungen erhöhen laut Quelle 1 die Reibungszahl stark auf 0,45 bis 0,85, während bei wiederholter Montage die Klemmkraft ungefähr um 15 bis 20 % sinkt (Quelle 1).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverband_stahl_stahl_haftbeiwert_reibwert"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "pressverbindung_torsionsmoment_fugendruck_durchmesserverhaeltnis"
+    }
+  ]
+}

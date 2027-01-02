@@ -209,13 +209,13 @@ def reifegrad(d: Dict[str, Any], eintraege: Optional[List[Dict[str, Any]]] = Non
     if linked:
         stufe, fehlt = 1, ""
         ohne_wert = [q["id"] for q in d["leitfragen"] if q["art"] == "wert" and q["status"] != "keine_quelle"
-                     and not any(by_id.get(x, {}).get("werte") for x in q["eintraege"])]
+                     and not any(by_id.get(x, {}).get("werte") or by_id.get(x, {}).get("tabelle") for x in q["eintraege"])]
         if ohne_wert:
             fehlt = "Leitfragen ohne Kennwert: " + ", ".join(ohne_wert)
         else:
             stufe = 2
             # the entries with values need a second source; a dossier without any value needs it for its rules
-            pruefling = sorted({x for x in linked if by_id[x].get("werte")}) or sorted(set(linked))
+            pruefling = sorted({x for x in linked if by_id[x].get("werte") or by_id[x].get("tabelle")}) or sorted(set(linked))
             ungestuetzt = [x for x in pruefling if not _gestuetzt(x, by_id)]
             if ungestuetzt:
                 fehlt = "ohne Zweitquelle: " + ", ".join(ungestuetzt)

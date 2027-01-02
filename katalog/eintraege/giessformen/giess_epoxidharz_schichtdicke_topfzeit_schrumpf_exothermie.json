@@ -1,0 +1,210 @@
+{
+  "id": "giess_epoxidharz_schichtdicke_topfzeit_schrumpf_exothermie",
+  "aussage": "Bei Gieß-Epoxidharzen begrenzt die bei der chemischen Aushärtung freiwerdende Reaktionswärme (Exothermie) unmittelbar die Topfzeit und die maximal je Arbeitsgang vergießbare Schichtdicke, während der Härtungsschwund im Vergleich zu anderen Kunstharzen sehr gering ist (Quelle 1, Quelle 2, Quelle 5). (1) Wärmestau und Grenzüberschreitung: Je höher Umgebungstemperatur, Schichtdicke und Ansatzvolumen sind, desto stärker staut sich die Wärme und desto kürzer wird die Verarbeitungs- bzw. Gelierzeit (Quelle 1, Quelle 2). Bei Überschreitung der Grenzen erwärmt sich das Harz exponentiell (im Extremfall „Verkochen“ mit Temperaturen über 100 °C), vergilbt oder verfärbt sich bis dunkelbraun, bildet eine wellige Oberfläche und zeigt Risse sowie verstärkten Schwund (Quelle 1, Quelle 4). (2) Schrumpf (Schwund): Gieß-Epoxidharze härten schwundarm bis nahezu schrumpffrei aus; dokumentiert sind 0,05 % linearer Schwund nach 7 Tagen bei 23 °C für das gefüllte Gießharz SikaBiresin G30 (Quelle 5) sowie 0,002 in./in. (entspricht 0,2 % linear) für das klare EpoxAcast 690 (Quelle 6), während GlassCast 50 PLUS als 100 % Festkörper ohne Schwund („zero shrinkage“) und R&G wasserklar sowie Breddermann E45GB als gering schrumpfend beschrieben werden (Quelle 1, Quelle 7, Quelle 8). (3) Topfzeit (Verarbeitungszeit): Die Topfzeit sinkt sowohl mit steigender Temperatur (z. B. GlassCast 10: 60 min bei 15 °C, 45 min bei 20 °C, 30 min bei 25 °C) als auch drastisch mit zunehmender Ansatzmenge im Mischbecher (z. B. GlassCast 50 v2 bei 20 °C: 60 min bei 500 g, 45 min bei 1 kg, 25 min bei 2 kg, 15 min bei 3 kg, 10 min bei 4 kg und 5 min bei 5 kg) (Quelle 2, Quelle 3). Typische Werte reichen von 45–60 min bei Standard-/gefüllten Gießharzen (E45GB bei 100 g / 20 °C: 45 min; SikaBiresin G30 bei 23 °C: 60 min) über rund 300 min bzw. 5 h bei langsamen klaren Gießharzen (R&G W300 bei 135 g / 20 °C; EpoxAcast 690 bei Raumtemperatur; SikaBiresin TD150 > 23 °C) bis zu 15 h bei SikaBiresin TD150 unter 23 °C (Quelle 1, Quelle 4, Quelle 5, Quelle 6, Quelle 7). (4) Maximale Schichtdicke je Guss: Sie hängt vom Harztyp, vom Volumen, von der Raumtemperatur und vom Formmaterial (wärmedämmendes Holz vs. dünnwandige Form) ab (Quelle 1, Quelle 2, Quelle 4). Dünnschichtige Gießharze wie GlassCast 10 erlauben maximal 10 mm bei 15–20 °C bzw. 6 mm bei 25 °C; R&G wasserklar bis 5 cm bei kleinem Volumen bis ca. 500 ml, aber nur 1–2 cm bei großem Volumen bis ca. 30 Liter (mehrschichtige Güsse > 20 mm im Abstand von ca. 12 Stunden); SikaBiresin G30 maximal 35 mm (Quelle 1, Quelle 3, Quelle 5). Tiefenguss-Harze erlauben bei GlassCast 50 v2 bis 25 mm (15–20 °C) bzw. 18 mm (25 °C) in Holz/isolierenden Formen > 1 kg und 50 mm (15 °C), 40 mm (20 °C) bzw. 30 mm (25 °C) in dünnwandigen Formen < 1 kg, bei SikaBiresin TD150 (350 × 300 mm) 80 mm (17 °C), 45 mm (20 °C), 35 mm (23 °C bzw. 70 mm mit Ventilator), 30 mm (26 °C) und 25 mm (29 °C), und bei GlassCast 50 PLUS bis 50 mm in Holz bzw. 80 mm in dünnwandigen Silikonformen (Quelle 2, Quelle 4, Quelle 8).",
+  "werte": [
+    {
+      "name": "Linearer Schwund gefülltes Epoxid-Gießharz SikaBiresin G30 (CQP014-5, 7 Tage bei 23 °C)",
+      "wert": 0.05,
+      "einheit": "%"
+    },
+    {
+      "name": "Linearer Schwund klares Epoxid-Gießharz Smooth-On EpoxAcast 690 (0,002 in./in., entspricht 0,2 %)",
+      "wert": 0.002,
+      "einheit": "in./in."
+    },
+    {
+      "name": "Topfzeit dünnschichtiges klares Epoxid-Gießharz GlassCast 10 (25 °C bis 15 °C)",
+      "bereich": [
+        30,
+        60
+      ],
+      "einheit": "min"
+    },
+    {
+      "name": "Topfzeit Standard-/gefülltes Epoxid-Gießharz (E45GB 100 g / 20 °C bis SikaBiresin G30 / 23 °C)",
+      "bereich": [
+        45,
+        60
+      ],
+      "einheit": "min"
+    },
+    {
+      "name": "Topfzeit Tiefenguss-Epoxidharz GlassCast 50 v2 bei 20 °C (5 kg Ansatz bis 500 g Ansatz)",
+      "bereich": [
+        5,
+        60
+      ],
+      "einheit": "min"
+    },
+    {
+      "name": "Topfzeit langsames klares Epoxid-Gießharz (R&G EP-Gießharz wasserklar + W 300, 135 g / 20 °C)",
+      "wert": 300,
+      "einheit": "min"
+    },
+    {
+      "name": "Topfzeit sehr langsames Tiefenguss-Epoxidharz SikaBiresin TD150 (> 23 °C bis < 23 °C)",
+      "bereich": [
+        5,
+        15
+      ],
+      "einheit": "h"
+    },
+    {
+      "name": "Maximale Schichtdicke je Guss dünnschichtiges Gießharz GlassCast 10 (25 °C bzw. 15–20 °C)",
+      "bereich": [
+        6,
+        10
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Schichtdicke je Guss R&G wasserklar bei großem Volumen bis ca. 30 Liter",
+      "bereich": [
+        1,
+        2
+      ],
+      "einheit": "cm"
+    },
+    {
+      "name": "Maximale Schichtdicke je Guss R&G wasserklar bei kleinem Volumen bis ca. 500 ml",
+      "wert": 5,
+      "einheit": "cm"
+    },
+    {
+      "name": "Maximale Schichtdicke je Guss gefülltes Epoxidharz SikaBiresin G30",
+      "wert": 35,
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Schichtdicke je Guss GlassCast 50 v2 in isolierender Form > 1 kg (25 °C bzw. 15–20 °C)",
+      "bereich": [
+        18,
+        25
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Schichtdicke je Guss GlassCast 50 v2 in dünnwandiger Form < 1 kg (25 °C bis 15 °C)",
+      "bereich": [
+        30,
+        50
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Schichtdicke je Guss Tiefenguss-Epoxidharz SikaBiresin TD150 (29 °C bis 17 °C, 350×300 mm)",
+      "bereich": [
+        25,
+        80
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Maximale Schichtdicke je Guss Extra-Tiefenguss GlassCast 50 PLUS (isolierende Form bzw. dünnwandige Silikonform)",
+      "bereich": [
+        50,
+        80
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlene Raumtemperatur Tiefenguss-Epoxidharz GlassCast 50 v2",
+      "bereich": [
+        18,
+        20
+      ],
+      "einheit": "°C"
+    },
+    {
+      "name": "Schichtabstand bei mehrschichtigem Verguss > 20 mm (R&G EP-Gießharz wasserklar)",
+      "wert": 12,
+      "einheit": "h"
+    },
+    {
+      "name": "Temperatur, die beim „Verkochen“ infolge Überhitzung überschritten wird (R&G)",
+      "wert": 100,
+      "einheit": "°C"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Epoxid-Gießharz",
+      "Epoxidharz ungefüllt",
+      "Epoxidharz gefüllt"
+    ],
+    "verfahren": [
+      "Gießharzabguss",
+      "Schwerkraftguss",
+      "Schichtverguss"
+    ],
+    "feature": [
+      "Schichtdicke",
+      "Topfzeit",
+      "Volumenschrumpf",
+      "Exothermie"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://www.r-g.de/wiki/Epoxid-Gie%C3%9Fharz_Wasserklar",
+      "stelle": "R&G Faserverbundwerkstoffe – R&G Wiki: Epoxid-Gießharz „wasserklar“ (+ Härter W 300)",
+      "zitat": "Geringe Schrumpfung [...] Verarbeitungszeit (135 g / 20 °C): ca. 300 Minuten Aushärtezeit: ca. 24–72 Stunden (je nach Volumen, Schichtstärke und Temperatur) [...] Die bei der Härtung entstehende Reaktionswärme (Exothermie) begrenzt die maximal in einem Arbeitsgang zu vergießende Menge und die Schichtstärke. Je höher die Temperatur und/oder die Schichtdicke und/oder das Volumen, desto kürzer die Verarbeitungs-/Gelierzeit. Bei Überschreiten einer bestimmten Grenze erwärmt sich das Harzsystem exponentiell, bis es schließlich zu unerwünschten Reaktionen kommt: Der Guss verfärbt sich komplett oder stellenweise, von hellgelb bis dunkelbraun, es entstehen Risse und es tritt verstärkter Schwund auf. Des Weiteren bildet sich eine unruhige, wellige Oberfläche. Im Extremfall kann der Guss ganz oder partiell „verkochen“. Es entstehen dann Temperaturen über 100 °C. Es können Schichtstärken bis 5 cm bei kleinen Volumen bis etwa 500 ml, und Schichten von 1-2 cm bei großen Volumen bis ca. 30 Liter vergossen werden. Große Formteile („Rivertables\" u. Ä.) mit Schichtstärken über 20 mm sollten in zwei oder mehr Arbeitsgängen/Schichten nacheinander, im Abstand von etwa 12 Stunden vergossen werden. Bei Temperaturen über 25 °C raten wir dringend davon ab größere Schichtstärken und/oder größere Volumen in einem Arbeitsgang zu vergießen.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://media.easycomposites.co.uk/datasheets/GC-TDS-GlassCast-50-v2-Clear-Epoxy-Casting-Resin.pdf",
+      "stelle": "Easy Composites – Technical Datasheet GlassCast 50 (v2) Clear Epoxy Casting Resin, S. 2",
+      "zitat": "GlassCast 50 is a crystal clear, two-part epoxy resin designed deep section castings for projects such as wood-turning blanks, furniture like resin river tables and large castings. [...] recommend working in a consistent room temperature of 18- [...] 20°C. GlassCast 50 can be used in temperatures from 15 to 25°C [...] Never work in ambient [...] temperatures exceeding 25°C, or exceed the maximum pour depth for a given ambient temperature (as shown in the table above) otherwise the resin could dangerously overheat [...] Batch Size 500g 1kg 2kg 3kg 4kg 5kg [...] Pot Life (minutes) 60 45 25 15 10 5 [...] For thicker pours of 25mm and upwards, we recommend [...] positioning a fan to blow air over the surface of the resin. [...] 15°C 20°C 25°C [...] 50mm 40mm 30mm [...] Into a thin-walled mould <1kg [...] 25mm 25mm 18mm [...] Into wood or an insulating mould >1kg",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://media.easycomposites.eu/datasheets/GC-TDS-GlassCast-10-Clear-Epoxy-Casting-Resin.pdf",
+      "stelle": "Easy Composites – Technical Datasheet GlassCast 10 Clear Epoxy Casting Resin, S. 2",
+      "zitat": "15°C 20°C 25°C Ambient Temperature (minimum) (recommended) (maximum) Maximum Time in Pot (Pot Life) 60mins 45mins 30mins Maximum Pour Depth 10mm 10mm 6mm Initial Cure 48hrs 36hrs 24hrs",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://deu.sika.com/de/industrie/advanced-resins/kunst-und-dekoration/sikabiresin-td-transparenteepoxy-giessharze/sikabiresin-td150.html",
+      "stelle": "Sika Deutschland – Produktdatenblatt / Produktseite SikaBiresin TD150",
+      "zitat": "Topfzeit (CQP021-4) je nach Schichtstärke bei > 23 °C je nach Schichtstärke bei < 23 °C 5 Stunden 15 Stunden [...] Höhere Vergussschichtstärken erfordern entsprechend niedrigere Umgebungstemperaturen. Die maximal zulässige Schichtstärke hängt von der Raumtemperatur ab. Die nachfolgende Tabelle zeigt die erforderliche Raumtemperatur für die jeweiligen Schichtstärken (Prüfkörper: 350 mm x 300 mm). Raumtemperatur Schichtstärke 17 °C 80 mm 20 °C 45 mm 23 °C mit Ventilator 70 mm 23 °C 35 mm 26 °C 30 mm 29 °C 25 mm [...] Übermäßige Schichtstärken oder erhöhte Umgebungstemperatur können zu einer starken exothermen Reaktion führen, die nach der Aushärtung Gelbfärbung, Rissbildung oder eine ungleichmäßige Oberfläche verursachen kann. [...] Ab einem Volumen von 4 kg und einer Vergussschichtstärke von mehr als 40 mm wird empfohlen, die exotherme Temperatur zu senken. Dies kann durch den Einsatz eines Ventilators oder durch die Reduzierung der Raumtemperatur erfolgen.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://deu.sika.com/dms/getdocument.get/0fae55ca-6b90-43fa-997f-b050bcf90cdd/sikabiresin-g30.pdf",
+      "stelle": "Sika Deutschland – Produktdatenblatt SikaBiresin G30, S. 1–2",
+      "zitat": "Chemische Basis Epoxidharz, gefüllt [...] Topfzeit (CQP021-4) bei 23 °C 60 Minuten Entformzeit 16 Stunden Maximale Schichtstärke 35 mm [...] Linearer Schwund (CQP014-5) 500 x 40 x 25 mm 0,05 % A [...] CQP = Corporate Quality Procedure A) Aushärtungsbedingungen: 7 Tage bei 23 °C",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.smooth-on.com/products/epoxacast-690/",
+      "stelle": "Smooth-On – EpoxAcast 690 Clear Epoxy Casting Resin (Technical Overview)",
+      "zitat": "Pot life is 5 hours, cure time is 24 hours at room temperature - Can be fan cooled resulting in extended cure times [...] Pot Life 5 hours Cure Time 24 hours [...] Shrinkage 0.002 in./in.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://breddermann-kunstharze.de/download/PDB/Epoxidharze/E45GB.pdf",
+      "stelle": "Breddermann Kunstharze – Produktdatenblatt Epoxidharz-System E45GB, S. 1",
+      "zitat": "Niedriger Schwund [...] Topfzeit / Verarbeitungszeit [bei 20°C] 45 min (100g) Entformbar [bei 20°C] 48 h Endfest [bei 20°C] 7d Verarbeitungstemperatur (optimal) 20 °C - 25 °C",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.easycomposites.co.uk/glasscast-50-plus-clear-epoxy-casting-resin",
+      "stelle": "Easy Composites – GlassCast 50 PLUS Clear Epoxy Casting Resin (Produktbeschreibung)",
+      "zitat": "80mm thick castings in a single pour when using thin walled silicone moulds 50mm layers into wood for deep pour river tables [...] 100% solids - zero shrinkage",
+      "abgerufen": "2027-01-01"
+    }
+  ],
+  "begruendung": "Weil die Vernetzungsreaktion von Epoxidharz exotherm verläuft und größere Schichtdicken oder Ansatzmengen sowie isolierende Formen die Wärmeabfuhr verschlechtern, beschleunigt sich die Reaktion im Kern exponentiell, bis Überhitzung zu Verfärbung, Rissen, welliger Oberfläche und verstärktem Schwund führt (Quelle 1, Quelle 2, Quelle 4). Niedrigere Raumtemperatur, kleinere Volumina oder ein Ventilator über der Oberfläche senken die Reaktionstemperatur (Quelle 1, Quelle 2, Quelle 4).",
+  "ausnahmen": "(1) Einfluss der Form-Wärmeleitfähigkeit und Luftkühlung: In wärmeisolierenden Holzformen > 1 kg ist die zulässige Schichtdicke deutlich kleiner als in dünnwandigen Formen < 1 kg (GlassCast 50 v2: 25 statt 50 mm bei 15 °C, 25 statt 40 mm bei 20 °C, 18 statt 30 mm bei 25 °C), während aktive Ventilatorkühlung über der Oberfläche die zulässige Dicke deutlich erhöht (SikaBiresin TD150 bei 23 °C: 70 mm mit Ventilator statt 35 mm ohne) (Quelle 2, Quelle 4). (2) Temperaturabhängigkeit: Bei erhöhter Raumtemperatur sinken Topfzeit und maximal zulässige Schichtdicke drastisch; oberhalb von 25 °C darf z. B. GlassCast 10/50 v2 nicht verarbeitet werden und R&G rät von größeren Schichtstärken ab (Quelle 1, Quelle 2, Quelle 3). (3) Schwund bei Überhitzung: Der geringe Schwund von Epoxid-Gießharzen (z. B. 0,05 % bei SikaBiresin G30, 0,002 in./in. bei EpoxAcast 690) gilt nur bei kontrollierter Aushärtung; exotherme Überhitzung verursacht verstärkten Schwund (Quelle 1, Quelle 5, Quelle 6).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "silikonform_wandstaerke_formkasten_abstand"
+    }
+  ]
+}

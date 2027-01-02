@@ -3,276 +3,6 @@
   "aussage": "Für Schaftschrauben mit Regelgewinde bei Reibungszahl 0,14 betragen die Vorspannkräfte und Anziehdrehmomente für 8.8, 10.9 und 12.9: M4: FV = 4,30 kN / 6,30 kN / 7,40 kN; MA = 3,3 Nm / 4,8 Nm / 5,6 Nm. M5: FV = 7,0 kN / 10,3 kN / 12,0 kN; MA = 6,5 Nm / 9,5 Nm / 11,2 Nm. M6: FV = 9,90 kN / 14,5 kN / 17,0 kN; MA = 11,3 Nm / 16,5 Nm / 19,3 Nm. M8: FV = 18,1 kN / 26,6 kN / 31,1 kN; MA = 27,3 Nm / 40,1 Nm / 46,9 Nm. M10: FV = 28,8 kN / 42,2 kN / 49,4 kN; MA = 54,0 Nm / 79,0 Nm / 93,0 Nm. M12: FV = 41,9 kN / 61,5 kN / 72,0 kN; MA = 93,0 Nm / 137,0 Nm / 160,0 Nm. M14: FV = 57,5 kN / 84,4 kN / 98,8 kN; MA = 148,0 Nm / 218,0 Nm / 255,0 Nm. M16: FV = 78,8 kN / 115,7 kN / 135,4 kN; MA = 230,0 Nm / 338,0 Nm / 395,0 Nm. M20: FV = 127,0 kN / 181,0 kN / 212,0 kN; MA = 464,0 Nm / 661,0 Nm / 773,0 Nm.",
   "werte": [
     {
-      "name": "Anziehdrehmoment M4 8.8",
-      "wert": 3.3,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M4 10.9",
-      "wert": 4.8,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M4 12.9",
-      "wert": 5.6,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M4 8.8",
-      "wert": 4.3,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M4 10.9",
-      "wert": 6.3,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M4 12.9",
-      "wert": 7.4,
-      "einheit": "kN"
-    },
-    {
-      "name": "Anziehdrehmoment M5 8.8",
-      "wert": 6.5,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M5 10.9",
-      "wert": 9.5,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M5 12.9",
-      "wert": 11.2,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M5 8.8",
-      "wert": 7.0,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M5 10.9",
-      "wert": 10.3,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M5 12.9",
-      "wert": 12.0,
-      "einheit": "kN"
-    },
-    {
-      "name": "Anziehdrehmoment M6 8.8",
-      "wert": 11.3,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M6 10.9",
-      "wert": 16.5,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M6 12.9",
-      "wert": 19.3,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M6 8.8",
-      "wert": 9.9,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M6 10.9",
-      "wert": 14.5,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M6 12.9",
-      "wert": 17.0,
-      "einheit": "kN"
-    },
-    {
-      "name": "Anziehdrehmoment M8 8.8",
-      "wert": 27.3,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M8 10.9",
-      "wert": 40.1,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M8 12.9",
-      "wert": 46.9,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M8 8.8",
-      "wert": 18.1,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M8 10.9",
-      "wert": 26.6,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M8 12.9",
-      "wert": 31.1,
-      "einheit": "kN"
-    },
-    {
-      "name": "Anziehdrehmoment M10 8.8",
-      "wert": 54.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M10 10.9",
-      "wert": 79.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M10 12.9",
-      "wert": 93.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M10 8.8",
-      "wert": 28.8,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M10 10.9",
-      "wert": 42.2,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M10 12.9",
-      "wert": 49.4,
-      "einheit": "kN"
-    },
-    {
-      "name": "Anziehdrehmoment M12 8.8",
-      "wert": 93.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M12 10.9",
-      "wert": 137.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M12 12.9",
-      "wert": 160.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M12 8.8",
-      "wert": 41.9,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M12 10.9",
-      "wert": 61.5,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M12 12.9",
-      "wert": 72.0,
-      "einheit": "kN"
-    },
-    {
-      "name": "Anziehdrehmoment M14 8.8",
-      "wert": 148.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M14 10.9",
-      "wert": 218.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M14 12.9",
-      "wert": 255.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M14 8.8",
-      "wert": 57.5,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M14 10.9",
-      "wert": 84.4,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M14 12.9",
-      "wert": 98.8,
-      "einheit": "kN"
-    },
-    {
-      "name": "Anziehdrehmoment M16 8.8",
-      "wert": 230.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M16 10.9",
-      "wert": 338.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M16 12.9",
-      "wert": 395.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M16 8.8",
-      "wert": 78.8,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M16 10.9",
-      "wert": 115.7,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M16 12.9",
-      "wert": 135.4,
-      "einheit": "kN"
-    },
-    {
-      "name": "Anziehdrehmoment M20 8.8",
-      "wert": 464.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M20 10.9",
-      "wert": 661.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Anziehdrehmoment M20 12.9",
-      "wert": 773.0,
-      "einheit": "Nm"
-    },
-    {
-      "name": "Montagevorspannkraft M20 8.8",
-      "wert": 127.0,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M20 10.9",
-      "wert": 181.0,
-      "einheit": "kN"
-    },
-    {
-      "name": "Montagevorspannkraft M20 12.9",
-      "wert": 212.0,
-      "einheit": "kN"
-    },
-    {
       "name": "Reibungszahl µges",
       "wert": 0.14,
       "einheit": ""
@@ -320,5 +50,205 @@
   "ausnahmen": "",
   "haerte": "hinweis",
   "pruefstatus": "automatisch",
-  "beziehungen": []
+  "beziehungen": [],
+  "tabelle": {
+    "norm": "VDI 2230-1",
+    "kurzname": "Anziehdrehmoment und Vorspannkraft (µges = 0,14)",
+    "alias": [
+      "VDI 2230",
+      "Anziehdrehmoment",
+      "Vorspannkraft",
+      "Schraubenanziehmoment"
+    ],
+    "schluessel": [
+      {
+        "spalte": "groesse",
+        "name": "Gewindegröße",
+        "einheit": "",
+        "art": "exakt"
+      },
+      {
+        "spalte": "festigkeitsklasse",
+        "name": "Festigkeitsklasse",
+        "einheit": "",
+        "art": "exakt"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "MA",
+        "name": "Anziehdrehmoment",
+        "einheit": "Nm"
+      },
+      {
+        "spalte": "FV",
+        "name": "Montagevorspannkraft",
+        "einheit": "kN"
+      }
+    ],
+    "zeilen": [
+      {
+        "groesse": "M4",
+        "festigkeitsklasse": "8.8",
+        "MA": 3.3,
+        "FV": 4.3
+      },
+      {
+        "groesse": "M4",
+        "festigkeitsklasse": "10.9",
+        "MA": 4.8,
+        "FV": 6.3
+      },
+      {
+        "groesse": "M4",
+        "festigkeitsklasse": "12.9",
+        "MA": 5.6,
+        "FV": 7.4
+      },
+      {
+        "groesse": "M5",
+        "festigkeitsklasse": "8.8",
+        "MA": 6.5,
+        "FV": 7.0
+      },
+      {
+        "groesse": "M5",
+        "festigkeitsklasse": "10.9",
+        "MA": 9.5,
+        "FV": 10.3
+      },
+      {
+        "groesse": "M5",
+        "festigkeitsklasse": "12.9",
+        "MA": 11.2,
+        "FV": 12.0
+      },
+      {
+        "groesse": "M6",
+        "festigkeitsklasse": "8.8",
+        "MA": 11.3,
+        "FV": 9.9
+      },
+      {
+        "groesse": "M6",
+        "festigkeitsklasse": "10.9",
+        "MA": 16.5,
+        "FV": 14.5
+      },
+      {
+        "groesse": "M6",
+        "festigkeitsklasse": "12.9",
+        "MA": 19.3,
+        "FV": 17.0
+      },
+      {
+        "groesse": "M8",
+        "festigkeitsklasse": "8.8",
+        "MA": 27.3,
+        "FV": 18.1
+      },
+      {
+        "groesse": "M8",
+        "festigkeitsklasse": "10.9",
+        "MA": 40.1,
+        "FV": 26.6
+      },
+      {
+        "groesse": "M8",
+        "festigkeitsklasse": "12.9",
+        "MA": 46.9,
+        "FV": 31.1
+      },
+      {
+        "groesse": "M10",
+        "festigkeitsklasse": "8.8",
+        "MA": 54.0,
+        "FV": 28.8
+      },
+      {
+        "groesse": "M10",
+        "festigkeitsklasse": "10.9",
+        "MA": 79.0,
+        "FV": 42.2
+      },
+      {
+        "groesse": "M10",
+        "festigkeitsklasse": "12.9",
+        "MA": 93.0,
+        "FV": 49.4
+      },
+      {
+        "groesse": "M12",
+        "festigkeitsklasse": "8.8",
+        "MA": 93.0,
+        "FV": 41.9
+      },
+      {
+        "groesse": "M12",
+        "festigkeitsklasse": "10.9",
+        "MA": 137.0,
+        "FV": 61.5
+      },
+      {
+        "groesse": "M12",
+        "festigkeitsklasse": "12.9",
+        "MA": 160.0,
+        "FV": 72.0
+      },
+      {
+        "groesse": "M14",
+        "festigkeitsklasse": "8.8",
+        "MA": 148.0,
+        "FV": 57.5
+      },
+      {
+        "groesse": "M14",
+        "festigkeitsklasse": "10.9",
+        "MA": 218.0,
+        "FV": 84.4
+      },
+      {
+        "groesse": "M14",
+        "festigkeitsklasse": "12.9",
+        "MA": 255.0,
+        "FV": 98.8
+      },
+      {
+        "groesse": "M16",
+        "festigkeitsklasse": "8.8",
+        "MA": 230.0,
+        "FV": 78.8
+      },
+      {
+        "groesse": "M16",
+        "festigkeitsklasse": "10.9",
+        "MA": 338.0,
+        "FV": 115.7
+      },
+      {
+        "groesse": "M16",
+        "festigkeitsklasse": "12.9",
+        "MA": 395.0,
+        "FV": 135.4
+      },
+      {
+        "groesse": "M20",
+        "festigkeitsklasse": "8.8",
+        "MA": 464.0,
+        "FV": 127.0
+      },
+      {
+        "groesse": "M20",
+        "festigkeitsklasse": "10.9",
+        "MA": 661.0,
+        "FV": 181.0
+      },
+      {
+        "groesse": "M20",
+        "festigkeitsklasse": "12.9",
+        "MA": 773.0,
+        "FV": 212.0
+      }
+    ]
+  }
 }

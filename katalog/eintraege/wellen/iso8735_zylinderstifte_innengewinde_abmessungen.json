@@ -4,212 +4,10 @@
   "werte": [
     {
       "name": "Genormter Nenndurchmesserbereich d nach DIN EN ISO 8735 (fasten.it)",
-      "bereich": [6, 50],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 6 mm: Auszugs-Innengewinde d2",
-      "wert": "M4",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 6 mm: Gewindetiefe t1",
-      "wert": 6,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 6 mm: Mindesttiefe Gewindekernloch t2 min",
-      "wert": 10,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 6 mm: Schutzsenkung Durchmesser d3",
-      "wert": 4.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 6 mm: Schutzsenkung Tiefe t3 (l4 / h)",
-      "wert": 1,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 8 mm: Auszugs-Innengewinde d2",
-      "wert": "M5",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 8 mm: Gewindetiefe t1",
-      "wert": 8,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 8 mm: Mindesttiefe Gewindekernloch t2 min",
-      "wert": 12,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 8 mm: Schutzsenkung Durchmesser d3",
-      "wert": 5.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 8 mm: Schutzsenkung Tiefe t3 (l4 / h)",
-      "wert": 1.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 10 mm: Auszugs-Innengewinde d2",
-      "wert": "M6",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 10 mm: Gewindetiefe t1",
-      "wert": 10,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 10 mm: Mindesttiefe Gewindekernloch t2 min",
-      "wert": 16,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 10 mm: Schutzsenkung Durchmesser d3 (Ganter/Elesa 6,4 mm; MAKE AG 6,3 mm)",
-      "bereich": [6.3, 6.4],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 10 mm: Schutzsenkung Tiefe t3 (l4 / h)",
-      "wert": 1.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 12 mm: Auszugs-Innengewinde d2",
-      "wert": "M6",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 12 mm: Gewindetiefe t1 (DIN/ISO-Tabellen 10 mm; Ganter/MAKE AG 12 mm)",
-      "bereich": [10, 12],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 12 mm: Mindesttiefe Gewindekernloch t2 min (DIN/ISO 16 mm; MAKE AG 18 mm)",
-      "bereich": [16, 18],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 12 mm: Schutzsenkung Durchmesser d3 (Ganter/Elesa 6,4 mm; MAKE AG 6,3 mm)",
-      "bereich": [6.3, 6.4],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 12 mm: Schutzsenkung Tiefe t3 (l4 / h)",
-      "wert": 1.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 14 mm: Auszugs-Innengewinde d2",
-      "wert": "M8",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 14 mm: Gewindetiefe t1",
-      "wert": 12,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 14 mm: Mindesttiefe Gewindekernloch t2 min",
-      "wert": 20,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 14 mm: Schutzsenkung Tiefe t3 (fasten.it DIN 7979)",
-      "wert": 1.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 16 mm: Auszugs-Innengewinde d2",
-      "wert": "M8",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 16 mm: Gewindetiefe t1 (DIN/ISO-Tabellen 12 mm; Ganter/MAKE AG 16 mm)",
-      "bereich": [12, 16],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 16 mm: Mindesttiefe Gewindekernloch t2 min (DIN/ISO 20 mm; MAKE AG 23 mm)",
-      "bereich": [20, 23],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 16 mm: Schutzsenkung Durchmesser d3 (Ganter/Elesa 8,4 mm; MAKE AG 8,3 mm)",
-      "bereich": [8.3, 8.4],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 16 mm: Schutzsenkung Tiefe t3 (Ganter/Elesa 1,5 mm; MAKE AG 1,6 mm)",
-      "bereich": [1.5, 1.6],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 20 mm: Auszugs-Innengewinde d2",
-      "wert": "M10",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 20 mm: Gewindetiefe t1 (DIN/ISO-Tabellen 16 mm; Ganter/MAKE AG 20 mm)",
-      "bereich": [16, 20],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 20 mm: Mindesttiefe Gewindekernloch t2 min (DIN/ISO 25 mm; MAKE AG 27 mm)",
-      "bereich": [25, 27],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 20 mm: Schutzsenkung Durchmesser d3 (Ganter/Elesa 10,5 mm; MAKE AG 10,3 mm)",
-      "bereich": [10.3, 10.5],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 20 mm: Schutzsenkung Tiefe t3 (Ganter/Elesa 1,5 mm; MAKE AG 1,6 mm)",
-      "bereich": [1.5, 1.6],
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 25 mm: Auszugs-Innengewinde d2",
-      "wert": "M16",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 25 mm: Gewindetiefe t1",
-      "wert": 24,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 25 mm: Mindesttiefe Gewindekernloch t2 min",
-      "wert": 34,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 25 mm: Schutzsenkung Tiefe t3 (fasten.it DIN 7979)",
-      "wert": 2,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 30 und 40 mm: Auszugs-Innengewinde d2",
-      "wert": "M20",
-      "einheit": ""
-    },
-    {
-      "name": "d1 = 30 und 40 mm: Gewindetiefe t1",
-      "wert": 30,
-      "einheit": "mm"
-    },
-    {
-      "name": "d1 = 30 und 40 mm: Mindesttiefe Gewindekernloch t2 min",
-      "wert": 42,
+      "bereich": [
+        6,
+        50
+      ],
       "einheit": "mm"
     }
   ],
@@ -321,5 +119,166 @@
       "typ": "gilt_fuer",
       "ziel": "iso2338_zylinderstifte_bohrung_passung_festsitz"
     }
-  ]
+  ],
+  "tabelle": {
+    "norm": "DIN EN ISO 8735",
+    "kurzname": "Zylinderstifte mit Innengewinde – Abmessungen",
+    "alias": [
+      "ISO 8735",
+      "DIN 7979",
+      "DIN 7979 Form D",
+      "Zylinderstift Innengewinde"
+    ],
+    "schluessel": [
+      {
+        "spalte": "d1",
+        "name": "Nenndurchmesser",
+        "einheit": "mm",
+        "art": "exakt"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "d2",
+        "name": "Auszugs-Innengewinde",
+        "einheit": ""
+      },
+      {
+        "spalte": "t1",
+        "name": "Gewindetiefe",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "t2_min",
+        "name": "Mindesttiefe Gewindekernloch",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "d3",
+        "name": "Schutzsenkung Durchmesser",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "t3",
+        "name": "Schutzsenkung Tiefe",
+        "einheit": "mm"
+      }
+    ],
+    "zeilen": [
+      {
+        "d1": 6,
+        "d2": "M4",
+        "t1": 6,
+        "t2_min": 10,
+        "d3": 4.3,
+        "t3": 1
+      },
+      {
+        "d1": 8,
+        "d2": "M5",
+        "t1": 8,
+        "t2_min": 12,
+        "d3": 5.3,
+        "t3": 1.2
+      },
+      {
+        "d1": 10,
+        "d2": "M6",
+        "t1": 10,
+        "t2_min": 16,
+        "d3": [
+          6.3,
+          6.4
+        ],
+        "t3": 1.2,
+        "hinweis": "Keine zulässige Spanne, sondern abweichende Katalogangaben: d3 = 6,4 mm (Ganter/Elesa) vs. 6,3 mm (MAKE AG)."
+      },
+      {
+        "d1": 12,
+        "d2": "M6",
+        "t1": [
+          10,
+          12
+        ],
+        "t2_min": [
+          16,
+          18
+        ],
+        "d3": [
+          6.3,
+          6.4
+        ],
+        "t3": 1.2,
+        "hinweis": "Keine zulässige Spanne, sondern Norm-/Standardtabellen vs. Hersteller: t1 = 10 mm (Schrauben-Lexikon/Wegertseder/Reyher/Elesa/fasten.it) vs. 12 mm (Ganter/MAKE AG); t2_min = 16 mm vs. 18 mm (MAKE AG); d3 = 6,4 mm (Ganter/Elesa) vs. 6,3 mm (MAKE AG)."
+      },
+      {
+        "d1": 14,
+        "d2": "M8",
+        "t1": 12,
+        "t2_min": 20,
+        "t3": 1.2
+      },
+      {
+        "d1": 16,
+        "d2": "M8",
+        "t1": [
+          12,
+          16
+        ],
+        "t2_min": [
+          20,
+          23
+        ],
+        "d3": [
+          8.3,
+          8.4
+        ],
+        "t3": [
+          1.5,
+          1.6
+        ],
+        "hinweis": "Keine zulässige Spanne, sondern Norm-/Standardtabellen vs. Hersteller: t1 = 12 mm (Schrauben-Lexikon/Wegertseder/Reyher/Elesa/fasten.it) vs. 16 mm (Ganter/MAKE AG); t2_min = 20 mm vs. 23 mm (MAKE AG); d3 = 8,4 mm (Ganter/Elesa) vs. 8,3 mm (MAKE AG); t3 = 1,5 mm vs. 1,6 mm (MAKE AG)."
+      },
+      {
+        "d1": 20,
+        "d2": "M10",
+        "t1": [
+          16,
+          20
+        ],
+        "t2_min": [
+          25,
+          27
+        ],
+        "d3": [
+          10.3,
+          10.5
+        ],
+        "t3": [
+          1.5,
+          1.6
+        ],
+        "hinweis": "Keine zulässige Spanne, sondern Norm-/Standardtabellen vs. Hersteller: t1 = 16 mm (Schrauben-Lexikon/Wegertseder/Reyher/Elesa/fasten.it) vs. 20 mm (Ganter/MAKE AG); t2_min = 25 mm vs. 27 mm (MAKE AG); d3 = 10,5 mm (Ganter/Elesa) vs. 10,3 mm (MAKE AG); t3 = 1,5 mm vs. 1,6 mm (MAKE AG)."
+      },
+      {
+        "d1": 25,
+        "d2": "M16",
+        "t1": 24,
+        "t2_min": 34,
+        "t3": 2
+      },
+      {
+        "d1": 30,
+        "d2": "M20",
+        "t1": 30,
+        "t2_min": 42
+      },
+      {
+        "d1": 40,
+        "d2": "M20",
+        "t1": 30,
+        "t2_min": 42
+      }
+    ]
+  }
 }

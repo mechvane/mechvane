@@ -16,176 +16,6 @@
       "name": "Korrekturfaktor der Tabellen-Ablösedrehzahl bei Ringen aus Bronze statt Stahl (Seeger-Orbis 7.2)",
       "wert": 0.7,
       "einheit": ""
-    },
-    {
-      "name": "DIN 471 A 3 (d1 = 3 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 360,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 4 (d1 = 4 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 211,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 6 (d1 = 6 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 114,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 8 (d1 = 8 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 96,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 10 (d1 = 10 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 84,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 12 (d1 = 12 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 75,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 15 (d1 = 15 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 50,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 20 (d1 = 20 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 32,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 25 (d1 = 25 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 25,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 30 (d1 = 30 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 19,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 35 (d1 = 35 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 16,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 40 (d1 = 40 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 14,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 50 (d1 = 50 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 11,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 60 (d1 = 60 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 8,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 70 (d1 = 70 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 7,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 80 (d1 = 80 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 6,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 90 (d1 = 90 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 5,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 471 A 100 (d1 = 100 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 4,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 1,2 (Welle d1 = 1,4..2,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 47,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 1,5 (Welle d1 = 2,0..2,5 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 42,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 1,9 (Welle d1 = 2,5..3,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 40,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 2,3 (Welle d1 = 3,0..4,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 38,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 3,2 (Welle d1 = 4,0..5,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 35,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 4,0 (Welle d1 = 5,0..7,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 32,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 5,0 (Welle d1 = 6,0..8,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 28,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 6,0 (Welle d1 = 7,0..9,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 25,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 7,0 (Welle d1 = 8,0..11,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 22,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 8,0 (Welle d1 = 9,0..12,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 20,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 9,0 (Welle d1 = 10,0..14,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 17,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 10,0 (Welle d1 = 11,0..15,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 15,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 12,0 (Welle d1 = 13,0..18,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 13,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 15,0 (Welle d1 = 16,0..24,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 11,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 19,0 (Welle d1 = 20,0..31,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 8,
-      "einheit": "x1000 1/min"
-    },
-    {
-      "name": "DIN 6799 RA 24,0 (Welle d1 = 25,0..38,0 mm): Ablösedrehzahl n_abl (Stahl)",
-      "wert": 6,
-      "einheit": "x1000 1/min"
     }
   ],
   "geltungsbereich": {
@@ -260,5 +90,315 @@
       "typ": "gilt_fuer",
       "ziel": "sicherungsscheibe_din6799_sicherungsring_din471_auswahl_axialkraft"
     }
-  ]
+  ],
+  "tabelle": {
+    "norm": "DIN 471 / DIN 6799",
+    "kurzname": "Ablösedrehzahl Sicherungsringe und Sicherungsscheiben (Federstahl)",
+    "alias": [
+      "DIN 471 Ablösedrehzahl",
+      "DIN 6799 Ablösedrehzahl",
+      "Ablösedrehzahl"
+    ],
+    "schluessel": [
+      {
+        "spalte": "norm",
+        "name": "Norm",
+        "einheit": "",
+        "art": "exakt"
+      },
+      {
+        "spalte": "nenngroesse",
+        "name": "Nennmaß (d1 bei DIN 471, d2 bei DIN 6799)",
+        "einheit": "mm",
+        "art": "exakt"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "bezeichnung",
+        "name": "Bezeichnung",
+        "einheit": ""
+      },
+      {
+        "spalte": "d1",
+        "name": "Wellendurchmesserbereich (DIN 6799)",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "n_abl",
+        "name": "Ablösedrehzahl (Federstahl)",
+        "einheit": "x1000 1/min"
+      }
+    ],
+    "zeilen": [
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 3,
+        "bezeichnung": "A 3",
+        "n_abl": 360
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 4,
+        "bezeichnung": "A 4",
+        "n_abl": 211
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 6,
+        "bezeichnung": "A 6",
+        "n_abl": 114
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 8,
+        "bezeichnung": "A 8",
+        "n_abl": 96
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 10,
+        "bezeichnung": "A 10",
+        "n_abl": 84
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 12,
+        "bezeichnung": "A 12",
+        "n_abl": 75
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 15,
+        "bezeichnung": "A 15",
+        "n_abl": 50
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 20,
+        "bezeichnung": "A 20",
+        "n_abl": 32
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 25,
+        "bezeichnung": "A 25",
+        "n_abl": 25
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 30,
+        "bezeichnung": "A 30",
+        "n_abl": 19
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 35,
+        "bezeichnung": "A 35",
+        "n_abl": 16
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 40,
+        "bezeichnung": "A 40",
+        "n_abl": 14
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 50,
+        "bezeichnung": "A 50",
+        "n_abl": 11
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 60,
+        "bezeichnung": "A 60",
+        "n_abl": 8
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 70,
+        "bezeichnung": "A 70",
+        "n_abl": 7
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 80,
+        "bezeichnung": "A 80",
+        "n_abl": 6
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 90,
+        "bezeichnung": "A 90",
+        "n_abl": 5
+      },
+      {
+        "norm": "DIN 471",
+        "nenngroesse": 100,
+        "bezeichnung": "A 100",
+        "n_abl": 4
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 1.2,
+        "bezeichnung": "RA 1,2",
+        "d1": [
+          1.4,
+          2
+        ],
+        "n_abl": 47
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 1.5,
+        "bezeichnung": "RA 1,5",
+        "d1": [
+          2,
+          2.5
+        ],
+        "n_abl": 42
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 1.9,
+        "bezeichnung": "RA 1,9",
+        "d1": [
+          2.5,
+          3
+        ],
+        "n_abl": 40
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 2.3,
+        "bezeichnung": "RA 2,3",
+        "d1": [
+          3,
+          4
+        ],
+        "n_abl": 38
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 3.2,
+        "bezeichnung": "RA 3,2",
+        "d1": [
+          4,
+          5
+        ],
+        "n_abl": 35
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 4,
+        "bezeichnung": "RA 4,0",
+        "d1": [
+          5,
+          7
+        ],
+        "n_abl": 32
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 5,
+        "bezeichnung": "RA 5,0",
+        "d1": [
+          6,
+          8
+        ],
+        "n_abl": 28
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 6,
+        "bezeichnung": "RA 6,0",
+        "d1": [
+          7,
+          9
+        ],
+        "n_abl": 25
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 7,
+        "bezeichnung": "RA 7,0",
+        "d1": [
+          8,
+          11
+        ],
+        "n_abl": 22
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 8,
+        "bezeichnung": "RA 8,0",
+        "d1": [
+          9,
+          12
+        ],
+        "n_abl": 20
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 9,
+        "bezeichnung": "RA 9,0",
+        "d1": [
+          10,
+          14
+        ],
+        "n_abl": 17
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 10,
+        "bezeichnung": "RA 10,0",
+        "d1": [
+          11,
+          15
+        ],
+        "n_abl": 15
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 12,
+        "bezeichnung": "RA 12,0",
+        "d1": [
+          13,
+          18
+        ],
+        "n_abl": 13
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 15,
+        "bezeichnung": "RA 15,0",
+        "d1": [
+          16,
+          24
+        ],
+        "n_abl": 11
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 19,
+        "bezeichnung": "RA 19,0",
+        "d1": [
+          20,
+          31
+        ],
+        "n_abl": 8
+      },
+      {
+        "norm": "DIN 6799",
+        "nenngroesse": 24,
+        "bezeichnung": "RA 24,0",
+        "d1": [
+          25,
+          38
+        ],
+        "n_abl": 6
+      }
+    ]
+  }
 }

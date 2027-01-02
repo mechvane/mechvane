@@ -40,6 +40,14 @@
     {
       "number": 23888,
       "follow_up": "Hole Series (eine Leitbohrung durch mehrere Körper, je Körper eigener Lochtyp): prüfen, ob das Plugin mechvane-bolted (#222) und mechvane/bolted.py die Bohrungen damit anlegen können, statt eine je Platte"
+    },
+    {
+      "number": 35991,
+      "follow_up": "PR: freiwillige Ordner für Plugins (deferred-folders@0.1). Gemergt: die zwei Katalog-Pakete zu einem zusammenführen (#601). Ohne Merge geschlossen: dem Nutzer vorschlagen, es selbst zu beanspruchen (Nutzer 2027-01-02: vorgemerkt)"
+    },
+    {
+      "number": 35989,
+      "follow_up": "PR, Grundlage von 35991: Ordner nach der Installation ändern, fehlende Freigabe als abfangbarer Fehler (folder-errors@0.1). Gemergt: prüfen, ob `connect` im Katalog-Plugin entfallen kann (#601)"
     }
   ]
 }

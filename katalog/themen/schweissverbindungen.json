@@ -247,8 +247,9 @@
       "id": "f28",
       "frage": "Wie werden Abstand und erforderliches Flächenträgheitsmoment von Versteifungsringen bei Zylinderschalen unter äußerem Überdruck nach AD 2000-Merkblatt B6 festgelegt?",
       "art": "berechnung",
-      "status": "offen",
-      "eintraege": []
+      "status": "keine_quelle",
+      "eintraege": [],
+      "notiz": "AD 2000-Merkblatt B6 (Ausgabe 2020-01) ist ein urheberrechtlich geschütztes, kostenpflichtiges Regelwerk (dinmedia.de / ad-2000-online.de); frei zugängliche Quellen (palatschew.de, lv-soft.net, studioalicino.it, bge-technology.de, p3engineering.com) nennen nur qualitative Grundlagen wie wirksame Mantelbreite und Nachweise gegen elastisches Einbeulen bzw. plastisches Verformen, veröffentlichen jedoch keine geschlossenen Gleichungen für Ringabstand und erforderliches Flächenträgheitsmoment, und Hochschul-PDFs auf opus4.kobv.de sind durch einen Proof-of-Work-Botschutz nicht abrufbar."
     },
     {
       "id": "f29",

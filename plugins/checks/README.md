@@ -121,7 +121,7 @@ das Plugin pro Klick neu startet und es kein `ui.get-data` gibt.
 
 - **Ausgabe für Agenten unverändert:** `all-rules` gibt dasselbe JSON zurück (einzige Ausnahme: `source` bei `cnc_alu` und `min_wall_thickness`, siehe unten); die `ui.*`-Aufrufe sind best effort (Fehler werden ignoriert, ein
   Lauf ohne Fenster funktioniert wie bisher). Das Tor (`gate.py`) vergleicht weiter gegen `design_rules.check`.
-- **WIT:** `wit/plugin.wit` stammt vom Tag v0.66.0 und bleibt bewusst darauf: v0.67.0 fügt nur `ui-v2` und weitere Worlds hinzu, nichts Benutztes ändert sich; `plugin.check` und `gate.py` laufen gegen 0.67, 0.68, 0.69.1 und 0.73.0 grün (WIT in v0.68.0, v0.69.1 und v0.73.0 unverändert) (gegenüber dem früheren 0.50-WIT neu: `screen@0.1` und `control.usage`, beides additiv und vom Plugin nicht benutzt; die Recherche vom
+- **WIT:** `wit/plugin.wit` stammt vom Tag v0.66.0 und bleibt bewusst darauf: v0.67.0 fügt nur `ui-v2` und weitere Worlds hinzu, nichts Benutztes ändert sich; `plugin.check` und `gate.py` laufen gegen 0.67, 0.68, 0.69.1, 0.73.0 und 0.80.0 grün (WIT in v0.68.0, v0.69.1 und v0.73.0 unverändert) (gegenüber dem früheren 0.50-WIT neu: `screen@0.1` und `control.usage`, beides additiv und vom Plugin nicht benutzt; die Recherche vom
   2026-12-14 hielt 0.63 bis 0.66 irrtümlich für bytegleich, es gilt bis 0.65).
 - **Quelle je Profil:** `design_profiles.json` kann je Profil und Regel eine andere Quelle desselben Katalogeintrags wählen (`source_select`:
   `url`, `titel_contains`). Für `cnc_alu` zeigt `min_wall_thickness` damit Protolabs-Zitat und den CNC-Satz der Aussage statt des FDM-Textes;

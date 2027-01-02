@@ -1,0 +1,116 @@
+{
+  "id": "silikonform_wandstaerke_formkasten_abstand",
+  "aussage": "Bei gegossenen Silikon-Blockformen (RTV-2-Silikone, für Formen meist Shore A 20 bis 30 (Quelle 4), sowie Platinsilikone wie PlatSil 73-25 und 73-40) bestimmt der Abstand zwischen Masterteil und Formkastenwand sowie der Überstand über dem höchsten Punkt des Masterteils die Formwandstärke: Soll die Silikonform beim Abgießen ohne stützenden Formkasten maßhaltig bleiben und sich nicht verformen, empfiehlt Polytek rundum zu allen Seiten (außer einer für eine offene Gießöffnung bündig anliegenden Modellbasis) sowie oberhalb des Modells mindestens 1/2 Zoll (ca. 12,7 mm) Silikondicke (Quelle 1, Quelle 2). Swiss Composite gibt für Silikon-Haut- oder Innenformen, die handhabbar sein und eine gewisse Standfestigkeit haben sollen, als Richtwert ca. 10 mm Wandstärke für kleine bis normale Teile (bei sehr kleinen Teilen etwas weniger) und 20 bis 30 mm für riesige Teile an und empfiehlt einen möglichst engen Formkragen, um Silikonmasse zu sparen und die Entformungselastizität zu erhalten (Quelle 3). Für Streich- oder Spachtelformen aus RTV-2-Silikon, die fast immer eine Stützform (Mutterform) benötigen, nennt Silicones and More Gesamtwandstärken von 4 bis 6 mm (kleines Objekt bis 15 cm), 6 bis 10 mm (mittelgroßes Objekt) bzw. 8 bis 15 mm (großes Objekt mit Verstärkung) und 10 bis 15 mm für Beton- oder steinartige Abgüsse (Quelle 4).",
+  "werte": [
+    {
+      "name": "Mindestabstand Masterteil zu Formkastenwand und -oberkante (Blockform ohne Stützform, PlatSil 73-25 / 73-40; laut Quelle ½ Zoll, ca. 12,7 mm)",
+      "wert": 0.5,
+      "einheit": "inch"
+    },
+    {
+      "name": "Richtwert Wandstärke Silikon-Haut- oder Innenform für kleine bis normale Teile (RTV-Silikon)",
+      "wert": 10,
+      "einheit": "mm"
+    },
+    {
+      "name": "Richtwert Wandstärke Silikonform für riesige Teile (RTV-Silikon)",
+      "bereich": [
+        20,
+        30
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Übliche Silikonhärte für Formenbau-Streichformen (RTV-2-Silikonkautschuk)",
+      "bereich": [
+        20,
+        30
+      ],
+      "einheit": "Shore A"
+    },
+    {
+      "name": "Empfohlene Gesamtwandstärke Streichform kleines Objekt bis 15 cm (RTV-2-Silikon mit Stützform)",
+      "bereich": [
+        4,
+        6
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlene Gesamtwandstärke Streichform mittelgroßes Objekt (RTV-2-Silikon mit Stützform)",
+      "bereich": [
+        6,
+        10
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlene Gesamtwandstärke Streichform großes Objekt mit Verstärkung (RTV-2-Silikon mit Stützform)",
+      "bereich": [
+        8,
+        15
+      ],
+      "einheit": "mm"
+    },
+    {
+      "name": "Empfohlene Gesamtwandstärke Streichform für Beton- oder steinartige Abgüsse (RTV-2-Silikon mit Stützform)",
+      "bereich": [
+        10,
+        15
+      ],
+      "einheit": "mm"
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [
+      "RTV-2-Silikonkautschuk",
+      "Additionssilikon (Platinsilikon)",
+      "Kondensationssilikon"
+    ],
+    "verfahren": [
+      "Silikonformenbau",
+      "Blockguss",
+      "Streichform"
+    ],
+    "feature": [
+      "Formkasten",
+      "Formkragen",
+      "Formwandstärke",
+      "Stützform"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "hersteller",
+  "quellen": [
+    {
+      "url": "https://polytek.com/blog/how-to-make-a-one-piece-silicone-rubber-block-mold/",
+      "stelle": "Polytek Tutorial – How to Make a One-Piece Silicone Rubber Block Mold (Step One: Select Containment Area, PlatSil 73-40)",
+      "zitat": "If the mold box is not going to be used to support the mold during the casting process, make sure that the rubber is thick enough between the model and mold walls so that it doesn’t deform when filled with casting material. Generally, it should be at least ½” on all sides [Figure 1]. Also, make sure that the mold box is tall enough to accommodate the appropriate mold height – at least ½” of rubber above the model.",
+      "abgerufen": "2026-12-30"
+    },
+    {
+      "url": "https://polytek.com/blog/two-piece-silicone-mold-of-small-bust/",
+      "stelle": "Polytek Tutorial – Two-Piece Silicone Mold of Small Bust (Step Two: Construct Mold Box, PlatSil 73-25)",
+      "zitat": "The design of the mold box should provide at least 1/2″ of space on all sides of the bust except for the side that will accommodate the pour hole. [...] Also ensure that the mold box is tall enough to provide at least 1/2″ of space above the resin bust.",
+      "abgerufen": "2026-12-30"
+    },
+    {
+      "url": "https://www.swiss-composite.ch/pdf/i-SilikonFormen-d.pdf",
+      "stelle": "Swiss Composite (Suter Kunststoffe AG) – Formenbau mit elastischen Formenmassen (RTV-Silikon), Seiten 3 und 5",
+      "zitat": "Für eine vernünftige Handhabung und damit die Silikon- Haut- oder Innenform nicht zu unstabil wird und eine gewisse Standfestigkeit aufweist, muss eine Formwand ca. 10mm dick sein. Für ganz kleine Teile darf es aber auch etwas weniger sein und für riesige Teile wie für mannsgrosse Statuette und ähnliches auch 20 bis 30mm. [...] Dann wird möglichst eng um den Gegenstand ein Kragen gebaut. Je enger der Kragen, je weniger Formenmasse wird benötigt und je elastischer wird die Form. [...] Für kleine Gegenstände empfiehlt sich eine Wandstärke von ca. 10mm, für grosse und sehr grosse Gegenstände entsprechend mehr. [...] Die einfachste Art der Abformung ist sicher der Vollguss. Bei dieser Abformtechnik wird aber am meisten Silikon verbraucht und die Form (Formwände) werden dick, dadurch relativ unelastisch und neigen bei schwierigen Entformungen (hinterschnittenen Formen) zum Reissen. [...] Eine Regel für die Dicke der Silikon-Form gibt es nicht, da diese von verschiedenen Faktoren abhängt: - verwendete Silikontype (Shore-Härte etc.) - Grösse des abzuformenden Originals - Gewünschte Elastizität der Membrane",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://siliconesandmore.com/de/pages/anleitung-streichform-spachtelform-herstellen",
+      "stelle": "Silicones and More – Streichform oder Spachtelform aus Silikon herstellen (RTV-2-Silikonkautschuk)",
+      "zitat": "Silikonkautschuk in der richtigen Härte, meist Shore A 20 bis 30 für Formen [...] Bei einer Streichform tragen Sie eingedicktes Silikon mit Pinsel oder Spachtel direkt auf das Original auf, in mehreren dünnen Schichten, bis Sie eine Wandstärke von etwa fünf bis zehn Millimetern erreicht haben. [...] Kleines Objekt bis fünfzehn Zentimeter 4 bis 6 Millimeter Mittelgroßes Objekt, Wanne oder Schalenform 6 bis 10 Millimeter Großes Objekt oder senkrechte Wand vor Ort 8 bis 15 Millimeter, mit Verstärkung Form für Beton oder steinartige Abgüsse 10 bis 15 Millimeter [...] Da eine Streichform nur eine dünne Haut ist, benötigt sie fast immer eine Stützform, um ihre Form zu halten. Diese Stützform, auch Mutterform genannt, fertigen Sie aus Gips, Polyurethan, Epoxid mit Glasfaser oder hartem PU Schaum.",
+      "abgerufen": "2027-01-01"
+    }
+  ],
+  "begruendung": "Ist die Silikonwand zwischen Masterteil und Formkasten zu dünn, wird die Form unstabil, erschwert die Handhabung und verformt sich unter dem Gewicht bzw. Druck der späteren Gießmasse (Quelle 1, Quelle 3). Umgekehrt erhöhen unnötig dicke Vollguss-Wände den Silikonverbrauch, und machen die Form relativ unelastisch, sodass sie bei schwierigen Entformungen (hinterschnittene Formen) zum Reißen neigt (Quelle 3).",
+  "ausnahmen": "(1) Offene Gießöffnung im Formkasten: Die Seite des Masterteils, an der später eingegossen wird, kann bündig an der Formkastenwand anliegen und benötigt dort keinen Silikonabstand (Quelle 2). (2) Sehr kleine Teile und gestützte Hautformen: Bei ganz kleinen Teilen darf die Wanddicke etwas unter 10 mm liegen (Quelle 3), und für Streichformen mit Stützform nennt Quelle 4 je nach Objektgröße und Gießgut 4 bis 15 mm Silikonschicht (Quelle 4). (3) Allgemeine Abhängigkeit: Eine feste Regel gibt es laut Swiss Composite nicht; die Dicke hängt vom Silikontyp (Shore-Härte), der Größe des Originals und der gewünschten Elastizität ab (Quelle 3).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": []
+}

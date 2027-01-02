@@ -4,142 +4,66 @@
   "werte": [
     {
       "name": "Nennmaßbereich Nutdurchmesser d_2 nach DIN 6799 (Reyher 0,8–24 / Seeger RA 1,2–24,0)",
-      "bereich": [0.8, 24],
+      "bereich": [
+        0.8,
+        24
+      ],
       "einheit": "mm"
     },
     {
       "name": "Abgedeckter Wellendurchmesserbereich d_1 für DIN 6799 (Größe 0,8 bis 24)",
-      "bereich": [1, 38],
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 0,8 (d1 = 1–1,4 mm): Dicke s / Nutbreite m / Bundbreite n / Außendurchmesser d3 (Reyher)",
-      "wert": "s = 0,2 mm, m = 0,24 mm, n = 0,4 mm, d3 = 2,25 mm",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 0,8: Dicke s",
-      "wert": 0.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 0,8: Nutbreite m",
-      "wert": 0.24,
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 0,8: Außendurchmesser d3 (Reyher / Wegertseder)",
-      "wert": 2.25,
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 1,2 (d1 = 1,4–2,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,30 mm, m = 0,34 mm, n = 0,6 mm, a = 1,01 mm, d4 max = 2,90 mm (d3 = 3,25 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 1,5 (d1 = 2,0–2,5 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,40 mm, m = 0,44 mm, n = 0,8 mm, a = 1,28 mm, d4 max = 3,90 mm (d3 = 4,25 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 1,9 (d1 = 2,5–3,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,50 mm, m = 0,54 mm, n = 1,0 mm, a = 1,61 mm, d4 max = 4,40 mm (d3 = 4,8 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 2,3 (d1 = 3,0–4,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,60 mm, m = 0,64 mm, n = 1,0 mm, a = 1,94 mm, d4 max = 5,90 mm (d3 = 6,3 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 3,2 (d1 = 4,0–5,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,60 mm, m = 0,64 mm, n = 1,0 mm, a = 2,70 mm, d4 max = 6,90 mm (d3 = 7,3 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 4,0 (d1 = 5,0–7,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,70 mm, m = 0,74 mm, n = 1,2 mm, a = 3,34 mm, d4 max = 8,85 mm (d3 = 9,3 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 5,0 (d1 = 6,0–8,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,70 mm, m = 0,74 mm, n = 1,2 mm, a = 4,11 mm, d4 max = 10,85 mm (d3 = 11,3 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 6,0 (d1 = 7,0–9,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,70 mm, m = 0,74 mm, n = 1,2 mm, a = 5,26 mm, d4 max = 11,80 mm (d3 = 12,3 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 7,0 (d1 = 8,0–11,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 0,90 mm, m = 0,94 mm, n = 1,5 mm, a = 5,84 mm, d4 max = 13,80 mm (d3 = 14,3 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 8,0 (d1 = 9,0–12,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 1,00 mm, m = 1,05 mm, n = 1,8 mm, a = 6,52 mm, d4 max = 15,75 mm (d3 = 16,3 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 9,0 (d1 = 10,0–14,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 1,10 mm, m = 1,15 mm, n = 2,0 mm, a = 7,63 mm, d4 max = 18,20 mm (d3 = 18,8 bzw. 18,3 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 10,0 (d1 = 11,0–15,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 1,20 mm, m = 1,25 mm, n = 2,0 mm, a = 8,32 mm, d4 max = 19,70 mm (d3 = 20,4 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 12,0 (d1 = 13,0–18,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 1,30 mm, m = 1,35 mm, n = 2,5 mm, a = 10,45 mm, d4 max = 22,70 mm (d3 = 23,4 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 15,0 (d1 = 16,0–24,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 1,50 mm, m = 1,55 mm, n = 3,0 mm, a = 12,61 mm, d4 max = 28,70 mm (d3 = 29,4 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 19,0 (d1 = 20,0–31,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 1,75 mm, m = 1,80 mm, n = 3,5 mm, a = 15,92 mm, d4 max = 36,50 mm (d3 = 37,6 mm)",
-      "einheit": "mm"
-    },
-    {
-      "name": "Größe 24,0 (d1 = 25,0–38,0 mm): Dicke s / Nutbreite m / Breite a (Seeger)",
-      "wert": "s = 2,00 mm, m = 2,05 mm, n = 4,0 mm, a = 21,88 mm, d4 max = 43,50 mm (d3 = 44,6 mm)",
+      "bereich": [
+        1,
+        38
+      ],
       "einheit": "mm"
     },
     {
       "name": "Scheibendicke s über alle Größen DIN 6799 (0,8 bis 24)",
-      "bereich": [0.2, 2],
+      "bereich": [
+        0.2,
+        2
+      ],
       "einheit": "mm"
     },
     {
       "name": "Mindest-Nutbreite m über alle Größen DIN 6799 (0,8 bis 24)",
-      "bereich": [0.24, 2.05],
+      "bereich": [
+        0.24,
+        2.05
+      ],
       "einheit": "mm"
     },
     {
       "name": "Mindest-Bundbreite / Randabstand n über alle Größen DIN 6799 (0,8 bis 24)",
-      "bereich": [0.4, 4],
+      "bereich": [
+        0.4,
+        4
+      ],
       "einheit": "mm"
     },
     {
       "name": "Außendurchmesser d_3 (Reyher, Größe 0,8 bis 24)",
-      "bereich": [2.25, 44.6],
+      "bereich": [
+        2.25,
+        44.6
+      ],
       "einheit": "mm"
     },
     {
       "name": "Ungespannter max. Außendurchmesser d_4 max (Seeger RA 1,2 bis RA 24,0)",
-      "bereich": [2.9, 43.5],
+      "bereich": [
+        2.9,
+        43.5
+      ],
       "einheit": "mm"
     },
     {
       "name": "Lichte Öffnungs-/Greiferbreite a der Sicherungsscheibe (Seeger RA 1,2 bis RA 24,0)",
-      "bereich": [1.01, 21.88],
+      "bereich": [
+        1.01,
+        21.88
+      ],
       "einheit": "mm"
     }
   ],
@@ -196,5 +120,284 @@
       "typ": "gilt_fuer",
       "ziel": "din471_sicherungsringe_wellen_nutabmessungen"
     }
-  ]
+  ],
+  "tabelle": {
+    "norm": "DIN 6799",
+    "kurzname": "Sicherungsscheiben für Wellen – Abmessungen",
+    "alias": [
+      "Sicherungsscheibe",
+      "Seeger RA",
+      "DIN 6799 Welle"
+    ],
+    "schluessel": [
+      {
+        "spalte": "d2",
+        "name": "Nennmaß / Nutdurchmesser",
+        "einheit": "mm",
+        "art": "exakt"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "d1",
+        "name": "Wellendurchmesserbereich",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "s",
+        "name": "Scheibendicke",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "m",
+        "name": "Mindest-Nutbreite",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "n",
+        "name": "Mindest-Bundbreite",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "a",
+        "name": "Lichte Öffnungsbreite",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "d4_max",
+        "name": "Max. Außendurchmesser ungespannt (Seeger)",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "d3",
+        "name": "Außendurchmesser (Reyher/Wegertseder)",
+        "einheit": "mm"
+      }
+    ],
+    "zeilen": [
+      {
+        "d2": 0.8,
+        "d1": [
+          1,
+          1.4
+        ],
+        "s": 0.2,
+        "m": 0.24,
+        "n": 0.4,
+        "d3": 2.25
+      },
+      {
+        "d2": 1.2,
+        "d1": [
+          1.4,
+          2
+        ],
+        "s": 0.3,
+        "m": 0.34,
+        "n": 0.6,
+        "a": 1.01,
+        "d4_max": 2.9,
+        "d3": 3.25
+      },
+      {
+        "d2": 1.5,
+        "d1": [
+          2,
+          2.5
+        ],
+        "s": 0.4,
+        "m": 0.44,
+        "n": 0.8,
+        "a": 1.28,
+        "d4_max": 3.9,
+        "d3": 4.25
+      },
+      {
+        "d2": 1.9,
+        "d1": [
+          2.5,
+          3
+        ],
+        "s": 0.5,
+        "m": 0.54,
+        "n": 1,
+        "a": 1.61,
+        "d4_max": 4.4,
+        "d3": 4.8
+      },
+      {
+        "d2": 2.3,
+        "d1": [
+          3,
+          4
+        ],
+        "s": 0.6,
+        "m": 0.64,
+        "n": 1,
+        "a": 1.94,
+        "d4_max": 5.9,
+        "d3": 6.3
+      },
+      {
+        "d2": 3.2,
+        "d1": [
+          4,
+          5
+        ],
+        "s": 0.6,
+        "m": 0.64,
+        "n": 1,
+        "a": 2.7,
+        "d4_max": 6.9,
+        "d3": 7.3
+      },
+      {
+        "d2": 4,
+        "d1": [
+          5,
+          7
+        ],
+        "s": 0.7,
+        "m": 0.74,
+        "n": 1.2,
+        "a": 3.34,
+        "d4_max": 8.85,
+        "d3": 9.3
+      },
+      {
+        "d2": 5,
+        "d1": [
+          6,
+          8
+        ],
+        "s": 0.7,
+        "m": 0.74,
+        "n": 1.2,
+        "a": 4.11,
+        "d4_max": 10.85,
+        "d3": 11.3
+      },
+      {
+        "d2": 6,
+        "d1": [
+          7,
+          9
+        ],
+        "s": 0.7,
+        "m": 0.74,
+        "n": 1.2,
+        "a": 5.26,
+        "d4_max": 11.8,
+        "d3": 12.3
+      },
+      {
+        "d2": 7,
+        "d1": [
+          8,
+          11
+        ],
+        "s": 0.9,
+        "m": 0.94,
+        "n": 1.5,
+        "a": 5.84,
+        "d4_max": 13.8,
+        "d3": 14.3
+      },
+      {
+        "d2": 8,
+        "d1": [
+          9,
+          12
+        ],
+        "s": 1,
+        "m": 1.05,
+        "n": 1.8,
+        "a": 6.52,
+        "d4_max": 15.75,
+        "d3": 16.3
+      },
+      {
+        "d2": 9,
+        "d1": [
+          10,
+          14
+        ],
+        "s": 1.1,
+        "m": 1.15,
+        "n": 2,
+        "a": 7.63,
+        "d4_max": 18.2,
+        "d3": [
+          18.3,
+          18.8
+        ],
+        "hinweis": "d3 ist keine zulässige Spanne, sondern weicht zwischen den Quellen ab: 18,8 mm (Reyher) vs. 18,3 mm (Wegertseder)."
+      },
+      {
+        "d2": 10,
+        "d1": [
+          11,
+          15
+        ],
+        "s": 1.2,
+        "m": 1.25,
+        "n": 2,
+        "a": 8.32,
+        "d4_max": 19.7,
+        "d3": 20.4
+      },
+      {
+        "d2": 12,
+        "d1": [
+          13,
+          18
+        ],
+        "s": 1.3,
+        "m": 1.35,
+        "n": 2.5,
+        "a": 10.45,
+        "d4_max": 22.7,
+        "d3": 23.4
+      },
+      {
+        "d2": 15,
+        "d1": [
+          16,
+          24
+        ],
+        "s": 1.5,
+        "m": 1.55,
+        "n": 3,
+        "a": 12.61,
+        "d4_max": 28.7,
+        "d3": 29.4
+      },
+      {
+        "d2": 19,
+        "d1": [
+          20,
+          31
+        ],
+        "s": 1.75,
+        "m": 1.8,
+        "n": 3.5,
+        "a": 15.92,
+        "d4_max": 36.5,
+        "d3": 37.6
+      },
+      {
+        "d2": 24,
+        "d1": [
+          25,
+          38
+        ],
+        "s": 2,
+        "m": 2.05,
+        "n": 4,
+        "a": 21.88,
+        "d4_max": 43.5,
+        "d3": 44.6
+      }
+    ]
+  }
 }

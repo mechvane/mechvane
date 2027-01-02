@@ -1,0 +1,45 @@
+{
+  "id": "allgemeintoleranz_angabe_schriftfeld",
+  "aussage": "Maße ohne eigene Toleranzangabe (Freimaße) unterliegen der auf der Zeichnung angegebenen Allgemeintoleranz. Damit sie gilt, muss sie dastehen: Für ISO 2768-1 gehört die Norm mit der Toleranzklasse in oder neben das Schriftfeld, zum Beispiel „ISO 2768-m“ für die Klasse mittel.",
+  "begruendung": "Ohne diese Angabe steht auf der Zeichnung für ein Maß ohne eigene Toleranz keine zulässige Abweichung; die Werkstatt muss nachfragen oder raten.",
+  "ausnahmen": "Theoretisch genaue Maße und Hilfsmaße in Klammern brauchen keine Allgemeintoleranz. Statt der Norm können auch eigene ±-Werte angegeben sein.",
+  "haerte": "hinweis",
+  "werte": [
+    {
+      "name": "Angabe auf der Zeichnung (Toleranzklasse mittel)",
+      "wert": "ISO 2768-m oder Allgemeintoleranz ISO 2768-m, in oder neben dem Schriftfeld",
+      "einheit": ""
+    }
+  ],
+  "geltungsbereich": {
+    "werkstoff": [],
+    "verfahren": [
+      "Technisches Zeichnen"
+    ],
+    "feature": [
+      "Allgemeintoleranz",
+      "Freimaß",
+      "Schriftfeld",
+      "Zeichnung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "norm_sekundaer",
+  "quellen": [
+    {
+      "url": "https://www.messtec.ch/downloads/Allgemeintoleranzen_DIN_ISO_2768-1.pdf",
+      "stelle": "Messtec – Allgemeintoleranzen nach DIN ISO 2768-1, Zeichnungseintragung",
+      "zitat": "so ist im oder neben dem Schriftfeld folgendes einzutragen",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.messtec.ch/downloads/grundbegriffe_der_zeichnungstolerierung.pdf",
+      "stelle": "Messtec – Grundbegriffe der Zeichnungstolerierung, Freimaße",
+      "zitat": "Diese Maße unterliegen den ange-gebenen Allgemeintoleranzen",
+      "abgerufen": "2027-01-01"
+    }
+  ],
+  "pruefstatus": "offen",
+  "beziehungen": []
+}

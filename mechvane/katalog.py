@@ -39,6 +39,181 @@ VALID_PRUEFSTATUS = {"automatisch", "von_hand", "offen", "nicht_belegt"}
 
 VALID_BEZIEHUNG_TYP = {"widerspricht", "leitet_ab", "ersetzt", "gilt_fuer"}
 
+VALID_TABELLE_SCHLUESSEL_ART = {"exakt", "bereich"}
+VALID_BEREICH_KEYS = {"ab", "ueber", "bis", "unter"}
+
+
+def _is_number(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _validate_range_key(val: Any, ctx: str) -> tuple:
+    """Validate a range key object {'ab'|'ueber', 'bis'|'unter'} and return a comparable interval tuple.
+
+    Returns ((lo, lo_inc), (hi, hi_inc)) where None means unbounded.
+    """
+    if not isinstance(val, dict) or not val:
+        raise ValueError(f"{ctx}: range key must be a non-empty object with ab/ueber/bis/unter")
+    unknown = set(val.keys()) - VALID_BEREICH_KEYS
+    if unknown:
+        raise ValueError(f"{ctx}: unknown range bound keys {sorted(unknown)}")
+    if "ab" in val and "ueber" in val:
+        raise ValueError(f"{ctx}: range key cannot have both 'ab' and 'ueber'")
+    if "bis" in val and "unter" in val:
+        raise ValueError(f"{ctx}: range key cannot have both 'bis' and 'unter'")
+    for k, v in val.items():
+        if not _is_number(v):
+            raise ValueError(f"{ctx}: range bound '{k}' must be a number")
+    lo = float(val["ab"]) if "ab" in val else (float(val["ueber"]) if "ueber" in val else None)
+    lo_inc = "ab" in val
+    hi = float(val["bis"]) if "bis" in val else (float(val["unter"]) if "unter" in val else None)
+    hi_inc = "bis" in val
+    if lo is None and hi is None:
+        raise ValueError(f"{ctx}: range key needs at least one bound")
+    if lo is not None and hi is not None:
+        if lo > hi or (lo == hi and not (lo_inc and hi_inc)):
+            raise ValueError(f"{ctx}: empty or inverted range {val!r}")
+    return ((lo, lo_inc), (hi, hi_inc))
+
+
+def _intervals_overlap(a: tuple, b: tuple) -> bool:
+    """True when two validated intervals ((lo, lo_inc), (hi, hi_inc)) share at least one point."""
+    (a_lo, a_lo_inc), (a_hi, a_hi_inc) = a
+    (b_lo, b_lo_inc), (b_hi, b_hi_inc) = b
+    if a_hi is not None and b_lo is not None:
+        if a_hi < b_lo or (a_hi == b_lo and not (a_hi_inc and b_lo_inc)):
+            return False
+    if b_hi is not None and a_lo is not None:
+        if b_hi < a_lo or (b_hi == a_lo and not (b_hi_inc and a_lo_inc)):
+            return False
+    return True
+
+
+def _validate_tabelle(tabelle: Any, entry_id: str) -> None:
+    """Validate the optional 'tabelle' section of a catalog entry."""
+    if not isinstance(tabelle, dict):
+        raise ValueError(f"Entry '{entry_id}': 'tabelle' must be an object")
+    allowed_top = {"norm", "kurzname", "alias", "schluessel", "spalten", "zeilen"}
+    unknown_top = set(tabelle.keys()) - allowed_top
+    if unknown_top:
+        raise ValueError(f"Entry '{entry_id}': 'tabelle' has unknown keys {sorted(unknown_top)}")
+    norm = tabelle.get("norm")
+    if not isinstance(norm, str) or not norm.strip():
+        raise ValueError(f"Entry '{entry_id}': tabelle.norm must be a non-empty string")
+    if "kurzname" in tabelle and not isinstance(tabelle["kurzname"], str):
+        raise ValueError(f"Entry '{entry_id}': tabelle.kurzname must be a string")
+    if "alias" in tabelle:
+        alias = tabelle["alias"]
+        if not isinstance(alias, list) or not all(isinstance(a, str) and a.strip() for a in alias):
+            raise ValueError(f"Entry '{entry_id}': tabelle.alias must be a list of non-empty strings")
+
+    schluessel = tabelle.get("schluessel")
+    if not isinstance(schluessel, list) or not schluessel:
+        raise ValueError(f"Entry '{entry_id}': tabelle.schluessel must be a non-empty list")
+    key_defs: Dict[str, Dict[str, Any]] = {}
+    for i, s in enumerate(schluessel):
+        if not isinstance(s, dict):
+            raise ValueError(f"Entry '{entry_id}': tabelle.schluessel[{i}] must be an object")
+        unk = set(s.keys()) - {"spalte", "name", "einheit", "art"}
+        if unk:
+            raise ValueError(f"Entry '{entry_id}': tabelle.schluessel[{i}] unknown keys {sorted(unk)}")
+        col = s.get("spalte")
+        if not isinstance(col, str) or not col.strip():
+            raise ValueError(f"Entry '{entry_id}': tabelle.schluessel[{i}] missing non-empty 'spalte'")
+        if col == "hinweis":
+            raise ValueError(f"Entry '{entry_id}': tabelle key column cannot use reserved name 'hinweis'")
+        if col in key_defs:
+            raise ValueError(f"Entry '{entry_id}': duplicate table key column {col!r}")
+        if not isinstance(s.get("name"), str) or not s["name"].strip():
+            raise ValueError(f"Entry '{entry_id}': tabelle.schluessel[{i}] missing non-empty 'name'")
+        if not isinstance(s.get("einheit"), str):
+            raise ValueError(f"Entry '{entry_id}': tabelle.schluessel[{i}] 'einheit' must be a string")
+        if s.get("art") not in VALID_TABELLE_SCHLUESSEL_ART:
+            raise ValueError(
+                f"Entry '{entry_id}': tabelle.schluessel[{i}] invalid 'art' {s.get('art')!r}, "
+                f"expected one of {sorted(VALID_TABELLE_SCHLUESSEL_ART)}"
+            )
+        key_defs[col] = s
+
+    spalten = tabelle.get("spalten")
+    if not isinstance(spalten, list) or not spalten:
+        raise ValueError(f"Entry '{entry_id}': tabelle.spalten must be a non-empty list")
+    val_defs: Dict[str, Dict[str, Any]] = {}
+    for i, c in enumerate(spalten):
+        if not isinstance(c, dict):
+            raise ValueError(f"Entry '{entry_id}': tabelle.spalten[{i}] must be an object")
+        unk = set(c.keys()) - {"spalte", "name", "einheit"}
+        if unk:
+            raise ValueError(f"Entry '{entry_id}': tabelle.spalten[{i}] unknown keys {sorted(unk)}")
+        col = c.get("spalte")
+        if not isinstance(col, str) or not col.strip():
+            raise ValueError(f"Entry '{entry_id}': tabelle.spalten[{i}] missing non-empty 'spalte'")
+        if col == "hinweis":
+            raise ValueError(f"Entry '{entry_id}': tabelle value column cannot use reserved name 'hinweis'")
+        if col in key_defs or col in val_defs:
+            raise ValueError(f"Entry '{entry_id}': duplicate table column {col!r}")
+        if not isinstance(c.get("name"), str) or not c["name"].strip():
+            raise ValueError(f"Entry '{entry_id}': tabelle.spalten[{i}] missing non-empty 'name'")
+        if not isinstance(c.get("einheit"), str):
+            raise ValueError(f"Entry '{entry_id}': tabelle.spalten[{i}] 'einheit' must be a string")
+        val_defs[col] = c
+
+    zeilen = tabelle.get("zeilen")
+    if not isinstance(zeilen, list) or not zeilen:
+        raise ValueError(f"Entry '{entry_id}': tabelle.zeilen must be a non-empty list")
+    all_cols = set(key_defs) | set(val_defs)
+    exact_cols = [s["spalte"] for s in schluessel if s["art"] == "exakt"]
+    range_cols = [s["spalte"] for s in schluessel if s["art"] == "bereich"]
+    seen_exact: set = set()
+    ranges_by_exact: Dict[tuple, List[tuple]] = {}
+
+    for i, row in enumerate(zeilen):
+        ctx = f"Entry '{entry_id}': tabelle.zeilen[{i}]"
+        if not isinstance(row, dict):
+            raise ValueError(f"{ctx} must be an object")
+        extra_cols = set(row.keys()) - all_cols - {"hinweis"}
+        if extra_cols:
+            raise ValueError(f"{ctx} has undeclared columns {sorted(extra_cols)}")
+        if "hinweis" in row and (not isinstance(row["hinweis"], str) or not row["hinweis"].strip()):
+            raise ValueError(f"{ctx}['hinweis'] must be a non-empty string")
+        for col, kdef in key_defs.items():
+            if col not in row:
+                raise ValueError(f"{ctx} missing required key column {col!r}")
+            v = row[col]
+            if kdef["art"] == "exakt":
+                if not (_is_number(v) or (isinstance(v, str) and v.strip())):
+                    raise ValueError(f"{ctx}[{col!r}] exact key must be number or non-empty string")
+            else:
+                _validate_range_key(v, f"{ctx}[{col!r}]")
+        present_vals = [col for col in val_defs if col in row]
+        if not present_vals:
+            raise ValueError(f"{ctx} must contain at least one value column")
+        for col in present_vals:
+            v = row[col]
+            if _is_number(v) or (isinstance(v, str) and v.strip()):
+                continue
+            if isinstance(v, list) and len(v) == 2 and all(_is_number(x) for x in v) and v[0] <= v[1]:
+                continue
+            raise ValueError(
+                f"{ctx}[{col!r}] value must be number, non-empty string, or [min, max] number range"
+            )
+
+        exact_sig = tuple(
+            ("num", float(row[c])) if _is_number(row[c]) else ("str", str(row[c]).strip().lower())
+            for c in exact_cols
+        )
+        if not range_cols:
+            if exact_sig in seen_exact:
+                raise ValueError(f"{ctx} duplicates key {exact_sig!r}")
+            seen_exact.add(exact_sig)
+        else:
+            r_intervals = tuple(_validate_range_key(row[c], f"{ctx}[{c!r}]") for c in range_cols)
+            prev_list = ranges_by_exact.setdefault(exact_sig, [])
+            for prev in prev_list:
+                if all(_intervals_overlap(a, b) for a, b in zip(prev, r_intervals)):
+                    raise ValueError(f"{ctx} overlaps an earlier row's range key")
+            prev_list.append(r_intervals)
+
 REQUIRED_GELTUNGSBEREICH_KEYS = {
     "werkstoff",
     "verfahren",
@@ -243,6 +418,10 @@ def validate(eintrag: Dict[str, Any], privat: bool = False) -> bool:
             if "R_m_max" in db and not isinstance(db["R_m_max"], (int, float)):
                 raise ValueError(f"Entry '{entry_id}': dickenbereiche[{i}] 'R_m_max' must be a number")
 
+    tabelle = eintrag.get("tabelle")
+    if tabelle is not None:
+        _validate_tabelle(tabelle, entry_id)
+
     return True
 
 
@@ -331,6 +510,21 @@ def load(path: Optional[Union[str, Path]] = None, validate_entries: bool = True,
             data["_privat"] = True
             entries.append(data)
 
+    if path is None and include_private and os.environ.get("MECHVANE_SOURCES", "").strip():
+        from . import sources  # here, not above: some tools load this file on its own, without the package
+        folder = sources.folder_from_env()
+        if folder is not None:
+            own, problem = sources.load(folder)
+            used = {e.get("id") for e in entries}
+            twice = sorted(e["id"] for e in own if e["id"] in used)
+            if twice:
+                problem = f"{', '.join(twice)} (this id is in the catalog already, rename it); the others were used"
+            entries.extend(e for e in own if e["id"] not in used)
+            if problem:
+                warnings.warn(sources.NOT_USED + problem, stacklevel=2)
+                if problems is not None:
+                    problems.append(sources.NOT_USED + problem)
+
     return entries
 
 
@@ -360,6 +554,24 @@ def _build_searchable_text(entry: Dict[str, Any]) -> str:
         if "bereich" in w:
             pieces.extend(str(x) for x in w["bereich"])
         pieces.append(w.get("einheit", ""))
+
+    tabelle = entry.get("tabelle")
+    if isinstance(tabelle, dict):
+        pieces.append(str(tabelle.get("norm", "")))
+        pieces.append(str(tabelle.get("kurzname", "")))
+        pieces.extend(str(a) for a in tabelle.get("alias", []))
+        for col in (tabelle.get("schluessel") or []) + (tabelle.get("spalten") or []):
+            pieces.append(str(col.get("spalte", "")))
+            pieces.append(str(col.get("name", "")))
+            pieces.append(str(col.get("einheit", "")))
+        for row in tabelle.get("zeilen") or []:
+            for v in row.values():
+                if isinstance(v, dict):
+                    pieces.extend(f"{k} {x}" for k, x in v.items())
+                elif isinstance(v, list):
+                    pieces.extend(str(x) for x in v)
+                else:
+                    pieces.append(str(v))
 
     for q in entry.get("quellen", []):
         pieces.append(q.get("stelle", ""))

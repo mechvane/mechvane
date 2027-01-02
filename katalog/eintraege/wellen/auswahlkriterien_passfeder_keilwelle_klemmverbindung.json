@@ -1,0 +1,76 @@
+{
+  "id": "auswahlkriterien_passfeder_keilwelle_klemmverbindung",
+  "aussage": "Die Auswahl zwischen Passfeder (DIN 6885/6892), Keilwelle (DIN ISO 14) und Klemmverbindung richtet sich nach Drehmoment, Stoßbelastung, Montage/Axialsicherung, Zentrierung und Wartung: (1) Passfederverbindung: Standardlösung für gleichmäßige, statische bis quasistatische, moderate Drehmomente mit guter Montierbarkeit und Demontage (Austausch/Instandsetzung), jedoch empfindlich gegen Stoßlasten und häufig wechselnde Drehrichtung (Schwingungsverschleiß durch Umlaufbiegung/Torsion; bei Wechselbeanspruchung Übermaßsitz nötig, Schlagbeanspruchung vermeiden) (Quelle 1, Quelle 3, Quelle 6). Zentriert wird am Durchmesser von Welle und Nabe; als formschlüssige Verbindung ist sie meist mit erhöhter Kerbwirkung verbunden und muss axial gesichert werden (Quelle 1, Quelle 6). (2) Keilwellenverbindung: Formschlüssige Verbindung über mehrere parallele Seitenflächen für wesentlich größere Kräfte sowie stoßartige und wechselnde Drehmomente bei zugleich möglicher axialer Verschiebbarkeit der Nabe (je nach Passung) (Quelle 1, Quelle 2, Quelle 4). Die Naben werden sehr genau zentriert: Innenzentrierung als genaueste Bauart (Werkzeugmaschinen) oder Flankenzentrierung für Stoß- und Wechselbelastung durch Flankenanlage (Quelle 4); soll die Nabe nicht gleiten, ist wie bei der Passfeder eine eigene axiale Sicherung nötig (Quelle 1 nennt das für Passfeder und Zahnwelle). (3) Kraftschlüssige Verbindungen, wobei zwei Bauarten zu unterscheiden sind: Einfache Klemmverbindungen (Nabe meist geteilt oder geschlitzt, z. B. geteilte Scheibennabe oder geschlitzte Hebelnabe; Reibschluss durch vorgespannte Schrauben oder Federn, meist lösbar, einfache Montage und Demontage) eignen sich für kleine und wenig schwankende Drehmomente und werden bei größeren Drehmomenten zusätzlich formschlüssig gesichert (Quelle 5). Konus-Spannsätze sind spielfrei, lösbar, stufenlos in Drehlage und axialer Position einstellbar, brauchen keine Nut in der Welle, sind unempfindlich gegen Stoßlasten und wechselnde Drehrichtung und sichern die Nabe selbst axial, sind aber teurer als eine Passfeder und brauchen mehr radialen Bauraum (Quelle 1); sie können höhere Drehmomente als Passfedern übertragen, sind selbstzentrierend (guter Rundlauf ohne Unwucht) und haben eine sehr geringe Kerbwirkung (Quelle 2).",
+  "werte": [],
+  "geltungsbereich": {
+    "werkstoff": [
+      "Stahl",
+      "Gusseisen"
+    ],
+    "verfahren": [
+      "Montage"
+    ],
+    "feature": [
+      "Passfeder",
+      "Keilwelle",
+      "Klemmverbindung",
+      "Spannsatz",
+      "Welle-Nabe-Verbindung"
+    ],
+    "groesse": [],
+    "festigkeitsklasse": []
+  },
+  "herkunft": "handbuch",
+  "quellen": [
+    {
+      "url": "https://www.flixpart.de/blog/welle-nabe-verbindungen",
+      "stelle": "Flixpart Ratgeber – Welle-Nabe-Verbindung: Passfeder, Keilwelle, Spannsatz & Co.",
+      "zitat": "Eine Passfeder eignet sich für die meisten Antriebe mit gleichmäßiger, moderater Last. Sie sitzt in einer Nut in Welle und Nabe und überträgt das Drehmoment über ihre Seitenflächen. Sie ist einfach zu montieren und zu lösen, reagiert aber empfindlich auf Stoßlasten und häufig wechselnde Drehrichtung. [...] Eine Keil- oder Zahnwelle ist sinnvoll, wenn hohe oder stoßartige Drehmomente übertragen werden oder die Nabe axial verschiebbar sein muss. [...] Ein Spannsatz eignet sich, wenn die Verbindung spielfrei sein und trotzdem lösbar bleiben soll. [...] Die Nabe lässt sich dabei stufenlos in Drehlage und axialer Position einstellen. [...] Spannsätze sind teurer als eine Passfeder und benötigen mehr radialen Bauraum. Dafür verschleißen sie bei wechselnder Last nicht und eignen sich besonders für Servo- und Positionierantriebe. [...] Passfeder und Zahnwelle übertragen nur das Drehmoment, die Nabe muss zusätzlich gegen Verschieben gesichert werden. Spannsatz und Pressverband sichern die Nabe dagegen bereits selbst. [...] Für die finale Auslegung ist eine Berechnung nach DIN 6892 nötig. [...] Die Bezeichnung einer Passfeder nach DIN 6885 folgt einem einfachen Muster. [...] Die Keilwelle nach DIN ISO 14 hat gerade Flanken und wird meist über den Innendurchmesser zentriert. [...] Statt einer einzelnen Passfeder tragen mehrere Mitnehmer gleichzeitig, die Last verteilt sich auf den gesamten Umfang. [...] Keine Nut in der Welle, die Welle wird nicht geschwächt Unempfindlich gegen Stoßlasten und wechselnde Drehrichtung",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.askubal.de/de/wissen/welle-nabe-verbindungen/",
+      "stelle": "ASKUBAL Wissen – Welle-Nabe-Verbindungen (Aufbau und ASK-Welle-Nabe-Verbindungen)",
+      "zitat": "Bei einer Keilwellen-Verbindung können Welle und Nabe bei entsprechender Wahl der Passung axial verschoben werden. [...] Sowohl Konus-Spannsätze als auch Schrumpfscheiben können im Vergleich zu formschlüssigen Welle-Nabe-Verbindungen mit Passfedern, höhere Drehmomente übertragen. [...] Bei kraftschlüssigen Verbindungen im Vergleich zu formschlüssigen Verbindungen ergeben sich folgende Vorteile: HÖHERE ÜBERTRAGBARE MOMENTE (KRÄFTE) SEHR GUTE RUNDLAUFEIGENSCHAFTEN DURCH VERMEIDUNG VON UNWUCHTEN SELBSTZENTRIEREND SPIELFREI EINFACHE MONTAGE UND DEMONTAGE KEINE ZUSÄTZLICHE BEARBEITUNG DER WELLE NOTWENDIG (ZUSÄTZLICHE ELEMENTE WIE Z.B. PASSFEDERN SIND NICHT NOTWENDIG) SEHR GERINGE KERBWIRKUNG",
+      "abgerufen": "2026-12-30"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch16.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 16.1 Allgemeines (Passfeder nach DIN 6892)",
+      "zitat": "Der hauptsächliche Einsatzzweck für Passfederverbindungen ist das Übertragen von statischen/quasistatischen Drehmomenten. Die Passfederverbindung wird mit Einschränkungen auch bei schwellenden und wechselnden Drehmomenten eingesetzt. [...] Ihre Anwendung findet man insbesondere dann, wenn eine gute Montierbarkeit und spätere Demontage der Welle-Nabe-Verbindung (z.B. Austausch oder Instandsetzung) gefordert oder notwendig ist. [...] Der in zahlreichen Dauerversuchen mit Passfederverbindungen nachgewiesene Schwingungsverschleiß infolge Umlaufbiegung und/oder schwingender Torsion ist meist der entscheidende Schädigungsmechanismus, der zum Versagen der Welle-Nabe-Verbindung führt.",
+      "abgerufen": "2026-12-30"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch18.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 18.2.2 Keilwelle",
+      "zitat": "Mit Keilwellen lassen sich wesentlich größere Kräfte übertragen, insbesondere Stoß- und Wechselkräfte. Die Keilwellen sind austauschbar und zentrieren die Naben auf den Wellen sehr genau. [...] Der zentrische Sitz der Nabe auf der Welle wird erreicht durch: Innenzentrierung: als genaueste. Sie kommt für Werkzeugmaschinen ausschließlich in Betracht oder Flankenzentrierung: mit Spiel zwischen Bohrungs- und Wellendurchmesser. Sie ist schwieriger herzustellen als die Innenzentrierung. Die Flankenanlage macht sie aber für Stoß- und Wechselbelastung besonders geeignet. [...] Bei den Keilwellen wird das Drehmoment über mehrere gerade, symmetrisch am Umfang verteilte, parallele Seitenflächen übertragen.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/de/eAssistantHandbch20.html",
+      "stelle": "eAssistant HTML-Handbuch – Kap. 20.1 Klemmverbindungen",
+      "zitat": "Klemmverbindungen sind für kleine und wenig schwankende Drehmomente geeignet und werden vorwiegend in der Feinwerktechnik eingesetzt. Bei größeren Drehmomenten wird eine Klemmverbindung zusätzlich durch Passfedern oder Tangentkeile gesichert. [...] Vorteile einer Klemmverbindung: einfache Montage und Demontage der Verbindung leichte Arretierung der gegenseitigen Lage der Teile für schnellen Entwurf, Herstellung, Montage, Wartung, Demontage der Verbindung geeignet Nachteile einer Klemmverbindung: eine niedrigere Tragfähigkeit als bei Pressverbindungen Verlässlichkeit der Verbindung ist abhängig von der Absicherung der Klemmelemente gegen eine Lösung geteilten Teile sind gemeinsam zu bearbeiten [...] Klemmverbindungen sind kraftschlüssige, meist lösbare Verbindungen zwischen zwei Bauteilen. Der Reibschluss wird mittels bei der Montage vorgespannter Schrauben oder Federn erzeugt. [...] Bei Klemmverbindungen ist die Nabe meist geteilt oder geschlitzt. Mit dem Berechnungsmodul lassen sich diese zwei verschiedenen Ausführungen der Klemmverbindung berechnen. Zum einen die geteilte Scheibennabe, zum anderen die geschlitzte Hebelnabe.",
+      "abgerufen": "2027-01-01"
+    },
+    {
+      "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME_Vorlesung/03_ME_Formschluessige-Verbindungen_Stud.pdf",
+      "stelle": "Hochschule Anhalt (H. Gruss) – Maschinenelemente, Formschlüssige Verbindungen, Folien 96 und 98",
+      "zitat": "Zentrierung am Durchmesser von Welle und Nabe [...] Bei Wechselbeanspruchungen ist stets ein Übermaßsitz zu verwenden.  Dennoch Wechselbeanspruchung und vor allem Schlagbeanspruchung auf Passfeder vermeiden. [...] Passfederverbindungen müssen axial fixiert werden. [...] meist ist damit eine erhöhte Kerbwirkung verbunden.",
+      "abgerufen": "2027-01-01"
+    }
+  ],
+  "begruendung": "Bei der Passfeder ist Schwingungsverschleiß infolge Umlaufbiegung und/oder schwingender Torsion meist der entscheidende Schädigungsmechanismus (Quelle 3). Keilwellen verteilen die Last auf mehrere parallele Flanken, zentrieren die Nabe sehr genau und können sie axial verschiebbar führen (Quelle 1, Quelle 2, Quelle 4). Konus-Spannsätze kommen ohne Wellennut aus, zentrieren selbst und verschleißen bei wechselnder Last nicht (Quelle 1, Quelle 2); einfache Klemmverbindungen sind auf kleine, wenig schwankende Momente ausgelegt, und ihre Verlässlichkeit hängt davon ab, dass die Klemmelemente gegen Lösen gesichert sind (Quelle 5).",
+  "ausnahmen": "(1) Klemmnabe vs. Konus-Spannsatz: Während einfache Klemmverbindungen (geschlitzte Hebelnabe, geteilte Scheibennabe) auf kleine, wenig schwankende Drehmomente begrenzt sind und bei größeren Momenten zusätzlich formschlüssig gesichert werden, erreichen Konus-Spannsätze höhere übertragbare Drehmomente als Passfedern (Quelle 2, Quelle 5). (2) Wechsel- und Stoßlasten bei Passfedern: Passfedern werden bei schwellenden und wechselnden Drehmomenten nur mit Einschränkungen eingesetzt; bei Wechselbeanspruchung ist ein Übermaßsitz zu verwenden, Wechsel- und vor allem Schlagbeanspruchung sind möglichst zu vermeiden (Quelle 3, Quelle 6). (3) Bauraum und Kosten: Konus-Spannsätze sind teurer als Passfedern, benötigen mehr radialen Bauraum, und bei geteilten Klemmnaben müssen die geteilten Teile gemeinsam bearbeitet werden (Quelle 1, Quelle 5).",
+  "haerte": "hinweis",
+  "pruefstatus": "offen",
+  "beziehungen": [
+    {
+      "typ": "gilt_fuer",
+      "ziel": "welle_nabe_passfeder_keilwelle_klemmverbindung"
+    },
+    {
+      "typ": "gilt_fuer",
+      "ziel": "keilwelle_zentrierung_fertigung_lastverteilung"
+    }
+  ]
+}

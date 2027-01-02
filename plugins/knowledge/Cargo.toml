@@ -1,0 +1,29 @@
+[package]
+name = "mechvane-knowledge"
+version = "0.1.0"
+edition = "2024"
+
+# A crate of its own, not part of any workspace.
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+regex-lite = "0.1"
+wit-bindgen = "0.63"
+
+[build-dependencies]
+regex-lite = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+
+[features]
+own-sources = []  # the package mechvane-knowledge-own (build.sh)
+
+[lib]
+crate-type = ["rlib"]  # the plugin itself is a cdylib: build.sh; the host linker refuses its export names
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

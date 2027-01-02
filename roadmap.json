@@ -2,8 +2,8 @@
   "title": "Mechvane roadmap",
   "tagline": "You and your agent on the same model.",
   "milestone": {
-    "name": "v0.4",
-    "goal": "Drawing check: Mechvane sees which dimensions a SolidCraft drawing still needs so that a workshop can make the part, and adds them from the model."
+    "name": "v0.5",
+    "goal": "Design with assistants in the SolidCraft window: a shaft with its bearings takes shape without leaving the app."
   },
   "statuses": {
     "done": "Available",
@@ -62,7 +62,8 @@
         {
           "status": "progress",
           "title": "Engineering plugins inside SolidCraft",
-          "text": "Design checks, bolted connections and standard parts as SolidCraft plugins: a ribbon entry and a form for you, the same entry as a tool for your agent."
+          "text": "Design checks, bolted connections and standard parts as SolidCraft plugins: a ribbon entry and a form for you, the same entry as a tool for your agent.",
+          "milestone": "v0.5"
         },
         {
           "status": "later",
@@ -138,6 +139,12 @@
           "title": "Moves to SolidCraft 0.66",
           "text": "Mechvane follows SolidCraft to 0.66, the base for the plugin work: your agent and your checks run on the current release, with the plugin interface, point classification and the faster fillets that SolidCraft added since 0.43.",
           "milestone": "v0.2"
+        },
+        {
+          "status": "done",
+          "title": "Moves to SolidCraft 0.80",
+          "text": "Mechvane follows SolidCraft to 0.80.0, with every check and all plugins.",
+          "milestone": "v0.4"
         },
         {
           "status": "done",
@@ -273,9 +280,21 @@
           "text": "Every value with its source, quotation and status, checked automatically against the source. A page to browse the catalog on mechvane.dev is planned."
         },
         {
-          "status": "progress",
+          "status": "done",
+          "title": "Knowledge catalog inside SolidCraft",
+          "text": "Search the catalog and read its entries in the SolidCraft window, each with its source. The assistant also looks up exact table values before it starts to model.",
+          "milestone": "v0.4"
+        },
+        {
+          "status": "done",
           "title": "Private knowledge area",
-          "text": "Add your own works standards, test results and notes in a private folder. Checks can use them and cite them, and they are never published. A book can be named as a literature reference."
+          "text": "Add your own works standards, test results and notes in a private folder, as entries or as tables (CSV, Excel, Google Sheets). Search and lookup use them and cite them; design checks can take limits from private rule entries. They are never published.",
+          "milestone": "v0.4"
+        },
+        {
+          "status": "planned",
+          "title": "Search your own documents",
+          "text": "Find the right page in your own PDFs and texts, such as a handbook or a works standard, and read it in the SolidCraft window."
         },
         {
           "status": "done",
@@ -323,7 +342,8 @@
         {
           "status": "progress",
           "title": "Design accelerators",
-          "text": "Shafts with keyways, retaining ring grooves and their strength calculation are first, springs and more follow. For gears and belts the SolidCraft Workshop already has plugins."
+          "text": "Shafts with keyways, retaining ring grooves and their strength calculation are first, springs and more follow. For gears and belts the SolidCraft Workshop already has plugins.",
+          "milestone": "v0.5"
         },
         {
           "status": "planned",
@@ -450,9 +470,15 @@
           "text": "Title block, parts list and balloons. The parts list stays linked to the model in both directions."
         },
         {
+          "status": "done",
+          "title": "Drawing check",
+          "text": "Mechvane finds missing sizes and positions in a SolidCraft part drawing, sizes given twice, closed chains, overlapping texts, and missing general tolerances or roughness.",
+          "milestone": "v0.4"
+        },
+        {
           "status": "progress",
           "title": "Drawings by your agent",
-          "text": "Your agent derives a drawing ready for manufacturing and checks it for missing or duplicate dimensions."
+          "text": "Your agent derives a drawing ready for manufacturing and adds the dimensions the drawing check misses."
         },
         {
           "status": "planned",

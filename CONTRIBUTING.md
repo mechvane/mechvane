@@ -24,6 +24,9 @@ standard values help most.
   `Added`/`Changed`/`Fixed`/`Removed`, then bullet list in English; do not edit `CHANGELOG.md`
   directly; see `changelog.d/README.md`).
 - Larger decisions as an ADR under `docs/adr/`.
+- SolidCraft plugins live in this repository, each in its own folder under `plugins/` (source, tests, build script). Separate
+  repositories such as `mechvane/mechvane-bolted` only carry the Workshop listing and the built package: please open issues and
+  pull requests here.
 
 ## Standard values and design rules
 

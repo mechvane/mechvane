@@ -621,8 +621,8 @@ def rolled_back_file(ws, path) -> str | None:
 
 
 # what SolidCraft reads in a joint side (JointOriginArg); it ignores other keys, so they are refused here (#396)
-JOINT_SIDE_FIELDS = ("occurrence", "path", "body", "face", "faces", "circle", "edge", "end", "corner", "curve", "point", "on", "sketch",
-                     "plane", "axis", "snap", "frame", "x", "z")
+JOINT_SIDE_FIELDS = ("occurrence", "path", "body", "face", "faces", "circle", "edge", "end", "past_chamfer", "corner", "curve", "point", "on",
+                     "sketch", "plane", "axis", "slot_faces", "snap", "frame", "x", "z")
 
 
 def _checked_joint(doc, params: dict, rename_from: str | None = None) -> None:

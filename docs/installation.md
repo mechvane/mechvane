@@ -22,7 +22,7 @@ python3 -m venv ~/mechvane-venv
 ```
 
 ## 3. `mechvane setup`
-Lädt `solidcraft-cli` in der festgeschriebenen Version (rund 150 bis 180 MB Download, entpackt rund 430 MB unter Linux) mit SHA256-Prüfung herunter. Das ist die Kommandozeile, mit der Mechvane ohne Fenster arbeitet. Die App aus Schritt 1 brauchst du für das Fenster. Beide müssen dieselbe Version haben. Danach testet `mechvane setup` mit `solidcraft-cli --version`, ob die CLI startet (Cache: Windows `%LOCALAPPDATA%\mechvane` bzw. `~/.cache/mechvane`, Linux `~/.cache/mechvane` bzw. `$XDG_CACHE_HOME/mechvane`; Suchreihenfolge: `$SOLIDCRAFT_CLI` → Cache → `PATH`):
+Lädt `solidcraft-cli` in der festgeschriebenen Version (rund 190 bis 230 MB Download, entpackt rund 430 MB unter Linux) mit SHA256-Prüfung herunter. Das ist die Kommandozeile, mit der Mechvane ohne Fenster arbeitet. Die App aus Schritt 1 brauchst du für das Fenster. Beide müssen dieselbe Version haben. Danach testet `mechvane setup` mit `solidcraft-cli --version`, ob die CLI startet (Cache: Windows `%LOCALAPPDATA%\mechvane` bzw. `~/.cache/mechvane`, Linux `~/.cache/mechvane` bzw. `$XDG_CACHE_HOME/mechvane`; Suchreihenfolge: `$SOLIDCRAFT_CLI` → Cache → `PATH`):
 
 ```powershell
 # Windows (PowerShell) – Fallback: & $HOME\mechvane-venv\Scripts\python -m mechvane setup
@@ -89,7 +89,7 @@ Am Ende steht `Ready. Next: connect your agent (mechvane mcp) and the SolidCraft
 *(Im geklonten Repo liegt die Referenz `tests/reference/flansch.build.json`, und `python3 tests/reference/check.py flansch` prüft zudem Volumen und Bounding-Box; nutzt `SOLIDCRAFT_CLI` oder `PATH`.)*
 
 ## 7. Plugin `mechvane-checks` (optional, ohne Rust-Toolchain)
-Beide Plugins stehen im SolidCraft-Workshop: [Design checks](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-checks) und [Bolted connection](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-bolted). Die folgenden Schritte beschreiben die Installation von Hand aus dem GitHub-Release.
+Alle Plugins stehen im SolidCraft-Workshop: [Design checks](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-checks), [Bolted connection](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-bolted), [Design knowledge](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-knowledge) und [Design knowledge + your own sources](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-knowledge-own). Die folgenden Schritte beschreiben die Installation von Hand aus dem GitHub-Release.
 
 Das Plugin bringt die zehn Mechvane-Konstruktionsprüfungen inklusive klickbarem Befund-Panel direkt in den Ribbon-Reiter **Inspect** von SolidCraft (Gruppen **Holes**, **Walls**, **Make** sowie `all-rules`; benötigt SolidCraft ≥ **0.69.0**). Die fertige Paketdatei hängt (bei 0.1.3 ohne `.sha256`, von Hand angehängt; ab der nächsten Version automatisch) an jedem [GitHub-Release](https://github.com/mechvane/mechvane/releases) (`mechvane-checks-<version>.zip` mit `.sha256`-Datei) – eine Rust-Toolchain ist dafür nicht nötig.
 
@@ -128,7 +128,9 @@ solidcraft-cli exec plugin.install "{`"path`":`"$zip`",`"approval`":`"<approval>
 
 Das zweite Plugin `mechvane-bolted` (`mechvane-bolted-<version>.zip`, Verschraubung in einem Schritt, ab 0.2.0) wird genauso installiert. Es ändert das Modell und fragt deshalb eine eigene Freigabe ab; die Prüfungen ändern das Modell weiterhin nicht. SolidCraft zeigt es im Reiter **Model**.
 
-**Für den Agenten** sind die Einträge beider Plugins eigene Befehle im offenen Fenster. Zuerst einmal `plugin.tools` aufrufen (vorher heißt es „unknown command“), dann mit der Freigabe aus `plugin.inspect` und den Angaben unter `params`:
+Der Wissenskatalog kommt als eines von zwei Paketen (ab 0.4.0, SolidCraft ≥ 0.70): `mechvane-knowledge` (öffentlicher Katalog, ohne Ordner und Berechtigungen) oder `mechvane-knowledge-own` (derselbe Katalog und eigene Quellen, verlangt beim Installieren den Ordner `store`, siehe [own-sources.md](own-sources.md)). Nur eines davon installieren.
+
+**Für den Agenten** sind die Einträge der Plugins eigene Befehle im offenen Fenster. Zuerst einmal `plugin.tools` aufrufen (vorher heißt es „unknown command“), dann mit der Freigabe aus `plugin.inspect` und den Angaben unter `params`:
 
 ```json
 {"id": "mechvane-bolted.bolted-connection",

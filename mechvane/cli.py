@@ -287,6 +287,28 @@ def cmd_check(args) -> int:
     return 1 if has_fail else 0
 
 
+def cmd_sources(args) -> int:
+    from . import sources
+    folder = Path(args.folder).expanduser() if args.folder else sources.folder_from_env()
+    if folder is None:
+        print("which folder? give it here or in MECHVANE_SOURCES", file=sys.stderr)
+        return 2
+    try:
+        if args.action == "init":
+            for name in sources.init(folder):
+                print(f"wrote  {name}")
+            print(f"Put your files into {folder}, list them in sources.json, then run: mechvane sources check")
+            return 0
+        results = sources.check(folder)
+    except (sources.Refused, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    for r in results:
+        print(f"{r.status:<11} {r.file}  {r.text}")
+    print(f"{sum(r.status == 'accepted' for r in results)} accepted, written to {folder / sources.STORE}")
+    return 1 if any(r.status == "refused" for r in results) else 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="mechvane", description="Mechvane: parametric CAD, you and your agent on the same model, on SolidCraft")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -303,6 +325,10 @@ def main(argv=None) -> int:
     p.add_argument("--short", action="store_true", help="one line per rule (status, value, threshold) followed by verdict")
     p.add_argument("--verbose", action="store_true", help="include detailed 'ok' findings")
     p.set_defaults(func=cmd_check)
+    p = sub.add_parser("sources", help="your own tables and rules for the knowledge catalog")
+    p.add_argument("action", choices=["init", "check"], help="init: folder with templates; check: read what sources.json lists and write the store")
+    p.add_argument("folder", nargs="?", help="default: $MECHVANE_SOURCES")
+    p.set_defaults(func=cmd_sources)
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         # a sign the console or a redirected file cannot hold (≥, →) is escaped; an exception would exit with 1, which means FAIL

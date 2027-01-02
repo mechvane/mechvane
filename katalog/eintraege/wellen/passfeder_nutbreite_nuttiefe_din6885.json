@@ -13,281 +13,6 @@
       "einheit": "mm"
     },
     {
-      "name": "Wellendurchmesser >6..8 mm (DIN 6885-1): Nutbreite b",
-      "wert": 2,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >6..8 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 1.2,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >6..8 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 1,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >8..10 mm (DIN 6885-1): Nutbreite b",
-      "wert": 3,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >8..10 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 1.8,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >8..10 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 1.4,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >10..12 mm (DIN 6885-1): Nutbreite b",
-      "wert": 4,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >10..12 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 2.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >10..12 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 1.8,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >12..17 mm (DIN 6885-1): Nutbreite b",
-      "wert": 5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >12..17 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 3,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >12..17 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 2.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >17..22 mm (DIN 6885-1): Nutbreite b",
-      "wert": 6,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >17..22 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 3.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >17..22 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 2.8,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >22..30 mm (DIN 6885-1): Nutbreite b",
-      "wert": 8,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >22..30 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 7,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >22..30 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 4,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >22..30 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 3.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >30..38 mm (DIN 6885-1): Nutbreite b",
-      "wert": 10,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >30..38 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 8,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >30..38 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >30..38 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 3.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >38..44 mm (DIN 6885-1): Nutbreite b",
-      "wert": 12,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >38..44 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 8,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >38..44 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >38..44 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 3.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >44..50 mm (DIN 6885-1): Nutbreite b",
-      "wert": 14,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >44..50 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 9,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >44..50 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 5.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >44..50 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 3.8,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >50..58 mm (DIN 6885-1): Nutbreite b",
-      "wert": 16,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >50..58 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 10,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >50..58 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 6,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >50..58 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 4.3,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >58..65 mm (DIN 6885-1): Nutbreite b",
-      "wert": 18,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >58..65 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 11,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >58..65 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 7,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >58..65 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 4.4,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >65..75 mm (DIN 6885-1): Nutbreite b",
-      "wert": 20,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >65..75 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 12,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >65..75 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 7.5,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >65..75 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 4.9,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >75..85 mm (DIN 6885-1): Nutbreite b",
-      "wert": 22,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >75..85 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 14,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >75..85 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 9,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >75..85 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 5.4,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >85..95 mm (DIN 6885-1): Nutbreite b",
-      "wert": 25,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >85..95 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 14,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >85..95 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 9,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >85..95 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 5.4,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >95..110 mm (DIN 6885-1): Nutbreite b",
-      "wert": 28,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >95..110 mm (DIN 6885-1): Passfederhöhe h",
-      "wert": 16,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >95..110 mm (DIN 6885-1): Wellennuttiefe t1",
-      "wert": 10,
-      "einheit": "mm"
-    },
-    {
-      "name": "Wellendurchmesser >95..110 mm (DIN 6885-1): Nabennuttiefe t2",
-      "wert": 6.4,
-      "einheit": "mm"
-    },
-    {
       "name": "Beispiel DIN 6885-2 (niedrige Nabennut, d = 24..30 mm, 8×7): Wellennuttiefe (t4 bei Hanser)",
       "wert": 5.4,
       "einheit": "mm"
@@ -372,5 +97,192 @@
       "typ": "gilt_fuer",
       "ziel": "passfeder_tragende_laenge_flaechenpressung_nachweis"
     }
-  ]
+  ],
+  "tabelle": {
+    "norm": "DIN 6885-1",
+    "kurzname": "Passfedernut (hohe Form)",
+    "alias": [
+      "DIN 6885",
+      "ISO 773",
+      "Passfeder",
+      "Passfedernut"
+    ],
+    "schluessel": [
+      {
+        "spalte": "d",
+        "name": "Wellendurchmesser",
+        "einheit": "mm",
+        "art": "bereich"
+      }
+    ],
+    "spalten": [
+      {
+        "spalte": "b",
+        "name": "Nutbreite",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "h",
+        "name": "Passfederhöhe",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "t1",
+        "name": "Wellennuttiefe",
+        "einheit": "mm"
+      },
+      {
+        "spalte": "t2",
+        "name": "Nabennuttiefe",
+        "einheit": "mm"
+      }
+    ],
+    "zeilen": [
+      {
+        "d": {
+          "ueber": 6,
+          "bis": 8
+        },
+        "b": 2,
+        "t1": 1.2,
+        "t2": 1
+      },
+      {
+        "d": {
+          "ueber": 8,
+          "bis": 10
+        },
+        "b": 3,
+        "t1": 1.8,
+        "t2": 1.4
+      },
+      {
+        "d": {
+          "ueber": 10,
+          "bis": 12
+        },
+        "b": 4,
+        "t1": 2.5,
+        "t2": 1.8
+      },
+      {
+        "d": {
+          "ueber": 12,
+          "bis": 17
+        },
+        "b": 5,
+        "t1": 3,
+        "t2": 2.3
+      },
+      {
+        "d": {
+          "ueber": 17,
+          "bis": 22
+        },
+        "b": 6,
+        "t1": 3.5,
+        "t2": 2.8
+      },
+      {
+        "d": {
+          "ueber": 22,
+          "bis": 30
+        },
+        "b": 8,
+        "h": 7,
+        "t1": 4,
+        "t2": 3.3
+      },
+      {
+        "d": {
+          "ueber": 30,
+          "bis": 38
+        },
+        "b": 10,
+        "h": 8,
+        "t1": 5,
+        "t2": 3.3
+      },
+      {
+        "d": {
+          "ueber": 38,
+          "bis": 44
+        },
+        "b": 12,
+        "h": 8,
+        "t1": 5,
+        "t2": 3.3
+      },
+      {
+        "d": {
+          "ueber": 44,
+          "bis": 50
+        },
+        "b": 14,
+        "h": 9,
+        "t1": 5.5,
+        "t2": 3.8
+      },
+      {
+        "d": {
+          "ueber": 50,
+          "bis": 58
+        },
+        "b": 16,
+        "h": 10,
+        "t1": 6,
+        "t2": 4.3
+      },
+      {
+        "d": {
+          "ueber": 58,
+          "bis": 65
+        },
+        "b": 18,
+        "h": 11,
+        "t1": 7,
+        "t2": 4.4
+      },
+      {
+        "d": {
+          "ueber": 65,
+          "bis": 75
+        },
+        "b": 20,
+        "h": 12,
+        "t1": 7.5,
+        "t2": 4.9
+      },
+      {
+        "d": {
+          "ueber": 75,
+          "bis": 85
+        },
+        "b": 22,
+        "h": 14,
+        "t1": 9,
+        "t2": 5.4
+      },
+      {
+        "d": {
+          "ueber": 85,
+          "bis": 95
+        },
+        "b": 25,
+        "h": 14,
+        "t1": 9,
+        "t2": 5.4
+      },
+      {
+        "d": {
+          "ueber": 95,
+          "bis": 110
+        },
+        "b": 28,
+        "h": 16,
+        "t1": 10,
+        "t2": 6.4
+      }
+    ]
+  }
 }
