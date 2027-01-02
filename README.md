@@ -49,11 +49,11 @@ MCP server. SolidCraft stays unchanged as a dependency; Mechvane adds its own la
 
 ## Plugins for SolidCraft
 
-These plugins bring Mechvane into SolidCraft's own app. Get them from the SolidCraft Workshop:
+These plugins bring Mechvane into SolidCraft's own app, for you and your agent alike: what you start from the ribbon, your agent calls as a tool, on the same model. Get them from the SolidCraft Workshop:
 
 - **[Design checks](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-checks):** ten design rules for printed and milled parts; every finding names its source.
 - **[Bolted connection](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-bolted):** drills the parts, picks the screw length and seats screw, washers and nut.
-- **[Design knowledge](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-knowledge):** sourced rules, standards' dimensions and material values, for you and for the built-in assistant. Needs no folder.
+- **[Design knowledge](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-knowledge):** sourced rules, standards' dimensions and material values. Needs no folder.
 - **[Design knowledge + your own sources](https://workshop.solidcraft.io/plugin/nilsgollub/mechvane-knowledge-own):** the same catalog plus [your own tables and rules](https://github.com/mechvane/mechvane/blob/main/docs/own-sources.md) from a folder you choose; the free Python package `mechvane` prepares that folder. Take this one or the one above, not both.
 
 ## Quick start

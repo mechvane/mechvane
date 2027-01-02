@@ -1,6 +1,8 @@
 # Mechvane: Design checks
 
-Check a part before you print or mill it. One click runs ten design rules on the open SolidCraft design and lists what it finds: what was measured, what the limit is, and which source the limit comes from, with the quoted passage.
+**For you and your agent, on the same model.** Check a part before it is printed or milled: you with one click, your agent with one tool call. Both run the same checks and get the same findings.
+
+One run applies ten design rules to the open SolidCraft design and lists what it finds: what was measured, what the limit is, and which source the limit comes from, with the quoted passage.
 
 ![Design checks in SolidCraft](mechvane-checks-cover.png)
 
@@ -36,7 +38,7 @@ The limits come from sources you can open and read yourself, such as the Hubs an
 
 Edge distance, wall thickness, thread depth and countersinks are checked in both. You can also set the **build direction** and the **material**. If you leave the material empty, the plugin takes the one assigned to the part in SolidCraft.
 
-## How to use it
+## In the window
 
 1. Open your part and go to the **Model** tab, group **Plugins**.
 2. Choose **all-rules**, pick a profile and run it. Single rules are under **Holes**, **Walls** and **Make**.
@@ -48,7 +50,13 @@ Edge distance, wall thickness, thread depth and countersinks are checked in both
 
 ## With your AI agent
 
-Your agent can run the same checks as a tool and gets the same numbers as you, with position, limit and source for every finding. So it can build a part, check it, fix what fails and show you the result, on the same model you have open.
+Every rule is also a tool for SolidCraft's assistant and other AI agents. Your agent gets the same numbers as you, with position, limit and source for every finding.
+
+- **It checks its own work:** build a part, run the check, fix what fails, check again.
+- **It tells you why:** every limit comes with its source, so you can follow the decision.
+- **It hands over cleanly:** you run the same check on the same model and see the same findings.
+
+Try: *Check this part for CNC milling, fix what fails and show me what you changed.*
 
 ## Good to know
 

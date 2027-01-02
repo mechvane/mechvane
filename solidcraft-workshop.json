@@ -6,7 +6,7 @@
   "version": "0.4.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.69.0",
-  "summary": "Checks walls, holes, threads, pockets and overhangs before you print or mill, and shows the source behind every limit.",
+  "summary": "You and your agent check walls, holes, threads and overhangs before making a part, with a source for every limit.",
   "description": "plugins/checks/WORKSHOP.md",
   "category": "mechanical",
   "tags": ["design-check", "dfm", "wall-thickness", "holes", "threads", "3d-printing", "cnc", "mechanical-engineering"],
